@@ -12,6 +12,8 @@
 
 The strongest results in this repository are complete proofs or refutations of published open problems (and core monograph problems), checked in Lean 4.36.0 with zero `sorry`, zero `native_decide`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Each entry passes two independent gates before publication: a statement audit checking fidelity to the source paper's definitions and a prior-answer search screening citing and related literature. To help readers distinguish headline contributions from narrower archive entries, the open-problem collection is organized into three significance tiers below and on the [Open problems solved](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html) page.
 
+**Disagreements with published claims.** Separately, we document **8 cases** in which published theoretical statements fail as stated or require corrected hypotheses, each accompanied by explicit counterexamples or proofs showing where the claim reverses ([browse all 8 disagreements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html)).
+
 #### 1. Flagship Breakthroughs
 
 *Complete proofs or refutations of published open problems (and core monograph problems), machine-checked in Lean 4 without numerical gaps and cleared by both independent gates. Comparable in scope to strong specialty-journal articles or concise top-conference papers.*
