@@ -129,6 +129,44 @@ If the published *Mathematical Finance* (2018) text contains an additional hypot
 
 ---
 
+## 4. Existence of trading equilibria with transparent prices (`ostrizek-2026-existence-transparent-prices`)
+
+### (a) Published statement
+- **Primary contradicted theorem:** Franz Ostrizek and Elia Sartori (July 2026), *The Noise is in the Mind: Existence of Trading Equilibria with Transparent Prices* (working paper, July 2026, 37 PDF pages; earlier version: CSEF Working Paper No. 730, July 2024, OpenAlex `W7112319345`), **Theorem 1**, p. 11:
+  - Under Assumption 1 (p. 7: regular economy in the sense of Definition 1, $N \ge 3$, and $\Lambda_1 < \mathbf{1}\Lambda_2^\top + \Lambda_p$), an equilibrium (Definition 2, p. 9) exists if and only if:
+    - `(1)` $\Lambda_z > 0$, or
+    - `(2)` $\Lambda_z = 0$ and either `(a)` $b(\vartheta) > 0$, or `(b)` $b(\vartheta) < 0$ and (3.6) holds.
+- **Version status:** The July 2026 working paper PDF (37 pages) was inspected across all pages, with pp. 1–12 and 28–30 visually checked at high resolution for the independent statement check. No author has been contacted. The full text of the earlier July 2024 CSEF Working Paper No. 730 (`wp730.pdf`) was **not diffed line-by-line** against the July 2026 draft.
+
+### (b) Our result
+Our two concrete $N = 3$ examples show that Theorem 1 does not hold as stated in either part `(1)` ($\Lambda_z > 0$) or part `(2)(a)` ($\Lambda_z = 0$, $b(\vartheta) > 0$). From the matching-coefficients condition (2.12) and Lemma 1 (p. 9), any equilibrium pair $(\beta, \gamma)$ with $\beta \neq 0$ and $\gamma \neq 0$ satisfies
+$$\beta(\tau_0 + \hat{\tau}_s + \hat{\tau}_p(\beta)) = \gamma D(\beta), \qquad D(\beta) := \hat{\tau}_s + \hat{\tau}_p(\beta)\left(1 + \frac{\Lambda_p}{\mathbf{1}\Lambda_2^\top - \Sigma_{11}^{-1}\Sigma_{12}\Lambda_2^\top}\right).$$
+The proof of Proposition 1 (p. 29) silently divides by $D(\beta)$ when rewriting this identity as equation (3.4), and the proof of Theorem 1 (pp. 11, 29) claims that the matching-coefficients equations always admit a solution. Whenever $\mathbf{1}\Lambda_2^\top - \Sigma_{11}^{-1}\Sigma_{12}\Lambda_2^\top < 0$ and $\Lambda_p > -(\mathbf{1}\Lambda_2^\top - \Sigma_{11}^{-1}\Sigma_{12}\Lambda_2^\top)$, the term in parentheses is negative and $D(\beta)$ can vanish identically, forcing $\beta = 0$ and contradicting $\beta \neq 0$.
+
+- **Linear witness (`linearWitness`, refuting Theorem 1(2)(a)):** $N = 3$, $\tau_0 = \tau_s = \rho = 1$, $\Sigma_{11} = 1$, $\Sigma_{12} = (2, 2)$, $\Sigma_{22} = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$ (strictly positive definite, leading minors $1, 1, 1$), $\Lambda_1 = 1$, $\Lambda_2 = (1, 1)$, $\Lambda_p = 3$, $\Lambda_z = 0$. All conditions of Section 2, Definition 1, and Assumption 1 hold, $b(\vartheta) = 6 > 0$, yet $D = 1 + 2(1 + 3/(-2)) = 0$, forcing $\beta \cdot 4 = 0$.
+- **Nonlinear witness (`nonlinearWitness`, refuting Theorem 1(1)):** $N = 3$, $\tau_0 = \tau_s = \rho = 1$, $\Sigma_{11} = 1$, $\Sigma_{12} = (2, 2)$, $\Sigma_{22} = \begin{pmatrix} 11/2 & 4 \\ 4 & 11/2 \end{pmatrix}$ (strictly positive definite, leading minors $1, 3/2, 9/4$), $\Lambda_1 = 1$, $\Lambda_2 = (1, 1)$, $\Lambda_p = 4$, $\Lambda_z = 7/2 > 0$. Matching coefficients yields $(2\beta - 7)(36\beta^2 - 32\beta + 35) = 0$; since the quadratic factor is strictly positive for all real $\beta$, $\beta = 7/2$ is the unique real root, where $\hat{\tau}_p(7/2) = 1$ and $D(7/2) = 0$, forcing $(7/2) \cdot 3 = 0$.
+
+*Not claimed:* Outside the zero-measure surface $D(\beta) = 0$, our numerical sweeps did not find failures of Theorem 1(2)'s sign condition when $q > 0$ and $b(\vartheta) \neq 0$. Nothing is claimed against Corollary 1 ($\Sigma_{12} = 0$, where $D(\beta) > 0$ automatically) or against Propositions 1–5 as conditional/asymptotic statements.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:**
+  - `OstrizekSartori2026Audit.counterexample_theorem1_part2a`: proves `isValidEconomy linearWitness ∧ isLinear linearWitness ∧ satisfiesAssumption1 linearWitness ∧ bCand linearWitness > 0 ∧ ¬ ∃ beta gamma : ℝ, isEquilibrium linearWitness beta gamma`.
+  - `OstrizekSartori2026Audit.counterexample_theorem1_part1`: proves `isValidEconomy nonlinearWitness ∧ satisfiesAssumption1 nonlinearWitness ∧ nonlinearWitness.Lz > 0 ∧ ¬ ∃ beta gamma : ℝ, isEquilibrium nonlinearWitness beta gamma`.
+  - Both theorems depend only on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `admit`, and zero `native_decide` (Lean 4.36.0 / Mathlib).
+- **Stays on paper / external checks:**
+  - Independent statement check verifying equation-by-equation correspondence against the rendered July 2026 PDF and confirming no unmodeled hypothesis excludes either witness (`VERDICT: YES`).
+  - Prior-correction search across web, OpenAlex, OpenCitations, Zenodo, arXiv, DataCite, and GitHub (`VERDICT: YES`, no prior correction or counterexample found; note that 13 of 15 individual DataCite creator queries timed out at 15s and were covered by a combined Zenodo query returning 0 hits).
+  - Line-by-line comparison against the earlier July 2024 CSEF Working Paper No. 730 PDF (`wp730.pdf`) was not performed.
+
+### (d) Lean file & verification paths
+- Lean proof & counterexamples: `proofs/disagreements/ostrizek-2026-existence-transparent-prices/Main.lean` (SHA-256: `2e7913ce078558cf08d422ba669526d922e8640056439a7cf74043f5d442f62a`)
+- Internal audit trail (in research repo): `wave217-theorem-audit/audits/ostrizek-2026-existence-transparent-prices/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verification.json`)
+
+### (e) Open invitation for correction
+If a revised draft of *The Noise is in the Mind* adds a non-vanishing condition $D(\beta) \neq 0$ (or a restriction on $\Sigma_{12}$), or if any convention in Section 2 or Definition 2 excludes either `linearWitness` or `nonlinearWitness`, please share the exact wording and version so we can update this entry.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
