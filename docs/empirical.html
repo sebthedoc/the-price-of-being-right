@@ -45,7 +45,8 @@
 <div class="stat"><div class="stat-value">90.32%</div><div class="stat-label">Broad linkage, below the 95% gate</div></div>
 </div>
 <div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#prereg-2026">Two pre-registered public-data tests (26 December 2026)</a></li>
+<li><a href="#prereg-2026">Two pre-registered public-data tests, Wave 1 (26 December 2026)</a></li>
+<li><a href="#prereg-2026-wave2">Empirical Wave 2: perpetual basis, FRED regimes, 5m gaps, and stress tests (26 December 2026)</a></li>
 <li><a href="#kalshi">Kalshi calibration (older descriptive diagnostic)</a></li>
 <li><a href="#polymarket">Polymarket (older descriptive diagnostic)</a></li>
 <li><a href="#funds">Fund returns and benchmarks</a></li>
@@ -103,6 +104,75 @@
 <p><strong>Murphy decomposition nuance for Result 1 (V = 2k).</strong> Total pricing error (Brier score) is higher in Q4 than Q1 across every venue, horizon, and cost proxy (permutation p &le; 0.003). On Kalshi <code>p_mid</code> by effective spread, however, Murphy decomposition shows <code>Q1</code> (0.56&cent; spread): <code>BS = 0.0094 = REL_raw(0.0062) - RES(0.2468) + UNC(0.2497)</code> (<code>REL_bc = 0.0062</code>), against <code>Q4</code> (9.44&cent; spread): <code>BS = 0.1173 = REL_raw(0.0103) - RES(0.1391) + UNC(0.2471)</code> (<code>REL_bc = 0.0053</code>). The 12.5&times; jump in Brier score is driven by lower <em>Resolution</em> (0.247 to 0.139, less informative prices), not higher bias-corrected miscalibration (<code>REL_bc</code>). On Polymarket <code>p_24h</code>, combining volume-ordered and closed-time API pages placed 1,054 of 1,210 OOS rows in Q4; on <code>p_7d</code> (balanced quartiles: n = 110, 126, 97, 193), <code>dBS</code> remains +0.0709 (p = 0.003) while <code>dREL_bc</code> is &minus;0.0130.</p>
 
 <p><strong>Post-hoc diagnostic (Chapter 10 net-of-cost recalibration on Kalshi).</strong> Out-of-sample isotonic recalibration earns no significant net profit on Polymarket (<code>p_24h</code>: t = +0.52; <code>p_7d</code>: t = &minus;1.07). Kalshi's raw trade-weighted net profit at k = 0.05 (+0.0649, t = +5.24, n = 655) is concentrated in two short-horizon series: <code>KXESOCCERGAME</code> (n = 284, +0.1085, 95.4% win) and <code>KXCRYPTOLEAD15M</code> (n = 87, +0.0720, 97.7% win). Equally weighted across all 38 Kalshi series, mean net PnL is <strong>&minus;0.0067 (SE 0.0361, t = &minus;0.18)</strong>. Raw Kalshi <code>p_mid</code> prices exhibit a favorite-longshot bias (<code>[0.2, 0.3)</code>: mean p = 0.244 vs y = 0.049, &minus;19.6 pp; <code>[0.3, 0.4)</code>: 0.340 vs 0.156, &minus;18.5 pp; <code>[0.5, 0.6)</code>: 0.557 vs 0.683, +12.6 pp; <code>[0.8, 0.9)</code>: 0.850 vs 0.945, +9.6 pp).</p>
+
+<h2 id="prereg-2026-wave2">Empirical Wave 2: perpetual basis, FRED stress regimes, 5m gaps, and stress tests (26 December 2026)</h2>
+<p>Wave 2 extends the Wave 1 public-data suite with two pre-registered, strictly out-of-sample tests on login-free APIs and two multi-core validation suites. The frozen pre-registration file <code>PRE_REG_WAVE2.md</code> (SHA-256 <code>6920d6b1a05fa59958257bd91b62c127df62ec6a9a75cb73eb54119323522b28</code>, committed at <code>7a437a9aa</code>) was written before downloading any Wave 2 dataset or computing any statistic. Raw datasets are not committed to this public repository.</p>
+
+<div class="stat-row">
+<div class="stat"><div class="stat-value">4,321h</div><div class="stat-label">Test 3A: Binance perp-spot + 8h funding (20 pairs)</div></div>
+<div class="stat"><div class="stat-value">387 days</div><div class="stat-label">Test 3B: FRED daily OOS (VIX, HY, IG)</div></div>
+<div class="stat"><div class="stat-value">4,003 bars</div><div class="stat-label">Test 4: 5m Binance-Coinbase spot (20 pairs)</div></div>
+<div class="stat"><div class="stat-value">0.00000</div><div class="stat-label">P(&beta;<sub>size</sub> &lt; 0.5) across 14,958 bootstrap draws</div></div>
+</div>
+
+<h3>Pre-registered out-of-sample scorecard</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Test / Data</th><th>Prediction</th><th>Primary OOS estimate</th><th>SE / Detail</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>Test 3A</strong> (perp-spot, 20 pairs &times; 4,321h, OOS = 2,161h)</td><td><strong>T3-P1:</strong> Funding-basis pass-through (&beta;<sub>F</sub> &gt; 0)</td><td class="num">&beta;<sub>F</sub> = +1.272 bps / (bp/8h) (within corr = +0.272)</td><td class="num">NW SE 0.108, t = +11.80, n = 5,400 epochs</td><td><strong>pass</strong></td></tr>
+<tr><td><strong>Test 3A</strong> (perp-spot, <code>c_0 = 15 bps</code>, n = 1,063)</td><td><strong>T3-P2:</strong> Fixed-speed closing (&beta;<sub>size</sub> &lt; 0.5)</td><td class="num">&beta;<sub>size</sub> = 1.137 (95% CI [0.688, 1.581])</td><td class="num">boot SE 0.227 (2.8 SE above 0.5)</td><td><strong>fail</strong> (5th replication)</td></tr>
+<tr><td><strong>Test 3A</strong> (perp-spot, lagged <code>t+1</code> w/ funding)</td><td><strong>T3-P3:</strong> Basis bound (&le; 0.45 &sigma;)</td><td class="num">net = &minus;5.09 bps (funding +0.63 bps), ann/&sigma; = &minus;27.50</td><td class="num">NW SE 3.91, n = 422 trades, 25.8% profitable</td><td><strong>pass</strong></td></tr>
+<tr><td><strong>Test 3B</strong> (FRED daily, 773 days, OOS = 387 days)</td><td><strong>T3-P4:</strong> VIX stress regime (&gt; 19.16)</td><td class="num">&Delta;HY OAS = +0.368% (3.23% vs 2.86%), &Delta;Vol = +2.44 bps, &Delta;&theta; = &minus;0.0031</td><td class="num">block SE 0.085% (t = +4.35); SE(&Delta;&theta;) = 0.0426</td><td><strong>pass</strong> (level strong; &Delta;&theta; noisy)</td></tr>
+<tr><td><strong>Test 4</strong> (5m spot, 20 pairs &times; 4,003 bars, OOS = 2,002 bars)</td><td><strong>T4-P1:</strong> Lagged <code>t+1</code> bound (&le; 0.45 &sigma;)</td><td class="num">net<sub>lag</sub> = &minus;11.58 bps, ann/&sigma; = &minus;183.83 (same-bar +12.12 bps)</td><td class="num">NW SE 0.78, SE(ann/&sigma;) = 14.67, n = 331, 14.2% win</td><td><strong>pass</strong></td></tr>
+<tr><td><strong>Test 4</strong> (5m spot, <code>c_0 = 20 bps</code>, n = 434)</td><td><strong>T4-P2:</strong> Fixed-speed closing (&beta;<sub>size</sub> &lt; 0.5)</td><td class="num">&beta;<sub>size</sub> = 1.072</td><td class="num">boot SE 0.128 (4.45 SE above 0.5)</td><td><strong>fail</strong> (4th replication)</td></tr>
+<tr><td><strong>Test 4</strong> (5m spot, volume &amp; local vol)</td><td><strong>T4-P3:</strong> Speed by volume and local &sigma;</td><td class="num">&Delta;&theta;<sub>vol</sub> = +0.0022 (0.8591 vs 0.8569); &Delta;&theta;<sub>loc &sigma;</sub> = +0.0560 (0.8640 vs 0.8080)</td><td class="num">descriptive</td><td>reported</td></tr>
+<tr><td><strong>Test 4</strong> (5m spot, n = 20 assets)</td><td><strong>T4-P4:</strong> Cross-asset risk scaling (&beta;<sub>&sigma;</sub> &approx; 1.0)</td><td class="num">&beta;<sub>&sigma;</sub> = 0.981</td><td class="num">SE 0.034</td><td><strong>pass</strong> (shared with linear OU)</td></tr>
+</tbody>
+</table></div>
+
+<h3>Test 3A and 3B details</h3>
+<p><strong>Test 3A (Binance perpetual mark vs spot + 8h funding).</strong> Universe: the same 20 liquid pairs as Wave 1 (<code>BTC</code> through <code>FIL</code>). Sample: 4,321 aligned hourly bars (2026-06-29 to 2026-12-26), chronological 50/50 split at 2026-09-27 (OOS = 2,161 hours; mean <code>|B|</code> = 5.88 bps; mean 8h funding = 0.16 bps). Every +1 bp/8h rise in realized funding pulls the perpetual mark price +1.272 bps above spot (NW SE 0.108, t = +11.80). Under lagged <code>t+1</code> execution including exact cumulative funding received or paid during the hold, net profit is &minus;5.09 bps per trade (funding contribution +0.63 bps, ann/&sigma; = &minus;27.50, 25.8% profitable). Outside the 15 bps cost band (n = 1,063), closing elasticity is &beta;<sub>size</sub> = 1.137 (boot SE 0.227, 95% CI [0.688, 1.581]; pooled all-observation slope 3.237).</p>
+<p><strong>Test 3B (FRED daily macro, credit, and volatility regimes).</strong> Official FRED series: <code>VIXCLS</code>, <code>BAMLH0A0HYM2</code>, <code>BAMLC0A0CM</code>, <code>T10Y2Y</code>, <code>SOFR</code>, and <code>DTB3</code>. Common <code>VIX</code>/<code>HY</code>/<code>IG</code> overlap spans 773 trading days (2023-12-26 to 2026-12-23), split at 2025-06-26 (OOS = 387 days). Using the frozen in-sample cutoff <code>VIX Q75 = 19.1625</code>, stress days (n = 94) show higher US high-yield OAS (3.229% vs 2.861% across 292 calm days; &Delta; = +0.368%, block SE 0.085%, t = +4.35) and higher daily spread volatility (7.70 bps vs 5.25 bps; &Delta; = +2.44 bps, block SE 0.89 bps). The daily reversion-speed difference (&theta;<sub>stress</sub> = 0.0108 vs &theta;<sub>calm</sub> = 0.0140; &Delta;&theta; = &minus;0.0031, block SE 0.0426) has the predicted sign (slower reversion under stress) with a wide standard error.</p>
+
+<h3>Test 4 details (5-minute Binance-Coinbase spot)</h3>
+<p>Sample: 4,003 aligned 5-minute bars across the same 20 liquid pairs (2026-12-12T14:30Z to 2026-12-26T14:30Z), split at 2026-12-19T13:15Z (OOS = 2,002 bars; cross-asset median basis removed each bar; <code>c_0 = 20 bps</code>, n = 434 observations outside the band). At 5-minute resolution, <strong>92.15% of &gt;20 bps gaps vanish within one bar</strong> (persistence = 7.85%). Enforcing lagged <code>t+1</code> execution flips mean net trade return from +12.12 bps (same bar) to <strong>&minus;11.58 bps (NW SE 0.78, 14.2% profitable, ann/&sigma; = &minus;183.83, SE 14.67)</strong>, confirming that Test 1's same-bar +65.25 &sigma; result was a candle-close bounce artifact. The persistent 2-bar subset had only n = 31 observations (too few for a binned log-log elasticity estimate). Trading volume shows virtually zero difference in 5-minute reversion speed (&Delta;&theta;<sub>vol</sub> = +0.0022), while higher local trailing volatility shows modestly faster reversion (&Delta;&theta;<sub>loc &sigma;</sub> = +0.0560).</p>
+
+<h3>Multi-core stress tests</h3>
+<p><strong>1. Monte Carlo power and bias suite (10,000 simulated panels, M1PRO16, 10 cores, 46.95 s).</strong> Five data-generating processes (2,000 panels each; <code>T = 2,160</code>, <code>N = 20</code>, <code>c_0 = 0.002</code>) test the <code>&beta;<sub>size</sub></code>, <code>&Delta;&theta;</code>, and lagged <code>t+1</code> estimators:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>DGP (true mechanism)</th><th>&beta;<sub>out</sub> mean &plusmn; std</th><th>P(&beta;<sub>out</sub> &gt; 0.5)</th><th>P(&beta;<sub>out</sub> &lt; 0.5)</th><th>&Delta;&theta; mean &plusmn; std</th><th>same-bar &rarr; lag1 (bps)</th></tr></thead>
+<tbody>
+<tr><td><code>linear_ou</code> (true 1.0)</td><td class="num">1.0070 &plusmn; 0.1189</td><td class="num">1.0000</td><td class="num">0.0000</td><td class="num">+0.0000 &plusmn; 0.0065</td><td class="num">+6.26 &rarr; +4.69</td></tr>
+<tr><td><code>fixed_bang_bang</code> (true 0.0)</td><td class="num">0.0106 &plusmn; 0.1412</td><td class="num">0.0000</td><td class="num">1.0000</td><td class="num">&minus;0.2651 &plusmn; 0.0090</td><td class="num">+5.00 &rarr; +4.86</td></tr>
+<tr><td><code>threshold_ou</code> (true &theta;<sub>out</sub> = 0.45)</td><td class="num">1.0007 &plusmn; 0.0576</td><td class="num">1.0000</td><td class="num">0.0000</td><td class="num">+0.4501 &plusmn; 0.0056</td><td class="num">+11.17 &rarr; +2.48</td></tr>
+<tr><td><code>ou_plus_bounce</code></td><td class="num">1.0010 &plusmn; 0.0563</td><td class="num">1.0000</td><td class="num">0.0000</td><td class="num">&minus;0.0006 &plusmn; 0.0094</td><td class="num">+10.69 &rarr; +2.72</td></tr>
+<tr><td><code>random_walk_null</code> (n = 1,752 valid)</td><td class="num">0.2427 &plusmn; 2.0854</td><td class="num">0.4184</td><td class="num">0.5816</td><td class="num">+0.0000 &plusmn; 0.0005</td><td class="num">+0.0006 &rarr; +0.0006</td></tr>
+</tbody>
+</table></div>
+<p class="small-note">The <code>&beta;<sub>size</sub></code> estimator records 100.00% power on proportional processes and a 0.00% false-positive rate against <code>fixed_bang_bang</code>. The observed cross-exchange signature (&beta;<sub>size</sub> &approx; 0.93 to 1.14, &Delta;&theta; near zero or slightly negative, sharp drop from same-bar to lag1 gross profit) matches <code>ou_plus_bounce</code>.</p>
+
+<p><strong>2. Moving-block bootstrap (14,958 draws) and 20-asset LOO jackknife (M5, 18 cores, 4.39 s).</strong> Evaluated on the Wave 1 Binance-Coinbase 1h OOS panel (<code>T_oos = 2,154</code>, <code>N = 20</code>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Block length</th><th>Draws</th><th>&beta;<sub>size</sub> mean &plusmn; SE</th><th>95% CI</th><th>P(&beta;<sub>size</sub> &lt; 0.5)</th><th>&Delta;&theta; mean &plusmn; SE</th><th>95% CI</th></tr></thead>
+<tbody>
+<tr><td><code>block_12h</code></td><td class="num">4,986</td><td class="num">0.9276 &plusmn; 0.0749</td><td class="num">[0.776, 1.074]</td><td class="num">0.00000</td><td class="num">&minus;0.0600 &plusmn; 0.0262</td><td class="num">[&minus;0.112, &minus;0.010]</td></tr>
+<tr><td><code>block_24h</code></td><td class="num">4,986</td><td class="num">0.9273 &plusmn; 0.0738</td><td class="num">[0.780, 1.066]</td><td class="num">0.00000</td><td class="num">&minus;0.0589 &plusmn; 0.0278</td><td class="num">[&minus;0.114, &minus;0.005]</td></tr>
+<tr><td><code>block_48h</code></td><td class="num">4,986</td><td class="num">0.9302 &plusmn; 0.0736</td><td class="num">[0.787, 1.073]</td><td class="num">0.00000</td><td class="num">&minus;0.0572 &plusmn; 0.0292</td><td class="num">[&minus;0.112, +0.002]</td></tr>
+</tbody>
+</table></div>
+<p class="small-note">20-asset leave-one-out (LOO) jackknife: &beta;<sub>size</sub> ranges from <code>0.804</code> (dropping <code>APT</code>) to <code>1.002</code> (dropping <code>ATOM</code>), with standard deviation <code>0.034</code> across all 20 omissions.</p>
+
+<h3>Five-for-five convergence on proportional closing (&beta;<sub>size</sub> &approx; 1.0)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Market / Dataset</th><th>Frequency</th><th>&beta;<sub>size</sub> &plusmn; SE</th><th>Verdict vs &lt; 0.5</th></tr></thead>
+<tbody>
+<tr><td>Closed-end funds (<code>V-00044</code>, prior)</td><td>Monthly / Annual</td><td class="num">1.41 &plusmn; 0.16</td><td><strong>fail</strong></td></tr>
+<tr><td>Binance-Coinbase spot (Wave 1)</td><td>1h</td><td class="num">0.926 &plusmn; 0.073</td><td><strong>fail</strong> (0 / 14,958 boot draws &lt; 0.5)</td></tr>
+<tr><td>Coinbase-Kraken spot (Wave 1)</td><td>1h</td><td class="num">1.074 &plusmn; 0.136</td><td><strong>fail</strong></td></tr>
+<tr><td>Binance-Coinbase spot (Wave 2 Test 4)</td><td>5m</td><td class="num">1.072 &plusmn; 0.128</td><td><strong>fail</strong></td></tr>
+<tr><td>Binance perp-spot basis (Wave 2 Test 3A)</td><td>1h</td><td class="num">1.137 &plusmn; 0.227</td><td><strong>fail</strong></td></tr>
+</tbody>
+</table></div>
 
 <h2 id="kalshi">Kalshi event contracts (older descriptive diagnostic)</h2>
 <p>Settled contracts from the public read-only API, December 2026. Multi-leg contracts and 14,271 contracts with a lifetime under one day are excluded. DM is a descriptive cost-adjusted statistic with a one-cent half-spread proxy.</p>
@@ -199,7 +269,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.57, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.63, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>
