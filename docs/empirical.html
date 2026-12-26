@@ -45,8 +45,9 @@
 <div class="stat"><div class="stat-value">90.32%</div><div class="stat-label">Broad linkage, below the 95% gate</div></div>
 </div>
 <div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#kalshi">Kalshi calibration</a></li>
-<li><a href="#polymarket">Polymarket</a></li>
+<li><a href="#prereg-2026">Two pre-registered public-data tests (26 December 2026)</a></li>
+<li><a href="#kalshi">Kalshi calibration (older descriptive diagnostic)</a></li>
+<li><a href="#polymarket">Polymarket (older descriptive diagnostic)</a></li>
 <li><a href="#funds">Fund returns and benchmarks</a></li>
 <li><a href="#linkage">Linkage coverage</a></li>
 <li><a href="#slopes">Within-fund fee slopes</a></li>
@@ -54,7 +55,56 @@
 <li><a href="#show">What the diagnostics show</a></li>
 </ol></div>
 
-<h2 id="kalshi">Kalshi event contracts</h2>
+<h2 id="prereg-2026">Two pre-registered public-data tests (26 December 2026)</h2>
+<p>Two pre-registered, strictly out-of-sample tests were run on 100% public, login-free market data on 26 December 2026. The frozen pre-registration file <code>PRE_REG.md</code> (SHA-256 <code>2d742ac70186a32da4c312ac6ab585be5f05a85b9e3fe2d2b65652851bc72daa</code>, committed at <code>443004ea4</code>) was written before data download. A dated <code>PRE_REG_ADDENDUM.md</code> documented API substitutions before any Test 2 analysis after <code>clob.polymarket.com/prices-history</code> and <code>data-api.polymarket.com/trades</code> returned HTTP 410 Gone and Kalshi's settled endpoint without <code>mve_filter=exclude</code> was dominated by zero-volume multi-leg parlays. Raw datasets are not committed to this public repository.</p>
+
+<div class="stat-row">
+<div class="stat"><div class="stat-value">20 pairs</div><div class="stat-label">Crypto spot, 3 exchanges (4,320h BC; 719h CK)</div></div>
+<div class="stat"><div class="stat-value">5,005</div><div class="stat-label">Resolved binary markets (2,385 Kalshi; 2,620 Polymarket)</div></div>
+<div class="stat"><div class="stat-value">0.926 &plusmn; 0.073</div><div class="stat-label">Test 1 T1-P2 closing elasticity (refutes &lt; 0.5)</div></div>
+<div class="stat"><div class="stat-value">12.5&times;</div><div class="stat-label">Kalshi Brier score jump, Q4 vs Q1 spread (p = 0.001)</div></div>
+</div>
+
+<h3>Test 1: Visible gap closing speed, cost bounds, and risk scaling</h3>
+<p>Universe: 20 liquid crypto pairs (<code>BTC, ETH, SOL, XRP, ADA, DOGE, AVAX, LINK, DOT, LTC, BCH, UNI, AAVE, ATOM, NEAR, ARB, OP, SUI, APT, FIL</code>) across Binance vs Coinbase (4,320 hourly bars, 6 months ending 2026-12-26T13:00Z; OOS = 2,160h, <code>n_out = 1,043</code>) and Coinbase vs Kraken (719 hourly bars, 30 days ending 2026-12-26T13:00Z; OOS = 360h, <code>n_out = 164</code>). Cross-asset median basis <code>b_t = median_i(log(P_A/P_B))</code> is removed each hour to isolate asset-specific gaps. Chronological 50/50 IS/OOS split; primary cost benchmarks <code>c_0 = 20 bps</code> (Binance-Coinbase) and <code>30 bps</code> (Coinbase-Kraken).</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Prediction</th><th>Theory claim</th><th>Binance-Coinbase (OOS)</th><th>Coinbase-Kraken (OOS)</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>T1-P1</strong></td><td>Net gain &le; 0.45 &sigma;</td><td class="num">+65.25 &sigma; (SE 4.46, n = 716, +16.51 bps)</td><td class="num">+55.51 &sigma; (SE 5.16, n = 141, +24.06 bps)</td><td><strong>fail</strong> (see post-hoc lag diagnostic)</td></tr>
+<tr><td><strong>T1-P2</strong></td><td>Fixed-amount closing (&beta;<sub>size</sub> &lt; 0.5)</td><td class="num">0.926 (boot SE 0.073, 95% CI [0.794, 1.085])</td><td class="num">1.074 (boot SE 0.136, 95% CI [0.794, 1.325])</td><td><strong>fail</strong> (replicates V-00044)</td></tr>
+<tr><td><strong>T1-P3</strong></td><td>Risk scaling (&beta;<sub>&sigma;</sub> &approx; 1.0)</td><td class="num">1.020 (SE 0.043, n = 20)</td><td class="num">1.064 (SE 0.053, n = 20)</td><td><strong>pass</strong> (shared with linear OU)</td></tr>
+<tr><td><strong>T1-P4</strong></td><td>Faster reversion outside fee band (&theta;<sub>out</sub> &gt; &theta;<sub>in</sub>)</td><td class="num">&Delta;&theta; = &minus;0.060 (boot SE 0.028; 0.808 vs 0.868)</td><td class="num">&Delta;&theta; = +0.017 (boot SE 0.031; 0.974 vs 0.957)</td><td><strong>fail</strong> / inconclusive</td></tr>
+</tbody>
+</table></div>
+
+<p class="small-note">Horizon sensitivity (Binance-Coinbase, debiased, OOS): at <code>h = 4h</code>, &beta;<sub>size</sub> = 0.930 (boot SE 0.066), &beta;<sub>&sigma;</sub> = 0.990 (SE 0.044), &Delta;&theta; = &minus;0.038 (boot SE 0.024); at <code>h = 24h</code>, &beta;<sub>size</sub> = 1.002 (boot SE 0.068), &beta;<sub>&sigma;</sub> = 1.004 (SE 0.037), &Delta;&theta; = &minus;0.032 (boot SE 0.025). Time-permutation placebo (<code>h = 1h</code>): <code>perm_&theta; = -0.0121</code>, <code>perm_close = -0.198 bps</code>. Synthetic Gaussian OU null (true &theta; = 0.25): recovers &beta;<sub>size</sub> = 1.310 (debiased), 1.002 (raw), and 0.937 (Kraken).</p>
+
+<p><strong>Post-hoc diagnostic (candle-bounce artifact in T1-P1).</strong> Labeled strictly post-hoc and leaving the frozen verdict unchanged: on same-bar hourly closes, 82.45% of Binance-Coinbase <code>|g_t| &gt; 20 bps</code> gaps vanish within one hour (persistence 17.55%, n = 1,043). Introducing a 1-hour execution lag (observe at <code>t</code>, enter at <code>t+1</code>) yields n = 673 trades with mean net profit <strong>&minus;10.97 bps (SE 0.59, 16.8% profitable)</strong> and <strong>&minus;47.39 &sigma; (SE 4.49)</strong>. Even gaps persisting for 2h+ (n = 183) revert by +12.07 bps gross (net &minus;7.93 bps after 20 bps fees), with &beta;<sub>size</sub> = 1.420 (SE 0.607). Cross-asset pooled OOS autocorrelation is +0.166 (1h), +0.158 (2h), +0.144 (4h), +0.099 (12h), and +0.095 (24h). T1-P2 is the decisive empirical failure: cross-exchange gaps close proportionally (&beta;<sub>size</sub> &approx; 0.93 to 1.07), replicating the closed-end fund refutation (<code>V-00044</code>, elasticity 1.41, SE 0.16). T1-P3 passes at &beta;<sub>&sigma;</sub> = 1.020 &plusmn; 0.043, but linear proportional mean reversion makes the same prediction.</p>
+
+<h3>Test 2: Pricing error, calibration, and correction cost floor</h3>
+<p>Sample: 5,005 resolved binary contracts across two independent venues. <strong>Kalshi</strong> (primary, real executable trade tapes, <code>mve_filter=exclude</code>, volume &ge; 50): 2,385 settled contracts (2,088 with positive effective spread <code>k_eff</code> from taker-side flips; IS = 1,192, OOS = 1,193 over 2026-12-25 to 2026-12-26). Primary price <code>p_mid</code> is the trade closest to 50% of active lifetime to avoid settlement-pinning bias. <strong>Polymarket</strong> (replication, Gamma API, volume &gt; $100): 2,620 resolved contracts (2,419 with <code>p_24h</code>, 1,052 with <code>p_7d</code>; IS = 1,209, OOS = 1,210 over 2024-08-01 to 2026-12-26, split at 2026-07-09). Cost quartiles <code>Q1..Q4</code> are frozen strictly on IS; standard errors use event/series-clustered bootstrap (2,000 draws) and cost-label permutation placebos (1,000 draws).</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Prediction</th><th>Venue / Price / Cost proxy</th><th>OOS estimate</th><th>Clustered SE / Placebo</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>T2-P1</strong></td><td>Polymarket <code>p_24h</code>, <code>k_liq</code></td><td class="num">dBS = +0.1762 (0.2747 vs 0.0985); dREL<sub>bc</sub> = +0.1636</td><td class="num">SE 0.0328 / 0.0228; perm p = 0.001</td><td><strong>pass</strong> (sampling skew noted below)</td></tr>
+<tr><td><strong>T2-P1</strong></td><td>Polymarket <code>p_7d</code>, <code>k_liq</code></td><td class="num">dBS = +0.0709 (0.1787 vs 0.1079); dREL<sub>bc</sub> = &minus;0.0130</td><td class="num">SE 0.0402 / 0.0161; perm p(BS) = 0.003</td><td><strong>fail</strong> (strict REL<sub>bc</sub> clause)</td></tr>
+<tr><td><strong>T2-P1</strong></td><td>Kalshi <code>p_mid</code>, <code>k_liq</code> (primary)</td><td class="num">dBS = +0.0395 (0.0529 vs 0.0134); dREL<sub>bc</sub> = +0.0034</td><td class="num">SE 0.0083 / 0.0059; perm p(BS) = 0.001</td><td><strong>pass</strong></td></tr>
+<tr><td><strong>T2-P1</strong></td><td>Kalshi <code>p_mid</code>, <code>k_eff</code></td><td class="num">dBS = +0.1079 (0.1173 vs 0.0094, 12.5&times;); dREL<sub>bc</sub> = &minus;0.0009</td><td class="num">SE 0.0116 / 0.0061; perm p(BS) = 0.001</td><td><strong>fail</strong> (strict REL<sub>bc</sub> clause)</td></tr>
+<tr><td><strong>T2-P2</strong></td><td>Kalshi <code>p_mid</code>, n = 1,067</td><td class="num">&beta;<sub>k</sub>(REL) = 1.539 &plusmn; 0.492; &beta;<sub>k</sub>(BS) = 1.985 &plusmn; 0.350</td><td class="num"><code>p_early</code>: REL 1.104 &plusmn; 0.494, BS 1.670 &plusmn; 0.315</td><td><strong>inconclusive</strong></td></tr>
+<tr><td><strong>T2-P2</strong></td><td>Polymarket <code>p_24h</code></td><td class="num">Post-close spread constant (0.001), var(log s) &approx; 0</td><td class="num">n/a</td><td><strong>inconclusive</strong> (API limitation)</td></tr>
+<tr><td><strong>T2-P4</strong></td><td>Polymarket <code>p_24h</code> (k = 0.02 / 0.05)</td><td class="num">+0.0083 (t = +0.52) / &minus;0.0206 (t = &minus;1.27)</td><td class="num">n = 1,115 / 1,072</td><td><strong>pass</strong></td></tr>
+<tr><td><strong>T2-P4</strong></td><td>Polymarket <code>p_7d</code> (k = 0.02 / 0.05)</td><td class="num">&minus;0.0252 (t = &minus;1.07) / &minus;0.0625 (t = &minus;2.52)</td><td class="num">n = 380 / 318</td><td><strong>pass</strong></td></tr>
+<tr><td><strong>T2-P4</strong></td><td>Kalshi <code>p_mid</code> (k = 0.02 / 0.05)</td><td class="num">+0.0775 (t = +7.13) / +0.0649 (t = +5.24)</td><td class="num">n = 801 / 655 (win 90.8%)</td><td><strong>fail</strong> (raw trade-weighted)</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Murphy decomposition nuance for Result 1 (V = 2k).</strong> Total pricing error (Brier score) is higher in Q4 than Q1 across every venue, horizon, and cost proxy (permutation p &le; 0.003). On Kalshi <code>p_mid</code> by effective spread, however, Murphy decomposition shows <code>Q1</code> (0.56&cent; spread): <code>BS = 0.0094 = REL_raw(0.0062) - RES(0.2468) + UNC(0.2497)</code> (<code>REL_bc = 0.0062</code>), against <code>Q4</code> (9.44&cent; spread): <code>BS = 0.1173 = REL_raw(0.0103) - RES(0.1391) + UNC(0.2471)</code> (<code>REL_bc = 0.0053</code>). The 12.5&times; jump in Brier score is driven by lower <em>Resolution</em> (0.247 to 0.139, less informative prices), not higher bias-corrected miscalibration (<code>REL_bc</code>). On Polymarket <code>p_24h</code>, combining volume-ordered and closed-time API pages placed 1,054 of 1,210 OOS rows in Q4; on <code>p_7d</code> (balanced quartiles: n = 110, 126, 97, 193), <code>dBS</code> remains +0.0709 (p = 0.003) while <code>dREL_bc</code> is &minus;0.0130.</p>
+
+<p><strong>Post-hoc diagnostic (Chapter 10 net-of-cost recalibration on Kalshi).</strong> Out-of-sample isotonic recalibration earns no significant net profit on Polymarket (<code>p_24h</code>: t = +0.52; <code>p_7d</code>: t = &minus;1.07). Kalshi's raw trade-weighted net profit at k = 0.05 (+0.0649, t = +5.24, n = 655) is concentrated in two short-horizon series: <code>KXESOCCERGAME</code> (n = 284, +0.1085, 95.4% win) and <code>KXCRYPTOLEAD15M</code> (n = 87, +0.0720, 97.7% win). Equally weighted across all 38 Kalshi series, mean net PnL is <strong>&minus;0.0067 (SE 0.0361, t = &minus;0.18)</strong>. Raw Kalshi <code>p_mid</code> prices exhibit a favorite-longshot bias (<code>[0.2, 0.3)</code>: mean p = 0.244 vs y = 0.049, &minus;19.6 pp; <code>[0.3, 0.4)</code>: 0.340 vs 0.156, &minus;18.5 pp; <code>[0.5, 0.6)</code>: 0.557 vs 0.683, +12.6 pp; <code>[0.8, 0.9)</code>: 0.850 vs 0.945, +9.6 pp).</p>
+
+<h2 id="kalshi">Kalshi event contracts (older descriptive diagnostic)</h2>
 <p>Settled contracts from the public read-only API, December 2026. Multi-leg contracts and 14,271 contracts with a lifetime under one day are excluded. DM is a descriptive cost-adjusted statistic with a one-cent half-spread proxy.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Cohort</th><th>Contracts</th><th>Events</th><th>Brier</th><th>q(1 &minus; q)</th><th>DM</th><th>SE</th><th>Reliability</th></tr></thead>
@@ -149,7 +199,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.42, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.57, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

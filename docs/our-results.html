@@ -40,19 +40,19 @@
     <section class="status-summary" aria-label="Verification status summary">
       <div class="status-summary-head">
         <strong>Verification status across 23 results</strong>
-        <span class="small-note">Primary bucket per result (1 + 7 + 8 + 6 + 1 = 23)</span>
+        <span class="small-note">Primary bucket per result (1 + 8 + 7 + 6 + 1 = 23)</span>
       </div>
-      <div class="status-bar" role="img" aria-label="1 Lean checked in full, 7 Lean core checked, 8 ledger verified, 6 paper proof, 1 refuted on data">
+      <div class="status-bar" role="img" aria-label="1 Lean checked in full, 8 Lean core checked, 7 ledger verified, 6 paper proof, 1 refuted on data">
         <span class="sb-seg sb-lean" style="width:4.35%" title="Lean checked in full: 1"></span>
-        <span class="sb-seg sb-lean-core" style="width:30.43%" title="Lean core checked: 7"></span>
-        <span class="sb-seg sb-ledger" style="width:34.78%" title="Ledger verified: 8"></span>
+        <span class="sb-seg sb-lean-core" style="width:34.78%" title="Lean core checked: 8"></span>
+        <span class="sb-seg sb-ledger" style="width:30.43%" title="Ledger verified: 7"></span>
         <span class="sb-seg sb-paper" style="width:26.09%" title="Paper proof: 6"></span>
         <span class="sb-seg sb-refuted" style="width:4.35%" title="Refuted on data: 1"></span>
       </div>
       <ul class="status-legend">
         <li><span class="legend-dot sb-lean"></span><strong>1</strong> Lean checked in full (Result 4; Result 5 also has one arithmetic step in Lean)</li>
-        <li><span class="legend-dot sb-lean-core"></span><strong>7</strong> Lean core checked (Results 1, 2, 3, 6, 7, 9, 14; standard axioms, documented unformalized bridges)</li>
-        <li><span class="legend-dot sb-ledger"></span><strong>8</strong> Ledger verified (Results 5, 10, 11, 12, 13, 15, 19 first half, 23)</li>
+        <li><span class="legend-dot sb-lean-core"></span><strong>8</strong> Lean core checked (Results 1, 2, 3, 6, 7, 9, 12, 14; standard axioms, documented unformalized bridges)</li>
+        <li><span class="legend-dot sb-ledger"></span><strong>7</strong> Ledger verified (Results 5, 10, 11, 13, 15, 19 first half, 23)</li>
         <li><span class="legend-dot sb-paper"></span><strong>6</strong> Paper proof, no ledger record yet (Results 16, 17, 18, 20, 21, 22)</li>
         <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; theorem proof also in ledger, V-03239)</li>
       </ul>
@@ -157,7 +157,7 @@
       <article class="result-card" id="card-12">
         <div class="result-card-top">
           <span class="result-num">Result 12</span>
-          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-ledger">Ledger verified</span></span>
         </div>
         <h3><a href="results/result-12-more-frequent-trading-less-right.html">More frequent trading can leave a price less right</a></h3>
         <p class="result-takeaway">With one secret and linear trading rules, more frequent trading can leave the price less accurate.</p>

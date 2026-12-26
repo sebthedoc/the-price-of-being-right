@@ -341,8 +341,9 @@
       <li><code>DRAFT_FORECAST.md</code> and <code>PREDICTION_STAYERS_ADDENDUM.md</code>: whether retail trading falls far less than new-account growth when beginners exit.</li>
     </ul>
 
-    <h2 id="diagnostics">Existing empirical diagnostics</h2>
-    <p>The project also maintains a separate descriptive page, <a href="empirical.html">Empirical Diagnostics</a>, summarizing Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage. Causal tests of the theory remain open.</p>
+    <h2 id="diagnostics">Existing empirical diagnostics and pre-registered tests</h2>
+    <p><strong>New in Edition v53.57 (26 December 2026):</strong> Two pre-registered, strictly out-of-sample public-data tests are now published on <a href="empirical.html#prereg-2026">Empirical Diagnostics</a> (frozen <code>PRE_REG.md</code> SHA-256 <code>2d742ac70186a32da4c312ac6ab585be5f05a85b9e3fe2d2b65652851bc72daa</code>): <strong>Test 1</strong> (20 liquid crypto spot pairs across Binance-Coinbase 6mo and Coinbase-Kraken 30d) finds proportional closing (&beta;<sub>size</sub> = 0.926 &plusmn; 0.073 and 1.074 &plusmn; 0.136), replicating the closed-end fund refutation <code>V-00044</code>, risk scaling &beta;<sub>&sigma;</sub> = 1.020 &plusmn; 0.043 (shared with linear OU), and a post-hoc candle-bounce artifact on T1-P1 (1h-lagged net profit &minus;10.97 bps). <strong>Test 2</strong> (5,005 resolved binary markets: 2,385 Kalshi, 2,620 Polymarket) finds higher Brier score in high-cost quartiles on every venue/horizon/cost proxy (permutation p &le; 0.003; 12.5&times; on Kalshi effective spread), driven by lower Resolution rather than bias-corrected miscalibration (<code>REL_bc</code>), and zero significant net profit from isotonic recalibration on Polymarket (t = +0.52, &minus;1.07) or across 38 Kalshi series equally weighted (t = &minus;0.18).</p>
+    <p>The <a href="empirical.html">Empirical Diagnostics</a> page also retains older descriptive summaries of Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those older diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage.</p>
 
     <h2 id="contribute">How to collaborate and submit results</h2>
     <p>You need no permission to begin. Both confirmations and refutations are published openly, and refutations are especially valuable. If you want to test a prediction, propose a market dataset, or share a preliminary measurement, choose whichever channel suits you best (matching <a href="take-part.html">How to take part</a>):</p>
@@ -368,7 +369,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.49, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.57, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     <a href="funding.html">Funding and competing interests</a>.
     No independent human referee has examined the results.</p>
   </footer>

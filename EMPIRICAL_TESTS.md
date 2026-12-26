@@ -67,9 +67,11 @@ Researchers with proprietary or granular market data can directly test the open 
 - `FORECAST_HOUSE.md`: whether the manager keeps the assets when a British investment trust merges (2000 to 2014).
 - `DRAFT_FORECAST.md` and `PREDICTION_STAYERS_ADDENDUM.md`: whether retail trading falls far less than new-account growth when beginners exit.
 
-## Existing empirical diagnostics
+## Existing empirical diagnostics and pre-registered tests
 
-The project also maintains a separate descriptive page, [Empirical Diagnostics](https://sebthedoc.github.io/the-price-of-being-right/empirical.html), summarizing Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage. Causal tests of the theory remain open.
+**New in Edition v53.57 (26 December 2026):** Two pre-registered, strictly out-of-sample public-data tests are published on [Empirical Diagnostics](https://sebthedoc.github.io/the-price-of-being-right/empirical.html#prereg-2026) (frozen `PRE_REG.md` SHA-256 `2d742ac70186a32da4c312ac6ab585be5f05a85b9e3fe2d2b65652851bc72daa`). **Test 1** (20 liquid crypto spot pairs across Binance-Coinbase 6mo and Coinbase-Kraken 30d) refutes fixed-amount closing (`beta_size = 0.926 +/- 0.073` and `1.074 +/- 0.136`, replicating `V-00044`), passes risk scaling (`beta_sigma = 1.020 +/- 0.043`, shared with linear OU), and diagnoses a post-hoc candle-bounce artifact on T1-P1 (1h-lagged net profit `-10.97 bps`). **Test 2** (5,005 resolved binary markets: 2,385 Kalshi, 2,620 Polymarket) finds higher Brier score in high-cost quartiles on every venue/horizon/cost proxy (permutation `p <= 0.003`; 12.5x on Kalshi effective spread), driven by lower Resolution rather than bias-corrected miscalibration (`REL_bc`), and zero significant net profit from isotonic recalibration on Polymarket (`t = +0.52`, `-1.07`) or across 38 Kalshi series equally weighted (`t = -0.18`).
+
+The [Empirical Diagnostics](https://sebthedoc.github.io/the-price-of-being-right/empirical.html) page also retains older descriptive summaries of Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those older diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage.
 
 ## How to collaborate and submit results
 
