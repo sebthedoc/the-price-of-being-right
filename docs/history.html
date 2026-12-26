@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Changes | The Price of Being Right</title>
-  <meta name="description" content="What changed in edition v41.0, and the corrections to v40.1.">
+  <title>Releases | The Price of Being Right</title>
+  <meta name="description" content="Scientific release history of The Price of Being Right: Lean-checked proofs, disagreements with published papers, open problems solved, and pre-registered empirical tests.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,49 +32,337 @@
   </header>
 
   <main>
-<h1>Changes</h1>
-<h2>v53.63, 26 December 2026, 14:47:41 UTC</h2>
-<p>Edition v53.63 publishes Empirical Wave 2 on <a href="empirical.html#prereg-2026-wave2">Empirical Diagnostics</a> (with update notes and links in <a href="test-it.html">Empirical tests</a> and <code>EMPIRICAL_TESTS.md</code>; frozen <code>PRE_REG_WAVE2.md</code> SHA-256 <code>6920d6b1a05fa59958257bd91b62c127df62ec6a9a75cb73eb54119323522b28</code>, source commit <code>b07e69066</code>; no raw datasets committed). Covers <strong>Test 3A</strong> (Binance perp mark vs spot + 8h funding, 20 pairs &times; 4,321h, OOS = 2,161h: funding pass-through &beta;<sub>F</sub> = +1.272 bps / (bp/8h), NW SE 0.108, t = +11.80, pass; lagged <code>t+1</code> net return &minus;5.09 bps with +0.63 bps funding, ann/&sigma; = &minus;27.50, pass; &beta;<sub>size</sub> = 1.137 &plusmn; 0.227, fail), <strong>Test 3B</strong> (FRED daily VIX/HY/IG, 773 days, OOS = 387 days, frozen cutoff VIX Q75 = 19.1625: HY OAS +0.368%, block SE 0.085%, t = +4.35, &Delta;Vol = +2.44 bps, &Delta;&theta; = &minus;0.0031, SE 0.0426, pass), <strong>Test 4</strong> (5m Binance-Coinbase spot, 20 pairs &times; 4,003 bars, OOS = 2,002 bars: lagged <code>t+1</code> net return &minus;11.58 bps vs +12.12 bps same-bar, 92.15% single-bar vanish rate, pass; &beta;<sub>size</sub> = 1.072 &plusmn; 0.128, fail; &beta;<sub>&sigma;</sub> = 0.981 &plusmn; 0.034, pass), and multi-core stress tests (10,000-panel Monte Carlo suite on M1PRO16: 100.00% power, 0.00% FPR; 14,958 moving-block bootstrap draws across 12h/24h/48h plus 20-asset LOO jackknife [0.804, 1.002] on M5: P(&beta;<sub>size</sub> &lt; 0.5) = 0.00000). Completes a five-for-five independent refutation of fixed-amount closing (&beta;<sub>size</sub> &approx; 1.0). Leaves <code>docs/our-results.html</code>, <code>docs/results/*.html</code> (23/23 Lean 4.36 checked), and <code>docs/disagreements.html</code> (8 published disagreements) untouched. Records the release in <code>releases/RELEASE_NOTES_v53.63.md</code>.</p>
-<h2>v53.62, 26 December 2026, 14:45:57 UTC</h2>
-<p>Edition v53.62 publishes three new Lean 4.36-checked disagreements on <code>DISAGREEMENTS.md</code> and <a href="disagreements.html">Disagreements</a>, completing publication of all five <code>STATE: ready</code> entries in <code>wave217-theorem-audit/LEDGER.md</code> (zero authors contacted): #6 Yan, Yang, Zhang, and Zhou (2025, <em>Kyle Meets Friedman: Informed Trading When Anticipating Future Information</em>, SSRN <code>10.2139/ssrn.4737312</code> / <code>10.2139/ssrn.5042739</code>, Proposition 6; <code>proofs/disagreements/kyle-meets-friedman-2025/Main.lean</code>, SHA-256 <code>c268241d306ca4b3f7fc29ef70ad0fc9e68a1c17067d0faa15b6b23367711556</code>); #7 Lauzier, Lin, and Wang (2025/2026, <em>Risk sharing, measuring variability, and distortion riskmetrics</em>, <code>arXiv:2302.04034v2</code> / <em>Mathematical Finance</em> 36(2), Theorem 4(ii) and Theorem 3 uniqueness equivalence; <code>proofs/disagreements/lauzier-lin-wang-2025-risk-sharing/Main.lean</code>, SHA-256 <code>0139bc5d2cced3db38d7aba56dc819328afe2c47192612736a12dc8a8f8e6f69</code>); and #8 Kadan and Manela (2026, <em>The Value of Information: A Puzzle</em>, <code>arXiv:2605.11180v2</code> / SSRN <code>10.2139/ssrn.6242398</code>, eq. (23) to eq. (24) and eq. (24); <code>proofs/disagreements/kadan-manela-2026-value-info/Main.lean</code>, SHA-256 <code>fc94d60526bbcc709f65ceb33422641f17b9ffa95af86351fde10662df063398</code>). All 23 main results on <a href="our-results.html">Results</a> and <code>docs/results/*.html</code> remain untouched (23/23 Lean 4.36 checked). Records the release in <code>releases/RELEASE_NOTES_v53.62.md</code>.</p>
-<h2>v53.61, 26 December 2026, 14:34:08 UTC</h2>
-<p>Edition v53.61 completes Lean 4.36 coverage of all 23 main results (<strong>23/23</strong>) by publishing Lean 4.36 core formalizations for Results 19 (<code>Result19.lean</code>, 704 lines, 30 standard-axiom checks, PASS WITH NOTES), 20 (<code>Result20.lean</code>, 889 lines, 30 standard-axiom checks, PASS WITH NOTES), 21 (<code>Result21.lean</code>, 908 lines, 26 standard-axiom checks, PASS WITH NOTES), 22 (<code>Result22.lean</code>, 698 lines, 34 standard-axiom checks, PASS WITH NOTES), and 23 (<code>Result23.lean</code>, 810 lines, 27 standard-axiom checks, PASS WITH NOTES) under <code>proofs/lean/core-results/</code> (4,009 lines, 178,320 bytes, 147 standard-axiom checks in total). Adds distinct <strong>Lean 4 checked (core)</strong> badges and honest unformalized-bridge notes on <a href="results/result-19-proof-has-least-wait.html">Result 19</a>, <a href="results/result-20-two-causes-harmless-apart.html">Result 20</a>, <a href="results/result-21-smaller-mistake-lasts-longer.html">Result 21</a>, <a href="results/result-22-no-cheaper-way-to-pay-correctors.html">Result 22</a>, and <a href="results/result-23-orders-move-price-nobody-knows.html">Result 23</a>, retaining secondary ledger and paper-proof provenance. Summary bar on <a href="our-results.html">Results</a>: <code>Lean checked in full: 1</code> (Result 4), <code>Lean core checked: 21</code> (Results 1-3, 5-7, 9-23), <code>Ledger verified: 0</code>, <code>Paper proof: 0</code>, <code>Refuted on data: 1</code> (Result 8; sum = 23; 23/23 with Lean 4.36-checked math). Records the release in <code>releases/RELEASE_NOTES_v53.61.md</code>.</p>
-<h2>v53.60, 26 December 2026, 14:30:27 UTC</h2>
-<p>Edition v53.60 publishes Lean 4.36 core formalizations for Results 5 (<code>Result5.lean</code>, 922 lines, 15 standard-axiom checks, PASS WITH NOTES), 10 (<code>Result10.lean</code>, 694 lines, 27 standard-axiom checks, PASS WITH NOTES), 13 (<code>Result13.lean</code>, 628 lines, 15 standard-axiom checks, PASS WITH NOTES), 17 (<code>Result17.lean</code>, 568 lines, 27 standard-axiom checks, PASS WITH NOTES), and 18 (<code>Result18.lean</code>, 410 lines, 36 standard-axiom checks, PASS WITH NOTES) under <code>proofs/lean/core-results/</code> (3,222 lines, 120 standard-axiom checks in total). Adds distinct <strong>Lean 4 checked (core)</strong> badges and honest unformalized-bridge notes on <a href="results/result-5-returns-alone-cannot-certify.html">Result 5</a>, <a href="results/result-10-ceiling-on-knowledge-earnings.html">Result 10</a>, <a href="results/result-13-condition-wrong-price-stands-still.html">Result 13</a>, <a href="results/result-17-mistake-returns-no-new-cause.html">Result 17</a>, and <a href="results/result-18-no-bet-pays-growing-error.html">Result 18</a>. Summary bar on <a href="our-results.html">Results</a>: <code>Lean checked in full: 1</code> (Result 4), <code>Lean core checked: 16</code> (Results 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18), <code>Ledger verified: 2</code> (Results 19 first half, 23), <code>Paper proof: 3</code> (Results 20, 21, 22), <code>Refuted on data: 1</code> (Result 8; sum = 23; 1 full + 16 core + 1 Lean-core-checked-but-refuted = 18 with Lean-checked math). Records the release in <code>releases/RELEASE_NOTES_v53.60.md</code>.</p>
-<h2>v53.59, 26 December 2026, 14:25:34 UTC</h2>
-<p>Edition v53.59 completes Batch 1 by publishing Lean 4.36 core formalizations for Results 15 (<code>Result15.lean</code>, 761 lines, 34 theorems, 32 standard-axiom checks, PASS WITH NOTES) and 16 (<code>Result16.lean</code>, 724 lines, 35 theorems, 22 standard-axiom checks, PASS WITH NOTES) under <code>proofs/lean/core-results/</code>. Adds distinct <strong>Lean 4 checked (core)</strong> badges and honest unformalized-bridge notes on <a href="results/result-15-correctors-live-on-wrong-prices.html">Result 15</a> and <a href="results/result-16-error-ends-when-expected.html">Result 16</a> (confirming that the Section 4 formula <code>y_2 = max e(a - G(e)) / (e_0 - e)</code> flagged in the plain-text source extraction audit already includes the leading factor <code>e</code> in the live MathML on Result 16). Summary bar on <a href="our-results.html">Results</a>: <code>Lean checked in full: 1</code> (Result 4), <code>Lean core checked: 11</code> (Results 1, 2, 3, 6, 7, 9, 11, 12, 14, 15, 16), <code>Ledger verified: 5</code>, <code>Paper proof: 5</code>, <code>Refuted on data: 1</code> (sum = 23; 1 full + 11 core + 1 Lean-core-checked-but-refuted = 13 with Lean-checked math). Records the release in <code>releases/RELEASE_NOTES_v53.59.md</code>.</p>
-<h2>v53.58, 26 December 2026, 14:23:53 UTC</h2>
-<p>Edition v53.58 publishes Lean 4.36 core formalizations for Results 8 (<code>Result8.lean</code>, 1,241 lines, 18 standard-axiom checks, PASS WITH NOTES) and 11 (<code>Result11.lean</code>, 612 lines, 23 standard-axiom checks, PASS WITH NOTES) under <code>proofs/lean/core-results/</code>. Adds distinct <strong>Lean 4 checked (core)</strong> badges and honest unformalized-bridge notes on <a href="results/result-8-more-money-slower-halving.html">Result 8</a> and <a href="results/result-11-nearly-free-trading-jumps.html">Result 11</a>. Result 8 retains its prominent <strong>Refuted on data</strong> badge and primary bucket on <a href="our-results.html">Results</a> (citing both Flynn 2005 <code>V-00044</code> and <a href="empirical.html#prereg-2026">Test 1 <code>T1-P2</code></a>). Summary bar: <code>Lean checked in full: 1</code> (Result 4), <code>Lean core checked: 9</code> (Results 1, 2, 3, 6, 7, 9, 11, 12, 14), <code>Ledger verified: 6</code>, <code>Paper proof: 6</code>, <code>Refuted on data: 1</code> (sum = 23; 1 full + 9 core + 1 Lean-core-checked-but-refuted = 11 with Lean-checked math). Records the release in <code>releases/RELEASE_NOTES_v53.58.md</code>.</p>
-<h2>v53.57, 26 December 2026, 14:22:12 UTC</h2>
-<p>Edition v53.57 publishes the Lean 4.36 core formalization for Result 12 (<code>Result12.lean</code>, 770 lines, 16 standard-axiom checks, independent statement check PASS WITH NOTES) under <code>proofs/lean/core-results/</code>. Adds a distinct <strong>Lean 4 checked (core)</strong> badge and honest unformalized-bridge note on <a href="results/result-12-more-frequent-trading-less-right.html">Result 12</a> (confirming all three MathML formulas flagged in the plain-text source extraction audit were already correct in the live HTML), and updates <a href="our-results.html">Results</a> (9 of 23 core theorems Lean-checked: <code>Lean checked in full: 1</code> for Result 4, <code>Lean core checked: 8</code> for Results 1, 2, 3, 6, 7, 9, 12, and 14, <code>Ledger verified: 7</code>, <code>Paper proof: 6</code>, <code>Refuted on data: 1</code>). Also publishes two pre-registered, strictly out-of-sample public-data empirical tests on <a href="empirical.html#prereg-2026">Empirical Diagnostics</a> (with summaries on <a href="test-it.html">Empirical tests</a> and <code>EMPIRICAL_TESTS.md</code>; frozen <code>PRE_REG.md</code> SHA-256 <code>2d742ac70186a32da4c312ac6ab585be5f05a85b9e3fe2d2b65652851bc72daa</code>): Test 1 on 20 crypto spot pairs across Binance-Coinbase (4,320h) and Coinbase-Kraken (719h), and Test 2 on 5,005 resolved binary prediction markets (2,385 Kalshi, 2,620 Polymarket). Records the release in <code>releases/RELEASE_NOTES_v53.57.md</code>.</p>
-<h2>v53.56, 26 December 2026, 14:18:36 UTC</h2>
-<p>Edition v53.56 publishes the Lean 4.36 core formalization for Result 7 (<code>Result7.lean</code>, 952 lines, 25 standard-axiom checks, independent statement check PASS WITH NOTES) under <code>proofs/lean/core-results/</code>. Adds a distinct <strong>Lean 4 checked (core)</strong> badge and honest unformalized-bridge note on <a href="results/result-7-cost-and-risk-set-error.html">Result 7</a>, and updates <a href="our-results.html">Results</a> (8 of 23 core theorems Lean-checked: <code>Lean checked in full: 1</code> for Result 4, <code>Lean core checked: 7</code> for Results 1, 2, 3, 6, 7, 9, and 14, <code>Ledger verified: 8</code>, <code>Paper proof: 6</code>, <code>Refuted on data: 1</code>). Also adds verified disagreement #5 (Ciamac C. Moallemi, Dan Robinson, and Brian Zhu, 2026, <em>Uniform-Loss Automated Market Making for Prediction Markets</em>, <code>arXiv:2607.17428v2</code> / AFT 2026, Theorem 10 and Proof B.6) to <code>DISAGREEMENTS.md</code> and <a href="disagreements.html">Disagreements</a>, with its Lean 4.36 counterexample file at <code>proofs/disagreements/moallemi-robinson-zhu-2026-uniform-loss/Main_thm10.lean</code>, and records the release in <code>releases/RELEASE_NOTES_v53.56.md</code>.</p>
-<h2>v53.55, 26 December 2026, 14:16:25 UTC</h2>
-<p>Edition v53.55 publishes Lean 4.36 core formalizations for three more main monograph theorems under <code>proofs/lean/core-results/</code>: Result 2 (<code>Result2.lean</code>, 1,394 lines, 20 standard-axiom checks, PASS WITH NOTES), Result 6 (<code>Result6.lean</code>, 891 lines, 35 standard-axiom checks, PASS), and Result 9 (<code>Result9.lean</code>, 588 lines, 28 standard-axiom checks, PASS WITH NOTES). Adds distinct <strong>Lean 4 checked (core)</strong> badges and honest unformalized-bridge notes on <a href="results/result-2-hard-to-beat-still-wrong.html">Result 2</a>, <a href="results/result-6-gap-too-slow-to-correct.html">Result 6</a>, and <a href="results/result-9-when-correctors-pay.html">Result 9</a>, and updates <a href="our-results.html">Results</a> (7 of 23 core theorems Lean-checked: <code>Lean checked in full: 1</code> for Result 4, <code>Lean core checked: 6</code> for Results 1, 2, 3, 6, 9, and 14, <code>Ledger verified: 9</code>, <code>Paper proof: 6</code>, <code>Refuted on data: 1</code>). Also adds verified disagreement #4 (Franz Ostrizek and Elia Sartori, July 2026, <em>The Noise is in the Mind: Existence of Trading Equilibria with Transparent Prices</em>, Theorem 1) to <code>DISAGREEMENTS.md</code> and <a href="disagreements.html">Disagreements</a>, with its Lean 4.36 counterexample file at <code>proofs/disagreements/ostrizek-2026-existence-transparent-prices/Main.lean</code>, and records the release in <code>releases/RELEASE_NOTES_v53.55.md</code>.</p>
-<h2>v53.54, 26 December 2026, 14:14:25 UTC</h2>
-<p>Edition v53.54 publishes Lean 4.36 core formalizations for three main monograph theorems under <code>proofs/lean/core-results/</code>: Result 1 (<code>Result1.lean</code>, 1,201 lines, 35 standard-axiom checks, PASS WITH NOTES), Result 3 (<code>Result3.lean</code>, 1,036 lines, 21 standard-axiom checks, PASS WITH NOTES), and Result 14 (<code>Result14.lean</code>, 970 lines, 29 standard-axiom checks, PASS WITH NOTES). Adds distinct <strong>Lean 4 checked (core)</strong> badges and honest unformalized-bridge notes on <a href="results/result-1-error-settles-at-twice-cost.html">Result 1</a>, <a href="results/result-3-better-correction-worst-price.html">Result 3</a>, and <a href="results/result-14-more-correction-keeps-price-wrong.html">Result 14</a>, updates <a href="our-results.html">Results</a> (keeping <code>Lean checked in full: 1</code> for Result 4 separate from <code>Lean core checked: 3</code> for Results 1, 3, and 14), and records the release in <code>releases/RELEASE_NOTES_v53.54.md</code>.</p>
-<h2>v53.53, 26 December 2026, 13:55:20 UTC</h2>
-<p>Edition v53.53 updates <a href="swarm.html">Swarm</a> to emphasize that only the control plane (Top Lead, Conversation, and Heartbeat) is pinned to one coordinator machine, while worker swarms can span multiple dynamic or community-lent machines and heavy Lean-scale runs are CPU- and RAM-bound.</p>
-<h2>v53.52, 26 December 2026, 13:53:27 UTC</h2>
-<p>Edition v53.52 replaces all 23 standalone theorem pages under <code>docs/results/</code> with full-proof versions across all four themes (839 inline MathML formulas and 25 inline SVG diagrams), moves the Result 1 and Result 3 inline SVG diagrams from the standalone top row on <a href="our-results.html">Results</a> directly inside the Result 1 and Result 3 cards (mirrored in <code>verification/build_result_subpages.py</code> and styled cleanly in <code>docs/style.css</code>), and crops Figure 2 on <a href="swarm.html">Swarm</a> to show only the specialized teams layer without duplicating the upper control plane already shown in Figure 1.</p>
-<h2>v53.51, 26 December 2026, 13:43:49 UTC</h2>
-<p>Edition v53.51 adds the primary operating-architecture diagram (Figure 1) and a concise prose overview right after the opening lead of <a href="swarm.html">Swarm</a>, showing the control plane (Conversation, Top Lead Orchestrator, the non-agent For you human-attention inbox, and Heartbeat watcher), four logical research leads, and parallel worker swarms beneath them. All existing v53.50 prose and the three previous inline SVG diagrams are preserved intact and renumbered as Figures 2, 3, and 4.</p>
-<h2>v53.50, 26 December 2026, 13:42:10 UTC</h2>
-<p>Edition v53.50 rewrites <a href="swarm.html">Swarm</a> into a cohesive engineering essay and practical blueprint (<em>How to build an autonomous research swarm like this</em>), consolidating 21 fragmented headings and 81 bullet items into six substantial prose sections plus an opening lead, removing the top Contents box, and preserving all three inline SVG architecture diagrams, real published metrics, model names, Chapter 9 timeline, and operational incident logs verbatim.</p>
-<h2>v53.49, 26 December 2026, 13:37:47 UTC</h2>
-<p>Edition v53.49 upgrades <a href="swarm.html">Swarm</a> with three inline SVG architecture diagrams and deeper technical documentation of the orchestration and verification platform, and expands <a href="test-it.html">Empirical tests</a> (<code>EMPIRICAL_TESTS.md</code>) into a full Call for Empirical Research covering nine market and dataset families.</p>
-<h2>v53.48, 26 December 2026, 13:35:19 UTC</h2>
-<p>Edition v53.48 rebuilds <a href="open-questions.html">Open questions</a> and publishes its repository companion <code>OPEN_QUESTIONS.md</code> as a structured, AI-ready master list of 105 verified open problems and goals across four tiers (8 grand goals, 54 major unsolved problems, partial proofs, and Lean walls, 30 checked-pool literature problems, and 13 empirical, verification, and formalization tasks) with live client-side search and tier filtering. Streamlines <a href="take-part.html">Take part</a> (and <code>CONTRIBUTING.md</code>) to focus on how to participate, verify results, submit contributions, get credited, and offer computing time, consolidating all former ready tasks into <a href="open-questions.html">Open questions</a>.</p>
-<h2>v53.47, 26 December 2026, 13:30:59 UTC</h2>
-<p>Edition v53.47 replaces all 23 standalone theorem subpages under <code>docs/results/</code> with enriched deep-dive versions across all four themes, publishes <a href="funding.html">Funding and Competing Interests</a> (linked from <a href="about.html">About</a>, <code>README.md</code>, and site footers), and unifies the top navigation bar across all HTML pages under <code>docs/</code> so visitors can reach <a href="disagreements.html">Disagreements</a>, <a href="test-it.html">Empirical tests</a>, and <a href="funding.html">Funding</a> from every page.</p>
-<h2>v53.46, 26 December 2026, 13:25:14 UTC</h2>
-<p>Edition v53.46 publishes <a href="test-it.html">Call for Empirical Tests</a> (and its repository companion <code>EMPIRICAL_TESTS.md</code>), inviting researchers with access to market data to test and try to refute the nine prepared prediction suites and the open frozen pre-search forecasts under <code>verification/predictions/</code>, stating honestly which predictions have already failed (including <code>closing-speed</code>, ledger <code>V-00044</code>). Adds concise links from the overview pages, <code>docs/our-results.html</code>, and <code>docs/take-part.html</code>, and refines the opening sentence of <a href="our-results.html">Results</a> to refer to the 23 main results proved in this project so far.</p>
-<h2>v53.45, 26 December 2026, 13:14:29 UTC</h2>
-<p>Edition v53.45 redesigns the <a href="our-results.html">Results</a> page into a scannable, visual overview grouped into four themes with a verification status bar, two inline SVG diagrams (Result 1: <em>V</em> = 2<em>k</em>; Result 3: abrupt breakdown jump from <em>V</em><sub>L</sub> to <em>V</em><sub>0</sub>), and collapsible background sections, and moves each of the 23 theorems onto its own standalone subpage under <code>docs/results/</code> with all MathML formulas, proof references, ledger records, and caveats preserved verbatim. Legacy anchor links on <code>docs/our-results.html</code> redirect automatically to the matching subpage.</p>
-<h2>v53.44, 26 December 2026, 13:01:26 UTC</h2>
-<p>Edition v53.44 adds Dindo and Massari (2020, problem 195), connects 182 of 184 solved-problem subpages to monograph chapters, tightens the <em>Open problems solved</em> summary wording (no em dashes), and fixes desktop column widths on the index table.</p>
-<h2>v53.43, 26 December 2026, 12:39:43 UTC</h2>
-<p>Edition v53.43 adds eight new Lean-checked solved problems (187 to 194, including one partial result), incorporates the verified v53.42 entries (184 to 186), introduces standalone per-problem subpages under <code>docs/solved/</code>, adds the neutral <a href="disagreements.html">Disagreements with published statements</a> page, and separates the full solved-problems list from <a href="our-results.html">Results</a>.</p>
+    <h1>Releases</h1>
+    <p class="lead">A plain-English research changelog of what changed scientifically in each edition: machine-checked proofs, disagreements with published papers, open problems solved, and empirical tests.</p>
+
+    <section class="changelog-summary" aria-label="Current project status">
+      <p class="changelog-summary-title">Where the project stands (Edition v53.64)</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-value">23 / 23</div>
+          <div class="stat-label">Main results with Lean-checked math (1 full, 21 core, 1 core-checked but refuted on data)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">182 + 2</div>
+          <div class="stat-label">Published open problems solved (144 full, 38 partial; 2 answered earlier by others)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Published disagreements with Lean-checked counterexamples</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2 waves</div>
+          <div class="stat-label">Pre-registered public-data empirical tests (5-for-5 refutation of fixed-amount closing)</div>
+        </div>
+      </div>
+      <p class="changelog-summary-note">Technical records (file counts, line counts, and SHA-256 digests) are kept in each edition's <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/releases">release notes on GitHub</a>. No independent human referee has examined the results so far.</p>
+    </section>
+
+    <section class="release-list" aria-label="Recent editions">
+      <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
+           Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
+           Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-64">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.64</h2>
+          <span class="release-time">26 December 2026, 14:50:08 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Rewrote this release history into a plain-English research changelog so readers can see at a glance what was proved in Lean, which published claims were challenged, which open problems were solved, and what empirical tests found in each edition. Raw file counts, line counts, and checksums now live in the linked GitHub release notes, while every earlier edition and UTC timestamp remains intact.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.64.md">Release notes</a><span>&middot;</span><a href="our-results.html">Results</a></p>
+    </article>
+    <article class="release-entry" id="v53-63">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.63</h2>
+          <span class="release-time">26 December 2026, 14:47:41 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-empirical">Empirical test</span>
+        </div>
+      </div>
+      <p class="release-body">Published Wave 2 of our pre-registered public-data empirical tests: Binance perpetual-to-spot funding pass-through (Test 3A), daily FRED macro and credit regimes (Test 3B), and 5-minute Binance-Coinbase spot gaps (Test 4), backed by a 10,000-panel Monte Carlo power suite and moving-block bootstrap stress tests. Confirmed predictions include funding pass-through, wider stress-regime credit spreads, and the fact that apparent spot-gap profits disappear with a one-bar lag. Across five independent datasets, fixed-amount closing is now refuted five times out of five in favor of proportional closing.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.63.md">Release notes</a><span>&middot;</span><a href="empirical.html#prereg-2026-wave2">Empirical diagnostics</a><span>&middot;</span><a href="test-it.html">Empirical tests</a></p>
+    </article>
+    <article class="release-entry" id="v53-62">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.62</h2>
+          <span class="release-time">26 December 2026, 14:45:57 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-disagree">Disagreement found</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published three new disagreements with Lean-checked counterexamples: Yan, Yang, Zhang, and Zhou (2025, <em>Kyle Meets Friedman</em>, Proposition 6), Lauzier, Lin, and Wang (2025/2026, <em>Risk sharing, measuring variability, and distortion riskmetrics</em>, Theorems 4(ii) and 3), and Kadan and Manela (2026, <em>The Value of Information: A Puzzle</em>, eqs. 23 and 24). This brings the public disagreements register to eight entries, covering all five ready wave-217 audit items while leaving all 23 main results unchanged.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.62.md">Release notes</a><span>&middot;</span><a href="disagreements.html">Disagreements</a></p>
+    </article>
+    <article class="release-entry" id="v53-61">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.61</h2>
+          <span class="release-time">26 December 2026, 14:34:08 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Completed Lean 4.36 coverage of all 23 main results by adding core formalizations for Results 19 through 23: minimum wait for proof, two harmless causes combining to keep a price wrong, smaller mistakes lasting longer, the cheapest way to pay correctors, and orders moving a price when nobody knows. Every core-Lean page notes which continuous-time or stochastic steps remain outside Lean. Result 8 remains flagged as refuted on data even though its mathematical core is machine-checked.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.61.md">Release notes</a><span>&middot;</span><a href="our-results.html">Results</a><span>&middot;</span><a href="results/result-19-proof-has-least-wait.html">Result 19</a><span>&middot;</span><a href="results/result-23-orders-move-price-nobody-knows.html">Result 23</a></p>
+    </article>
+    <article class="release-entry" id="v53-60">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.60</h2>
+          <span class="release-time">26 December 2026, 14:30:27 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published Lean 4.36 core formalizations for Results 5, 10, 13, 17, and 18 (why returns alone cannot certify a price, the ceiling on knowledge earnings, when a wrong price stands still, recurring mistakes without new causes, and why no bet pays on a fast-growing error). This brought Lean-checked coverage to 18 of the 23 main results, with unformalized bridges documented on each theorem page.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.60.md">Release notes</a><span>&middot;</span><a href="our-results.html">Results</a><span>&middot;</span><a href="results/result-5-returns-alone-cannot-certify.html">Result 5</a><span>&middot;</span><a href="results/result-10-ceiling-on-knowledge-earnings.html">Result 10</a></p>
+    </article>
+    <article class="release-entry" id="v53-59">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.59</h2>
+          <span class="release-time">26 December 2026, 14:25:34 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published Lean 4.36 core formalizations for Results 15 and 16 (how correctors live on wrong prices, and how an error can end simply because traders expect it to end), finishing the first formalization batch and reaching 13 of 23 main results with Lean-checked math. Audit checks also confirmed that a formula flagged in plain-text extraction on Result 16 was already correct in the live page.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.59.md">Release notes</a><span>&middot;</span><a href="results/result-15-correctors-live-on-wrong-prices.html">Result 15</a><span>&middot;</span><a href="results/result-16-error-ends-when-expected.html">Result 16</a></p>
+    </article>
+    <article class="release-entry" id="v53-58">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.58</h2>
+          <span class="release-time">26 December 2026, 14:23:53 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published Lean 4.36 core formalizations for Results 8 and 11 (more money leading to slower halving, and why nearly free trading still allows price jumps), reaching 11 of 23 main results with Lean-checked math. Result 8 keeps its prominent refuted-on-data status because its empirical closing-speed prediction failed both closed-end fund evidence and our hourly crypto spot test.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.58.md">Release notes</a><span>&middot;</span><a href="results/result-8-more-money-slower-halving.html">Result 8</a><span>&middot;</span><a href="results/result-11-nearly-free-trading-jumps.html">Result 11</a></p>
+    </article>
+    <article class="release-entry" id="v53-57">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.57</h2>
+          <span class="release-time">26 December 2026, 14:22:12 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-empirical">Empirical test</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published Wave 1 of our pre-registered public-data empirical tests: hourly cross-exchange crypto spot gaps (20 pairs across Binance, Coinbase, and Kraken) and 5,005 resolved binary prediction markets (Kalshi and Polymarket). Crypto data refuted fixed-amount closing (proportional closing fit instead) and showed that same-bar arbitrage profits vanish with a one-hour lag, while prediction markets gave mixed results on strict calibration clauses. Also added the Lean 4.36 core formalization for Result 12 (more frequent trading can leave a price less right).</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.57.md">Release notes</a><span>&middot;</span><a href="empirical.html#prereg-2026">Empirical diagnostics</a><span>&middot;</span><a href="results/result-12-more-frequent-trading-less-right.html">Result 12</a></p>
+    </article>
+    <article class="release-entry" id="v53-56">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.56</h2>
+          <span class="release-time">26 December 2026, 14:18:36 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-disagree">Disagreement found</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published disagreement #5 with a Lean-checked counterexample: Moallemi, Robinson, and Zhu (2026, <em>Uniform-Loss Automated Market Making for Prediction Markets</em>, Theorem 10 and Proof B.6). Also added the Lean 4.36 core formalization for Result 7 (cost and risk, rather than mistake size, can set the error), bringing Lean coverage to 8 of 23 main results.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.56.md">Release notes</a><span>&middot;</span><a href="disagreements.html">Disagreements</a><span>&middot;</span><a href="results/result-7-cost-and-risk-set-error.html">Result 7</a></p>
+    </article>
+    <article class="release-entry" id="v53-55">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.55</h2>
+          <span class="release-time">26 December 2026, 14:16:25 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-disagree">Disagreement found</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Published disagreement #4 with a Lean-checked counterexample: Ostrizek and Sartori (July 2026, <em>The Noise is in the Mind: Existence of Trading Equilibria with Transparent Prices</em>, Theorem 1). Also added Lean 4.36 core formalizations for Results 2, 6, and 9 (hard-to-beat yet wrong prices, gaps too slow to correct, and why timing of corrector pay matters), reaching 7 of 23 main results.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.55.md">Release notes</a><span>&middot;</span><a href="disagreements.html">Disagreements</a><span>&middot;</span><a href="results/result-2-hard-to-beat-still-wrong.html">Result 2</a><span>&middot;</span><a href="results/result-6-gap-too-slow-to-correct.html">Result 6</a></p>
+    </article>
+    <article class="release-entry" id="v53-54">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.54</h2>
+          <span class="release-time">26 December 2026, 14:14:25 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Started systematic Lean 4.36 core formalization of the main monograph theorems by publishing Results 1, 3, and 14 (mean-square error settling at twice correction cost, abrupt breakdown to the worst price, and more correction keeping a price wrong). Introduced distinct badges separating core-Lean proofs from Result 4's full Lean proof and explicitly listing unformalized bridges.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.54.md">Release notes</a><span>&middot;</span><a href="results/result-1-error-settles-at-twice-cost.html">Result 1</a><span>&middot;</span><a href="results/result-3-better-correction-worst-price.html">Result 3</a><span>&middot;</span><a href="results/result-14-more-correction-keeps-price-wrong.html">Result 14</a></p>
+    </article>
+    <article class="release-entry" id="v53-53">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.53</h2>
+          <span class="release-time">26 December 2026, 13:55:20 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Clarified on the Swarm architecture page that only the coordination layer runs on one host machine, while research and Lean verification workers can spread across multiple connected or community-lent machines limited mainly by CPU and memory.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.53.md">Release notes</a><span>&middot;</span><a href="swarm.html">Swarm</a></p>
+    </article>
+    <article class="release-entry" id="v53-52">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.52</h2>
+          <span class="release-time">26 December 2026, 13:53:27 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Upgraded all 23 standalone theorem pages with full proofs, formatted formulas, and inline diagrams so readers can inspect each argument directly on the site. Placed the key Result 1 and Result 3 diagrams inside their overview cards on the Results page and tightened the Swarm team diagram.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.52.md">Release notes</a><span>&middot;</span><a href="our-results.html">Results</a><span>&middot;</span><a href="swarm.html">Swarm</a></p>
+    </article>
+    <article class="release-entry" id="v53-51">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.51</h2>
+          <span class="release-time">26 December 2026, 13:43:49 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Added a top-level architecture diagram and brief overview to the Swarm page showing how the coordinator, human-attention inbox, watcher, research leads, and parallel worker teams fit together, keeping all earlier diagrams and prose intact.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.51.md">Release notes</a><span>&middot;</span><a href="swarm.html">Swarm</a></p>
+    </article>
+    <article class="release-entry" id="v53-50">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.50</h2>
+          <span class="release-time">26 December 2026, 13:42:10 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Rewrote the Swarm page into a readable engineering essay explaining how the autonomous research swarm is built and run, consolidating fragmented notes into six clear sections while keeping all real metrics, diagrams, and incident logs.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.50.md">Release notes</a><span>&middot;</span><a href="swarm.html">Swarm</a></p>
+    </article>
+    <article class="release-entry" id="v53-49">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.49</h2>
+          <span class="release-time">26 December 2026, 13:37:47 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-empirical">Empirical test</span>
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Expanded the Call for Empirical Tests into a guide covering nine market and dataset families so outside researchers have concrete ways to try to refute the theory. Added technical architecture diagrams to the Swarm documentation.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.49.md">Release notes</a><span>&middot;</span><a href="test-it.html">Empirical tests</a><span>&middot;</span><a href="swarm.html">Swarm</a></p>
+    </article>
+    <article class="release-entry" id="v53-48">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.48</h2>
+          <span class="release-time">26 December 2026, 13:35:19 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Rebuilt the Open Questions page into a searchable master list of 105 verified open problems, partial proofs, and empirical or formalization tasks organized across four priority tiers. Streamlined the Take Part page to focus on how researchers and compute donors can contribute.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.48.md">Release notes</a><span>&middot;</span><a href="open-questions.html">Open questions</a><span>&middot;</span><a href="take-part.html">Take part</a></p>
+    </article>
+    <article class="release-entry" id="v53-47">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.47</h2>
+          <span class="release-time">26 December 2026, 13:30:59 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Published the Funding and Competing Interests page, enriched all 23 standalone theorem subpages with deeper context, and unified the top navigation bar across the site so Disagreements, Empirical tests, and Funding are reachable from every page.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.47.md">Release notes</a><span>&middot;</span><a href="funding.html">Funding</a><span>&middot;</span><a href="our-results.html">Results</a></p>
+    </article>
+    <article class="release-entry" id="v53-46">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.46</h2>
+          <span class="release-time">26 December 2026, 13:25:14 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-empirical">Empirical test</span>
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Launched the Call for Empirical Tests inviting researchers with market data to test and try to refute the theory's prepared predictions, openly stating which predictions had already failed (including closing speed). Linked it from the overview, Results, and Take Part pages.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.46.md">Release notes</a><span>&middot;</span><a href="test-it.html">Empirical tests</a></p>
+    </article>
+    <article class="release-entry" id="v53-45">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.45</h2>
+          <span class="release-time">26 December 2026, 13:14:29 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Redesigned the Results page into a scannable overview grouped into four themes with a verification status bar and key diagrams. Gave each of the 23 main results its own standalone subpage preserving full formulas, proof links, verification records, and caveats.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.45.md">Release notes</a><span>&middot;</span><a href="our-results.html">Results</a></p>
+    </article>
+    <article class="release-entry" id="v53-44">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.44</h2>
+          <span class="release-time">26 December 2026, 13:01:26 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+          <span class="rtag rtag-docs">Site & docs</span>
+        </div>
+      </div>
+      <p class="release-body">Added one more solved open problem (Dindo and Massari, 2020, problem 195) and linked 182 of 184 solved-problem subpages directly to their corresponding monograph chapters. Tightened the Open problems solved summary and fixed table column spacing.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.44.md">Release notes</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
+    </article>
+    <article class="release-entry" id="v53-43">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.43</h2>
+          <span class="release-time">26 December 2026, 12:39:43 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+          <span class="rtag rtag-disagree">Disagreement found</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Added eight new Lean-checked solved open problems (187 to 194, including one partial result) and incorporated the three v53.42 entries (184 to 186), giving each problem its own subpage. Launched the Disagreements with published statements page with the first three Lean-checked counterexamples and separated the full solved-problems list from the main Results page.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.43.md">Release notes</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a><span>&middot;</span><a href="disagreements.html">Disagreements</a></p>
+    </article>
+    </section>
+
+    <h2>Earlier editions (v41.0 to v53.42)</h2>
+    <p class="archive-intro">The full archive below is preserved verbatim with original edition dates and timestamps.</p>
+    <div class="archive-list">
 <h2>v53.42, 26 December 2026 (incorporated in v53.43)</h2>
 <p>Edition v53.42 settles three more questions that other researchers left open in print. It also gives a fuller answer to one that is already in the collection. Lean has checked the statement of each answer.</p>
 <ul>
@@ -1468,10 +1756,12 @@
 </ul>
 <h2>Earlier editions</h2>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/CHANGELOG.md"><code>CHANGELOG.md</code></a> has the full history.</p>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.42, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.64, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <a href="funding.html">Funding and competing interests</a>.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

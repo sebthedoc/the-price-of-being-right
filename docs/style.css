@@ -1049,3 +1049,152 @@ details.chapter > summary h2 {
 .results-links {
   margin-top: 1.8rem;
 }
+
+/* v53.64: Research changelog layout and subtle category tags */
+.changelog-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  margin: 1.25rem 0 1.8rem;
+}
+
+.changelog-summary-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.changelog-summary .stat-row {
+  margin: 0 0 0.85rem;
+}
+
+.changelog-summary .stat {
+  background: var(--bg);
+}
+
+.changelog-summary-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.release-list {
+  margin: 1rem 0 2.2rem;
+}
+
+.release-entry {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.release-entry:first-of-type {
+  border-top: 1px solid var(--border);
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.release-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.release-entry h2 {
+  font-size: 1.22rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.release-time {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.rtag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.rtag-lean {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.rtag-disagree {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+
+.rtag-empirical {
+  background: var(--warn-bg);
+  color: var(--ink);
+  border: 1px solid var(--warn-border);
+}
+
+.rtag-open {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rtag-docs {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.release-body {
+  margin: 0 0 0.5rem;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.release-links {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.release-links a {
+  font-weight: 500;
+}
+
+.release-links span {
+  margin: 0 0.45rem;
+  color: var(--border);
+}
+
+.archive-intro {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-bottom: 1.25rem;
+}
+
+.archive-list h2 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
