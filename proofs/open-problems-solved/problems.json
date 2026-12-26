@@ -3102,5 +3102,28 @@
   "edition": "v53.66",
   "part": true,
   "main": "Q1Complete.lean"
+ },
+ {
+  "name": "lukkarinen-pakkanen-2016-no-short-arbitrage",
+  "title": "No-short, no-borrowing finite-variation arbitrage: zero quadratic variation and finite p-variation (p > 1) do not suffice",
+  "question": "When S is a general positive, continuous process (not necessarily a semimartingale), under which conditions on S is arbitrage without borrowing or short selling excluded in the context of strategies of finite variation?",
+  "source": "Lukkarinen and Pakkanen",
+  "place": "Mathematics and Financial Economics 11(3), 263-274 (2017); arXiv:1604.07690v2, Section 2, Open Question 2.14, p. 7",
+  "answer": "Part only (partial negative answer). Zero quadratic variation and finite p-variation for every p > 1 do not suffice to exclude finite-variation arbitrage without borrowing or short selling. On [0, 1], an explicit deterministic, continuous, strictly positive price process S (S >= 1) admits a non-negative, non-borrowing strategy of exact total variation 2 whose proper Riemann-Stieltjes wealth integral starts at V(0) = 0 and ends at V(1) = 1. A full characterization for general non-deterministic processes remains open.",
+  "theorems": [
+   "LukkarinenPakkanen2016.S_continuousOn",
+   "LukkarinenPakkanen2016.S_ge_one_on_Icc",
+   "LukkarinenPakkanen2016.phi_nonneg",
+   "LukkarinenPakkanen2016.psi_nonneg_on_Icc",
+   "LukkarinenPakkanen2016.eVariationOn_phi_Icc",
+   "LukkarinenPakkanen2016.hasRiemannStieltjesIntegral_V",
+   "LukkarinenPakkanen2016.rs_integral_at_zero",
+   "LukkarinenPakkanen2016.rs_integral_at_one",
+   "LukkarinenPakkanen2016.summable_osc_sq",
+   "LukkarinenPakkanen2016.summable_osc_rpow"
+  ],
+  "edition": "v53.69",
+  "part": true,
+  "main": "Main.lean"
  }
 ]

@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 15:01:00 UTC | Edition v53.67**
+**Generated: 26 December 2026, 15:40:38 UTC | Edition v53.69**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.67: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.69: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -201,10 +201,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-16. Lukkarinen and Pakkanen (2016): no-short arbitrage for non-semimartingales
 
-- **Status:** Partial / Wall | **Chapter:** Ch. 3
-- **Source:** J. Lukkarinen and M. S. Pakkanen, Arbitrage without borrowing or short selling?, arXiv:1604.07690v2, Open Question 2.14, p. 7.
-- **Already done:** Pathwise finite-variation theorem and bounded-turnover result established.
-- **Still open:** General positive continuous non-semimartingale case with unbounded turnover remains open.
+- **Status:** Part solved (Lean 4.36); full characterization open | **Chapter:** Ch. 3
+- **Source:** J. Lukkarinen and M. S. Pakkanen, Arbitrage without borrowing or short selling?, *Mathematics and Financial Economics* 11(3), 263-274 (2017), arXiv:1604.07690v2, Open Question 2.14, p. 7.
+- **Already done:** Partial negative result verified in Lean 4.36 (`proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean`, 129/129 standard axioms, zero `sorry` or `native_decide`; published as [Problem 197 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html)): an explicit continuous positive deterministic process on [0, 1] refutes zero quadratic variation and finite p-variation (p > 1) as sufficient conditions excluding finite-variation arbitrage without borrowing or short selling.
+- **Still open:** Full characterization for general positive continuous non-deterministic, non-anticipating processes remains open.
 
 ### T2-17. Lambert, Ostrovsky, and Panov (2018): multiperiod linear equilibrium (general)
 

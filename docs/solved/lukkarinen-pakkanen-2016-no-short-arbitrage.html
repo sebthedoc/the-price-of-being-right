@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.69. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 197: No-short, no-borrowing finite-variation arbitrage: zero quadratic variation and finite p-variation (p &gt; 1) do not suffice | The Price of Being Right</title>
+  <meta name="description" content="Part only (partial negative answer). An explicit continuous, strictly positive deterministic price process on [0, 1] refutes zero quadratic variation and finite p-variation (p &gt; 1) as sufficient conditions excluding finite-variation arbitrage without borrowing or short selling. A full characterization remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
+}
+.filter-bar input[type="search"] {
+  flex: 1 1 240px;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17202e);
+  font-size: 0.95rem;
+}
+.filter-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17202e);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent, #1d4e89);
+  border-color: var(--accent, #1d4e89);
+  color: #ffffff;
+}
+.filter-count { font-size: 0.88rem; color: var(--muted, #526071); margin-left: auto; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.callout-neutral {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--muted, #526071);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+.chapter-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent, #1d4e89);
+  white-space: nowrap;
+}
+.table-wrap { overflow-x: auto; width: 100%; }
+table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+table.stack th, table.stack td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border, #dfe4ea);
+  vertical-align: top;
+}
+table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
+table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#solved-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#solved-table th, #solved-table td {
+  padding: 0.42rem 0.48rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#solved-table th.col-problem, #solved-table td.col-problem { width: 34%; }
+#solved-table th.col-authors, #solved-table td.col-authors { width: 14%; }
+#solved-table th.col-answer, #solved-table td.col-answer { width: 29%; }
+#solved-table th.col-chapter, #solved-table td.col-chapter { width: 8%; white-space: nowrap; }
+#solved-table th.col-status, #solved-table td.col-status { width: 8%; white-space: nowrap; text-align: center; }
+#solved-table th.col-lean, #solved-table td.col-lean { width: 7%; white-space: nowrap; text-align: right; }
+#solved-table thead th.col-authors { white-space: nowrap; }
+#solved-table td.col-lean a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+@media (max-width: 820px) {
+  #solved-table { table-layout: auto; }
+  #solved-table th, #solved-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #solved-table thead { display: none; }
+  #solved-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.5rem 0;
+  }
+  #solved-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #solved-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #solved-table tbody td.col-problem::before { content: none; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 197</p>
+<h1>Problem 197: No-short, no-borrowing finite-variation arbitrage: zero quadratic variation and finite p-variation (p &gt; 1) do not suffice</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Lukkarinen and Pakkanen, 2016</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/seeing-wrong.html">Chapter 3: Seeing a wrong price</a>.</strong> Addresses which pathwise regularity conditions on a positive, continuous non-semimartingale price process rule out arbitrage by finite-variation strategies that neither borrow nor short sell.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Jani Lukkarinen and Mikko S. Pakkanen, <em>Arbitrage without borrowing or short selling?</em>, <em>Mathematics and Financial Economics</em> 11(3), 263-274 (2017), <code>arXiv:1604.07690v2</code> (2 Oct 2016), Section 2, Open Question 2.14 (PDF page 7):</p>
+<blockquote class="exact-quote">"When <span class="math-inline">S</span> is a general positive, continuous process (not necessarily a semimartingale), under which conditions on <span class="math-inline">S</span> is arbitrage without borrowing or short selling excluded in the context of strategies of finite variation?"</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (partial negative answer, not a full characterization).</strong> Neither zero quadratic variation (<span class="math-inline">[S]<sub>t</sub> &equiv; 0</span>) nor finite <span class="math-inline">p</span>-variation for every <span class="math-inline">p &gt; 1</span> suffices to exclude finite-variation arbitrage without borrowing or short selling. On <span class="math-inline">[0, 1]</span>, an explicit deterministic, continuous, strictly positive price process <span class="math-inline">S</span> (with <span class="math-inline">S(t) &ge; 1</span> everywhere) admits a non-negative, non-borrowing trading strategy <span class="math-inline">&phi;</span> of exact total variation <span class="math-inline">TV<sub>[0,1]</sub>(&phi;) = 2</span> whose proper Riemann-Stieltjes wealth integral satisfies <span class="math-inline">V(0) = 0</span> and <span class="math-inline">V(1) = 1</span>. This refutes zero quadratic variation and finite <span class="math-inline">p</span>-variation (<span class="math-inline">p &gt; 1</span>) as sufficient conditions, but does <strong>not</strong> give a full characterization for general non-deterministic processes.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>For continuous semimartingales, Lukkarinen and Pakkanen showed that zero quadratic variation excludes arbitrage without borrowing or short selling. Outside the semimartingale class, that boundary breaks: a continuous positive price path can have zero quadratic variation and finite <span class="math-inline">p</span>-variation for every <span class="math-inline">p &gt; 1</span> and still allow an arbitrageur with zero initial wealth, no borrowing, no short selling, and bounded turnover to turn 0 into 1. By contrast, finite total variation (<span class="math-inline">p = 1</span>) does exclude such arbitrage (via a short Gronwall bound noted on paper).</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>On <span class="math-inline">[0, 1]</span>, set <span class="math-inline">t<sub>k</sub> = 1/(2k - 1)</span> and <span class="math-inline">s<sub>k</sub> = 1/(2k)</span> for <span class="math-inline">k &ge; 1</span>. Define the piecewise-linear price process <span class="math-inline">S : &#8477; &rarr; &#8477;</span> with <span class="math-inline">S(0) = 1</span>, <span class="math-inline">S(s<sub>k</sub>) = 1</span>, and <span class="math-inline">S(t<sub>k</sub>) = 1 + 2/k</span>. With <span class="math-inline">C<sub>k</sub> = 2/(k(k+1))</span> and <span class="math-inline">a<sub>k</sub> = C<sub>k+1</sub></span>, define <span class="math-inline">&phi;(t) = a<sub>k</sub></span> on <span class="math-inline">[s<sub>k</sub>, t<sub>k</sub>)</span> and <span class="math-inline">0</span> elsewhere, and cash <span class="math-inline">&psi;(t) = 0</span> on <span class="math-inline">[s<sub>k</sub>, t<sub>k</sub>)</span>, <span class="math-inline">C<sub>k+1</sub></span> on <span class="math-inline">[t<sub>k+1</sub>, s<sub>k</sub>)</span>, <span class="math-inline">0</span> at <span class="math-inline">0</span>, and <span class="math-inline">1</span> at <span class="math-inline">1</span>.</p>
+<div class="formula-block"><code>V(t) = φ(t) S(t) + ψ(t) = ∫₀ᵗ φ dS,   TV_{[0,1]}(φ) = 2,   V(0) = 0,   V(1) = 1</code></div>
+<p>Because <span class="math-inline">S</span> is deterministic, any strategy is trivially adapted. In Lean 4.36, <code>Main.lean</code> proves continuity (<code>S_continuousOn</code>), positivity (<code>S_ge_one_on_Icc</code>), no short selling (<code>phi_nonneg</code>), no borrowing (<code>psi_nonneg_on_Icc</code>), exact bounded variation (<code>eVariationOn_phi_Icc</code>), the proper tagged-partition Riemann-Stieltjes integral identity for every <span class="math-inline">t &isin; [0, 1]</span> (<code>hasRiemannStieltjesIntegral_V</code>), <span class="math-inline">V(0) = 0</span> (<code>rs_integral_at_zero</code>), <span class="math-inline">V(1) = 1</span> (<code>rs_integral_at_one</code>), and summability of the oscillation powers <span class="math-inline">(2/(k+1))<sup>p</sup></span> for every <span class="math-inline">p &gt; 1</span> (<code>summable_osc_sq</code>, <code>summable_osc_rpow</code>).</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<p><strong>This is a partial negative result, not a full solution to Open Question 2.14.</strong> It refutes zero quadratic variation and finite <span class="math-inline">p</span>-variation (<span class="math-inline">p &gt; 1</span>) as sufficient conditions, but it does not characterize which conditions exclude finite-variation arbitrage for general non-deterministic, non-anticipating continuous positive processes. In addition, <code>Main.lean</code> proves the summability of <span class="math-inline">(2/(k+1))<sup>2</sup></span> and <span class="math-inline">(2/(k+1))<sup>p</sup></span> (<span class="math-inline">p &gt; 1</span>) directly, but does not separately formalize the partition-level bound deducing zero quadratic variation and finite <span class="math-inline">p</span>-variation from those sums, nor the on-paper Gronwall sufficiency theorem for finite total variation.</p></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p>The standalone file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean">Main.lean</a> (1,951 lines, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings). Zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and zero custom axioms: all 129/129 declarations in <code>LukkarinenPakkanen2016</code> depend strictly on <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 of 1,951 lines)</summary><pre><code>import Mathlib.Data.Rat.Defs
+import Mathlib.Data.Rat.Lemmas
+import Mathlib.Basic.Real.Basic
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Topology.EMetricSpace.BoundedVariation
+import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic
+
+/-!
+  Main.lean
+  Lean 4.36 + Mathlib formalization of the full continuous-time `S : ℝ → ℝ`
+  telescoping counterexample (`r_k = 2 / k`) and the discrete multiplicative
+  no-borrowing / no-short-selling bound for Lukkarinen &amp; Pakkanen (2016),
+  Open Question 2.14.
+
+  Contents:
+  - Part 1: Exact rational telescoping identities (`ℚ`, `Finset.range N`).
+  - Part 2: Discrete multiplicative no-borrow / no-short bound.
+  - Part 3: Critical case (`r_k = 1 / k`) algebraic recurrence.
+  - Part 4: Full continuous-time counterexample on `[0, 1]` over `ℝ`:
+      * `tPt k = 1 / (2k - 1)`, `sPt k = 1 / (2k)` (`k ≥ 1`),
+      * `CR k = 2 / (k * (k + 1))`, `a k = CR (k + 1)`,
+      * piecewise-linear `S : ℝ → ℝ` with `S 0 = 1`, `S (sPt k) = 1`, `S (tPt k) = 1 + 2/k`,
+      * `phi : ℝ → ℝ` equal to `a k` on `[sPt k, tPt k)` and `0` elsewhere,
+      * `psi : ℝ → ℝ` equal to `0` on `[sPt k, tPt k)`, `CR (k + 1)` on `[tPt (k+1), sPt k)`,
+        `0` at `0`, `1` at `1`, with `V t = phi t * S t + psi t`,
+      * continuity `ContinuousOn S (Set.Icc 0 1)` (incl. right-continuity at `0`),
+      * strict positivity `∀ t ∈ Set.Icc 0 1, 1 ≤ S t`,
+      * admissibility `∀ t, 0 ≤ phi t` and `∀ t ∈ Set.Icc 0 1, 0 ≤ psi t`,
+      * exact total variation `HasSum (fun k =&gt; 2 * a (k + 1)) 2` and
+        `eVariationOn phi (Set.Icc 0 1) = 2`,
+      * `V 0 = 0`, `V 1 = 1`, `Tendsto (fun N =&gt; CR (N + 1)) atTop (nhds 0)`, and
+        `HasSum (fun k =&gt; a (k + 1) * (S (tPt (k + 1)) - S (sPt (k + 1)))) 1`,
+      * proper Riemann–Stieltjes integral via tagged partitions and integration by parts:
+        `∀ t ∈ Set.Icc 0 1, HasRiemannStieltjesIntegral phi S 0 t (V t)`,
+      * bonus: `Summable` for `(2 / (k + 1))^2` and `(2 / (k + 1))^p` (`p &gt; 1`).
+-/</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Lukkarinen and Pakkanen (2017, <em>Mathematics and Financial Economics</em> 11(3), 263-274, <code>arXiv:1604.07690v2</code>) showed that for continuous semimartingales, zero quadratic variation excludes arbitrage without borrowing or short selling, whereas positive quadratic variation allows it under perfect foresight (Theorem 2.7), and left the general non-semimartingale case as Open Question 2.14.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 across arXiv (including authors' later papers through 2026), OpenCitations v2 (0 citations with live control), OpenAlex (0 citations), Zenodo API, DataCite API (title, authors, <code>relatedIdentifiers</code>, 2025-2026 topic queries, and all 15 frequent depositors), SSRN, and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>An independent AI reader checked the upgraded continuous-time <code>Main.lean</code> against Open Question 2.14 (<code>STATEMENT_CHECK.md</code>, verdict: <code>YES</code>, confirming continuous-time <code>S : ℝ → ℝ</code>, <code>1 ≤ S t</code>, <code>0 ≤ phi</code>, <code>0 ≤ psi</code>, <code>eVariationOn phi (Icc 0 1) = 2</code>, <code>V 0 = 0</code>, <code>V 1 = 1</code>, proper Riemann-Stieltjes integral via summation by parts, zero errors/warnings, and 129/129 standard-axiom checks). No independent human referee has examined it.</p></section>
+<p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="demeyer-fournier-2017-risk-averse-cmmv-all-equilibria.html"><span>Previous</span>Problem 196: Risk-averse market with asymmetric information: CMMV dynamics for all equilibria (Q1)</a>
+<a href="problem-56-when-option-quotes-fail-only-the-last-condition.html"><span>Next</span>Problem 56: How bad is it when option quotes fail only the last condition?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.69, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

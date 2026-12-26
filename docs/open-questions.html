@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 15:01:00 UTC | Edition v53.67</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 15:40:38 UTC | Edition v53.69</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -496,16 +496,16 @@
   <p><strong>Already done:</strong> 54 Lean theorems pass across 5 files covering sub-cases.</p>
   <p><strong>Still open:</strong> General Remark 3.17 (whether instant arbitrage exists in the presence of jumps) hits a documented wall.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-16 lukkarinen and pakkanen (2016): no-short arbitrage for non-semimartingales ch. 3 partial / wall j. lukkarinen and m. s. pakkanen, arbitrage without borrowing or short selling?, arxiv:1604.07690v2, open question 2.14, p. 7. pathwise finite-variation theorem and bounded-turnover result established. general positive continuous non-semimartingale case with unbounded turnover remains open.">
+<article class="oq-card" data-tier="2" data-search="t2-16 lukkarinen and pakkanen (2016): no-short arbitrage for non-semimartingales ch. 3 part solved (lean 4.36); full characterization open j. lukkarinen and m. s. pakkanen, arbitrage without borrowing or short selling?, mathematics and financial economics 11(3), 263-274 (2017), arxiv:1604.07690v2, open question 2.14, p. 7. partial negative result verified in lean 4.36 (problem 197, part) refutes zero quadratic variation and finite p-variation (p &gt; 1) as sufficient conditions. full characterization for general non-deterministic, non-anticipating processes remains open.">
   <div class="oq-head">
     <span class="oq-id">T2-16</span>
-    <span class="oq-badge oq-wall">Partial / Wall</span>
-    <span class="oq-chap">Ch. 3</span>
+    <span class="oq-badge oq-part">Part solved (Lean 4.36)</span>
+    <a class="oq-chap" href="chapters/seeing-wrong.html">Ch. 3</a>
   </div>
   <h3>Lukkarinen and Pakkanen (2016): no-short arbitrage for non-semimartingales</h3>
-  <p class="oq-src"><strong>Source:</strong> J. Lukkarinen and M. S. Pakkanen, Arbitrage without borrowing or short selling?, arXiv:1604.07690v2, Open Question 2.14, p. 7.</p>
-  <p><strong>Already done:</strong> Pathwise finite-variation theorem and bounded-turnover result established.</p>
-  <p><strong>Still open:</strong> General positive continuous non-semimartingale case with unbounded turnover remains open.</p>
+  <p class="oq-src"><strong>Source:</strong> J. Lukkarinen and M. S. Pakkanen, Arbitrage without borrowing or short selling?, <em>Mathematics and Financial Economics</em> 11(3), 263-274 (2017), arXiv:1604.07690v2, Open Question 2.14, p. 7.</p>
+  <p><strong>Already done:</strong> Partial negative result verified in Lean 4.36 (<code>proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean</code>, 129/129 standard axioms, zero <code>sorry</code> or <code>native_decide</code>; published as <a href="solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html">Problem 197 (Part)</a>): an explicit continuous positive deterministic process on [0, 1] refutes zero quadratic variation and finite p-variation (p &gt; 1) as sufficient conditions excluding finite-variation arbitrage without borrowing or short selling.</p>
+  <p><strong>Still open:</strong> Full characterization for general positive continuous non-deterministic, non-anticipating processes remains open.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-17 lambert, ostrovsky, and panov (2018): multiperiod linear equilibrium (general) ch. 7 hold / partial lean n. lambert, m. ostrovsky, and m. panov (2018), p. 1123. lean passes for small discount factors with independent noise and maker&#x27;s signal kept. on hold pending reading of bernhardt and miao (2004, jf 59(1), 339-390); general discount factors and correlated noise remain open.">
   <div class="oq-head">
