@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 197 published open problems in this field (145 in full and 52 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 199 published open problems in this field (145 in full and 54 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -6808,7 +6808,7 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 *The answer.* Part only. `Main.lean` certifies the exact asymptotic 2-level recurrence `sWeight m + ((m - sWeight m) + t * (1 - sWeight (m + 1) / (m + 1))) / sqrt((m + t)^2 - m) >= 3292309/2000000` (`vCert = 1.6461545`) for all integers `m >= 2` and all real `t >= 0`, with `sWeight m in [0, 1]` and `2000000/3292309 < 10000/16461 < 1000/1646` (`~0.607476394`). This closes 99.25% of the gap from `16461/10000` to the exact 2-level recurrence supremum `v_2* ~ 1.646154911812`. This yields a conditional/candidate upper bound only: the mechanism-to-recurrence definitions are not formalized in Lean, and the analytic proof that the worst-case product prior reduces to the `(m, r = m, k)` adversary family for general `n` remains open (checked numerically only for `n = 3..6` in the parent hunt).
 
-*Lean.* [Main.lean](proofs/open-problems-solved/tang-wang-tight/Main.lean) (242 lines, 11,145 bytes, Lean 4.36 + Mathlib, from `Draft.lean` commit `43c50dff9`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 9/9 theorems strictly `[propext, Classical.choice, Quot.sound]`).
+*Lean.* [Main.lean](proofs/open-problems-solved/tang-wang-tight/Main.lean) (242 lines, 11,145 bytes, Lean 4.36 + Mathlib, from `Draft.lean` commit `43c50dff9`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 9/9 theorems strictly `[propext, Classical.choice, Quot.sound]`) and companion [LowerTW.lean](proofs/open-problems-solved/tang-wang-tight/LowerTW.lean) (added in `v53.77`, commit `cb43f6f2d`, 540 lines, 25,949 bytes, `STATEMENT_CHECK = PARTIAL | part`, 20/20 theorems strictly standard axioms; adds `phiN_ge_of_quad`, exact `n = 2, n = 3` closed forms, rational certificates for `n = 3, 4, 5, 10`, monotonicity/dominance of `rhoLow n > 2 - sqrt(2)`, and Poisson inequality).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
 
@@ -6840,7 +6840,7 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 *The answer.* Part only. `Main.lean` proves the complete unrestricted one-sided `k x 1` theorem under the Myerson expected-surplus integral formula: for every `m >= 1` and every finite interval partition `P_A` of `[0, 1]` (no halving-dominated restriction, degenerate zero-width cells allowed) paired with `P_B = {[0, 1]}`, `U(P_A, {[0, 1]}) <= 29/168 - 1/(168 * 8^(m-1)) < 29/168`, with equality if and only if `P_A` is the dyadic Zeno partition `x_i = 2^(-(m-i))`. In particular, the 3-cell dyadic partition attains `265/1536 = 11/64 + 1/1536 > 11/64`. Companion `FullK2.lean` completely and unconditionally proves the unrestricted `2 x 2` theorem `U({[0, x], [x, 1]}, {[0, y], [y, 1]}) <= 11/64` (`u22_le`, `u22_eq_iff`), with equality iff `(x, y) in {(1/2, 0), (1/2, 1), (0, 1/2), (1, 1/2)}`. Caveats: `Main.lean` fixes `P_B = {[0, 1]}`, quantifies over finite partitions only, and takes the Myerson integral formula as its definition; in `FullK2.lean`, unconditional `k x 2 < 29/168` is only partially formalized (missing Lemmas 1, 2 non-halving and `y > 1/2`, 3a `y > 1/2`, and 3b), and its header comment mentions three theorem names not matching actual unconditional declarations.
 
-*Lean.* [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean) (from `FullK1.lean`, commit `8d8d72415`, 525 lines, 23,368 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 14/14 main declarations strictly `[propext, Classical.choice, Quot.sound]`) and companion [FullK2.lean](proofs/open-problems-solved/disclosure-full-k1/FullK2.lean) (commit `b67c125e6`, 1,227 lines, 55,777 bytes, 14/14 main declarations strictly standard axioms).
+*Lean.* [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean) (from `FullK1.lean`, commit `8d8d72415`, 525 lines, 23,368 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 14/14 main declarations strictly `[propext, Classical.choice, Quot.sound]`), companion [FullK2.lean](proofs/open-problems-solved/disclosure-full-k1/FullK2.lean) (commit `b67c125e6`, 1,227 lines, 55,777 bytes, 14/14 main declarations strictly standard axioms), and companion [SharpKL.lean](proofs/open-problems-solved/disclosure-full-k1/SharpKL.lean) (added in `v53.77`, commit `4faba7aeb`, 1,107 lines, 55,749 bytes, `STATEMENT_CHECK = YES | part`, 27/27 declarations strictly standard axioms; proves unconditional `U(P, Q) <= 533/2646 < 3/14` for all finite partitions `P, Q` of `[0, 1]`, closing 30.84% of the gap to `29/168`, plus symmetric 2-cell and 3-cell halving theorems).
 
 *Verification.* Independent statement checks (`STATEMENT_CHECK.md`: `YES | SCOPE: part` for `FullK1.lean`, `PARTIAL | SCOPE: part` for `FullK2.lean`) and independent second prior-answer searches (`SECOND_SEARCH.md`: `YES` for both). No independent human referee has examined it.
 
@@ -6873,5 +6873,37 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 *The answer.* Part only. `Main.lean` formally verifies the core real-valued Bayesian and incentive-compatibility inequalities for: (i) generic `N = 2, |Theta| = |A| = 2, |S| = 3` strict-MLRP games with uninformative myopic play (`l_2 < r_tilde`), proving exact pooled-signal optimality `V*_2`, stage-difference signs, positive value-of-information gains, and constructive `delta_bar in (0, 1)`; (ii) arbitrary `N >= 2` unanimity cascades with `s* in {1, 2}`, proving positive stage costs and continuation gains, `s* - 1` deterrence, player-`N` myopic separation, and simultaneous `delta_bar in (0, 1)` existence; and (iii) the `N = 3` non-unanimity deviation-profit inequality whenever `l_2 < r_tilde` and `l_0 * l_2^2 > r_tilde`, alongside Section 4 exact rational witnesses. Caveats: minor delay-exponent slip (`d = 2` vs `d = 3`) in `prop3_general_deviation_profit` (qualitatively `exists delta_bar in (0, 1)` and the witness check at `delta = 999/1000` still hold for `d = 3`); no repeated-game PBE wrapper; boundary `r_tilde` and informative myopic play excluded; no `V*_N` attainment or joint-limit scaling rates; Section 4 witnesses disconnected from `BinarySignalGame`; general `|Theta|, |A|, |S|` and non-unanimity fixed `N >= 3` remain open.
 
 *Lean.* [Main.lean](proofs/open-problems-solved/luo-wolitzky-full/Main.lean) (from `FullN2N3.lean`, commit `05b2fe877`, 1,177 lines, 53,375 bytes, Lean 4.36.0 + Mathlib, exit 0, zero errors/warnings/`sorry`, 32/32 theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.
+
+---
+
+### Problem 211: Disproof of Nash risk-sharing uniqueness for `n = 4, |Omega| = 3` (Part)
+
+**Source:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3`, Section 3.4, p. 27.
+
+**Whole or part:** part.
+
+*The question.* Is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?
+
+*The answer.* Part only (disproves uniqueness at `n = 4, |Omega| = 3`, satisfying every printed hypothesis; `n = 3, |Omega| >= 3` remains open). `Main.lean` certifies an exact rational `Z_2`-symmetric equilibrium with `delta = (1/100, 1/100, 97/100, 1/100)`, `q = (8499/25000, 16501/50000, 16501/50000)`, strict interior feasibility, market clearing, zero-mean Nash condition, zero Jacobian column sums, and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Independent 100-digit `mpmath` checks confirm three distinct strictly interior Nash equilibria `z^(1), z^(2), z^(3) in Delta_4` (`max |F_i| <= 1.06e-99` at `z^(1) = 0`) with index sum `(-1) + (+1) + (+1) = +1`. Propositions 3.5-3.6, `J = DF(0)`, `z^(2)` and `z^(3)`, the degree `+1` step, and the IFT extension to `n >= 4, |Omega| >= 3` remain outside Lean.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 5,100 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 13/13 declarations strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 18/18 S2 and 23/23 OpenCitations citing works screened). No independent human referee has examined it.
+
+---
+
+### Problem 212: Discrete/finite-horizon minimax duality core in game-theoretic probability (Part)
+
+**Source:** Rafael Frongillo, *Minimax Duality in Game-Theoretic Probability*, `arXiv:2512.21026v1` [math.PR] (24 December 2025), Section 6.2 (items 1 and 3).
+
+**Whole or part:** part.
+
+*The question.* Extend minimax duality in game-theoretic probability to countably infinite time horizons and infinite outcome spaces such as `[-1, 1]` or `R` under full-support conditions.
+
+*The answer.* Part only (formalizes the discrete, finite-horizon, and real-valued algebraic core of partial results and counterexamples; neither printed open problem in Section 6.2 is solved in full generality). `Main.lean` proves full-support 2-point atom laws on `[-1, 1]` and `R` (fixing a typo in `PROOF_NEW.md` for `0 < |y_0| < 1` where the sharp bound is `min(1/2, 1/(1 + y_0^2))`), a nonvacuous finite-horizon finite-alphabet kernel-pasting strengthening theorem (`theorem_B1_full_support_strengthening`, `theorem_B1_sup_le`), multi-step collapse of unbounded linear gambles on `R`, and the algebraic core of Propositions B2, B3, and B4. Does not formalize Polish-space Borel measure theory, Ionescu-Tulcea extension, one-step minimax duality (Theorem 4.15), or infinite-horizon game-theoretic probability.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/frongillo-gt-full/Main.lean) (from `FrongilloFull.lean`, commit `ab1c1f32e`, 699 lines, 32,426 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 34/34 declarations strictly `[propext, Classical.choice, Quot.sound]`).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.

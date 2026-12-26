@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 16:57:33 UTC | Edition v53.76**
+**Generated: 26 December 2026, 17:11:30 UTC | Edition v53.77**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.76: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.77: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -371,14 +371,14 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Partial | **Chapter:** Ch. 12, 13
 - **Source:** D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.
-- **Already done:** Checked open; surplus 11/64 verified for the proposed asymmetric partition. **Part solved in v53.76 as [Problem 208 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** Lean 4.36 + Mathlib (`Main.lean`, 14/14 std axioms) proves the full unrestricted `k x 1` theorem `<= 29/168 - 1/(168 * 8^(m-1))` iff dyadic Zeno (3-cell attains `265/1536 > 11/64`), and companion `FullK2.lean` (14/14 std axioms) proves unrestricted `2 x 2 <= 11/64`.
+- **Already done:** Checked open; surplus 11/64 verified for the proposed asymmetric partition. **Part solved in v53.76 and upgraded in v53.77 as [Problem 208 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** Lean 4.36 + Mathlib (`Main.lean`, 14/14 std axioms) proves the full unrestricted `k x 1` theorem `<= 29/168 - 1/(168 * 8^(m-1))` iff dyadic Zeno (3-cell attains `265/1536 > 11/64`), companion `FullK2.lean` (14/14 std axioms) proves unrestricted `2 x 2 <= 11/64`, and companion `SharpKL.lean` (27/27 std axioms, `STATEMENT_CHECK = YES | part`) proves unconditional `U(P, Q) <= 533/2646 < 3/14` for all finite partitions `P, Q` of `[0, 1]`.
 - **Still open:** Complete Lean proof of unrestricted `k x 2 < 29/168`, general two-sided `k x l` optimality, and formalizing Myerson's auction theorem from mechanism-design primitives.
 
 ### T2-41. Frongillo (2025): infinite-time game-theoretic minimax duality
 
 - **Status:** Partial Lean | **Chapter:** Ch. 10
 - **Source:** R. Frongillo, Minimax Duality in Game-Theoretic Probability, arXiv:2512.21026v1, Sec. 1.4 p. 11 and Sec. 6.2 p. 61 (2025).
-- **Already done:** Non-full-support lift of Example 4.17 to T = infinity verified in Lean.
+- **Already done:** Non-full-support lift of Example 4.17 to T = infinity verified in Lean. **Part solved in v53.77 as [Problem 212 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/frongillo-gt-full.html):** Lean 4.36 + Mathlib (`Main.lean`, from `FrongilloFull.lean` commit `ab1c1f32e`, 34/34 std axioms) formalizes the discrete/finite-horizon algebraic core, explicit full-support 2-point atom laws on `[-1, 1]` and `R`, finite kernel pasting (`theorem_B1_full_support_strengthening`), multi-step collapse of unbounded linear gambles on `R`, and Propositions B2, B3, and B4.
 - **Still open:** Printed full-support conjecture for countably infinite time and infinite outcome sets Y = [-1,1] or R.
 
 ### T2-42. Frongillo (2025): price equality beyond chain of measure sets
@@ -434,7 +434,7 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Partial paper proof | **Chapter:** Ch. 12
 - **Source:** Z. G. Tang and S. Wang, Robust Mechanism Design with Anonymous Information, arXiv:2602.20429v3, Sec. 6 (2026).
-- **Already done:** Universal interval narrowed to 0.5857 < rho* <= 1/1.646 < 0.6076 on paper (n=2 ratio is 2/3). **Part solved in v53.74 as [Problem 206 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/tang-wang-tight.html):** Lean 4.36 + Mathlib (`Main.lean`, from `Draft.lean` commit `43c50dff9`, 9/9 std axioms) certifies `vCert = 3292309/2000000` for all `m >= 2, t >= 0`, yielding conditional bound `rho* <= 2000000/3292309 < 10000/16461` (analytic global adversary reduction remains open).
+- **Already done:** Universal interval narrowed to 0.5857 < rho* <= 1/1.646 < 0.6076 on paper (n=2 ratio is 2/3). **Part solved in v53.74 and upgraded in v53.77 as [Problem 206 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/tang-wang-tight.html):** Lean 4.36 + Mathlib (`Main.lean`, 9/9 std axioms) certifies `vCert = 3292309/2000000` for all `m >= 2, t >= 0`, yielding conditional bound `rho* <= 2000000/3292309 < 10000/16461`; companion `LowerTW.lean` (20/20 std axioms) adds exact `n = 2, n = 3` closed forms and rational certificates for `n = 4, 5, 10` (analytic global adversary reduction remains open).
 - **Still open:** Determine the exact tight worst-case ratio rho* and formalize in Lean 4.
 
 ### T2-50. Zachariadis and Yang (2026): bundle-recombining double auction ex-ante rate

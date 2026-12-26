@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.77. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 211: Disproof of Nash risk-sharing uniqueness for n = 4, |Omega| = 3 | The Price of Being Right</title>
+  <meta name="description" content="Part only. Exact rational Z_2-symmetric 4-agent, 3-state counterexample to uniqueness of Nash risk-sharing equilibrium in Anthropelos and Kardaras (2017, Sec. 3.4, p. 27), with negative restricted Jacobian determinant verified in Lean 4.36 + Mathlib.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote { margin: 0.75rem 0 1.25rem; padding: 0.85rem 1.1rem; border-left: 3px solid var(--accent, #1d4e89); background: var(--accent-soft, #eef4fa); border-radius: 0 6px 6px 0; color: var(--ink, #17202e); }
+.section-card { margin: 1.25rem 0; padding: 1rem 1.2rem; background: var(--surface, #ffffff); border: 1px solid var(--border, #dfe4ea); border-radius: 8px; }
+.section-card h2 { font-size: 1.15rem; margin: 0 0 0.55rem; padding: 0; border: none; }
+.lean-preview { margin-top: 0.75rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); }
+.lean-preview summary { cursor: pointer; padding: 0.5rem 0.85rem; font-weight: 600; font-size: 0.92rem; color: var(--accent, #1d4e89); }
+.lean-preview pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; border-top: 1px solid var(--border, #dfe4ea); font-size: 0.83rem; line-height: 1.5; }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, #dfe4ea); }
+.turn a { display: inline-block; padding: 0.5rem 0.85rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); max-width: 48%; font-size: 0.9rem; }
+.turn a span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #526071); }
+.formula-block { margin: 0.85rem 0; padding: 0.65rem 1rem; background: var(--bg, #faf9f7); border-radius: 6px; overflow-x: auto; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9rem; }
+.chapter-box { margin: 1rem 0 1.35rem; padding: 0.78rem 1.05rem; background: var(--accent-soft, #eef4fa); border: 1px solid var(--border, #dfe4ea); border-left: 3px solid var(--accent, #1d4e89); border-radius: 6px; font-size: 0.94rem; }
+.chapter-box strong { color: var(--accent, #1d4e89); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 211</p>
+<h1>Problem 211: Disproof of Nash risk-sharing uniqueness for n = 4, |&Omega;| = 3</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Anthropelos and Kardaras, 2017</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ak-4agent-disproof/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 13: Different markets</a>.</strong> Disproves uniqueness of Nash risk-sharing equilibrium in thin markets with CARA utilities and heterogeneous beliefs for four or more agents across three or more states.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Michail Anthropelos and Constantinos Kardaras, <em>Equilibrium in Risk-Sharing Games</em>, <em>Finance and Stochastics</em> 21(3):815-865 (2017), DOI <code>10.1007/s00780-017-0323-9</code>, <code>arXiv:1412.4208v3</code> (8 Jul 2016), Section 3.4, p. 27:</p>
+<blockquote class="exact-quote">When, additionally, I = {0, 1}, Nash risk-sharing equilibrium is necessarily unique. The question of uniqueness for three or more agents remains open, and is significantly more challenging from a mathematical perspective. In all cases of numerical simulation that were carried out, we observed (existence and) uniqueness of a Nash equilibrium.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (disproof of uniqueness at n = 4, |&Omega;| = 3, satisfying every printed hypothesis; n = 3, |&Omega;| &ge; 3 remains open).</strong> Using an exact rational, Z<sub>2</sub>-symmetric 4-agent, 3-state equilibrium with risk tolerances <code>delta = (1/100, 1/100, 97/100, 1/100)</code> and equilibrium pricing measure <code>q = (8499/25000, 16501/50000, 16501/50000)</code>, we certify strict interior feasibility, market clearing, the zero-mean Nash equilibrium condition, zero Jacobian column sums, and a strictly negative restricted Jacobian determinant <code>det(J_r) &approx; -14.730849398077888 &lt; 0</code>. Independent exact-rational and 100-digit <code>mpmath</code> checks confirm three distinct strictly interior Nash equilibria <code>z^(1), z^(2), z^(3) &isin; &Delta;<sub>4</sub></code> with residuals <code>max |F_i| &le; 1.06 &times; 10<sup>-99</sup></code> at <code>z^(1) = 0</code>, <code>&le; 2.50 &times; 10<sup>-101</sup></code> at <code>z^(2)</code>, and <code>&le; 2.86 &times; 10<sup>-101</sup></code> at <code>z^(3)</code>, and Poincar&eacute;-Hopf index sum <code>(-1) + (+1) + (+1) = +1</code>.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>With two agents, strategic price impact in CARA risk-sharing games forces a single equilibrium allocation. Once there are four or more agents and at least three states of the world, heterogeneous beliefs combined with asymmetric risk tolerances can create multiple distinct, strictly interior Nash equilibria with different equilibrium pricing measures.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>AKUniq</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>det_Jr_neg : Jr.det &lt; 0   (det(J_r) &approx; -14.730849398077888068)</code></div><p>All 13 declarations: <code>delta_pos</code>, <code>delta_sum</code>, <code>q_pos</code>, <code>q_sum</code>, <code>feasible_pos</code>, <code>market_clearing</code>, <code>zero_mean_eq</code>, <code>S_pos</code>, <code>z2_symmetry</code>, <code>jacobian_col_sum</code>, <code>det_Jr_exact</code>, <code>det_Jr_neg</code>, and <code>ak_4agent_3state_counterexample_jac_neg</code>.</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<ul>
+<li>The <code>n = 3, |&Omega;| &ge; 3</code> case of the paper's "three or more agents" open question remains open (only finite numerical evidence exists so far).</li>
+<li><code>Main.lean</code> certifies the exact rational equilibrium properties and negative algebraic Jacobian determinant <code>det(J_r) &lt; 0</code> at <code>z^(1) = 0</code>. Propositions 3.5-3.6, the Fr&eacute;chet derivative identification <code>J = DF(0)</code>, the existence of <code>z^(2)</code> and <code>z^(3)</code>, the degree <code>+1</code> argument, and the implicit-function-theorem extension to all <code>n &ge; 4, |&Omega;| &ge; 3</code> are not formalized in Lean.</li>
+<li>In the pure heterogeneous-beliefs realization on <code>|&Omega;| = 3</code>, all probabilities are strictly positive mathematically, though belief ratios reach <code>10<sup>-120</sup></code>.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (from <code>AKUniq.lean</code>, commit <code>bbbc37296</code>, 133 lines, 5,100 bytes, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings, 0 <code>sorry</code>, 13/13 declarations strictly <code>[propext, Classical.choice, Quot.sound]</code>). Companion exact-rational and 100-digit <code>mpmath</code> verification confirms all three equilibria and all printed hypotheses of Propositions 3.5-3.6.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ak-4agent-disproof/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/ak-4agent-disproof/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (133 lines total)</summary><pre><code>import Mathlib
+
+/-!
+# Exact Rational Counterexample to Positive Jacobian Sign for Anthropelos &amp; Kardaras (2017)
+
+Paper: Michail Anthropelos and Constantinos Kardaras, &quot;Equilibrium in Risk-Sharing Games&quot;,
+arXiv:1412.4208v3 (8 Jul 2016), Finance and Stochastics 21(3):815-865 (2017), Sec. 3.4, p. 27.
+
+This file certifies an exact rational, Z_2-symmetric 4-agent, 3-state feasible Nash risk-sharing
+equilibrium `(delta, q, C)` satisfying:
+1. `delta i &gt; 0` and `sum i, delta i = 1`,
+2. `q w &gt; 0` and `sum w, q w = 1`,
+3. `C i w &gt; -deltaNeg i` (strict interior feasibility),
+4. `sum i, C i w = 0` (market clearing in every state),
+5. `sum w, q w * C i w = 0` (exact Nash equilibrium condition `E_q[C_i] = 0`),
+6. `sum i, J i j = 0` (so the exact Jacobian `J = dF/dz` preserves `Delta_4`),
+7. `det(J|_{Delta_4}) = det(Jr) &lt; 0` (exact negative restricted Jacobian determinant).
+-/
+
+namespace AKUniq</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Anthropelos and Kardaras (2017) proved existence of Nash risk-sharing equilibrium in CARA markets and uniqueness for two agents (<code>I = {0, 1}</code>). Uniqueness for three or more agents was left open in Section 3.4, p. 27.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 across arXiv (<code>1412.4208</code> remains at v3), Crossref, OpenCitations (23/23 citing DOIs screened), Semantic Scholar (18/18 citing papers screened), OpenAlex (<code>is_retracted: False</code>, <code>child_works_count: 0</code>), Zenodo (positive control passed), DataCite (topic queries and all 15 frequent depositors), and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>Independent AI statement audit verified <code>AKUniq.lean</code> in Lean 4.36 and re-computed all three equilibria to 100 digits (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>). No independent human referee has examined it.</p></section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="luo-wolitzky-full.html"><span>Previous</span>Problem 210: Luo and Wolitzky (2026) correlation-free pure PBE (Part)</a>
+<a href="frongillo-gt-full.html"><span>Next</span>Problem 212: Frongillo (2025) game-theoretic minimax duality core (Part)</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.77, 26 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

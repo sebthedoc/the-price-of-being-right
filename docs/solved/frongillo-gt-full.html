@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.77. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 212: Discrete/finite-horizon minimax duality core in game-theoretic probability | The Price of Being Right</title>
+  <meta name="description" content="Part only. Lean 4.36 + Mathlib formalizes the discrete, finite-horizon, and real-valued algebraic core of partial results and counterexamples for Frongillo (2025, arXiv:2512.21026v1, Sec. 6.2 items 1 and 3).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote { margin: 0.75rem 0 1.25rem; padding: 0.85rem 1.1rem; border-left: 3px solid var(--accent, #1d4e89); background: var(--accent-soft, #eef4fa); border-radius: 0 6px 6px 0; color: var(--ink, #17202e); }
+.section-card { margin: 1.25rem 0; padding: 1rem 1.2rem; background: var(--surface, #ffffff); border: 1px solid var(--border, #dfe4ea); border-radius: 8px; }
+.section-card h2 { font-size: 1.15rem; margin: 0 0 0.55rem; padding: 0; border: none; }
+.lean-preview { margin-top: 0.75rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); }
+.lean-preview summary { cursor: pointer; padding: 0.5rem 0.85rem; font-weight: 600; font-size: 0.92rem; color: var(--accent, #1d4e89); }
+.lean-preview pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; border-top: 1px solid var(--border, #dfe4ea); font-size: 0.83rem; line-height: 1.5; }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, #dfe4ea); }
+.turn a { display: inline-block; padding: 0.5rem 0.85rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); max-width: 48%; font-size: 0.9rem; }
+.turn a span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #526071); }
+.formula-block { margin: 0.85rem 0; padding: 0.65rem 1rem; background: var(--bg, #faf9f7); border-radius: 6px; overflow-x: auto; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9rem; }
+.chapter-box { margin: 1rem 0 1.35rem; padding: 0.78rem 1.05rem; background: var(--accent-soft, #eef4fa); border: 1px solid var(--border, #dfe4ea); border-left: 3px solid var(--accent, #1d4e89); border-radius: 6px; font-size: 0.94rem; }
+.chapter-box strong { color: var(--accent, #1d4e89); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 212</p>
+<h1>Problem 212: Discrete/finite-horizon minimax duality core in game-theoretic probability</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Frongillo, 2025</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/frongillo-gt-full/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/who-pays.html">Chapter 10: Winners and losers</a>.</strong> Formalizes finite-horizon kernel pasting, full-support atom laws, and superhedging-gap counterexamples for minimax duality in game-theoretic probability.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Rafael Frongillo, <em>Minimax Duality in Game-Theoretic Probability</em>, <code>arXiv:2512.21026v1</code> [math.PR] (24 December 2025), Section 6.2 (items 1 and 3):</p>
+<blockquote class="exact-quote">Extend minimax duality in game-theoretic probability to countably infinite time horizons and infinite outcome spaces such as [-1, 1] or R under full-support conditions.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (formalizes the discrete, finite-horizon, and real-valued algebraic core of partial results and counterexamples; neither printed open problem in Section 6.2 is solved in full generality).</strong> In Lean 4.36 + Mathlib, <code>Main.lean</code> (from <code>FrongilloFull.lean</code>, commit <code>ab1c1f32e</code>, 699 lines, 32,426 bytes, 34/34 declarations strictly standard axioms) proves: (i) explicit full-support 2-point atom laws on <code>[-1, 1]</code> and <code>R</code> (catching and fixing a typo in <code>PROOF_NEW.md</code> for <code>0 &lt; |y_0| &lt; 1</code>, where the sharp lower bound is <code>min(1/2, 1/(1 + y_0<sup>2</sup>))</code> rather than <code>1/(1 + y_0<sup>2</sup>)</code>); (ii) a nonvacuous finite-horizon, finite-alphabet (<code>Fin T &rarr; Fin m</code>) kernel-pasting strengthening theorem (<code>theorem_B1_full_support_strengthening</code>, <code>theorem_B1_sup_le</code>); (iii) the multi-step collapse of unbounded linear gambles on <code>R</code> (<code>prop_A2_supermartingale_constant</code>); and (iv) the algebraic core of Propositions B2, B3, and B4 (finite-discrete mean-0 expectation bounds, superhedging lower bounds, and pathwise linear-tilt dominators), plus finite-horizon weak duality lemmas.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>In game-theoretic pricing without a fixed probability measure, exact equivalence between superhedging costs and worst-case expected payoffs depends delicately on full-support atom laws and filtration structure. Even in finite-horizon toy models, dropping full support or allowing composite beliefs creates strict pricing gaps (2 &gt; 1 and 1 &gt; 0) with exact pathwise dominators.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>FrongilloFull</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>theorem_B1_full_support_strengthening : sum y, Q y * X (t + 1) (Fin.snoc s* y) &lt;= X t s*</code></div><p>Key declarations (34/34 standard axioms): <code>lemma_A1_1_full_support_Icc</code>, <code>lemma_A1_2_full_support_real</code>, <code>theorem_B1_full_support_strengthening</code>, <code>theorem_B1_sup_le</code>, <code>prop_A2_supermartingale_constant</code>, <code>prop_B4_expected_le_one</code>, <code>prop_B4_superhedge_at_neg_one</code>, <code>prop_B4_full_pathwise_dominator</code>, <code>weak_duality_finite</code>, and <code>domination_ge_envelope</code>.</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<ul>
+<li>Does not formalize the measure-theoretic Polish-space layer (Borel measures, Lebesgue/atomless measures, Ionescu-Tulcea extension theorem).</li>
+<li>Does not formalize one-step minimax duality (Theorem 4.15) or infinite-horizon (<code>T = &infin;</code>) game-theoretic probability.</li>
+<li>Neither printed open problem in Section 6.2 (items 1 and 3) is solved in full generality.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (from <code>FrongilloFull.lean</code>, commit <code>ab1c1f32e</code>, 699 lines, 32,426 bytes, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings, 0 <code>sorry</code>, 34/34 declarations strictly <code>[propext, Classical.choice, Quot.sound]</code>). A nonvacuous witness for <code>theorem_B1_full_support_strengthening</code> was verified independently in scratch Lean.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/frongillo-gt-full/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/frongillo-gt-full/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (699 lines total)</summary><pre><code>import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Order.Bounds.Basic
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# FrongilloFull.lean
+
+Complete zero-sorry, zero-warning Lean 4.36 formalization of the rigorous results
+and counterexamples for:
+  Rafael Frongillo, *&quot;Minimax Duality in Game-Theoretic Probability&quot;*,
+  arXiv:2512.21026v1 [math.PR], Section 6.2 (items 1 &amp; 3).
+-/</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Frongillo (2025, <code>arXiv:2512.21026v1</code>) established minimax duality theorems in finite settings and posed infinite-time and infinite-alphabet extensions as open problems in Section 6.2.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 across arXiv (<code>2512.21026</code> remains at v1; Frongillo's 5 new 2026 papers are unrelated), Crossref, OpenCitations (0 citations), Semantic Scholar (0 citations), Zenodo (positive control passed, 0 hits), DataCite (all 15 frequent depositors), and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>Independent AI statement audit checked <code>FrongilloFull.lean</code> in Lean 4.36, verifying all 34 axiom sets and nonvacuity (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>). No independent human referee has examined it.</p></section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="ak-4agent-disproof.html"><span>Previous</span>Problem 211: Anthropelos and Kardaras (2017) n = 4 risk-sharing disproof (Part)</a>
+<a href="../solved-problems.html"><span>Index</span>All solved open problems</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.77, 26 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

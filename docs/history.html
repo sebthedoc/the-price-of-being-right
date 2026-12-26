@@ -36,15 +36,15 @@
     <p class="lead">A plain-English research changelog of what changed scientifically in each edition: machine-checked proofs, disagreements with published papers, open problems solved, and empirical tests.</p>
 
     <section class="changelog-summary" aria-label="Current project status">
-      <p class="changelog-summary-title">Where the project stands (Edition v53.76)</p>
+      <p class="changelog-summary-title">Where the project stands (Edition v53.77)</p>
       <div class="stat-row">
         <div class="stat">
           <div class="stat-value">23 / 23</div>
           <div class="stat-label">Main results with Lean-checked math (1 full, 21 core, 1 core-checked but refuted on data)</div>
         </div>
         <div class="stat">
-          <div class="stat-value">197 + 2</div>
-          <div class="stat-label">Published open problems solved (145 full, 52 partial; 2 answered earlier by others)</div>
+          <div class="stat-value">199 + 2</div>
+          <div class="stat-label">Published open problems solved (145 full, 54 partial; 2 answered earlier by others)</div>
         </div>
         <div class="stat">
           <div class="stat-value">8</div>
@@ -62,6 +62,20 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-77">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.77</h2>
+          <span class="release-time">26 December 2026, 17:11:30 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Adds two new partial solved open problems cleared by both independent gates with no earlier answer found (bringing totals to 199 solved: 145 full, 54 partial, plus 2 answered earlier) and two companion Lean upgrades. Problem 211 (Anthropelos and Kardaras 2017, Section 3.4) disproves uniqueness of Nash risk-sharing equilibrium for four CARA agents across three states, with an exact rational certificate of negative restricted Jacobian determinant and three distinct strictly interior equilibria verified to 100 digits (the three-agent case remains open). Problem 212 (Frongillo 2025, Section 6.2) formalizes the discrete and finite-horizon algebraic core of game-theoretic minimax duality, including full-support two-point atom laws, finite kernel pasting, and superhedging-gap counterexamples. Problem 208 adds companion SharpKL.lean proving the unconditional two-sided surplus bound U &lt;= 533/2646 &lt; 3/14 for all finite partitions of [0, 1] (closing 30.84% of the gap to 29/168), and Problem 206 adds companion LowerTW.lean with exact n = 2, n = 3 closed forms and rational recurrence certificates for n = 4, 5, 10. A third wave-219 candidate (Back, Cocquemas, Ekren and Lioui 2021, non-truncated lognormal model) was already published in full as Problem 152 (whole, v53.36), so it was intentionally neither double-counted nor overwritten.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.77.md">Release notes</a><span>&middot;</span><a href="solved/ak-4agent-disproof.html">Problem 211</a><span>&middot;</span><a href="solved/frongillo-gt-full.html">Problem 212</a><span>&middot;</span><a href="solved/disclosure-full-k1.html">Problem 208</a><span>&middot;</span><a href="solved/tang-wang-tight.html">Problem 206</a><span>&middot;</span><a href="open-questions.html">Open questions</a></p>
+    </article>
     <article class="release-entry" id="v53-76">
       <div class="release-head">
         <div class="release-title-group">
