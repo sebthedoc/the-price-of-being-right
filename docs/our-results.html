@@ -40,21 +40,21 @@
     <section class="status-summary" aria-label="Verification status summary">
       <div class="status-summary-head">
         <strong>Verification status across 23 results</strong>
-        <span class="small-note">Primary bucket per result (1 + 9 + 6 + 6 + 1 = 23; 11 with Lean-checked math)</span>
+        <span class="small-note">Primary bucket per result (1 + 11 + 5 + 5 + 1 = 23; 13 with Lean-checked math)</span>
       </div>
-      <div class="status-bar" role="img" aria-label="1 Lean checked in full, 9 Lean core checked, 6 ledger verified, 6 paper proof, 1 refuted on data">
+      <div class="status-bar" role="img" aria-label="1 Lean checked in full, 11 Lean core checked, 5 ledger verified, 5 paper proof, 1 refuted on data">
         <span class="sb-seg sb-lean" style="width:4.35%" title="Lean checked in full: 1"></span>
-        <span class="sb-seg sb-lean-core" style="width:39.13%" title="Lean core checked: 9"></span>
-        <span class="sb-seg sb-ledger" style="width:26.09%" title="Ledger verified: 6"></span>
-        <span class="sb-seg sb-paper" style="width:26.09%" title="Paper proof: 6"></span>
+        <span class="sb-seg sb-lean-core" style="width:47.83%" title="Lean core checked: 11"></span>
+        <span class="sb-seg sb-ledger" style="width:21.74%" title="Ledger verified: 5"></span>
+        <span class="sb-seg sb-paper" style="width:21.74%" title="Paper proof: 5"></span>
         <span class="sb-seg sb-refuted" style="width:4.35%" title="Refuted on data: 1"></span>
       </div>
       <ul class="status-legend">
         <li><span class="legend-dot sb-lean"></span><strong>1</strong> Lean checked in full (Result 4; Result 5 also has one arithmetic step in Lean)</li>
-        <li><span class="legend-dot sb-lean-core"></span><strong>9</strong> Lean core checked (Results 1, 2, 3, 6, 7, 9, 11, 12, 14; standard axioms, documented unformalized bridges)</li>
-        <li><span class="legend-dot sb-ledger"></span><strong>6</strong> Ledger verified (Results 5, 10, 13, 15, 19 first half, 23)</li>
-        <li><span class="legend-dot sb-paper"></span><strong>6</strong> Paper proof, no ledger record yet (Results 16, 17, 18, 20, 21, 22)</li>
-        <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; math checked in Lean 4.36 core and ledger V-03239; 1 full + 9 core + 1 Lean-core-checked-but-refuted = 11 with Lean-checked math)</li>
+        <li><span class="legend-dot sb-lean-core"></span><strong>11</strong> Lean core checked (Results 1, 2, 3, 6, 7, 9, 11, 12, 14, 15, 16; standard axioms, documented unformalized bridges)</li>
+        <li><span class="legend-dot sb-ledger"></span><strong>5</strong> Ledger verified (Results 5, 10, 13, 19 first half, 23)</li>
+        <li><span class="legend-dot sb-paper"></span><strong>5</strong> Paper proof, no ledger record yet (Results 17, 18, 20, 21, 22)</li>
+        <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; math checked in Lean 4.36 core and ledger V-03239; 1 full + 11 core + 1 Lean-core-checked-but-refuted = 13 with Lean-checked math)</li>
       </ul>
     </section>
 
@@ -328,7 +328,7 @@
       <article class="result-card" id="card-15">
         <div class="result-card-top">
           <span class="result-num">Result 15</span>
-          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-ledger">Ledger verified</span></span>
         </div>
         <h3><a href="results/result-15-correctors-live-on-wrong-prices.html">Correctors live on wrong prices</a></h3>
         <p class="result-takeaway">For a large enough mistake with fixed units, how long correctors stay (not how eager believers are) sets the average error.</p>
@@ -340,7 +340,7 @@
       <article class="result-card" id="card-16">
         <div class="result-card-top">
           <span class="result-num">Result 16</span>
-          <span class="result-badges"><span class="rbadge rbadge-paper">Paper proof</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-paper">Paper proof</span></span>
         </div>
         <h3><a href="results/result-16-error-ends-when-expected.html">An error can end only because its end is expected</a></h3>
         <p class="result-takeaway">A visible wrong price can end solely because market participants expect its end.</p>

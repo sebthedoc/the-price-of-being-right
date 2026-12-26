@@ -1,0 +1,36 @@
+# Release Notes: Edition v53.59
+
+**Date:** 26 December 2026, 14:25:34 UTC
+**Previous edition:** v53.58 (`18e9a9f`)
+
+## Summary
+
+Edition v53.59 completes Batch 1 of the core monograph Lean 4.36 formalizations by publishing Results 15 and 16 under `proofs/lean/core-results/`:
+
+- 13 of 23 core monograph theorems now have Lean-checked math (1 full Lean check: Result 4; 11 core Lean checks: Results 1, 2, 3, 6, 7, 9, 11, 12, 14, 15, 16; 1 empirically refuted with Lean-checked core math: Result 8).
+- Primary bucket counts on `docs/our-results.html`: `1 + 11 + 5 + 5 + 1 = 23`.
+
+### 1. Lean 4.36 core formalization for Result 15
+
+- **Result 15 (`proofs/lean/core-results/Result15.lean`)**: *Correctors live on wrong prices* (Theorems 2.1 `w:thm:mean`, 2.2 `w:thm:both`, and Corollary `w:cor:rule`).
+  - 761 lines (36,283 bytes), SHA-256: `8e550cfdf27af4d72452640ada5a75b68c3a8277aa0ad00f139506c2a786747c`.
+  - Compiled on Lean 4.36.0 / Mathlib with exit code 0, zero errors, zero warnings, 34 theorems (+ 7 lemmas), zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms; 32 of 34 theorems carry `#print axioms` checks depending only on `[propext, Classical.choice, Quot.sound]` (`standaloneError_sub_eMean` and `eMean_indep_gamma` are omitted from `#print axioms`).
+  - Independent statement check: **PASS WITH NOTES**.
+  - **Proved in Lean 4:** exact algebraic identities relating `e_m`, `E`, `n`, `m`, `delta*`, `c`, and `h` (`eMean_eq_v_div_mRepro`, `standaloneError_sub_eMean`, `coexist_iff`, `boundary_iff`, `extinct_iff`, `coexist_with_hold_iff`, `eMean_lt_standalone_iff_delta_lt`, `eMean_chasing_factor`, scaling and monotonicity in `delta`, `c`, and `gamma`); the pure exponential-drain log-difference identity (`quiet_spell_doubling_wealth`); pointwise `HasDerivAt` identities for `ln w + L e` and `ln F`; FTC integral identities for `r`, `ln w + L e` (general `c` and `c = 0`), and `c = 0` strategy comparison; `in_transit_slice_bound`; non-circular `O(1/T)` convergence (`tendsto_mean_error_eMean`) and finite-`T` upper bounds (`mean_error_le_eMean_add_bound`, `mean_error_le_standalone_add_bound`); abstract extinction contradiction (`no_survival_when_eMean_gt_standalone`); and exact rational checks for all six worked table rows (`table_row1_coexist` through `table_row6_extinct`).
+  - **Unformalized bridges and audit notes:** outside Lean are the delayed inflow integral `I(t) = int_0^inf r(t - s) mu(ds)` and Fubini interchange proving `|R_transit(T)| <= C`, piecewise-smooth corner patching and ODE existence/uniqueness, derivation of the global bounds `w(t) <= w_hi` and `0 <= e(t) <= v`, the persistence/coexistence direction (`e_m < E => w` survives), convergence `e(t) -> E` when `e_m > E`, the unified `mean(e) = min(E, e_m)` statement of `w:thm:both`, the ODE derivation for nonzero holding cost `h > 0`, the full quiet-spell approximation of `w:cor:rule` for small `j > 0`, and the non-theorem stochastic shock heuristic for `c = 0`. Minor notes record that the six table witnesses prove their rational values directly via `unfold` + `norm_num` without instantiating the general theorems, and `Params` omits `1 < n` (harmless algebraically).
+
+### 2. Lean 4.36 core formalization for Result 16
+
+- **Result 16 (`proofs/lean/core-results/Result16.lean`)**: *A wrong price can end for no other reason than that its end is expected* (Theorems 5.2 `wl:thm:expected`, 6.1 `wl:thm:one`, 6.2 `wl:thm:cheap`, and 6.3 `wl:thm:otherside`).
+  - 724 lines (33,053 bytes), SHA-256: `6b9d2356c8fddb74546a76de48af5f2a4821434fb4b7ef9caf78d4113b725718`.
+  - Compiled on Lean 4.36.0 / Mathlib with exit code 0, zero errors, zero warnings, 35 theorems, zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms; 22 of 35 theorems carry `#print axioms` checks depending only on `[propext, Classical.choice, Quot.sound]` (13 helper theorems are omitted from `#print axioms`).
+  - Independent statement check: **PASS WITH NOTES**.
+  - **Section 4 formula check:** the independent statement audit flagged a missing leading factor `e` in Section 4's plain-text extraction of `y_2 = max (a - G(e))/(e_0 - e)`. Inspecting the live MathML in `docs/results/result-16-error-ends-when-expected.html` confirmed that both the `alttext` and the rendered `<mfrac>` numerator already include the leading factor `e`. The omission was a plain-text extraction artifact (as in Result 12), so the live MathML was left untouched.
+  - **Proved in Lean 4:** steady-state formulas and zero drift (`steadyX_eq_formula`, `steadyF_lt_v`, `steadyX_pos`, `steadyF_pos`, `steady_belief_drift_zero`); deterministic discounted-gap derivative, monotonicity, upper-bound half of `wl:eq:path`, constancy on `x > 0` segments, and escape contradiction (`hasDerivAt_discount_gap`, `discount_gap_antitone`, `no_arb_upper_bound`, `discount_gap_const`, `above_e0_no_uniform_bound`); touch function and `y_2` upper-bound obstruction and converse (`theta_eq_zero_iff`, `theta_eq_mul_q_sub_y`, `no_touch_above_y2`, `touch_in_Ioo_and_eq_q`); cubic polynomial structure and root counts for linear `b` (`thetaPoly_eval`, `theta_lin_exists_root_gt_e0`, `theta_lin_at_most_two_roots_lt_e0`, `theta_lin_exists_two_roots_of_pos`); endpoint concavity lemma for `wl:thm:otherside` (`inv_one_sub_le_chord`, `otherside_G_gt`, `otherside_drift_pos`); deterministic waiting-bound and contagion arithmetic for `wl:thm:cheap` (`one_sub_le_exp_neg`, `waiting_bound_pointwise`, `contagion_step_ineq`); and four nonvacuous witnesses on benchmark row 2 (`witness_steady_state`, `witness_y_004_roots`, `witness_y_0095_exact_root`, `witness_y_010_strictly_neg`).
+  - **Unformalized bridges and audit notes:** outside Lean are piecewise-`C^1` paths on `[0, inf)` and full `inf`/`min` equality in `wl:eq:path`, attainment of `max q = y_2` and the trajectory argument that an ending path starting above `e_1` hits a touch point, the ODE shooting existence proof of `exists y_1 > 0` and convergence `f(t) -> 0` in `wl:thm:expected`(iii), all of `wl:thm:one` (Brownian motion, Skorokhod reflection coupling, optimal stopping, shift invariance), probabilistic components of `wl:thm:cheap` (supermartingale optional stopping, Brownian hitting-time tail bound, anchor region, induction over `xi`, and `N(e) = r e`), and the reflected SDE survival argument in `wl:thm:otherside`. Minor notes record that the four witnesses prove their claims directly without invoking the general theorems, `witness_y_0095_exact_root` is a simple root below `y_2 ~ 0.0951` rather than a tangency point (its docstring is slightly imprecise), and the header comment at lines 16 to 17 is stale relative to the clean M4 compile.
+
+## Website updates
+
+- Added `.rbadge-lean-core` badge and honest Lean/bridge callout boxes on `docs/results/result-15-correctors-live-on-wrong-prices.html` (retaining `Ledger verified`) and `docs/results/result-16-error-ends-when-expected.html` (retaining `Paper proof`).
+- Updated `docs/our-results.html` cards `#card-15` and `#card-16` and the verification summary bar (`Lean checked in full: 1`, `Lean core checked: 11`, `Ledger verified: 5`, `Paper proof: 5`, `Refuted on data: 1`; sum = 23; 1 full + 11 core + 1 Lean-core-checked-but-refuted = 13 theorems with Lean-checked math).
+- Updated `docs/history.html`, `docs/index.html`, and `README.md` to Edition `v53.59`.
