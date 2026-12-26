@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 15:40:38 UTC | Edition v53.69**
+**Generated: 26 December 2026, 15:44:39 UTC | Edition v53.70**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.69: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.70: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -418,10 +418,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-47. Oki and Sato (2026): potential function for ascending auctions with frictions
 
-- **Status:** Open | **Chapter:** Ch. 12
-- **Source:** T. Oki and R. Sato, arXiv:2604.10563v3, Problem 6.2, pp. 22-23 (2026).
-- **Already done:** Draft counterexample found a missing convex hull in eq. (16) rather than settling the intended question.
-- **Still open:** Settle Problem 6.2 with the convex hull included.
+- **Status:** Solved (whole, negative answer) | **Chapter:** Ch. 12
+- **Source:** T. Oki and R. Sato, arXiv:2604.10563v3 (accepted at EC'26), Problem 6.2, pp. 22-23 (2026).
+- **Already done:** **Solved in v53.70 as [Problem 198](https://sebthedoc.github.io/the-price-of-being-right/solved/oki-sato-frictions-potential.html):** even with the convex hull included in condition (i), an explicit two-good, three-buyer market with linear non-separable payment functions yields a 2-row Farkas contradiction ruling out any polyhedral convex potential L and positive direction map d. Finite/rational market properties and cleared-denominator Farkas algebra are verified in pure Lean 4.36; the polyhedrality-to-constant-gradient real-analysis bridge is proved on paper.
+- **Still open:** Whether a smooth, non-polyhedral convex potential exists remains open (840-trial simplex sweep found no finite-set contradiction).
 
 ### T2-48. Sasaki (2026): self-confirming similarity and tacit collusion
 

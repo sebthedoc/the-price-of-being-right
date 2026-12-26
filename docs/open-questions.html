@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 15:40:38 UTC | Edition v53.69</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 15:44:39 UTC | Edition v53.70</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -837,16 +837,16 @@
   <p><strong>Already done:</strong> Event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified.</p>
   <p><strong>Still open:</strong> Joint limits delta -&gt; 1 faster than N -&gt; inf (or fixed N) beyond binary signals, and dropping extensive-form correlation in general.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-47 oki and sato (2026): potential function for ascending auctions with frictions ch. 12 open t. oki and r. sato, arxiv:2604.10563v3, problem 6.2, pp. 22-23 (2026). draft counterexample found a missing convex hull in eq. (16) rather than settling the intended question. settle problem 6.2 with the convex hull included.">
+<article class="oq-card" data-tier="2" data-search="t2-47 oki and sato (2026): potential function for ascending auctions with frictions ch. 12 solved problem 198 t. oki and r. sato, arxiv:2604.10563v3, problem 6.2, pp. 22-23 (2026). convex hull included, linear non-separable payments, 2-row farkas contradiction, pure lean 4.36.">
   <div class="oq-head">
     <span class="oq-id">T2-47</span>
-    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-badge oq-solved">Solved</span>
     <span class="oq-chap">Ch. 12</span>
   </div>
   <h3>Oki and Sato (2026): potential function for ascending auctions with frictions</h3>
-  <p class="oq-src"><strong>Source:</strong> T. Oki and R. Sato, arXiv:2604.10563v3, Problem 6.2, pp. 22-23 (2026).</p>
-  <p><strong>Already done:</strong> Draft counterexample found a missing convex hull in eq. (16) rather than settling the intended question.</p>
-  <p><strong>Still open:</strong> Settle Problem 6.2 with the convex hull included.</p>
+  <p class="oq-src"><strong>Source:</strong> T. Oki and R. Sato, arXiv:2604.10563v3 (accepted at EC'26), Problem 6.2, pp. 22-23 (2026).</p>
+  <p><strong>Already done:</strong> <strong>Solved in v53.70 as <a href="solved/oki-sato-frictions-potential.html">Problem 198</a>:</strong> even with the convex hull included in condition (i), an explicit two-good, three-buyer market with linear non-separable payment functions yields a 2-row Farkas contradiction ruling out any polyhedral convex potential L and positive direction map d. Finite/rational market properties and cleared-denominator Farkas algebra are verified in pure Lean 4.36; the polyhedrality-to-constant-gradient real-analysis bridge is proved on paper.</p>
+  <p><strong>Still open:</strong> Whether a smooth, non-polyhedral convex potential exists remains open (840-trial simplex sweep found no finite-set contradiction).</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-48 sasaki (2026): self-confirming similarity and tacit collusion ch. 11, 12 partial s. sasaki, self-confirming similarity, arxiv:2612.38196v1, pp. 58-59 (2026). small-noise kappa &gt; 0 pd polarization, global-maximizer collusive monoculture, and two-group threshold proved. m &gt;= 3 actions, general non-pd bound, learning foundation, and history-dependent play under small noise.">
   <div class="oq-head">
