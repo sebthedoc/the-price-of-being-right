@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.74. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 207: Self-confirming similarity witnesses in 3x3 and 4x4 supermodular PDs | The Price of Being Right</title>
+  <meta name="description" content="Part only. Lean 4.36 + Mathlib verifies exact zero-noise 3x3 and 4x4 strictly dominated supermodular PD SCSE witnesses with continuous simplex strict global-maximiser certificates and a 4x4 stepping-stone threshold-beating witness for Sasaki (2026).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 207</p>
+<h1>Problem 207: Self-confirming similarity witnesses in 3x3 and 4x4 supermodular Prisoner's Dilemmas</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Sasaki, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 12: Markets and mechanisms</a> and <a href="../chapters/learning.html">Chapter 11: Learning and adaptation</a>.</strong> Publishes the gate-verified Round-2 Lean formalization (<code>Main_r2.lean</code>, commit <code>881ead806</code>) constructing exact zero-noise 3x3 and 4x4 self-confirming similarity equilibrium witnesses with continuous simplex strict global-maximiser certificates.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>So Sasaki, <em>Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents</em>, <code>arXiv:2612.38196v1 [cs.GT]</code> (23 Dec 2026), pp. 58-59:</p>
+<blockquote class="exact-quote">Extend self-confirming similarity equilibrium and excess-cooperation results beyond two-action games to <span class="math-inline">M &ge; 3</span> actions, general non-PD settings, positive noise, learning foundations, and history-dependent play.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (exact zero-noise <span class="math-inline">&tau; = 0</span>, private-seed <span class="math-inline">a<sub>0</sub> = b<sub>0</sub> = c<sub>0</sub> = 0</span>, pure-group self-confirming similarity equilibrium witnesses for <span class="math-inline">M &isin; {3, 4}</span>; positive noise, finite-<span class="math-inline">T</span> overlap bounds, shared seeds, general <span class="math-inline">M &ge; 3</span> bounds, learning foundation, and history-dependent play remain open).</strong> In Lean 4.36.0 + Mathlib, <code>Main.lean</code> (copied from gate-verified Round-2 <code>Main_r2.lean</code>, commit <code>881ead806</code>, 555 lines, 24,767 bytes, 39/39 theorems strictly standard axioms or subsets) proves two exact witnesses: the 3x3 strictly dominated supermodular PD <code>U3</code> (with <code>det(B) = -1 &lt; 0</code>) and the pure-integer 4x4 stepping-stone witness <code>U4</code>, together with complete continuous-simplex strict global-maximiser certificates over all of <span class="math-inline">&Delta;<sub>3</sub></span> and <span class="math-inline">&Delta;<sub>4</sub></span>. In <code>U4</code>, the full-cooperator share <code>w_3 = 2/5</code> and every group's coupling <code>c_g &le; 2/5</code> lie strictly below the <code>{0, 3}</code> PD subgame threshold <code>alpha_{03} = 25/56</code> (strict gap <code>13/280</code>; average coupling <code>129/400 &lt; 25/56</code>), while intermediate groups 1 and 2 lift the normalized average action level to <code>0.7625 &gt; 25/56</code>.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>When AI agents interact in multi-action pricing or cooperation games and believe others play similarly to themselves, intermediate actions can act as stepping stones that sustain self-confirming excess cooperation even when the share of full cooperators and every individual group's similarity coupling fall strictly below the binary threshold required in the two-action subgame. The 3-price Bertrand witness also shows that moving from two prices to three tightens the high-price monoculture threshold from <code>c &ge; 1/2</code> to <code>c &ge; 5/6</code>.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>Sasaki2026</code>:</p><div class="formula-block"><code>two_group_scse_iff_P_le_T : hasTwoGroupSCSE R S T P &lt;-&gt; P &lt;= T<br>U4_stepping_stone_beats_2action_threshold : w3 = 2/5 &lt; 25/56 = alpha_03 (gap 13/280)<br>U3_group{0,1,2}_strict_global_max_simplex (all of Delta_3)<br>U4_group{0,1,2,3}_strict_global_max_simplex (all of Delta_4)</code></div><p>Also proved: <code>local_threshold_lt_global</code>, <code>witness_pd_kappa_pos</code>, <code>stag_hunt_has_two_group_scse</code>, <code>coord_no_two_group_scse</code>, <code>U3_strict_dominance</code>, <code>U3_mutual_increasing</code>, <code>U3_strictly_supermodular</code>, <code>U3_data_consistency_real</code>, <code>U3_det_B_neg</code>, <code>Uindef_indefinite_saddle</code>, <code>Uprice_monoculture_high_iff</code>, <code>Uprice_monoculture_tight_at_5_6</code>, <code>U4_strict_dominance</code>, <code>U4_mutual_increasing</code>, <code>U4_strictly_supermodular</code>, and <code>U4_data_consistency_real</code>.</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<p><strong>This is a partial advance (verified zero-noise witnesses for <span class="math-inline">M &isin; {3, 4}</span>), not a full resolution of Sasaki (2026)'s open problems.</strong></p>
+<ul>
+<li>Zero noise (<code>tau = 0</code>) and private seeds (<code>a_0 = b_0 = c_0 = 0</code>) only; positive noise (<code>tau &gt; 0</code>), finite-<code>T</code> sample-overlap bounds, and shared seeds are not formalized.</li>
+<li>Explicit <code>M = 3</code> and <code>M = 4</code> witnesses only, not a general <code>M &ge; 3</code> excess-cooperation bound or logit-response curve characterization.</li>
+<li>Learning foundations and history-dependent play within a match remain open (Sasaki 2026, pp. 58-59).</li>
+<li>In <code>Main.lean</code>, <code>U3_data_consistency_real</code> and <code>U4_data_consistency_real</code> omit explicit conjuncts for <code>0 &le; c_g &le; 1</code>, <code>s_g &ge; 0</code>, <code>sum s_g = 1</code>, and <code>sum w = 1</code> (trivially satisfied by the rational literals and verified in Python); <code>two_group_scse_iff_P_le_T</code> encodes the pure-integer linear inequalities without <code>kappa &gt; 0</code>; and <code>Uprice_monoculture_high_iff</code> checks pure deviations only.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (555 lines, 24,767 bytes, copied from gate-verified Round-2 <code>Main_r2.lean</code> commit <code>881ead806</code>, compiled on Lean 4.36.0 + Mathlib with exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; all 39/39 theorems depend strictly on <code>[propext, Classical.choice, Quot.sound]</code> or subsets thereof). Header comment in <code>Main.lean</code> mentions Lean <code>4.37.1</code> (from M5); the M4 gate audit verified clean compilation on Lean <code>4.36.0</code> + Mathlib. Independent exact-rational Python (<code>fractions.Fraction</code>) audit confirmed all 9 <code>2x2</code> minors of <code>U3</code>, all 36 <code>2x2</code> minors of <code>U4</code>, all simplex constraints, and all quadratic decompositions. (Only the gate-verified Round-2 file is published here.)</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (555 lines total)</summary><pre><code>import Mathlib.Tactic
+
+/-!
+# Sasaki (2026) Self-Confirming Similarity Collusion - Verified Lean 4.37.1 + Mathlib Formalization
+
+Paper: So Sasaki, *"Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents"*,
+`arXiv:2612.38196v1` (23 Dec 2026).
+
+Contents (0 `sorry`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`):
+  1. General 2×2 symmetric games with strategic complements (κ &gt; 0):
+     - Sharp equivalence: polarized two-group global-max SCSE exists iff P ≤ T.
+     - Strict gap between local (logit FOC) and global-maximiser thresholds.
+     - Canonical exact witnesses: PD, Stag Hunt (T &gt; P), Pure Coord (T &lt; P).
+  2. Round 1 3×3 strictly dominated supermodular PD 3-group SCSE (`U3`):
+     - Strict dominance, strictly increasing mutual payoffs, all four 2×2 minors &gt; 0.
+     - Exact data-consistency `c_g e_g + (1 - c_g) s_g = w` with `s_g ∈ Δ₃`.
+     - **NEW (Round 2):** Exact continuous 2-simplex global-maximiser certificates
+       on ALL of `Δ₃ = {(x₀, x₁, x₂) ∈ ℝ³ | xᵢ ≥ 0 ∧ x₀ + x₁ + x₂ = 1}` via strictly
+       positive homogeneous quadratic decompositions (`V_g(x) ≤ V_g(e_g)` and equality
+       iff `x = e_g`) for all three groups.
+  3. Failure of convexity in 3×3 strictly supermodular games:
+     - `Uindef` (`d = (1,4,4,1)`): all four 2×2 minors &gt; 0, `det(B) = -60 &lt; 0` (indefinite saddle).
+     - `U3`: `det(B) = -1 &lt; 0` (yet still has strict pure global maximisers on all of `Δ₃`!).
+  4. 3-price differentiated Bertrand pricing game (`Uprice`):
+     - Unique NE at `p = 2`, monopoly at `p = 4`, all four 2×2 minors = 2 &gt; 0.
+     - High-price monoculture threshold `c ≥ 5/6` (strictly tighter than `{2,4}` subgame `c ≥ 1/2`).
+  5. **NEW (Round 2):** Exact 4×4 strictly dominated supermodular PD 4-group SCSE
+     AND stepping-stone threshold-beating witness (`U4`):
+     - `U4(a_i, a_j) = a_i * a_j - C_i` with `a = (10,12,13,14)`, `m = (15,17,18)`.
+     - Strict dominance `0 ≻ 1 ≻ 2 ≻ 3`, mutual payoffs `100 &lt; 114 &lt; 122 &lt; 131`,
+       all nine elementary 2×2 minors strictly positive (`[[4,2,2],[2,1,1],[2,1,1]]`).
+     - Population marginal `w = (1/20, 1/5, 7/20, 2/5)`, couplings `c = (0, 1/5, 7/20, 2/5)`.
+     - Stepping-stone theorem: the `{0,3}` subgame is a genuine PD with threshold
+       `α_{03} = 25/56`, while BOTH `w₃ = 2/5 &lt; 25/56` AND `max_g c_g = 2/5 &lt; 25/56`
+       (strict gap `13/280`), and average coupling `c̄ = 129/400 &lt; 25/56`.
+     - Exact data-consistency `c_g e_g + (1 - c_g) s_g = w` with `s_g ∈ Δ₄`.
+     - Exact continuous 3-simplex global-maximiser certificates on ALL of `Δ₄`
+       (`V_g(x) ≤ V_g(e_g)` and equality iff `x = e_g`) for all four groups!
+-/
+</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>So Sasaki (2026, <code>arXiv:2612.38196v1</code>) introduced self-confirming similarity equilibrium, established identification and excess cooperation results primarily for two-action settings, and outlined extensions to <span class="math-inline">M &ge; 3</span> actions, general non-PD bounds, learning foundations, and history-dependent play as open questions on pp. 58-59.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 across arXiv API (<code>2612.38196</code> remains at <code>v1</code> only; no other 2025-2026 So Sasaki papers), Crossref, OpenCitations (0 citations and 0 references), Semantic Scholar author endpoint (<code>citationCount: 0</code>), Zenodo (positive control passed: 299 hits), DataCite (positive control passed, <code>client_id:</code> topic queries and all 15 frequent depositors), and GitHub <code>lefttosolve2/open-math-agents</code> issues search. OpenAlex and Semantic Scholar paper/citation endpoints returned HTTP 429; GitHub code/tree API returned HTTP 403. Verdict: <strong>no prior answer found</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>An independent AI reader audited <code>Main_r2.lean</code> (commit <code>881ead806</code>), all 39 theorems' axiom sets, and all exact-rational matrix, minor, data-consistency, and quadratic-decomposition checks (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>). No independent human referee has examined it.</p></section>
+<p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="tang-wang-tight.html"><span>Previous</span>Problem 206: Tang and Wang (2026) asymptotic recurrence certificate (Part)</a>
+<a href="problem-56-when-option-quotes-fail-only-the-last-condition.html"><span>Next</span>Problem 56: How bad is it when option quotes fail only the last condition?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.74, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

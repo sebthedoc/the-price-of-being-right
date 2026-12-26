@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 192 published open problems in this field (145 in full and 47 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 194 published open problems in this field (145 in full and 49 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -6793,5 +6793,37 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 *The answer.* Part only. `Main.lean` proves the finite two-good bundle-recombining LP-relaxation parallelogram swap (`lp_parallelogram_swap`), Fourier-Motzkin zonotope lemma (`zonotope_box_lemma`), pointwise four-gap domination and truncated-square bounds, isolated two-seller algebraic helpers, discrete finite-sum (`[Fintype alpha]`) Hellinger/TV/Le Cam and `L^2` expectation-shift inequalities, and scalar wrappers for Fisher-information shift, local smoothly-weighted transport, and Step 1-3 aggregation. Continuous measure theory, Fisher information, LP-IP equivalence (unimodularity), Step 3 same-allocation price-impact constant `C_s`, and rough interior densities (`I_f^{loc} = infinity`, e.g., cusp and Weierstrass, checked empirically in 1D `k`-DA simulations only) remain outside Lean or open.
 
 *Lean.* [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) (929 lines, 48,676 bytes, Lean 4.36 + Mathlib, commit `52973fe8e`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 21/21 checked theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 206: Tightened asymptotic recurrence certificate for SPA with reserve (rho* <= 2000000/3292309) (Part)
+
+**Source:** Zhihao Gavin Tang and Shixin Wang, *Robust Mechanism Design with Anonymous Information*, `arXiv:2602.20429v3` (submitted 24 Feb 2026, updated 5 Nov 2026), Section 6.
+
+**Whole or part:** part.
+
+*The question.* Tighten the worst-case competitive-ratio upper bound `rho* <= 1/1.646 = 1000/1646` (prior Lean certificate `10000/16461`) for robust single-item mechanism design when only the distribution of the second-highest order statistic is known.
+
+*The answer.* Part only. `Main.lean` certifies the exact asymptotic 2-level recurrence `sWeight m + ((m - sWeight m) + t * (1 - sWeight (m + 1) / (m + 1))) / sqrt((m + t)^2 - m) >= 3292309/2000000` (`vCert = 1.6461545`) for all integers `m >= 2` and all real `t >= 0`, with `sWeight m in [0, 1]` and `2000000/3292309 < 10000/16461 < 1000/1646` (`~0.607476394`). This closes 99.25% of the gap from `16461/10000` to the exact 2-level recurrence supremum `v_2* ~ 1.646154911812`. This yields a conditional/candidate upper bound only: the mechanism-to-recurrence definitions are not formalized in Lean, and the analytic proof that the worst-case product prior reduces to the `(m, r = m, k)` adversary family for general `n` remains open (checked numerically only for `n = 3..6` in the parent hunt).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/tang-wang-tight/Main.lean) (242 lines, 11,145 bytes, Lean 4.36 + Mathlib, from `Draft.lean` commit `43c50dff9`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 9/9 theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 207: Self-confirming similarity witnesses in 3x3 and 4x4 supermodular Prisoner's Dilemmas (Part)
+
+**Source:** So Sasaki, *Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents*, `arXiv:2612.38196v1 [cs.GT]` (23 Dec 2026), pp. 58-59.
+
+**Whole or part:** part.
+
+*The question.* Extend self-confirming similarity equilibrium and excess-cooperation results beyond two-action games to `M >= 3` actions, general non-PD settings, positive noise, learning foundations, and history-dependent play.
+
+*The answer.* Part only (gate-verified Round-2 file `Main_r2.lean`, commit `881ead806`). `Main.lean` proves exact zero-noise (`tau = 0`), private-seed (`a_0 = b_0 = c_0 = 0`), pure-group self-confirming similarity equilibrium witnesses in strictly dominated, strictly supermodular Prisoner's Dilemmas: `U3` (`3x3`, `det(B) = -1 < 0`) and the pure-integer stepping-stone witness `U4` (`4x4`, where the full-cooperator share `w_3` and every group's coupling `c_g` satisfy `c_g <= w_3 = 2/5 < 25/56 = alpha_{03}`, strict gap `13/280`, average coupling `129/400 < 25/56`, while intermediate groups lift the normalized average action to `0.7625 > 25/56`), with complete continuous-simplex strict global-maximiser certificates over all of `Delta_3` and `Delta_4`, plus the `2x2` integer characterization, an indefinite `3x3` supermodular saddle, and a `3`-price Bertrand monoculture threshold (`c >= 5/6`). Positive noise (`tau > 0`), finite-`T` overlap bounds, shared seeds, general `M >= 3` bounds, learning foundation, and history-dependent play remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean) (555 lines, 24,767 bytes, Lean 4.36.0 + Mathlib, from `Main_r2.lean` commit `881ead806`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 39/39 theorems strictly `[propext, Classical.choice, Quot.sound]` or subsets).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.

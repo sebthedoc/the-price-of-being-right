@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.74. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 206: Tightened asymptotic recurrence certificate for SPA with reserve | The Price of Being Right</title>
+  <meta name="description" content="Part only. Lean 4.36 + Mathlib verifies an exact asymptotic 2-level recurrence certificate vCert = 3292309/2000000 (rho* &lt;= 2000000/3292309 &lt; 10000/16461) for Tang and Wang (2026, Sec. 6). Analytic global adversary reduction remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 206</p>
+<h1>Problem 206: Tightened asymptotic recurrence certificate for SPA with reserve (rho* &le; 2000000/3292309)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Tang and Wang, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/tang-wang-tight/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 12: Markets and mechanisms</a>.</strong> Verifies an exact rational certificate for the asymptotic 2-level recurrence behind the tightened competitive-ratio upper bound in robust single-item auctions with a known second-highest order statistic.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Zhihao Gavin Tang and Shixin Wang, <em>Robust Mechanism Design with Anonymous Information</em>, <code>arXiv:2602.20429v3</code> (submitted 24 Feb 2026, updated 5 Nov 2026), Section 6:</p>
+<blockquote class="exact-quote">Tighten the worst-case competitive-ratio upper bound <span class="math-inline">&rho;* &le; 1 / 1.646 = 1000 / 1646</span> for robust single-item mechanism design when only the distribution of the second-highest order statistic is known.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (Lean-verified asymptotic 2-level recurrence certificate yielding a conditional/candidate upper bound <span class="math-inline">&rho;* &le; 2000000 / 3292309 &approx; 0.607476394</span>; the analytic global adversary reduction from general <span class="math-inline">n</span> to the <span class="math-inline">(m, r = m, k)</span> adversary family is not yet proved on paper or formalized in Lean).</strong> In Lean 4.36 + Mathlib, <code>Main.lean</code> (from <code>Draft.lean</code>, commit <code>43c50dff9</code>, 242 lines, 11,145 bytes, 9/9 theorems strictly standard axioms) certifies <code>vCert = 3292309/2000000 = 1.6461545</code> across all integers <span class="math-inline">m &ge; 2</span> and all real <span class="math-inline">t &ge; 0</span>, strictly improving both the earlier <code>10000/16461</code> certificate and the paper bound <code>1000/1646</code>. This closes 99.25% of the gap from <code>16461/10000</code> to the exact 2-level recurrence supremum <span class="math-inline">v<sub>2</sub>* &approx; 1.646154911812</span>.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>When a seller sets reserves or backup allocations knowing only the anonymous distribution of the second-highest value, worst-case revenue guarantees reduce to an asymptotic recurrence balancing immediate extraction against the risk of losing the highest bidder. The exact rational certificate pins down the 2-level recurrence ceiling to six decimal places with zero floating-point error, showing that further improvements beyond <code>2000000/3292309</code> require a richer mechanism class rather than sharper weights in the same recurrence.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>TangWang2026</code> (with <code>sStar = 1292309/2000000</code>, <code>kTail = 8077/12500</code>, head weights for <code>m = 2..11</code>, and tail <code>s_m = sStar + kTail / m</code> for <code>m &ge; 12</code>):</p><div class="formula-block"><code>sWeight m + ((m - sWeight m) + t * (1 - sWeight (m + 1) / (m + 1))) / sqrt((m + t)^2 - m) &gt;= 3292309 / 2000000</code></div><p>Key declarations: <code>ratio_lt_prev</code> (<code>2000000/3292309 &lt; 10000/16461</code>), <code>ratio_lt_tw</code> (<code>2000000/3292309 &lt; 1000/1646</code>), <code>sWeight_mem_Icc</code>, <code>coeff_pos</code>, <code>quadA2_nonneg_tail</code>, <code>quadA0_nonneg_tail</code>, <code>quadDisc_nonneg_tail</code>, <code>cert_quad_conditions</code>, and <code>main_recurrence_bound</code>.</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<p><strong>This is a partial result: a complete, unconditional proof of <span class="math-inline">&rho;* &le; 2000000/3292309</span> for Tang and Wang (2026, Sec. 6) is not yet established.</strong> Specifically:</p>
+<ul>
+<li><code>Main.lean</code> does not formalize the distributions <code>G_{n,alpha}</code>, product priors <code>F_n(G_{n,alpha})</code>, mechanism <code>M(b)</code>, DSIC/IR/feasibility, <code>S_2(G)</code>, <code>R_2(G)</code>, or <code>rho*</code>.</li>
+<li>In the parent hunt's paper notes, the analytic proof that <code>inf_{F in F_n(G_{n,alpha})} Rev(M(b), F)</code> is minimized on the <code>(m, r = m, k)</code> adversary family for general <code>n</code> (ruling out arbitrary <code>r &lt; m</code> and non-binary supports, plus rigorous <code>alpha -&gt; 0</code> and <code>n -&gt; infinity</code> limit control) remains unproved and was checked numerically only for <code>n = 3, 4, 5, 6</code> via SLSQP.</li>
+<li>Determining the exact tight worst-case competitive ratio <code>rho*</code> remains open.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (242 lines, 11,145 bytes, Lean 4.36 + Mathlib, from <code>Draft.lean</code> commit <code>43c50dff9</code>, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; all 9/9 theorems depend strictly on <code>[propext, Classical.choice, Quot.sound]</code>). An independent exact-rational Python (<code>fractions.Fraction</code>) audit confirmed all head weights <code>m = 2..11</code>, all Horner-form tail polynomials against the rational functions at <code>k = 0..11</code>, and the boundary cases <code>t = 0</code> and <code>t -&gt; infinity</code>. The mechanism-to-recurrence reduction and global adversary minimization stay on paper / numerical checks only.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/tang-wang-tight/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/tang-wang-tight/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (242 lines total)</summary><pre><code>/-
+  Draft.lean - Lean 4.36 verified certificate for the tightened upper bound
+  rho* &lt;= 2000000 / 3292309 (≈ 0.607476394227 &lt; 10000 / 16461) on
+  Tang &amp; Wang (2026, arXiv:2602.20429v3), Section 6.
+
+  Certifies the exact asymptotic 2-level recurrence:
+    s_m + ((m - s_m) + t * (1 - s_{m+1}/(m+1))) / sqrt((m+t)^2 - m) &gt;= vCert
+  for ALL integers m &gt;= 2 and ALL real t &gt;= 0, with zero floating-point error
+  and zero sorry.
+
+  Verified certificate:
+    vCert = 3292309 / 2000000 = 1.6461545  (exact 2-level sup v_2* ≈ 1.646154911812)
+    sStar = 1292309 / 2000000 = vCert - 1
+    kTail = 8077 / 12500      = 0.64616 &gt; sStar
+    M0    = 12
+-/
+import Mathlib.Tactic
+
+namespace TangWang2026
+
+/-- Target revenue ratio certificate: `vCert = 3292309 / 2000000 = 1.6461545`. -/
+def vCert : ℚ := 3292309 / 2000000
+
+/-- Asymptotic limit parameter `sStar = vCert - 1 = 1292309 / 2000000`. -/
+def sStar : ℚ := 1292309 / 2000000
+
+/-- Tail constant `kTail = 8077 / 12500 = 0.64616 &gt; sStar`. -/
+def kTail : ℚ := 8077 / 12500
+
+/-- Explicit backup-allocation weights `s m = m * b_m ∈ [0, 1]` for `m ≥ 2`. -/
+def sWeight : ℕ → ℚ
+  | 0 =&gt; 0
+  | 1 =&gt; 0
+  | 2 =&gt; 1
+  | 3 =&gt; 8616027 / 10000000
+  | 4 =&gt; 251929 / 312500
+  | 5 =&gt; 7742053 / 10000000
+  | 6 =&gt; 1507239 / 2000000
+  | 7 =&gt; 1486807 / 2000000
+  | 8 =&gt; 7753181 / 10000000
+  | 9 =&gt; 1
+  | 10 =&gt; 1
+  | 11 =&gt; 1
+  | m =&gt; sStar + kTail / (m : ℚ)
+</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Tang and Wang (2026, <code>arXiv:2602.20429v3</code>, Section 6) studied robust single-item mechanism design with anonymous order-statistic information and established the interval <code>0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076</code> (with <code>2 - sqrt(2)</code> lower bound for the second-highest order statistic without regularity, and <code>n = 2</code> ratio <code>2/3</code>). The earlier Lean certificate in this project proved <code>10000/16461</code>.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 (without searching or leaking our new constant) across arXiv API (initial HTTP 200 batch), OpenCitations v2 (0 citations to <code>10.48550/arxiv.2602.20429</code>), Zenodo (positive control passed, HTTP 200), DataCite (positive control passed, topic queries and all 15 frequent depositors HTTP 200), GitHub <code>lefttosolve2/open-math-agents</code> (read-only shallow git clone scan of all 227,752 tracked files), and web search. Crossref, Semantic Scholar, OpenAlex, and follow-up arXiv queries returned HTTP 429; GitHub REST API returned HTTP 403. Verdict: <strong>no prior answer found</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>An independent AI reader audited <code>Draft.lean</code> (commit <code>43c50dff9</code>), all 9 theorems' axiom sets, and all exact-rational algebraic and boundary checks (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>). No independent human referee has examined it.</p></section>
+<p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="zy-gap-iii.html"><span>Previous</span>Problem 205: Zachariadis and Yang (2026) OA.5.4 parallelogram swap (Part)</a>
+<a href="sasaki-2026-self-confirming-similarity-collusion.html"><span>Next</span>Problem 207: Sasaki (2026) self-confirming similarity witnesses (Part)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.74, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 16:33:17 UTC | Edition v53.73**
+**Generated: 26 December 2026, 16:40:58 UTC | Edition v53.74**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.73: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.74: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -427,14 +427,14 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Partial | **Chapter:** Ch. 11, 12
 - **Source:** S. Sasaki, Self-Confirming Similarity, arXiv:2612.38196v1, pp. 58-59 (2026).
-- **Already done:** Small-noise kappa > 0 PD polarization, global-maximizer collusive monoculture, and two-group threshold proved.
+- **Already done:** Small-noise kappa > 0 PD polarization, global-maximizer collusive monoculture, and two-group threshold proved. **Part solved in v53.74 as [Problem 207 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/sasaki-2026-self-confirming-similarity-collusion.html):** gate-verified Round-2 Lean 4.36.0 + Mathlib (`Main.lean`, from `Main_r2.lean` commit `881ead806`, 39/39 std axioms) verifies zero-noise `U3` and pure-integer `U4` stepping-stone SCSE witnesses (`w_3 = max_g c_g = 2/5 < 25/56`) with continuous `Delta_3`/`Delta_4` strict global-maximiser certificates.
 - **Still open:** M >= 3 actions, general non-PD bound, learning foundation, and history-dependent play under small noise.
 
 ### T2-49. Tang and Wang (2026): tight ratio of SPA with reserve (known 2nd order statistic)
 
 - **Status:** Partial paper proof | **Chapter:** Ch. 12
 - **Source:** Z. G. Tang and S. Wang, Robust Mechanism Design with Anonymous Information, arXiv:2602.20429v3, Sec. 6 (2026).
-- **Already done:** Universal interval narrowed to 0.5857 < rho* <= 1/1.646 < 0.6076 on paper (n=2 ratio is 2/3).
+- **Already done:** Universal interval narrowed to 0.5857 < rho* <= 1/1.646 < 0.6076 on paper (n=2 ratio is 2/3). **Part solved in v53.74 as [Problem 206 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/tang-wang-tight.html):** Lean 4.36 + Mathlib (`Main.lean`, from `Draft.lean` commit `43c50dff9`, 9/9 std axioms) certifies `vCert = 3292309/2000000` for all `m >= 2, t >= 0`, yielding conditional bound `rho* <= 2000000/3292309 < 10000/16461` (analytic global adversary reduction remains open).
 - **Still open:** Determine the exact tight worst-case ratio rho* and formalize in Lean 4.
 
 ### T2-50. Zachariadis and Yang (2026): bundle-recombining double auction ex-ante rate

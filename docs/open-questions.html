@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 16:33:17 UTC | Edition v53.73</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 16:40:58 UTC | Edition v53.74</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -856,7 +856,7 @@
   </div>
   <h3>Sasaki (2026): self-confirming similarity and tacit collusion</h3>
   <p class="oq-src"><strong>Source:</strong> S. Sasaki, Self-Confirming Similarity, arXiv:2612.38196v1, pp. 58-59 (2026).</p>
-  <p><strong>Already done:</strong> Small-noise kappa &gt; 0 PD polarization, global-maximizer collusive monoculture, and two-group threshold proved.</p>
+  <p><strong>Already done:</strong> Small-noise kappa &gt; 0 PD polarization, global-maximizer collusive monoculture, and two-group threshold proved. <strong>Part solved in v53.74 as <a href="solved/sasaki-2026-self-confirming-similarity-collusion.html">Problem 207 (Part)</a>:</strong> gate-verified Round-2 Lean 4.36.0 + Mathlib (<code>Main.lean</code>, from <code>Main_r2.lean</code> commit <code>881ead806</code>, 39/39 std axioms) verifies zero-noise <code>U3</code> and pure-integer <code>U4</code> stepping-stone SCSE witnesses (<code>w_3 = max_g c_g = 2/5 &lt; 25/56</code>) with continuous <code>Delta_3</code>/<code>Delta_4</code> strict global-maximiser certificates.</p>
   <p><strong>Still open:</strong> M &gt;= 3 actions, general non-PD bound, learning foundation, and history-dependent play under small noise.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-49 tang and wang (2026): tight ratio of spa with reserve (known 2nd order statistic) ch. 12 partial paper proof z. g. tang and s. wang, robust mechanism design with anonymous information, arxiv:2602.20429v3, sec. 6 (2026). universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3). determine the exact tight worst-case ratio rho* and formalize in lean 4.">
@@ -867,7 +867,7 @@
   </div>
   <h3>Tang and Wang (2026): tight ratio of SPA with reserve (known 2nd order statistic)</h3>
   <p class="oq-src"><strong>Source:</strong> Z. G. Tang and S. Wang, Robust Mechanism Design with Anonymous Information, arXiv:2602.20429v3, Sec. 6 (2026).</p>
-  <p><strong>Already done:</strong> Universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3).</p>
+  <p><strong>Already done:</strong> Universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3). <strong>Part solved in v53.74 as <a href="solved/tang-wang-tight.html">Problem 206 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, from <code>Draft.lean</code> commit <code>43c50dff9</code>, 9/9 std axioms) certifies <code>vCert = 3292309/2000000</code> for all <code>m &gt;= 2, t &gt;= 0</code>, yielding conditional bound <code>rho* &lt;= 2000000/3292309 &lt; 10000/16461</code> (analytic global adversary reduction remains open).</p>
   <p><strong>Still open:</strong> Determine the exact tight worst-case ratio rho* and formalize in Lean 4.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-50 zachariadis and yang (2026): bundle-recombining double auction ex-ante rate ch. 12 partial k. e. zachariadis and y. yang, the value of recombining bundles in double auctions, arxiv:2608.06134v4, oa.5.4, p. 65 (2026). positive-part reading refuted; one-good net reading proved on paper (lean checks helper steps only). net reading across the entire bounded reporting box for multi-good rules.">
