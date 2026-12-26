@@ -797,6 +797,7 @@ details.chapter > summary h2 {
 }
 
 .sb-lean { background: #1e7a46; }
+.sb-lean-core { background: #2e9a62; }
 .sb-ledger { background: #1d4e89; }
 .sb-paper { background: #7f8c9b; }
 .sb-refuted { background: #b23a32; }
@@ -984,6 +985,12 @@ details.chapter > summary h2 {
 .rbadge-lean {
   background: var(--ok-bg);
   color: var(--ok-ink);
+}
+
+.rbadge-lean-core {
+  background: #e6f5ed;
+  color: #16653b;
+  border: 1px solid #86cca6;
 }
 
 .rbadge-lean-step {
