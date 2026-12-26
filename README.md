@@ -8,7 +8,7 @@
 
 **Open problems solved.** We have solved 182 published open problems in this field (144 in full and 38 in part), with Lean-checked proofs. [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
 
-**Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are recorded neutrally on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
+**Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are listed on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 
 **Call for empirical tests.** Because no core theorem has yet passed a decisive test on market data, researchers with market data are warmly invited to test and try to refute the prepared predictions on [Call for Empirical Tests](https://sebthedoc.github.io/the-price-of-being-right/test-it.html) (or in [`EMPIRICAL_TESTS.md`](EMPIRICAL_TESTS.md)).
 

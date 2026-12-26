@@ -2,7 +2,7 @@
 
 This page records cases where a result from *The Price of Being Right* (checked in Lean 4, unless explicitly marked as on paper below) contradicts a theorem or claim stated in another published paper or preprint.
 
-We state each disagreement neutrally, giving the exact source, version, and statement checked, what our formal proof covers versus what remains on paper, and links to the verification files. No authors have been contacted. If you spot an error in our formalization, an unstated convention in the source, or a newer version or correction that resolves the disagreement, please open an issue or send a correction — we will update this page promptly.
+For each disagreement we give giving the exact source, version, and statement checked, what our formal proof covers versus what remains on paper, and links to the verification files. No authors have been contacted. If you spot an error in our formalization, an unstated convention in the source, or a newer version or correction that resolves the disagreement, please open an issue or send a correction — we will update this page promptly.
 
 > **Scope note:** This page lists only contradictions with **stated theorems or claims** (plus the withdrawn direction of Bayraktar and Yu, 2018). Answers to questions that authors explicitly marked as open conjectures or unresolved (for example, `medrano-vives-existence`, `rosu-2009-price-overshooting`, `banerjee-et-al-2023-redundant-information-uniqueness`, `abmf-degroot-prob-matching`, and `zhou-etal-prepayment-alpha-zero`) appear on the main results page rather than here.
 
