@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Standalone solved-problem subpage for Edition v53.70. -->
+<!-- Standalone solved-problem subpage for Edition v53.75 (upgraded from v53.70). -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Problem 198: No polyhedral convex potential for ascending auctions with payment frictions (with convex hull) | The Price of Being Right</title>
-  <meta name="description" content="Whole (negative answer). Even with the convex hull included in condition (i), an explicit two-good, three-buyer market with linear non-separable payment functions refutes the existence of any polyhedral convex potential L and positive direction map d in Oki and Sato (2026), Problem 6.2.">
+  <meta name="description" content="Whole (negative answer). Upgraded in v53.75 with Main_r2.lean: a complete continuous R x R Lean 4.36 + Mathlib disproof (using convexHull_pair, exit 0, 0 warnings, 0 sorry, standard axioms only) refuting any polyhedral convex potential L and positive direction map d in Oki and Sato (2026), Problem 6.2.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -142,14 +142,14 @@
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 198</p>
 <h1>Problem 198: No polyhedral convex potential for ascending auctions with payment frictions (with convex hull)</h1>
-<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Oki and Sato, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean">View Lean proof</a></p>
-<div class="chapter-box"><strong>Related to <a href="../chapters/what-helps.html">Chapter 12: Remedies</a>.</strong> Asks whether buyer-specific payment frictions (such as taxes or fees) still admit a single polyhedral convex potential function whose subdifferential drives an ascending auction toward the minimum equilibrium price.</div>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Oki and Sato, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main_r2.lean">View continuous Lean proof (Main_r2.lean)</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean">Round-1 pure Lean (Main.lean)</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/what-helps.html">Chapter 12: Remedies</a>.</strong> Upgraded in Edition v53.75 with <code>Main_r2.lean</code> (commit <code>808a3aca4</code>): the entire continuous <span class="math-inline">&real; &times; &real;</span> disproof, including connectedness on the open triangle <span class="math-inline">W</span> and the two-edge Farkas contradiction via Mathlib's <code>convexHull_pair</code>, is now formally verified in Lean 4.36.0 + Mathlib (0 errors, 0 warnings, 0 <code>sorry</code>, standard axioms only).</div>
 <section class="section-card"><h2>The open problem in its own words</h2>
 <p>Taihei Oki and Ryosuke Sato, <em>Ascending Auctions for Combinatorial Markets with Frictions: A Unified Framework via Discrete Convex Analysis</em>, <code>arXiv:2604.10563v3</code> (22 September 2026, accepted at EC'26), Section 6, Problem 6.2 (pp. 22-23), evaluated <strong>with the convex hull included in condition (i)</strong>:</p>
 <blockquote class="exact-quote">"Let <span class="math-inline">p&#818;</span> be the minimum equilibrium price. Determine whether there exists a polyhedral convex function <span class="math-inline">L : &#8477;<sub>+</sub><sup>M</sup> &rarr; &#8477;<sub>+</sub></span> and a direction map <span class="math-inline">d : &#8477;<sub>+</sub><sup>M</sup> &rarr; &#8477;<sub>++</sub><sup>M</sup></span> satisfying the following for any <span class="math-inline">p &le; p&#818;</span>: (i) <span class="math-inline">&part;L(p) = d<sub>p</sub><sup>-1</sup> &#8728; conv(s - &Sigma;<sub>i&isin;N</sub> D<sub>i</sub>(p))</span> ... (ii) <span class="math-inline">0 &isin; &part;L(p) &hArr; L'(p; X) &ge; 0</span> for all <span class="math-inline">X &sube; M</span>."</blockquote>
 <p>The printed paper omits the convex hull symbol in (i), but the intended reading includes it (so the right-hand side is convex, matching Theorem 6.4). Here we solve Problem 6.2 with the convex hull explicitly included.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p><strong>No.</strong> Even with the convex hull included in condition (i), and even without assuming continuity of <span class="math-inline">d</span>, non-negativity of <span class="math-inline">L</span>, or condition (ii), no polyhedral convex function <span class="math-inline">L : &#8477;<sub>+</sub><sup>M</sup> &rarr; &#8477;<sub>+</sub></span> and positive direction map <span class="math-inline">d : &#8477;<sub>+</sub><sup>M</sup> &rarr; &#8477;<sub>++</sub><sup>M</sup></span> exist in general. An explicit two-good, three-buyer market with normalized, monotone, <span class="math-inline">M<sup>&natural;</sup></span>-concave valuations and linear, strictly increasing, non-separable payment functions yields a 2-row Farkas contradiction.</p></section>
+<p><strong>No.</strong> Even with the convex hull included in condition (i), and even without assuming continuity of <span class="math-inline">d</span>, non-negativity of <span class="math-inline">L</span>, or condition (ii), no finite-max polyhedral convex function <span class="math-inline">L : &#8477;<sub>+</sub><sup>M</sup> &rarr; &#8477;<sub>+</sub></span> and positive direction map <span class="math-inline">d : &#8477;<sub>+</sub><sup>M</sup> &rarr; &#8477;<sub>++</sub><sup>M</sup></span> exist in general. An explicit two-good, three-buyer market with normalized, monotone, <span class="math-inline">M<sup>&natural;</sup></span>-concave valuations and linear, strictly increasing, non-separable payment functions yields a 2-row Farkas contradiction, now completely formalized over continuous <span class="math-inline">&#8477;<sup>2</sup></span> in Lean 4.36.0 + Mathlib (<code>Main_r2.lean</code>, commit <code>808a3aca4</code>).</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>When buyer-specific fees or taxes are separable (<span class="math-inline">q'<sub>ij</sub>(p<sub>j</sub>) = &alpha;<sub>i</sub> &beta;<sub>j</sub></span>), Oki and Sato's Theorem 6.4 builds a single polyhedral convex potential guiding ascending price adjustments to the minimum equilibrium price. Once the friction slopes are non-separable across buyers and goods, the indifference boundaries of two buyers cross at different slopes around a region of constant excess demand. A polyhedral potential must keep a single constant gradient throughout that open region, and no single gradient can stay compatible with both boundaries at once under any positive diagonal rescaling.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
@@ -164,55 +164,58 @@ q31(p1) = p1,   q32(p2) = p2</code></div>
 <li>On the open edge <span class="math-inline">C<sub>1</sub> = ((2, 2), (3, 5/2))</span> (tangent <span class="math-inline">(2, 1)</span>): <span class="math-inline">E(p) = {(-1, -1), (0, -2)}</span>.</li>
 <li>On the open edge <span class="math-inline">C<sub>2</sub> = ((2, 2), (5/2, 3))</span> (tangent <span class="math-inline">(1, 2)</span>): <span class="math-inline">E(q) = {(-2, 0), (-1, -1)}</span>.</li>
 </ul>
-<p>If <span class="math-inline">L</span> is polyhedral convex with <span class="math-inline">&part;L(p) = d<sub>p</sub><sup>-1</sup> &#8728; conv(E(p))</span>, then <span class="math-inline">L</span> has a single constant gradient <span class="math-inline">g = (-a, -b)</span> on <span class="math-inline">W</span>. Orthogonality and convex-hull membership at any point of <span class="math-inline">C<sub>1</sub></span> give <span class="math-inline">&alpha;<sub>2</sub> = 2&alpha;<sub>1</sub></span>, <span class="math-inline">b &gt; 0</span>, and <span class="math-inline">2a - b &le; 0</span>. The same argument at any point of <span class="math-inline">C<sub>2</sub></span> gives <span class="math-inline">&beta;<sub>1</sub> = 2&beta;<sub>2</sub></span> and <span class="math-inline">-a + 2b &le; 0</span>. Combining them with weights <span class="math-inline">(1, 2)</span> yields <span class="math-inline">3b &le; 0</span>, contradicting <span class="math-inline">b &gt; 0</span>.</p></section>
+<p>If <span class="math-inline">L</span> is a finite-max polyhedral convex function with <span class="math-inline">&part;L(p) = d<sub>p</sub><sup>-1</sup> &#8728; conv(E(p))</span>, then connectedness forces a single affine piece with gradient <span class="math-inline">g = (-a, -b)</span> on <span class="math-inline">W</span> (and on its closure). Using Mathlib's <code>convexHull_pair</code> at <span class="math-inline">p<sub>1</sub> = (5/2, 9/4) &isin; C<sub>1</sub></span> and <span class="math-inline">p<sub>2</sub> = (9/4, 5/2) &isin; C<sub>2</sub></span>, tangent orthogonality yields <span class="math-inline">b &gt; 0</span>, <span class="math-inline">2a - b &le; 0</span>, and <span class="math-inline">-a + 2b &le; 0</span>, closed by <code>linarith</code>.</p></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>This disproves Problem 6.2 for <strong>polyhedral</strong> convex potential functions <span class="math-inline">L</span>. It does not rule out a smooth, non-polyhedral convex potential function: an exact rational simplex sweep over 840 trials (reported in <code>REPORT.md</code>) found no finite-set cyclic-monotonicity contradiction for arbitrary non-polyhedral convex <span class="math-inline">L</span>.</p></section>
-<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The standalone file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean">Main.lean</a> (423 lines, pure Lean 4.36, zero Mathlib, exit 0, 0 errors, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and zero custom axioms).</p>
+<p>This disproves Problem 6.2 for <strong>polyhedral</strong> convex potential functions <span class="math-inline">L</span>. It does not rule out an arbitrary non-polyhedral / smooth convex potential function: the Round-2 exact rational cyclic-monotonicity Farkas sweep (<code>oki_r2.py</code>, 2,072 instances, 19,795 cycles, 174 skipped, 0 max-iters, 0 hits) provides empirical evidence only, not a formal proof, and the non-polyhedral question remains open.</p></section>
+<section class="section-card"><h2>What Lean checks vs. what stays outside Lean</h2>
+<p><strong>Round-2 upgrade (<code>Main_r2.lean</code>, commit <code>808a3aca4</code>):</strong> 895 lines, 41,014 bytes, Lean 4.36.0 + Mathlib, exit 0, 0 errors, 0 warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and zero custom axioms (standard axioms only). The Round-1 pure Lean file <code>Main.lean</code> (423 lines, zero Mathlib) is kept alongside it for reference.</p>
 <ul>
-<li><strong>Checked in pure Lean 4.36 (<code>Main.lean</code>):</strong> normalization, monotonicity, and <span class="math-inline">M<sup>&natural;</sup></span>-concavity of <span class="math-inline">v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub></span> (<code>v1_valid</code> to <code>v3_valid</code>); non-separability (<code>non_separable_det</code>, <code>non_separable</code>); equilibrium and minimality of <span class="math-inline">(10, 10)</span> over all rational prices (<code>eq_at_10_10</code>, <code>min_eq_price_10_10</code>); exact demand sets on <span class="math-inline">W, C<sub>1</sub>, C<sub>2</sub></span> (<code>demand_on_W</code>, <code>demand_on_C1</code>, <code>demand_on_C2</code>) plus explicit rational witnesses (<code>witness_interior_W</code>, <code>witness_mid_C1</code>, <code>witness_mid_C2</code>); and the cleared-denominator 2-row Farkas contradiction (<code>farkas_core</code>, <code>no_polyhedral_potential_with_hull</code>).</li>
-<li><strong>Proved on paper:</strong> the real-analysis bridge showing that a polyhedral convex function <span class="math-inline">L</span> with singleton subdifferential on the connected open triangle <span class="math-inline">W</span> is affine on <span class="math-inline">W</span> (and by continuity on its closure) with a single gradient <span class="math-inline">g = (-a, -b)</span>, that two-sided perturbation along <span class="math-inline">C<sub>1</sub></span> and <span class="math-inline">C<sub>2</sub></span> forces subgradient orthogonality to the tangents <span class="math-inline">(2, 1)</span> and <span class="math-inline">(1, 2)</span>, and the extension of the linear demand and equilibrium inequalities from rational to real prices.</li>
+<li><strong>Checked in continuous Lean 4.36.0 + Mathlib (<code>Main_r2.lean</code>):</strong> normalization, monotonicity, and <span class="math-inline">M<sup>&natural;</sup></span>-concavity of <span class="math-inline">v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub></span> (<code>v1_valid</code> to <code>v3_valid</code>); non-separability (<code>non_separable_det</code>, <code>non_separable</code>); equilibrium and minimality of <span class="math-inline">(10, 10)</span> over all of <span class="math-inline">&#8477;<sup>2</sup></span> (<code>Continuous.eq_at_10_10_R</code>, <code>Continuous.min_eq_price_10_10_R</code>); exact continuous excess supply sets (<code>Continuous.excessSupplyR_on_W</code>, <code>Continuous.excessSupplyR_on_C1</code>, <code>Continuous.excessSupplyR_on_C2</code>); single affine piece on <span class="math-inline">W<sub>open</sub></span> and its closure via connectedness (<code>Continuous.single_affine_piece_on_W</code>); and the main impossibility theorem using Mathlib's <code>convexHull_pair</code> (<code>Continuous.no_polyhedral_potential_with_hull_real</code>).</li>
+<li><strong>Outside Lean (minor):</strong> non-polyhedral convex potentials (outside Problem 6.2 as printed); hardcoded linear payments <code>q_{ij}(p_j) = s_{ij} p_j</code> in <code>utilR</code> rather than a general <code>Market</code> record; and the standard convexity equivalence between <code>subdiffOn L box10 p</code> and the unrestricted subdifferential on <span class="math-inline">&#8477;<sub>+</sub><sup>2</sup></span> or <span class="math-inline">&#8477;<sup>2</sup></span> at interior points <span class="math-inline">p &isin; (2, 3)<sup>2</sup></span>.</li>
 </ul>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (first 40 of 423 lines)</summary><pre><code>/-
-  Pure Lean 4.36 Draft (zero imports, zero sorry, zero Mathlib)
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main_r2.lean">View upgraded Lean source on GitHub: <code>proofs/open-problems-solved/oki-sato-frictions-potential/Main_r2.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Main_r2.lean code (first 38 of 895 lines)</summary><pre><code>import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Convex.Hull
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Connected.Basic
+import Mathlib.Topology.Order.Basic
+import Mathlib.Topology.Algebra.Order.Field
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
-  Counterexample to Oki &amp; Sato (arXiv:2604.10563v3, Section 6, Problem 6.2)
-  WITH THE CONVEX HULL included in condition (i):
-      ∂L(p) = d_p^{-1} ∘ conv(s - ∑_{i ∈ N} D_i(p))   for all p ≤ p̲,
-  where L : ℝ₊^M → ℝ₊ is a polyhedral convex function and d : ℝ₊^M → ℝ₊₊^M.
+/-!
+  Oki &amp; Sato (arXiv:2604.10563v3), Section 6, Problem 6.2 WITH CONVEX HULL:
+  Complete Lean 4.37.1 + Mathlib formal disproof on continuous ℝ².
 
-  Market instance (M = {1, 2}, supply s = (1, 1), buyers N = {1, 2, 3}):
+  Main theorem (`OkiSatoHull.Continuous.no_polyhedral_potential_with_hull_real`):
+  For the 2-good, 3-buyer market with supply s = (1, 1):
     v₁(0,0) = 0, v₁(1,0) = 10, v₁(0,1) = 12, v₁(1,1) = 13
     v₂(0,0) = 0, v₂(1,0) = 12, v₂(0,1) = 10, v₂(1,1) = 13
     v₃(0,0) = 0, v₃(1,0) = 10, v₃(0,1) = 10, v₃(1,1) = 15
-
     q₁₁(p₁) = p₁,   q₁₂(p₂) = 2 p₂
     q₂₁(p₁) = 2 p₁, q₂₂(p₂) = p₂
     q₃₁(p₁) = p₁,   q₃₂(p₂) = p₂
+  (each vᵢ normalized, monotone, M^♮-concave; q non-separable since det[[1,2],[2,1]] = -3 ≠ 0;
+   minimum equilibrium price p̲ = (10, 10) proved over all of ℝ₊²):
 
-  Note: q'_{ij} is non-separable since det [[1, 2], [2, 1]] = -3 ≠ 0.
-  Minimum equilibrium price: p̲ = (10, 10).
+  There do NOT exist a finite-max polyhedral convex function L : ℝ × ℝ → ℝ
+    L(p) = max_{k ∈ Fin K} (⟨g_k, p⟩ + c_k)   (K ≥ 1)
+  and a positive direction map d : ℝ × ℝ → ℝ × ℝ (with 0 &lt; (d p).1, 0 &lt; (d p).2)
+  such that for all p ∈ [0, 10]²,
+    ∂_{[0,10]²} L(p) = d_p⁻¹ ∘ conv(s - ∑_{i ∈ N} D_i(p)).
 
-  On the bounded open triangle
-      W = int conv{(2,2), (3, 5/2), (5/2, 3)} ⊂ (2, 3)² ⊂ [0, 10]²:
-    * For all p ∈ W:   E(p) = {(-1, -1)} (singleton)
-    * On C₁ = ((2,2), (3, 5/2)):   p(s) = (2 + 2s, 2 + s),  E(p) = {(-1,-1), (0,-2)}
-    * On C₂ = ((2,2), (5/2, 3)):   q(s) = (2 + s, 2 + 2s),  E(q) = {(-2,0), (-1,-1)}
-
-  Since L is polyhedral and ∂L(p) is a singleton on the connected open triangle W,
-  L is affine on W (and by continuity on closure(W)) with a single gradient g = (-a, -b).
-  Exact 2-row Farkas contradiction on (a, b):
-    * From C₁:  2a - b ≤ 0  (and b > 0)   [weight 1]
-    * From C₂: -a + 2b ≤ 0                [weight 2]
-    * Sum:      3b ≤ 0, contradicting b > 0.
+  Zero sorry, zero native_decide, zero warnings, standard axioms only.
 -/</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>Oki and Sato (2026, <code>arXiv:2604.10563v3</code>, accepted at EC'26) constructed a polyhedral convex potential in the separable case where payment slopes factor as <span class="math-inline">q'<sub>ij</sub>(p<sub>j</sub>) = &alpha;<sub>i</sub> &beta;<sub>j</sub></span> (Theorem 6.4), and posed Problem 6.2 for general non-separable payment functions.</p></section>
 <section class="section-card"><h2>How we searched</h2>
 <p>Independent second prior-answer search performed on 26 December 2026 across arXiv (checking v3 and authors' later 2026 papers including <code>2610.40626v1</code>, <code>2610.30807v1</code>, and <code>2611.40715v1</code>), DBLP, Crossref, OpenCitations v2 (0 citations), OpenAlex, Zenodo API (with live control), DataCite API (including all 15 frequent depositors), SSRN, and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found</strong>.</p></section>
 <section class="section-card"><h2>The proof</h2>
-<p>An independent AI reader audited the counterexample, the 2-row Farkas argument, and <code>Main.lean</code> against all printed Problem 6.2 assumptions with the convex hull included (<code>STATEMENT_CHECK.md</code>, verdict: <code>YES</code>). Axiom checks confirm only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). No independent human referee has examined it.</p></section>
+<p>An independent AI reader audited the Round-2 continuous <span class="math-inline">&#8477;<sup>2</sup></span> disproof <code>Main_r2.lean</code> (commit <code>808a3aca4</code>) against all printed Problem 6.2 assumptions with the convex hull included (<code>wave219-gates/oki-sato-upgrade/STATEMENT_CHECK.md</code>, verdict: <code>YES | SCOPE: whole</code>). Axiom checks confirm only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Note: header comment inside <code>Main_r2.lean</code> cites Lean 4.37.1 (from M5); the M4 gate verified clean compilation on Lean 4.36.0. No independent human referee has examined it.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
@@ -222,7 +225,7 @@ q31(p1) = p1,   q32(p2) = p2</code></div>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.70, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.75, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

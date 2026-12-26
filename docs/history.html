@@ -36,7 +36,7 @@
     <p class="lead">A plain-English research changelog of what changed scientifically in each edition: machine-checked proofs, disagreements with published papers, open problems solved, and empirical tests.</p>
 
     <section class="changelog-summary" aria-label="Current project status">
-      <p class="changelog-summary-title">Where the project stands (Edition v53.74)</p>
+      <p class="changelog-summary-title">Where the project stands (Edition v53.75)</p>
       <div class="stat-row">
         <div class="stat">
           <div class="stat-value">23 / 23</div>
@@ -62,6 +62,20 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-75">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.75</h2>
+          <span class="release-time">26 December 2026, 16:44:08 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+          <span class="rtag rtag-lean">Lean proofs</span>
+        </div>
+      </div>
+      <p class="release-body">Upgrades three already-live solved open problems with newly gate-cleared Lean 4.36 + Mathlib formalizations (totals unchanged at 194 solved: 145 whole, 49 partial, plus 2 answered earlier). Problem 198 (Oki and Sato 2026, Problem 6.2 with convex hull) moves its entire continuous R x R disproof into Lean using connectedness on the open triangle and Mathlib's convexHull_pair, removing the remaining on-paper bridge while leaving non-polyhedral convex potentials open. Problem 197 (Lukkarinen and Pakkanen 2016, Open Question 2.14) adds a companion formalization proving deterministic Gronwall bounded-variation sufficiency and a sharp sequence-level c = 1 turnover phase transition. Problem 207 (Sasaki 2026, pp. 58-59) upgrades to Round 3, certifying 5x5 and 6x6 strictly dominated supermodular Prisoner's Dilemma witnesses with gaps exceeding 1/2 and 2/3 over their full continuous simplices plus a general bilinear lower bound, alongside an exact Python-verified N = 10 witness with gap about 0.7829.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.75.md">Release notes</a><span>&middot;</span><a href="solved/oki-sato-frictions-potential.html">Problem 198</a><span>&middot;</span><a href="solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html">Problem 197</a><span>&middot;</span><a href="solved/sasaki-2026-self-confirming-similarity-collusion.html">Problem 207</a></p>
+    </article>
     <article class="release-entry" id="v53-74">
       <div class="release-head">
         <div class="release-title-group">

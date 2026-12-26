@@ -143,7 +143,7 @@
     "name": "cascade-errors",
     "title": "The smallest number of errors in a crowd that follows itself",
     "question": "How many people must be wrong when everybody follows the others?",
-    "source": "Peres, Rácz, Sly and Stuhl",
+    "source": "Peres, R\u00e1cz, Sly and Stuhl",
     "place": "Annals of Applied Probability 30(6), 2020, page 2811; arXiv 1711.04024, version 2, page 16",
     "answer": "The conjecture is right, and the constant is found: with the best plan, the number of errors grows like the logarithm of the size of the crowd.",
     "theorems": [
@@ -546,7 +546,7 @@
     "name": "lmsr-ssd-rate",
     "title": "A market that moves its price a lot needs many trades to settle",
     "question": "Does a prediction market get slower in step with its liquidity number when traders buy one security at a time?",
-    "source": "Dudík, Lahaie, Rogers and Wortman Vaughan",
+    "source": "Dud\u00edk, Lahaie, Rogers and Wortman Vaughan",
     "place": "arXiv 1702.07810, version 2, 2018, Appendix D.7, page 37",
     "answer": "Yes, if no security has a sure payoff: then the number of trades needed grows at least like one over the liquidity number b. With two sure securities it can fail.",
     "theorems": [
@@ -808,7 +808,7 @@
     "name": "gerhold-guluem-weak-arbitrage",
     "title": "When option quotes fail only the last condition",
     "question": "How bad is it when option quotes fail only the last condition?",
-    "source": "Gerhold and Gülüm",
+    "source": "Gerhold and G\u00fcl\u00fcm",
     "place": "Mathematical Finance 30(2), 2020; arXiv 1608.05585, version 2, page 19, Conjecture 5.4, second sentence",
     "answer": "No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. Zhiyuan Liu showed this before us, on 21 December 2026.",
     "theorems": [
@@ -837,7 +837,7 @@
     "name": "cetin-waelbroeck",
     "title": "Fat tails with a single informed trader",
     "question": "Does a market with fat tails need several competing insiders?",
-    "source": "Çetin and Waelbroeck",
+    "source": "\u00c7etin and Waelbroeck",
     "place": "Frontiers of Mathematical Finance 2(1), 2023, Section 7.2, condition (7.33); arXiv 2003.04425, Section 5.2, condition (5.31)",
     "answer": "Not in general: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For which fat-tailed values it exists is still open.",
     "theorems": [
@@ -901,7 +901,7 @@
     "name": "cvitanic-prelec-radas-sikic-end-characterization",
     "title": "Paying for information, whatever people believe",
     "question": "Can people be paid by the information their answers carry, whatever they believe?",
-    "source": "Cvitanić, Prelec, Radas, and Šikić",
+    "source": "Cvitani\u0107, Prelec, Radas, and \u0160iki\u0107",
     "place": "arXiv 2611.38434, version 1, 2026, page 19, Section 7, and page 18, Remark 6.2",
     "answer": "No, for the second of two questions: payments by information gain cannot be implemented for all beliefs. The first question stays open.",
     "theorems": [
@@ -1171,7 +1171,7 @@
     "name": "devanur-dudik-huang-pennock-acute-angles-necessary",
     "title": "When the budgets of like-minded traders add up",
     "question": "When do two like-minded traders move a price as far as one trader with both budgets?",
-    "source": "Devanur, Dudík, Huang and Pennock",
+    "source": "Devanur, Dud\u00edk, Huang and Pennock",
     "place": "arXiv 1510.02045, version 1, 2015, Section 5, page 8 of the file",
     "answer": "Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open.",
     "theorems": [
@@ -1487,7 +1487,7 @@
     "name": "loven-tarkoma-2026-scored-reporting-qsat",
     "title": "Refusing at random until no bad project applies is never the best rule",
     "question": "When the wish to be approved outweighs the cost of exaggerating, is it best to refuse at random until no bad project applies?",
-    "source": "Lovén and Tarkoma",
+    "source": "Lov\u00e9n and Tarkoma",
     "place": "arXiv 2605.07671, version 4, 2026, page 23, Section 6.5",
     "answer": "No, never: in every case of this kind some rule that lets a few bad projects pass gives more than the rule of the paper.",
     "theorems": [
@@ -1502,7 +1502,7 @@
     "name": "cetin-lin-exponent-uniqueness",
     "title": "The exponent of price impact is unique",
     "question": "When nobody knows how many informed traders there are, do the equations for the price effect of very large orders have only one solution?",
-    "source": "Çetin and Lin",
+    "source": "\u00c7etin and Lin",
     "place": "arXiv 2607.04221, version 1, 2026, page 20",
     "answer": "Yes: the equations never have more than one solution, and they have exactly one whenever two or more informed traders are possible.",
     "theorems": [
@@ -1894,7 +1894,7 @@
     "name": "two-experts-undominated",
     "title": "A finite test for the best patterns of disagreement between two experts",
     "question": "Which ways of disagreeing make two experts as informative as they can be?",
-    "source": "Cheng and Börgers",
+    "source": "Cheng and B\u00f6rgers",
     "place": "arXiv 2612.06946, version 1, 2026, Section 7, page 25",
     "answer": "There is an exact finite test for all accuracies. A joint distribution of the two signals is undominated exactly if it lies on the edge of the possible range and neither of two corners beats it, and each comparison takes a few inequalities. This is the first of the open questions in the paper.",
     "theorems": [
@@ -2201,7 +2201,7 @@
     "name": "pagano-roell-1996-batch-auction",
     "title": "Hiding the single orders can make every trade size cheaper",
     "question": "Can an auction that hides the single orders be cheaper for uninformed traders at every trade size?",
-    "source": "Pagano and Röell",
+    "source": "Pagano and R\u00f6ell",
     "place": "Journal of Finance 51(2), 1996, page 586, Section II.B",
     "answer": "No, the conjecture is false. The auction in which only the sum of the orders is seen can be cheaper for uninformed traders at every trade size. Lean checks an example with one and an example with two uninformed traders. For every number of them the proof is on paper.",
     "theorems": [
@@ -2215,7 +2215,7 @@
     "name": "foucault-hombert-rosu-2016-one-step-uniqueness",
     "title": "Trading on fast news: each step back has only one solution",
     "question": "Does each step of trading on fast news have only one solution?",
-    "source": "Foucault, Hombert and Roşu",
+    "source": "Foucault, Hombert and Ro\u015fu",
     "place": "Internet Appendix of Journal of Finance 71, 2016, page 9 (version of 25 March 2015)",
     "answer": "Yes, for all parameter values, when the variance of what the dealers do not yet know is nonnegative, as the model requires. So each value of this variance after the last round leads back along at most one path.",
     "theorems": [
@@ -2281,7 +2281,7 @@
     "name": "celen-kariv-2004-welfare-monotonicity",
     "title": "Seeing all earlier decisions helps the third in line, however long the line",
     "question": "Do people decide better when they see all earlier decisions and not only the last?",
-    "source": "Çelen and Kariv",
+    "source": "\u00c7elen and Kariv",
     "place": "Games and Economic Behavior 47, 2004 (page 12 of the authors' version of 2003)",
     "answer": "A part: yes for the third person. In every line of three or more people the third one is right more often when all earlier decisions can be seen than when only the last one can. On paper we also have both claims for up to four people, and with full view later people are right more often than earlier ones. The rest stays open.",
     "theorems": [
@@ -2307,7 +2307,7 @@
     "name": "glft-avellaneda-stoikov-admissibility",
     "title": "A market maker without inventory limits: the quotes have no lower bound",
     "question": "Are the prices of the well-known market maker model allowed when the inventory has no limit?",
-    "source": "Guéant, Lehalle and Fernandez-Tapia",
+    "source": "Gu\u00e9ant, Lehalle and Fernandez-Tapia",
     "place": "arXiv 1105.3115v5, pages 3 and 23; the article is in Mathematics and Financial Economics 7, 2013",
     "answer": "No, not in the class of the paper. Without a limit on the inventory the exact quotes are not bounded from below, and this class asks for quotes that are bounded from below.",
     "theorems": [
@@ -2325,7 +2325,7 @@
     "name": "peski-stewart-value-only-payment",
     "title": "A payment that sees only what was asked can fail with three states",
     "question": "When you ask people for a belief without disturbing their choice, may the payment look only at what was asked?",
-    "source": "Pęski and Stewart",
+    "source": "P\u0119ski and Stewart",
     "place": "arXiv:2506.12167v2, 2026, footnote 19, page 31",
     "answer": "Yes, it can. There is a decision problem with three states and four actions, and a question about beliefs, that can be asked with honest incentives if the payment may depend on the state, and cannot if the payment sees only the value of what was asked.",
     "theorems": [
@@ -2402,7 +2402,7 @@
     "name": "rosu-2009-price-overshooting",
     "title": "After a market order the price need not overshoot",
     "question": "Does the price always jump too far after a large market order and then come back?",
-    "source": "Roşu",
+    "source": "Ro\u015fu",
     "place": "Review of Financial Studies 22, 2009, footnote 34, page 4621",
     "answer": "No, not without restrictions. If orders for one unit and for two units arrive equally often, there is an exact example in which the price rises a little at once and much more afterwards. If the arrival rates of all order sizes are equal, no order size overshoots.",
     "theorems": [
@@ -2487,7 +2487,7 @@
     "name": "pagano-roell-1996-endogenous-average-cost",
     "title": "Transparency does not make trading dearer when the insider chooses how to trade",
     "question": "Does transparency still make trading cheaper when the insider can choose how to trade?",
-    "source": "Pagano and Röell",
+    "source": "Pagano and R\u00f6ell",
     "place": "Journal of Finance 51, 1996, page 597",
     "answer": "Yes. In every pair of symmetric equilibria the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market. Lean has checked this for all symmetric laws with finite means and any number of noise traders.",
     "theorems": [
@@ -2803,7 +2803,7 @@
     "name": "certik-2026-held-degree-2-exact-solvency",
     "title": "Clearing two default swaps per bank with the error one ninth",
     "question": "How precisely can one compute who can pay when each bank holds at most two default swaps?",
-    "source": "Čertík",
+    "source": "\u010cert\u00edk",
     "place": "arXiv:2611.00855v1, 2026, Section 13, item 5, pages 47 and 48",
     "answer": "Only the lower end of the open range is settled. At the error 1/9 no fast method is to be expected: the task is PPAD-complete. For errors between 1/9 and 1/5 the question stays open. Lean checks the central step. The rest is cited or on paper.",
     "theorems": [
@@ -2966,7 +2966,7 @@
     "name": "challe-chretien-2018-kyle-global-game-uniqueness",
     "title": "Imperfect competition in trading widens the uniqueness region in a global game",
     "question": "Does imperfect competition in a financial market widen the uniqueness region in a global game with price learning?",
-    "source": "Challe and Chrétien",
+    "source": "Challe and Chr\u00e9tien",
     "place": "European Economic Review 102, 2018, Section 5, page 91 (read in hal-03440891v1)",
     "answer": "Yes. For both market orders and demand schedules, every N >= 2 strategic traders, and every finite private signal precision, a symmetric linear equilibrium exists, and wherever perfect competition gives a unique equilibrium in the coordination stage, so does the imperfectly competitive market.",
     "theorems": [
@@ -3047,7 +3047,7 @@
     "name": "virag-2010-competing-auctions-asymmetric-reserves",
     "title": "Competing auctions can have an asymmetric pure-strategy equilibrium in reserve prices",
     "question": "Does a competing-auctions market never have an asymmetric pure-strategy equilibrium in reserve prices?",
-    "source": "Virág",
+    "source": "Vir\u00e1g",
     "place": "Theoretical Economics 5(2), 2010, Section 3, page 253, footnote 11",
     "answer": "No. With two sellers, two buyers, zero seller cost and a continuous strictly positive density on [0, 1], there exists an asymmetric pure-strategy Nash equilibrium in reserve prices with 0 < r_1 < r_2 < 1.",
     "theorems": [
@@ -3109,7 +3109,7 @@
     "question": "When S is a general positive, continuous process (not necessarily a semimartingale), under which conditions on S is arbitrage without borrowing or short selling excluded in the context of strategies of finite variation?",
     "source": "Lukkarinen and Pakkanen",
     "place": "Mathematics and Financial Economics 11(3), 263-274 (2017); arXiv:1604.07690v2, Section 2, Open Question 2.14, p. 7",
-    "answer": "Part only (partial negative answer). Zero quadratic variation and finite p-variation for every p > 1 do not suffice to exclude finite-variation arbitrage without borrowing or short selling. On [0, 1], an explicit deterministic, continuous, strictly positive price process S (S >= 1) admits a non-negative, non-borrowing strategy of exact total variation 2 whose proper Riemann-Stieltjes wealth integral starts at V(0) = 0 and ends at V(1) = 1. A full characterization for general non-deterministic processes remains open.",
+    "answer": "Part only (partial result). Main.lean refutes zero quadratic variation and finite p-variation for every p > 1 as sufficient conditions to exclude finite-variation arbitrage without borrowing or short selling (explicit deterministic continuous S >= 1 on [0, 1], TV(phi) = 2, proper Riemann-Stieltjes wealth V(0) = 0, V(1) = 1). Upgraded in Edition v53.75 with companion Main_suff.lean (commit c472a4fa0, 897 lines, 45,053 bytes, Lean 4.36 + Mathlib, 10/10 standard axioms), proving deterministic Gronwall bounded-variation sufficiency (no_arbitrage_of_bounded_variation, taking ContinuousOn (varFn S), ContinuousOn V, and uniform floor m <= S t directly as hypotheses) and a sharp sequence-level c = 1 turnover phase transition (phase_transition_iff: full-reinvestment TV series converges iff c > 1 while seed vanishes for every c > 0). A full necessary-and-sufficient characterization for general non-deterministic processes, continuous-time realization beyond c = 2, and numerical alpha-Holder experiments remain outside Lean or open.",
     "theorems": [
       "LukkarinenPakkanen2016.S_continuousOn",
       "LukkarinenPakkanen2016.S_ge_one_on_Icc",
@@ -3120,9 +3120,19 @@
       "LukkarinenPakkanen2016.rs_integral_at_zero",
       "LukkarinenPakkanen2016.rs_integral_at_one",
       "LukkarinenPakkanen2016.summable_osc_sq",
-      "LukkarinenPakkanen2016.summable_osc_rpow"
+      "LukkarinenPakkanen2016.summable_osc_rpow",
+      "LukkarinenPakkanen2016Suff.no_arbitrage_of_bounded_variation",
+      "LukkarinenPakkanen2016Suff.gronwall_zero_of_step_bound",
+      "LukkarinenPakkanen2016Suff.rs_step_bound",
+      "LukkarinenPakkanen2016Suff.discrete_gronwall_bound",
+      "LukkarinenPakkanen2016Suff.discrete_gronwall_zero",
+      "LukkarinenPakkanen2016Suff.phase_profit_telescopes",
+      "LukkarinenPakkanen2016Suff.C_phase_tendsto_zero",
+      "LukkarinenPakkanen2016Suff.phase_divergent_of_le_one",
+      "LukkarinenPakkanen2016Suff.phase_convergent_of_one_lt",
+      "LukkarinenPakkanen2016Suff.phase_transition_iff"
     ],
-    "edition": "v53.69",
+    "edition": "v53.75",
     "part": true,
     "main": "Main.lean"
   },
@@ -3132,7 +3142,7 @@
     "question": "Let p_under be the minimum equilibrium price. Does there exist a polyhedral convex function L : R_+^M -> R_+ and a direction map d : R_+^M -> R_{++}^M such that dL(p) = d_p^{-1} o conv(s - sum_i D_i(p)) and 0 in dL(p) iff L'(p; X) >= 0 for all X subset M, for every p <= p_under?",
     "source": "Oki and Sato",
     "place": "arXiv:2604.10563v3 (22 September 2026, accepted at EC'26), Section 6, Problem 6.2, pp. 22-23",
-    "answer": "No (whole, with the convex hull explicitly included in condition (i)). Even without assuming continuity of d, non-negativity of L, or condition (ii), an explicit two-good, three-buyer market with normalized, monotone, M-natural-concave valuations and linear non-separable payment functions yields a 2-row Farkas contradiction (3b <= 0 vs b > 0). Finite/rational market properties and cleared-denominator Farkas algebra are verified in pure Lean 4.36 (zero Mathlib); the polyhedrality-to-constant-gradient real-analysis bridge is proved on paper.",
+    "answer": "No (whole, with the convex hull explicitly included in condition (i)). Upgraded in Edition v53.75 with Main_r2.lean (commit 808a3aca4, 895 lines, 41,014 bytes, Lean 4.36.0 + Mathlib, exit 0, 0 errors, 0 warnings, 0 sorry, standard axioms only): proves the complete continuous R x R disproof including M-natural-concavity, minimum equilibrium price p_under = (10, 10) over all of R^2, exact continuous excess-supply sets on W, C1, C2, single affine piece on the open triangle W and its closure via connectedness, and the two-edge Farkas contradiction using Mathlib convexHull_pair, with no continuity/constancy assumption on d and no non-negativity assumption on L. Non-polyhedral / smooth convex potentials remain open (Round-2 exact rational cyclic-monotonicity Farkas sweep over 2,072 instances and 19,795 cycles found no obstruction). Round-1 pure Lean Main.lean is retained alongside Main_r2.lean.",
     "theorems": [
       "OkiSatoHull.v1_valid",
       "OkiSatoHull.v2_valid",
@@ -3144,15 +3154,19 @@
       "OkiSatoHull.demand_on_W",
       "OkiSatoHull.demand_on_C1",
       "OkiSatoHull.demand_on_C2",
-      "OkiSatoHull.witness_interior_W",
-      "OkiSatoHull.witness_mid_C1",
-      "OkiSatoHull.witness_mid_C2",
       "OkiSatoHull.farkas_core",
-      "OkiSatoHull.no_polyhedral_potential_with_hull"
+      "OkiSatoHull.no_polyhedral_potential_with_hull",
+      "OkiSatoHull.Continuous.eq_at_10_10_R",
+      "OkiSatoHull.Continuous.min_eq_price_10_10_R",
+      "OkiSatoHull.Continuous.excessSupplyR_on_W",
+      "OkiSatoHull.Continuous.excessSupplyR_on_C1",
+      "OkiSatoHull.Continuous.excessSupplyR_on_C2",
+      "OkiSatoHull.Continuous.single_affine_piece_on_W",
+      "OkiSatoHull.Continuous.no_polyhedral_potential_with_hull_real"
     ],
-    "edition": "v53.70",
+    "edition": "v53.75",
     "part": false,
-    "main": "Main.lean"
+    "main": "Main_r2.lean"
   },
   {
     "name": "barzykin-bergault-gueant-2023-dealer-value-function-regularity",
@@ -3375,11 +3389,11 @@
   },
   {
     "name": "sasaki-2026-self-confirming-similarity-collusion",
-    "title": "Self-confirming similarity equilibrium witnesses in 3x3 and 4x4 supermodular Prisoner's Dilemmas (Part)",
+    "title": "Self-confirming similarity equilibrium witnesses in 3x3, 4x4, 5x5, and 6x6 supermodular Prisoner's Dilemmas (Part)",
     "question": "In self-confirming similarity equilibria with M >= 3 actions (Sasaki 2026, pp. 58-59), can strictly dominated supermodular Prisoner's Dilemmas sustain excess cooperation and strict global-maximiser equilibria beyond the 2-action similarity-collusion threshold?",
     "source": "Sasaki",
     "place": "arXiv:2612.38196v1 [cs.GT] (23 Dec 2026), pp. 58-59",
-    "answer": "Part only (gate-verified Round-2 Main_r2.lean, commit 881ead806: exact zero-noise tau = 0, private-seed a_0 = b_0 = c_0 = 0, pure-group self-confirming similarity equilibrium witnesses in 3x3 and 4x4 strictly dominated supermodular Prisoner's Dilemmas with continuous simplex strict global-maximiser certificates over all of Delta_3 and Delta_4; positive noise tau > 0, finite-T overlap bounds, shared seeds, general M >= 3 excess-cooperation bounds, learning foundation, and history-dependent play remain open). Main.lean (555 lines, 24,767 bytes, Lean 4.36.0 + Mathlib, 39/39 theorems strictly standard axioms or subsets) proves the 2x2 kappa > 0 sharp integer equivalence two_group_scse_iff_P_le_T, the 3x3 witness U3 (det(B) = -1 < 0) with continuous Delta_3 strict global-maximiser certificates, the indefinite 3x3 supermodular saddle Uindef, the 3-price differentiated Bertrand threshold c >= 5/6 (Uprice), and the pure-integer 4x4 stepping-stone witness U4 (w_3 = max_g c_g = 2/5 < 25/56 = alpha_{03}, strict gap 13/280, average coupling 129/400 < 25/56, normalized average action 0.7625 > 25/56) with continuous Delta_4 strict global-maximiser certificates for all four groups.",
+    "answer": "Part only (upgraded in Edition v53.75 to gate-verified Round-3 Main_r3.lean, commit f1bb0214e, 1,576 lines, 82,384 bytes, Lean 4.36.0 + Mathlib, 39/39 Round-2 theorems and 48/48 new Round-3 theorems strictly standard axioms or subsets). Proves exact zero-noise (tau = 0), private-seed (a_0 = b_0 = c_0 = 0), pure-group SCSE witnesses in strictly dominated, strictly supermodular Prisoner's Dilemmas: U3 (3x3, det(B) = -1 < 0), U4 (4x4, gap 13/280), U5 (5x5, alpha_{0,4} = 11/23, max_g c_g = 5/16, gap 61/368 ~ 0.1658), U5big (5x5, alpha_{0,4} = 539185/609489, max_g c_g = 43/167, gap ~ 0.6272 > 1/2), and U6big (6x6, alpha_{0,5} = 1460/1661, max_g c_g = 44/211, gap ~ 0.6705 > 2/3), each with complete continuous-simplex strict global-maximiser certificates over all of Delta_3, Delta_4, Delta_5, and Delta_6, plus the general real lower bound bilinear_alpha_gt_one_minus_ratio. Separately, the exact-rational Python sweep reports 95,313 5x5/6x6 SCSEs and an independently verified N = 10 bilinear witness (gap 106886683/136525585 ~ 0.782906, normalized population mean action 0.995880). Positive noise (tau > 0), finite-T overlap bounds, shared seeds, general M >= 3 excess-cooperation bounds, learning foundation, and history-dependent play remain open.",
     "theorems": [
       "two_group_scse_iff_P_le_T",
       "local_threshold_lt_global",
@@ -3405,9 +3419,25 @@
       "U4_group0_strict_global_max_simplex",
       "U4_group1_strict_global_max_simplex",
       "U4_group2_strict_global_max_simplex",
-      "U4_group3_strict_global_max_simplex"
+      "U4_group3_strict_global_max_simplex",
+      "bilinear_alpha_gt_one_minus_ratio",
+      "U5_strict_dominance",
+      "U5_mutual_increasing",
+      "U5_strictly_supermodular",
+      "U5_stepping_stone_beats_2action_threshold",
+      "U5_data_consistency_real",
+      "U5big_strict_dominance",
+      "U5big_mutual_increasing",
+      "U5big_strictly_supermodular",
+      "U5big_stepping_stone_beats_2action_threshold",
+      "U5big_data_consistency_real",
+      "U6big_strict_dominance",
+      "U6big_mutual_increasing",
+      "U6big_strictly_supermodular",
+      "U6big_stepping_stone_beats_2action_threshold",
+      "U6big_data_consistency_real"
     ],
-    "edition": "v53.74",
+    "edition": "v53.75",
     "part": true,
     "main": "Main.lean"
   }
