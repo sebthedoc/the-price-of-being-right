@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 199 published open problems in this field (145 in full and 54 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 202 published open problems in this field (146 in full and 56 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -196,7 +196,10 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [199. Dealer value-function regularity: continuous barrier, stationary-ODE, and terminal-corner failures](#problem-199-dealer-value-function-regularity) | Barzykin, Bergault and Gueant, 2023 | Part only: Lean 4.36 + Mathlib proves continuous-R barrier, stationary-ODE (`k = 0, lambda_0 = 0`), and terminal-corner regularity failures; full finite-horizon `(HJ)` with `k > 0, lambda_0 > 0`, and `J[u]` remains numerical. | part | [Main.lean](proofs/open-problems-solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity/Main.lean) |
 | [200. Instant arbitrage in the presence of jumps (Remark 3.17)](#problem-200-instant-arbitrage-in-the-presence-of-jumps) | Karatzas and Kardaras, 2007 | Part only (upgraded in v53.73): negative answer on paper for 1D quasi-left-continuous semimartingales with uniform two-sided jump-support lower bounds; continuous-R Mathlib singular `L^1` Gronwall, `s^(-1/2)` drift specialization, and 4 real witnesses in Lean 4.36 + Mathlib (`Main_r2.lean`). | part | [Main.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean) |
 | [201. Free one-sided limit order book Brownian limit conjecture](#problem-201-free-one-sided-limit-order-book-brownian-limit-conjecture) | Lakner, Reed and Simatos, 2017 | Part only (upgraded in v53.73): pure Lean 4.37.1 (`Main_r2.lean`) adds upper-side structural bounds for `lastPrice`/`reset0` and parametric unbounded-gap families; 67,200 simulated paths (`N = 160k..200k`); continuous-time weak convergence stays on paper. | part | [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) |
-| [202. Three-period dynamic trading inequalities and equilibrium counterexamples](#problem-202-cespa-vives-2012-three-period-rho-inequalities) | Cespa and Vives, 2012 | Part only. Exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib for interior `(beta=4/5, tau^2=1/100)` certifying `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, and all 10 SOCs > 0 (both `detM` and `h1_11` patched and re-confirmed). Global N=3 existence, 2D Poincare-Miranda, and eq. (A.46) derivation remain outside Lean; Round-1 `lambda_2 < 0` witness is numerical only. | part | [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) |
+| [202. Three-period dynamic trading inequalities and equilibrium counterexamples](#problem-202-cespa-vives-2012-three-period-rho-inequalities) | Cespa and Vives, 2012 | Part only (upgraded in v53.78). Companion `Main_ivt.lean` (5/5 std axioms) proves via exact-rational nested `intermediate_value_Icc` over `R` two distinct positive linear equilibria inside Footnote 23's exact simulation box `(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`, one with `rho_1 < rho_2` and `alpha_{P1} < alpha_{E1}` and a second with `rho_1' > rho_2' > 1` and all `lambda_n' > 0`; original `Main.lean` certifies interior Poincare-Miranda edge signs at `(beta=4/5, tau^2=1/100)`. Global `N = 3` existence remains open; `rho_2 >= 1` is not refuted. | part | [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean), [Main_ivt.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main_ivt.lean) |
+| [213. Exact peeling optimum for uncommitted buyers with no positive transfers](#problem-213-babaioff-uncommitted-npt) | Babaioff, Kleinberg and Paes Leme, 2012 | Part only. Exact height-6 peeling witness (`47/100 > 7/15`), exact closed-form transcendental limit `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`, and complete convex dual certificate `L_full` / `L_peel` (`Main.lean`, 32/32 std axioms). General Open Problem 5.1 and decidability remain open. | part | [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) |
+| [214. Strict interior tau > 0 copositivity for Monograph OP-2.5 (P6, M = 3)](#problem-214-op25-p6-copositivity) | Monograph OP-2.5, 2026 | Part only. Unconditionally proves `tau_pos_copositive` closing all of `tau > 0` across all 8 sign patterns of `(d1, d2, d3)` for rank-2 and rank-3 correlation matrices (`Main.lean`, from `Main_r5.lean`, 45/45 std axioms). `tau < 0` remains open. | part | [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) |
+| [215. Counterexample to learning convergence in Quint and Weretka (2022)](#problem-215-quint-weretka-2022-learning-cycle) | Quint and Weretka, 2022 | No (whole refutation of Idea 1 in Jan 31, 2022 draft). Explicit 3-trader counterexample with an attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` and log-space contraction factor `<= 4/5` per period (`Main.lean`, standard axioms only). | whole | [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -6744,7 +6747,7 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 *The answer.* Part only. For the strictly interior tuple `(tau_v, tau_u, tau^1, tau^2, tau^3, tau_delta, gamma, beta) = (1000, 1/500, 1/3, 1/100, 250, 1/3, 250, 4/5)` on the compact box `[-482/100000, -481/100000] x [26322/100000, 26323/100000] x [1667329/100000, 1667331/100000]`, `Main.lean` certifies `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, period-3 IVT existence (`intermediate_value_Icc`) with `df_3 > 0`, strict Poincare-Miranda edge signs for `G2_tilde` and `G1`, and strict positivity of all 10 second-order conditions and denominators (including corrected `detM = detK / detS1` in `[3679, 3683]` and `h1_11 = (s11_t * k22 - s12_t * k21) / detK` in `[495.17, 495.19]`). On the Round-2/3 flagship counterexamples `lambda_2 > 0`; a separate Round-1 numerical witness (`lam2_lt_0_multi_eq2`, `lambda_2 approx -0.0009035`) passes direct eq. (A.46) checks in Python. The 2D Poincare-Miranda theorem itself, `a_3` continuity, the eq. (A.46) derivation, and global `N = 3` existence remain outside Lean.
 
-*Lean.* [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) (1,735 lines, Lean 4.36 + Mathlib, commit `5d56e65c3`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`).
+*Lean.* [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) (1,735 lines, Lean 4.36 + Mathlib, commit `5d56e65c3`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`). Companion [Main_ivt.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main_ivt.lean) (added in v53.78, commit `95c8dc48b`, 5,612 lines, 829,321 bytes, 5/5 audited main theorems strictly `[propext, Classical.choice, Quot.sound]`) proves via exact-rational nested `intermediate_value_Icc` over `R` two distinct positive linear equilibria strictly inside Footnote 23's exact simulation box `(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`: `refutes_restud2012_rho1_ge_rho2_fn23` (`rho_1 < rho_2`, `alpha_{P1} < alpha_{E1}`), `refutes_restud2012_uniqueness_fn23` (`a_1' < a_1`, `a_2' < a_2`, all `lambda_n' > 0`, `rho_1' > rho_2' > 1`), and `fn23_multiplicity_and_refutation`. Global `N = 3` existence remains open and `rho_2 >= 1` is not refuted.
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, Patch Confirmation of `5d56e65c3` confirming both `detM` and `h1_11` bugs closed, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
 
@@ -6878,6 +6881,54 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 ---
 
+### Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers (Part)
+
+**Source:** Moshe Babaioff, Robert Kleinberg, and Renato Paes Leme, *Optimal Mechanisms for Selling Information*, *EC 2012*, pp. 92-109, DOI `10.1145/2229012.2229024`, `arXiv:1204.5519`, Open Problem 5.1 / Example 5.3.
+
+**Whole or part:** part.
+
+*The question.* Characterize the protocols that extract maximum revenue from uncommitted buyers subject to no positive transfers, and decide whether target revenue `R` is algorithmically decidable for any context `(u, mu)`.
+
+*The answer.* Part only (exact optimum on Example 5.3; general Open Problem 5.1 remains open). `Main.lean` verifies the height-6 peeling witness (`47/100 > 7/15`) and BKL Fig. 2 baseline (`7/15`) over `Q`, proves existence and uniqueness of `rho* in (3/20, 1/6)` satisfying `exp((9/5) x - 17/9) = x` for `x = 1 + 2 rho* / 3 > 1` (giving `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`), and proves the complete convex dual certificate `L_full` / `L_peel` (`dual_root_bound_Lfull: y0 + y1 <= R*`). Ruling out arbitrary randomized early-exit / partial-information leaves inside `T_1`, general characterization, and decidability remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) (commit `95c8dc48b`, 1,091 lines, 48,732 bytes, Lean 4.36 + Mathlib, 32/32 audited declarations strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`: exact `Q` checks on all 11 ladder rows, 80-digit `mpmath`, Hermite-Lindemann transcendence) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
+
+---
+
+### Problem 214: Strict interior `tau > 0` copositivity for Monograph OP-2.5 (`P6`, `M = 3`) (Part)
+
+**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`, rank-2 and rank-3 correlation matrices).
+
+**Whole or part:** part.
+
+*The question.* Prove copositivity of the reduced 3x3 symmetric quadratic form `symQuad3` for strictly ordered eigenvalues `0 < lambda_3 < lambda_2 < lambda_1 < 1/2` and rank-2 or rank-3 correlation matrices.
+
+*The answer.* Part only (`tau > 0` unconditionally closed; `tau < 0` remains open). `Main.lean` proves `tau_pos_copositive` across all 8 sign patterns of `(d1, d2, d3)` for `0 < l3 < l2 < l1 < 1/2`, `(r12, r13, r23) in (0, 1]^3`, `detCorr >= 0`, and `v_i >= 0`, closing the `(1, 1, 0)` and `(0, 1, 1)` Schur-minor branches via exact cubic-in-`u` decompositions. The `tau < 0` case (`Pi_Lambda >= 0` and excess bound) remains open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) (from `Main_r5.lean`, commit `01cf1047b`, 3,029 lines, 186,202 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 45/45 audited theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)
+
+**Source:** Daniel Quint and Marek Weretka, *Slope-Takers in Anonymous Markets*, January 31, 2022 draft (GRAPE WP 64), Section 3.2, p. 10, Idea 1 (published as *AEJ: Microeconomics* 15(4), 306-318, 2023, DOI `10.1257/mic.20220078`; paywalled version not opened).
+
+**Whole or part:** whole.
+
+*The question.* With non-quadratic utility and stochastic endowments, does the price-impact learning model converge to a steady state?
+
+*The answer.* No (refutes Idea 1 as printed in the January 31, 2022 draft). An explicit `I = 3` trader economy (two identical sellers with mean endowment `4`, one buyer with mean endowment `1`) with globally `C^2`, strictly concave utilities (`u''' >= 0` where defined, strictly increasing on `(0, 9.1]`) produces an exact attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` at prices `16` and `22` with log-space `l_inf` contraction factor `<= 4/5` per period from an open neighborhood `N_A union N_B`. Scope caveats: piecewise-quadratic utility is not globally DARA, traders are heterogeneous, and convergence failure is proved on an open neighborhood rather than globally from all `R_+^3`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) (commit `95c8dc48b`, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors/warnings/`sorry`, standard axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PASS`) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
+
+---
+
 ### Problem 211: Disproof of Nash risk-sharing uniqueness for `n = 4, |Omega| = 3` (Part)
 
 **Source:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3`, Section 3.4, p. 27.
@@ -6907,3 +6958,51 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 *Lean.* [Main.lean](proofs/open-problems-solved/frongillo-gt-full/Main.lean) (from `FrongilloFull.lean`, commit `ab1c1f32e`, 699 lines, 32,426 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 34/34 declarations strictly `[propext, Classical.choice, Quot.sound]`).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.
+
+---
+
+### Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers (Part)
+
+**Source:** Moshe Babaioff, Robert Kleinberg, and Renato Paes Leme, *Optimal Mechanisms for Selling Information*, *EC 2012*, pp. 92-109, DOI `10.1145/2229012.2229024`, `arXiv:1204.5519`, Open Problem 5.1 / Example 5.3.
+
+**Whole or part:** part.
+
+*The question.* Characterize the protocols that extract maximum revenue from uncommitted buyers subject to no positive transfers, and decide whether target revenue `R` is algorithmically decidable for any context `(u, mu)`.
+
+*The answer.* Part only (exact optimum on Example 5.3; general Open Problem 5.1 remains open). `Main.lean` verifies the height-6 peeling witness (`47/100 > 7/15`) and BKL Fig. 2 baseline (`7/15`) over `Q`, proves existence and uniqueness of `rho* in (3/20, 1/6)` satisfying `exp((9/5) x - 17/9) = x` for `x = 1 + 2 rho* / 3 > 1` (giving `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`), and proves the complete convex dual certificate `L_full` / `L_peel` (`dual_root_bound_Lfull: y0 + y1 <= R*`). Ruling out arbitrary randomized early-exit / partial-information leaves inside `T_1`, general characterization, and decidability remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) (commit `95c8dc48b`, 1,091 lines, 48,732 bytes, Lean 4.36 + Mathlib, 32/32 audited declarations strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`: exact `Q` checks on all 11 ladder rows, 80-digit `mpmath`, Hermite-Lindemann transcendence) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
+
+---
+
+### Problem 214: Strict interior `tau > 0` copositivity for Monograph OP-2.5 (`P6`, `M = 3`) (Part)
+
+**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`, rank-2 and rank-3 correlation matrices).
+
+**Whole or part:** part.
+
+*The question.* Prove copositivity of the reduced 3x3 symmetric quadratic form `symQuad3` for strictly ordered eigenvalues `0 < lambda_3 < lambda_2 < lambda_1 < 1/2` and rank-2 or rank-3 correlation matrices.
+
+*The answer.* Part only (`tau > 0` unconditionally closed; `tau < 0` remains open). `Main.lean` proves `tau_pos_copositive` across all 8 sign patterns of `(d1, d2, d3)` for `0 < l3 < l2 < l1 < 1/2`, `(r12, r13, r23) in (0, 1]^3`, `detCorr >= 0`, and `v_i >= 0`, closing the `(1, 1, 0)` and `(0, 1, 1)` Schur-minor branches via exact cubic-in-`u` decompositions. The `tau < 0` case (`Pi_Lambda >= 0` and excess bound) remains open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) (from `Main_r5.lean`, commit `01cf1047b`, 3,029 lines, 186,202 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 45/45 audited theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)
+
+**Source:** Daniel Quint and Marek Weretka, *Slope-Takers in Anonymous Markets*, January 31, 2022 draft (GRAPE WP 64), Section 3.2, p. 10, Idea 1 (published as *AEJ: Microeconomics* 15(4), 306-318, 2023, DOI `10.1257/mic.20220078`; paywalled version not opened).
+
+**Whole or part:** whole.
+
+*The question.* With non-quadratic utility and stochastic endowments, does the price-impact learning model converge to a steady state?
+
+*The answer.* No (refutes Idea 1 as printed in the January 31, 2022 draft). An explicit `I = 3` trader economy (two identical sellers with mean endowment `4`, one buyer with mean endowment `1`) with globally `C^2`, strictly concave utilities (`u''' >= 0` where defined, strictly increasing on `(0, 9.1]`) produces an exact attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` at prices `16` and `22` with log-space `l_inf` contraction factor `<= 4/5` per period from an open neighborhood `N_A union N_B`. Scope caveats: piecewise-quadratic utility is not globally DARA, traders are heterogeneous, and convergence failure is proved on an open neighborhood rather than globally from all `R_+^3`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) (commit `95c8dc48b`, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors/warnings/`sorry`, standard axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PASS`) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.

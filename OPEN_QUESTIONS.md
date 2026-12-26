@@ -159,10 +159,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-10. Quint and Weretka (2022): learning price impact with non-quadratic utility
 
-- **Status:** Paper proof | **Chapter:** Ch. 13
+- **Status:** Solved (Whole, v53.78) | **Chapter:** Ch. 13
 - **Source:** D. Quint and M. Weretka, Slope-Takers in Anonymous Markets (Jan 2022 draft; GRAPE WP 64), Sec. 3.2, p. 10.
-- **Already done:** Counterexample on paper to the convergence conjecture.
-- **Still open:** Independent second search, strict statement check, and Lean 4 formalization.
+- **Already done:** **Solved in v53.78 as [Problem 215 (Whole)](https://sebthedoc.github.io/the-price-of-being-right/solved/quint-weretka-2022-learning-cycle.html):** explicit 3-trader counterexample with an attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` and log-space contraction factor `<= 4/5` per period, formalized in Lean 4.36 + Mathlib (standard axioms only, independent statement check PASS, no prior answer found).
+- **Still open:** Extending the proof to globally DARA utilities, homogeneous traders, or global attraction from all of `R_+^3`, and checking the paywalled *AEJ:Micro* 2023 version.
 
 ### T2-11. Carre, Collin-Dufresne, and Gabriel (2022): Kyle model with penalties and Gaussian noise
 
@@ -189,8 +189,8 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Part solved (exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib) | **Chapter:** Ch. 7
 - **Source:** G. Cespa and X. Vives, Dynamic Trading and Asset Prices: Keynes vs. Hayek, REStud 79(2), 539-580 (2012); IESE WP-716.
-- **Already done:** **Part solved in v53.72 as [Problem 202 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/cespa-vives-2012-three-period-rho-inequalities.html):** general N=3 backward reduction and pole-free period-2/boundary-sign lemmas plus exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib certifying `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, and all 10 SOCs > 0 at interior `(beta=4/5, tau^2=1/100)` (both `detM` and `h1_11` patched and re-confirmed). Round-1 Python check also exhibits `lambda_2 < 0` (`lam2_lt_0_multi_eq2`).
-- **Still open:** Formalizing the 2D Poincare-Miranda theorem itself, `a_3` continuity, the derivation from eq. (A.46), global N=3 existence in Lean, and Lean certification of the `lambda_2 < 0` witness.
+- **Already done:** **Part solved in v53.72 and upgraded in v53.78 as [Problem 202 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/cespa-vives-2012-three-period-rho-inequalities.html):** original `Main.lean` certifies pole-free algebraic lemmas and interior Poincare-Miranda edge signs at `(beta=4/5, tau^2=1/100)`. Companion `Main_ivt.lean` (v53.78, commit `95c8dc48b`, 5/5 std axioms) proves via exact-rational nested `intermediate_value_Icc` brackets over `R` two distinct positive linear equilibria strictly inside Footnote 23's simulation box `(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`, one with `rho_1 < rho_2` and `alpha_{P1} < alpha_{E1}`, and a second with `rho_1' > rho_2' > 1` and all `lambda_n' > 0`.
+- **Still open:** Global `N = 3` existence of linear equilibria with heterogeneous information and `tau_delta^{-1} > 0`, checking `Upsilon_11` and `Upsilon_21` against the final Oxford Academic PDF, and Lean certification of the Round-1 `lambda_2 < 0` and 5-equilibrium witnesses. (`rho_2 >= 1` is not refuted.)
 
 ### T2-15. Karatzas and Kardaras (2007): instant arbitrage in the presence of jumps
 
@@ -453,10 +453,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-52. Babaioff, Kleinberg, and Paes Leme (2012): optimal revenue from uncommitted buyers
 
-- **Status:** Partial | **Chapter:** Ch. 12
+- **Status:** Part solved (exact Example 5.3 optimum, v53.78) | **Chapter:** Ch. 12
 - **Source:** M. Babaioff, R. Kleinberg, and R. Paes Leme, EC 2012, 92-109, Open Problem 5.1, p. 18.
-- **Already done:** Exact height-6 peeling protocol on Example 5.3 reaches 0.47 > 0.469435 > 7/15; k-step peeling converges to ~0.48269.
-- **Still open:** Characterize revenue-maximizing no-positive-transfer protocols and decide whether target revenue R is algorithmically decidable.
+- **Already done:** **Part solved in v53.78 as [Problem 213 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/babaioff-uncommitted-npt.html):** exact rational height-6 peeling witness (`47/100 > 7/15`), exact closed-form transcendental limit `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`, and complete convex dual certificate `L_full` / `L_peel` in Lean 4.36 + Mathlib (`Main.lean`, 32/32 std axioms).
+- **Still open:** Characterize revenue-maximizing no-positive-transfer protocols for general contexts `(u, mu)`, decide whether target revenue `R` is algorithmically decidable, and rule out arbitrary randomized early-exit / partial-information leaves inside `T_1` on Example 5.3.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.78. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 215: Counterexample to learning convergence in Quint and Weretka (2022) | The Price of Being Right</title>
+  <meta name="description" content="Whole. Explicit 3-trader counterexample in Lean 4.36 + Mathlib refuting Conjecture 1 (Idea 1) of Quint and Weretka (2022 draft, Sec. 3.2, p. 10) with an attracting 2-period price-impact learning cycle.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote { margin: 0.75rem 0 1.25rem; padding: 0.85rem 1.1rem; border-left: 3px solid var(--accent, #1d4e89); background: var(--accent-soft, #eef4fa); border-radius: 0 6px 6px 0; color: var(--ink, #17202e); }
+.section-card { margin: 1.25rem 0; padding: 1rem 1.2rem; background: var(--surface, #ffffff); border: 1px solid var(--border, #dfe4ea); border-radius: 8px; }
+.section-card h2 { font-size: 1.15rem; margin: 0 0 0.55rem; padding: 0; border: none; }
+.lean-preview { margin-top: 0.75rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); }
+.lean-preview summary { cursor: pointer; padding: 0.5rem 0.85rem; font-weight: 600; font-size: 0.92rem; color: var(--accent, #1d4e89); }
+.lean-preview pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; border-top: 1px solid var(--border, #dfe4ea); font-size: 0.83rem; line-height: 1.5; }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, #dfe4ea); }
+.turn a { display: inline-block; padding: 0.5rem 0.85rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); max-width: 48%; font-size: 0.9rem; }
+.turn a span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #526071); }
+.formula-block { margin: 0.85rem 0; padding: 0.65rem 1rem; background: var(--bg, #faf9f7); border-radius: 6px; overflow-x: auto; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9rem; }
+.chapter-box { margin: 1rem 0 1.35rem; padding: 0.78rem 1.05rem; background: var(--accent-soft, #eef4fa); border: 1px solid var(--border, #dfe4ea); border-left: 3px solid var(--accent, #1d4e89); border-radius: 6px; font-size: 0.94rem; }
+.chapter-box strong { color: var(--accent, #1d4e89); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 215</p>
+<h1>Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Quint and Weretka, 2022</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 13: Different markets</a>.</strong> Shows that slope-taking traders learning price impact from random endowments can get locked in a perpetual two-period belief cycle instead of converging to a steady state.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Daniel Quint and Marek Weretka, <em>Slope-Takers in Anonymous Markets</em>, January 31, 2022 draft (GRAPE WP 64), Section 3.2 ("Learning with Random Endowments"), p. 10, Idea 1 (published as <em>American Economic Journal: Microeconomics</em> 15(4), 306-318, 2023, DOI <code>10.1257/mic.20220078</code>; paywalled version not opened):</p>
+<blockquote class="exact-quote">With non-quadratic utility and stochastic endowments, the learning model considered above converges to a steady state.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Whole (refutes Idea 1 as printed in the January 31, 2022 draft).</strong> With <code>I = 3</code> traders (two identical sellers with mean endowment <code>4</code> and one buyer with mean endowment <code>1</code>) and globally <code>C<sup>2</sup></code>, strictly concave utilities with nonnegative third derivative (strictly increasing on <code>(0, 9.1]</code>), small independent random endowments leave every realized holding inside constant-curvature regions. The true residual-supply slope is therefore independent of endowments and equals the exact IV regression ratio, and beliefs enter a strictly attracting two-period cycle:</p>
+<div class="formula-block"><code>A = (3, 3, 6) &lt;-&gt; B = (3, 3, 2)   at prices p = 16 and p = 22, holdings (2, 2, 5) and (1, 1, 7)</code></div>
+<p>In the <code>l<sub>&infin;</sub></code> norm of log-beliefs, each period contracts distance to the cycle by at least <code>4/5</code> inside explicit boxes <code>N<sub>A</sub></code> and <code>N<sub>B</sub></code>, proving non-convergence from an open set of initial beliefs.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>When utility curvature changes with wealth or holdings, slope-taking traders who infer price impact via linear regressions can induce alternating demand schedules that reinforce each other every period, preventing beliefs and market prices from ever settling down.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>QuintWeretka2022</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>theorem quint_weretka_2022_counterexample  /  theorem orbit_not_convergent  /  theorem nonvacuous_witness</code></div><p>Key components include <code>unique_equilibrium</code>, <code>learningStep_on_A</code>, <code>learningStep_on_B</code>, <code>contract_A_to_B</code>, <code>contract_B_to_A</code>, <code>orbit_contracts_to_cycle</code>, <code>orbit_not_convergent</code>, and <code>nonvacuous_witness</code>.</p></section>
+<section class="section-card"><h2>Scope caveats</h2>
+<ul>
+<li>The exact piecewise-quadratic utility is not globally DARA (absolute risk aversion rises slightly on flat-curvature segments).</li>
+<li>The counterexample uses heterogeneous utilities (two identical sellers and one buyer); the printed conjecture does not restrict to identical utility functions.</li>
+<li>Non-convergence is proved from an open neighborhood <code>N<sub>A</sub> &cup; N<sub>B</sub></code> around the cycle rather than from every starting point in <code>R<sub>+</sub><sup>3</sup></code>.</li>
+<li>Tested strictly against the January 31, 2022 draft (the paywalled <em>AEJ:Micro</em> 2023 version was not opened).</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (commit <code>95c8dc48b</code>, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors, zero warnings, zero <code>sorry</code>, standard axioms only).</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 25 lines) (1,522 lines total)</summary><pre><code>import Mathlib
+
+/-!
+# Counterexample to Conjecture 1 of Quint and Weretka (2022)
+
+Formalization of the 3-trader counterexample to Conjecture 1 (&quot;Idea 1&quot;) of
+Quint and Weretka (2022), Slope-Takers in Anonymous Markets (Jan 2022 draft /
+GRAPE WP 64, Sec. 3.2, p. 10).
+-/
+
+namespace QuintWeretka2022</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Quint and Weretka (2022) proved convergence in the quadratic case and conjectured from numerical simulations with log utility that convergence holds for non-quadratic utility with stochastic endowments.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search on 26 December 2026 across DataCite (all 15 frequent depositors), Zenodo, arXiv, Crossref, Semantic Scholar (1 citing survey), and web searches. Verdict: <strong>no prior answer found</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>Independent AI statement check (<code>STATEMENT_CHECK.md</code>, verdict: <code>PASS</code>) verified every printed hypothesis and every arithmetic step in exact rational arithmetic. No independent human referee has examined it.</p></section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="op25-p6-copositivity.html"><span>Previous</span>Problem 214: OP-2.5 P6 strict interior tau &gt; 0 copositivity (Part)</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.78, 26 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

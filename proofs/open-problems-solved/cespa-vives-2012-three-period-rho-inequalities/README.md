@@ -2,19 +2,25 @@
 
 **Paper:** Giovanni Cespa and Xavier Vives, *Dynamic Trading and Asset Prices: Keynes vs. Hayek*, *Review of Economic Studies* 79(2), 539-580 (2012), DOI `10.1093/restud/rdr040`.
 
-**Status:** Part only (partial Lean formalization and certified interior box edge-sign hypotheses; global N = 3 existence, 2D Poincare-Miranda, and A.46 derivation remain outside Lean).
+**Status:** Part only (upgraded in v53.78 with companion `Main_ivt.lean`). Global `N = 3` existence remains open, and `rho_2 >= 1` is not refuted.
 
-## What Lean checks (`Main.lean`)
+## What Lean checks (`Main.lean` + companion `Main_ivt.lean`)
 
-`Main.lean` (1,735 lines, Lean 4.36 + Mathlib, exit 0, zero errors, zero warnings, zero `sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`, commit `5d56e65c3` with both `detM` and `h1_11` formulas corrected and independently confirmed) proves:
+### Companion `Main_ivt.lean` (added in v53.78)
 
-- General pole-free algebraic lemmas in namespace `CespaVivesExists`: complete-the-square lower bounds on `1 + κ + γ * τ_u * Δa_3` (`complete_square_lam3_num`, `lam3_num_lower_bound`, `lam3_num_pos_of_large_da2`, `lam3_num_pos_of_large_a1`, `lam3_num_pos_of_small_tau_delta`), pole-free period-2 denominator positivity and decomposition (`G2_tilde_den_pos`, `G2_tilde_decomp`, `G2_tilde_equiv_G2`, `B_le_M2`), period-2 boundary sign inequalities (`G2_tilde_at_zero_neg`, `G2_tilde_upper_pos`), and the `τ² = 0`, `a_1 = 0`, `τ_v ≤ T_2`, `β * ρ_2 ≥ 1` positivity lemma (`u1_sub_u2_at_zero`, `F1_tilde_tau2_zero_pos_of_Tv_le_T2`).
-- Self-contained, sound exact-rational interval arithmetic (`CespaVivesCert.QI`, `InQI`) certifying the interior counterexample at `(τ_v, τ_u, τ¹, τ², τ³, τ_δ, γ, β) = (1000, 1/500, 1/3, 1/100, 250, 1/3, 250, 4/5)` on the compact box `[-482/100000, -481/100000] × [26322/100000, 26323/100000] × [1667329/100000, 1667331/100000]`.
-- `CespaVivesCert.period3_exists_in_box` (via Mathlib `intermediate_value_Icc`) and `CespaVivesCert.interior_poincare_miranda_certificate`: proves period-3 existence and `df3 > 0`, the Poincare-Miranda edge signs for `G2_tilde` and `G1`, `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, and strict positivity of all 10 second-order conditions and denominators (including corrected `detM = detK / detS1` in `[3679, 3683]` and `h1_11 = (s11_t * k22 - s12_t * k21) / detK` in `[495.17, 495.19]`).
+`Main_ivt.lean` (commit `95c8dc48b`, 5,612 lines, 829,321 bytes, Lean 4.36 + Mathlib, zero `sorry`/`admit`/`native_decide`, 5/5 audited main theorems strictly `[propext, Classical.choice, Quot.sound]`) proves in namespace `CespaVives2012` using pure exact-rational interval arithmetic and Mathlib's `intermediate_value_Icc` over `R` at Footnote 23's exact simulation parameter vector `(tau_v, tau_u, tau^1, tau^2, tau^3, tau_delta, gamma, beta) = (1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`:
+
+- `refutes_restud2012_rho1_ge_rho2_fn23`: proves existence of an exact positive 3-period linear rational expectations equilibrium `(a_1, a_2, a_3)` with all SOCs strictly positive (`det S_2 > 0`, `h_{2,11} > 0`, `det Q_1 > 0`, `b_1^T Q_1^{-1} b_1 > 0`), `alpha_{P_n} > 0`, `lambda_1 > 0`, `lambda_2 > 0`, `lambda_3 < 0`, **`rho_1 < rho_2`** (refuting the printed numerical claim `rho_1 >= rho_2 > 1`), and **`alpha_{P1} < alpha_{E1}`** (refuting Table 1's `alpha_{P1} > alpha_{E1}`).
+- `refutes_restud2012_uniqueness_fn23`: proves existence of a second distinct exact positive linear equilibrium `(a_1', a_2', a_3')` at the same parameters with `a_1' < a_1`, `a_2' < a_2`, all SOCs strictly positive, `lambda_1', lambda_2', lambda_3' > 0`, `alpha_{P1}' < alpha_{E1}'`, and `rho_1' > rho_2' > 1`.
+- `fn23_multiplicity_and_refutation`: combined corollary establishing multiplicity and both inequality violations simultaneously inside Footnote 23's exact box.
+
+### Original `Main.lean` (v53.72)
+
+`Main.lean` (1,735 lines, Lean 4.36 + Mathlib, commit `5d56e65c3`, zero errors/warnings/`sorry`, standard axioms only) proves general pole-free algebraic lemmas in namespace `CespaVivesExists` and an exact-rational Poincare-Miranda edge-sign certificate in namespace `CespaVivesCert` at `(tau_v, tau_u, tau^1, tau^2, tau^3, tau_delta, gamma, beta) = (1000, 1/500, 1/3, 1/100, 250, 1/3, 250, 4/5)` certifying `a_1 < 0`, `alpha_{P1} < 0`, `rho_1 < 0 < 1 < rho_2`, and strict positivity of all 10 SOCs and denominators.
 
 ## What remains outside Lean or open
 
-- The 2D Poincare-Miranda theorem itself, `HasDerivAt (f3 a1 a2) (df3 a1 a2 a3) a3`, and continuity of the implicit function `a3(a1, a2)` are not formalized in Lean.
-- The derivation of the specialized rational expressions (`f3`, `G2_tilde`, `G1`, `alpha_P1`, `rho1`, `rho2`, `lam2`, `lam3`) from Cespa and Vives (2012) eq. (A.46) is not formalized in Lean.
-- Global N = 3 continuous existence remains unformalized in Lean (the 2,000/2,000 boundary sweep is numerical).
-- Note on `λ_2 < 0`: on the Round-2/3 interior counterexamples (including the Lean-certified box), `λ_2 > 0`. The separate `λ_2 < 0` witness (`lam2_lt_0_multi_eq2`, `λ_2 ≈ -0.0009035`) comes from Round-1 high-precision Python checks against direct eq. (A.46) with all SOCs strictly positive, and is not formalized in Lean.
+- Global `N = 3` existence of linear equilibria with heterogeneous information and `tau_delta^{-1} > 0` remains open.
+- `rho_2 >= 1` is not refuted (`cv2012_report.md` and `STATEMENT_CHECK.md` confirm float64 `rho_2 < 1` hits refine to `rho_2 > 1` at 80 digits).
+- `Upsilon_11` and `Upsilon_21` were not individually checked against the final Oxford Academic typeset PDF.
+- The Round-1 `lambda_2 < 0` witness and the 5-equilibrium integer/half witness `(1, 2, 1, 0, 0, 10, 3, 1/2)` are verified to 80 digits in Python (`STATEMENT_CHECK.md`), not formalized in Lean.

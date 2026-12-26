@@ -304,6 +304,13 @@ theorem complete_square_lam3_num
     field_simp
     ring
   linarith</code></pre></details></section>
+<section class="section-card"><h2>Companion upgrade (v53.78): <code>Main_ivt.lean</code></h2>
+<p><strong>Added in Edition v53.78:</strong> companion <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main_ivt.lean"><code>Main_ivt.lean</code></a> (commit <code>95c8dc48b</code>, 5,612 lines, 829,321 bytes, Lean 4.36 + Mathlib, zero <code>sorry</code>/<code>admit</code>/<code>native_decide</code>, 5/5 audited main theorems strictly <code>[propext, Classical.choice, Quot.sound]</code>). Using pure exact-rational interval arithmetic and Mathlib's <code>intermediate_value_Icc</code> over <code>R</code> at Footnote 23's exact simulation parameter vector <code>(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)</code>, namespace <code>CespaVives2012</code> proves:</p>
+<ul>
+<li><code>refutes_restud2012_rho1_ge_rho2_fn23</code>: an exact positive 3-period linear rational expectations equilibrium with all SOCs strictly positive, <code>&alpha;<sub>P1</sub> &lt; &alpha;<sub>E1</sub></code>, and <code>&rho;<sub>1</sub> &lt; &rho;<sub>2</sub></code> (<code>&lambda;<sub>1</sub>, &lambda;<sub>2</sub> &gt; 0, &lambda;<sub>3</sub> &lt; 0</code>).</li>
+<li><code>refutes_restud2012_uniqueness_fn23</code>: a second distinct exact positive linear equilibrium at the exact same parameters with <code>a<sub>1</sub>' &lt; a<sub>1</sub></code>, <code>a<sub>2</sub>' &lt; a<sub>2</sub></code>, all SOCs strictly positive, <code>&lambda;<sub>1</sub>', &lambda;<sub>2</sub>', &lambda;<sub>3</sub>' &gt; 0</code>, <code>&alpha;<sub>P1</sub>' &lt; &alpha;<sub>E1</sub>'</code>, and <code>&rho;<sub>1</sub>' &gt; &rho;<sub>2</sub>' &gt; 1</code>.</li>
+<li><code>fn23_multiplicity_and_refutation</code>: combined corollary proving multiplicity and both inequality violations simultaneously strictly inside Footnote 23's exact simulation box. Global <code>N = 3</code> existence remains open and <code>&rho;<sub>2</sub> &ge; 1</code> is not refuted.</li>
+</ul></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>Cespa and Vives (2012, <em>REStud</em> 79(2), 539-580, DOI <code>10.1093/restud/rdr040</code>) analyzed dynamic trading with short-term investors and persistent liquidity trading. Earlier in this monograph, the general <span class="math-inline">N = 3</span> backward reduction was formalized in Lean (unique <span class="math-inline">a<sub>3</sub></span>, period-2 fixed point <span class="math-inline">a<sub>2</sub></span>, and both SOCs); see <a href="../open-questions.html">Open questions (T2-14)</a>.</p></section>
 <section class="section-card"><h2>How we searched</h2>
@@ -319,7 +326,7 @@ theorem complete_square_lam3_num
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.72, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.78, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

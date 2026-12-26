@@ -1,0 +1,3029 @@
+/-
+  Lean 4.36 draft for Monograph OP-2.5 (Multi-Asset P6, M = 3, Rank-2 & Rank-3).
+  SORRY-FREE proof of:
+    1. Weight identities for p(λ) = (1/2 + λ)^2 (1/2 - λ)
+    2. Theorem 1: B(x,y) > 0, B(x,y) + C(x,y) > 0, and Q_ij > 0 for all 0 < y < x < 1/2
+    3. Theorem 2: Exact λ → 1/2^- adjugate limit matrix N(ρ) = D_ρ adj(ρ) D_ρ ≥ 0
+                  (complete self-contained proof of adjCorr_quad_nonneg via Schur identity)
+                  and the 3 exact adjugate Schur-complement identities
+    4. Theorem 3: Square-root-free SOS + entrywise-nonnegative copositivity lemmas
+                  (patterns (0,0,0), (1,0,0)/(0,1,0)/(0,0,1), (1,1,0), and (0,1,1))
+    5. Theorem 4: Simplified Π_Λ coefficients (B_ij = 0, t_a > 0) and exact polynomial
+                  decomposition of Π_P - (1/4)(1/2 - λ_1) Π_I
+
+  Round 3: Compiled on M5 (Lean 4.37.1) with 0 errors, 0 sorry, 0 native_decide, standard axioms only.
+  Adds:
+    6. Theorem 5: Exact simplex positivity certificates for c2, t1, t3, t1+c1, t2+c2, t3+c3
+                  and full proof of (1a): ¬(d1 < 0 ∧ d3 < 0) for all τ > 0
+    7. Theorem 6: Exact Cauchy-Schwarz reduction of (1b) 4*m_jj*m_kk ≥ d_i^2
+                  to the three λ-only inequalities P1, P2, P3 ≥ 0
+    8. Theorem 7: Exact simplex positivity of c1_Λ > 0 and c3_Λ > 0 for W = Λ
+  Uses standard Mathlib 4.36 tactics: `ring`, `nlinarith`, `positivity`, `field_simp`.
+-/
+
+import Mathlib
+
+namespace OP25.P6M3
+
+/-- The M=3 P6 weight function `p(λ) = (1/2 + λ)^2 (1/2 - λ)`. -/
+noncomputable def pWt (lam : ℝ) : ℝ := (1 / 2 + lam) ^ 2 * (1 / 2 - lam)
+
+/-- Expanded cubic form `p(λ) = 1/8 + λ/4 - λ^2/2 - λ^3`. -/
+lemma pWt_poly_expansion (lam : ℝ) :
+    pWt lam = 1 / 8 + lam / 4 - lam ^ 2 / 2 - lam ^ 3 := by
+  unfold pWt
+  ring
+
+/-- For `λ ∈ [0, 1/2]`, `p(λ) ≥ (1/4)(1/2 - λ)`. -/
+lemma pWt_ge_quarter_gap {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1 / 2) :
+    pWt lam ≥ (1 / 4) * (1 / 2 - lam) := by
+  unfold pWt
+  have hsq : (1 / 2 + lam) ^ 2 ≥ 1 / 4 := by nlinarith
+  have hgap : 0 ≤ 1 / 2 - lam := by linarith
+  nlinarith
+
+/-- For `λ_1 ∈ [0, 1/2]`, `1/8 ≥ (1/4)(1/2 - λ_1)`. -/
+lemma eighth_ge_quarter_gap {lam1 : ℝ} (h0 : 0 ≤ lam1) :
+    (1 : ℝ) / 8 ≥ (1 / 4) * (1 / 2 - lam1) := by
+  linarith
+
+/-- Exact factorization of `p(x) * y - p(y) * x`. -/
+lemma pWt_cross_diff_eq (x y : ℝ) :
+    pWt x * y - pWt y * x = (y - x) * (1 / 8 + x * y * (1 / 2 + x + y)) := by
+  unfold pWt
+  ring
+
+/-- Exact factorization of `p(x) - p(y)`. -/
+lemma pWt_sub_eq (x y : ℝ) :
+    pWt x - pWt y = (x - y) * (1 / 4 - (x + y) / 2 - (x ^ 2 + x * y + y ^ 2)) := by
+  unfold pWt
+  ring
+
+/-! ## Theorem 1: Positivity of `B_ij`, `B_ij + C_ij`, and diagonal entries `Q_ij` -/
+
+/-- Closed-form `B` coefficient for weight `p`. -/
+noncomputable def Bcoeff (x y : ℝ) : ℝ :=
+  (y - x) * (pWt x * y - pWt y * x) / (x * y * (x + y) ^ 2)
+
+/-- Closed-form `C` coefficient for weight `p`. -/
+noncomputable def Ccoeff (x y : ℝ) : ℝ :=
+  2 * (x - y) * (pWt x - pWt y) / (x + y) ^ 3
+
+/-- Exact factored form of `B(x, y)`. -/
+lemma Bcoeff_eq (x y : ℝ) :
+    Bcoeff x y =
+      (x - y) ^ 2 * (1 / 8 + x * y * (1 / 2 + x + y)) / (x * y * (x + y) ^ 2) := by
+  unfold Bcoeff
+  rw [pWt_cross_diff_eq]
+  ring
+
+/-- `B(x, y) > 0` for all distinct `x, y > 0`. -/
+theorem Bcoeff_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) :
+    0 < Bcoeff x y := by
+  rw [Bcoeff_eq]
+  have hsq : 0 < (x - y) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hxy)
+  have hnum : 0 < 1 / 8 + x * y * (1 / 2 + x + y) := by positivity
+  have hden : 0 < x * y * (x + y) ^ 2 := by positivity
+  positivity
+
+/-- Numerator polynomial for `B(x, y) + C(x, y)` in symmetric variables `s = x + y, p = x * y`. -/
+noncomputable def numBC (s p : ℝ) : ℝ :=
+  s / 8 + p / 2 - s * p / 2 - s ^ 2 * p + 2 * p ^ 2
+
+/-- Key 3-line identity: `numBC(s, p) = (1/8) * ((1 - s) * (s * (1 + s)^2 - b) + b^2)` where `b = s^2 - 4p`. -/
+lemma numBC_identity (s p : ℝ) :
+    numBC s p = (1 / 8) * ((1 - s) * (s * (1 + s) ^ 2 - (s ^ 2 - 4 * p)) + (s ^ 2 - 4 * p) ^ 2) := by
+  unfold numBC
+  ring
+
+/-- `numBC(x + y, x * y) > 0` for all `x, y ∈ (0, 1/2)`. -/
+theorem numBC_pos {x y : ℝ} (hx0 : 0 < x) (hx1 : x < 1 / 2)
+    (hy0 : 0 < y) (hy1 : y < 1 / 2) :
+    0 < numBC (x + y) (x * y) := by
+  rw [numBC_identity]
+  set s := x + y
+  set b := s ^ 2 - 4 * (x * y)
+  have hs0 : 0 < s := by linarith
+  have hs1 : s < 1 := by linarith
+  have h1s : 0 < 1 - s := by linarith
+  have hb_eq : b = (x - y) ^ 2 := by simp only [b, s]; ring
+  have hb0 : 0 ≤ b := by rw [hb_eq]; positivity
+  have hsb : b ≤ s ^ 2 := by
+    rw [hb_eq]
+    simp only [s]
+    nlinarith
+  have hs_dom : s ^ 2 < s * (1 + s) ^ 2 := by nlinarith
+  have hterm : 0 < s * (1 + s) ^ 2 - b := by linarith
+  nlinarith
+
+/-- Exact closed form of `B(x, y) + C(x, y)`. -/
+lemma Bcoeff_add_Ccoeff_eq {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x + y ≠ 0) :
+    Bcoeff x y + Ccoeff x y =
+      (x - y) ^ 2 * numBC (x + y) (x * y) / (x * y * (x + y) ^ 3) := by
+  unfold Bcoeff Ccoeff numBC
+  rw [pWt_cross_diff_eq, pWt_sub_eq]
+  field_simp [hx, hy, hxy]
+  ring
+
+/-- `B(x, y) + C(x, y) > 0` for all distinct `x, y ∈ (0, 1/2)`. -/
+theorem Bcoeff_add_Ccoeff_pos {x y : ℝ} (hx0 : 0 < x) (hx1 : x < 1 / 2)
+    (hy0 : 0 < y) (hy1 : y < 1 / 2) (hxy : x ≠ y) :
+    0 < Bcoeff x y + Ccoeff x y := by
+  rw [Bcoeff_add_Ccoeff_eq hx0.ne' hy0.ne' (by linarith)]
+  have hsq : 0 < (x - y) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hxy)
+  have hnum : 0 < numBC (x + y) (x * y) := numBC_pos hx0 hx1 hy0 hy1
+  have hden : 0 < x * y * (x + y) ^ 3 := by positivity
+  positivity
+
+/-- All three diagonal entries `Q_ij = r * (B_ij + C_ij * r)` are strictly positive
+    for `r ∈ (0, 1]` and distinct `x, y ∈ (0, 1/2)`. -/
+theorem Q_entry_pos {x y r : ℝ} (hx0 : 0 < x) (hx1 : x < 1 / 2)
+    (hy0 : 0 < y) (hy1 : y < 1 / 2) (hxy : x ≠ y)
+    (hr0 : 0 < r) (hr1 : r ≤ 1) :
+    0 < r * (Bcoeff x y + Ccoeff x y * r) := by
+  have hB : 0 < Bcoeff x y := Bcoeff_pos hx0 hy0 hxy
+  have hBC : 0 < Bcoeff x y + Ccoeff x y := Bcoeff_add_Ccoeff_pos hx0 hx1 hy0 hy1 hxy
+  have hlin : Bcoeff x y + Ccoeff x y * r = (1 - r) * Bcoeff x y + r * (Bcoeff x y + Ccoeff x y) := by
+    ring
+  rw [hlin]
+  have h1r : 0 ≤ 1 - r := by linarith
+  have hinner : 0 < (1 - r) * Bcoeff x y + r * (Bcoeff x y + Ccoeff x y) := by positivity
+  exact mul_pos hr0 hinner
+
+/-! ## Theorem 2: Exact `λ → 1/2^-` Adjugate Limit Matrix `N(ρ) = D_ρ adj(ρ) D_ρ` -/
+
+/-- Determinant of a 3×3 correlation matrix with unit diagonal. -/
+def detCorr (r12 r13 r23 : ℝ) : ℝ :=
+  1 - r12 ^ 2 - r13 ^ 2 - r23 ^ 2 + 2 * r12 * r13 * r23
+
+/-- Adjugate of a 3×3 correlation matrix with unit diagonal. -/
+def adjCorr (r12 r13 r23 : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  ![![1 - r23 ^ 2, r13 * r23 - r12, r12 * r23 - r13],
+    ![r13 * r23 - r12, 1 - r13 ^ 2, r12 * r13 - r23],
+    ![r12 * r23 - r13, r12 * r13 - r23, 1 - r12 ^ 2]]
+
+/-- Diagonal scaling matrix `D_ρ = diag(ρ_23, -ρ_13, ρ_12)`. -/
+def dRho (r12 r13 r23 : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  Matrix.diagonal ![r23, -r13, r12]
+
+/-- Direct closed-form limiting matrix `N(ρ) = lim_{t → 0^+} M(1/2 - tα, ρ) / (2t^2)` (before `D_α`). -/
+def limitN (r12 r13 r23 : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  ![![r23 ^ 2 * (1 - r23 ^ 2),
+      -r13 * r23 * (r13 * r23 - r12),
+      r12 * r23 * (r12 * r23 - r13)],
+    ![-r13 * r23 * (r13 * r23 - r12),
+      r13 ^ 2 * (1 - r13 ^ 2),
+      -r12 * r13 * (r12 * r13 - r23)],
+    ![r12 * r23 * (r12 * r23 - r13),
+      -r12 * r13 * (r12 * r13 - r23),
+      r12 ^ 2 * (1 - r12 ^ 2)]]
+
+/-- Exact matrix congruence identity: `N(ρ) = D_ρ * adj(ρ) * D_ρ`. -/
+theorem limitN_eq_dRho_mul_adj_mul_dRho (r12 r13 r23 : ℝ) :
+    limitN r12 r13 r23 = dRho r12 r13 r23 * adjCorr r12 r13 r23 * dRho r12 r13 r23 := by
+  ext i j
+  unfold dRho
+  rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+  fin_cases i <;> fin_cases j <;>
+    simp [limitN, adjCorr] <;>
+    ring
+
+/-- Quadratic form of `adj(ρ)` is nonnegative for every 3×3 PSD correlation matrix `ρ`
+    (self-contained proof via the exact Schur-complement identity, no matrix inversion needed). -/
+theorem adjCorr_quad_nonneg (r12 r13 r23 : ℝ)
+    (h12 : r12 ^ 2 ≤ 1) (h13 : r13 ^ 2 ≤ 1) (h23 : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (v : Fin 3 → ℝ) :
+    0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, v i * adjCorr r12 r13 r23 i j * v j := by
+  simp only [Fin.sum_univ_three, adjCorr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+             Matrix.cons_val_two, Matrix.tail_cons]
+  set A13 := r12 * r23 - r13
+  set A23 := r12 * r13 - r23
+  set A33 := 1 - r12 ^ 2
+  have hA33 : 0 ≤ A33 := by simp only [A33]; linarith
+  by_cases hpos : 0 < A33
+  · have hschur :
+        A33 * (v 0 * (1 - r23 ^ 2) * v 0 + v 0 * (r13 * r23 - r12) * v 1 + v 0 * A13 * v 2
+             + v 1 * (r13 * r23 - r12) * v 0 + v 1 * (1 - r13 ^ 2) * v 1 + v 1 * A23 * v 2
+             + v 2 * A13 * v 0 + v 2 * A23 * v 1 + v 2 * A33 * v 2)
+        = (A13 * v 0 + A23 * v 1 + A33 * v 2) ^ 2
+          + detCorr r12 r13 r23 * ((v 0 - r12 * v 1) ^ 2 + A33 * v 1 ^ 2) := by
+      simp only [A13, A23, A33, detCorr]
+      ring
+    have hrhs : 0 ≤ (A13 * v 0 + A23 * v 1 + A33 * v 2) ^ 2
+                    + detCorr r12 r13 r23 * ((v 0 - r12 * v 1) ^ 2 + A33 * v 1 ^ 2) := by
+      have hsq1 : 0 ≤ (A13 * v 0 + A23 * v 1 + A33 * v 2) ^ 2 := sq_nonneg _
+      have hsq2 : 0 ≤ (v 0 - r12 * v 1) ^ 2 + A33 * v 1 ^ 2 := by positivity
+      nlinarith
+    have hlhs : 0 ≤ A33 * (v 0 * (1 - r23 ^ 2) * v 0 + v 0 * (r13 * r23 - r12) * v 1 + v 0 * A13 * v 2
+                         + v 1 * (r13 * r23 - r12) * v 0 + v 1 * (1 - r13 ^ 2) * v 1 + v 1 * A23 * v 2
+                         + v 2 * A13 * v 0 + v 2 * A23 * v 1 + v 2 * A33 * v 2) := by
+      nlinarith
+    nlinarith
+  · have hzero : r12 ^ 2 = 1 := by simp only [A33] at hpos hA33; linarith
+    have hcases : r12 = 1 ∨ r12 = -1 := sq_eq_one_iff.mp hzero
+    rcases hcases with h | h
+    · subst h
+      have heq : r13 = r23 := by
+        simp only [detCorr] at hdet
+        nlinarith
+      subst heq
+      nlinarith [sq_nonneg (v 0 - v 1)]
+    · subst h
+      have heq : r13 = -r23 := by
+        simp only [detCorr] at hdet
+        nlinarith
+      subst heq
+      nlinarith [sq_nonneg (v 0 + v 1)]
+
+/-- The limiting matrix `N(ρ)` is positive semidefinite for ALL 3×3 PSD correlation matrices `ρ`
+    (for both `τ > 0` and `τ < 0`). -/
+theorem limitN_quad_nonneg (r12 r13 r23 : ℝ)
+    (h12 : r12 ^ 2 ≤ 1) (h13 : r13 ^ 2 ≤ 1) (h23 : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (v : Fin 3 → ℝ) :
+    0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, v i * limitN r12 r13 r23 i j * v j := by
+  let w : Fin 3 → ℝ := ![r23 * v 0, -r13 * v 1, r12 * v 2]
+  have h := adjCorr_quad_nonneg r12 r13 r23 h12 h13 h23 hdet w
+  have heq :
+      (∑ i : Fin 3, ∑ j : Fin 3, v i * limitN r12 r13 r23 i j * v j)
+      = ∑ i : Fin 3, ∑ j : Fin 3, w i * adjCorr r12 r13 r23 i j * w j := by
+    simp only [Fin.sum_univ_three, limitN, adjCorr, w, Matrix.cons_val_zero, Matrix.cons_val_one,
+               Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+    ring
+  rw [heq]
+  exact h
+
+/-- Exact Schur-complement cofactor identity (1,2) for `N(ρ)`. -/
+theorem limitN_schur_12 (r12 r13 r23 : ℝ) :
+    limitN r12 r13 r23 0 1 * limitN r12 r13 r23 2 2
+      - limitN r12 r13 r23 0 2 * limitN r12 r13 r23 1 2
+    = r12 ^ 3 * r13 * r23 * detCorr r12 r13 r23 := by
+  simp [limitN, detCorr]
+  ring
+
+/-- Exact Schur-complement cofactor identity (2,3) for `N(ρ)`. -/
+theorem limitN_schur_23 (r12 r13 r23 : ℝ) :
+    limitN r12 r13 r23 0 0 * limitN r12 r13 r23 1 2
+      - limitN r12 r13 r23 0 1 * limitN r12 r13 r23 0 2
+    = r12 * r13 * r23 ^ 3 * detCorr r12 r13 r23 := by
+  simp [limitN, detCorr]
+  ring
+
+/-- Exact Schur-complement cofactor identity (1,3) for `N(ρ)`. -/
+theorem limitN_schur_13 (r12 r13 r23 : ℝ) :
+    limitN r12 r13 r23 0 2 * limitN r12 r13 r23 1 1
+      - limitN r12 r13 r23 0 1 * limitN r12 r13 r23 1 2
+    = -(r12 * r13 ^ 3 * r23 * detCorr r12 r13 r23) := by
+  simp [limitN, detCorr]
+  ring
+
+/-! ## Theorem 3: Square-Root-Free SOS + Nonnegative Copositivity Lemmas -/
+
+/-- Quadratic form of a symmetric 3×3 matrix with entries `(m11, m22, m33, m23, m13, m12)`. -/
+def symQuad3 (m11 m22 m33 m23 m13 m12 v1 v2 v3 : ℝ) : ℝ :=
+  m11 * v1 ^ 2 + m22 * v2 ^ 2 + m33 * v3 ^ 2
+    + 2 * m23 * v2 * v3 + 2 * m13 * v1 * v3 + 2 * m12 * v1 * v2
+
+/-- Pattern `(1, 1, 0)` square-root-free copositivity via Schur complement of `m33`:
+    if `m33 > 0`, `m11*m33 ≥ m13^2`, `m22*m33 ≥ m23^2`, and `m12*m33 ≥ m13*m23`,
+    then `v^T M v ≥ 0` for all `v ≥ 0`. -/
+theorem copositive_of_schur_110
+    {m11 m22 m33 m23 m13 m12 v1 v2 v3 : ℝ}
+    (hm33 : 0 < m33)
+    (h13 : m13 ^ 2 ≤ m11 * m33)
+    (h23 : m23 ^ 2 ≤ m22 * m33)
+    (h12 : m13 * m23 ≤ m12 * m33)
+    (hv1 : 0 ≤ v1) (hv2 : 0 ≤ v2) :
+    0 ≤ symQuad3 m11 m22 m33 m23 m13 m12 v1 v2 v3 := by
+  have hid :
+      m33 * symQuad3 m11 m22 m33 m23 m13 m12 v1 v2 v3
+      = (m13 * v1 + m23 * v2 + m33 * v3) ^ 2
+        + (m11 * m33 - m13 ^ 2) * v1 ^ 2
+        + (m22 * m33 - m23 ^ 2) * v2 ^ 2
+        + 2 * (m12 * m33 - m13 * m23) * v1 * v2 := by
+    unfold symQuad3
+    ring
+  have hrhs :
+      0 ≤ (m13 * v1 + m23 * v2 + m33 * v3) ^ 2
+          + (m11 * m33 - m13 ^ 2) * v1 ^ 2
+          + (m22 * m33 - m23 ^ 2) * v2 ^ 2
+          + 2 * (m12 * m33 - m13 * m23) * v1 * v2 := by
+    have t0 : 0 ≤ (m13 * v1 + m23 * v2 + m33 * v3) ^ 2 := sq_nonneg _
+    have t1 : 0 ≤ (m11 * m33 - m13 ^ 2) * v1 ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+    have t2 : 0 ≤ (m22 * m33 - m23 ^ 2) * v2 ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+    have t3 : 0 ≤ 2 * (m12 * m33 - m13 * m23) * v1 * v2 := by
+      have : 0 ≤ m12 * m33 - m13 * m23 := by linarith
+      positivity
+    linarith
+  nlinarith
+
+/-- Pattern `(0, 1, 1)` square-root-free copositivity via Schur complement of `m11`:
+    if `m11 > 0`, `m11*m22 ≥ m12^2`, `m11*m33 ≥ m13^2`, and `m11*m23 ≥ m12*m13`,
+    then `v^T M v ≥ 0` for all `v ≥ 0`. -/
+theorem copositive_of_schur_011
+    {m11 m22 m33 m23 m13 m12 v1 v2 v3 : ℝ}
+    (hm11 : 0 < m11)
+    (h12 : m12 ^ 2 ≤ m11 * m22)
+    (h13 : m13 ^ 2 ≤ m11 * m33)
+    (h23 : m12 * m13 ≤ m11 * m23)
+    (hv2 : 0 ≤ v2) (hv3 : 0 ≤ v3) :
+    0 ≤ symQuad3 m11 m22 m33 m23 m13 m12 v1 v2 v3 := by
+  have hid :
+      m11 * symQuad3 m11 m22 m33 m23 m13 m12 v1 v2 v3
+      = (m11 * v1 + m12 * v2 + m13 * v3) ^ 2
+        + (m11 * m22 - m12 ^ 2) * v2 ^ 2
+        + (m11 * m33 - m13 ^ 2) * v3 ^ 2
+        + 2 * (m11 * m23 - m12 * m13) * v2 * v3 := by
+    unfold symQuad3
+    ring
+  have hrhs :
+      0 ≤ (m11 * v1 + m12 * v2 + m13 * v3) ^ 2
+          + (m11 * m22 - m12 ^ 2) * v2 ^ 2
+          + (m11 * m33 - m13 ^ 2) * v3 ^ 2
+          + 2 * (m11 * m23 - m12 * m13) * v2 * v3 := by
+    have t0 : 0 ≤ (m11 * v1 + m12 * v2 + m13 * v3) ^ 2 := sq_nonneg _
+    have t1 : 0 ≤ (m11 * m22 - m12 ^ 2) * v2 ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+    have t2 : 0 ≤ (m11 * m33 - m13 ^ 2) * v3 ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+    have t3 : 0 ≤ 2 * (m11 * m23 - m12 * m13) * v2 * v3 := by
+      have : 0 ≤ m11 * m23 - m12 * m13 := by linarith
+      positivity
+    linarith
+  nlinarith
+
+/-- Pattern `(1, 0, 0)` (at most one negative off-diagonal `m23`):
+    if `m11 ≥ 0`, `m33 > 0`, `m23^2 ≤ m22*m33`, and `m12, m13 ≥ 0`, then `v^T M v ≥ 0` for `v ≥ 0`. -/
+theorem copositive_of_single_neg_23
+    {m11 m22 m33 m23 m13 m12 v1 v2 v3 : ℝ}
+    (hm11 : 0 ≤ m11) (hm33 : 0 < m33)
+    (h23 : m23 ^ 2 ≤ m22 * m33)
+    (h12 : 0 ≤ m12) (h13 : 0 ≤ m13)
+    (hv1 : 0 ≤ v1) (hv2 : 0 ≤ v2) (hv3 : 0 ≤ v3) :
+    0 ≤ symQuad3 m11 m22 m33 m23 m13 m12 v1 v2 v3 := by
+  have hid :
+      m33 * symQuad3 m11 m22 m33 m23 m13 m12 v1 v2 v3
+      = m33 * m11 * v1 ^ 2
+        + (m23 * v2 + m33 * v3) ^ 2
+        + (m22 * m33 - m23 ^ 2) * v2 ^ 2
+        + 2 * m33 * (m13 * v1 * v3 + m12 * v1 * v2) := by
+    unfold symQuad3
+    ring
+  have hrhs :
+      0 ≤ m33 * m11 * v1 ^ 2
+          + (m23 * v2 + m33 * v3) ^ 2
+          + (m22 * m33 - m23 ^ 2) * v2 ^ 2
+          + 2 * m33 * (m13 * v1 * v3 + m12 * v1 * v2) := by
+    have t0 : 0 ≤ m33 * m11 * v1 ^ 2 := by positivity
+    have t1 : 0 ≤ (m23 * v2 + m33 * v3) ^ 2 := sq_nonneg _
+    have t2 : 0 ≤ (m22 * m33 - m23 ^ 2) * v2 ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+    have t3 : 0 ≤ 2 * m33 * (m13 * v1 * v3 + m12 * v1 * v2) := by positivity
+    linarith
+  nlinarith
+
+/-! ## Theorem 4: Simplified `Π_Λ` Coefficients & Excess Polynomial Identity -/
+
+/-- For weight `W = Λ` (`w_i = λ_i`), every `B_ij` coefficient vanishes identically. -/
+lemma piLambda_B_zero (li lj : ℝ) :
+    (lj - li) * (li * lj - lj * li) / (li * lj * (li + lj) ^ 2) = 0 := by
+  ring
+
+/-- For weight `W = Λ`, the cubic coefficient `t_a` simplifies to
+    `2(λ_b - λ_c)^2 / ((λ_a+λ_b)(λ_a+λ_c)(λ_b+λ_c))`, which is strictly positive for distinct `λ`. -/
+lemma piLambda_t_eq {la lb lc : ℝ} (ha : la ≠ 0) (hab : la + lb ≠ 0)
+    (hac : la + lc ≠ 0) (hbc : lb + lc ≠ 0) :
+    2 * ((lb ^ 2 + lc ^ 2 - la * lb - la * lc) * la
+          + la * (la - lc) * lb
+          + la * (la - lb) * lc)
+      / (la * ((la + lb) * (la + lc) * (lb + lc)))
+    = 2 * (lb - lc) ^ 2 / ((la + lb) * (la + lc) * (lb + lc)) := by
+  field_simp [ha, hab, hac, hbc]
+  ring
+
+/-- Exact polynomial identity underlying the `λ → 0^+` excess `p(λ) - (1/4)(1/2 - λ_1)`. -/
+lemma pWt_minus_quarter_gap_poly (lam lam1 : ℝ) :
+    pWt lam - (1 / 4) * (1 / 2 - lam1)
+    = (1 / 4) * (lam1 + lam) - (1 / 2) * lam ^ 2 - lam ^ 3 := by
+  rw [pWt_poly_expansion]
+  ring
+
+/-! ## Theorem 5: Exact Simplex Certificates & Proof of (1a): `¬(d₁ < 0 ∧ d₃ < 0)` for `τ > 0` -/
+
+/-- The `c_a` coefficient for weight `p`. -/
+noncomputable def cCoeff (la lb lc : ℝ) : ℝ :=
+  2 * (2 * (la ^ 2 - lb * lc) * pWt la
+      + (lc ^ 2 - la ^ 2) * pWt lb
+      + (lb ^ 2 - la ^ 2) * pWt lc)
+    / ((la + lb) ^ 2 * (la + lc) ^ 2)
+
+/-- The `t_a` coefficient for weight `p`. -/
+noncomputable def tCoeff (la lb lc : ℝ) : ℝ :=
+  2 * ((lb ^ 2 + lc ^ 2 - la * lb - la * lc) * pWt la
+      + la * (la - lc) * pWt lb
+      + la * (la - lb) * pWt lc)
+    / (la * ((la + lb) * (la + lc) * (lb + lc)))
+
+/-- Homogeneous form of `p(λ) = (1/2 + λ)^2 (1/2 - λ)` when `x + y + z + u = 1/2`. -/
+private lemma pWt_eq_hom {l x y z u : ℝ} (hsum : x + y + z + u = 1 / 2) :
+    pWt l = (x + y + z + u + l) ^ 2 * (x + y + z + u - l) := by
+  unfold pWt
+  rw [hsum]
+
+/-- `c₂` numerator is strictly positive (35 positive monomials, 0 negative). -/
+lemma num_c2_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < 2 * (l2 ^ 2 - l1 * l3) * pWt l2
+        + (l3 ^ 2 - l2 ^ 2) * pWt l1
+        + (l1 ^ 2 - l2 ^ 2) * pWt l3 := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 <
+    y ^ 2 * u ^ 3 + 4 * y ^ 2 * z * u ^ 2 + 4 * y ^ 2 * z ^ 2 * u + 4 * y ^ 3 * u ^ 2
+    + 8 * y ^ 3 * z * u + 4 * y ^ 4 * u + 2 * x * y * u ^ 3 + 4 * x * y * z * u ^ 2
+    + 8 * x * y * z ^ 2 * u + 16 * x * y * z ^ 3 + 8 * x * y ^ 2 * u ^ 2 + 22 * x * y ^ 2 * z * u
+    + 40 * x * y ^ 2 * z ^ 2 + 14 * x * y ^ 3 * u + 34 * x * y ^ 3 * z + 10 * x * y ^ 4
+    + x ^ 2 * u ^ 3 + 4 * x ^ 2 * z * u ^ 2 + 4 * x ^ 2 * z ^ 2 * u + 9 * x ^ 2 * y * u ^ 2
+    + 18 * x ^ 2 * y * z * u + 20 * x ^ 2 * y * z ^ 2 + 17 * x ^ 2 * y ^ 2 * u
+    + 34 * x ^ 2 * y ^ 2 * z + 15 * x ^ 2 * y ^ 3 + 3 * x ^ 3 * u ^ 2 + 8 * x ^ 3 * z * u
+    + 4 * x ^ 3 * z ^ 2 + 12 * x ^ 3 * y * u + 16 * x ^ 3 * y * z + 11 * x ^ 3 * y ^ 2
+    + 3 * x ^ 4 * u + 4 * x ^ 4 * z + 5 * x ^ 4 * y + x ^ 5 := by positivity
+  refine lt_of_lt_of_eq hpos ?_
+  ring
+
+/-- `t₁` numerator is strictly positive (36 positive monomials, 0 negative). -/
+lemma num_t1_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * pWt l1
+        + l1 * (l1 - l3) * pWt l2
+        + l1 * (l1 - l2) * pWt l3 := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 <
+    y ^ 2 * u ^ 3 + 4 * y ^ 2 * z * u ^ 2 + 4 * y ^ 2 * z ^ 2 * u + 4 * y ^ 3 * u ^ 2
+    + 8 * y ^ 3 * z * u + 4 * y ^ 4 * u + 2 * x * y * u ^ 3 + 6 * x * y * z * u ^ 2
+    + 8 * x * y * z ^ 2 * u + 8 * x * y * z ^ 3 + 10 * x * y ^ 2 * u ^ 2 + 23 * x * y ^ 2 * z * u
+    + 20 * x * y ^ 2 * z ^ 2 + 15 * x * y ^ 3 * u + 17 * x * y ^ 3 * z + 5 * x * y ^ 4
+    + 2 * x ^ 2 * u ^ 3 + 6 * x ^ 2 * z * u ^ 2 + 8 * x ^ 2 * z ^ 2 * u + 8 * x ^ 2 * z ^ 3
+    + 12 * x ^ 2 * y * u ^ 2 + 29 * x ^ 2 * y * z * u + 36 * x ^ 2 * y * z ^ 2
+    + 24 * x ^ 2 * y ^ 2 * u + 43 * x ^ 2 * y ^ 2 * z + 16 * x ^ 2 * y ^ 3 + 6 * x ^ 3 * u ^ 2
+    + 14 * x ^ 3 * z * u + 16 * x ^ 3 * z ^ 2 + 19 * x ^ 3 * y * u + 36 * x ^ 3 * y * z
+    + 19 * x ^ 3 * y ^ 2 + 6 * x ^ 4 * u + 10 * x ^ 4 * z + 10 * x ^ 4 * y + 2 * x ^ 5 := by positivity
+  refine lt_of_lt_of_eq hpos ?_
+  ring
+
+/-- `t₃` numerator is strictly positive (39 positive monomials, 0 negative). -/
+lemma num_t3_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < (l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * pWt l3
+        + l3 * (l3 - l2) * pWt l1
+        + l3 * (l3 - l1) * pWt l2 := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 <
+    2 * y ^ 2 * u ^ 3 + 6 * y ^ 2 * z * u ^ 2 + 8 * y ^ 2 * z ^ 2 * u + 8 * y ^ 2 * z ^ 3
+    + 6 * y ^ 3 * u ^ 2 + 14 * y ^ 3 * z * u + 16 * y ^ 3 * z ^ 2 + 6 * y ^ 4 * u + 10 * y ^ 4 * z
+    + 2 * y ^ 5 + 2 * x * y * u ^ 3 + 6 * x * y * z * u ^ 2 + 8 * x * y * z ^ 2 * u
+    + 8 * x * y * z ^ 3 + 12 * x * y ^ 2 * u ^ 2 + 27 * x * y ^ 2 * z * u + 28 * x * y ^ 2 * z ^ 2
+    + 18 * x * y ^ 3 * u + 27 * x * y ^ 3 * z + 8 * x * y ^ 4 + x ^ 2 * u ^ 3
+    + 4 * x ^ 2 * z * u ^ 2 + 4 * x ^ 2 * z ^ 2 * u + 9 * x ^ 2 * y * u ^ 2 + 21 * x ^ 2 * y * z * u
+    + 16 * x ^ 2 * y * z ^ 2 + 21 * x ^ 2 * y ^ 2 * u + 29 * x ^ 2 * y ^ 2 * z + 13 * x ^ 2 * y ^ 3
+    + 3 * x ^ 3 * u ^ 2 + 8 * x ^ 3 * z * u + 4 * x ^ 3 * z ^ 2 + 12 * x ^ 3 * y * u
+    + 16 * x ^ 3 * y * z + 11 * x ^ 3 * y ^ 2 + 3 * x ^ 4 * u + 4 * x ^ 4 * z + 5 * x ^ 4 * y
+    + x ^ 5 := by positivity
+  refine lt_of_lt_of_eq hpos ?_
+  ring
+
+set_option maxHeartbeats 800000 in
+set_option maxRecDepth 20000 in
+/-- `t₁ + c₁` numerator is strictly positive (80 positive monomials, 0 negative). -/
+lemma num_t1_add_c1_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < ((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * pWt l1
+          + l1 * (l1 - l3) * pWt l2
+          + l1 * (l1 - l2) * pWt l3) * ((l1 + l2) * (l1 + l3))
+        + (2 * (l1 ^ 2 - l2 * l3) * pWt l1
+          + (l3 ^ 2 - l1 ^ 2) * pWt l2
+          + (l2 ^ 2 - l1 ^ 2) * pWt l3) * (l1 * (l2 + l3)) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 <
+    6 * y ^ 2 * z ^ 2 * u ^ 3 + 24 * y ^ 2 * z ^ 3 * u ^ 2 + 24 * y ^ 2 * z ^ 4 * u
+    + 9 * y ^ 3 * z * u ^ 3 + 60 * y ^ 3 * z ^ 2 * u ^ 2 + 84 * y ^ 3 * z ^ 3 * u
+    + 3 * y ^ 4 * u ^ 3 + 48 * y ^ 4 * z * u ^ 2 + 108 * y ^ 4 * z ^ 2 * u + 12 * y ^ 5 * u ^ 2
+    + 60 * y ^ 5 * z * u + 12 * y ^ 6 * u + 8 * x * y * z ^ 2 * u ^ 3 + 32 * x * y * z ^ 3 * u ^ 2
+    + 32 * x * y * z ^ 4 * u + 18 * x * y ^ 2 * z * u ^ 3 + 126 * x * y ^ 2 * z ^ 2 * u ^ 2
+    + 184 * x * y ^ 2 * z ^ 3 * u + 8 * x * y ^ 2 * z ^ 4 + 8 * x * y ^ 3 * u ^ 3
+    + 137 * x * y ^ 3 * z * u ^ 2 + 328 * x * y ^ 3 * z ^ 2 * u + 28 * x * y ^ 3 * z ^ 3
+    + 43 * x * y ^ 4 * u ^ 2 + 232 * x * y ^ 4 * z * u + 36 * x * y ^ 4 * z ^ 2 + 56 * x * y ^ 5 * u
+    + 20 * x * y ^ 5 * z + 4 * x * y ^ 6 + 8 * x ^ 2 * z ^ 2 * u ^ 3 + 32 * x ^ 2 * z ^ 3 * u ^ 2
+    + 32 * x ^ 2 * z ^ 4 * u + 20 * x ^ 2 * y * z * u ^ 3 + 138 * x ^ 2 * y * z ^ 2 * u ^ 2
+    + 208 * x ^ 2 * y * z ^ 3 * u + 24 * x ^ 2 * y * z ^ 4 + 11 * x ^ 2 * y ^ 2 * u ^ 3
+    + 183 * x ^ 2 * y ^ 2 * z * u ^ 2 + 464 * x ^ 2 * y ^ 2 * z ^ 2 * u
+    + 100 * x ^ 2 * y ^ 2 * z ^ 3 + 70 * x ^ 2 * y ^ 3 * u ^ 2 + 405 * x ^ 2 * y ^ 3 * z * u
+    + 150 * x ^ 2 * y ^ 3 * z ^ 2 + 117 * x ^ 2 * y ^ 4 * u + 96 * x ^ 2 * y ^ 4 * z
+    + 22 * x ^ 2 * y ^ 5 + 8 * x ^ 3 * z * u ^ 3 + 60 * x ^ 3 * z ^ 2 * u ^ 2
+    + 96 * x ^ 3 * z ^ 3 * u + 16 * x ^ 3 * z ^ 4 + 8 * x ^ 3 * y * u ^ 3
+    + 128 * x ^ 3 * y * z * u ^ 2 + 344 * x ^ 3 * y * z ^ 2 * u + 112 * x ^ 3 * y * z ^ 3
+    + 65 * x ^ 3 * y ^ 2 * u ^ 2 + 396 * x ^ 3 * y ^ 2 * z * u + 228 * x ^ 3 * y ^ 2 * z ^ 2
+    + 141 * x ^ 3 * y ^ 3 * u + 182 * x ^ 3 * y ^ 3 * z + 50 * x ^ 3 * y ^ 4 + 2 * x ^ 4 * u ^ 3
+    + 34 * x ^ 4 * z * u ^ 2 + 100 * x ^ 4 * z ^ 2 * u + 40 * x ^ 4 * z ^ 3 + 32 * x ^ 4 * y * u ^ 2
+    + 205 * x ^ 4 * y * z * u + 150 * x ^ 4 * y * z ^ 2 + 101 * x ^ 4 * y ^ 2 * u
+    + 170 * x ^ 4 * y ^ 2 * z + 60 * x ^ 4 * y ^ 3 + 6 * x ^ 5 * u ^ 2 + 42 * x ^ 5 * z * u
+    + 36 * x ^ 5 * z ^ 2 + 39 * x ^ 5 * y * u + 78 * x ^ 5 * y * z + 40 * x ^ 5 * y ^ 2
+    + 6 * x ^ 6 * u + 14 * x ^ 6 * z + 14 * x ^ 6 * y + 2 * x ^ 7 := by positivity
+  refine lt_of_lt_of_eq hpos ?_
+  ring
+
+set_option maxHeartbeats 800000 in
+/-- `t₂ + c₂` numerator is strictly positive (76 positive monomials, 0 negative). -/
+lemma num_t2_add_c2_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < ((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+          + l2 * (l2 - l3) * pWt l1
+          + l2 * (l2 - l1) * pWt l3) * ((l2 + l1) * (l2 + l3))
+        + (2 * (l2 ^ 2 - l1 * l3) * pWt l2
+          + (l3 ^ 2 - l2 ^ 2) * pWt l1
+          + (l1 ^ 2 - l2 ^ 2) * pWt l3) * (l2 * (l1 + l3)) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 <
+    6 * y ^ 2 * z ^ 2 * u ^ 3 + 24 * y ^ 2 * z ^ 3 * u ^ 2 + 24 * y ^ 2 * z ^ 4 * u
+    + 9 * y ^ 3 * z * u ^ 3 + 60 * y ^ 3 * z ^ 2 * u ^ 2 + 84 * y ^ 3 * z ^ 3 * u
+    + 3 * y ^ 4 * u ^ 3 + 48 * y ^ 4 * z * u ^ 2 + 108 * y ^ 4 * z ^ 2 * u + 12 * y ^ 5 * u ^ 2
+    + 60 * y ^ 5 * z * u + 12 * y ^ 6 * u + 4 * x * y * z ^ 2 * u ^ 3 + 16 * x * y * z ^ 3 * u ^ 2
+    + 16 * x * y * z ^ 4 * u + 9 * x * y ^ 2 * z * u ^ 3 + 72 * x * y ^ 2 * z ^ 2 * u ^ 2
+    + 116 * x * y ^ 2 * z ^ 3 * u + 16 * x * y ^ 2 * z ^ 4 + 4 * x * y ^ 3 * u ^ 3
+    + 82 * x * y ^ 3 * z * u ^ 2 + 224 * x * y ^ 3 * z ^ 2 * u + 56 * x * y ^ 3 * z ^ 3
+    + 26 * x * y ^ 4 * u ^ 2 + 164 * x * y ^ 4 * z * u + 72 * x * y ^ 4 * z ^ 2 + 40 * x * y ^ 5 * u
+    + 40 * x * y ^ 5 * z + 8 * x * y ^ 6 + 6 * x ^ 2 * z ^ 2 * u ^ 3 + 24 * x ^ 2 * z ^ 3 * u ^ 2
+    + 24 * x ^ 2 * z ^ 4 * u + 11 * x ^ 2 * y * z * u ^ 3 + 78 * x ^ 2 * y * z ^ 2 * u ^ 2
+    + 124 * x ^ 2 * y * z ^ 3 * u + 24 * x ^ 2 * y * z ^ 4 + 5 * x ^ 2 * y ^ 2 * u ^ 3
+    + 87 * x ^ 2 * y ^ 2 * z * u ^ 2 + 254 * x ^ 2 * y ^ 2 * z ^ 2 * u + 108 * x ^ 2 * y ^ 2 * z ^ 3
+    + 30 * x ^ 2 * y ^ 3 * u ^ 2 + 214 * x ^ 2 * y ^ 3 * z * u + 170 * x ^ 2 * y ^ 3 * z ^ 2
+    + 60 * x ^ 2 * y ^ 4 * u + 112 * x ^ 2 * y ^ 4 * z + 26 * x ^ 2 * y ^ 5 + 3 * x ^ 3 * z * u ^ 3
+    + 30 * x ^ 3 * z ^ 2 * u ^ 2 + 60 * x ^ 3 * z ^ 3 * u + 24 * x ^ 3 * z ^ 4
+    + 2 * x ^ 3 * y * u ^ 3 + 52 * x ^ 3 * y * z * u ^ 2 + 176 * x ^ 3 * y * z ^ 2 * u
+    + 112 * x ^ 3 * y * z ^ 3 + 22 * x ^ 3 * y ^ 2 * u ^ 2 + 174 * x ^ 3 * y ^ 2 * z * u
+    + 194 * x ^ 3 * y ^ 2 * z ^ 2 + 55 * x ^ 3 * y ^ 3 * u + 143 * x ^ 3 * y ^ 3 * z
+    + 37 * x ^ 3 * y ^ 4 + 9 * x ^ 4 * z * u ^ 2 + 42 * x ^ 4 * z ^ 2 * u + 36 * x ^ 4 * z ^ 3
+    + 6 * x ^ 4 * y * u ^ 2 + 71 * x ^ 4 * y * z * u + 102 * x ^ 4 * y * z ^ 2
+    + 29 * x ^ 4 * y ^ 2 * u + 96 * x ^ 4 * y ^ 2 * z + 29 * x ^ 4 * y ^ 3 + 9 * x ^ 5 * z * u
+    + 18 * x ^ 5 * z ^ 2 + 6 * x ^ 5 * y * u + 30 * x ^ 5 * y * z + 12 * x ^ 5 * y ^ 2
+    + 3 * x ^ 6 * z + 2 * x ^ 6 * y := by positivity
+  refine lt_of_lt_of_eq hpos ?_
+  ring
+
+set_option maxHeartbeats 800000 in
+set_option maxRecDepth 20000 in
+/-- `t₃ + c₃` numerator is strictly positive (81 positive monomials, 0 negative). -/
+lemma num_t3_add_c3_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < ((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * pWt l3
+          + l3 * (l3 - l2) * pWt l1
+          + l3 * (l3 - l1) * pWt l2) * ((l3 + l1) * (l3 + l2))
+        + (2 * (l3 ^ 2 - l1 * l2) * pWt l3
+          + (l2 ^ 2 - l3 ^ 2) * pWt l1
+          + (l1 ^ 2 - l3 ^ 2) * pWt l2) * (l3 * (l1 + l2)) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 <
+    8 * y ^ 2 * z ^ 2 * u ^ 3 + 32 * y ^ 2 * z ^ 3 * u ^ 2 + 32 * y ^ 2 * z ^ 4 * u
+    + 8 * y ^ 3 * z * u ^ 3 + 60 * y ^ 3 * z ^ 2 * u ^ 2 + 96 * y ^ 3 * z ^ 3 * u
+    + 16 * y ^ 3 * z ^ 4 + 2 * y ^ 4 * u ^ 3 + 34 * y ^ 4 * z * u ^ 2 + 100 * y ^ 4 * z ^ 2 * u
+    + 40 * y ^ 4 * z ^ 3 + 6 * y ^ 5 * u ^ 2 + 42 * y ^ 5 * z * u + 36 * y ^ 5 * z ^ 2
+    + 6 * y ^ 6 * u + 14 * y ^ 6 * z + 2 * y ^ 7 + 8 * x * y * z ^ 2 * u ^ 3
+    + 32 * x * y * z ^ 3 * u ^ 2 + 32 * x * y * z ^ 4 * u + 12 * x * y ^ 2 * z * u ^ 3
+    + 102 * x * y ^ 2 * z ^ 2 * u ^ 2 + 176 * x * y ^ 2 * z ^ 3 * u + 40 * x * y ^ 2 * z ^ 4
+    + 4 * x * y ^ 3 * u ^ 3 + 80 * x * y ^ 3 * z * u ^ 2 + 260 * x * y ^ 3 * z ^ 2 * u
+    + 128 * x * y ^ 3 * z ^ 3 + 18 * x * y ^ 4 * u ^ 2 + 139 * x * y ^ 4 * z * u
+    + 140 * x * y ^ 4 * z ^ 2 + 24 * x * y ^ 5 * u + 63 * x * y ^ 5 * z + 10 * x * y ^ 6
+    + 6 * x ^ 2 * z ^ 2 * u ^ 3 + 24 * x ^ 2 * z ^ 3 * u ^ 2 + 24 * x ^ 2 * z ^ 4 * u
+    + 10 * x ^ 2 * y * z * u ^ 3 + 84 * x ^ 2 * y * z ^ 2 * u ^ 2 + 152 * x ^ 2 * y * z ^ 3 * u
+    + 48 * x ^ 2 * y * z ^ 4 + 3 * x ^ 2 * y ^ 2 * u ^ 3 + 81 * x ^ 2 * y ^ 2 * z * u ^ 2
+    + 290 * x ^ 2 * y ^ 2 * z ^ 2 * u + 180 * x ^ 2 * y ^ 2 * z ^ 3 + 21 * x ^ 2 * y ^ 3 * u ^ 2
+    + 192 * x ^ 2 * y ^ 3 * z * u + 232 * x ^ 2 * y ^ 3 * z ^ 2 + 39 * x ^ 2 * y ^ 4 * u
+    + 120 * x ^ 2 * y ^ 4 * z + 21 * x ^ 2 * y ^ 5 + 3 * x ^ 3 * z * u ^ 3
+    + 30 * x ^ 3 * z ^ 2 * u ^ 2 + 60 * x ^ 3 * z ^ 3 * u + 24 * x ^ 3 * z ^ 4 + x ^ 3 * y * u ^ 3
+    + 44 * x ^ 3 * y * z * u ^ 2 + 172 * x ^ 3 * y * z ^ 2 * u + 128 * x ^ 3 * y * z ^ 3
+    + 12 * x ^ 3 * y ^ 2 * u ^ 2 + 144 * x ^ 3 * y ^ 2 * z * u + 206 * x ^ 3 * y ^ 2 * z ^ 2
+    + 33 * x ^ 3 * y ^ 3 * u + 125 * x ^ 3 * y ^ 3 * z + 24 * x ^ 3 * y ^ 4 + 9 * x ^ 4 * z * u ^ 2
+    + 42 * x ^ 4 * z ^ 2 * u + 36 * x ^ 4 * z ^ 3 + 3 * x ^ 4 * y * u ^ 2 + 58 * x ^ 4 * y * z * u
+    + 96 * x ^ 4 * y * z ^ 2 + 15 * x ^ 4 * y ^ 2 * u + 75 * x ^ 4 * y ^ 2 * z + 16 * x ^ 4 * y ^ 3
+    + 9 * x ^ 5 * z * u + 18 * x ^ 5 * z ^ 2 + 3 * x ^ 5 * y * u + 24 * x ^ 5 * y * z
+    + 6 * x ^ 5 * y ^ 2 + 3 * x ^ 6 * z + x ^ 6 * y := by positivity
+  refine lt_of_lt_of_eq hpos ?_
+  ring
+
+theorem c2_pos {l1 l2 l3 : ℝ} (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < cCoeff l2 l1 l3 := by
+  unfold cCoeff
+  have hnum := num_c2_pos h3 h23 h12 h1
+  have hs12 : 0 < l2 + l1 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  have hden : 0 < (l2 + l1) ^ 2 * (l2 + l3) ^ 2 := by positivity
+  positivity
+
+theorem t1_pos {l1 l2 l3 : ℝ} (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < tCoeff l1 l2 l3 := by
+  unfold tCoeff
+  have hnum := num_t1_pos h3 h23 h12 h1
+  have h1p : 0 < l1 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  have hden : 0 < l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3)) := by positivity
+  positivity
+
+theorem t3_pos {l1 l2 l3 : ℝ} (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < tCoeff l3 l1 l2 := by
+  unfold tCoeff
+  have hnum := num_t3_pos h3 h23 h12 h1
+  have hs31 : 0 < l3 + l1 := by linarith
+  have hs32 : 0 < l3 + l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hden : 0 < l3 * ((l3 + l1) * (l3 + l2) * (l1 + l2)) := by positivity
+  positivity
+
+theorem t1_add_c1_pos {l1 l2 l3 : ℝ} (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < tCoeff l1 l2 l3 + cCoeff l1 l2 l3 := by
+  unfold tCoeff cCoeff
+  have h10 : l1 ≠ 0 := by linarith
+  have h12' : l1 + l2 ≠ 0 := by linarith
+  have h13' : l1 + l3 ≠ 0 := by linarith
+  have h23' : l2 + l3 ≠ 0 := by linarith
+  have heq :
+      2 * ((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * pWt l1
+            + l1 * (l1 - l3) * pWt l2 + l1 * (l1 - l2) * pWt l3)
+          / (l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3)))
+        + 2 * (2 * (l1 ^ 2 - l2 * l3) * pWt l1
+            + (l3 ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt l3)
+          / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2)
+      = 2 * (((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * pWt l1
+              + l1 * (l1 - l3) * pWt l2 + l1 * (l1 - l2) * pWt l3) * ((l1 + l2) * (l1 + l3))
+            + (2 * (l1 ^ 2 - l2 * l3) * pWt l1
+              + (l3 ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt l3) * (l1 * (l2 + l3)))
+          / (l1 * (l1 + l2) ^ 2 * (l1 + l3) ^ 2 * (l2 + l3)) := by
+    field_simp [h10, h12', h13', h23']
+  rw [heq]
+  have hnum := num_t1_add_c1_pos h3 h23 h12 h1
+  have h1p : 0 < l1 := by linarith
+  have hs12p : 0 < l1 + l2 := by linarith
+  have hs13p : 0 < l1 + l3 := by linarith
+  have hs23p : 0 < l2 + l3 := by linarith
+  have hden : 0 < l1 * (l1 + l2) ^ 2 * (l1 + l3) ^ 2 * (l2 + l3) := by positivity
+  positivity
+
+theorem t2_add_c2_pos {l1 l2 l3 : ℝ} (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < tCoeff l2 l1 l3 + cCoeff l2 l1 l3 := by
+  unfold tCoeff cCoeff
+  have h20 : l2 ≠ 0 := by linarith
+  have h12' : l2 + l1 ≠ 0 := by linarith
+  have h13' : l2 + l3 ≠ 0 := by linarith
+  have h23' : l1 + l3 ≠ 0 := by linarith
+  have heq :
+      2 * ((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+            + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3)
+          / (l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)))
+        + 2 * (2 * (l2 ^ 2 - l1 * l3) * pWt l2
+            + (l3 ^ 2 - l2 ^ 2) * pWt l1 + (l1 ^ 2 - l2 ^ 2) * pWt l3)
+          / ((l2 + l1) ^ 2 * (l2 + l3) ^ 2)
+      = 2 * (((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+              + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3) * ((l2 + l1) * (l2 + l3))
+            + (2 * (l2 ^ 2 - l1 * l3) * pWt l2
+              + (l3 ^ 2 - l2 ^ 2) * pWt l1 + (l1 ^ 2 - l2 ^ 2) * pWt l3) * (l2 * (l1 + l3)))
+          / (l2 * (l2 + l1) ^ 2 * (l2 + l3) ^ 2 * (l1 + l3)) := by
+    field_simp [h20, h12', h13', h23']
+  rw [heq]
+  have hnum := num_t2_add_c2_pos h3 h23 h12 h1
+  have h2p : 0 < l2 := by linarith
+  have hs21p : 0 < l2 + l1 := by linarith
+  have hs23p : 0 < l2 + l3 := by linarith
+  have hs13p : 0 < l1 + l3 := by linarith
+  have hden : 0 < l2 * (l2 + l1) ^ 2 * (l2 + l3) ^ 2 * (l1 + l3) := by positivity
+  positivity
+
+theorem t3_add_c3_pos {l1 l2 l3 : ℝ} (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < tCoeff l3 l1 l2 + cCoeff l3 l1 l2 := by
+  unfold tCoeff cCoeff
+  have h30 : l3 ≠ 0 := by linarith
+  have h31' : l3 + l1 ≠ 0 := by linarith
+  have h32' : l3 + l2 ≠ 0 := by linarith
+  have h12' : l1 + l2 ≠ 0 := by linarith
+  have heq :
+      2 * ((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * pWt l3
+            + l3 * (l3 - l2) * pWt l1 + l3 * (l3 - l1) * pWt l2)
+          / (l3 * ((l3 + l1) * (l3 + l2) * (l1 + l2)))
+        + 2 * (2 * (l3 ^ 2 - l1 * l2) * pWt l3
+            + (l2 ^ 2 - l3 ^ 2) * pWt l1 + (l1 ^ 2 - l3 ^ 2) * pWt l2)
+          / ((l3 + l1) ^ 2 * (l3 + l2) ^ 2)
+      = 2 * (((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * pWt l3
+              + l3 * (l3 - l2) * pWt l1 + l3 * (l3 - l1) * pWt l2) * ((l3 + l1) * (l3 + l2))
+            + (2 * (l3 ^ 2 - l1 * l2) * pWt l3
+              + (l2 ^ 2 - l3 ^ 2) * pWt l1 + (l1 ^ 2 - l3 ^ 2) * pWt l2) * (l3 * (l1 + l2)))
+          / (l3 * (l3 + l1) ^ 2 * (l3 + l2) ^ 2 * (l1 + l2)) := by
+    field_simp [h30, h31', h32', h12']
+  rw [heq]
+  have hnum := num_t3_add_c3_pos h3 h23 h12 h1
+  have hs31p : 0 < l3 + l1 := by linarith
+  have hs32p : 0 < l3 + l2 := by linarith
+  have hs12p : 0 < l1 + l2 := by linarith
+  have hden : 0 < l3 * (l3 + l1) ^ 2 * (l3 + l2) ^ 2 * (l1 + l2) := by positivity
+  positivity
+
+/-- **Theorem 5 — Inequality (1a) fully closed**:
+    For all `0 < λ₃ < λ₂ < λ₁ < 1/2` and `r₁₂, r₁₃, r₂₃ ∈ (0, 1]` (hence all `τ > 0`
+    up to simultaneous sign flips), `d₁ < 0` and `d₃ < 0` cannot both hold.
+    Consequently, sign patterns `(1, 0, 1)` and `(1, 1, 1)` are impossible for `τ > 0`. -/
+theorem not_d1_neg_and_d3_neg {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr13_le : r13 ≤ 1) :
+    ¬ (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23) < 0
+      ∧ cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23) < 0) := by
+  intro ⟨hd1, hd3⟩
+  have ht1 : 0 < tCoeff l1 l2 l3 := t1_pos h3 h23 h12 h1
+  have ht3 : 0 < tCoeff l3 l1 l2 := t3_pos h3 h23 h12 h1
+  have hsum1 : 0 < tCoeff l1 l2 l3 + cCoeff l1 l2 l3 := t1_add_c1_pos h3 h23 h12 h1
+  have hsum3 : 0 < tCoeff l3 l1 l2 + cCoeff l3 l1 l2 := t3_add_c3_pos h3 h23 h12 h1
+  have h1' : tCoeff l1 l2 l3 * r23 < -cCoeff l1 l2 l3 * (r12 * r13) := by
+    have : r12 * r13 * (cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23) < 0 := by
+      linarith
+    have hpos : 0 < r12 * r13 := mul_pos hr12 hr13
+    nlinarith
+  have h3' : tCoeff l3 l1 l2 * r12 < -cCoeff l3 l1 l2 * (r13 * r23) := by
+    have : r13 * r23 * (cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12) < 0 := by
+      linarith
+    have hpos : 0 < r13 * r23 := mul_pos hr13 hr23
+    nlinarith
+  have hlt1 : r23 < r12 * r13 := by
+    have : -cCoeff l1 l2 l3 * (r12 * r13) < tCoeff l1 l2 l3 * (r12 * r13) := by
+      nlinarith [mul_pos hr12 hr13]
+    nlinarith
+  have hlt3 : r12 < r13 * r23 := by
+    have : -cCoeff l3 l1 l2 * (r13 * r23) < tCoeff l3 l1 l2 * (r13 * r23) := by
+      nlinarith [mul_pos hr13 hr23]
+    nlinarith
+  have hr13_sq : r13 ^ 2 ≤ 1 := by nlinarith
+  nlinarith [mul_pos hr12 hr23]
+
+/-! ## Theorem 6: Exact Cauchy-Schwarz Reduction of (1b) to `λ`-Only Polynomials `P1, P2, P3` -/
+
+/-- Exact 2-term Cauchy-Schwarz inequality in the form used for (1b):
+    `((a*r1^2 + b*s1^2) * (c*r2^2 + d*s2^2)) ≥ (√(a*c)*r1*r2 + √(b*d)*s1*s2)^2`. -/
+lemma cs_pair_sq {a b c d r1 r2 s1 s2 : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) :
+    (Real.sqrt (a * c) * r1 * r2 + Real.sqrt (b * d) * s1 * s2) ^ 2
+      ≤ (a * r1 ^ 2 + b * s1 ^ 2) * (c * r2 ^ 2 + d * s2 ^ 2) := by
+  have hac : Real.sqrt (a * c) ^ 2 = a * c := Real.sq_sqrt (mul_nonneg ha hc)
+  have hbd : Real.sqrt (b * d) ^ 2 = b * d := Real.sq_sqrt (mul_nonneg hb hd)
+  have hcross : Real.sqrt (a * c) * Real.sqrt (b * d) = Real.sqrt (a * d) * Real.sqrt (b * c) := by
+    rw [← Real.sqrt_mul (mul_nonneg ha hc), ← Real.sqrt_mul (mul_nonneg ha hd)]
+    congr 1; ring
+  have hdiff :
+      (a * r1 ^ 2 + b * s1 ^ 2) * (c * r2 ^ 2 + d * s2 ^ 2)
+        - (Real.sqrt (a * c) * r1 * r2 + Real.sqrt (b * d) * s1 * s2) ^ 2
+      = (Real.sqrt (a * d) * r1 * s2 - Real.sqrt (b * c) * s1 * r2) ^ 2 := by
+    have had : Real.sqrt (a * d) ^ 2 = a * d := Real.sq_sqrt (mul_nonneg ha hd)
+    have hbc : Real.sqrt (b * c) ^ 2 = b * c := Real.sq_sqrt (mul_nonneg hb hc)
+    linear_combination
+      -(r1 * r2) ^ 2 * hac - (s1 * s2) ^ 2 * hbd
+      - (r1 * s2) ^ 2 * had - (s1 * r2) ^ 2 * hbc
+      - 2 * r1 * r2 * s1 * s2 * hcross
+  nlinarith [sq_nonneg (Real.sqrt (a * d) * r1 * s2 - Real.sqrt (b * c) * s1 * r2)]
+
+/-- **Theorem 6a**: Exact reduction of `d₁² ≤ 4 m₂₂ m₃₃` (when `d₁ < 0`, `τ > 0`, `det ρ ≥ 0`)
+    to the single `λ`-only inequality `P1: 4*(B₁₂+C₁₂)*(B₁₃+C₁₃) + 4*B₁₂*B₁₃ ≥ c₁²`. -/
+theorem d1_sq_le_4m22m33_of_P1
+    {B12 B13 C12 C13 c1 t1 r12 r13 r23 : ℝ}
+    (hB12 : 0 < B12) (hB13 : 0 < B13)
+    (hBC12 : 0 < B12 + C12) (hBC13 : 0 < B13 + C13)
+    (ht1 : 0 < t1) (htc1 : 0 < t1 + c1)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hr13_le : r13 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd1 : c1 * r12 ^ 2 * r13 ^ 2 + t1 * (r12 * r13 * r23) < 0)
+    (hP1 : c1 ^ 2 ≤ 4 * (B12 + C12) * (B13 + C13) + 4 * B12 * B13) :
+    (c1 * r12 ^ 2 * r13 ^ 2 + t1 * (r12 * r13 * r23)) ^ 2
+      ≤ 4 * (r13 ^ 2 * (B13 + C13 * r13 ^ 2)) * (r12 ^ 2 * (B12 + C12 * r12 ^ 2)) := by
+  set s12 := Real.sqrt (1 - r12 ^ 2)
+  set s13 := Real.sqrt (1 - r13 ^ 2)
+  have hs12_nn : 0 ≤ s12 := Real.sqrt_nonneg _
+  have hs13_nn : 0 ≤ s13 := Real.sqrt_nonneg _
+  have hs12_sq : s12 ^ 2 = 1 - r12 ^ 2 := Real.sq_sqrt (by nlinarith)
+  have hs13_sq : s13 ^ 2 = 1 - r13 ^ 2 := Real.sq_sqrt (by nlinarith)
+  set A := 2 * Real.sqrt ((B12 + C12) * (B13 + C13))
+  set B := 2 * Real.sqrt (B12 * B13)
+  have hA_nn : 0 ≤ A := by positivity
+  have hB_nn : 0 ≤ B := by positivity
+  have hAB_sum : 0 ≤ A + B + c1 := by
+    have hAsq : A ^ 2 = 4 * (B12 + C12) * (B13 + C13) := by
+      simp only [A]; rw [mul_pow, Real.sq_sqrt (by positivity)]; ring
+    have hBsq : B ^ 2 = 4 * B12 * B13 := by
+      simp only [B]; rw [mul_pow, Real.sq_sqrt (by positivity)]; ring
+    have hsq : c1 ^ 2 ≤ (A + B) ^ 2 := by nlinarith [mul_nonneg hA_nn hB_nn]
+    nlinarith
+  have hcs :
+      (A * (r12 * r13) + B * (s12 * s13)) ^ 2
+        ≤ 4 * (B13 + C13 * r13 ^ 2) * (B12 + C12 * r12 ^ 2) := by
+    have h1 : B12 + C12 * r12 ^ 2 = (B12 + C12) * r12 ^ 2 + B12 * s12 ^ 2 := by
+      rw [hs12_sq]; ring
+    have h2 : B13 + C13 * r13 ^ 2 = (B13 + C13) * r13 ^ 2 + B13 * s13 ^ 2 := by
+      rw [hs13_sq]; ring
+    rw [h1, h2]
+    have hpair := cs_pair_sq hBC12.le hB12.le hBC13.le hB13.le
+      (r1 := r12) (r2 := r13) (s1 := s12) (s2 := s13)
+    have : (A * (r12 * r13) + B * (s12 * s13)) ^ 2
+        = 4 * (Real.sqrt ((B12 + C12) * (B13 + C13)) * r12 * r13 + Real.sqrt (B12 * B13) * s12 * s13) ^ 2 := by
+      simp only [A, B]; ring
+    linarith
+  have hrhs_bound :
+      -(c1 * (r12 * r13) + t1 * r23) ≤ A * (r12 * r13) + B * (s12 * s13) := by
+    by_cases hcmp : s12 * s13 ≤ r12 * r13
+    · have hdet' : r12 * r13 - s12 * s13 ≤ r23 := by
+        have hsq : (r12 * r13 - r23) ^ 2 ≤ (s12 * s13) ^ 2 := by
+          rw [mul_pow, hs12_sq, hs13_sq]
+          unfold detCorr at hdet
+          nlinarith
+        nlinarith [mul_nonneg hs12_nn hs13_nn]
+      have h1 : -(c1 * (r12 * r13) + t1 * r23) ≤ -(t1 + c1) * (r12 * r13) + t1 * (s12 * s13) := by
+        nlinarith
+      by_cases hBt : t1 ≤ B
+      · have hp1 : 0 ≤ (A + t1 + c1) * (r12 * r13) := by
+          exact mul_nonneg (by linarith) (mul_pos hr12 hr13).le
+        have hp2 : 0 ≤ (B - t1) * (s12 * s13) := by
+          exact mul_nonneg (by linarith) (mul_nonneg hs12_nn hs13_nn)
+        linarith
+      · have hdiff_nn : 0 ≤ (B - t1) * (s12 * s13) - (B - t1) * (r12 * r13) := by
+          have : (B - t1) * (s12 * s13) - (B - t1) * (r12 * r13) = (t1 - B) * (r12 * r13 - s12 * s13) := by ring
+          rw [this]
+          exact mul_nonneg (by linarith) (by linarith)
+        have hsum_nn : 0 ≤ (A + B + c1) * (r12 * r13) :=
+          mul_nonneg hAB_sum (mul_pos hr12 hr13).le
+        linarith
+    · have hcmp' : r12 * r13 < s12 * s13 := lt_of_not_ge hcmp
+      have h1 : -(c1 * (r12 * r13) + t1 * r23) ≤ -c1 * (r12 * r13) := by
+        nlinarith
+      have h2 : 0 ≤ B * (s12 * s13 - r12 * r13) :=
+        mul_nonneg hB_nn (by linarith)
+      have h3 : 0 ≤ (A + B + c1) * (r12 * r13) :=
+        mul_nonneg hAB_sum (mul_pos hr12 hr13).le
+      linarith
+  have hneg_pos : 0 < -(c1 * (r12 * r13) + t1 * r23) := by
+    have : r12 * r13 * (c1 * (r12 * r13) + t1 * r23) < 0 := by linarith
+    nlinarith [mul_pos hr12 hr13]
+  have hsq_red : (c1 * (r12 * r13) + t1 * r23) ^ 2
+      ≤ 4 * (B13 + C13 * r13 ^ 2) * (B12 + C12 * r12 ^ 2) := by
+    nlinarith
+  have hfac :
+      (c1 * r12 ^ 2 * r13 ^ 2 + t1 * (r12 * r13 * r23)) ^ 2
+      = (r12 * r13) ^ 2 * (c1 * (r12 * r13) + t1 * r23) ^ 2 := by ring
+  have hfac2 :
+      4 * (r13 ^ 2 * (B13 + C13 * r13 ^ 2)) * (r12 ^ 2 * (B12 + C12 * r12 ^ 2))
+      = (r12 * r13) ^ 2 * (4 * (B13 + C13 * r13 ^ 2) * (B12 + C12 * r12 ^ 2)) := by ring
+  rw [hfac, hfac2]
+  exact mul_le_mul_of_nonneg_left hsq_red (sq_nonneg _)
+
+/-- **Theorem 6b**: Exact reduction of `d₂² ≤ 4 m₁₁ m₃₃` (when `d₂ < 0`, `t₂ < 0`, `τ > 0`, `det ρ ≥ 0`)
+    to the single `λ`-only inequality `P2: 4*B₁₂*B₂₃ ≥ t₂²`. -/
+theorem d2_sq_le_4m11m33_of_P2
+    {B12 B23 C12 C23 c2 t2 r12 r13 r23 : ℝ}
+    (hB12 : 0 < B12) (hB23 : 0 < B23)
+    (hBC12 : 0 < B12 + C12) (hBC23 : 0 < B23 + C23)
+    (htc2 : 0 < t2 + c2)
+    (hr12 : 0 < r12) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hr23_le : r23 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (ht2 : t2 < 0)
+    (hd2 : c2 * r12 ^ 2 * r23 ^ 2 + t2 * (r12 * r13 * r23) < 0)
+    (hP2 : t2 ^ 2 ≤ 4 * B12 * B23) :
+    (c2 * r12 ^ 2 * r23 ^ 2 + t2 * (r12 * r13 * r23)) ^ 2
+      ≤ 4 * (r23 ^ 2 * (B23 + C23 * r23 ^ 2)) * (r12 ^ 2 * (B12 + C12 * r12 ^ 2)) := by
+  set s12 := Real.sqrt (1 - r12 ^ 2)
+  set s23 := Real.sqrt (1 - r23 ^ 2)
+  have hs12_nn : 0 ≤ s12 := Real.sqrt_nonneg _
+  have hs23_nn : 0 ≤ s23 := Real.sqrt_nonneg _
+  have hs12_sq : s12 ^ 2 = 1 - r12 ^ 2 := Real.sq_sqrt (by nlinarith)
+  have hs23_sq : s23 ^ 2 = 1 - r23 ^ 2 := Real.sq_sqrt (by nlinarith)
+  have hdet' : r13 ≤ r12 * r23 + s12 * s23 := by
+    have hsq : (r13 - r12 * r23) ^ 2 ≤ (s12 * s23) ^ 2 := by
+      rw [mul_pow, hs12_sq, hs23_sq]
+      unfold detCorr at hdet
+      nlinarith
+    nlinarith [mul_nonneg hs12_nn hs23_nn]
+  have hbound : -(c2 * (r12 * r23) + t2 * r13) ≤ (-t2) * (s12 * s23) := by
+    have h1 : -(c2 * (r12 * r23) + t2 * r13) ≤ -(t2 + c2) * (r12 * r23) + (-t2) * (s12 * s23) := by
+      nlinarith
+    nlinarith [mul_pos hr12 hr23]
+  have hneg_pos : 0 < -(c2 * (r12 * r23) + t2 * r13) := by
+    have : r12 * r23 * (c2 * (r12 * r23) + t2 * r13) < 0 := by linarith
+    nlinarith [mul_pos hr12 hr23]
+  have hsq1 : (c2 * (r12 * r23) + t2 * r13) ^ 2 ≤ t2 ^ 2 * (s12 * s23) ^ 2 := by nlinarith
+  have hcs :
+      4 * B12 * B23 * (s12 * s23) ^ 2
+        ≤ 4 * (B23 + C23 * r23 ^ 2) * (B12 + C12 * r12 ^ 2) := by
+    have h1 : B12 + C12 * r12 ^ 2 = (B12 + C12) * r12 ^ 2 + B12 * s12 ^ 2 := by rw [hs12_sq]; ring
+    have h2 : B23 + C23 * r23 ^ 2 = (B23 + C23) * r23 ^ 2 + B23 * s23 ^ 2 := by rw [hs23_sq]; ring
+    rw [h1, h2]
+    have hpair := cs_pair_sq hBC12.le hB12.le hBC23.le hB23.le
+      (r1 := r12) (r2 := r23) (s1 := s12) (s2 := s23)
+    have hnn1 : 0 ≤ Real.sqrt ((B12 + C12) * (B23 + C23)) * r12 * r23 := by positivity
+    have hnn2 : 0 ≤ Real.sqrt (B12 * B23) * s12 * s23 := by positivity
+    have hBsq : (Real.sqrt (B12 * B23) * s12 * s23) ^ 2 = B12 * B23 * (s12 * s23) ^ 2 := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity)]; ring
+    nlinarith
+  have hsq_red : (c2 * (r12 * r23) + t2 * r13) ^ 2
+      ≤ 4 * (B23 + C23 * r23 ^ 2) * (B12 + C12 * r12 ^ 2) := by
+    nlinarith [sq_nonneg (s12 * s23)]
+  have hfac :
+      (c2 * r12 ^ 2 * r23 ^ 2 + t2 * (r12 * r13 * r23)) ^ 2
+      = (r12 * r23) ^ 2 * (c2 * (r12 * r23) + t2 * r13) ^ 2 := by ring
+  have hfac2 :
+      4 * (r23 ^ 2 * (B23 + C23 * r23 ^ 2)) * (r12 ^ 2 * (B12 + C12 * r12 ^ 2))
+      = (r12 * r23) ^ 2 * (4 * (B23 + C23 * r23 ^ 2) * (B12 + C12 * r12 ^ 2)) := by ring
+  rw [hfac, hfac2]
+  exact mul_le_mul_of_nonneg_left hsq_red (sq_nonneg _)
+
+/-! ## Theorem 7: Exact Simplex Positivity of `c₁` and `c₃` for `W = Λ` -/
+
+/-- For weight `W = Λ`, the numerator of `c₁` is strictly positive
+    (7 positive monomials, 0 negative). -/
+lemma piLambda_c1_num_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) :
+    0 < 2 * l1 ^ 3 - l1 ^ 2 * (l2 + l3) - 2 * l1 * l2 * l3 + l2 * l3 * (l2 + l3) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [hl1, hl2]
+  have hid :
+      2 * (z + y + x) ^ 3 - (z + y + x) ^ 2 * (z + y + z)
+        - 2 * (z + y + x) * (z + y) * z + (z + y) * z * (z + y + z)
+      =
+    y ^ 2 * z + y ^ 3 + 4 * x * y * z + 4 * x * y ^ 2 + 4 * x ^ 2 * z + 5 * x ^ 2 * y + 2 * x ^ 3 := by ring
+  rw [hid]
+  positivity
+
+/-- For weight `W = Λ`, the numerator of `c₃` is strictly positive
+    (6 positive monomials, 0 negative). -/
+lemma piLambda_c3_num_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) :
+    0 < 2 * l3 ^ 3 - l3 ^ 2 * (l1 + l2) - 2 * l3 * l1 * l2 + l1 * l2 * (l1 + l2) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [hl1, hl2]
+  have hid :
+      2 * z ^ 3 - z ^ 2 * (z + y + x + (z + y))
+        - 2 * z * (z + y + x) * (z + y) + (z + y + x) * (z + y) * (z + y + x + (z + y))
+      =
+    4 * y ^ 2 * z + 2 * y ^ 3 + 4 * x * y * z + 3 * x * y ^ 2 + x ^ 2 * z + x ^ 2 * y := by ring
+  rw [hid]
+  positivity
+
+
+/-! ## Theorem 8: Unconditional Closure of Case (1b) (`P1, P2, P3` Closed with 0 Negative Monomials) -/
+
+/-- Exact positive part of `N_{c₁}` in simplex variables (18 positive monomials, 0 negative). -/
+def nc1Pos (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    y ^ 2 * u ^ 3 + 4 * y ^ 2 * z * u ^ 2 + 4 * y ^ 2 * z ^ 2 * u + 4 * y ^ 3 * u ^ 2
+    + 8 * y ^ 3 * z * u + 4 * y ^ 4 * u + 4 * x * y * z * u ^ 2 + 7 * x * y ^ 2 * u ^ 2
+    + 10 * x * y ^ 2 * z * u + 10 * x * y ^ 3 * u + 4 * x ^ 2 * z * u ^ 2 + 5 * x ^ 2 * y * u ^ 2
+    + 6 * x ^ 2 * y * z * u + 10 * x ^ 2 * y ^ 2 * u + 2 * x ^ 3 * u ^ 2 + 4 * x ^ 3 * z * u
+    + 6 * x ^ 3 * y * u + 2 * x ^ 4 * u
+
+/-- Exact positive quotient `q₁` such that `N_{c₁} = nc1Pos - x*(x+y)*q₁` (10 positive monomials, 0 negative). -/
+def q1Poly (x : ℝ) (y : ℝ) (z : ℝ) (_u : ℝ) : ℝ :=
+    16 * z ^ 3 + 36 * y * z ^ 2 + 26 * y ^ 2 * z + 6 * y ^ 3
+    + 24 * x * z ^ 2 + 36 * x * y * z + 13 * x * y ^ 2 + 12 * x ^ 2 * z
+    + 9 * x ^ 2 * y + 2 * x ^ 3
+
+/-- Exact positive part of `N_{t₂}` in simplex variables (27 positive monomials, 0 negative). -/
+def nt2Pos (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    y ^ 2 * u ^ 3 + 4 * y ^ 2 * z * u ^ 2 + 4 * y ^ 2 * z ^ 2 * u + 4 * y ^ 3 * u ^ 2
+    + 8 * y ^ 3 * z * u + 4 * y ^ 4 * u + 2 * x * y * z * u ^ 2 + 5 * x * y ^ 2 * u ^ 2
+    + 9 * x * y ^ 2 * z * u + 9 * x * y ^ 3 * u + x ^ 2 * u ^ 3 + 4 * x ^ 2 * z * u ^ 2
+    + 4 * x ^ 2 * z ^ 2 * u + 4 * x ^ 2 * y * u ^ 2 + 11 * x ^ 2 * y * z * u + 10 * x ^ 2 * y ^ 2 * u
+    + x ^ 2 * y ^ 3 + 3 * x ^ 3 * u ^ 2 + 8 * x ^ 3 * z * u + 4 * x ^ 3 * z ^ 2
+    + 8 * x ^ 3 * y * u + 8 * x ^ 3 * y * z + 5 * x ^ 3 * y ^ 2 + 3 * x ^ 4 * u
+    + 4 * x ^ 4 * z + 4 * x ^ 4 * y + x ^ 5
+
+/-- Exact positive quotient `q₂` such that `N_{t₂} = nt2Pos - x*y*q₂` (6 positive monomials, 0 negative). -/
+def q2Poly (x : ℝ) (y : ℝ) (z : ℝ) (_u : ℝ) : ℝ :=
+    8 * z ^ 3 + 16 * y * z ^ 2 + 9 * y ^ 2 * z + y ^ 3
+    + 4 * x * z ^ 2 + 3 * x * y * z
+
+/-- Exact positive part of `N_{c₃}` in simplex variables (24 positive monomials, 0 negative). -/
+def nc3Pos (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * y ^ 2 * z * u ^ 2 + 2 * y ^ 3 * u ^ 2 + 4 * y ^ 3 * z * u + 2 * y ^ 4 * u
+    + 4 * x * y * z * u ^ 2 + 3 * x * y ^ 2 * u ^ 2 + 10 * x * y ^ 2 * z * u + 6 * x * y ^ 3 * u
+    + x ^ 2 * u ^ 3 + 4 * x ^ 2 * z * u ^ 2 + 4 * x ^ 2 * z ^ 2 * u + 4 * x ^ 2 * y * u ^ 2
+    + 14 * x ^ 2 * y * z * u + 9 * x ^ 2 * y ^ 2 * u + 3 * x ^ 3 * u ^ 2 + 8 * x ^ 3 * z * u
+    + 4 * x ^ 3 * z ^ 2 + 8 * x ^ 3 * y * u + 8 * x ^ 3 * y * z + 5 * x ^ 3 * y ^ 2
+    + 3 * x ^ 4 * u + 4 * x ^ 4 * z + 4 * x ^ 4 * y + x ^ 5
+
+/-- Positive upper-bound quotient `q₃` for `-N_{c₃}` (7 positive monomials, 0 negative). -/
+def q3Poly (x : ℝ) (y : ℝ) (z : ℝ) (_u : ℝ) : ℝ :=
+    16 * z ^ 3 + 24 * y * z ^ 2 + 12 * y ^ 2 * z + 2 * y ^ 3
+    + 12 * x * z ^ 2 + 10 * x * y * z + 2 * x * y ^ 2
+
+/-- Exact nonnegative slack `y*(x+y)*q₃ - N_{c₃}⁻` (3 positive monomials, 0 negative). -/
+def diff3Poly (x : ℝ) (y : ℝ) (z : ℝ) (_u : ℝ) : ℝ :=
+    4 * x ^ 2 * y * z ^ 2 + 4 * x ^ 2 * y ^ 2 * z + 2 * x ^ 2 * y ^ 3
+
+private def Q1_B_pos_p_x0 (_x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    16 * z ^ 4 * u ^ 6 + 96 * z ^ 5 * u ^ 5 + 272 * z ^ 6 * u ^ 4 + 512 * z ^ 7 * u ^ 3
+    + 640 * z ^ 8 * u ^ 2 + 512 * z ^ 9 * u + 48 * y * z ^ 3 * u ^ 6 + 384 * y * z ^ 4 * u ^ 5
+    + 1344 * y * z ^ 5 * u ^ 4 + 2960 * y * z ^ 6 * u ^ 3 + 4224 * y * z ^ 7 * u ^ 2 + 3776 * y * z ^ 8 * u
+    + 128 * y * z ^ 9 + 52 * y ^ 2 * z ^ 2 * u ^ 6 + 600 * y ^ 2 * z ^ 3 * u ^ 5 + 2724 * y ^ 2 * z ^ 4 * u ^ 4
+    + 7264 * y ^ 2 * z ^ 5 * u ^ 3 + 12112 * y ^ 2 * z ^ 6 * u ^ 2 + 12288 * y ^ 2 * z ^ 7 * u + 944 * y ^ 2 * z ^ 8
+    + 24 * y ^ 3 * z * u ^ 6 + 456 * y ^ 3 * z ^ 2 * u ^ 5 + 2892 * y ^ 3 * z ^ 3 * u ^ 4 + 9796 * y ^ 3 * z ^ 4 * u ^ 3
+    + 19696 * y ^ 3 * z ^ 5 * u ^ 2 + 23152 * y ^ 3 * z ^ 6 * u + 3072 * y ^ 3 * z ^ 7 + 4 * y ^ 4 * u ^ 6
+    + 168 * y ^ 4 * z * u ^ 5 + 1692 * y ^ 4 * z ^ 2 * u ^ 4 + 7828 * y ^ 4 * z ^ 3 * u ^ 3 + 19852 * y ^ 4 * z ^ 4 * u ^ 2
+    + 27824 * y ^ 4 * z ^ 5 * u + 5788 * y ^ 4 * z ^ 6 + 24 * y ^ 5 * u ^ 5 + 516 * y ^ 5 * z * u ^ 4
+    + 3700 * y ^ 5 * z ^ 2 * u ^ 3 + 12688 * y ^ 5 * z ^ 3 * u ^ 2 + 22112 * y ^ 5 * z ^ 4 * u + 6956 * y ^ 5 * z ^ 5
+    + 64 * y ^ 6 * u ^ 4 + 956 * y ^ 6 * z * u ^ 3 + 5016 * y ^ 6 * z ^ 2 * u ^ 2 + 11616 * y ^ 6 * z ^ 3 * u
+    + 5528 * y ^ 6 * z ^ 4 + 104 * y ^ 7 * u ^ 3 + 1120 * y ^ 7 * z * u ^ 2 + 3888 * y ^ 7 * z ^ 2 * u
+    + 2904 * y ^ 7 * z ^ 3 + 108 * y ^ 8 * u ^ 2 + 752 * y ^ 8 * z * u + 972 * y ^ 8 * z ^ 2
+    + 64 * y ^ 9 * u + 188 * y ^ 9 * z + 16 * y ^ 10
+
+private def Q1_B_pos_p_x1 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    32 * x * z ^ 3 * u ^ 6 + 288 * x * z ^ 4 * u ^ 5 + 1056 * x * z ^ 5 * u ^ 4 + 2336 * x * z ^ 6 * u ^ 3
+    + 3328 * x * z ^ 7 * u ^ 2 + 2944 * x * z ^ 8 * u + 256 * x * z ^ 9 + 72 * x * y * z ^ 2 * u ^ 6
+    + 912 * x * y * z ^ 3 * u ^ 5 + 4312 * x * y * z ^ 4 * u ^ 4 + 11520 * x * y * z ^ 5 * u ^ 3 + 19120 * x * y * z ^ 6 * u ^ 2
+    + 19200 * x * y * z ^ 7 * u + 2496 * x * y * z ^ 8 + 52 * x * y ^ 2 * z * u ^ 6 + 1056 * x * y ^ 2 * z ^ 2 * u ^ 5
+    + 6924 * x * y ^ 2 * z ^ 3 * u ^ 4 + 23424 * x * y ^ 2 * z ^ 4 * u ^ 3 + 46736 * x * y ^ 2 * z ^ 5 * u ^ 2 + 54384 * x * y ^ 2 * z ^ 6 * u
+    + 10112 * x * y ^ 2 * z ^ 7 + 12 * x * y ^ 3 * u ^ 6 + 528 * x * y ^ 3 * z * u ^ 5 + 5452 * x * y ^ 3 * z ^ 2 * u ^ 4
+    + 25100 * x * y ^ 3 * z ^ 3 * u ^ 3 + 62964 * x * y ^ 3 * z ^ 4 * u ^ 2 + 87360 * x * y ^ 3 * z ^ 5 * u + 22824 * x * y ^ 3 * z ^ 6
+    + 96 * x * y ^ 4 * u ^ 5 + 2100 * x * y ^ 4 * z * u ^ 4 + 14924 * x * y ^ 4 * z ^ 2 * u ^ 3 + 50452 * x * y ^ 4 * z ^ 3 * u ^ 2
+    + 87020 * x * y ^ 4 * z ^ 4 * u + 31996 * x * y ^ 4 * z ^ 5 + 316 * x * y ^ 5 * u ^ 4 + 4660 * x * y ^ 5 * z * u ^ 3
+    + 24020 * x * y ^ 5 * z ^ 2 * u ^ 2 + 55024 * x * y ^ 5 * z ^ 3 * u + 29088 * x * y ^ 5 * z ^ 4 + 596 * x * y ^ 6 * u ^ 3
+    + 6284 * x * y ^ 6 * z * u ^ 2 + 21560 * x * y ^ 6 * z ^ 2 * u + 17224 * x * y ^ 6 * z ^ 3 + 696 * x * y ^ 7 * u ^ 2
+    + 4784 * x * y ^ 7 * z * u + 6424 * x * y ^ 7 * z ^ 2 + 460 * x * y ^ 8 * u + 1372 * x * y ^ 8 * z
+    + 128 * x * y ^ 9
+
+private def Q1_B_pos_p_x2 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    24 * x ^ 2 * z ^ 2 * u ^ 6 + 336 * x ^ 2 * z ^ 3 * u ^ 5 + 1672 * x ^ 2 * z ^ 4 * u ^ 4 + 4512 * x ^ 2 * z ^ 5 * u ^ 3
+    + 7472 * x ^ 2 * z ^ 6 * u ^ 2 + 7424 * x ^ 2 * z ^ 7 * u + 1344 * x ^ 2 * z ^ 8 + 36 * x ^ 2 * y * z * u ^ 6
+    + 792 * x ^ 2 * y * z ^ 2 * u ^ 5 + 5420 * x ^ 2 * y * z ^ 3 * u ^ 4 + 18456 * x ^ 2 * y * z ^ 4 * u ^ 3 + 36624 * x ^ 2 * y * z ^ 5 * u ^ 2
+    + 42160 * x ^ 2 * y * z ^ 6 * u + 9984 * x ^ 2 * y * z ^ 7 + 13 * x ^ 2 * y ^ 2 * u ^ 6 + 606 * x ^ 2 * y ^ 2 * z * u ^ 5
+    + 6469 * x ^ 2 * y ^ 2 * z ^ 2 * u ^ 4 + 29852 * x ^ 2 * y ^ 2 * z ^ 3 * u ^ 3 + 74228 * x ^ 2 * y ^ 2 * z ^ 4 * u ^ 2 + 101856 * x ^ 2 * y ^ 2 * z ^ 5 * u
+    + 31768 * x ^ 2 * y ^ 2 * z ^ 6 + 150 * x ^ 2 * y ^ 3 * u ^ 5 + 3361 * x ^ 2 * y ^ 3 * z * u ^ 4 + 23829 * x ^ 2 * y ^ 3 * z ^ 2 * u ^ 3
+    + 79568 * x ^ 2 * y ^ 3 * z ^ 3 * u ^ 2 + 135672 * x ^ 2 * y ^ 3 * z ^ 4 * u + 56700 * x ^ 2 * y ^ 3 * z ^ 5 + 640 * x ^ 2 * y ^ 4 * u ^ 4
+    + 9371 * x ^ 2 * y ^ 4 * z * u ^ 3 + 47535 * x ^ 2 * y ^ 4 * z ^ 2 * u ^ 2 + 107576 * x ^ 2 * y ^ 4 * z ^ 3 * u + 62203 * x ^ 2 * y ^ 4 * z ^ 4
+    + 1450 * x ^ 2 * y ^ 5 * u ^ 3 + 14990 * x ^ 2 * y ^ 5 * z * u ^ 2 + 50760 * x ^ 2 * y ^ 5 * z ^ 2 * u + 43009 * x ^ 2 * y ^ 5 * z ^ 3
+    + 1947 * x ^ 2 * y ^ 6 * u ^ 2 + 13192 * x ^ 2 * y ^ 6 * z * u + 18321 * x ^ 2 * y ^ 6 * z ^ 2 + 1456 * x ^ 2 * y ^ 7 * u
+    + 4399 * x ^ 2 * y ^ 7 * z + 456 * x ^ 2 * y ^ 8
+
+private def Q1_B_pos_p_x3 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    8 * x ^ 3 * z * u ^ 6 + 192 * x ^ 3 * z ^ 2 * u ^ 5 + 1384 * x ^ 3 * z ^ 3 * u ^ 4 + 4784 * x ^ 3 * z ^ 4 * u ^ 3
+    + 9472 * x ^ 3 * z ^ 5 * u ^ 2 + 10784 * x ^ 3 * z ^ 6 * u + 3072 * x ^ 3 * z ^ 7 + 6 * x ^ 3 * y * u ^ 6
+    + 300 * x ^ 3 * y * z * u ^ 5 + 3342 * x ^ 3 * y * z ^ 2 * u ^ 4 + 15584 * x ^ 3 * y * z ^ 3 * u ^ 3 + 38528 * x ^ 3 * y * z ^ 4 * u ^ 2
+    + 52256 * x ^ 3 * y * z ^ 5 * u + 18784 * x ^ 3 * y * z ^ 6 + 114 * x ^ 3 * y ^ 2 * u ^ 5 + 2638 * x ^ 3 * y ^ 2 * z * u ^ 4
+    + 18800 * x ^ 3 * y ^ 2 * z ^ 2 * u ^ 3 + 62184 * x ^ 3 * y ^ 2 * z ^ 3 * u ^ 2 + 104728 * x ^ 3 * y ^ 2 * z ^ 4 * u + 48680 * x ^ 3 * y ^ 2 * z ^ 5
+    + 679 * x ^ 3 * y ^ 3 * u ^ 4 + 9938 * x ^ 3 * y ^ 3 * z * u ^ 3 + 49741 * x ^ 3 * y ^ 3 * z ^ 2 * u ^ 2 + 111088 * x ^ 3 * y ^ 3 * z ^ 3 * u
+    + 69334 * x ^ 3 * y ^ 3 * z ^ 4 + 1939 * x ^ 3 * y ^ 4 * u ^ 3 + 19700 * x ^ 3 * y ^ 4 * z * u ^ 2 + 65759 * x ^ 3 * y ^ 4 * z ^ 2 * u
+    + 58628 * x ^ 3 * y ^ 4 * z ^ 3 + 3087 * x ^ 3 * y ^ 5 * u ^ 2 + 20590 * x ^ 3 * y ^ 5 * z * u + 29438 * x ^ 3 * y ^ 5 * z ^ 2
+    + 2663 * x ^ 3 * y ^ 6 * u + 8128 * x ^ 3 * y ^ 6 * z + 952 * x ^ 3 * y ^ 7
+
+private def Q1_B_pos_p_x4 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    x ^ 4 * u ^ 6 + 54 * x ^ 4 * z * u ^ 5 + 633 * x ^ 4 * z ^ 2 * u ^ 4 + 3008 * x ^ 4 * z ^ 3 * u ^ 3
+    + 7424 * x ^ 4 * z ^ 4 * u ^ 2 + 9952 * x ^ 4 * z ^ 5 * u + 4016 * x ^ 4 * z ^ 6 + 42 * x ^ 4 * y * u ^ 5
+    + 1013 * x ^ 4 * y * z * u ^ 4 + 7317 * x ^ 4 * y * z ^ 2 * u ^ 3 + 24068 * x ^ 4 * y * z ^ 3 * u ^ 2 + 40020 * x ^ 4 * y * z ^ 4 * u
+    + 20328 * x ^ 4 * y * z ^ 5 + 397 * x ^ 4 * y ^ 2 * u ^ 4 + 5853 * x ^ 4 * y ^ 2 * z * u ^ 3 + 29012 * x ^ 4 * y ^ 2 * z ^ 2 * u ^ 2
+    + 63896 * x ^ 4 * y ^ 2 * z ^ 3 * u + 42547 * x ^ 4 * y ^ 2 * z ^ 4 + 1537 * x ^ 4 * y ^ 3 * u ^ 3 + 15398 * x ^ 4 * y ^ 3 * z * u ^ 2
+    + 50619 * x ^ 4 * y ^ 3 * z ^ 2 * u + 47129 * x ^ 4 * y ^ 3 * z ^ 3 + 3033 * x ^ 4 * y ^ 4 * u ^ 2 + 19892 * x ^ 4 * y ^ 4 * z * u
+    + 29137 * x ^ 4 * y ^ 4 * z ^ 2 + 3101 * x ^ 4 * y ^ 5 * u + 9532 * x ^ 4 * y ^ 5 * z + 1289 * x ^ 4 * y ^ 6
+
+private def Q1_B_pos_p_x5 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    6 * x ^ 5 * u ^ 5 + 152 * x ^ 5 * z * u ^ 4 + 1122 * x ^ 5 * z ^ 2 * u ^ 3 + 3688 * x ^ 5 * z ^ 3 * u ^ 2
+    + 6056 * x ^ 5 * z ^ 4 * u + 3312 * x ^ 5 * z ^ 5 + 121 * x ^ 5 * y * u ^ 4 + 1812 * x ^ 5 * y * z * u ^ 3
+    + 8937 * x ^ 5 * y * z ^ 2 * u ^ 2 + 19408 * x ^ 5 * y * z ^ 3 * u + 13644 * x ^ 5 * y * z ^ 4 + 721 * x ^ 5 * y ^ 2 * u ^ 3
+    + 7154 * x ^ 5 * y ^ 2 * z * u ^ 2 + 23151 * x ^ 5 * y ^ 2 * z ^ 2 * u + 22346 * x ^ 5 * y ^ 2 * z ^ 3 + 1890 * x ^ 5 * y ^ 3 * u ^ 2
+    + 12180 * x ^ 5 * y ^ 3 * z * u + 18186 * x ^ 5 * y ^ 3 * z ^ 2 + 2384 * x ^ 5 * y ^ 4 * u + 7354 * x ^ 5 * y ^ 4 * z
+    + 1182 * x ^ 5 * y ^ 5
+
+private def Q1_B_pos_p_x6 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    15 * x ^ 6 * u ^ 4 + 230 * x ^ 6 * z * u ^ 3 + 1135 * x ^ 6 * z ^ 2 * u ^ 2 + 2432 * x ^ 6 * z ^ 3 * u
+    + 1788 * x ^ 6 * z ^ 4 + 185 * x ^ 6 * y * u ^ 3 + 1828 * x ^ 6 * y * z * u ^ 2 + 5825 * x ^ 6 * y * z ^ 2 * u
+    + 5788 * x ^ 6 * y * z ^ 3 + 729 * x ^ 6 * y ^ 2 * u ^ 2 + 4616 * x ^ 6 * y ^ 2 * z * u + 6989 * x ^ 6 * y ^ 2 * z ^ 2
+    + 1210 * x ^ 6 * y ^ 3 * u + 3731 * x ^ 6 * y ^ 3 * z + 743 * x ^ 6 * y ^ 4
+
+private def Q1_B_pos_p_x7 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    20 * x ^ 7 * u ^ 3 + 198 * x ^ 7 * z * u ^ 2 + 622 * x ^ 7 * z ^ 2 * u + 632 * x ^ 7 * z ^ 3
+    + 159 * x ^ 7 * y * u ^ 2 + 990 * x ^ 7 * y * z * u + 1512 * x ^ 7 * y * z ^ 2 + 391 * x ^ 7 * y ^ 2 * u
+    + 1200 * x ^ 7 * y ^ 2 * z + 316 * x ^ 7 * y ^ 3
+
+private def Q1_B_pos_p_x8 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    15 * x ^ 8 * u ^ 2 + 92 * x ^ 8 * z * u + 141 * x ^ 8 * z ^ 2 + 73 * x ^ 8 * y * u
+    + 222 * x ^ 8 * y * z + 87 * x ^ 8 * y ^ 2
+
+private def Q1_B_pos_p_x9 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    6 * x ^ 9 * u + 18 * x ^ 9 * z + 14 * x ^ 9 * y
+
+private def Q1_B_pos_p_x10 (x : ℝ) (_y : ℝ) (_z : ℝ) (_u : ℝ) : ℝ :=
+    x ^ 10
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 40000 in
+/-- Exact simplex positivity of `Q1_B` (265 positive monomials, 0 negative). -/
+lemma Q1_B_pos {x y z u : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (hu : 0 < u) :
+    0 < ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)))
+        * ((x + y + z + u) ^ 3 + (z + y + x) * z * ((x + y + z + u) + (z + y + x) + z))
+        * ((z + y + x) + (z + y)) ^ 2 * ((z + y + x) + z) ^ 2
+        - (z + y + x) ^ 2 * (z + y) * z * (q1Poly x y z u) ^ 2 := by
+  have h0 : 0 < Q1_B_pos_p_x0 x y z u := by unfold Q1_B_pos_p_x0; positivity
+  have h1 : 0 < Q1_B_pos_p_x1 x y z u := by unfold Q1_B_pos_p_x1; positivity
+  have h2 : 0 < Q1_B_pos_p_x2 x y z u := by unfold Q1_B_pos_p_x2; positivity
+  have h3 : 0 < Q1_B_pos_p_x3 x y z u := by unfold Q1_B_pos_p_x3; positivity
+  have h4 : 0 < Q1_B_pos_p_x4 x y z u := by unfold Q1_B_pos_p_x4; positivity
+  have h5 : 0 < Q1_B_pos_p_x5 x y z u := by unfold Q1_B_pos_p_x5; positivity
+  have h6 : 0 < Q1_B_pos_p_x6 x y z u := by unfold Q1_B_pos_p_x6; positivity
+  have h7 : 0 < Q1_B_pos_p_x7 x y z u := by unfold Q1_B_pos_p_x7; positivity
+  have h8 : 0 < Q1_B_pos_p_x8 x y z u := by unfold Q1_B_pos_p_x8; positivity
+  have h9 : 0 < Q1_B_pos_p_x9 x y z u := by unfold Q1_B_pos_p_x9; positivity
+  have h10 : 0 < Q1_B_pos_p_x10 x y z u := by unfold Q1_B_pos_p_x10; positivity
+  have hsum : 0 < Q1_B_pos_p_x0 x y z u + Q1_B_pos_p_x1 x y z u + Q1_B_pos_p_x2 x y z u + Q1_B_pos_p_x3 x y z u + Q1_B_pos_p_x4 x y z u + Q1_B_pos_p_x5 x y z u + Q1_B_pos_p_x6 x y z u + Q1_B_pos_p_x7 x y z u + Q1_B_pos_p_x8 x y z u + Q1_B_pos_p_x9 x y z u + Q1_B_pos_p_x10 x y z u := by linarith
+  refine lt_of_lt_of_eq hsum ?_
+  unfold Q1_B_pos_p_x0 Q1_B_pos_p_x1 Q1_B_pos_p_x2 Q1_B_pos_p_x3 Q1_B_pos_p_x4 Q1_B_pos_p_x5 Q1_B_pos_p_x6 Q1_B_pos_p_x7 Q1_B_pos_p_x8 Q1_B_pos_p_x9 Q1_B_pos_p_x10 q1Poly
+  ring
+
+private def Q2_pos_p_x0 (_x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * z ^ 2 * u ^ 6 + 24 * z ^ 3 * u ^ 5 + 68 * z ^ 4 * u ^ 4 + 128 * z ^ 5 * u ^ 3
+    + 160 * z ^ 6 * u ^ 2 + 128 * z ^ 7 * u + 4 * y * z * u ^ 6 + 48 * y * z ^ 2 * u ^ 5
+    + 200 * y * z ^ 3 * u ^ 4 + 484 * y * z ^ 4 * u ^ 3 + 736 * y * z ^ 5 * u ^ 2 + 688 * y * z ^ 6 * u
+    + 64 * y * z ^ 7 + y ^ 2 * u ^ 6 + 30 * y ^ 2 * z * u ^ 5 + 213 * y ^ 2 * z ^ 2 * u ^ 4
+    + 720 * y ^ 2 * z ^ 3 * u ^ 3 + 1396 * y ^ 2 * z ^ 4 * u ^ 2 + 1568 * y ^ 2 * z ^ 5 * u + 336 * y ^ 2 * z ^ 6
+    + 6 * y ^ 3 * u ^ 5 + 97 * y ^ 3 * z * u ^ 4 + 525 * y ^ 3 * z ^ 2 * u ^ 3 + 1396 * y ^ 3 * z ^ 3 * u ^ 2
+    + 1964 * y ^ 3 * z ^ 4 * u + 736 * y ^ 3 * z ^ 5 + 16 * y ^ 4 * u ^ 4 + 187 * y ^ 4 * z * u ^ 3
+    + 775 * y ^ 4 * z ^ 2 * u ^ 2 + 1460 * y ^ 4 * z ^ 3 * u + 867 * y ^ 4 * z ^ 4 + 26 * y ^ 5 * u ^ 3
+    + 226 * y ^ 5 * z * u ^ 2 + 644 * y ^ 5 * z ^ 2 * u + 589 * y ^ 5 * z ^ 3 + 27 * y ^ 6 * u ^ 2
+    + 156 * y ^ 6 * z * u + 229 * y ^ 6 * z ^ 2 + 16 * y ^ 7 * u + 47 * y ^ 7 * z
+    + 4 * y ^ 8
+
+private def Q2_pos_p_x1 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * x * z * u ^ 6 + 48 * x * z ^ 2 * u ^ 5 + 192 * x * z ^ 3 * u ^ 4 + 428 * x * z ^ 4 * u ^ 3
+    + 608 * x * z ^ 5 * u ^ 2 + 528 * x * z ^ 6 * u + 128 * x * z ^ 7 + 2 * x * y * u ^ 6
+    + 60 * x * y * z * u ^ 5 + 414 * x * y * z ^ 2 * u ^ 4 + 1304 * x * y * z ^ 3 * u ^ 3 + 2360 * x * y * z ^ 4 * u ^ 2
+    + 2464 * x * y * z ^ 5 * u + 864 * x * y * z ^ 6 + 18 * x * y ^ 2 * u ^ 5 + 285 * x * y ^ 2 * z * u ^ 4
+    + 1453 * x * y ^ 2 * z ^ 2 * u ^ 3 + 3616 * x * y ^ 2 * z ^ 3 * u ^ 2 + 4744 * x * y ^ 2 * z ^ 4 * u + 2312 * x * y ^ 2 * z ^ 5
+    + 63 * x * y ^ 3 * u ^ 4 + 700 * x * y ^ 3 * z * u ^ 3 + 2728 * x * y ^ 3 * z ^ 2 * u ^ 2 + 4820 * x * y ^ 3 * z ^ 3 * u
+    + 3230 * x * y ^ 3 * z ^ 4 + 123 * x * y ^ 4 * u ^ 3 + 1011 * x * y ^ 4 * z * u ^ 2 + 2723 * x * y ^ 4 * z ^ 2 * u
+    + 2563 * x * y ^ 4 * z ^ 3 + 147 * x * y ^ 5 * u ^ 2 + 810 * x * y ^ 5 * z * u + 1160 * x * y ^ 5 * z ^ 2
+    + 99 * x * y ^ 6 * u + 279 * x * y ^ 6 * z + 28 * x * y ^ 7
+
+private def Q2_pos_p_x2 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    x ^ 2 * u ^ 6 + 30 * x ^ 2 * z * u ^ 5 + 201 * x ^ 2 * z ^ 2 * u ^ 4 + 592 * x ^ 2 * z ^ 3 * u ^ 3
+    + 992 * x ^ 2 * z ^ 4 * u ^ 2 + 960 * x ^ 2 * z ^ 5 * u + 384 * x ^ 2 * z ^ 6 + 18 * x ^ 2 * y * u ^ 5
+    + 279 * x ^ 2 * y * z * u ^ 4 + 1343 * x ^ 2 * y * z ^ 2 * u ^ 3 + 3112 * x ^ 2 * y * z ^ 3 * u ^ 2 + 3796 * x ^ 2 * y * z ^ 4 * u
+    + 1944 * x ^ 2 * y * z ^ 5 + 93 * x ^ 2 * y ^ 2 * u ^ 4 + 984 * x ^ 2 * y ^ 2 * z * u ^ 3 + 3593 * x ^ 2 * y ^ 2 * z ^ 2 * u ^ 2
+    + 5936 * x ^ 2 * y ^ 2 * z ^ 3 * u + 3943 * x ^ 2 * y ^ 2 * z ^ 4 + 233 * x ^ 2 * y ^ 3 * u ^ 3 + 1806 * x ^ 2 * y ^ 3 * z * u ^ 2
+    + 4582 * x ^ 2 * y ^ 3 * z ^ 2 * u + 4121 * x ^ 2 * y ^ 3 * z ^ 3 + 333 * x ^ 2 * y ^ 4 * u ^ 2 + 1743 * x ^ 2 * y ^ 4 * z * u
+    + 2351 * x ^ 2 * y ^ 4 * z ^ 2 + 261 * x ^ 2 * y ^ 5 * u + 698 * x ^ 2 * y ^ 5 * z + 85 * x ^ 2 * y ^ 6
+
+private def Q2_pos_p_x3 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    6 * x ^ 3 * u ^ 5 + 91 * x ^ 3 * z * u ^ 4 + 415 * x ^ 3 * z ^ 2 * u ^ 3 + 892 * x ^ 3 * z ^ 3 * u ^ 2
+    + 1008 * x ^ 3 * z ^ 4 * u + 496 * x ^ 3 * z ^ 5 + 61 * x ^ 3 * y * u ^ 4 + 616 * x ^ 3 * y * z * u ^ 3
+    + 2102 * x ^ 3 * y * z ^ 2 * u ^ 2 + 3236 * x ^ 3 * y * z ^ 3 * u + 2016 * x ^ 3 * y * z ^ 4 + 221 * x ^ 3 * y ^ 2 * u ^ 3
+    + 1612 * x ^ 3 * y ^ 2 * z * u ^ 2 + 3838 * x ^ 3 * y ^ 2 * z ^ 2 * u + 3207 * x ^ 3 * y ^ 2 * z ^ 3 + 402 * x ^ 3 * y ^ 3 * u ^ 2
+    + 1990 * x ^ 3 * y ^ 3 * z * u + 2505 * x ^ 3 * y ^ 3 * z ^ 2 + 380 * x ^ 3 * y ^ 4 * u + 963 * x ^ 3 * y ^ 4 * z
+    + 146 * x ^ 3 * y ^ 5
+
+private def Q2_pos_p_x4 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    15 * x ^ 4 * u ^ 4 + 145 * x ^ 4 * z * u ^ 3 + 462 * x ^ 4 * z ^ 2 * u ^ 2 + 660 * x ^ 4 * z ^ 3 * u
+    + 380 * x ^ 4 * z ^ 4 + 105 * x ^ 4 * y * u ^ 3 + 720 * x ^ 4 * y * z * u ^ 2 + 1602 * x ^ 4 * y * z ^ 2 * u
+    + 1240 * x ^ 4 * y * z ^ 3 + 273 * x ^ 4 * y ^ 2 * u ^ 2 + 1272 * x ^ 4 * y ^ 2 * z * u + 1498 * x ^ 4 * y ^ 2 * z ^ 2
+    + 330 * x ^ 4 * y ^ 3 * u + 793 * x ^ 4 * y ^ 3 * z + 155 * x ^ 4 * y ^ 4
+
+private def Q2_pos_p_x5 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    20 * x ^ 5 * u ^ 3 + 129 * x ^ 5 * z * u ^ 2 + 267 * x ^ 5 * z ^ 2 * u + 192 * x ^ 5 * z ^ 3
+    + 99 * x ^ 5 * y * u ^ 2 + 432 * x ^ 5 * y * z * u + 477 * x ^ 5 * y * z ^ 2 + 171 * x ^ 5 * y ^ 2 * u
+    + 389 * x ^ 5 * y ^ 2 * z + 104 * x ^ 5 * y ^ 3
+
+private def Q2_pos_p_x6 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    15 * x ^ 6 * u ^ 2 + 61 * x ^ 6 * z * u + 63 * x ^ 6 * z ^ 2 + 49 * x ^ 6 * y * u
+    + 105 * x ^ 6 * y * z + 43 * x ^ 6 * y ^ 2
+
+private def Q2_pos_p_x7 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    6 * x ^ 7 * u + 12 * x ^ 7 * z + 10 * x ^ 7 * y
+
+private def Q2_pos_p_x8 (x : ℝ) (_y : ℝ) (_z : ℝ) (_u : ℝ) : ℝ :=
+    x ^ 8
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 40000 in
+/-- Exact simplex positivity of `Q2` (160 positive monomials, 0 negative). -/
+lemma Q2_pos {x y z u : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (hu : 0 < u) :
+    0 < ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)))
+        * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z))
+        * ((z + y + x) + z) ^ 2
+        - (z + y + x) * z * (q2Poly x y z u) ^ 2 := by
+  have h0 : 0 < Q2_pos_p_x0 x y z u := by unfold Q2_pos_p_x0; positivity
+  have h1 : 0 < Q2_pos_p_x1 x y z u := by unfold Q2_pos_p_x1; positivity
+  have h2 : 0 < Q2_pos_p_x2 x y z u := by unfold Q2_pos_p_x2; positivity
+  have h3 : 0 < Q2_pos_p_x3 x y z u := by unfold Q2_pos_p_x3; positivity
+  have h4 : 0 < Q2_pos_p_x4 x y z u := by unfold Q2_pos_p_x4; positivity
+  have h5 : 0 < Q2_pos_p_x5 x y z u := by unfold Q2_pos_p_x5; positivity
+  have h6 : 0 < Q2_pos_p_x6 x y z u := by unfold Q2_pos_p_x6; positivity
+  have h7 : 0 < Q2_pos_p_x7 x y z u := by unfold Q2_pos_p_x7; positivity
+  have h8 : 0 < Q2_pos_p_x8 x y z u := by unfold Q2_pos_p_x8; positivity
+  have hsum : 0 < Q2_pos_p_x0 x y z u + Q2_pos_p_x1 x y z u + Q2_pos_p_x2 x y z u + Q2_pos_p_x3 x y z u + Q2_pos_p_x4 x y z u + Q2_pos_p_x5 x y z u + Q2_pos_p_x6 x y z u + Q2_pos_p_x7 x y z u + Q2_pos_p_x8 x y z u := by linarith
+  refine lt_of_lt_of_eq hsum ?_
+  unfold Q2_pos_p_x0 Q2_pos_p_x1 Q2_pos_p_x2 Q2_pos_p_x3 Q2_pos_p_x4 Q2_pos_p_x5 Q2_pos_p_x6 Q2_pos_p_x7 Q2_pos_p_x8 q2Poly
+  ring
+
+private def Q3_B_pos_p_x0 (_x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    16 * z ^ 4 * u ^ 6 + 96 * z ^ 5 * u ^ 5 + 272 * z ^ 6 * u ^ 4 + 512 * z ^ 7 * u ^ 3
+    + 640 * z ^ 8 * u ^ 2 + 512 * z ^ 9 * u + 32 * y * z ^ 3 * u ^ 6 + 288 * y * z ^ 4 * u ^ 5
+    + 1056 * y * z ^ 5 * u ^ 4 + 2336 * y * z ^ 6 * u ^ 3 + 3328 * y * z ^ 7 * u ^ 2 + 2944 * y * z ^ 8 * u
+    + 256 * y * z ^ 9 + 24 * y ^ 2 * z ^ 2 * u ^ 6 + 336 * y ^ 2 * z ^ 3 * u ^ 5 + 1672 * y ^ 2 * z ^ 4 * u ^ 4
+    + 4512 * y ^ 2 * z ^ 5 * u ^ 3 + 7472 * y ^ 2 * z ^ 6 * u ^ 2 + 7424 * y ^ 2 * z ^ 7 * u + 1344 * y ^ 2 * z ^ 8
+    + 8 * y ^ 3 * z * u ^ 6 + 192 * y ^ 3 * z ^ 2 * u ^ 5 + 1384 * y ^ 3 * z ^ 3 * u ^ 4 + 4784 * y ^ 3 * z ^ 4 * u ^ 3
+    + 9472 * y ^ 3 * z ^ 5 * u ^ 2 + 10784 * y ^ 3 * z ^ 6 * u + 3072 * y ^ 3 * z ^ 7 + y ^ 4 * u ^ 6
+    + 54 * y ^ 4 * z * u ^ 5 + 633 * y ^ 4 * z ^ 2 * u ^ 4 + 3008 * y ^ 4 * z ^ 3 * u ^ 3 + 7424 * y ^ 4 * z ^ 4 * u ^ 2
+    + 9952 * y ^ 4 * z ^ 5 * u + 4016 * y ^ 4 * z ^ 6 + 6 * y ^ 5 * u ^ 5 + 152 * y ^ 5 * z * u ^ 4
+    + 1122 * y ^ 5 * z ^ 2 * u ^ 3 + 3688 * y ^ 5 * z ^ 3 * u ^ 2 + 6056 * y ^ 5 * z ^ 4 * u + 3312 * y ^ 5 * z ^ 5
+    + 15 * y ^ 6 * u ^ 4 + 230 * y ^ 6 * z * u ^ 3 + 1135 * y ^ 6 * z ^ 2 * u ^ 2 + 2432 * y ^ 6 * z ^ 3 * u
+    + 1788 * y ^ 6 * z ^ 4 + 20 * y ^ 7 * u ^ 3 + 198 * y ^ 7 * z * u ^ 2 + 622 * y ^ 7 * z ^ 2 * u
+    + 632 * y ^ 7 * z ^ 3 + 15 * y ^ 8 * u ^ 2 + 92 * y ^ 8 * z * u + 141 * y ^ 8 * z ^ 2
+    + 6 * y ^ 9 * u + 18 * y ^ 9 * z + y ^ 10
+
+private def Q3_B_pos_p_x1 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    16 * x * z ^ 3 * u ^ 6 + 192 * x * z ^ 4 * u ^ 5 + 768 * x * z ^ 5 * u ^ 4 + 1712 * x * z ^ 6 * u ^ 3
+    + 2432 * x * z ^ 7 * u ^ 2 + 2112 * x * z ^ 8 * u + 384 * x * z ^ 9 + 24 * x * y * z ^ 2 * u ^ 6
+    + 432 * x * y * z ^ 3 * u ^ 5 + 2392 * x * y * z ^ 4 * u ^ 4 + 6624 * x * y * z ^ 5 * u ^ 3 + 10976 * x * y * z ^ 6 * u ^ 2
+    + 10752 * x * y * z ^ 7 * u + 2880 * x * y * z ^ 8 + 12 * x * y ^ 2 * z * u ^ 6 + 360 * x * y ^ 2 * z ^ 2 * u ^ 5
+    + 2916 * x * y ^ 2 * z ^ 3 * u ^ 4 + 10520 * x * y ^ 2 * z ^ 4 * u ^ 3 + 20976 * x * y ^ 2 * z ^ 5 * u ^ 2 + 23648 * x * y ^ 2 * z ^ 6 * u
+    + 8576 * x * y ^ 2 * z ^ 7 + 2 * x * y ^ 3 * u ^ 6 + 132 * x * y ^ 3 * z * u ^ 5 + 1746 * x * y ^ 3 * z ^ 2 * u ^ 4
+    + 8784 * x * y ^ 3 * z ^ 3 * u ^ 3 + 22024 * x * y ^ 3 * z ^ 4 * u ^ 2 + 29376 * x * y ^ 3 * z ^ 5 * u + 13840 * x * y ^ 3 * z ^ 6
+    + 18 * x * y ^ 4 * u ^ 5 + 515 * x * y ^ 4 * z * u ^ 4 + 4071 * x * y ^ 4 * z ^ 2 * u ^ 3 + 13732 * x * y ^ 4 * z ^ 3 * u ^ 2
+    + 22564 * x * y ^ 4 * z ^ 4 * u + 13608 * x * y ^ 4 * z ^ 5 + 60 * x * y ^ 5 * u ^ 4 + 994 * x * y ^ 5 * z * u ^ 3
+    + 5088 * x * y ^ 5 * z ^ 2 * u ^ 2 + 10984 * x * y ^ 5 * z ^ 3 * u + 8556 * x * y ^ 5 * z ^ 4 + 100 * x * y ^ 6 * u ^ 3
+    + 1038 * x * y ^ 6 * z * u ^ 2 + 3312 * x * y ^ 6 * z ^ 2 * u + 3468 * x * y ^ 6 * z ^ 3 + 90 * x * y ^ 7 * u ^ 2
+    + 566 * x * y ^ 7 * z * u + 879 * x * y ^ 7 * z ^ 2 + 42 * x * y ^ 8 * u + 127 * x * y ^ 8 * z
+    + 8 * x * y ^ 9
+
+private def Q3_B_pos_p_x2 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * x ^ 2 * z ^ 2 * u ^ 6 + 120 * x ^ 2 * z ^ 3 * u ^ 5 + 804 * x ^ 2 * z ^ 4 * u ^ 4 + 2368 * x ^ 2 * z ^ 5 * u ^ 3
+    + 3968 * x ^ 2 * z ^ 6 * u ^ 2 + 3840 * x ^ 2 * z ^ 7 * u + 1328 * x ^ 2 * z ^ 8 + 4 * x ^ 2 * y * z * u ^ 6
+    + 192 * x ^ 2 * y * z ^ 2 * u ^ 5 + 1900 * x ^ 2 * y * z ^ 3 * u ^ 4 + 7440 * x ^ 2 * y * z ^ 4 * u ^ 3 + 15184 * x ^ 2 * y * z ^ 5 * u ^ 2
+    + 17040 * x ^ 2 * y * z ^ 6 * u + 7280 * x ^ 2 * y * z ^ 7 + x ^ 2 * y ^ 2 * u ^ 6 + 102 * x ^ 2 * y ^ 2 * z * u ^ 5
+    + 1657 * x ^ 2 * y ^ 2 * z ^ 2 * u ^ 4 + 9196 * x ^ 2 * y ^ 2 * z ^ 3 * u ^ 3 + 23908 * x ^ 2 * y ^ 2 * z ^ 4 * u ^ 2 + 32000 * x ^ 2 * y ^ 2 * z ^ 5 * u
+    + 16748 * x ^ 2 * y ^ 2 * z ^ 6 + 18 * x ^ 2 * y ^ 3 * u ^ 5 + 634 * x ^ 2 * y ^ 3 * z * u ^ 4 + 5600 * x ^ 2 * y ^ 3 * z ^ 2 * u ^ 3
+    + 19844 * x ^ 2 * y ^ 3 * z ^ 3 * u ^ 2 + 33008 * x ^ 2 * y ^ 3 * z ^ 4 * u + 21264 * x ^ 2 * y ^ 3 * z ^ 5 + 90 * x ^ 2 * y ^ 4 * u ^ 4
+    + 1683 * x ^ 2 * y ^ 4 * z * u ^ 3 + 9165 * x ^ 2 * y ^ 4 * z ^ 2 * u ^ 2 + 20220 * x ^ 2 * y ^ 4 * z ^ 3 * u + 16396 * x ^ 2 * y ^ 4 * z ^ 4
+    + 200 * x ^ 2 * y ^ 5 * u ^ 3 + 2235 * x ^ 2 * y ^ 5 * z * u ^ 2 + 7363 * x ^ 2 * y ^ 5 * z ^ 2 * u + 7904 * x ^ 2 * y ^ 5 * z ^ 3
+    + 225 * x ^ 2 * y ^ 6 * u ^ 2 + 1477 * x ^ 2 * y ^ 6 * z * u + 2337 * x ^ 2 * y ^ 6 * z ^ 2 + 126 * x ^ 2 * y ^ 7 * u
+    + 389 * x ^ 2 * y ^ 7 * z + 28 * x ^ 2 * y ^ 8
+
+private def Q3_B_pos_p_x3 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    24 * x ^ 3 * z ^ 2 * u ^ 5 + 364 * x ^ 3 * z ^ 3 * u ^ 4 + 1660 * x ^ 3 * z ^ 4 * u ^ 3 + 3568 * x ^ 3 * z ^ 5 * u ^ 2
+    + 4032 * x ^ 3 * z ^ 6 * u + 1904 * x ^ 3 * z ^ 7 + 24 * x ^ 3 * y * z * u ^ 5 + 604 * x ^ 3 * y * z ^ 2 * u ^ 4
+    + 3996 * x ^ 3 * y * z ^ 3 * u ^ 3 + 11144 * x ^ 3 * y * z ^ 4 * u ^ 2 + 15200 * x ^ 3 * y * z ^ 5 * u + 8480 * x ^ 3 * y * z ^ 6
+    + 6 * x ^ 3 * y ^ 2 * u ^ 5 + 331 * x ^ 3 * y ^ 2 * z * u ^ 4 + 3551 * x ^ 3 * y ^ 2 * z ^ 2 * u ^ 3 + 13736 * x ^ 3 * y ^ 2 * z ^ 3 * u ^ 2
+    + 23572 * x ^ 3 * y ^ 2 * z ^ 4 * u + 15836 * x ^ 3 * y ^ 2 * z ^ 5 + 60 * x ^ 3 * y ^ 3 * u ^ 4 + 1384 * x ^ 3 * y ^ 3 * z * u ^ 3
+    + 8362 * x ^ 3 * y ^ 3 * z ^ 2 * u ^ 2 + 19276 * x ^ 3 * y ^ 3 * z ^ 3 * u + 16116 * x ^ 3 * y ^ 3 * z ^ 4 + 200 * x ^ 3 * y ^ 4 * u ^ 3
+    + 2517 * x ^ 3 * y ^ 4 * z * u ^ 2 + 8777 * x ^ 3 * y ^ 4 * z ^ 2 * u + 9684 * x ^ 3 * y ^ 4 * z ^ 3 + 300 * x ^ 3 * y ^ 5 * u ^ 2
+    + 2112 * x ^ 3 * y ^ 5 * z * u + 3446 * x ^ 3 * y ^ 5 * z ^ 2 + 210 * x ^ 3 * y ^ 6 * u + 674 * x ^ 3 * y ^ 6 * z
+    + 56 * x ^ 3 * y ^ 7
+
+private def Q3_B_pos_p_x4 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    60 * x ^ 4 * z ^ 2 * u ^ 4 + 580 * x ^ 4 * z ^ 3 * u ^ 3 + 1848 * x ^ 4 * z ^ 4 * u ^ 2 + 2640 * x ^ 4 * z ^ 5 * u
+    + 1520 * x ^ 4 * z ^ 6 + 60 * x ^ 4 * y * z * u ^ 4 + 980 * x ^ 4 * y * z ^ 2 * u ^ 3 + 4452 * x ^ 4 * y * z ^ 3 * u ^ 2
+    + 8140 * x ^ 4 * y * z ^ 4 * u + 5632 * x ^ 4 * y * z ^ 5 + 15 * x ^ 4 * y ^ 2 * u ^ 4 + 545 * x ^ 4 * y ^ 2 * z * u ^ 3
+    + 3966 * x ^ 4 * y ^ 2 * z ^ 2 * u ^ 2 + 9912 * x ^ 4 * y ^ 2 * z ^ 3 * u + 8568 * x ^ 4 * y ^ 2 * z ^ 4 + 100 * x ^ 4 * y ^ 3 * u ^ 3
+    + 1551 * x ^ 4 * y ^ 3 * z * u ^ 2 + 5967 * x ^ 4 * y ^ 3 * z ^ 2 * u + 6864 * x ^ 4 * y ^ 3 * z ^ 3 + 225 * x ^ 4 * y ^ 4 * u ^ 2
+    + 1778 * x ^ 4 * y ^ 4 * z * u + 3059 * x ^ 4 * y ^ 4 * z ^ 2 + 210 * x ^ 4 * y ^ 5 * u + 720 * x ^ 4 * y ^ 5 * z
+    + 70 * x ^ 4 * y ^ 6
+
+private def Q3_B_pos_p_x5 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    80 * x ^ 5 * z ^ 2 * u ^ 3 + 516 * x ^ 5 * z ^ 3 * u ^ 2 + 1068 * x ^ 5 * z ^ 4 * u + 768 * x ^ 5 * z ^ 5
+    + 80 * x ^ 5 * y * z * u ^ 3 + 876 * x ^ 5 * y * z ^ 2 * u ^ 2 + 2548 * x ^ 5 * y * z ^ 3 * u + 2332 * x ^ 5 * y * z ^ 4
+    + 20 * x ^ 5 * y ^ 2 * u ^ 3 + 489 * x ^ 5 * y ^ 2 * z * u ^ 2 + 2251 * x ^ 5 * y ^ 2 * z ^ 2 * u + 2792 * x ^ 5 * y ^ 2 * z ^ 3
+    + 90 * x ^ 5 * y ^ 3 * u ^ 2 + 874 * x ^ 5 * y ^ 3 * z * u + 1651 * x ^ 5 * y ^ 3 * z ^ 2 + 126 * x ^ 5 * y ^ 4 * u
+    + 483 * x ^ 5 * y ^ 4 * z + 56 * x ^ 5 * y ^ 5
+
+private def Q3_B_pos_p_x6 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    60 * x ^ 6 * z ^ 2 * u ^ 2 + 244 * x ^ 6 * z ^ 3 * u + 252 * x ^ 6 * z ^ 4 + 60 * x ^ 6 * y * z * u ^ 2
+    + 412 * x ^ 6 * y * z ^ 2 * u + 592 * x ^ 6 * y * z ^ 3 + 15 * x ^ 6 * y ^ 2 * u ^ 2 + 229 * x ^ 6 * y ^ 2 * z * u
+    + 515 * x ^ 6 * y ^ 2 * z ^ 2 + 42 * x ^ 6 * y ^ 3 * u + 197 * x ^ 6 * y ^ 3 * z + 28 * x ^ 6 * y ^ 4
+
+private def Q3_B_pos_p_x7 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    24 * x ^ 7 * z ^ 2 * u + 48 * x ^ 7 * z ^ 3 + 24 * x ^ 7 * y * z * u + 80 * x ^ 7 * y * z ^ 2
+    + 6 * x ^ 7 * y ^ 2 * u + 44 * x ^ 7 * y ^ 2 * z + 8 * x ^ 7 * y ^ 3
+
+private def Q3_B_pos_p_x8 (x : ℝ) (y : ℝ) (z : ℝ) (_u : ℝ) : ℝ :=
+    4 * x ^ 8 * z ^ 2 + 4 * x ^ 8 * y * z + x ^ 8 * y ^ 2
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 40000 in
+/-- Exact simplex positivity of `Q3_B` (244 positive monomials, 0 negative). -/
+lemma Q3_B_pos {x y z u : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (hu : 0 < u) :
+    0 < ((x + y + z + u) ^ 3 + (z + y + x) * z * ((x + y + z + u) + (z + y + x) + z))
+        * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z))
+        * ((z + y + x) + z) ^ 2 * ((z + y) + z) ^ 2
+        - (z + y + x) * (z + y) * z ^ 2 * (q3Poly x y z u) ^ 2 := by
+  have h0 : 0 < Q3_B_pos_p_x0 x y z u := by unfold Q3_B_pos_p_x0; positivity
+  have h1 : 0 < Q3_B_pos_p_x1 x y z u := by unfold Q3_B_pos_p_x1; positivity
+  have h2 : 0 < Q3_B_pos_p_x2 x y z u := by unfold Q3_B_pos_p_x2; positivity
+  have h3 : 0 < Q3_B_pos_p_x3 x y z u := by unfold Q3_B_pos_p_x3; positivity
+  have h4 : 0 < Q3_B_pos_p_x4 x y z u := by unfold Q3_B_pos_p_x4; positivity
+  have h5 : 0 < Q3_B_pos_p_x5 x y z u := by unfold Q3_B_pos_p_x5; positivity
+  have h6 : 0 < Q3_B_pos_p_x6 x y z u := by unfold Q3_B_pos_p_x6; positivity
+  have h7 : 0 < Q3_B_pos_p_x7 x y z u := by unfold Q3_B_pos_p_x7; positivity
+  have h8 : 0 < Q3_B_pos_p_x8 x y z u := by unfold Q3_B_pos_p_x8; positivity
+  have hsum : 0 < Q3_B_pos_p_x0 x y z u + Q3_B_pos_p_x1 x y z u + Q3_B_pos_p_x2 x y z u + Q3_B_pos_p_x3 x y z u + Q3_B_pos_p_x4 x y z u + Q3_B_pos_p_x5 x y z u + Q3_B_pos_p_x6 x y z u + Q3_B_pos_p_x7 x y z u + Q3_B_pos_p_x8 x y z u := by linarith
+  refine lt_of_lt_of_eq hsum ?_
+  unfold Q3_B_pos_p_x0 Q3_B_pos_p_x1 Q3_B_pos_p_x2 Q3_B_pos_p_x3 Q3_B_pos_p_x4 Q3_B_pos_p_x5 Q3_B_pos_p_x6 Q3_B_pos_p_x7 Q3_B_pos_p_x8 q3Poly
+  ring
+
+private def T1_pos_p_x0 (_x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    8 * y ^ 2 * z ^ 2 * u ^ 6 + 48 * y ^ 2 * z ^ 3 * u ^ 5 + 136 * y ^ 2 * z ^ 4 * u ^ 4 + 256 * y ^ 2 * z ^ 5 * u ^ 3
+    + 320 * y ^ 2 * z ^ 6 * u ^ 2 + 256 * y ^ 2 * z ^ 7 * u + 8 * y ^ 3 * z * u ^ 6 + 96 * y ^ 3 * z ^ 2 * u ^ 5
+    + 400 * y ^ 3 * z ^ 3 * u ^ 4 + 968 * y ^ 3 * z ^ 4 * u ^ 3 + 1472 * y ^ 3 * z ^ 5 * u ^ 2 + 1376 * y ^ 3 * z ^ 6 * u
+    + 96 * y ^ 3 * z ^ 7 + 2 * y ^ 4 * u ^ 6 + 60 * y ^ 4 * z * u ^ 5 + 426 * y ^ 4 * z ^ 2 * u ^ 4
+    + 1440 * y ^ 4 * z ^ 3 * u ^ 3 + 2792 * y ^ 4 * z ^ 4 * u ^ 2 + 3136 * y ^ 4 * z ^ 5 * u + 512 * y ^ 4 * z ^ 6
+    + 12 * y ^ 5 * u ^ 5 + 194 * y ^ 5 * z * u ^ 4 + 1050 * y ^ 5 * z ^ 2 * u ^ 3 + 2792 * y ^ 5 * z ^ 3 * u ^ 2
+    + 3928 * y ^ 5 * z ^ 4 * u + 1148 * y ^ 5 * z ^ 5 + 32 * y ^ 6 * u ^ 4 + 374 * y ^ 6 * z * u ^ 3
+    + 1550 * y ^ 6 * z ^ 2 * u ^ 2 + 2920 * y ^ 6 * z ^ 3 * u + 1398 * y ^ 6 * z ^ 4 + 52 * y ^ 7 * u ^ 3
+    + 452 * y ^ 7 * z * u ^ 2 + 1288 * y ^ 7 * z ^ 2 * u + 994 * y ^ 7 * z ^ 3 + 54 * y ^ 8 * u ^ 2
+    + 312 * y ^ 8 * z * u + 410 * y ^ 8 * z ^ 2 + 32 * y ^ 9 * u + 90 * y ^ 9 * z
+    + 8 * y ^ 10
+
+private def T1_pos_p_x1 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    8 * x * y * z ^ 2 * u ^ 6 + 48 * x * y * z ^ 3 * u ^ 5 + 136 * x * y * z ^ 4 * u ^ 4 + 256 * x * y * z ^ 5 * u ^ 3
+    + 320 * x * y * z ^ 6 * u ^ 2 + 256 * x * y * z ^ 7 * u + 16 * x * y ^ 2 * z * u ^ 6 + 192 * x * y ^ 2 * z ^ 2 * u ^ 5
+    + 788 * x * y ^ 2 * z ^ 3 * u ^ 4 + 1852 * x * y ^ 2 * z ^ 4 * u ^ 3 + 2752 * x * y ^ 2 * z ^ 5 * u ^ 2 + 2512 * x * y ^ 2 * z ^ 6 * u
+    + 288 * x * y ^ 2 * z ^ 7 + 6 * x * y ^ 3 * u ^ 6 + 180 * x * y ^ 3 * z * u ^ 5 + 1258 * x * y ^ 3 * z ^ 2 * u ^ 4
+    + 4100 * x * y ^ 3 * z ^ 3 * u ^ 3 + 7692 * x * y ^ 3 * z ^ 4 * u ^ 2 + 8368 * x * y ^ 3 * z ^ 5 * u + 1872 * x * y ^ 3 * z ^ 6
+    + 48 * x * y ^ 4 * u ^ 5 + 765 * x * y ^ 4 * z * u ^ 4 + 3987 * x * y ^ 4 * z ^ 2 * u ^ 3 + 10208 * x * y ^ 4 * z ^ 3 * u ^ 2
+    + 13868 * x * y ^ 4 * z ^ 4 * u + 4952 * x * y ^ 4 * z ^ 5 + 158 * x * y ^ 5 * u ^ 4 + 1780 * x * y ^ 5 * z * u ^ 3
+    + 7087 * x * y ^ 5 * z ^ 2 * u ^ 2 + 12888 * x * y ^ 5 * z ^ 3 * u + 6960 * x * y ^ 5 * z ^ 4 + 298 * x * y ^ 6 * u ^ 3
+    + 2487 * x * y ^ 6 * z * u ^ 2 + 6850 * x * y ^ 6 * z ^ 2 * u + 5627 * x * y ^ 6 * z ^ 3 + 348 * x * y ^ 7 * u ^ 2
+    + 1948 * x * y ^ 7 * z * u + 2614 * x * y ^ 7 * z ^ 2 + 230 * x * y ^ 8 * u + 643 * x * y ^ 8 * z
+    + 64 * x * y ^ 9
+
+private def T1_pos_p_x2 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * x ^ 2 * z ^ 2 * u ^ 6 + 28 * x ^ 2 * z ^ 3 * u ^ 5 + 80 * x ^ 2 * z ^ 4 * u ^ 4 + 128 * x ^ 2 * z ^ 5 * u ^ 3
+    + 128 * x ^ 2 * z ^ 6 * u ^ 2 + 64 * x ^ 2 * z ^ 7 * u + 12 * x ^ 2 * y * z * u ^ 6 + 148 * x ^ 2 * y * z ^ 2 * u ^ 5
+    + 616 * x ^ 2 * y * z ^ 3 * u ^ 4 + 1396 * x ^ 2 * y * z ^ 4 * u ^ 3 + 1952 * x ^ 2 * y * z ^ 5 * u ^ 2 + 1584 * x ^ 2 * y * z ^ 6 * u
+    + 256 * x ^ 2 * y * z ^ 7 + 7 * x ^ 2 * y ^ 2 * u ^ 6 + 211 * x ^ 2 * y ^ 2 * z * u ^ 5 + 1470 * x ^ 2 * y ^ 2 * z ^ 2 * u ^ 4
+    + 4664 * x ^ 2 * y ^ 2 * z ^ 3 * u ^ 3 + 8424 * x ^ 2 * y ^ 2 * z ^ 4 * u ^ 2 + 8624 * x ^ 2 * y ^ 2 * z ^ 5 * u + 2384 * x ^ 2 * y ^ 2 * z ^ 6
+    + 78 * x ^ 2 * y ^ 3 * u ^ 5 + 1232 * x ^ 2 * y ^ 3 * z * u ^ 4 + 6237 * x ^ 2 * y ^ 3 * z ^ 2 * u ^ 3 + 15404 * x ^ 2 * y ^ 3 * z ^ 3 * u ^ 2
+    + 20008 * x ^ 2 * y ^ 3 * z ^ 4 * u + 8140 * x ^ 2 * y ^ 3 * z ^ 5 + 328 * x ^ 2 * y ^ 4 * u ^ 4 + 3584 * x ^ 2 * y ^ 4 * z * u ^ 3
+    + 13746 * x ^ 2 * y ^ 4 * z ^ 2 * u ^ 2 + 24048 * x ^ 2 * y ^ 4 * z ^ 3 * u + 13978 * x ^ 2 * y ^ 4 * z ^ 4 + 738 * x ^ 2 * y ^ 5 * u ^ 3
+    + 5926 * x ^ 2 * y ^ 5 * z * u ^ 2 + 15755 * x ^ 2 * y ^ 5 * z ^ 2 * u + 13363 * x ^ 2 * y ^ 5 * z ^ 3 + 987 * x ^ 2 * y ^ 6 * u ^ 2
+    + 5347 * x ^ 2 * y ^ 6 * z * u + 7194 * x ^ 2 * y ^ 6 * z ^ 2 + 736 * x ^ 2 * y ^ 7 * u + 2027 * x ^ 2 * y ^ 7 * z
+    + 230 * x ^ 2 * y ^ 8
+
+private def T1_pos_p_x3 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * x ^ 3 * z * u ^ 6 + 52 * x ^ 3 * z ^ 2 * u ^ 5 + 224 * x ^ 3 * z ^ 3 * u ^ 4 + 480 * x ^ 3 * z ^ 4 * u ^ 3
+    + 592 * x ^ 3 * z ^ 5 * u ^ 2 + 384 * x ^ 3 * z ^ 6 * u + 64 * x ^ 3 * z ^ 7 + 4 * x ^ 3 * y * u ^ 6
+    + 122 * x ^ 3 * y * z * u ^ 5 + 862 * x ^ 3 * y * z ^ 2 * u ^ 4 + 2684 * x ^ 3 * y * z ^ 3 * u ^ 3 + 4596 * x ^ 3 * y * z ^ 4 * u ^ 2
+    + 4272 * x ^ 3 * y * z ^ 5 * u + 1280 * x ^ 3 * y * z ^ 6 + 66 * x ^ 3 * y ^ 2 * u ^ 5 + 1041 * x ^ 3 * y ^ 2 * z * u ^ 4
+    + 5173 * x ^ 3 * y ^ 2 * z ^ 2 * u ^ 3 + 12332 * x ^ 3 * y ^ 2 * z ^ 3 * u ^ 2 + 15140 * x ^ 3 * y ^ 2 * z ^ 4 * u + 6512 * x ^ 3 * y ^ 2 * z ^ 5
+    + 371 * x ^ 3 * y ^ 3 * u ^ 4 + 3962 * x ^ 3 * y ^ 3 * z * u ^ 3 + 14696 * x ^ 3 * y ^ 3 * z ^ 2 * u ^ 2 + 24660 * x ^ 3 * y ^ 3 * z ^ 3 * u
+    + 14736 * x ^ 3 * y ^ 3 * z ^ 4 + 1031 * x ^ 3 * y ^ 4 * u ^ 3 + 7994 * x ^ 3 * y ^ 4 * z * u ^ 2 + 20506 * x ^ 3 * y ^ 4 * z ^ 2 * u
+    + 17465 * x ^ 3 * y ^ 4 * z ^ 3 + 1617 * x ^ 3 * y ^ 5 * u ^ 2 + 8476 * x ^ 3 * y ^ 5 * z * u + 11256 * x ^ 3 * y ^ 5 * z ^ 2
+    + 1381 * x ^ 3 * y ^ 6 * u + 3720 * x ^ 3 * y ^ 6 * z + 490 * x ^ 3 * y ^ 7
+
+private def T1_pos_p_x4 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    x ^ 4 * u ^ 6 + 31 * x ^ 4 * z * u ^ 5 + 224 * x ^ 4 * z ^ 2 * u ^ 4 + 684 * x ^ 4 * z ^ 3 * u ^ 3
+    + 1088 * x ^ 4 * z ^ 4 * u ^ 2 + 896 * x ^ 4 * z ^ 5 * u + 256 * x ^ 4 * z ^ 6 + 30 * x ^ 4 * y * u ^ 5
+    + 476 * x ^ 4 * y * z * u ^ 4 + 2341 * x ^ 4 * y * z ^ 2 * u ^ 3 + 5368 * x ^ 4 * y * z ^ 3 * u ^ 2 + 6160 * x ^ 4 * y * z ^ 4 * u
+    + 2608 * x ^ 4 * y * z ^ 5 + 245 * x ^ 4 * y ^ 2 * u ^ 4 + 2577 * x ^ 4 * y ^ 2 * z * u ^ 3 + 9276 * x ^ 4 * y ^ 2 * z ^ 2 * u ^ 2
+    + 14884 * x ^ 4 * y ^ 2 * z ^ 3 * u + 8768 * x ^ 4 * y ^ 2 * z ^ 4 + 885 * x ^ 4 * y ^ 3 * u ^ 3 + 6655 * x ^ 4 * y ^ 3 * z * u ^ 2
+    + 16472 * x ^ 4 * y ^ 3 * z ^ 2 * u + 13753 * x ^ 4 * y ^ 3 * z ^ 3 + 1683 * x ^ 4 * y ^ 4 * u ^ 2 + 8540 * x ^ 4 * y ^ 4 * z * u
+    + 11055 * x ^ 4 * y ^ 4 * z ^ 2 + 1681 * x ^ 4 * y ^ 5 * u + 4406 * x ^ 4 * y ^ 5 * z + 687 * x ^ 4 * y ^ 6
+
+private def T1_pos_p_x5 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    6 * x ^ 5 * u ^ 5 + 96 * x ^ 5 * z * u ^ 4 + 468 * x ^ 5 * z ^ 2 * u ^ 3 + 1024 * x ^ 5 * z ^ 3 * u ^ 2
+    + 1088 * x ^ 5 * z ^ 4 * u + 432 * x ^ 5 * z ^ 5 + 91 * x ^ 5 * y * u ^ 4 + 948 * x ^ 5 * y * z * u ^ 3
+    + 3313 * x ^ 5 * y * z ^ 2 * u ^ 2 + 5060 * x ^ 5 * y * z ^ 3 * u + 2848 * x ^ 5 * y * z ^ 4 + 471 * x ^ 5 * y ^ 2 * u ^ 3
+    + 3448 * x ^ 5 * y ^ 2 * z * u ^ 2 + 8228 * x ^ 5 * y ^ 2 * z ^ 2 * u + 6614 * x ^ 5 * y ^ 2 * z ^ 3 + 1146 * x ^ 5 * y ^ 3 * u ^ 2
+    + 5632 * x ^ 5 * y ^ 3 * z * u + 7044 * x ^ 5 * y ^ 3 * z ^ 2 + 1382 * x ^ 5 * y ^ 4 * u + 3513 * x ^ 5 * y ^ 4 * z
+    + 664 * x ^ 5 * y ^ 5
+
+private def T1_pos_p_x6 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    15 * x ^ 6 * u ^ 4 + 155 * x ^ 6 * z * u ^ 3 + 524 * x ^ 6 * z ^ 2 * u ^ 2 + 756 * x ^ 6 * z ^ 3 * u
+    + 400 * x ^ 6 * z ^ 4 + 145 * x ^ 6 * y * u ^ 3 + 1035 * x ^ 6 * y * z * u ^ 2 + 2373 * x ^ 6 * y * z ^ 2 * u
+    + 1816 * x ^ 6 * y * z ^ 3 + 501 * x ^ 6 * y ^ 2 * u ^ 2 + 2383 * x ^ 6 * y ^ 2 * z * u + 2863 * x ^ 6 * y ^ 2 * z ^ 2
+    + 770 * x ^ 6 * y ^ 3 * u + 1894 * x ^ 6 * y ^ 3 * z + 449 * x ^ 6 * y ^ 4
+
+private def T1_pos_p_x7 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    20 * x ^ 7 * u ^ 3 + 139 * x ^ 7 * z * u ^ 2 + 304 * x ^ 7 * z ^ 2 * u + 220 * x ^ 7 * z ^ 3
+    + 129 * x ^ 7 * y * u ^ 2 + 592 * x ^ 7 * y * z * u + 680 * x ^ 7 * y * z ^ 2 + 281 * x ^ 7 * y ^ 2 * u
+    + 667 * x ^ 7 * y ^ 2 * z + 210 * x ^ 7 * y ^ 3
+
+private def T1_pos_p_x8 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    15 * x ^ 8 * u ^ 2 + 66 * x ^ 8 * z * u + 72 * x ^ 8 * z ^ 2 + 61 * x ^ 8 * y * u
+    + 139 * x ^ 8 * y * z + 65 * x ^ 8 * y ^ 2
+
+private def T1_pos_p_x9 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    6 * x ^ 9 * u + 13 * x ^ 9 * z + 12 * x ^ 9 * y
+
+private def T1_pos_p_x10 (x : ℝ) (_y : ℝ) (_z : ℝ) (_u : ℝ) : ℝ :=
+    x ^ 10
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 40000 in
+/-- Exact simplex positivity of `T1` (242 positive monomials, 0 negative). -/
+lemma T1_pos {x y z u : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (hu : 0 < u) :
+    0 < (((z + y + x) ^ 2 + (z + y) ^ 2 - z * (z + y + x) - z * (z + y))
+            * (x + y + z + u + z) ^ 2 * (x + y + z + u - z)
+          + z * (z - (z + y)) * (x + y + z + u + (z + y + x)) ^ 2 * (x + y + z + u - (z + y + x))
+          + z * (z - (z + y + x)) * (x + y + z + u + (z + y)) ^ 2 * (x + y + z + u - (z + y)))
+        * ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)))
+        * ((z + y + x) + z) ^ 2
+        - (z + y + x) * z * (x + y) * y * q1Poly x y z u * q2Poly x y z u := by
+  have h0 : 0 < T1_pos_p_x0 x y z u := by unfold T1_pos_p_x0; positivity
+  have h1 : 0 < T1_pos_p_x1 x y z u := by unfold T1_pos_p_x1; positivity
+  have h2 : 0 < T1_pos_p_x2 x y z u := by unfold T1_pos_p_x2; positivity
+  have h3 : 0 < T1_pos_p_x3 x y z u := by unfold T1_pos_p_x3; positivity
+  have h4 : 0 < T1_pos_p_x4 x y z u := by unfold T1_pos_p_x4; positivity
+  have h5 : 0 < T1_pos_p_x5 x y z u := by unfold T1_pos_p_x5; positivity
+  have h6 : 0 < T1_pos_p_x6 x y z u := by unfold T1_pos_p_x6; positivity
+  have h7 : 0 < T1_pos_p_x7 x y z u := by unfold T1_pos_p_x7; positivity
+  have h8 : 0 < T1_pos_p_x8 x y z u := by unfold T1_pos_p_x8; positivity
+  have h9 : 0 < T1_pos_p_x9 x y z u := by unfold T1_pos_p_x9; positivity
+  have h10 : 0 < T1_pos_p_x10 x y z u := by unfold T1_pos_p_x10; positivity
+  have hsum : 0 < T1_pos_p_x0 x y z u + T1_pos_p_x1 x y z u + T1_pos_p_x2 x y z u + T1_pos_p_x3 x y z u + T1_pos_p_x4 x y z u + T1_pos_p_x5 x y z u + T1_pos_p_x6 x y z u + T1_pos_p_x7 x y z u + T1_pos_p_x8 x y z u + T1_pos_p_x9 x y z u + T1_pos_p_x10 x y z u := by linarith
+  refine lt_of_lt_of_eq hsum ?_
+  unfold T1_pos_p_x0 T1_pos_p_x1 T1_pos_p_x2 T1_pos_p_x3 T1_pos_p_x4 T1_pos_p_x5 T1_pos_p_x6 T1_pos_p_x7 T1_pos_p_x8 T1_pos_p_x9 T1_pos_p_x10 q1Poly q2Poly
+  ring
+
+private def T2_pos_p_x0 (_x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    4 * y ^ 2 * z ^ 2 * u ^ 6 + 28 * y ^ 2 * z ^ 3 * u ^ 5 + 80 * y ^ 2 * z ^ 4 * u ^ 4 + 128 * y ^ 2 * z ^ 5 * u ^ 3
+    + 128 * y ^ 2 * z ^ 6 * u ^ 2 + 64 * y ^ 2 * z ^ 7 * u + 4 * y ^ 3 * z * u ^ 6 + 56 * y ^ 3 * z ^ 2 * u ^ 5
+    + 236 * y ^ 3 * z ^ 3 * u ^ 4 + 480 * y ^ 3 * z ^ 4 * u ^ 3 + 560 * y ^ 3 * z ^ 5 * u ^ 2 + 320 * y ^ 3 * z ^ 6 * u
+    + y ^ 4 * u ^ 6 + 35 * y ^ 4 * z * u ^ 5 + 252 * y ^ 4 * z ^ 2 * u ^ 4 + 708 * y ^ 4 * z ^ 3 * u ^ 3
+    + 1008 * y ^ 4 * z ^ 4 * u ^ 2 + 672 * y ^ 4 * z ^ 5 * u + 7 * y ^ 5 * u ^ 5 + 115 * y ^ 5 * z * u ^ 4
+    + 512 * y ^ 5 * z ^ 2 * u ^ 3 + 956 * y ^ 5 * z ^ 3 * u ^ 2 + 768 * y ^ 5 * z ^ 4 * u + 19 * y ^ 6 * u ^ 4
+    + 181 * y ^ 6 * z * u ^ 3 + 504 * y ^ 6 * z ^ 2 * u ^ 2 + 516 * y ^ 6 * z ^ 3 * u + 25 * y ^ 7 * u ^ 3
+    + 140 * y ^ 7 * z * u ^ 2 + 204 * y ^ 7 * z ^ 2 * u + 16 * y ^ 8 * u ^ 2 + 44 * y ^ 8 * z * u
+    + 4 * y ^ 9 * u
+
+private def T2_pos_p_x1 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    8 * x * y * z ^ 2 * u ^ 6 + 48 * x * y * z ^ 3 * u ^ 5 + 136 * x * y * z ^ 4 * u ^ 4 + 256 * x * y * z ^ 5 * u ^ 3
+    + 320 * x * y * z ^ 6 * u ^ 2 + 256 * x * y * z ^ 7 * u + 12 * x * y ^ 2 * z * u ^ 6 + 152 * x * y ^ 2 * z ^ 2 * u ^ 5
+    + 628 * x * y ^ 2 * z ^ 3 * u ^ 4 + 1388 * x * y ^ 2 * z ^ 4 * u ^ 3 + 1888 * x * y ^ 2 * z ^ 5 * u ^ 2 + 1552 * x * y ^ 2 * z ^ 6 * u
+    + 128 * x * y ^ 2 * z ^ 7 + 4 * x * y ^ 3 * u ^ 6 + 130 * x * y ^ 3 * z * u ^ 5 + 918 * x * y ^ 3 * z ^ 2 * u ^ 4
+    + 2716 * x * y ^ 3 * z ^ 3 * u ^ 3 + 4344 * x * y ^ 3 * z ^ 4 * u ^ 2 + 3888 * x * y ^ 3 * z ^ 5 * u + 608 * x * y ^ 3 * z ^ 6
+    + 33 * x * y ^ 4 * u ^ 5 + 533 * x * y ^ 4 * z * u ^ 4 + 2467 * x * y ^ 4 * z ^ 2 * u ^ 3 + 5080 * x * y ^ 4 * z ^ 3 * u ^ 2
+    + 5244 * x * y ^ 4 * z ^ 4 * u + 1208 * x * y ^ 4 * z ^ 5 + 107 * x * y ^ 5 * u ^ 4 + 1054 * x * y ^ 5 * z * u ^ 3
+    + 3214 * x * y ^ 5 * z ^ 2 * u ^ 2 + 4128 * x * y ^ 5 * z ^ 3 * u + 1300 * x * y ^ 5 * z ^ 4 + 171 * x * y ^ 6 * u ^ 3
+    + 1048 * x * y ^ 6 * z * u ^ 2 + 1902 * x * y ^ 6 * z ^ 2 * u + 818 * x * y ^ 6 * z ^ 3 + 138 * x * y ^ 7 * u ^ 2
+    + 476 * x * y ^ 7 * z * u + 301 * x * y ^ 7 * z ^ 2 + 50 * x * y ^ 8 * u + 60 * x * y ^ 8 * z
+    + 5 * x * y ^ 9
+
+private def T2_pos_p_x2 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    8 * x ^ 2 * z ^ 2 * u ^ 6 + 48 * x ^ 2 * z ^ 3 * u ^ 5 + 136 * x ^ 2 * z ^ 4 * u ^ 4 + 256 * x ^ 2 * z ^ 5 * u ^ 3
+    + 320 * x ^ 2 * z ^ 6 * u ^ 2 + 256 * x ^ 2 * z ^ 7 * u + 16 * x ^ 2 * y * z * u ^ 6 + 192 * x ^ 2 * y * z ^ 2 * u ^ 5
+    + 780 * x ^ 2 * y * z ^ 3 * u ^ 4 + 1796 * x ^ 2 * y * z ^ 4 * u ^ 3 + 2624 * x ^ 2 * y * z ^ 5 * u ^ 2 + 2352 * x ^ 2 * y * z ^ 6 * u
+    + 352 * x ^ 2 * y * z ^ 7 + 7 * x ^ 2 * y ^ 2 * u ^ 6 + 215 * x ^ 2 * y ^ 2 * z * u ^ 5 + 1486 * x ^ 2 * y ^ 2 * z ^ 2 * u ^ 4
+    + 4544 * x ^ 2 * y ^ 2 * z ^ 3 * u ^ 3 + 7848 * x ^ 2 * y ^ 2 * z ^ 4 * u ^ 2 + 7856 * x ^ 2 * y ^ 2 * z ^ 5 * u + 2080 * x ^ 2 * y ^ 2 * z ^ 6
+    + 69 * x ^ 2 * y ^ 3 * u ^ 5 + 1092 * x ^ 2 * y ^ 3 * z * u ^ 4 + 5183 * x ^ 2 * y ^ 3 * z ^ 2 * u ^ 3 + 11456 * x ^ 2 * y ^ 3 * z ^ 3 * u ^ 2
+    + 13304 * x ^ 2 * y ^ 3 * z ^ 4 * u + 4948 * x ^ 2 * y ^ 3 * z ^ 5 + 268 * x ^ 2 * y ^ 4 * u ^ 4 + 2697 * x ^ 2 * y ^ 4 * z * u ^ 3
+    + 8786 * x ^ 2 * y ^ 4 * z ^ 2 * u ^ 2 + 12712 * x ^ 2 * y ^ 4 * z ^ 3 * u + 6226 * x ^ 2 * y ^ 4 * z ^ 4 + 519 * x ^ 2 * y ^ 5 * u ^ 3
+    + 3393 * x ^ 2 * y ^ 5 * z * u ^ 2 + 6957 * x ^ 2 * y ^ 5 * z ^ 2 * u + 4514 * x ^ 2 * y ^ 5 * z ^ 3 + 519 * x ^ 2 * y ^ 6 * u ^ 2
+    + 2036 * x ^ 2 * y ^ 6 * z * u + 1898 * x ^ 2 * y ^ 6 * z ^ 2 + 247 * x ^ 2 * y ^ 7 * u + 431 * x ^ 2 * y ^ 7 * z
+    + 41 * x ^ 2 * y ^ 8
+
+private def T2_pos_p_x3 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    8 * x ^ 3 * z * u ^ 6 + 96 * x ^ 3 * z ^ 2 * u ^ 5 + 384 * x ^ 3 * z ^ 3 * u ^ 4 + 856 * x ^ 3 * z ^ 4 * u ^ 3
+    + 1216 * x ^ 3 * z ^ 5 * u ^ 2 + 1056 * x ^ 3 * z ^ 6 * u + 224 * x ^ 3 * z ^ 7 + 6 * x ^ 3 * y * u ^ 6
+    + 180 * x ^ 3 * y * z * u ^ 5 + 1222 * x ^ 3 * y * z ^ 2 * u ^ 4 + 3716 * x ^ 3 * y * z ^ 3 * u ^ 3 + 6480 * x ^ 3 * y * z ^ 4 * u ^ 2
+    + 6544 * x ^ 3 * y * z ^ 5 * u + 2192 * x ^ 3 * y * z ^ 6 + 79 * x ^ 3 * y ^ 2 * u ^ 5 + 1227 * x ^ 3 * y ^ 2 * z * u ^ 4
+    + 5839 * x ^ 3 * y ^ 2 * z ^ 2 * u ^ 3 + 13248 * x ^ 3 * y ^ 2 * z ^ 3 * u ^ 2 + 15924 * x ^ 3 * y ^ 2 * z ^ 4 * u + 7168 * x ^ 3 * y ^ 2 * z ^ 5
+    + 382 * x ^ 3 * y ^ 3 * u ^ 4 + 3866 * x ^ 3 * y ^ 3 * z * u ^ 3 + 13018 * x ^ 3 * y ^ 3 * z ^ 2 * u ^ 2 + 19812 * x ^ 3 * y ^ 3 * z ^ 3 * u
+    + 11440 * x ^ 3 * y ^ 3 * z ^ 4 + 906 * x ^ 3 * y ^ 4 * u ^ 3 + 6146 * x ^ 3 * y ^ 4 * z * u ^ 2 + 13408 * x ^ 3 * y ^ 4 * z ^ 2 * u
+    + 10090 * x ^ 3 * y ^ 4 * z ^ 3 + 1115 * x ^ 3 * y ^ 5 * u ^ 2 + 4700 * x ^ 3 * y ^ 5 * z * u + 5043 * x ^ 3 * y ^ 5 * z ^ 2
+    + 668 * x ^ 3 * y ^ 6 * u + 1344 * x ^ 3 * y ^ 6 * z + 149 * x ^ 3 * y ^ 7
+
+private def T2_pos_p_x4 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    2 * x ^ 4 * u ^ 6 + 60 * x ^ 4 * z * u ^ 5 + 402 * x ^ 4 * z ^ 2 * u ^ 4 + 1184 * x ^ 4 * z ^ 3 * u ^ 3
+    + 1984 * x ^ 4 * z ^ 4 * u ^ 2 + 1920 * x ^ 4 * z ^ 5 * u + 720 * x ^ 4 * z ^ 6 + 48 * x ^ 4 * y * u ^ 5
+    + 735 * x ^ 4 * y * z * u ^ 4 + 3441 * x ^ 4 * y * z ^ 2 * u ^ 3 + 7700 * x ^ 4 * y * z ^ 3 * u ^ 2 + 9112 * x ^ 4 * y * z ^ 4 * u
+    + 4404 * x ^ 4 * y * z ^ 5 + 323 * x ^ 4 * y ^ 2 * u ^ 4 + 3242 * x ^ 4 * y ^ 2 * z * u ^ 3 + 10938 * x ^ 4 * y ^ 2 * z ^ 2 * u ^ 2
+    + 16740 * x ^ 4 * y ^ 2 * z ^ 3 * u + 10182 * x ^ 4 * y ^ 2 * z ^ 4 + 979 * x ^ 4 * y ^ 3 * u ^ 3 + 6718 * x ^ 4 * y ^ 3 * z * u ^ 2
+    + 14976 * x ^ 4 * y ^ 3 * z ^ 2 * u + 11796 * x ^ 4 * y ^ 3 * z ^ 3 + 1500 * x ^ 4 * y ^ 4 * u ^ 2 + 6542 * x ^ 4 * y ^ 4 * z * u
+    + 7371 * x ^ 4 * y ^ 4 * z ^ 2 + 1117 * x ^ 4 * y ^ 5 * u + 2386 * x ^ 4 * y ^ 5 * z + 315 * x ^ 4 * y ^ 6
+
+private def T2_pos_p_x5 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    12 * x ^ 5 * u ^ 5 + 182 * x ^ 5 * z * u ^ 4 + 830 * x ^ 5 * z ^ 2 * u ^ 3 + 1784 * x ^ 5 * z ^ 3 * u ^ 2
+    + 2016 * x ^ 5 * z ^ 4 * u + 976 * x ^ 5 * z ^ 5 + 151 * x ^ 5 * y * u ^ 4 + 1490 * x ^ 5 * y * z * u ^ 3
+    + 4920 * x ^ 5 * y * z ^ 2 * u ^ 2 + 7348 * x ^ 5 * y * z ^ 3 * u + 4428 * x ^ 5 * y * z ^ 4 + 651 * x ^ 5 * y ^ 2 * u ^ 3
+    + 4428 * x ^ 5 * y ^ 2 * z * u ^ 2 + 9804 * x ^ 5 * y ^ 2 * z ^ 2 * u + 7670 * x ^ 5 * y ^ 2 * z ^ 3 + 1296 * x ^ 5 * y ^ 3 * u ^ 2
+    + 5692 * x ^ 5 * y ^ 3 * z * u + 6442 * x ^ 5 * y ^ 3 * z ^ 2 + 1214 * x ^ 5 * y ^ 4 * u + 2646 * x ^ 5 * y ^ 4 * z
+    + 427 * x ^ 5 * y ^ 5
+
+private def T2_pos_p_x6 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    30 * x ^ 6 * u ^ 4 + 290 * x ^ 6 * z * u ^ 3 + 924 * x ^ 6 * z ^ 2 * u ^ 2 + 1320 * x ^ 6 * z ^ 3 * u
+    + 760 * x ^ 6 * z ^ 4 + 245 * x ^ 6 * y * u ^ 3 + 1629 * x ^ 6 * y * z * u ^ 2 + 3511 * x ^ 6 * y * z ^ 2 * u
+    + 2652 * x ^ 6 * y * z ^ 3 + 703 * x ^ 6 * y ^ 2 * u ^ 2 + 3048 * x ^ 6 * y ^ 2 * z * u + 3385 * x ^ 6 * y ^ 2 * z ^ 2
+    + 865 * x ^ 6 * y ^ 3 * u + 1881 * x ^ 6 * y ^ 3 * z + 385 * x ^ 6 * y ^ 4
+
+private def T2_pos_p_x7 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    40 * x ^ 7 * u ^ 3 + 258 * x ^ 7 * z * u ^ 2 + 534 * x ^ 7 * z ^ 2 * u + 384 * x ^ 7 * z ^ 3
+    + 219 * x ^ 7 * y * u ^ 2 + 924 * x ^ 7 * y * z * u + 994 * x ^ 7 * y * z ^ 2 + 392 * x ^ 7 * y ^ 2 * u
+    + 838 * x ^ 7 * y ^ 2 * z + 231 * x ^ 7 * y ^ 3
+
+private def T2_pos_p_x8 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    30 * x ^ 8 * u ^ 2 + 122 * x ^ 8 * z * u + 126 * x ^ 8 * z ^ 2 + 103 * x ^ 8 * y * u
+    + 214 * x ^ 8 * y * z + 89 * x ^ 8 * y ^ 2
+
+private def T2_pos_p_x9 (x : ℝ) (y : ℝ) (z : ℝ) (u : ℝ) : ℝ :=
+    12 * x ^ 9 * u + 24 * x ^ 9 * z + 20 * x ^ 9 * y
+
+private def T2_pos_p_x10 (x : ℝ) (_y : ℝ) (_z : ℝ) (_u : ℝ) : ℝ :=
+    2 * x ^ 10
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 40000 in
+/-- Exact simplex positivity of `T2` (234 positive monomials, 0 negative). -/
+lemma T2_pos {x y z u : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (hu : 0 < u) :
+    0 < (((z + y) ^ 2 + z ^ 2 - (z + y + x) * (z + y) - (z + y + x) * z)
+            * (x + y + z + u + (z + y + x)) ^ 2 * (x + y + z + u - (z + y + x))
+          + (z + y + x) * ((z + y + x) - z) * (x + y + z + u + (z + y)) ^ 2 * (x + y + z + u - (z + y))
+          + (z + y + x) * ((z + y + x) - (z + y)) * (x + y + z + u + z) ^ 2 * (x + y + z + u - z))
+        * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z))
+        * ((z + y + x) + z) ^ 2
+        - (z + y + x) * z * (x + y) * x * q3Poly x y z u * q2Poly x y z u := by
+  have h0 : 0 < T2_pos_p_x0 x y z u := by unfold T2_pos_p_x0; positivity
+  have h1 : 0 < T2_pos_p_x1 x y z u := by unfold T2_pos_p_x1; positivity
+  have h2 : 0 < T2_pos_p_x2 x y z u := by unfold T2_pos_p_x2; positivity
+  have h3 : 0 < T2_pos_p_x3 x y z u := by unfold T2_pos_p_x3; positivity
+  have h4 : 0 < T2_pos_p_x4 x y z u := by unfold T2_pos_p_x4; positivity
+  have h5 : 0 < T2_pos_p_x5 x y z u := by unfold T2_pos_p_x5; positivity
+  have h6 : 0 < T2_pos_p_x6 x y z u := by unfold T2_pos_p_x6; positivity
+  have h7 : 0 < T2_pos_p_x7 x y z u := by unfold T2_pos_p_x7; positivity
+  have h8 : 0 < T2_pos_p_x8 x y z u := by unfold T2_pos_p_x8; positivity
+  have h9 : 0 < T2_pos_p_x9 x y z u := by unfold T2_pos_p_x9; positivity
+  have h10 : 0 < T2_pos_p_x10 x y z u := by unfold T2_pos_p_x10; positivity
+  have hsum : 0 < T2_pos_p_x0 x y z u + T2_pos_p_x1 x y z u + T2_pos_p_x2 x y z u + T2_pos_p_x3 x y z u + T2_pos_p_x4 x y z u + T2_pos_p_x5 x y z u + T2_pos_p_x6 x y z u + T2_pos_p_x7 x y z u + T2_pos_p_x8 x y z u + T2_pos_p_x9 x y z u + T2_pos_p_x10 x y z u := by linarith
+  refine lt_of_lt_of_eq hsum ?_
+  unfold T2_pos_p_x0 T2_pos_p_x1 T2_pos_p_x2 T2_pos_p_x3 T2_pos_p_x4 T2_pos_p_x5 T2_pos_p_x6 T2_pos_p_x7 T2_pos_p_x8 T2_pos_p_x9 T2_pos_p_x10 q3Poly q2Poly
+  ring
+
+/-- If `c₁ < 0`, then `-N_{c₁} ≤ x*(x+y)*q₁`. -/
+lemma neg_num_c1_le_q1 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    -(2 * (l1 ^ 2 - l2 * l3) * pWt l1
+      + (l3 ^ 2 - l1 ^ 2) * pWt l2
+      + (l2 ^ 2 - l1 ^ 2) * pWt l3)
+    ≤ (l1 - l2) * (l1 - l3) * q1Poly (l1 - l2) (l2 - l3) l3 (1 / 2 - l1) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hl13 : l1 - l3 = x + y := by simp only [x, y]; ring
+  rw [hl13, pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 ≤ nc1Pos x y z u := by unfold nc1Pos; positivity
+  have hid :
+      (2 * ((z + y + x) ^ 2 - (z + y) * z) * (x + y + z + u + (z + y + x)) ^ 2 * (x + y + z + u - (z + y + x))
+        + (z ^ 2 - (z + y + x) ^ 2) * (x + y + z + u + (z + y)) ^ 2 * (x + y + z + u - (z + y))
+        + ((z + y) ^ 2 - (z + y + x) ^ 2) * (x + y + z + u + z) ^ 2 * (x + y + z + u - z))
+      = nc1Pos x y z u - x * (x + y) * q1Poly x y z u := by
+    unfold nc1Pos q1Poly; ring
+  linarith
+
+/-- If `t₂ < 0`, then `-N_{t₂} ≤ x*y*q₂`. -/
+lemma neg_num_t2_le_q2 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    -((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+      + l2 * (l2 - l3) * pWt l1
+      + l2 * (l2 - l1) * pWt l3)
+    ≤ (l1 - l2) * (l2 - l3) * q2Poly (l1 - l2) (l2 - l3) l3 (1 / 2 - l1) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 ≤ nt2Pos x y z u := by unfold nt2Pos; positivity
+  have hid :
+      (((z + y + x) ^ 2 + z ^ 2 - (z + y) * (z + y + x) - (z + y) * z) * (x + y + z + u + (z + y)) ^ 2 * (x + y + z + u - (z + y))
+        + (z + y) * (z + y - z) * (x + y + z + u + (z + y + x)) ^ 2 * (x + y + z + u - (z + y + x))
+        + (z + y) * (z + y - (z + y + x)) * (x + y + z + u + z) ^ 2 * (x + y + z + u - z))
+      = nt2Pos x y z u - x * y * q2Poly x y z u := by
+    unfold nt2Pos q2Poly; ring
+  linarith
+
+/-- If `c₃ < 0`, then `-N_{c₃} ≤ y*(x+y)*q₃`. -/
+lemma neg_num_c3_le_q3 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    -(2 * (l3 ^ 2 - l1 * l2) * pWt l3
+      + (l2 ^ 2 - l3 ^ 2) * pWt l1
+      + (l1 ^ 2 - l3 ^ 2) * pWt l2)
+    ≤ (l2 - l3) * (l1 - l3) * q3Poly (l1 - l2) (l2 - l3) l3 (1 / 2 - l1) := by
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hl13 : l1 - l3 = x + y := by simp only [x, y]; ring
+  rw [hl13, pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have hpos : 0 ≤ nc3Pos x y z u + diff3Poly x y z u := by
+    unfold nc3Pos diff3Poly; positivity
+  have hid :
+      (2 * (z ^ 2 - (z + y + x) * (z + y)) * (x + y + z + u + z) ^ 2 * (x + y + z + u - z)
+        + ((z + y) ^ 2 - z ^ 2) * (x + y + z + u + (z + y + x)) ^ 2 * (x + y + z + u - (z + y + x))
+        + ((z + y + x) ^ 2 - z ^ 2) * (x + y + z + u + (z + y)) ^ 2 * (x + y + z + u - (z + y)))
+      = nc3Pos x y z u + diff3Poly x y z u - y * (x + y) * q3Poly x y z u := by
+    unfold nc3Pos diff3Poly q3Poly; ring
+  linarith
+
+/-- `P1` unconditionally closed: when `c₁ < 0`, `c₁² < 4 B₁₂ B₁₃`. -/
+theorem P1_of_c1_neg {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hc1 : cCoeff l1 l2 l3 < 0) :
+    cCoeff l1 l2 l3 ^ 2 < 4 * Bcoeff l1 l2 * Bcoeff l1 l3 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hnum_neg :
+      2 * (l1 ^ 2 - l2 * l3) * pWt l1
+        + (l3 ^ 2 - l1 ^ 2) * pWt l2
+        + (l2 ^ 2 - l1 ^ 2) * pWt l3 < 0 := by
+    unfold cCoeff at hc1
+    have hden : 0 < (l1 + l2) ^ 2 * (l1 + l3) ^ 2 := by positivity
+    rw [div_lt_iff₀ hden] at hc1
+    linarith
+  have hub := neg_num_c1_le_q1 h3 h23 h12 h1
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hsq_num :
+      (2 * (l1 ^ 2 - l2 * z) * pWt l1
+        + (z ^ 2 - l1 ^ 2) * pWt l2
+        + (l2 ^ 2 - l1 ^ 2) * pWt z) ^ 2
+      ≤ (x * (x + y) * q1Poly x y z u) ^ 2 := by
+    have heq : l1 - z = x + y := by simp only [x, y]; ring
+    rw [heq] at hub
+    have hneg_pos : 0 < -(2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) := by
+      linarith
+    nlinarith only [hub, hneg_pos]
+  have hQ := Q1_B_pos hx hy hz hu
+  have hB12 : Bcoeff l1 l2 = x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [x]; norm_num
+  have hB13 : Bcoeff l1 z = (x + y) ^ 2 * ((x + y + z + u) ^ 3 + l1 * z * ((x + y + z + u) + l1 + z)) / (l1 * z * (l1 + z) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; have : l1 - z = x + y := by simp only [x, y]; ring
+    rw [this]; norm_num
+  rw [hB12, hB13]; unfold cCoeff
+  have hden : 0 < l1 ^ 2 * l2 * z * (l1 + l2) ^ 4 * (l1 + z) ^ 4 := by positivity
+  rw [show (2 * (2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) / ((l1 + l2) ^ 2 * (l1 + z) ^ 2)) ^ 2
+        = 4 * (2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) ^ 2
+          * (l1 ^ 2 * l2 * z) / (l1 ^ 2 * l2 * z * (l1 + l2) ^ 4 * (l1 + z) ^ 4) by field_simp; ring]
+  rw [show 4 * (x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2))
+            * ((x + y) ^ 2 * ((x + y + z + u) ^ 3 + l1 * z * ((x + y + z + u) + l1 + z)) / (l1 * z * (l1 + z) ^ 2))
+        = 4 * x ^ 2 * (x + y) ^ 2
+          * (((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2))
+            * ((x + y + z + u) ^ 3 + l1 * z * ((x + y + z + u) + l1 + z))
+            * (l1 + l2) ^ 2 * (l1 + z) ^ 2)
+          / (l1 ^ 2 * l2 * z * (l1 + l2) ^ 4 * (l1 + z) ^ 4) by field_simp]
+  apply div_lt_div_of_pos_right _ hden
+  rw [hl1, hl2] at hsq_num ⊢
+  have hQ' := mul_lt_mul_of_pos_left hQ (by positivity : 0 < 4 * x ^ 2 * (x + y) ^ 2)
+  have hs' := mul_le_mul_of_nonneg_right hsq_num (by positivity : 0 ≤ 4 * ((z + y + x) ^ 2 * (z + y) * z))
+  linarith
+
+/-- `P2` unconditionally closed: when `t₂ < 0`, `t₂² < 4 B₁₂ B₂₃`. -/
+theorem P2_of_t2_neg {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (ht2 : tCoeff l2 l1 l3 < 0) :
+    tCoeff l2 l1 l3 ^ 2 < 4 * Bcoeff l1 l2 * Bcoeff l2 l3 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  have hnum_neg :
+      (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+        + l2 * (l2 - l3) * pWt l1
+        + l2 * (l2 - l1) * pWt l3 < 0 := by
+    unfold tCoeff at ht2
+    have hden : 0 < l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)) := by positivity
+    rw [div_lt_iff₀ hden] at ht2
+    linarith
+  have hub := neg_num_t2_le_q2 h3 h23 h12 h1
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hsq_num :
+      ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2
+        + l2 * (l2 - z) * pWt l1
+        + l2 * (l2 - l1) * pWt z) ^ 2
+      ≤ (x * y * q2Poly x y z u) ^ 2 := by
+    have hneg_pos : 0 < -((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z) := by
+      linarith
+    nlinarith only [hub, hneg_pos]
+  have hQ := Q2_pos hx hy hz hu
+  have hB12 : Bcoeff l1 l2 = x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [x]; norm_num
+  have hB23 : Bcoeff l2 z = y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [y, z]; norm_num
+  rw [hB12, hB23]; unfold tCoeff
+  have hden : 0 < l1 * l2 ^ 2 * z * (l1 + l2) ^ 2 * (l1 + z) ^ 2 * (l2 + z) ^ 2 := by positivity
+  rw [show (2 * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+            / (l2 * ((l2 + l1) * (l2 + z) * (l1 + z)))) ^ 2
+        = 4 * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z) ^ 2
+          * (l1 * z) / (l1 * l2 ^ 2 * z * (l1 + l2) ^ 2 * (l1 + z) ^ 2 * (l2 + z) ^ 2) by field_simp; ring]
+  rw [show 4 * (x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2))
+            * (y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2))
+        = 4 * x ^ 2 * y ^ 2
+          * (((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2))
+            * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z))
+            * (l1 + z) ^ 2)
+          / (l1 * l2 ^ 2 * z * (l1 + l2) ^ 2 * (l1 + z) ^ 2 * (l2 + z) ^ 2) by field_simp]
+  apply div_lt_div_of_pos_right _ hden
+  rw [hl1, hl2] at hsq_num ⊢
+  have hQ' := mul_lt_mul_of_pos_left hQ (by positivity : 0 < 4 * x ^ 2 * y ^ 2)
+  have hs' := mul_le_mul_of_nonneg_right hsq_num (by positivity : 0 ≤ 4 * ((z + y + x) * z))
+  linarith
+
+/-- `P3` unconditionally closed: when `c₃ < 0`, `c₃² < 4 B₁₃ B₂₃`. -/
+theorem P3_of_c3_neg {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hc3 : cCoeff l3 l1 l2 < 0) :
+    cCoeff l3 l1 l2 ^ 2 < 4 * Bcoeff l1 l3 * Bcoeff l2 l3 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  have hnum_neg :
+      2 * (l3 ^ 2 - l1 * l2) * pWt l3
+        + (l2 ^ 2 - l3 ^ 2) * pWt l1
+        + (l1 ^ 2 - l3 ^ 2) * pWt l2 < 0 := by
+    unfold cCoeff at hc3
+    have hden : 0 < (l3 + l1) ^ 2 * (l3 + l2) ^ 2 := by positivity
+    rw [div_lt_iff₀ hden] at hc3
+    linarith
+  have hub := neg_num_c3_le_q3 h3 h23 h12 h1
+  set x := l1 - l2
+  set y := l2 - l3
+  set z := l3
+  set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hsq_num :
+      (2 * (z ^ 2 - l1 * l2) * pWt z
+        + (l2 ^ 2 - z ^ 2) * pWt l1
+        + (l1 ^ 2 - z ^ 2) * pWt l2) ^ 2
+      ≤ (y * (x + y) * q3Poly x y z u) ^ 2 := by
+    have heq : l1 - z = x + y := by simp only [x, y]; ring
+    rw [heq] at hub
+    have hneg_pos : 0 < -(2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) := by
+      linarith
+    nlinarith only [hub, hneg_pos]
+  have hQ := Q3_B_pos hx hy hz hu
+  have hB13 : Bcoeff l1 z = (x + y) ^ 2 * ((x + y + z + u) ^ 3 + l1 * z * ((x + y + z + u) + l1 + z)) / (l1 * z * (l1 + z) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; have : l1 - z = x + y := by simp only [x, y]; ring
+    rw [this]; norm_num
+  have hB23 : Bcoeff l2 z = y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [y, z]; norm_num
+  rw [hB13, hB23]; unfold cCoeff
+  have hden : 0 < l1 * l2 * z ^ 2 * (l1 + z) ^ 4 * (l2 + z) ^ 4 := by positivity
+  rw [show (2 * (2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) / ((z + l1) ^ 2 * (z + l2) ^ 2)) ^ 2
+        = 4 * (2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) ^ 2
+          * (l1 * l2 * z ^ 2) / (l1 * l2 * z ^ 2 * (l1 + z) ^ 4 * (l2 + z) ^ 4) by field_simp; ring]
+  rw [show 4 * ((x + y) ^ 2 * ((x + y + z + u) ^ 3 + l1 * z * ((x + y + z + u) + l1 + z)) / (l1 * z * (l1 + z) ^ 2))
+            * (y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2))
+        = 4 * y ^ 2 * (x + y) ^ 2
+          * (((x + y + z + u) ^ 3 + l1 * z * ((x + y + z + u) + l1 + z))
+            * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z))
+            * (l1 + z) ^ 2 * (l2 + z) ^ 2)
+          / (l1 * l2 * z ^ 2 * (l1 + z) ^ 4 * (l2 + z) ^ 4) by field_simp]
+  apply div_lt_div_of_pos_right _ hden
+  rw [hl1, hl2] at hsq_num ⊢
+  have hQ' := mul_lt_mul_of_pos_left hQ (by positivity : 0 < 4 * y ^ 2 * (x + y) ^ 2)
+  have hs' := mul_le_mul_of_nonneg_right hsq_num (by positivity : 0 ≤ 4 * ((z + y + x) * (z + y) * z ^ 2))
+  linarith
+
+/-- **Theorem 8a — Case (1b₁) unconditionally closed**: `d₁ < 0 → d₁² ≤ 4 m₂₂ m₃₃`. -/
+theorem d1_sq_le_4m22m33 {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hr13_le : r13 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd1 : cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23) < 0) :
+    (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23)) ^ 2
+      ≤ 4 * (r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2))
+          * (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) := by
+  have ht1 := t1_pos h3 h23 h12 h1
+  have htc1 := t1_add_c1_pos h3 h23 h12 h1
+  have hB12 := Bcoeff_pos (by linarith : 0 < l1) (by linarith : 0 < l2) (by linarith)
+  have hB13 := Bcoeff_pos (by linarith : 0 < l1) h3 (by linarith)
+  have hBC12 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 (by linarith : 0 < l2) (by linarith) (by linarith)
+  have hBC13 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 h3 (by linarith) (by linarith)
+  have hc1 : cCoeff l1 l2 l3 < 0 := by
+    have hpos1 : 0 < r12 ^ 2 * r13 ^ 2 := by positivity
+    have hpos2 : 0 < tCoeff l1 l2 l3 * (r12 * r13 * r23) := by positivity
+    nlinarith only [hd1, hpos1, hpos2]
+  have hP1 := P1_of_c1_neg h3 h23 h12 h1 hc1
+  exact d1_sq_le_4m22m33_of_P1 hB12 hB13 hBC12 hBC13 ht1 htc1 hr12 hr13 hr23 hr12_le hr13_le hdet hd1
+    (by nlinarith only [hP1, hBC12, hBC13])
+
+/-- **Theorem 8b — Case (1b₂) unconditionally closed**: `d₂ < 0 → d₂² ≤ 4 m₁₁ m₃₃`. -/
+theorem d2_sq_le_4m11m33 {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hr23_le : r23 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd2 : cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23) < 0) :
+    (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23)) ^ 2
+      ≤ 4 * (r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+          * (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) := by
+  have hc2 := c2_pos h3 h23 h12 h1
+  have htc2 := t2_add_c2_pos h3 h23 h12 h1
+  have hB12 := Bcoeff_pos (by linarith : 0 < l1) (by linarith : 0 < l2) (by linarith)
+  have hB23 := Bcoeff_pos (by linarith : 0 < l2) h3 (by linarith)
+  have hBC12 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 (by linarith : 0 < l2) (by linarith) (by linarith)
+  have hBC23 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l2) (by linarith) h3 (by linarith) (by linarith)
+  have ht2 : tCoeff l2 l1 l3 < 0 := by
+    have hpos1 : 0 < r12 * r13 * r23 := by positivity
+    have hpos2 : 0 < cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 := by positivity
+    nlinarith only [hd2, hpos1, hpos2]
+  have hP2 := (P2_of_t2_neg h3 h23 h12 h1 ht2).le
+  exact d2_sq_le_4m11m33_of_P2 hB12 hB23 hBC12 hBC23 htc2 hr12 hr23 hr12_le hr23_le hdet ht2 hd2 hP2
+
+/-- **Theorem 8c — Case (1b₃) unconditionally closed**: `d₃ < 0 → d₃² ≤ 4 m₁₁ m₂₂`. -/
+theorem d3_sq_le_4m11m22 {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr13_le : r13 ≤ 1) (hr23_le : r23 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd3 : cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23) < 0) :
+    (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23)) ^ 2
+      ≤ 4 * (r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+          * (r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2)) := by
+  have ht3 := t3_pos h3 h23 h12 h1
+  have htc3 := t3_add_c3_pos h3 h23 h12 h1
+  have hB13 := Bcoeff_pos (by linarith : 0 < l1) h3 (by linarith)
+  have hB23 := Bcoeff_pos (by linarith : 0 < l2) h3 (by linarith)
+  have hBC13 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 h3 (by linarith) (by linarith)
+  have hBC23 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l2) (by linarith) h3 (by linarith) (by linarith)
+  have hc3 : cCoeff l3 l1 l2 < 0 := by
+    have hpos1 : 0 < r13 ^ 2 * r23 ^ 2 := by positivity
+    have hpos2 : 0 < tCoeff l3 l1 l2 * (r12 * r13 * r23) := by positivity
+    nlinarith only [hd3, hpos1, hpos2]
+  have hP3 := P3_of_c3_neg h3 h23 h12 h1 hc3
+  have hdet_swap : 0 ≤ detCorr r13 r23 r12 := by unfold detCorr at hdet ⊢; linarith
+  have hd3_swap : cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r13 * r23 * r12) < 0 := by
+    linarith
+  have hres := d1_sq_le_4m22m33_of_P1 hB13 hB23 hBC13 hBC23 ht3 htc3 hr13 hr23 hr12 hr13_le hr23_le hdet_swap hd3_swap
+    (by nlinarith only [hP3, hBC13, hBC23])
+  linarith
+
+/-! ## Theorem 9: Exact Algebraic Reduction & Partial Closure of Case (1c) -/
+
+/-- Exact correlation determinant identity for Schur minor `(1, 1, 0)`. -/
+lemma schur_110_det_identity (r12 r13 r23 : ℝ) :
+    (r12 - r13 * r23) * (1 - r12 ^ 2) - (r12 * r13 - r23) * (r13 - r12 * r23)
+      = r12 * detCorr r12 r13 r23 := by
+  unfold detCorr; ring
+
+/-- Exact correlation determinant identity for Schur minor `(0, 1, 1)`. -/
+lemma schur_011_det_identity (r12 r13 r23 : ℝ) :
+    (r23 - r12 * r13) * (1 - r23 ^ 2) - (r13 - r12 * r23) * (r13 * r23 - r12)
+      = r23 * detCorr r12 r13 r23 := by
+  unfold detCorr; ring
+
+/-- Exact `λ`-only inequality `c₁ t₂ < 2 t₃ B₁₂` (when `c₁ < 0` and `t₂ < 0`). -/
+theorem c1_t2_lt_2_t3_B12 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hc1 : cCoeff l1 l2 l3 < 0) (ht2 : tCoeff l2 l1 l3 < 0) :
+    cCoeff l1 l2 l3 * tCoeff l2 l1 l3 < 2 * tCoeff l3 l1 l2 * Bcoeff l1 l2 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  have hnum1_neg : 2 * (l1 ^ 2 - l2 * l3) * pWt l1 + (l3 ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt l3 < 0 := by
+    unfold cCoeff at hc1; have hden : 0 < (l1 + l2) ^ 2 * (l1 + l3) ^ 2 := by positivity
+    rw [div_lt_iff₀ hden] at hc1; linarith
+  have hnum2_neg : (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2 + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3 < 0 := by
+    unfold tCoeff at ht2; have hden : 0 < l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)) := by positivity
+    rw [div_lt_iff₀ hden] at ht2; linarith
+  have hub1 := neg_num_c1_le_q1 h3 h23 h12 h1
+  have hub2 := neg_num_t2_le_q2 h3 h23 h12 h1
+  set x := l1 - l2; set y := l2 - l3; set z := l3; set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hl13 : l1 - z = x + y := by simp only [x, y]; ring
+  rw [hl13] at hub1
+  have hprod :
+      (2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z)
+      * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+      ≤ x ^ 2 * ((x + y) * y * q1Poly x y z u * q2Poly x y z u) := by
+    have h1_pos : 0 < -(2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) := by linarith
+    have h2_pos : 0 < -((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z) := by linarith
+    nlinarith only [hub1, hub2, h1_pos, h2_pos]
+  have hT1 := T1_pos hx hy hz hu
+  have hB12 : Bcoeff l1 l2 = x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [x]; norm_num
+  rw [hB12]; unfold cCoeff tCoeff
+  have hden : 0 < l1 * l2 * z * (l1 + l2) ^ 3 * (l1 + z) ^ 3 * (l2 + z) := by positivity
+  rw [show (2 * (2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) / ((l1 + l2) ^ 2 * (l1 + z) ^ 2))
+            * (2 * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+              / (l2 * ((l2 + l1) * (l2 + z) * (l1 + z))))
+        = 4 * ((2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z)
+            * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z))
+          * (l1 * z) / (l1 * l2 * z * (l1 + l2) ^ 3 * (l1 + z) ^ 3 * (l2 + z)) by field_simp; ring]
+  rw [show 2 * (2 * ((l1 ^ 2 + l2 ^ 2 - z * l1 - z * l2) * pWt z + z * (z - l2) * pWt l1 + z * (z - l1) * pWt l2)
+              / (z * ((z + l1) * (z + l2) * (l1 + l2))))
+            * (x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2))
+        = 4 * x ^ 2
+          * (((l1 ^ 2 + l2 ^ 2 - z * l1 - z * l2) * pWt z + z * (z - l2) * pWt l1 + z * (z - l1) * pWt l2)
+            * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2))
+            * (l1 + z) ^ 2)
+          / (l1 * l2 * z * (l1 + l2) ^ 3 * (l1 + z) ^ 3 * (l2 + z)) by field_simp; ring]
+  apply div_lt_div_of_pos_right _ hden
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2] at hprod ⊢
+  have hT1' := mul_lt_mul_of_pos_left hT1 (by positivity : 0 < 4 * x ^ 2)
+  have hprod' := mul_le_mul_of_nonneg_right hprod (by positivity : 0 ≤ 4 * (z + y + x) * z)
+  simp only [mul_assoc] at hT1' hprod' ⊢
+  linarith
+
+/-- Exact `λ`-only inequality `c₃ t₂ < 2 t₁ B₂₃` (when `c₃ < 0` and `t₂ < 0`). -/
+theorem c3_t2_lt_2_t1_B23 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hc3 : cCoeff l3 l1 l2 < 0) (ht2 : tCoeff l2 l1 l3 < 0) :
+    cCoeff l3 l1 l2 * tCoeff l2 l1 l3 < 2 * tCoeff l1 l2 l3 * Bcoeff l2 l3 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  have hnum3_neg : 2 * (l3 ^ 2 - l1 * l2) * pWt l3 + (l2 ^ 2 - l3 ^ 2) * pWt l1 + (l1 ^ 2 - l3 ^ 2) * pWt l2 < 0 := by
+    unfold cCoeff at hc3; have hden : 0 < (l3 + l1) ^ 2 * (l3 + l2) ^ 2 := by positivity
+    rw [div_lt_iff₀ hden] at hc3; linarith
+  have hnum2_neg : (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2 + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3 < 0 := by
+    unfold tCoeff at ht2; have hden : 0 < l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)) := by positivity
+    rw [div_lt_iff₀ hden] at ht2; linarith
+  have hub3 := neg_num_c3_le_q3 h3 h23 h12 h1
+  have hub2 := neg_num_t2_le_q2 h3 h23 h12 h1
+  set x := l1 - l2; set y := l2 - l3; set z := l3; set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hl13 : l1 - z = x + y := by simp only [x, y]; ring
+  rw [hl13] at hub3
+  have hprod :
+      (2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2)
+      * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+      ≤ y ^ 2 * ((x + y) * x * q3Poly x y z u * q2Poly x y z u) := by
+    have h3_pos : 0 < -(2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) := by linarith
+    have h2_pos : 0 < -((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z) := by linarith
+    nlinarith only [hub3, hub2, h3_pos, h2_pos]
+  have hT2 := T2_pos hx hy hz hu
+  have hB23 : Bcoeff l2 z = y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [y, z]; norm_num
+  rw [hB23]; unfold cCoeff tCoeff
+  have hden : 0 < l1 * l2 * z * (l1 + l2) * (l1 + z) ^ 3 * (l2 + z) ^ 3 := by positivity
+  rw [show (2 * (2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) / ((z + l1) ^ 2 * (z + l2) ^ 2))
+            * (2 * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+              / (l2 * ((l2 + l1) * (l2 + z) * (l1 + z))))
+        = 4 * ((2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2)
+            * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z))
+          * (l1 * z) / (l1 * l2 * z * (l1 + l2) * (l1 + z) ^ 3 * (l2 + z) ^ 3) by field_simp; ring]
+  rw [show 2 * (2 * ((l2 ^ 2 + z ^ 2 - l1 * l2 - l1 * z) * pWt l1 + l1 * (l1 - z) * pWt l2 + l1 * (l1 - l2) * pWt z)
+              / (l1 * ((l1 + l2) * (l1 + z) * (l2 + z))))
+            * (y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2))
+        = 4 * y ^ 2
+          * (((l2 ^ 2 + z ^ 2 - l1 * l2 - l1 * z) * pWt l1 + l1 * (l1 - z) * pWt l2 + l1 * (l1 - l2) * pWt z)
+            * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z))
+            * (l1 + z) ^ 2)
+          / (l1 * l2 * z * (l1 + l2) * (l1 + z) ^ 3 * (l2 + z) ^ 3) by field_simp; ring]
+  apply div_lt_div_of_pos_right _ hden
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2] at hprod ⊢
+  have hT2' := mul_lt_mul_of_pos_left hT2 (by positivity : 0 < 4 * y ^ 2)
+  have hprod' := mul_le_mul_of_nonneg_right hprod (by positivity : 0 ≤ 4 * (z + y + x) * z)
+  simp only [mul_assoc] at hT2' hprod' ⊢
+  linarith
+
+/-- **Theorem 9a — Schur minor `(1, 1, 0)` reduction**:
+    On `(1, 1, 0)` (`d₁ < 0, d₂ < 0, d₃ ≥ 0`), `m₁₂ m₃₃ ≥ m₁₃ m₂₃` follows directly from
+    `2 * (if c₃ < 0 then -c₃ else t₃) * B₁₂ ≥ c₁ * t₂`. The `c₃ ≥ 0` branch is
+    unconditionally closed by `c1_t2_lt_2_t3_B12`. -/
+theorem schur_110_of_lambda {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd1 : cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23) < 0)
+    (hd2 : cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23) < 0)
+    (hlam : cCoeff l3 l1 l2 < 0 →
+      cCoeff l1 l2 l3 * tCoeff l2 l1 l3 ≤ 2 * (-cCoeff l3 l1 l2) * Bcoeff l1 l2) :
+    (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+      * (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+    ≤ 2 * (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+        * (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) := by
+  have ht1 := t1_pos h3 h23 h12 h1
+  have htc1 := t1_add_c1_pos h3 h23 h12 h1
+  have hc2 := c2_pos h3 h23 h12 h1
+  have htc2 := t2_add_c2_pos h3 h23 h12 h1
+  have ht3 := t3_pos h3 h23 h12 h1
+  have htc3 := t3_add_c3_pos h3 h23 h12 h1
+  have hB12 := Bcoeff_pos (by linarith : 0 < l1) (by linarith : 0 < l2) (by linarith)
+  have hBC12 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 (by linarith : 0 < l2) (by linarith) (by linarith)
+  have hd1r : cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23 < 0 := by
+    nlinarith only [hd1, mul_pos hr12 hr13]
+  have hd2r : cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13 < 0 := by
+    nlinarith only [hd2, mul_pos hr12 hr23]
+  have hc1 : cCoeff l1 l2 l3 < 0 := by
+    nlinarith only [hd1r, ht1, hr23, mul_pos hr12 hr13]
+  have ht2 : tCoeff l2 l1 l3 < 0 := by
+    nlinarith only [hd2r, hc2, hr13, mul_pos hr12 hr23]
+  have hneg1 : -(cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23)
+      ≤ (-cCoeff l1 l2 l3) * (r12 * r13 - r23) := by
+    nlinarith only [htc1, hr23]
+  have hneg2 : -(cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13)
+      ≤ (-tCoeff l2 l1 l3) * (r13 - r12 * r23) := by
+    nlinarith only [htc2, mul_pos hr12 hr23]
+  have h1_pos : 0 < -(cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23) := by linarith
+  have h2_pos : 0 < -(cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13) := by linarith
+  have hf1 : 0 < r12 * r13 - r23 := by nlinarith only [h1_pos, hneg1, hc1]
+  have hf2 : 0 < r13 - r12 * r23 := by nlinarith only [h2_pos, hneg2, ht2]
+  have hdet_id := schur_110_det_identity r12 r13 r23
+  have hdet_nn : 0 ≤ r12 * detCorr r12 r13 r23 := mul_nonneg hr12.le hdet
+  have hr12_sub : 0 ≤ r12 - r13 * r23 := by
+    have h1r12 : 0 ≤ 1 - r12 ^ 2 := by nlinarith only [hr12, hr12_le]
+    nlinarith only [hdet_id, hdet_nn, mul_pos hf1 hf2, h1r12]
+  have h1r12 : 0 ≤ 1 - r12 ^ 2 := by nlinarith only [hr12, hr12_le]
+  have hrhs_bound :
+      (cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23)
+      * (cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13)
+      ≤ cCoeff l1 l2 l3 * tCoeff l2 l1 l3 * (r12 - r13 * r23) * (1 - r12 ^ 2) := by
+    have hct_pos : 0 < cCoeff l1 l2 l3 * tCoeff l2 l1 l3 := mul_pos_of_neg_of_neg hc1 ht2
+    have hstep1 :
+        (cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23)
+        * (cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13)
+        ≤ cCoeff l1 l2 l3 * tCoeff l2 l1 l3 * ((r12 * r13 - r23) * (r13 - r12 * r23)) := by
+      nlinarith only [hneg1, hneg2, h1_pos, h2_pos]
+    nlinarith only [hstep1, hct_pos, hdet_id, hdet_nn]
+  have hB12_lb : Bcoeff l1 l2 * (1 - r12 ^ 2) ≤ Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2 := by
+    have heq : Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2
+        = (Bcoeff l1 l2 + Ccoeff l1 l2) * r12 ^ 2 + Bcoeff l1 l2 * (1 - r12 ^ 2) := by ring
+    nlinarith only [heq, hBC12, sq_nonneg r12]
+  have hcore :
+      cCoeff l1 l2 l3 * tCoeff l2 l1 l3 * (r12 - r13 * r23) * (1 - r12 ^ 2)
+      ≤ 2 * (cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12) * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2) := by
+    by_cases hc3 : cCoeff l3 l1 l2 < 0
+    · have hcoef := hlam hc3
+      have hd3_lb : (-cCoeff l3 l1 l2) * (r12 - r13 * r23)
+          ≤ cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12 := by
+        nlinarith only [htc3, hr12]
+      have hd3_nn : 0 ≤ cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12 := by
+        nlinarith only [hd3_lb, hc3, hr12_sub]
+      have hs1 := mul_le_mul_of_nonneg_right hcoef (mul_nonneg hr12_sub h1r12)
+      have hs2 := mul_le_mul_of_nonneg_left hB12_lb (mul_nonneg (by linarith : 0 ≤ 2 * (-cCoeff l3 l1 l2)) hr12_sub)
+      have hs3 := mul_le_mul_of_nonneg_right hd3_lb (show 0 ≤ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2) by
+        nlinarith only [hB12_lb, hB12, h1r12])
+      linarith
+    · have hc3_nn : 0 ≤ cCoeff l3 l1 l2 := le_of_not_gt hc3
+      have hcoef := (c1_t2_lt_2_t3_B12 h3 h23 h12 h1 hc1 ht2).le
+      have hd3_lb : tCoeff l3 l1 l2 * (r12 - r13 * r23)
+          ≤ cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12 := by
+        nlinarith only [hc3_nn, ht3, mul_pos hr13 hr23]
+      have hs1 := mul_le_mul_of_nonneg_right hcoef (mul_nonneg hr12_sub h1r12)
+      have hs2 := mul_le_mul_of_nonneg_left hB12_lb (mul_nonneg (by linarith : 0 ≤ 2 * tCoeff l3 l1 l2) hr12_sub)
+      have hs3 := mul_le_mul_of_nonneg_right hd3_lb (show 0 ≤ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2) by
+        nlinarith only [hB12_lb, hB12, h1r12])
+      linarith
+  have hfac_nn : 0 ≤ r12 ^ 2 * r13 * r23 := by positivity
+  have hscale := mul_le_mul_of_nonneg_left (hrhs_bound.trans hcore) hfac_nn
+  linarith
+
+/-- **Theorem 9b — Schur minor `(0, 1, 1)` reduction**:
+    On `(0, 1, 1)` (`d₁ ≥ 0, d₂ < 0, d₃ < 0`), `m₁₁ m₂₃ ≥ m₁₂ m₁₃` follows directly from
+    `2 * (if c₁ < 0 then -c₁ else t₁) * B₂₃ ≥ c₃ * t₂`. The `c₁ ≥ 0` branch is
+    unconditionally closed by `c3_t2_lt_2_t1_B23`. -/
+theorem schur_011_of_lambda {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr23_le : r23 ≤ 1) (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd2 : cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23) < 0)
+    (hd3 : cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23) < 0)
+    (hlam : cCoeff l1 l2 l3 < 0 →
+      cCoeff l3 l1 l2 * tCoeff l2 l1 l3 ≤ 2 * (-cCoeff l1 l2 l3) * Bcoeff l2 l3) :
+    (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+      * (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+    ≤ 2 * (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+        * (r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2)) := by
+  have ht1 := t1_pos h3 h23 h12 h1
+  have htc1 := t1_add_c1_pos h3 h23 h12 h1
+  have hc2 := c2_pos h3 h23 h12 h1
+  have htc2 := t2_add_c2_pos h3 h23 h12 h1
+  have ht3 := t3_pos h3 h23 h12 h1
+  have htc3 := t3_add_c3_pos h3 h23 h12 h1
+  have hB23 := Bcoeff_pos (by linarith : 0 < l2) h3 (by linarith)
+  have hBC23 := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l2) (by linarith) h3 (by linarith) (by linarith)
+  have hd2r : cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13 < 0 := by
+    nlinarith only [hd2, mul_pos hr12 hr23]
+  have hd3r : cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12 < 0 := by
+    nlinarith only [hd3, mul_pos hr13 hr23]
+  have hc3 : cCoeff l3 l1 l2 < 0 := by
+    nlinarith only [hd3r, ht3, hr12, mul_pos hr13 hr23]
+  have ht2 : tCoeff l2 l1 l3 < 0 := by
+    nlinarith only [hd2r, hc2, hr13, mul_pos hr12 hr23]
+  have hneg3 : -(cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12)
+      ≤ (-cCoeff l3 l1 l2) * (r13 * r23 - r12) := by
+    nlinarith only [htc3, hr12]
+  have hneg2 : -(cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13)
+      ≤ (-tCoeff l2 l1 l3) * (r13 - r12 * r23) := by
+    nlinarith only [htc2, mul_pos hr12 hr23]
+  have h2_pos : 0 < -(cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13) := by linarith
+  have h3_pos : 0 < -(cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12) := by linarith
+  have hf2 : 0 < r13 - r12 * r23 := by nlinarith only [h2_pos, hneg2, ht2]
+  have hf3 : 0 < r13 * r23 - r12 := by nlinarith only [h3_pos, hneg3, hc3]
+  have hdet_id := schur_011_det_identity r12 r13 r23
+  have hdet_nn : 0 ≤ r23 * detCorr r12 r13 r23 := mul_nonneg hr23.le hdet
+  have h1r23 : 0 ≤ 1 - r23 ^ 2 := by nlinarith only [hr23, hr23_le]
+  have hr23_sub : 0 ≤ r23 - r12 * r13 := by
+    nlinarith only [hdet_id, hdet_nn, mul_pos hf2 hf3, h1r23]
+  have hrhs_bound :
+      (cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13)
+      * (cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12)
+      ≤ cCoeff l3 l1 l2 * tCoeff l2 l1 l3 * (r23 - r12 * r13) * (1 - r23 ^ 2) := by
+    have hct_pos : 0 < cCoeff l3 l1 l2 * tCoeff l2 l1 l3 := mul_pos_of_neg_of_neg hc3 ht2
+    have hstep1 :
+        (cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13)
+        * (cCoeff l3 l1 l2 * (r13 * r23) + tCoeff l3 l1 l2 * r12)
+        ≤ cCoeff l3 l1 l2 * tCoeff l2 l1 l3 * ((r13 - r12 * r23) * (r13 * r23 - r12)) := by
+      nlinarith only [hneg2, hneg3, h2_pos, h3_pos]
+    nlinarith only [hstep1, hct_pos, hdet_id, hdet_nn]
+  have hB23_lb : Bcoeff l2 l3 * (1 - r23 ^ 2) ≤ Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2 := by
+    have heq : Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2
+        = (Bcoeff l2 l3 + Ccoeff l2 l3) * r23 ^ 2 + Bcoeff l2 l3 * (1 - r23 ^ 2) := by ring
+    nlinarith only [heq, hBC23, sq_nonneg r23]
+  have hcore :
+      cCoeff l3 l1 l2 * tCoeff l2 l1 l3 * (r23 - r12 * r13) * (1 - r23 ^ 2)
+      ≤ 2 * (cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23) * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2) := by
+    by_cases hc1 : cCoeff l1 l2 l3 < 0
+    · have hcoef := hlam hc1
+      have hd1_lb : (-cCoeff l1 l2 l3) * (r23 - r12 * r13)
+          ≤ cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23 := by
+        nlinarith only [htc1, hr23]
+      have hs1 := mul_le_mul_of_nonneg_right hcoef (mul_nonneg hr23_sub h1r23)
+      have hs2 := mul_le_mul_of_nonneg_left hB23_lb (mul_nonneg (by linarith : 0 ≤ 2 * (-cCoeff l1 l2 l3)) hr23_sub)
+      have hs3 := mul_le_mul_of_nonneg_right hd1_lb (show 0 ≤ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2) by
+        nlinarith only [hB23_lb, hB23, h1r23])
+      linarith
+    · have hc1_nn : 0 ≤ cCoeff l1 l2 l3 := le_of_not_gt hc1
+      have hcoef := (c3_t2_lt_2_t1_B23 h3 h23 h12 h1 hc3 ht2).le
+      have hd1_lb : tCoeff l1 l2 l3 * (r23 - r12 * r13)
+          ≤ cCoeff l1 l2 l3 * (r12 * r13) + tCoeff l1 l2 l3 * r23 := by
+        nlinarith only [hc1_nn, ht1, mul_pos hr12 hr13]
+      have hs1 := mul_le_mul_of_nonneg_right hcoef (mul_nonneg hr23_sub h1r23)
+      have hs2 := mul_le_mul_of_nonneg_left hB23_lb (mul_nonneg (by linarith : 0 ≤ 2 * tCoeff l1 l2 l3) hr23_sub)
+      have hs3 := mul_le_mul_of_nonneg_right hd1_lb (show 0 ≤ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2) by
+        nlinarith only [hB23_lb, hB23, h1r23])
+      linarith
+  have hfac_nn : 0 ≤ r12 * r13 * r23 ^ 2 := by positivity
+  have hscale := mul_le_mul_of_nonneg_left (hrhs_bound.trans hcore) hfac_nn
+  linarith
+
+
+/-! ## Theorem 10: Complete Unconditional Closure of Case (1c) and All of `τ > 0` -/
+
+private def r5_A1 (x y z : ℝ) : ℝ :=
+  -16 * x * y * z ^ 3 - 36 * x * y ^ 2 * z ^ 2 - 26 * x * y ^ 3 * z - 6 * x * y ^ 4 - 16 * x ^ 2 * z ^ 3 - 60 * x ^ 2 * y * z ^ 2 - 62 * x ^ 2 * y ^ 2 * z - 19 * x ^ 2 * y ^ 3 - 24 * x ^ 3 * z ^ 2 - 48 * x ^ 3 * y * z - 22 * x ^ 3 * y ^ 2 - 12 * x ^ 4 * z - 11 * x ^ 4 * y - 2 * x ^ 5
+
+private def r5_A2 (x y z : ℝ) : ℝ :=
+  -8 * x * y * z ^ 3 - 16 * x * y ^ 2 * z ^ 2 - 9 * x * y ^ 3 * z - x * y ^ 4 - 4 * x ^ 2 * y * z ^ 2 - 3 * x ^ 2 * y ^ 2 * z + x ^ 2 * y ^ 3 + 4 * x ^ 3 * z ^ 2 + 8 * x ^ 3 * y * z + 5 * x ^ 3 * y ^ 2 + 4 * x ^ 4 * z + 4 * x ^ 4 * y + x ^ 5
+
+private def r5_A3 (x y z : ℝ) : ℝ :=
+  -16 * y ^ 2 * z ^ 3 - 24 * y ^ 3 * z ^ 2 - 12 * y ^ 4 * z - 2 * y ^ 5 - 16 * x * y * z ^ 3 - 36 * x * y ^ 2 * z ^ 2 - 22 * x * y ^ 3 * z - 4 * x * y ^ 4 - 8 * x ^ 2 * y * z ^ 2 - 6 * x ^ 2 * y ^ 2 * z + 4 * x ^ 3 * z ^ 2 + 8 * x ^ 3 * y * z + 5 * x ^ 3 * y ^ 2 + 4 * x ^ 4 * z + 4 * x ^ 4 * y + x ^ 5
+
+private def r5_B1 (x y z : ℝ) : ℝ :=
+    4 * y ^ 2 * z ^ 2 + 8 * y ^ 3 * z + 4 * y ^ 4 + 10 * x * y ^ 2 * z
+    + 10 * x * y ^ 3 + 6 * x ^ 2 * y * z + 10 * x ^ 2 * y ^ 2 + 4 * x ^ 3 * z
+    + 6 * x ^ 3 * y + 2 * x ^ 4
+
+private def r5_C1 (x y z : ℝ) : ℝ :=
+    4 * y ^ 2 * z + 4 * y ^ 3 + 4 * x * y * z + 7 * x * y ^ 2
+    + 4 * x ^ 2 * z + 5 * x ^ 2 * y + 2 * x ^ 3
+
+private def r5_D1 (_x y _z : ℝ) : ℝ :=
+    y ^ 2
+
+private def r5_B2 (x y z : ℝ) : ℝ :=
+    4 * y ^ 2 * z ^ 2 + 8 * y ^ 3 * z + 4 * y ^ 4 + 9 * x * y ^ 2 * z
+    + 9 * x * y ^ 3 + 4 * x ^ 2 * z ^ 2 + 11 * x ^ 2 * y * z + 10 * x ^ 2 * y ^ 2
+    + 8 * x ^ 3 * z + 8 * x ^ 3 * y + 3 * x ^ 4
+
+private def r5_C2 (x y z : ℝ) : ℝ :=
+    4 * y ^ 2 * z + 4 * y ^ 3 + 2 * x * y * z + 5 * x * y ^ 2
+    + 4 * x ^ 2 * z + 4 * x ^ 2 * y + 3 * x ^ 3
+
+private def r5_D2 (x y _z : ℝ) : ℝ :=
+    y ^ 2 + x ^ 2
+
+private def r5_B3 (x y z : ℝ) : ℝ :=
+    4 * y ^ 3 * z + 2 * y ^ 4 + 10 * x * y ^ 2 * z + 6 * x * y ^ 3
+    + 4 * x ^ 2 * z ^ 2 + 14 * x ^ 2 * y * z + 9 * x ^ 2 * y ^ 2 + 8 * x ^ 3 * z
+    + 8 * x ^ 3 * y + 3 * x ^ 4
+
+private def r5_C3 (x y z : ℝ) : ℝ :=
+    4 * y ^ 2 * z + 2 * y ^ 3 + 4 * x * y * z + 3 * x * y ^ 2
+    + 4 * x ^ 2 * z + 4 * x ^ 2 * y + 3 * x ^ 3
+
+private def r5_D3 (x _y _z : ℝ) : ℝ :=
+    x ^ 2
+
+private def r5_Ma (x y z : ℝ) : ℝ :=
+    4 * x ^ 4 * y ^ 3 + 4 * x ^ 5 * z ^ 2 + 17 * x ^ 5 * y * z + 12 * x ^ 5 * y ^ 2
+    + 5 * x ^ 6 * z + 6 * x ^ 6 * y + x ^ 7
+
+private def r5_Mb (x y z : ℝ) : ℝ :=
+    8 * x ^ 3 * z ^ 4 + 16 * x ^ 3 * y * z ^ 3 + 12 * x ^ 4 * z ^ 3 + 24 * x ^ 4 * y * z ^ 2
+    + 9 * x ^ 4 * y ^ 2 * z + 6 * x ^ 5 * z ^ 2 + 6 * x ^ 5 * y * z + x ^ 6 * z
+
+private lemma r5_Nc1_split (x y z u : ℝ) :
+    let l3 := z; let l2 := z + y; let l1 := z + y + x; let h := x + y + z + u
+    2 * (l1 ^ 2 - l2 * l3) * (h + l1) ^ 2 * (h - l1)
+      + (l3 ^ 2 - l1 ^ 2) * (h + l2) ^ 2 * (h - l2)
+      + (l2 ^ 2 - l1 ^ 2) * (h + l3) ^ 2 * (h - l3)
+    = r5_A1 x y z + u * r5_B1 x y z + u ^ 2 * r5_C1 x y z + u ^ 3 * r5_D1 x y z := by
+  dsimp only; unfold r5_A1 r5_B1 r5_C1 r5_D1; ring
+
+private lemma r5_Nt2_split (x y z u : ℝ) :
+    let l3 := z; let l2 := z + y; let l1 := z + y + x; let h := x + y + z + u
+    (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * (h + l2) ^ 2 * (h - l2)
+      + l2 * (l2 - l3) * (h + l1) ^ 2 * (h - l1)
+      + l2 * (l2 - l1) * (h + l3) ^ 2 * (h - l3)
+    = r5_A2 x y z + u * r5_B2 x y z + u ^ 2 * r5_C2 x y z + u ^ 3 * r5_D2 x y z := by
+  dsimp only; unfold r5_A2 r5_B2 r5_C2 r5_D2; ring
+
+private lemma r5_Nc3_split (x y z u : ℝ) :
+    let l3 := z; let l2 := z + y; let l1 := z + y + x; let h := x + y + z + u
+    2 * (l3 ^ 2 - l1 * l2) * (h + l3) ^ 2 * (h - l3)
+      + (l2 ^ 2 - l3 ^ 2) * (h + l1) ^ 2 * (h - l1)
+      + (l1 ^ 2 - l3 ^ 2) * (h + l2) ^ 2 * (h - l2)
+    = r5_A3 x y z + u * r5_B3 x y z + u ^ 2 * r5_C3 x y z + u ^ 3 * r5_D3 x y z := by
+  dsimp only; unfold r5_A3 r5_B3 r5_C3 r5_D3; ring
+
+private lemma r5_A1_neg {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    r5_A1 x y z < 0 := by
+  have hpos : 0 < -r5_A1 x y z := by
+    have heq : -r5_A1 x y z =
+    16 * x * y * z ^ 3 + 36 * x * y ^ 2 * z ^ 2 + 26 * x * y ^ 3 * z + 6 * x * y ^ 4
+    + 16 * x ^ 2 * z ^ 3 + 60 * x ^ 2 * y * z ^ 2 + 62 * x ^ 2 * y ^ 2 * z + 19 * x ^ 2 * y ^ 3
+    + 24 * x ^ 3 * z ^ 2 + 48 * x ^ 3 * y * z + 22 * x ^ 3 * y ^ 2 + 12 * x ^ 4 * z
+    + 11 * x ^ 4 * y + 2 * x ^ 5 := by unfold r5_A1; ring
+    rw [heq]; positivity
+  linarith
+
+private lemma r5_U1_B_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    0 < r5_A2 x y z * r5_B1 x y z - r5_A1 x y z * r5_B2 x y z := by
+  have heq : r5_A2 x y z * r5_B1 x y z - r5_A1 x y z * r5_B2 x y z =
+    32 * x * y ^ 3 * z ^ 5 + 144 * x * y ^ 4 * z ^ 4 + 260 * x * y ^ 5 * z ^ 3 + 236 * x * y ^ 6 * z ^ 2
+    + 108 * x * y ^ 7 * z + 20 * x * y ^ 8 + 64 * x ^ 2 * y ^ 2 * z ^ 5 + 416 * x ^ 2 * y ^ 3 * z ^ 4
+    + 976 * x ^ 2 * y ^ 4 * z ^ 3 + 1084 * x ^ 2 * y ^ 5 * z ^ 2 + 584 * x ^ 2 * y ^ 6 * z + 124 * x ^ 2 * y ^ 7
+    + 64 * x ^ 3 * y * z ^ 5 + 528 * x ^ 3 * y ^ 2 * z ^ 4 + 1576 * x ^ 3 * y ^ 3 * z ^ 3 + 2152 * x ^ 3 * y ^ 4 * z ^ 2
+    + 1379 * x ^ 3 * y ^ 5 * z + 339 * x ^ 3 * y ^ 6 + 64 * x ^ 4 * z ^ 5 + 512 * x ^ 4 * y * z ^ 4
+    + 1668 * x ^ 4 * y ^ 2 * z ^ 3 + 2620 * x ^ 4 * y ^ 3 * z ^ 2 + 1947 * x ^ 4 * y ^ 4 * z + 550 * x ^ 4 * y ^ 5
+    + 224 * x ^ 5 * z ^ 4 + 1104 * x ^ 5 * y * z ^ 3 + 2120 * x ^ 5 * y ^ 2 * z ^ 2 + 1837 * x ^ 5 * y ^ 3 * z
+    + 595 * x ^ 5 * y ^ 4 + 304 * x ^ 6 * z ^ 3 + 1004 * x ^ 6 * y * z ^ 2 + 1141 * x ^ 6 * y ^ 2 * z
+    + 443 * x ^ 6 * y ^ 3 + 200 * x ^ 7 * z ^ 2 + 412 * x ^ 7 * y * z + 218 * x ^ 7 * y ^ 2
+    + 64 * x ^ 8 * z + 63 * x ^ 8 * y + 8 * x ^ 9 := by unfold r5_A1 r5_A2 r5_B1 r5_B2; ring
+  rw [heq]; positivity
+
+private lemma r5_U1_C_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    0 < r5_A2 x y z * r5_C1 x y z - r5_A1 x y z * r5_C2 x y z := by
+  have heq : r5_A2 x y z * r5_C1 x y z - r5_A1 x y z * r5_C2 x y z =
+    32 * x * y ^ 3 * z ^ 4 + 112 * x * y ^ 4 * z ^ 3 + 148 * x * y ^ 5 * z ^ 2 + 88 * x * y ^ 6 * z
+    + 20 * x * y ^ 7 + 64 * x ^ 2 * y ^ 2 * z ^ 4 + 320 * x ^ 2 * y ^ 3 * z ^ 3 + 544 * x ^ 2 * y ^ 4 * z ^ 2
+    + 391 * x ^ 2 * y ^ 5 * z + 103 * x ^ 2 * y ^ 6 + 64 * x ^ 3 * y * z ^ 4 + 400 * x ^ 3 * y ^ 2 * z ^ 3
+    + 852 * x ^ 3 * y ^ 3 * z ^ 2 + 742 * x ^ 3 * y ^ 4 * z + 229 * x ^ 3 * y ^ 5 + 64 * x ^ 4 * z ^ 4
+    + 384 * x ^ 4 * y * z ^ 3 + 872 * x ^ 4 * y ^ 2 * z ^ 2 + 857 * x ^ 4 * y ^ 3 * z + 302 * x ^ 4 * y ^ 4
+    + 160 * x ^ 5 * z ^ 3 + 552 * x ^ 5 * y * z ^ 2 + 658 * x ^ 5 * y ^ 2 * z + 267 * x ^ 5 * y ^ 3
+    + 144 * x ^ 6 * z ^ 2 + 296 * x ^ 6 * y * z + 157 * x ^ 6 * y ^ 2 + 56 * x ^ 7 * z
+    + 54 * x ^ 7 * y + 8 * x ^ 8 := by unfold r5_A1 r5_A2 r5_C1 r5_C2; ring
+  rw [heq]; positivity
+
+private lemma r5_U1_D_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    0 < r5_A2 x y z * r5_D1 x y z - r5_A1 x y z * r5_D2 x y z := by
+  have heq : r5_A2 x y z * r5_D1 x y z - r5_A1 x y z * r5_D2 x y z =
+    8 * x * y ^ 3 * z ^ 3 + 20 * x * y ^ 4 * z ^ 2 + 17 * x * y ^ 5 * z + 5 * x * y ^ 6
+    + 16 * x ^ 2 * y ^ 2 * z ^ 3 + 56 * x ^ 2 * y ^ 3 * z ^ 2 + 59 * x ^ 2 * y ^ 4 * z + 20 * x ^ 2 * y ^ 5
+    + 16 * x ^ 3 * y * z ^ 3 + 64 * x ^ 3 * y ^ 2 * z ^ 2 + 82 * x ^ 3 * y ^ 3 * z + 33 * x ^ 3 * y ^ 4
+    + 16 * x ^ 4 * z ^ 3 + 60 * x ^ 4 * y * z ^ 2 + 78 * x ^ 4 * y ^ 2 * z + 34 * x ^ 4 * y ^ 3
+    + 24 * x ^ 5 * z ^ 2 + 48 * x ^ 5 * y * z + 25 * x ^ 5 * y ^ 2 + 12 * x ^ 6 * z
+    + 11 * x ^ 6 * y + 2 * x ^ 7 := by unfold r5_A1 r5_A2 r5_D1 r5_D2; ring
+  rw [heq]; positivity
+
+private lemma r5_U3_B_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hA2 : r5_A2 x y z < 0) :
+    0 < r5_A2 x y z * r5_B3 x y z - r5_A3 x y z * r5_B2 x y z := by
+  have heq : r5_A2 x y z * r5_B3 x y z - r5_A3 x y z * r5_B2 x y z + x ^ 2 * y ^ 2 * r5_A2 x y z =
+    64 * y ^ 4 * z ^ 5 + 224 * y ^ 5 * z ^ 4 + 304 * y ^ 6 * z ^ 3 + 200 * y ^ 7 * z ^ 2
+    + 64 * y ^ 8 * z + 8 * y ^ 9 + 64 * x * y ^ 3 * z ^ 5 + 384 * x * y ^ 4 * z ^ 4
+    + 720 * x * y ^ 5 * z ^ 3 + 592 * x * y ^ 6 * z ^ 2 + 224 * x * y ^ 7 * z + 32 * x * y ^ 8
+    + 64 * x ^ 2 * y ^ 2 * z ^ 5 + 368 * x ^ 2 * y ^ 3 * z ^ 4 + 804 * x ^ 2 * y ^ 4 * z ^ 3 + 776 * x ^ 2 * y ^ 5 * z ^ 2
+    + 334 * x ^ 2 * y ^ 6 * z + 52 * x ^ 2 * y ^ 7 + 32 * x ^ 3 * y * z ^ 5 + 256 * x ^ 3 * y ^ 2 * z ^ 4
+    + 608 * x ^ 3 * y ^ 3 * z ^ 3 + 628 * x ^ 3 * y ^ 4 * z ^ 2 + 282 * x ^ 3 * y ^ 5 * z + 42 * x ^ 3 * y ^ 6
+    + 80 * x ^ 4 * y * z ^ 4 + 304 * x ^ 4 * y ^ 2 * z ^ 3 + 368 * x ^ 4 * y ^ 3 * z ^ 2 + 165 * x ^ 4 * y ^ 4 * z
+    + 17 * x ^ 4 * y ^ 5 + 68 * x ^ 5 * y * z ^ 3 + 140 * x ^ 5 * y ^ 2 * z ^ 2 + 74 * x ^ 5 * y ^ 3 * z
+    + 3 * x ^ 5 * y ^ 4 + 24 * x ^ 6 * y * z ^ 2 + 22 * x ^ 6 * y ^ 2 * z + 3 * x ^ 7 * y * z := by unfold r5_A2 r5_A3 r5_B2 r5_B3; ring
+  have hcert : 0 < r5_A2 x y z * r5_B3 x y z - r5_A3 x y z * r5_B2 x y z + x ^ 2 * y ^ 2 * r5_A2 x y z := by
+    rw [heq]; positivity
+  nlinarith only [hcert, hA2, show 0 < x ^ 2 * y ^ 2 by positivity]
+
+private lemma r5_U3_C_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hA2 : r5_A2 x y z < 0) :
+    0 < r5_A2 x y z * r5_C3 x y z - r5_A3 x y z * r5_C2 x y z := by
+  have heq : r5_A2 x y z * r5_C3 x y z - r5_A3 x y z * r5_C2 x y z + 2 * x * y ^ 2 * r5_A2 x y z =
+    64 * y ^ 4 * z ^ 4 + 160 * y ^ 5 * z ^ 3 + 144 * y ^ 6 * z ^ 2 + 56 * y ^ 7 * z
+    + 8 * y ^ 8 + 64 * x * y ^ 3 * z ^ 4 + 256 * x * y ^ 4 * z ^ 3 + 308 * x * y ^ 5 * z ^ 2
+    + 146 * x * y ^ 6 * z + 24 * x * y ^ 7 + 64 * x ^ 2 * y ^ 2 * z ^ 4 + 224 * x ^ 2 * y ^ 3 * z ^ 3
+    + 288 * x ^ 2 * y ^ 4 * z ^ 2 + 147 * x ^ 2 * y ^ 5 * z + 25 * x ^ 2 * y ^ 6 + 32 * x ^ 3 * y * z ^ 4
+    + 160 * x ^ 3 * y ^ 2 * z ^ 3 + 216 * x ^ 3 * y ^ 3 * z ^ 2 + 103 * x ^ 3 * y ^ 4 * z + 13 * x ^ 3 * y ^ 5
+    + 48 * x ^ 4 * y * z ^ 3 + 104 * x ^ 4 * y ^ 2 * z ^ 2 + 57 * x ^ 4 * y ^ 3 * z + 5 * x ^ 4 * y ^ 4
+    + 20 * x ^ 5 * y * z ^ 2 + 17 * x ^ 5 * y ^ 2 * z + x ^ 5 * y ^ 3 + 2 * x ^ 6 * y * z := by unfold r5_A2 r5_A3 r5_C2 r5_C3; ring
+  have hcert : 0 < r5_A2 x y z * r5_C3 x y z - r5_A3 x y z * r5_C2 x y z + 2 * x * y ^ 2 * r5_A2 x y z := by
+    rw [heq]; positivity
+  nlinarith only [hcert, hA2, show 0 < 2 * x * y ^ 2 by positivity]
+
+private lemma r5_U3_D_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hA2 : r5_A2 x y z < 0) :
+    0 < r5_A2 x y z * r5_D3 x y z - r5_A3 x y z * r5_D2 x y z := by
+  have heq : r5_A2 x y z * r5_D3 x y z - r5_A3 x y z * r5_D2 x y z + y ^ 2 * r5_A2 x y z =
+    16 * y ^ 4 * z ^ 3 + 24 * y ^ 5 * z ^ 2 + 12 * y ^ 6 * z + 2 * y ^ 7
+    + 8 * x * y ^ 3 * z ^ 3 + 20 * x * y ^ 4 * z ^ 2 + 13 * x * y ^ 5 * z + 3 * x * y ^ 6
+    + 16 * x ^ 2 * y ^ 2 * z ^ 3 + 28 * x ^ 2 * y ^ 3 * z ^ 2 + 15 * x ^ 2 * y ^ 4 * z + 3 * x ^ 2 * y ^ 5
+    + 8 * x ^ 3 * y * z ^ 3 + 20 * x ^ 3 * y ^ 2 * z ^ 2 + 13 * x ^ 3 * y ^ 3 * z + 3 * x ^ 3 * y ^ 4
+    + 4 * x ^ 4 * y * z ^ 2 + 3 * x ^ 4 * y ^ 2 * z + x ^ 4 * y ^ 3 := by unfold r5_A2 r5_A3 r5_D2 r5_D3; ring
+  have hcert : 0 < r5_A2 x y z * r5_D3 x y z - r5_A3 x y z * r5_D2 x y z + y ^ 2 * r5_A2 x y z := by
+    rw [heq]; positivity
+  nlinarith only [hcert, hA2, show 0 < y ^ 2 by positivity]
+
+private lemma r5_la0_nonneg {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hA2 : r5_A2 x y z < 0) :
+    r5_A1 x y z * r5_A2 x y z * (z + y + x) * ((z + y) + z)
+    ≤ (-r5_A3 x y z)
+      * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+      * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z) := by
+  have heq :
+      (-r5_A3 x y z)
+        * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+        * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z)
+      - r5_A1 x y z * r5_A2 x y z * (z + y + x) * ((z + y) + z)
+      + r5_Ma x y z * r5_A2 x y z =
+    64 * x ^ 2 * y ^ 3 * z ^ 7 + 352 * x ^ 2 * y ^ 4 * z ^ 6 + 824 * x ^ 2 * y ^ 5 * z ^ 5 + 1064 * x ^ 2 * y ^ 6 * z ^ 4
+    + 818 * x ^ 2 * y ^ 7 * z ^ 3 + 374 * x ^ 2 * y ^ 8 * z ^ 2 + 94 * x ^ 2 * y ^ 9 * z + 10 * x ^ 2 * y ^ 10
+    + 256 * x ^ 3 * y ^ 2 * z ^ 7 + 1568 * x ^ 3 * y ^ 3 * z ^ 6 + 4032 * x ^ 3 * y ^ 4 * z ^ 5 + 5656 * x ^ 3 * y ^ 5 * z ^ 4
+    + 4682 * x ^ 3 * y ^ 6 * z ^ 3 + 2289 * x ^ 3 * y ^ 7 * z ^ 2 + 612 * x ^ 3 * y ^ 8 * z + 69 * x ^ 3 * y ^ 9
+    + 256 * x ^ 4 * y * z ^ 7 + 2176 * x ^ 4 * y ^ 2 * z ^ 6 + 6968 * x ^ 4 * y ^ 3 * z ^ 5 + 11480 * x ^ 4 * y ^ 4 * z ^ 4
+    + 10756 * x ^ 4 * y ^ 5 * z ^ 3 + 5801 * x ^ 4 * y ^ 6 * z ^ 2 + 1679 * x ^ 4 * y ^ 7 * z + 202 * x ^ 4 * y ^ 8
+    + 64 * x ^ 5 * z ^ 7 + 1152 * x ^ 5 * y * z ^ 6 + 5392 * x ^ 5 * y ^ 2 * z ^ 5 + 11376 * x ^ 5 * y ^ 3 * z ^ 4
+    + 12682 * x ^ 5 * y ^ 4 * z ^ 3 + 7743 * x ^ 5 * y ^ 5 * z ^ 2 + 2448 * x ^ 5 * y ^ 6 * z + 315 * x ^ 5 * y ^ 7
+    + 192 * x ^ 6 * z ^ 6 + 1808 * x ^ 6 * y * z ^ 5 + 5488 * x ^ 6 * y ^ 2 * z ^ 4 + 7714 * x ^ 6 * y ^ 3 * z ^ 3
+    + 5502 * x ^ 6 * y ^ 4 * z ^ 2 + 1926 * x ^ 6 * y ^ 5 * z + 267 * x ^ 6 * y ^ 6 + 208 * x ^ 7 * z ^ 5
+    + 1224 * x ^ 7 * y * z ^ 4 + 2388 * x ^ 7 * y ^ 2 * z ^ 3 + 2040 * x ^ 7 * y ^ 3 * z ^ 2 + 781 * x ^ 7 * y ^ 4 * z
+    + 115 * x ^ 7 * y ^ 5 + 96 * x ^ 8 * z ^ 4 + 352 * x ^ 8 * y * z ^ 3 + 379 * x ^ 8 * y ^ 2 * z ^ 2
+    + 144 * x ^ 8 * y ^ 3 * z + 20 * x ^ 8 * y ^ 4 + 16 * x ^ 9 * z ^ 3 + 32 * x ^ 9 * y * z ^ 2
+    + 8 * x ^ 9 * y ^ 2 * z := by unfold r5_A1 r5_A2 r5_A3 r5_Ma; ring
+  have hcert : 0 <
+      (-r5_A3 x y z)
+        * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+        * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z)
+      - r5_A1 x y z * r5_A2 x y z * (z + y + x) * ((z + y) + z)
+      + r5_Ma x y z * r5_A2 x y z := by
+    rw [heq]; positivity
+  have hMa : 0 < r5_Ma x y z := by unfold r5_Ma; positivity
+  nlinarith only [hcert, hA2, hMa]
+
+private lemma r5_lb0_nonneg {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hA2 : r5_A2 x y z < 0) :
+    r5_A3 x y z * r5_A2 x y z * z * ((z + y + x) + (z + y))
+    ≤ (-r5_A1 x y z)
+      * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+      * y ^ 2 * ((z + y + x) + z) * ((z + y) + z) := by
+  have heq :
+      (-r5_A1 x y z)
+        * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+        * y ^ 2 * ((z + y + x) + z) * ((z + y) + z)
+      - r5_A3 x y z * r5_A2 x y z * z * ((z + y + x) + (z + y))
+      + r5_Mb x y z * r5_A2 x y z =
+    192 * x * y ^ 4 * z ^ 7 + 896 * x * y ^ 5 * z ^ 6 + 1744 * x * y ^ 6 * z ^ 5 + 1832 * x * y ^ 7 * z ^ 4
+    + 1120 * x * y ^ 8 * z ^ 3 + 398 * x * y ^ 9 * z ^ 2 + 76 * x * y ^ 10 * z + 6 * x * y ^ 11
+    + 512 * x ^ 2 * y ^ 3 * z ^ 7 + 2912 * x ^ 2 * y ^ 4 * z ^ 6 + 6712 * x ^ 2 * y ^ 5 * z ^ 5 + 8172 * x ^ 2 * y ^ 6 * z ^ 4
+    + 5696 * x ^ 2 * y ^ 7 * z ^ 3 + 2280 * x ^ 2 * y ^ 8 * z ^ 2 + 487 * x ^ 2 * y ^ 9 * z + 43 * x ^ 2 * y ^ 10
+    + 512 * x ^ 3 * y ^ 2 * z ^ 7 + 3680 * x ^ 3 * y ^ 3 * z ^ 6 + 10328 * x ^ 3 * y ^ 4 * z ^ 5 + 14900 * x ^ 3 * y ^ 5 * z ^ 4
+    + 12058 * x ^ 3 * y ^ 6 * z ^ 3 + 5522 * x ^ 3 * y ^ 7 * z ^ 2 + 1338 * x ^ 3 * y ^ 8 * z + 134 * x ^ 3 * y ^ 9
+    + 128 * x ^ 4 * y * z ^ 7 + 1824 * x ^ 4 * y ^ 2 * z ^ 6 + 7408 * x ^ 4 * y ^ 3 * z ^ 5 + 13752 * x ^ 4 * y ^ 4 * z ^ 4
+    + 13498 * x ^ 4 * y ^ 5 * z ^ 3 + 7264 * x ^ 4 * y ^ 6 * z ^ 2 + 2041 * x ^ 4 * y ^ 7 * z + 237 * x ^ 4 * y ^ 8
+    + 256 * x ^ 5 * y * z ^ 6 + 2112 * x ^ 5 * y ^ 2 * z ^ 5 + 5976 * x ^ 5 * y ^ 3 * z ^ 4 + 7900 * x ^ 5 * y ^ 4 * z ^ 3
+    + 5366 * x ^ 5 * y ^ 5 * z ^ 2 + 1847 * x ^ 5 * y ^ 6 * z + 260 * x ^ 5 * y ^ 7 + 160 * x ^ 6 * y * z ^ 5
+    + 984 * x ^ 6 * y ^ 2 * z ^ 4 + 2128 * x ^ 6 * y ^ 3 * z ^ 3 + 2094 * x ^ 6 * y ^ 4 * z ^ 2 + 982 * x ^ 6 * y ^ 5 * z
+    + 181 * x ^ 6 * y ^ 6 + 32 * x ^ 7 * y * z ^ 4 + 176 * x ^ 7 * y ^ 2 * z ^ 3 + 352 * x ^ 7 * y ^ 3 * z ^ 2
+    + 283 * x ^ 7 * y ^ 4 * z + 78 * x ^ 7 * y ^ 5 + 8 * x ^ 8 * y ^ 2 * z ^ 2 + 34 * x ^ 8 * y ^ 3 * z
+    + 19 * x ^ 8 * y ^ 4 + 2 * x ^ 9 * y ^ 3 := by unfold r5_A1 r5_A2 r5_A3 r5_Mb; ring
+  have hcert : 0 <
+      (-r5_A1 x y z)
+        * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+        * y ^ 2 * ((z + y + x) + z) * ((z + y) + z)
+      - r5_A3 x y z * r5_A2 x y z * z * ((z + y + x) + (z + y))
+      + r5_Mb x y z * r5_A2 x y z := by
+    rw [heq]; positivity
+  have hMb : 0 < r5_Mb x y z := by unfold r5_Mb; positivity
+  nlinarith only [hcert, hA2, hMb]
+
+/-- **Theorem 10a (unconditional)**: `t₂ < 0` implies both `c₁ < 0` and `c₃ < 0`. -/
+theorem c1_neg_and_c3_neg_of_t2_neg {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (ht2 : tCoeff l2 l1 l3 < 0) :
+    cCoeff l1 l2 l3 < 0 ∧ cCoeff l3 l1 l2 < 0 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  set x := l1 - l2; set y := l2 - l3; set z := l3; set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  have hnt2_neg : r5_A2 x y z + u * r5_B2 x y z + u ^ 2 * r5_C2 x y z + u ^ 3 * r5_D2 x y z < 0 := by
+    unfold tCoeff at ht2
+    have hden : 0 < l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)) := by positivity
+    rw [div_lt_iff₀ hden] at ht2
+    have hraw : (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+        + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3 < 0 := by linarith
+    rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2] at hraw
+    have hsp := r5_Nt2_split x y z u; dsimp only at hsp; linarith
+  have hB2 : 0 < r5_B2 x y z := by unfold r5_B2; positivity
+  have hC2 : 0 < r5_C2 x y z := by unfold r5_C2; positivity
+  have hD2 : 0 < r5_D2 x y z := by unfold r5_D2; positivity
+  have hA2 : r5_A2 x y z < 0 := by nlinarith only [hnt2_neg, hu, hB2, hC2, hD2, sq_nonneg u, pow_pos hu 3]
+  have hA1 : r5_A1 x y z < 0 := r5_A1_neg hx hy hz
+  have hU1B := r5_U1_B_pos hx hy hz
+  have hU1C := r5_U1_C_pos hx hy hz
+  have hU1D := r5_U1_D_pos hx hy hz
+  have hU3B := r5_U3_B_pos hx hy hz hA2
+  have hU3C := r5_U3_C_pos hx hy hz hA2
+  have hU3D := r5_U3_D_pos hx hy hz hA2
+  have hB3 : 0 < r5_B3 x y z := by unfold r5_B3; positivity
+  have hA3 : r5_A3 x y z < 0 := by nlinarith only [hU3B, hA2, hB3, hB2]
+  have hnc1_neg : r5_A1 x y z + u * r5_B1 x y z + u ^ 2 * r5_C1 x y z + u ^ 3 * r5_D1 x y z < 0 := by
+    have hrat : 0 < u * (r5_A2 x y z * r5_B1 x y z - r5_A1 x y z * r5_B2 x y z)
+        + u ^ 2 * (r5_A2 x y z * r5_C1 x y z - r5_A1 x y z * r5_C2 x y z)
+        + u ^ 3 * (r5_A2 x y z * r5_D1 x y z - r5_A1 x y z * r5_D2 x y z) := by positivity
+    nlinarith only [hrat, hnt2_neg, hA1, hA2]
+  have hnc3_neg : r5_A3 x y z + u * r5_B3 x y z + u ^ 2 * r5_C3 x y z + u ^ 3 * r5_D3 x y z < 0 := by
+    have hrat : 0 < u * (r5_A2 x y z * r5_B3 x y z - r5_A3 x y z * r5_B2 x y z)
+        + u ^ 2 * (r5_A2 x y z * r5_C3 x y z - r5_A3 x y z * r5_C2 x y z)
+        + u ^ 3 * (r5_A2 x y z * r5_D3 x y z - r5_A3 x y z * r5_D2 x y z) := by positivity
+    nlinarith only [hrat, hnt2_neg, hA3, hA2]
+  constructor
+  · unfold cCoeff
+    apply div_neg_of_neg_of_pos _ (by positivity)
+    rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+    have hsp := r5_Nc1_split x y z u; dsimp only at hsp; linarith
+  · unfold cCoeff
+    apply div_neg_of_neg_of_pos _ (by positivity)
+    rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+    have hsp := r5_Nc3_split x y z u; dsimp only at hsp; linarith
+
+/-- **Theorem 10b (unconditional)**: when `t₂ < 0`, `c₁ * t₂ ≤ 2 * (-c₃) * B₁₂`. -/
+theorem c1_t2_le_2_neg_c3_B12 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (ht2 : tCoeff l2 l1 l3 < 0) :
+    cCoeff l1 l2 l3 * tCoeff l2 l1 l3 ≤ 2 * (-cCoeff l3 l1 l2) * Bcoeff l1 l2 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  set x := l1 - l2; set y := l2 - l3; set z := l3; set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  set n1 := r5_A1 x y z + u * r5_B1 x y z + u ^ 2 * r5_C1 x y z + u ^ 3 * r5_D1 x y z
+  set n2 := r5_A2 x y z + u * r5_B2 x y z + u ^ 2 * r5_C2 x y z + u ^ 3 * r5_D2 x y z
+  set n3 := r5_A3 x y z + u * r5_B3 x y z + u ^ 2 * r5_C3 x y z + u ^ 3 * r5_D3 x y z
+  have hB1 : 0 < r5_B1 x y z := by unfold r5_B1; positivity
+  have hC1 : 0 < r5_C1 x y z := by unfold r5_C1; positivity
+  have hD1 : 0 < r5_D1 x y z := by unfold r5_D1; positivity
+  have hB2 : 0 < r5_B2 x y z := by unfold r5_B2; positivity
+  have hC2 : 0 < r5_C2 x y z := by unfold r5_C2; positivity
+  have hD2 : 0 < r5_D2 x y z := by unfold r5_D2; positivity
+  have hB3 : 0 < r5_B3 x y z := by unfold r5_B3; positivity
+  have hn2 : n2 < 0 := by
+    unfold tCoeff at ht2
+    have hden : 0 < l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)) := by positivity
+    rw [div_lt_iff₀ hden] at ht2
+    have hraw : (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+        + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3 < 0 := by linarith
+    rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2] at hraw
+    have hsp := r5_Nt2_split x y z u; dsimp only at hsp; linarith
+  have hA2 : r5_A2 x y z < 0 := by nlinarith only [hn2, hu, hB2, hC2, hD2, sq_nonneg u, pow_pos hu 3]
+  have hA1 : r5_A1 x y z < 0 := r5_A1_neg hx hy hz
+  have hU1B := r5_U1_B_pos hx hy hz
+  have hU1C := r5_U1_C_pos hx hy hz
+  have hU1D := r5_U1_D_pos hx hy hz
+  have hU3B := r5_U3_B_pos hx hy hz hA2
+  have hU3C := r5_U3_C_pos hx hy hz hA2
+  have hU3D := r5_U3_D_pos hx hy hz hA2
+  have hA3 : r5_A3 x y z < 0 := by nlinarith only [hU3B, hA2, hB3, hB2]
+  have hn1 : n1 < 0 := by
+    have hrat : 0 < u * (r5_A2 x y z * r5_B1 x y z - r5_A1 x y z * r5_B2 x y z)
+        + u ^ 2 * (r5_A2 x y z * r5_C1 x y z - r5_A1 x y z * r5_C2 x y z)
+        + u ^ 3 * (r5_A2 x y z * r5_D1 x y z - r5_A1 x y z * r5_D2 x y z) := by positivity
+    nlinarith only [hrat, hn2, hA1, hA2]
+  have hratio3 : (-r5_A3 x y z) * (-n2) ≤ (-n3) * (-r5_A2 x y z) := by
+    have hrat : 0 < u * (r5_A2 x y z * r5_B3 x y z - r5_A3 x y z * r5_B2 x y z)
+        + u ^ 2 * (r5_A2 x y z * r5_C3 x y z - r5_A3 x y z * r5_C2 x y z)
+        + u ^ 3 * (r5_A2 x y z * r5_D3 x y z - r5_A3 x y z * r5_D2 x y z) := by positivity
+    linarith
+  have hn1_le : (-n1) ≤ (-r5_A1 x y z) := by
+    have : 0 < u * r5_B1 x y z + u ^ 2 * r5_C1 x y z + u ^ 3 * r5_D1 x y z := by positivity
+    linarith
+  have hF12_mono :
+      (x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y))
+      ≤ (x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)) := by
+    have h1u : (x + y + z) ^ 3 ≤ (x + y + z + u) ^ 3 :=
+      pow_le_pow_left₀ (by positivity) (by linarith) 3
+    have h2u : (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y))
+        ≤ (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)) := by
+      apply mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    linarith
+  have hla0 := r5_la0_nonneg hx hy hz hA2
+  have hF12_0_pos : 0 < (x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)) := by positivity
+  have hkey : n1 * n2 * (z + y + x) * ((z + y) + z)
+      ≤ (-n3)
+        * ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)))
+        * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z) := by
+    have hA2_pos : 0 < -r5_A2 x y z := by linarith
+    have hn2_pos : 0 < -n2 := by linarith
+    have hA3_pos : 0 < -r5_A3 x y z := by linarith
+    have hstep1 : n1 * n2 * (-r5_A2 x y z) ≤ r5_A1 x y z * r5_A2 x y z * (-n2) := by
+      have ha : (-n1) * (-n2) ≤ (-r5_A1 x y z) * (-n2) :=
+        mul_le_mul_of_nonneg_right hn1_le hn2_pos.le
+      have hb : (-n1) * (-n2) * (-r5_A2 x y z) ≤ (-r5_A1 x y z) * (-n2) * (-r5_A2 x y z) :=
+        mul_le_mul_of_nonneg_right ha hA2_pos.le
+      linarith
+    have hstep1' : n1 * n2 * (z + y + x) * ((z + y) + z) * (-r5_A2 x y z)
+        ≤ r5_A1 x y z * r5_A2 x y z * (z + y + x) * ((z + y) + z) * (-n2) := by
+      have := mul_le_mul_of_nonneg_right hstep1 (show 0 ≤ (z + y + x) * ((z + y) + z) by positivity)
+      linarith
+    have hstep2 :
+        r5_A1 x y z * r5_A2 x y z * (z + y + x) * ((z + y) + z) * (-n2)
+        ≤ (-r5_A3 x y z) * (-n2)
+          * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+          * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z) := by
+      have := mul_le_mul_of_nonneg_right hla0 hn2_pos.le
+      linarith
+    have hstep3 :
+        (-r5_A3 x y z) * (-n2)
+          * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+          * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z)
+        ≤ (-n3) * (-r5_A2 x y z)
+          * ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)))
+          * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z) := by
+      have hp1 : (-r5_A3 x y z) * (-n2)
+          * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+          ≤ (-n3) * (-r5_A2 x y z)
+          * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y))) :=
+        mul_le_mul_of_nonneg_right hratio3 hF12_0_pos.le
+      have hp2 : (-n3) * (-r5_A2 x y z)
+          * ((x + y + z) ^ 3 + (z + y + x) * (z + y) * ((x + y + z) + (z + y + x) + (z + y)))
+          ≤ (-n3) * (-r5_A2 x y z)
+          * ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y))) :=
+        mul_le_mul_of_nonneg_left hF12_mono (by
+          have : 0 < (-r5_A3 x y z) * (-n2) := mul_pos hA3_pos hn2_pos
+          linarith)
+      have := mul_le_mul_of_nonneg_right (hp1.trans hp2)
+        (show 0 ≤ x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z) by positivity)
+      linarith
+    have hmain := hstep1'.trans (hstep2.trans hstep3)
+    have hcancel :
+        (n1 * n2 * (z + y + x) * ((z + y) + z)) * (-r5_A2 x y z)
+        ≤ ((-n3)
+          * ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * ((x + y + z + u) + (z + y + x) + (z + y)))
+          * x ^ 2 * ((z + y + x) + (z + y)) * ((z + y + x) + z)) * (-r5_A2 x y z) := by
+      linarith
+    exact le_of_mul_le_mul_right hcancel hA2_pos
+  have hB12 : Bcoeff l1 l2 = x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [x]; norm_num
+  rw [hB12]; unfold cCoeff tCoeff
+  have hden : 0 < l1 * l2 * (l1 + l2) ^ 3 * (l1 + z) ^ 3 * (l2 + z) ^ 2 := by positivity
+  rw [show (2 * (2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) / ((l1 + l2) ^ 2 * (l1 + z) ^ 2))
+            * (2 * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+              / (l2 * ((l2 + l1) * (l2 + z) * (l1 + z))))
+        = 4 * ((2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z)
+            * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+            * l1 * (l2 + z))
+          / (l1 * l2 * (l1 + l2) ^ 3 * (l1 + z) ^ 3 * (l2 + z) ^ 2) by
+      field_simp [h1p.ne', h2p.ne', hz.ne', hs12.ne', hs13.ne', hs23.ne']; ring]
+  rw [show 2 * -(2 * (2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) / ((z + l1) ^ 2 * (z + l2) ^ 2))
+            * (x ^ 2 * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2)) / (l1 * l2 * (l1 + l2) ^ 2))
+        = 4 * (-(2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2)
+            * ((x + y + z + u) ^ 3 + l1 * l2 * ((x + y + z + u) + l1 + l2))
+            * x ^ 2 * (l1 + l2) * (l1 + z))
+          / (l1 * l2 * (l1 + l2) ^ 3 * (l1 + z) ^ 3 * (l2 + z) ^ 2) by
+      field_simp [h1p.ne', h2p.ne', hz.ne', hs12.ne', hs13.ne', hs23.ne']; ring]
+  apply div_le_div_of_nonneg_right _ hden.le
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have h1s := r5_Nc1_split x y z u; dsimp only at h1s
+  have h2s := r5_Nt2_split x y z u; dsimp only at h2s
+  have h3s := r5_Nc3_split x y z u; dsimp only at h3s
+  simp only [← mul_assoc]
+  rw [h1s, h2s, h3s]
+  have h4 : 4 * (n1 * n2 * (z + y + x) * (z + y + z))
+      ≤ 4 * (-n3 * ((x + y + z + u) ^ 3 + (z + y + x) * (z + y) * (x + y + z + u + (z + y + x) + (z + y)))
+        * x ^ 2 * (z + y + x + (z + y)) * (z + y + x + z)) :=
+    mul_le_mul_of_nonneg_left hkey (by norm_num)
+  linarith only [h4]
+
+/-- **Theorem 10c (unconditional)**: when `t₂ < 0`, `c₃ * t₂ ≤ 2 * (-c₁) * B₂₃`. -/
+theorem c3_t2_le_2_neg_c1_B23 {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (ht2 : tCoeff l2 l1 l3 < 0) :
+    cCoeff l3 l1 l2 * tCoeff l2 l1 l3 ≤ 2 * (-cCoeff l1 l2 l3) * Bcoeff l2 l3 := by
+  have h1p : 0 < l1 := by linarith
+  have h2p : 0 < l2 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  set x := l1 - l2; set y := l2 - l3; set z := l3; set u := 1 / 2 - l1
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  have hz : 0 < z := h3
+  have hu : 0 < u := by simp only [u]; linarith
+  have hsum : x + y + z + u = 1 / 2 := by simp only [x, y, z, u]; ring
+  have hl1 : l1 = z + y + x := by simp only [x, y, z]; ring
+  have hl2 : l2 = z + y := by simp only [y, z]; ring
+  set n1 := r5_A1 x y z + u * r5_B1 x y z + u ^ 2 * r5_C1 x y z + u ^ 3 * r5_D1 x y z
+  set n2 := r5_A2 x y z + u * r5_B2 x y z + u ^ 2 * r5_C2 x y z + u ^ 3 * r5_D2 x y z
+  set n3 := r5_A3 x y z + u * r5_B3 x y z + u ^ 2 * r5_C3 x y z + u ^ 3 * r5_D3 x y z
+  have hB2 : 0 < r5_B2 x y z := by unfold r5_B2; positivity
+  have hC2 : 0 < r5_C2 x y z := by unfold r5_C2; positivity
+  have hD2 : 0 < r5_D2 x y z := by unfold r5_D2; positivity
+  have hB3 : 0 < r5_B3 x y z := by unfold r5_B3; positivity
+  have hC3 : 0 < r5_C3 x y z := by unfold r5_C3; positivity
+  have hD3 : 0 < r5_D3 x y z := by unfold r5_D3; positivity
+  have hn2 : n2 < 0 := by
+    unfold tCoeff at ht2
+    have hden : 0 < l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3)) := by positivity
+    rw [div_lt_iff₀ hden] at ht2
+    have hraw : (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * pWt l2
+        + l2 * (l2 - l3) * pWt l1 + l2 * (l2 - l1) * pWt l3 < 0 := by linarith
+    rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2] at hraw
+    have hsp := r5_Nt2_split x y z u; dsimp only at hsp; linarith
+  have hA2 : r5_A2 x y z < 0 := by nlinarith only [hn2, hu, hB2, hC2, hD2, sq_nonneg u, pow_pos hu 3]
+  have hA1 : r5_A1 x y z < 0 := r5_A1_neg hx hy hz
+  have hU1B := r5_U1_B_pos hx hy hz
+  have hU1C := r5_U1_C_pos hx hy hz
+  have hU1D := r5_U1_D_pos hx hy hz
+  have hU3B := r5_U3_B_pos hx hy hz hA2
+  have hA3 : r5_A3 x y z < 0 := by nlinarith only [hU3B, hA2, hB3, hB2]
+  have hratio1 : (-r5_A1 x y z) * (-n2) ≤ (-n1) * (-r5_A2 x y z) := by
+    have hrat : 0 < u * (r5_A2 x y z * r5_B1 x y z - r5_A1 x y z * r5_B2 x y z)
+        + u ^ 2 * (r5_A2 x y z * r5_C1 x y z - r5_A1 x y z * r5_C2 x y z)
+        + u ^ 3 * (r5_A2 x y z * r5_D1 x y z - r5_A1 x y z * r5_D2 x y z) := by positivity
+    linarith
+  have hn3_le : (-n3) ≤ (-r5_A3 x y z) := by
+    have : 0 < u * r5_B3 x y z + u ^ 2 * r5_C3 x y z + u ^ 3 * r5_D3 x y z := by positivity
+    linarith
+  have hF23_mono :
+      (x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z)
+      ≤ (x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z) := by
+    have h1u : (x + y + z) ^ 3 ≤ (x + y + z + u) ^ 3 :=
+      pow_le_pow_left₀ (by positivity) (by linarith) 3
+    have h2u : (z + y) * z * ((x + y + z) + (z + y) + z)
+        ≤ (z + y) * z * ((x + y + z + u) + (z + y) + z) := by
+      apply mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    linarith
+  have hlb0 := r5_lb0_nonneg hx hy hz hA2
+  have hF23_0_pos : 0 < (x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z) := by positivity
+  have hkey : n3 * n2 * z * ((z + y + x) + (z + y))
+      ≤ (-n1)
+        * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z))
+        * y ^ 2 * ((z + y + x) + z) * ((z + y) + z) := by
+    have hA2_pos : 0 < -r5_A2 x y z := by linarith
+    have hn2_pos : 0 < -n2 := by linarith
+    have hA1_pos : 0 < -r5_A1 x y z := by linarith
+    have hstep1 : n3 * n2 * (-r5_A2 x y z) ≤ r5_A3 x y z * r5_A2 x y z * (-n2) := by
+      have ha : (-n3) * (-n2) ≤ (-r5_A3 x y z) * (-n2) :=
+        mul_le_mul_of_nonneg_right hn3_le hn2_pos.le
+      have hb : (-n3) * (-n2) * (-r5_A2 x y z) ≤ (-r5_A3 x y z) * (-n2) * (-r5_A2 x y z) :=
+        mul_le_mul_of_nonneg_right ha hA2_pos.le
+      linarith
+    have hstep1' : n3 * n2 * z * ((z + y + x) + (z + y)) * (-r5_A2 x y z)
+        ≤ r5_A3 x y z * r5_A2 x y z * z * ((z + y + x) + (z + y)) * (-n2) := by
+      have := mul_le_mul_of_nonneg_right hstep1 (show 0 ≤ z * ((z + y + x) + (z + y)) by positivity)
+      linarith
+    have hstep2 :
+        r5_A3 x y z * r5_A2 x y z * z * ((z + y + x) + (z + y)) * (-n2)
+        ≤ (-r5_A1 x y z) * (-n2)
+          * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+          * y ^ 2 * ((z + y + x) + z) * ((z + y) + z) := by
+      have := mul_le_mul_of_nonneg_right hlb0 hn2_pos.le
+      linarith
+    have hstep3 :
+        (-r5_A1 x y z) * (-n2)
+          * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+          * y ^ 2 * ((z + y + x) + z) * ((z + y) + z)
+        ≤ (-n1) * (-r5_A2 x y z)
+          * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z))
+          * y ^ 2 * ((z + y + x) + z) * ((z + y) + z) := by
+      have hp1 : (-r5_A1 x y z) * (-n2)
+          * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+          ≤ (-n1) * (-r5_A2 x y z)
+          * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z)) :=
+        mul_le_mul_of_nonneg_right hratio1 hF23_0_pos.le
+      have hp2 : (-n1) * (-r5_A2 x y z)
+          * ((x + y + z) ^ 3 + (z + y) * z * ((x + y + z) + (z + y) + z))
+          ≤ (-n1) * (-r5_A2 x y z)
+          * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z)) :=
+        mul_le_mul_of_nonneg_left hF23_mono (by
+          have : 0 < (-r5_A1 x y z) * (-n2) := mul_pos hA1_pos hn2_pos
+          linarith)
+      have := mul_le_mul_of_nonneg_right (hp1.trans hp2)
+        (show 0 ≤ y ^ 2 * ((z + y + x) + z) * ((z + y) + z) by positivity)
+      linarith
+    have hmain := hstep1'.trans (hstep2.trans hstep3)
+    have hcancel :
+        (n3 * n2 * z * ((z + y + x) + (z + y))) * (-r5_A2 x y z)
+        ≤ ((-n1)
+          * ((x + y + z + u) ^ 3 + (z + y) * z * ((x + y + z + u) + (z + y) + z))
+          * y ^ 2 * ((z + y + x) + z) * ((z + y) + z)) * (-r5_A2 x y z) := by
+      linarith
+    exact le_of_mul_le_mul_right hcancel hA2_pos
+  have hB23 : Bcoeff l2 z = y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2) := by
+    rw [Bcoeff_eq, hsum]; simp only [y, z]; norm_num
+  rw [hB23]; unfold cCoeff tCoeff
+  have hden : 0 < l2 * z * (l1 + l2) ^ 2 * (l1 + z) ^ 3 * (l2 + z) ^ 3 := by positivity
+  rw [show (2 * (2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2) / ((z + l1) ^ 2 * (z + l2) ^ 2))
+            * (2 * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+              / (l2 * ((l2 + l1) * (l2 + z) * (l1 + z))))
+        = 4 * ((2 * (z ^ 2 - l1 * l2) * pWt z + (l2 ^ 2 - z ^ 2) * pWt l1 + (l1 ^ 2 - z ^ 2) * pWt l2)
+            * ((l1 ^ 2 + z ^ 2 - l2 * l1 - l2 * z) * pWt l2 + l2 * (l2 - z) * pWt l1 + l2 * (l2 - l1) * pWt z)
+            * z * (l1 + l2))
+          / (l2 * z * (l1 + l2) ^ 2 * (l1 + z) ^ 3 * (l2 + z) ^ 3) by
+      field_simp [h1p.ne', h2p.ne', hz.ne', hs12.ne', hs13.ne', hs23.ne']; ring]
+  rw [show 2 * -(2 * (2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z) / ((l1 + l2) ^ 2 * (l1 + z) ^ 2))
+            * (y ^ 2 * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z)) / (l2 * z * (l2 + z) ^ 2))
+        = 4 * (-(2 * (l1 ^ 2 - l2 * z) * pWt l1 + (z ^ 2 - l1 ^ 2) * pWt l2 + (l2 ^ 2 - l1 ^ 2) * pWt z)
+            * ((x + y + z + u) ^ 3 + l2 * z * ((x + y + z + u) + l2 + z))
+            * y ^ 2 * (l1 + z) * (l2 + z))
+          / (l2 * z * (l1 + l2) ^ 2 * (l1 + z) ^ 3 * (l2 + z) ^ 3) by
+      field_simp [h1p.ne', h2p.ne', hz.ne', hs12.ne', hs13.ne', hs23.ne']; ring]
+  apply div_le_div_of_nonneg_right _ hden.le
+  rw [pWt_eq_hom hsum, pWt_eq_hom hsum, pWt_eq_hom hsum, hl1, hl2]
+  have h1s := r5_Nc1_split x y z u; dsimp only at h1s
+  have h2s := r5_Nt2_split x y z u; dsimp only at h2s
+  have h3s := r5_Nc3_split x y z u; dsimp only at h3s
+  simp only [← mul_assoc]
+  rw [h1s, h2s, h3s]
+  have h4 : 4 * (n3 * n2 * z * (z + y + x + (z + y)))
+      ≤ 4 * (-n1 * ((x + y + z + u) ^ 3 + (z + y) * z * (x + y + z + u + (z + y) + z))
+        * y ^ 2 * (z + y + x + z) * (z + y + z)) :=
+    mul_le_mul_of_nonneg_left hkey (by norm_num)
+  linarith only [h4]
+
+/-- **Unconditional Schur minor `(1, 1, 0)`** (zero open hypotheses!). -/
+theorem schur_110_unconditional {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd1 : cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23) < 0)
+    (hd2 : cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23) < 0) :
+    (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+      * (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+    ≤ 2 * (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+        * (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) := by
+  have hc2 := c2_pos h3 h23 h12 h1
+  have ht2 : tCoeff l2 l1 l3 < 0 := by
+    have hd2r : cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13 < 0 := by
+      nlinarith only [hd2, mul_pos hr12 hr23]
+    nlinarith only [hd2r, hc2, hr13, mul_pos hr12 hr23]
+  exact schur_110_of_lambda h3 h23 h12 h1 hr12 hr13 hr23 hr12_le hdet hd1 hd2
+    (fun _ => c1_t2_le_2_neg_c3_B12 h3 h23 h12 h1 ht2)
+
+/-- **Unconditional Schur minor `(0, 1, 1)`** (zero open hypotheses!). -/
+theorem schur_011_unconditional {l1 l2 l3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr23_le : r23 ≤ 1) (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hd2 : cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23) < 0)
+    (hd3 : cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23) < 0) :
+    (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+      * (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+    ≤ 2 * (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+        * (r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2)) := by
+  have hc2 := c2_pos h3 h23 h12 h1
+  have ht2 : tCoeff l2 l1 l3 < 0 := by
+    have hd2r : cCoeff l2 l1 l3 * (r12 * r23) + tCoeff l2 l1 l3 * r13 < 0 := by
+      nlinarith only [hd2, mul_pos hr12 hr23]
+    nlinarith only [hd2r, hc2, hr13, mul_pos hr12 hr23]
+  exact schur_011_of_lambda h3 h23 h12 h1 hr12 hr13 hr23 hr23_le hdet hd2 hd3
+    (fun _ => c3_t2_le_2_neg_c1_B23 h3 h23 h12 h1 ht2)
+
+/-- **Master Theorem — Complete Unconditional Closure of `τ > 0` (`M = 3`, rank-2 & rank-3)**:
+    For every `0 < λ₃ < λ₂ < λ₁ < 1/2`, every positive correlation triple `(r₁₂, r₁₃, r₂₃) ∈ (0, 1]³`
+    with `detCorr r₁₂ r₁₃ r₂₃ ≥ 0`, and every nonnegative vector `(v₁, v₂, v₃) ≥ 0`,
+    the quadratic form `symQuad3 m11 m22 m33 d1 d2 d3 v1 v2 v3` is nonnegative! -/
+theorem tau_pos_copositive {l1 l2 l3 r12 r13 r23 v1 v2 v3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12 : 0 < r12) (hr13 : 0 < r13) (hr23 : 0 < r23)
+    (hr12_le : r12 ≤ 1) (hr13_le : r13 ≤ 1) (hr23_le : r23 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hv1 : 0 ≤ v1) (hv2 : 0 ≤ v2) (hv3 : 0 ≤ v3) :
+    0 ≤ symQuad3
+      (2 * r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+      (2 * r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2))
+      (2 * r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2))
+      (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+      (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+      (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+      v1 v2 v3 := by
+  set m11 := 2 * r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2)
+  set m22 := 2 * r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2)
+  set m33 := 2 * r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)
+  set d1 := cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23)
+  set d2 := cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23)
+  set d3 := cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23)
+  have hm11_pos : 0 < m11 := by
+    have hBC := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l2) (by linarith) h3 (by linarith) (by linarith)
+    have hB := Bcoeff_pos (by linarith : 0 < l2) h3 (by linarith)
+    have hq : 0 < Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2 := by
+      have : Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2 = (Bcoeff l2 l3 + Ccoeff l2 l3) * r23 ^ 2 + Bcoeff l2 l3 * (1 - r23 ^ 2) := by ring
+      have h1r : 0 ≤ 1 - r23 ^ 2 := by nlinarith only [hr23, hr23_le]
+      have ht1 : 0 < (Bcoeff l2 l3 + Ccoeff l2 l3) * r23 ^ 2 := mul_pos hBC (sq_pos_of_pos hr23)
+      have ht2 : 0 ≤ Bcoeff l2 l3 * (1 - r23 ^ 2) := mul_nonneg hB.le h1r
+      linarith
+    positivity
+  have hm22_pos : 0 < m22 := by
+    have hBC := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 h3 (by linarith) (by linarith)
+    have hB := Bcoeff_pos (by linarith : 0 < l1) h3 (by linarith)
+    have hq : 0 < Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2 := by
+      have : Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2 = (Bcoeff l1 l3 + Ccoeff l1 l3) * r13 ^ 2 + Bcoeff l1 l3 * (1 - r13 ^ 2) := by ring
+      have h1r : 0 ≤ 1 - r13 ^ 2 := by nlinarith only [hr13, hr13_le]
+      have ht1 : 0 < (Bcoeff l1 l3 + Ccoeff l1 l3) * r13 ^ 2 := mul_pos hBC (sq_pos_of_pos hr13)
+      have ht2 : 0 ≤ Bcoeff l1 l3 * (1 - r13 ^ 2) := mul_nonneg hB.le h1r
+      linarith
+    positivity
+  have hm33_pos : 0 < m33 := by
+    have hBC := Bcoeff_add_Ccoeff_pos (by linarith : 0 < l1) h1 (by linarith : 0 < l2) (by linarith) (by linarith)
+    have hB := Bcoeff_pos (by linarith : 0 < l1) (by linarith : 0 < l2) (by linarith)
+    have hq : 0 < Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2 := by
+      have : Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2 = (Bcoeff l1 l2 + Ccoeff l1 l2) * r12 ^ 2 + Bcoeff l1 l2 * (1 - r12 ^ 2) := by ring
+      have h1r : 0 ≤ 1 - r12 ^ 2 := by nlinarith only [hr12, hr12_le]
+      have ht1 : 0 < (Bcoeff l1 l2 + Ccoeff l1 l2) * r12 ^ 2 := mul_pos hBC (sq_pos_of_pos hr12)
+      have ht2 : 0 ≤ Bcoeff l1 l2 * (1 - r12 ^ 2) := mul_nonneg hB.le h1r
+      linarith
+    positivity
+  have h1b1 : d1 < 0 → d1 ^ 2 ≤ m22 * m33 := fun hd1 => by
+    have := d1_sq_le_4m22m33 h3 h23 h12 h1 hr12 hr13 hr23 hr12_le hr13_le hdet hd1; linarith
+  have h1b2 : d2 < 0 → d2 ^ 2 ≤ m11 * m33 := fun hd2 => by
+    have := d2_sq_le_4m11m33 h3 h23 h12 h1 hr12 hr13 hr23 hr12_le hr23_le hdet hd2; linarith
+  have h1b3 : d3 < 0 → d3 ^ 2 ≤ m11 * m22 := fun hd3 => by
+    have := d3_sq_le_4m11m22 h3 h23 h12 h1 hr12 hr13 hr23 hr13_le hr23_le hdet hd3; linarith
+  by_cases hd1 : d1 < 0
+  · by_cases hd2 : d2 < 0
+    · have hsch := schur_110_unconditional h3 h23 h12 h1 hr12 hr13 hr23 hr12_le hdet hd1 hd2
+      exact copositive_of_schur_110 hm33_pos (h1b2 hd2) (h1b1 hd1) (by linarith) hv1 hv2
+    · by_cases hd3 : d3 < 0
+      · exact False.elim (not_d1_neg_and_d3_neg h3 h23 h12 h1 hr12 hr13 hr23 hr13_le ⟨hd1, hd3⟩)
+      · exact copositive_of_single_neg_23 hm11_pos.le hm33_pos (h1b1 hd1) (le_of_not_gt hd3) (le_of_not_gt hd2) hv1 hv2 hv3
+  · by_cases hd2 : d2 < 0
+    · by_cases hd3 : d3 < 0
+      · have hsch := schur_011_unconditional h3 h23 h12 h1 hr12 hr13 hr23 hr23_le hdet hd2 hd3
+        exact copositive_of_schur_011 hm11_pos (h1b3 hd3) (h1b2 hd2) (by linarith) hv2 hv3
+      · have hswap := copositive_of_single_neg_23 hm22_pos.le hm33_pos (h1b2 hd2) (le_of_not_gt hd3) (le_of_not_gt hd1) hv2 hv1 hv3
+        unfold symQuad3 at hswap ⊢; linarith
+    · by_cases hd3 : d3 < 0
+      · have hswap := copositive_of_single_neg_23 (m11 := m33) (m22 := m11) (m33 := m22) (m23 := d3) (m13 := d1) (m12 := d2)
+          hm33_pos.le hm22_pos (h1b3 hd3) (le_of_not_gt hd2) (le_of_not_gt hd1) hv3 hv1 hv2
+        unfold symQuad3 at hswap ⊢; linarith
+      · unfold symQuad3
+        have := le_of_not_gt hd1; have := le_of_not_gt hd2; have := le_of_not_gt hd3
+        positivity
+
+end OP25.P6M3

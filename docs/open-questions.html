@@ -430,16 +430,16 @@
   <p><strong>Already done:</strong> First half (converse) refuted on paper using the Q(ii) market plus cash; checked by second reader.</p>
   <p><strong>Still open:</strong> Second half of Q(iii) stays open; Lean formalization and check of Jarrow-Larsson (2020) pending.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-10 quint and weretka (2022): learning price impact with non-quadratic utility ch. 13 paper proof d. quint and m. weretka, slope-takers in anonymous markets (jan 2022 draft; grape wp 64), sec. 3.2, p. 10. counterexample on paper to the convergence conjecture. independent second search, strict statement check, and lean 4 formalization.">
+<article class="oq-card" data-tier="2" data-search="t2-10 quint and weretka (2022): learning price impact with non-quadratic utility ch. 13 solved whole problem 215 quint-weretka-2022-learning-cycle lean 4.36 mathlib cycle">
   <div class="oq-head">
     <span class="oq-id">T2-10</span>
-    <span class="oq-badge oq-part">Paper proof</span>
-    <span class="oq-chap">Ch. 13</span>
+    <span class="oq-badge oq-solved">Solved (Whole, v53.78)</span>
+    <a class="oq-chap" href="chapters/markets.html">Ch. 13</a>
   </div>
   <h3>Quint and Weretka (2022): learning price impact with non-quadratic utility</h3>
   <p class="oq-src"><strong>Source:</strong> D. Quint and M. Weretka, Slope-Takers in Anonymous Markets (Jan 2022 draft; GRAPE WP 64), Sec. 3.2, p. 10.</p>
-  <p><strong>Already done:</strong> Counterexample on paper to the convergence conjecture.</p>
-  <p><strong>Still open:</strong> Independent second search, strict statement check, and Lean 4 formalization.</p>
+  <p><strong>Already done:</strong> <strong>Solved in v53.78 as <a href="solved/quint-weretka-2022-learning-cycle.html">Problem 215 (Whole)</a>:</strong> explicit 3-trader counterexample with an attracting 2-period price-impact learning cycle <code>A = (3, 3, 6) &lt;-&gt; B = (3, 3, 2)</code> and log-space contraction factor &le; 4/5 per period, verified in Lean 4.36 + Mathlib (standard axioms only, no prior answer found).</p>
+  <p><strong>Still open:</strong> Extending to globally DARA utilities, homogeneous traders, or global attraction from all of <code>R_+^3</code>, and checking the paywalled <em>AEJ:Micro</em> 2023 version.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-11 carre, collin-dufresne, and gabriel (2022): kyle model with penalties and gaussian noise ch. 12 hold / partial s. carre, p. collin-dufresne, and f. gabriel, insider trading with penalties, arxiv:1809.07545v1, fn. 10, p. 48; jet 203 (2022) 105461. existence proved and lean-verified for the 2018/2021 wording; bounded-orders existence also written on paper. on hold until the published jet 203 (2022) text is read; unbounded orders and uniqueness remain open.">
   <div class="oq-head">
@@ -482,8 +482,8 @@
   </div>
   <h3>Cespa and Vives (2012): three-period dynamic trading inequalities</h3>
   <p class="oq-src"><strong>Source:</strong> G. Cespa and X. Vives, <em>Dynamic Trading and Asset Prices: Keynes vs. Hayek</em>, REStud 79(2), 539-580 (2012); doi:10.1093/restud/rdr040.</p>
-  <p><strong>Already done:</strong> <strong>Part solved in v53.72 as <a href="solved/cespa-vives-2012-three-period-rho-inequalities.html">Problem 202 (Part)</a>:</strong> general N=3 backward reduction and pole-free lemmas plus exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib certifying <code>a_1 &lt; 0</code>, <code>alpha_P1 &lt; 0</code>, <code>rho_1 &lt; 0 &lt; 1 &lt; rho_2</code>, and all 10 SOCs &gt; 0 at interior <code>(beta=4/5, tau^2=1/100)</code> (both <code>detM</code> and <code>h1_11</code> patched and re-confirmed).</p>
-  <p><strong>Still open:</strong> Formalizing the 2D Poincare-Miranda theorem itself, <code>a_3</code> continuity, the eq. (A.46) derivation, global N=3 existence in Lean, and Lean certification of the Round-1 numerical <code>lambda_2 &lt; 0</code> witness.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.72 and upgraded in v53.78 as <a href="solved/cespa-vives-2012-three-period-rho-inequalities.html">Problem 202 (Part)</a>:</strong> original <code>Main.lean</code> certifies pole-free lemmas and interior Poincare-Miranda edge signs at <code>(beta=4/5, tau^2=1/100)</code>. Companion <code>Main_ivt.lean</code> (v53.78, 5/5 std axioms) proves via exact-rational nested <code>intermediate_value_Icc</code> brackets over <code>R</code> two distinct positive linear equilibria inside Footnote 23's exact simulation box <code>(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)</code>, one with <code>rho_1 &lt; rho_2</code> and <code>alpha_P1 &lt; alpha_E1</code> and a second with <code>rho_1' &gt; rho_2' &gt; 1</code> and all <code>lambda_n' &gt; 0</code>.</p>
+  <p><strong>Still open:</strong> Global <code>N = 3</code> existence of linear equilibria with heterogeneous information and <code>tau_delta^-1 &gt; 0</code>, checking <code>Upsilon_11</code> and <code>Upsilon_21</code> against the final Oxford Academic PDF, and Lean certification of the Round-1 <code>lambda_2 &lt; 0</code> and 5-equilibrium witnesses (<code>rho_2 &ge; 1</code> is not refuted).</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-15 karatzas and kardaras (2007): instant arbitrage in the presence of jumps ch. 3 part solved karatzas-kardaras-2007-instant-arbitrage-jumps problem 200 pure lean 4.36 discrete algebraic core">
   <div class="oq-head">
@@ -892,16 +892,16 @@
   <p><strong>Already done:</strong> Initial status check open; full citing-works list still needs review.</p>
   <p><strong>Still open:</strong> Does a deterministic margin-call mechanic exist in leveraged combinatorial LMSR markets that prevents both insolvency and capital extraction?</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-52 babaioff, kleinberg, and paes leme (2012): optimal revenue from uncommitted buyers ch. 12 partial m. babaioff, r. kleinberg, and r. paes leme, ec 2012, 92-109, open problem 5.1, p. 18. exact height-6 peeling protocol on example 5.3 reaches 0.47 &gt; 0.469435 &gt; 7/15; k-step peeling converges to ~0.48269. characterize revenue-maximizing no-positive-transfer protocols and decide whether target revenue r is algorithmically decidable.">
+<article class="oq-card" data-tier="2" data-search="t2-52 babaioff, kleinberg, and paes leme (2012): optimal revenue from uncommitted buyers ch. 12 part solved problem 213 babaioff-uncommitted-npt lean 4.36 mathlib lambert">
   <div class="oq-head">
     <span class="oq-id">T2-52</span>
-    <span class="oq-badge oq-part">Partial</span>
-    <span class="oq-chap">Ch. 12</span>
+    <span class="oq-badge oq-part">Part solved (v53.78)</span>
+    <a class="oq-chap" href="chapters/what-helps.html">Ch. 12</a>
   </div>
   <h3>Babaioff, Kleinberg, and Paes Leme (2012): optimal revenue from uncommitted buyers</h3>
   <p class="oq-src"><strong>Source:</strong> M. Babaioff, R. Kleinberg, and R. Paes Leme, EC 2012, 92-109, Open Problem 5.1, p. 18.</p>
-  <p><strong>Already done:</strong> Exact height-6 peeling protocol on Example 5.3 reaches 0.47 &gt; 0.469435 &gt; 7/15; k-step peeling converges to ~0.48269.</p>
-  <p><strong>Still open:</strong> Characterize revenue-maximizing no-positive-transfer protocols and decide whether target revenue R is algorithmically decidable.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.78 as <a href="solved/babaioff-uncommitted-npt.html">Problem 213 (Part)</a>:</strong> exact rational height-6 peeling witness (<code>47/100 &gt; 7/15</code>), exact closed-form transcendental limit <code>R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) &approx; 0.4826981285</code>, and complete convex dual certificate <code>L_full</code> / <code>L_peel</code> in Lean 4.36 + Mathlib (32/32 std axioms).</p>
+  <p><strong>Still open:</strong> Characterize revenue-maximizing no-positive-transfer protocols for general contexts <code>(u, &mu;)</code>, decide whether target revenue <code>R</code> is algorithmically decidable, and rule out arbitrary randomized early-exit / partial-information leaves inside <code>T_1</code> on Example 5.3.</p>
 </article>
 </section>
 

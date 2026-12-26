@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.78. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 214: Strict interior tau &gt; 0 copositivity for Monograph OP-2.5 (P6, M = 3) | The Price of Being Right</title>
+  <meta name="description" content="Part only. Unconditionally closes the entire strict interior tau &gt; 0 copositivity core across all 8 sign patterns of (d1, d2, d3) for Monograph OP-2.5 (P6, M = 3, rank-2 and rank-3) in Lean 4.36 + Mathlib. The tau &lt; 0 regime remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote { margin: 0.75rem 0 1.25rem; padding: 0.85rem 1.1rem; border-left: 3px solid var(--accent, #1d4e89); background: var(--accent-soft, #eef4fa); border-radius: 0 6px 6px 0; color: var(--ink, #17202e); }
+.section-card { margin: 1.25rem 0; padding: 1rem 1.2rem; background: var(--surface, #ffffff); border: 1px solid var(--border, #dfe4ea); border-radius: 8px; }
+.section-card h2 { font-size: 1.15rem; margin: 0 0 0.55rem; padding: 0; border: none; }
+.lean-preview { margin-top: 0.75rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); }
+.lean-preview summary { cursor: pointer; padding: 0.5rem 0.85rem; font-weight: 600; font-size: 0.92rem; color: var(--accent, #1d4e89); }
+.lean-preview pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; border-top: 1px solid var(--border, #dfe4ea); font-size: 0.83rem; line-height: 1.5; }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, #dfe4ea); }
+.turn a { display: inline-block; padding: 0.5rem 0.85rem; border: 1px solid var(--border, #dfe4ea); border-radius: 6px; background: var(--surface, #ffffff); max-width: 48%; font-size: 0.9rem; }
+.turn a span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #526071); }
+.formula-block { margin: 0.85rem 0; padding: 0.65rem 1rem; background: var(--bg, #faf9f7); border-radius: 6px; overflow-x: auto; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9rem; }
+.chapter-box { margin: 1rem 0 1.35rem; padding: 0.78rem 1.05rem; background: var(--accent-soft, #eef4fa); border: 1px solid var(--border, #dfe4ea); border-left: 3px solid var(--accent, #1d4e89); border-radius: 6px; font-size: 0.94rem; }
+.chapter-box strong { color: var(--accent, #1d4e89); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 214</p>
+<h1>Problem 214: Strict interior &tau; &gt; 0 copositivity for Monograph OP-2.5 (P6, M = 3)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Monograph OP-2.5, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/op25-p6-copositivity/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/how-large.html">Chapter 7: The size of the error</a>.</strong> Closes the entire strict interior positive-product correlation regime (&tau; &gt; 0) of the three-asset reduced P6 copositivity problem.</div>
+<section class="section-card"><h2>The open problem</h2>
+<p>Monograph open problem <code>OP-2.5</code> (<code>P6</code>, <code>M = 3</code>): show copositivity of the reduced 3 &times; 3 symmetric quadratic form <code>symQuad3</code> arising from three-asset price-efficiency and information-aggregation bounds for strictly ordered eigenvalues <code>0 &lt; &lambda;<sub>3</sub> &lt; &lambda;<sub>2</sub> &lt; &lambda;<sub>1</sub> &lt; 1/2</code> and valid correlation matrices (rank 2 and rank 3).</p></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (all of &tau; &gt; 0 unconditionally closed; &tau; &lt; 0 remains open).</strong> In Lean 4.36 + Mathlib, <code>Main.lean</code> unconditionally proves <code>tau_pos_copositive</code>: for every strictly ordered spectrum <code>0 &lt; &lambda;<sub>3</sub> &lt; &lambda;<sub>2</sub> &lt; &lambda;<sub>1</sub> &lt; 1/2</code>, every positive correlation triple <code>(r<sub>12</sub>, r<sub>13</sub>, r<sub>23</sub>) &isin; (0, 1]<sup>3</sup></code> with <code>det(&rho;) &ge; 0</code> (covering both rank-2 and rank-3 correlation matrices), and every <code>v &isin; R<sub>&ge;0</sub><sup>3</sup></code>, the reduced quadratic form <code>symQuad3</code> (with the positive <code>A<sub>ij</sub></code> terms dropped) is nonnegative across all eight sign patterns of <code>(d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub>)</code>. Exact cubic-in-<code>u</code> simplex decompositions close the previously open <code>(1, 1, 0)</code> and <code>(0, 1, 1)</code> Schur-minor branches.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>For three correlated assets in the positive-product correlation regime, the reduced quadratic form governing cross-asset information aggregation never turns negative on the positive orthant, even on the rank-2 correlation boundary where signals are linearly dependent.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>OP25.P6M3</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>theorem tau_pos_copositive : 0 &lt; l3 -&gt; l3 &lt; l2 -&gt; l2 &lt; l1 -&gt; l1 &lt; 1/2 -&gt; r12,r13,r23 in (0,1] -&gt; detCorr &gt;= 0 -&gt; v1,v2,v3 &gt;= 0 -&gt; 0 &lt;= symQuad3 m11 m22 m33 d1 d2 d3 v1 v2 v3</code></div><p>Supporting milestones include <code>limitN_quad_nonneg</code>, <code>not_d1_neg_and_d3_neg</code>, <code>d1_sq_le_4m22m33</code>, <code>d2_sq_le_4m11m33</code>, <code>d3_sq_le_4m11m22</code>, <code>c1_neg_and_c3_neg_of_t2_neg</code>, <code>schur_110_unconditional</code>, and <code>schur_011_unconditional</code>.</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<ul>
+<li>The <code>&tau; &lt; 0</code> regime (<code>&Pi;<sub>&Lambda;</sub> &ge; 0</code> and the excess bound) remains open beyond the proved <code>piLambda_c1_num_pos</code>, <code>piLambda_c3_num_pos</code>, and <code>limitN_quad_nonneg</code> lemmas.</li>
+<li>The matrix-trace-to-<code>symQuad3</code> bridge (checked in exact Python <code>Fraction</code> arithmetic), sign-flip symmetry for two-negative <code>&tau; &gt; 0</code> triples, and degenerate boundary cases (<code>&lambda;<sub>i</sub> = &lambda;<sub>j</sub></code>, <code>&lambda;<sub>3</sub> = 0</code>, <code>&lambda;<sub>1</sub> = 1/2</code>, <code>&tau; = 0</code>) are not yet formalized inside <code>tau_pos_copositive</code>.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (from <code>Main_r5.lean</code>, commit <code>01cf1047b</code>, 3,029 lines, 186,202 bytes, Lean 4.36 + Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, 45/45 audited main theorems and lemmas strictly <code>[propext, Classical.choice, Quot.sound]</code>).</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/op25-p6-copositivity/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/op25-p6-copositivity/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (header summary) (3,029 lines total)</summary><pre><code>namespace OP25.P6M3
+-- Closes all 8 sign patterns of (d1, d2, d3) for tau &gt; 0,
+-- 0 &lt; l3 &lt; l2 &lt; l1 &lt; 1/2, r_ij in (0, 1], detCorr &gt;= 0 (rank-2 &amp; rank-3).
+-- Exact cubic-in-u simplex decompositions close schur_110_unconditional
+-- and schur_011_unconditional; master theorem: tau_pos_copositive.</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Earlier rounds closed the single-negative and two-positive branches but left the <code>(1, 1, 0)</code> and <code>(0, 1, 1)</code> Schur-minor cases open for <code>c<sub>1</sub>, t<sub>2</sub>, c<sub>3</sub> &lt; 0</code>.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search on 26 December 2026 across arXiv, Crossref, OpenCitations, Zenodo, DataCite (including all 15 frequent depositors), and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>Independent AI statement check (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>) compiled <code>Main_r5.lean</code> in Lean 4.36, audited 45/45 axioms, and verified a concrete rank-2 boundary witness at <code>detCorr(0.9, 0.9, 0.62) = 0</code>. No independent human referee has examined it.</p></section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="babaioff-uncommitted-npt.html"><span>Previous</span>Problem 213: BKL (EC 2012) Example 5.3 exact peeling optimum (Part)</a>
+<a href="quint-weretka-2022-learning-cycle.html"><span>Next</span>Problem 215: Quint and Weretka (2022) learning cycle counterexample (Whole)</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.78, 26 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
