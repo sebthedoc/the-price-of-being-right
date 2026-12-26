@@ -658,33 +658,33 @@ def build_overview(
 
 {chr(10).join(theme_sections)}
 
-    <details class="chapter" id="words-and-letters">
-      <summary><h2>Words and letters</h2></summary>
+    <section id="words-and-letters">
+      <h2>Words and letters</h2>
       <div style="padding-top:0.65rem;">
 {words_html.replace('<h2 id="words-and-letters">Words and letters</h2>', '').strip()}
       </div>
-    </details>
+    </section>
 
-    <details class="chapter">
-      <summary><h2>What they say together</h2></summary>
+    <section>
+      <h2>What they say together</h2>
       <div style="padding-top:0.65rem;">
 {together_html.replace('<h2 id="what-they-say-together">What they say together</h2>', '').strip()}
       </div>
-    </details>
+    </section>
 
-    <details class="chapter">
-      <summary><h2>What failed</h2></summary>
+    <section>
+      <h2>What failed</h2>
       <div style="padding-top:0.65rem;">
 {failed_html.replace('<h2 id="what-failed">What failed</h2>', '').strip()}
       </div>
-    </details>
+    </section>
 
-    <details class="chapter">
-      <summary><h2>What is not known</h2></summary>
+    <section>
+      <h2>What is not known</h2>
       <div style="padding-top:0.65rem;">
 {unknown_html.replace('<h2 id="what-is-not-known">What is not known</h2>', '').strip()}
       </div>
-    </details>
+    </section>
 
     <section class="results-links">
       <h2>Open problems solved</h2>

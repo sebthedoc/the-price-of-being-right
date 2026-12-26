@@ -451,18 +451,18 @@
       </div>
     </section>
 
-    <details class="chapter" id="words-and-letters">
-      <summary><h2>Words and letters</h2></summary>
+    <section id="words-and-letters">
+      <h2>Words and letters</h2>
       <div style="padding-top:0.65rem;">
 <p>A price is right, relative to stated information, if it equals what that information leads one to expect of the later payments, discounted for time and for risk. The error is the distance from that value. It is <em>visible</em> if the information is public, and <em>hidden</em> if only some people have it or could get it at a cost. A <em>corrector</em> is anybody who trades against an error. The <em>typical</em> error is the root of the mean square.</p>
 <p>In the results on hidden errors (1, 2, 3, 9, 10, 11, 12 and 22) the price is the best estimate that the public can make from the total of all orders. The orders of people who know nothing special are random and are called the noise. Nobody asks for interest or for pay for risk. There <math alttext="\mu_t"><msub><mi>μ</mi><mi>t</mi></msub></math> is the value at the time <math alttext="t"><mi>t</mi></math>, <math alttext="p_t"><msub><mi>p</mi><mi>t</mi></msub></math> is the price, <math alttext="V"><mi>V</mi></math> is the mean square of <math alttext="\mu_t-p_t"><mrow><msub><mi>μ</mi><mi>t</mi></msub><mo>−</mo><msub><mi>p</mi><mi>t</mi></msub></mrow></math> over the life of the market, and <math alttext="V_0"><msub><mi>V</mi><mn>0</mn></msub></math> is what <math alttext="V"><mi>V</mi></math> would be if nobody traded on knowledge. In the results on visible errors (4 to 8 and 13 to 21) the value is the best public estimate, without interest or pay for risk, except that results 18 and 19 count the return that people ask for. In results 13 to 17 the right price is put at 1, so that an error of 0.5 means a price half too high. <em>Believers</em> are people who hold a mistake about the price, and <em>units</em> are the houses, shares or other things that are traded. Result 23 is about markets in which nobody knows more than the public. In results 13 to 23 each letter means what is said beside it there.</p>
 <p><em>Capacity</em> is the means to trade: money, credit and people. With the capacity <math alttext="T"><mi>T</mi></math>, orders at the rate <math alttext="x"><mi>x</mi></math> cost <math alttext="x^2/(2T)"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>/</mo><mo stretchy="false">(</mo><mn>2</mn><mi>T</mi><mo stretchy="false">)</mo></mrow></math> for each unit of time, so twice the pace costs four times as much. The numbers in the examples are invented. The sources stand in full in the chapters.</p>
 <p>"Verified in the ledger" means that an AI session has read or derived the proof again and that the statement has not changed since; the name in brackets finds the record in the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>. Result 4 is checked in full by the proof assistant Lean, within its assumption on demand, and one step of result 5. For result 7 the older text reports a check that takes the demand of the correctors as given; its files are not in the repository. The others rest on proofs in prose. For results 13 to 23: the ledger has readings of the theorems behind results 13 (<code>z:thm:cond</code>, <code>z:thm:amount</code>), 14 (<code>z:thm:keep</code>, <code>z:thm:boom</code>), 15 (<code>w:thm:mean</code>, <code>w:thm:both</code>), the first half of 19 (<code>lw:thm:wait</code>) and 23 (<code>wn:thm:same_law</code>, <code>wn:thm:cap</code>). Where a reading asked for changes, they were made before print. The others had no record in the ledger when this was written; their texts say who has read them.</p>
       </div>
-    </details>
+    </section>
 
-    <details class="chapter">
-      <summary><h2>What they say together</h2></summary>
+    <section>
+      <h2>What they say together</h2>
       <div style="padding-top:0.65rem;">
 <p>What drives a price towards the right value is pay. Whoever knows better earns by trading against the error, and the trade removes it. This force is real, and in our models it is strong: where many people know the value and commit their means before they see the error, a price can end as near to it as the cost and the risk of the work allow, however large the error would be without them (1, 7).</p>
 <p>The same force explains why an error can stay. Pay comes from the error, so correction stops while some of it is left. What is left can be small, or it can be most of the error, and the theorems say what decides:</p>
@@ -481,20 +481,20 @@
 <p>Three things that are often taken as signs of a right price are none in these models: that there are many investors (4), that nobody in the market can beat the price by much (2), and that returns look fair (5). And more of a good thing does not always help. Cheaper correction, more money and more frequent trading each make the price better in some of these markets, and worse, or slower to halve its error, in others (3, 8, 12).</p>
 <p>This is not yet one theory. The results on hidden errors belong together, and so in part do those on visible ones: one condition says when such an error can stand still if it lives on belief (13), and results 14 and 16 grow out of it. We have no proof that joins the two, and we do not use a result on one kind as an argument about the other.</p>
       </div>
-    </details>
+    </section>
 
-    <details class="chapter">
-      <summary><h2>What failed</h2></summary>
+    <section>
+      <h2>What failed</h2>
       <div style="padding-top:0.65rem;">
 <p><em>Our rule for the size of an error could not be confirmed.</em> For visible errors it divides the yearly cost of holding by the share of the gap that goes away each year. We fixed it and its inputs, and then held it against ten published cases, most of whose outcomes were known to its author. Seven of them bear on visible errors, and we set these apart only after we knew the outcomes. Our rule came within a factor of three in five of the seven, and a plainer one, cost divided by the speed of payment, in four. Our lead rests on two cases that depend on a speed which nobody has measured and which we had set ourselves. Without them the plainer rule does better. No case could test the rule for hidden errors. (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-large/the-size-of-the-error.pdf">Chapter 7</a>, Section 7.3.12.)</p>
 <p><em>Our prediction on how fast large gaps close was refuted.</em> By result 8 a large gap should lose the same number of points a year whatever its size. Before we collected any figures we wrote down what would count: the yearly gain from betting on closing gaps should grow less than half in proportion to their size. For 462 American and Canadian closed-end funds from 1985 to 2001 it grew more than in proportion. Where the discount is 10 per cent larger, the gain is about 14 per cent larger (our arithmetic from the figures of Flynn, 2005, a working paper, before the costs of trading). The figures cover only funds that still existed in 2001, and the test cannot tell whether the rule failed or our guess about the pay for risk that went into it. It should not be put forward as a law of real gaps. (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/how-long-errors-last.pdf">Chapter 8</a>, Section 8.3.7.)</p>
 <p><em>Published changes of cost gave our laws no support.</em> The laws say with which power an error should grow as correction becomes dearer. For the episodes that we chose, the predictions were powers from one third to one. Three episodes could be read, where we had asked for four, and their powers ran from -1.7 to 0.32. The only published figure we could read that touches hidden errors counted against us, by a rule that we had fixed beforehand: a power of -0.23, with a standard error of 0.11 (<a href="chapters/how-large.html">Chapter 7</a>). No study gives the whole cost of a corrector, so this does not refute the laws. It does refute the claim that published changes of fees and taxes show them. (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/open/background/the-record.pdf"><em>The record</em></a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/who-wins.pdf"><em>Who wins</em></a>, Section 14.)</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/open/background/the-record.pdf"><em>The record</em></a> lists more ideas that were false, empty or already known.</p>
       </div>
-    </details>
+    </section>
 
-    <details class="chapter">
-      <summary><h2>What is not known</h2></summary>
+    <section>
+      <h2>What is not known</h2>
       <div style="padding-top:0.65rem;">
 <ul>
 <li>Whether any of these results holds in a real market. What is missing is above all measurements: what correctors pay and when, how much money stands ready, and how alike the mistakes of investors are, weighted by money.</li>
@@ -508,7 +508,7 @@
 </ul>
 <p>More of them, and what is being tried, is on the page <a href="https://sebthedoc.github.io/the-price-of-being-right/open-questions.html">Open questions</a>. Each chapter ends with its own.</p>
       </div>
-    </details>
+    </section>
 
     <section class="results-links">
       <h2>Open problems solved</h2>
