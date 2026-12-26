@@ -1,25 +1,25 @@
-# Problem 211 (Part): Anthropelos and Kardaras (2017), `n = 4, |Omega| = 3` disproof of Nash risk-sharing uniqueness
+# Problem 211 (Whole): Anthropelos and Kardaras (2017), full Lean 4.36.0 disproof of Nash risk-sharing uniqueness
 
 - **Paper:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3` (8 Jul 2016), Section 3.4, p. 27 (Propositions 3.5-3.6).
-- **Status:** Part (cleared both independent gates in `wave219-gates/`: `STATEMENT_CHECK = PARTIAL | part`, `SECOND_SEARCH = YES`).
-- **Edition:** `v53.77` (26 December 2026).
+- **Status:** Whole (upgraded from `part` to `whole` in Edition `v53.79`; cleared both independent gates in `wave219-gates/ak-4agent-disproof/`: `STATEMENT_CHECK = YES | SCOPE: whole` on `AKDisproofFull.lean`, `SECOND_SEARCH = YES`).
+- **Edition:** `v53.77` (initial `part` release), upgraded to `whole` in `v53.79` (26 December 2026).
 
 ## Main file
 
+- [`AKDisproofFull.lean`](AKDisproofFull.lean) (commit `6adaa5125`, 2,805 lines, 197,699 bytes, SHA-256 `60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee`, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, 0 errors, 0 warnings, 0 forbidden tokens, 10/10 checked theorems strictly `[propext, Classical.choice, Quot.sound]`):
+  Proves from first principles, with zero numerical gap and no reliance on degree theory, Poincare-Hopf, or external scripts, the existence of three pairwise distinct Nash risk-sharing equilibria for the explicit exact-rational, `Z_2`-symmetric 4-agent, 3-state CARA game `(delta, Cstar, Qstar)` with `delta = (1/100, 1/100, 97/100, 1/100)`:
+  - `AKDisproofFull.ak_4agent_3state_nonuniqueness`: `∃ z1 z2 z3 : Fin 4 → ℝ, z1 ≠ z2 ∧ z2 ≠ z3 ∧ z1 ≠ z3 ∧ IsNashEq z1 ∧ IsNashEq z2 ∧ IsNashEq z3`
+  - `IsNashEq z` directly encodes the printed Propositions 3.5-3.6 equations: `z ∈ Δ_4`, strict interior feasibility `C i w > -deltaNeg i`, market clearing `∑_i C i w = 0`, valid pricing measure `q w > 0`, `∑_w q w = 1`, eq. (3.17), normalized eq. (3.19), and `E^{Q(z)}[C_i(z)] = 0`.
+  - Pairwise distinctness `z2 0 < 0 = z1 0 < z3 0` is proved via certified intermediate value theorem brackets on disjoint rational intervals `[21/25, 43/50]`, `{16501/16998}`, and `[3327/1000, 8319/2500]`, with all `Real.log` bounds proved from first principles using the elementary `arctanh` series remainder inequality (`log_ratio_lower`, `log_ratio_upper`).
+  - Also checked on standard axioms only: `isNashEq_z1`, `exists_continuous_root_antitone`, `exists_continuous_root_mono`, `isNashEq_of_z2_root`, `exists_nashEq_on_bracket'`, `exists_nashEq_z2`, and `exists_nashEq_z3`.
+
+## Companion file
+
 - [`Main.lean`](Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 5,100 bytes, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings, 0 `sorry`, 13/13 declarations strictly `[propext, Classical.choice, Quot.sound]`):
-  Certifies an exact rational, `Z_2`-symmetric 4-agent, 3-state feasible Nash risk-sharing equilibrium `(delta, q, C)` with `delta = (1/100, 1/100, 97/100, 1/100)` and `q = (8499/25000, 16501/50000, 16501/50000)`:
-  - `AKUniq.delta_pos`, `AKUniq.delta_sum`, `AKUniq.q_pos`, `AKUniq.q_sum`
-  - `AKUniq.feasible_pos` (strict interior feasibility `C i w + deltaNeg i > 0`)
-  - `AKUniq.market_clearing` (`sum_i C i w = 0`) and `AKUniq.zero_mean_eq` (`sum_w q w * C i w = 0`)
-  - `AKUniq.S_pos`, `AKUniq.z2_symmetry`, `AKUniq.jacobian_col_sum`
-  - `AKUniq.det_Jr_exact`, `AKUniq.det_Jr_neg`, and `AKUniq.ak_4agent_3state_counterexample_jac_neg` (`det(J_r) ~ -14.730849398077888 < 0`).
+  Certifies the exact rational equilibrium `(delta, q, C)` at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)`, zero Jacobian column sums, and exact negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`.
 
-## Independent verification summary
+## Notes on hypotheses and remaining sub-case
 
-- Exact rational `fractions.Fraction` and 100-digit `mpmath` audit confirmed every printed hypothesis of Anthropelos and Kardaras (2017): strictly positive risk tolerances, strictly positive mutually equivalent heterogeneous beliefs on a finite space, bounded zero-mean endowments, strict interior feasibility, market clearing, and exact equilibrium FOCs/SOCs.
-- Three distinct strictly interior Nash equilibria `z^(1), z^(2), z^(3) in Delta_4` were verified to 100 digits (`max |F_i| <= 1.06e-99` at `z^(1) = 0`, `<= 2.50e-101` at `z^(2)`, `<= 2.86e-101` at `z^(3)`), with Poincare-Hopf indices `(-1) + (+1) + (+1) = +1`.
-
-## Honest caveats
-
-- `Main.lean` certifies the exact rational equilibrium properties and negative algebraic Jacobian determinant `det(J_r) < 0` at `z^(1) = 0`. Propositions 3.5-3.6, the Fréchet derivative identification `J = DF(0)`, the existence of `z^(2)` and `z^(3)`, the degree `+1` argument, and the implicit-function-theorem extension to all `n >= 4, |Omega| >= 3` are not formalized in Lean.
-- The `n = 3, |Omega| >= 3` case of the paper's "three or more agents" open question remains open.
+- Theorem 3.2 of Anthropelos and Kardaras (2017) is cited to equate Definition 3.1 Nash equilibria with the printed Propositions 3.5-3.6 equations encoded in `IsNashEq`.
+- The Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z ↦ z + E^{Q*}[C*]` inside `Δ_4` (leaving all equations and distinctness unchanged), and the game admits a pure strictly positive heterogeneous-beliefs realization on 3 states (extreme ratios down to `4.13e-120`, strictly positive mathematically).
+- The universal uniqueness question for "three or more agents" (`n >= 3`) is completely disproved in Lean 4.36.0. The narrower refined sub-case `n = 3, |Omega| >= 3` remains open (while `|Omega| = 2` for all `n >= 2` is separately proved unique).

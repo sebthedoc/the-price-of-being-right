@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 202 published open problems in this field (146 in full and 56 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 202 published open problems in this field (147 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -6929,19 +6929,19 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 ---
 
-### Problem 211: Disproof of Nash risk-sharing uniqueness for `n = 4, |Omega| = 3` (Part)
+### Problem 211: Disproof of Nash risk-sharing uniqueness for `n >= 3` (via `n = 4, |Omega| = 3`) (Whole)
 
 **Source:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3`, Section 3.4, p. 27.
 
-**Whole or part:** part.
+**Whole or part:** whole (upgraded from part to whole in Edition `v53.79`).
 
 *The question.* Is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?
 
-*The answer.* Part only (disproves uniqueness at `n = 4, |Omega| = 3`, satisfying every printed hypothesis; `n = 3, |Omega| >= 3` remains open). `Main.lean` certifies an exact rational `Z_2`-symmetric equilibrium with `delta = (1/100, 1/100, 97/100, 1/100)`, `q = (8499/25000, 16501/50000, 16501/50000)`, strict interior feasibility, market clearing, zero-mean Nash condition, zero Jacobian column sums, and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Independent 100-digit `mpmath` checks confirm three distinct strictly interior Nash equilibria `z^(1), z^(2), z^(3) in Delta_4` (`max |F_i| <= 1.06e-99` at `z^(1) = 0`) with index sum `(-1) + (+1) + (+1) = +1`. Propositions 3.5-3.6, `J = DF(0)`, `z^(2)` and `z^(3)`, the degree `+1` step, and the IFT extension to `n >= 4, |Omega| >= 3` remain outside Lean.
+*The answer.* No (whole disproof of the universal `n >= 3` uniqueness question, upgraded from part to whole in `v53.79`). `AKDisproofFull.lean` gives a completely self-contained, zero-numerical-gap Lean 4.36.0 proof (`ak_4agent_3state_nonuniqueness`) of three pairwise distinct Nash risk-sharing equilibria (`z2 0 < 0 = z1 0 < z3 0`) satisfying every printed equation of Propositions 3.5-3.6 for an explicit exact-rational, `Z_2`-symmetric 4-agent, 3-state CARA game with `delta = (1/100, 1/100, 97/100, 1/100)`. All `Real.log` bounds are proved from first principles using the elementary `arctanh` series remainder inequality, and the three equilibria are separated on disjoint rational intervals `[21/25, 43/50]`, `{16501/16998}`, and `[3327/1000, 8319/2500]` via `intermediate_value_Icc'`, with zero reliance on degree theory, Poincare-Hopf, or external scripts. Companion `Main.lean` certifies the exact rational equilibrium at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)` and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Theorem 3.2 equates Definition 3.1 Nash equilibria with Propositions 3.5-3.6; the Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z -> z + E^{Q*}[C*]` inside `Delta_4` (admitting a pure strictly positive heterogeneous-beliefs realization on 3 states, ratios down to `4.13e-120`); and the narrower refined sub-case `n = 3, |Omega| >= 3` remains open.
 
-*Lean.* [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 5,100 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 13/13 declarations strictly `[propext, Classical.choice, Quot.sound]`).
+*Lean.* [AKDisproofFull.lean](proofs/open-problems-solved/ak-4agent-disproof/AKDisproofFull.lean) (commit `6adaa5125`, 2,805 lines, 197,699 bytes, SHA-256 `60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee`, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, zero errors/warnings/forbidden tokens, 10/10 checked theorems strictly `[propext, Classical.choice, Quot.sound]`). Companion: [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 13/13 declarations strictly standard axioms).
 
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 18/18 S2 and 23/23 OpenCitations citing works screened). No independent human referee has examined it.
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Upgrade Re-Check on `AKDisproofFull.lean`: `VERDICT: YES | SCOPE: whole`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 18/18 S2 and 23/23 OpenCitations citing works screened). No independent human referee has examined it.
 
 ---
 
