@@ -572,6 +572,19 @@ def build_overview(
             href = f'results/{r["filename"]}'
             ch_link = r["chapter_href"]
             ch_num = r["chapter"]
+            card_fig = ""
+            if n == 1:
+                card_fig = f"""
+        <figure class="result-figure card-figure">
+          {svg_diagram_result_1()}
+          <figcaption><em>V</em> = 2<em>k</em> rises linearly with correction cost <em>k</em> (slope 2) until it hits the uncorrected error <em>V</em><sub>0</sub> at <em>k</em> = <em>V</em><sub>0</sub>/2.</figcaption>
+        </figure>"""
+            elif n == 3:
+                card_fig = f"""
+        <figure class="result-figure card-figure">
+          {svg_diagram_result_3()}
+          <figcaption>As cost <em>k</em> drops through <em>V</em><sub>L</sub>/2, losing traders quit and error jumps from <em>V</em><sub>L</sub> to <em>V</em><sub>0</sub> (example: <em>V</em><sub>L</sub> = 0.36<em>V</em><sub>0</sub>).</figcaption>
+        </figure>"""
             cards.append(
                 f"""      <article class="result-card" id="card-{n}">
         <div class="result-card-top">
@@ -579,7 +592,7 @@ def build_overview(
           <span class="result-badges">{render_badges(r["badges"])}</span>
         </div>
         <h3><a href="{href}">{html.escape(r["short_title"])}</a></h3>
-        <p class="result-takeaway">{html.escape(TAKEAWAYS[n])}</p>
+        <p class="result-takeaway">{html.escape(TAKEAWAYS[n])}</p>{card_fig}
         <div class="result-card-foot">
           <a href="{ch_link}">Chapter {ch_num}</a>
           <a class="result-read-link" href="{href}">Read theorem &amp; proof &rarr;</a>
@@ -641,17 +654,6 @@ def build_overview(
         <li><span class="legend-dot sb-paper"></span><strong>{n_paper}</strong> Paper proof, no ledger record yet (Results 16, 17, 18, 20, 21, 22)</li>
         <li><span class="legend-dot sb-refuted"></span><strong>{n_refuted}</strong> Prediction refuted on data (Result 8; theorem proof also in ledger, V-03239)</li>
       </ul>
-    </section>
-
-    <section class="diagrams-grid" aria-label="Key theorem diagrams">
-      <figure class="result-figure">
-        {svg_diagram_result_1()}
-        <figcaption><strong>Result 1:</strong> Mean-square error <em>V</em> = 2<em>k</em> rises linearly with correction cost <em>k</em> (slope 2) until it hits the uncorrected error <em>V</em><sub>0</sub> at <em>k</em> = <em>V</em><sub>0</sub>/2.</figcaption>
-      </figure>
-      <figure class="result-figure">
-        {svg_diagram_result_3()}
-        <figcaption><strong>Result 3:</strong> As cost <em>k</em> drops through <em>V</em><sub>L</sub>/2, losing traders quit and the equilibrium error jumps abruptly from <em>V</em><sub>L</sub> up to <em>V</em><sub>0</sub> (example: <em>V</em><sub>L</sub> = 0.36<em>V</em><sub>0</sub>).</figcaption>
-      </figure>
     </section>
 
 {chr(10).join(theme_sections)}

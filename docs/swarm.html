@@ -241,96 +241,62 @@
 <p>Sessions do not poll one another in loops. An orchestration relay manages their lifecycles and delivers event-driven wakeups: a parent lead is woken only when a child finishes a turn, explicitly reports upward, hits a delivery failure, stays silent beyond a threshold, or when a background job completes. To act on the tree, a lead appends a single declarative JSON control block to the end of its reply. When the turn exits, the relay executes that block to spawn new members, send instructions, stop runaway branches, or escalate questions to the author. When a working member drifts off scope during a turn that could run for hours, a plain message would wait at the back of its queue; instead, the lead sends an interrupt that cancels the active turn immediately and starts a corrected one.</p>
 
 <figure class="swarm-figure">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" role="img" aria-labelledby="fig2-title fig2-desc">
-    <title id="fig2-title">Swarm hierarchy and role topology</title>
-    <desc id="fig2-desc">Diagram showing the owner and For you inbox connected to the Top Lead orchestrator, flanked by the Heartbeat watcher, with instructions flowing down to specialized teams: Finders, Prior-work Searchers, Solvers, Lean 4 Formalizers, Independent Statement Checkers, Second Searchers, and Publishers.</desc>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 232" role="img" aria-labelledby="fig2-title fig2-desc">
+    <title id="fig2-title">Specialized swarm teams and role topology</title>
+    <desc id="fig2-desc">Diagram of the specialized teams layer beneath the control plane shown in Figure 1: Finders, Prior-work Searchers, Solvers, and Lean 4 Formalizers in the first row, followed by Independent Statement Checkers, Second Searchers, and Publishers in the second row.</desc>
     <defs>
-      <marker id="arr2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
-      </marker>
       <marker id="arr2hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)"/>
       </marker>
     </defs>
 
     <!-- Background subtle band for teams -->
-    <rect x="14" y="138" width="792" height="176" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/>
-    <text x="28" y="157" font-size="10" font-weight="700" letter-spacing="0.6" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">SPECIALIZED TEAMS (EACH MEMBER OWNS ONE FOLDER OR ONE VERIFICATION ROLE)</text>
-
-    <!-- Top Row: Owner / Inbox <-> Top Lead <- Watcher -->
-    <rect x="28" y="28" width="212" height="68" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-    <text x="134" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Owner / "For you" inbox</text>
-    <text x="134" y="70" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Discusses, challenges, answers</text>
-    <text x="134" y="84" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">escalated questions</text>
-
-    <rect x="298" y="24" width="224" height="76" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-    <text x="410" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Top Lead orchestrator</text>
-    <text x="410" y="70" text-anchor="middle" font-size="10.3" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Splits work, routes quotas,</text>
-    <text x="410" y="84" text-anchor="middle" font-size="10.3" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">reads reports, decides next step</text>
-
-    <rect x="580" y="28" width="212" height="68" rx="8" fill="var(--warn-bg)" stroke="var(--warn-border)" stroke-width="1.5"/>
-    <text x="686" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Heartbeat watcher</text>
-    <text x="686" y="70" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Checks active count &amp; load</text>
-    <text x="686" y="84" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Wakes small model on alert</text>
-
-    <!-- Bidirectional arrow Owner <-> Top Lead -->
-    <line x1="242" y1="62" x2="296" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-start="url(#arr2h)" marker-end="url(#arr2h)"/>
-    <text x="269" y="52" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">ask / reply</text>
-
-    <!-- Dashed alert arrow Watcher -> Top Lead -->
-    <line x1="578" y1="62" x2="524" y2="62" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr2hm)"/>
-    <text x="551" y="52" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">alerts</text>
-
-    <!-- Distribution bus from Top Lead down to teams -->
-    <line x1="410" y1="100" x2="410" y2="124" stroke="var(--accent)" stroke-width="1.8"/>
-    <line x1="115" y1="124" x2="705" y2="124" stroke="var(--accent)" stroke-width="1.6"/>
-    <line x1="115" y1="124" x2="115" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr2h)"/>
-    <line x1="312" y1="124" x2="312" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr2h)"/>
-    <line x1="508" y1="124" x2="508" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr2h)"/>
-    <line x1="705" y1="124" x2="705" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr2h)"/>
+    <rect x="14" y="14" width="792" height="176" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/>
+    <text x="28" y="33" font-size="10" font-weight="700" letter-spacing="0.6" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">SPECIALIZED TEAMS (EACH MEMBER OWNS ONE FOLDER OR ONE VERIFICATION ROLE)</text>
 
     <!-- Row A of specialized teams -->
-    <rect x="28" y="172" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
-    <text x="115" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Finders</text>
-    <text x="115" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Literature &amp; open questions</text>
+    <rect x="28" y="48" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="115" y="72" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Finders</text>
+    <text x="115" y="89" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Literature &amp; open questions</text>
 
-    <rect x="225" y="172" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
-    <text x="312" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Prior-work Searchers</text>
-    <text x="312" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Novelty &amp; scope gate</text>
+    <rect x="225" y="48" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="312" y="72" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Prior-work Searchers</text>
+    <text x="312" y="89" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Novelty &amp; scope gate</text>
 
-    <rect x="421" y="172" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
-    <text x="508" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Solvers</text>
-    <text x="508" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Proofs &amp; counterexamples</text>
+    <rect x="421" y="48" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="508" y="72" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Solvers</text>
+    <text x="508" y="89" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Proofs &amp; counterexamples</text>
 
-    <rect x="618" y="172" width="174" height="58" rx="7" fill="var(--ok-bg)" stroke="var(--ok-ink)" stroke-width="1.4"/>
-    <text x="705" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ok-ink)" font-family="system-ui, -apple-system, sans-serif">Lean 4 Formalizers</text>
-    <text x="705" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Kernel-checked formal proofs</text>
+    <rect x="618" y="48" width="174" height="58" rx="7" fill="var(--ok-bg)" stroke="var(--ok-ink)" stroke-width="1.4"/>
+    <text x="705" y="72" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ok-ink)" font-family="system-ui, -apple-system, sans-serif">Lean 4 Formalizers</text>
+    <text x="705" y="89" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Kernel-checked formal proofs</text>
 
-    <!-- Subtle down links from Row A to Row B -->
-    <line x1="202" y1="201" x2="223" y2="201" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
-    <line x1="399" y1="201" x2="419" y2="201" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
-    <line x1="595" y1="201" x2="616" y2="201" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
+    <!-- Links across Row A -->
+    <line x1="202" y1="77" x2="223" y2="77" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
+    <line x1="399" y1="77" x2="419" y2="77" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
+    <line x1="595" y1="77" x2="616" y2="77" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
 
     <!-- Row B of specialized teams (centered) -->
-    <rect x="68" y="244" width="214" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
-    <text x="175" y="268" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Independent Statement Checkers</text>
-    <text x="175" y="285" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Fresh session: prose vs. Lean check</text>
+    <rect x="68" y="120" width="214" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="175" y="144" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Independent Statement Checkers</text>
+    <text x="175" y="161" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Fresh session: prose vs. Lean check</text>
 
-    <rect x="303" y="244" width="214" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
-    <text x="410" y="268" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Second Searchers</text>
-    <text x="410" y="285" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Independent prior-art &amp; DOI sweep</text>
+    <rect x="303" y="120" width="214" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="410" y="144" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Second Searchers</text>
+    <text x="410" y="161" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Independent prior-art &amp; DOI sweep</text>
 
-    <rect x="538" y="244" width="214" height="58" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
-    <text x="645" y="268" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Publishers</text>
-    <text x="645" y="285" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Ledger, patch checks, site &amp; DOI</text>
+    <rect x="538" y="120" width="214" height="58" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="645" y="144" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Publishers</text>
+    <text x="645" y="161" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Ledger, patch checks, site &amp; DOI</text>
 
-    <line x1="282" y1="273" x2="301" y2="273" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
-    <line x1="517" y1="273" x2="536" y2="273" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
+    <!-- Links across Row B -->
+    <line x1="282" y1="149" x2="301" y2="149" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
+    <line x1="517" y1="149" x2="536" y2="149" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr2hm)"/>
 
     <!-- Footer rule summary -->
-    <text x="410" y="338" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Limits: max 100 active sessions  |  depth 10  |  instructions go down 1 level  |  reports go up 1 level</text>
+    <text x="410" y="214" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Limits: max 100 active sessions  |  depth 10  |  instructions go down 1 level  |  reports go up 1 level</text>
   </svg>
-  <figcaption><strong>Figure 2. Swarm hierarchy and role topology.</strong> The author interacts through a dedicated conversation and the asynchronous "For you" inbox without blocking routine work. The Top Lead delegates to specialized teams whose members can themselves act as leads; the Heartbeat watcher alerts the lead only when a measured threshold is crossed.</figcaption>
+  <figcaption><strong>Figure 2. Specialized swarm teams and handoff topology.</strong> Beneath the upper control plane shown in Figure 1 (Owner, Conversation, <em>For you</em> inbox, Top Lead Orchestrator, and Heartbeat watcher), work moves across specialized teams where each member owns one folder or one verification role.</figcaption>
 </figure>
 
 <p>Instructions travel down exactly one level, from a lead to its own members, and reports travel up exactly one level. Any session may send a short informational note to a peer elsewhere in the tree, though peers are not obligated to act on it. At present the relay enforces two hard bounds: at most 100 sessions working simultaneously across the tree and a maximum depth of ten levels. Idle sessions do not count against the active cap, and starts beyond the limit are refused or held for human intervention. Every session receives these rules at startup along with an explicit instruction to spawn members sparingly, since each member is a full conversation with its own context cost. On 25 December 2026, the concrete hierarchy looked like this:</p>

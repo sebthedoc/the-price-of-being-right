@@ -56,9 +56,19 @@
       </ul>
     </section>
 
-    <section class="diagrams-grid" aria-label="Key theorem diagrams">
-      <figure class="result-figure">
-        <svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r1-title svg-r1-desc" xmlns="http://www.w3.org/2000/svg">
+
+    <section class="theme-section" id="theme-hidden-errors">
+      <h2>Hidden errors and the cost of correction</h2>
+      <div class="result-grid">
+      <article class="result-card" id="card-1">
+        <div class="result-card-top">
+          <span class="result-num">Result 1</span>
+          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span></span>
+        </div>
+        <h3><a href="results/result-1-error-settles-at-twice-cost.html">The error settles at twice the cost of correcting it</a></h3>
+        <p class="result-takeaway">When capacity is hired in advance for good, mean-square error settles at twice its cost (V = 2k) whenever 2k is below the uncorrected error.</p>
+        <figure class="result-figure card-figure">
+          <svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r1-title svg-r1-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="svg-r1-title">Result 1: Mean-square error V equals twice the correction cost k</title>
   <desc id="svg-r1-desc">Plot of mean-square error V (in units of V0) versus correction cost k (in units of V0). From k=0 to k=V0/2 the error rises linearly along V=2k. Above k=V0/2 nobody hires capacity and V stays flat at V0.</desc>
   <!-- Background grid -->
@@ -99,73 +109,8 @@
   <text x="210" y="149" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">slope = 2</text>
   <text x="449" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)" font-family="system-ui, sans-serif">No trade (V = V&#x2080;)</text>
 </svg>
-        <figcaption><strong>Result 1:</strong> Mean-square error <em>V</em> = 2<em>k</em> rises linearly with correction cost <em>k</em> (slope 2) until it hits the uncorrected error <em>V</em><sub>0</sub> at <em>k</em> = <em>V</em><sub>0</sub>/2.</figcaption>
-      </figure>
-      <figure class="result-figure">
-        <svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r3-title svg-r3-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="svg-r3-title">Result 3: Abrupt breakdown jump from VL to V0 as correction cost drops through VL/2</title>
-  <desc id="svg-r3-desc">Plot of mean-square error V against correction cost k. As k decreases toward VL/2, error falls along V=2k down to VL. At k=VL/2 the market breaks down and error jumps abruptly up to V0.</desc>
-  <!-- Breakdown zone shading -->
-  <rect x="78" y="54" width="131.4" height="184" fill="var(--bad-bg)" opacity="0.55"/>
-  <!-- Reference grid lines -->
-  <line x1="78" y1="54" x2="516" y2="54" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
-  <line x1="78" y1="171.8" x2="209.4" y2="171.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
-  <line x1="209.4" y1="54" x2="209.4" y2="238" stroke="var(--bad-ink)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7"/>
-  <!-- Axes -->
-  <line x1="78" y1="238" x2="522" y2="238" stroke="var(--ink)" stroke-width="1.6"/>
-  <line x1="78" y1="238" x2="78" y2="28" stroke="var(--ink)" stroke-width="1.6"/>
-  <polygon points="526,238 518,234 518,242" fill="var(--ink)"/>
-  <polygon points="78,24 74,32 82,32" fill="var(--ink)"/>
-  <!-- Breakdown branch: V = V0 for k <= VL/2 -->
-  <line x1="78" y1="54" x2="209.4" y2="54" stroke="var(--bad-ink)" stroke-width="3" stroke-linecap="round"/>
-  <!-- Active branch: V = 2k for VL/2 < k < V0/2 -->
-  <line x1="209.4" y1="171.8" x2="443" y2="54" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <!-- High cost cap: no trade for k >= V0/2 -->
-  <line x1="443" y1="54" x2="516" y2="54" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
-  <!-- Vertical jump arrow at k = VL/2 -->
-  <line x1="209.4" y1="162" x2="209.4" y2="66" stroke="var(--bad-ink)" stroke-width="2.2" stroke-dasharray="5 3"/>
-  <polygon points="209.4,61 204.4,71 214.4,71" fill="var(--bad-ink)"/>
-  <!-- Endpoints at discontinuity -->
-  <circle cx="209.4" cy="171.8" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.4"/>
-  <circle cx="209.4" cy="54" r="5" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.8"/>
-  <circle cx="443" cy="54" r="4" fill="var(--muted)"/>
-  <!-- Direction hint -->
-  <text x="340" y="218" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">&#x2190; cheaper correction (lower k)</text>
-  <!-- Tick marks -->
-  <line x1="73" y1="54" x2="78" y2="54" stroke="var(--ink)" stroke-width="1.4"/>
-  <line x1="73" y1="171.8" x2="78" y2="171.8" stroke="var(--ink)" stroke-width="1.4"/>
-  <line x1="209.4" y1="238" x2="209.4" y2="243" stroke="var(--ink)" stroke-width="1.4"/>
-  <line x1="443" y1="238" x2="443" y2="243" stroke="var(--ink)" stroke-width="1.4"/>
-  <!-- Y-axis labels -->
-  <text x="66" y="58" text-anchor="end" font-size="13" fill="var(--ink)" font-family="Georgia, serif" font-style="italic">V&#x2080;</text>
-  <text x="66" y="176" text-anchor="end" font-size="13" fill="var(--accent)" font-family="Georgia, serif" font-style="italic">V&#x2097;</text>
-  <text x="66" y="242" text-anchor="end" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
-  <text x="22" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 22 138)">Mean-square error V</text>
-  <!-- X-axis labels -->
-  <text x="78" y="259" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
-  <text x="209.4" y="259" text-anchor="middle" font-size="13" font-weight="600" fill="var(--bad-ink)" font-family="Georgia, serif" font-style="italic">V&#x2097;/2</text>
-  <text x="443" y="259" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="Georgia, serif" font-style="italic">V&#x2080;/2</text>
-  <text x="300" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Cost of capacity per unit time, k</text>
-  <!-- Direct annotations -->
-  <text x="143" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">No trade (V = V&#x2080;)</text>
-  <text x="220" y="114" text-anchor="start" font-size="12" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Jump to V&#x2080;</text>
-  <text x="348" y="128" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" font-family="Georgia, serif">V = 2k</text>
-  <text x="480" y="42" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">No trade</text>
-</svg>
-        <figcaption><strong>Result 3:</strong> As cost <em>k</em> drops through <em>V</em><sub>L</sub>/2, losing traders quit and the equilibrium error jumps abruptly from <em>V</em><sub>L</sub> up to <em>V</em><sub>0</sub> (example: <em>V</em><sub>L</sub> = 0.36<em>V</em><sub>0</sub>).</figcaption>
-      </figure>
-    </section>
-
-    <section class="theme-section" id="theme-hidden-errors">
-      <h2>Hidden errors and the cost of correction</h2>
-      <div class="result-grid">
-      <article class="result-card" id="card-1">
-        <div class="result-card-top">
-          <span class="result-num">Result 1</span>
-          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span></span>
-        </div>
-        <h3><a href="results/result-1-error-settles-at-twice-cost.html">The error settles at twice the cost of correcting it</a></h3>
-        <p class="result-takeaway">When capacity is hired in advance for good, mean-square error settles at twice its cost (V = 2k) whenever 2k is below the uncorrected error.</p>
+          <figcaption><strong>Result 1:</strong> Mean-square error <em>V</em> = 2<em>k</em> rises linearly with correction cost <em>k</em> (slope 2) until it hits the uncorrected error <em>V</em><sub>0</sub> at <em>k</em> = <em>V</em><sub>0</sub>/2.</figcaption>
+        </figure>
         <div class="result-card-foot">
           <a href="chapters/what-keeps-right.html">Chapter 4</a>
           <a class="result-read-link" href="results/result-1-error-settles-at-twice-cost.html">Read theorem &amp; proof &rarr;</a>
@@ -231,6 +176,59 @@
         </div>
         <h3><a href="results/result-3-better-correction-worst-price.html">Better means of correction can end in the worst price</a></h3>
         <p class="result-takeaway">If those who lose to correctors quit below the loss of a right price, cheaper capacity makes the error fall smoothly and then jump up to the worst value.</p>
+        <figure class="result-figure card-figure">
+          <svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r3-title svg-r3-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r3-title">Result 3: Abrupt breakdown jump from VL to V0 as correction cost drops through VL/2</title>
+  <desc id="svg-r3-desc">Plot of mean-square error V against correction cost k. As k decreases toward VL/2, error falls along V=2k down to VL. At k=VL/2 the market breaks down and error jumps abruptly up to V0.</desc>
+  <!-- Breakdown zone shading -->
+  <rect x="78" y="54" width="131.4" height="184" fill="var(--bad-bg)" opacity="0.55"/>
+  <!-- Reference grid lines -->
+  <line x1="78" y1="54" x2="516" y2="54" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="78" y1="171.8" x2="209.4" y2="171.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="209.4" y1="54" x2="209.4" y2="238" stroke="var(--bad-ink)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7"/>
+  <!-- Axes -->
+  <line x1="78" y1="238" x2="522" y2="238" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="78" y1="238" x2="78" y2="28" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="526,238 518,234 518,242" fill="var(--ink)"/>
+  <polygon points="78,24 74,32 82,32" fill="var(--ink)"/>
+  <!-- Breakdown branch: V = V0 for k <= VL/2 -->
+  <line x1="78" y1="54" x2="209.4" y2="54" stroke="var(--bad-ink)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Active branch: V = 2k for VL/2 < k < V0/2 -->
+  <line x1="209.4" y1="171.8" x2="443" y2="54" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+  <!-- High cost cap: no trade for k >= V0/2 -->
+  <line x1="443" y1="54" x2="516" y2="54" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Vertical jump arrow at k = VL/2 -->
+  <line x1="209.4" y1="162" x2="209.4" y2="66" stroke="var(--bad-ink)" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <polygon points="209.4,61 204.4,71 214.4,71" fill="var(--bad-ink)"/>
+  <!-- Endpoints at discontinuity -->
+  <circle cx="209.4" cy="171.8" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle cx="209.4" cy="54" r="5" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.8"/>
+  <circle cx="443" cy="54" r="4" fill="var(--muted)"/>
+  <!-- Direction hint -->
+  <text x="340" y="218" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">&#x2190; cheaper correction (lower k)</text>
+  <!-- Tick marks -->
+  <line x1="73" y1="54" x2="78" y2="54" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="73" y1="171.8" x2="78" y2="171.8" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="209.4" y1="238" x2="209.4" y2="243" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="443" y1="238" x2="443" y2="243" stroke="var(--ink)" stroke-width="1.4"/>
+  <!-- Y-axis labels -->
+  <text x="66" y="58" text-anchor="end" font-size="13" fill="var(--ink)" font-family="Georgia, serif" font-style="italic">V&#x2080;</text>
+  <text x="66" y="176" text-anchor="end" font-size="13" fill="var(--accent)" font-family="Georgia, serif" font-style="italic">V&#x2097;</text>
+  <text x="66" y="242" text-anchor="end" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <text x="22" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 22 138)">Mean-square error V</text>
+  <!-- X-axis labels -->
+  <text x="78" y="259" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <text x="209.4" y="259" text-anchor="middle" font-size="13" font-weight="600" fill="var(--bad-ink)" font-family="Georgia, serif" font-style="italic">V&#x2097;/2</text>
+  <text x="443" y="259" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="Georgia, serif" font-style="italic">V&#x2080;/2</text>
+  <text x="300" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Cost of capacity per unit time, k</text>
+  <!-- Direct annotations -->
+  <text x="143" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">No trade (V = V&#x2080;)</text>
+  <text x="220" y="114" text-anchor="start" font-size="12" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Jump to V&#x2080;</text>
+  <text x="348" y="128" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" font-family="Georgia, serif">V = 2k</text>
+  <text x="480" y="42" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">No trade</text>
+</svg>
+          <figcaption><strong>Result 3:</strong> As cost <em>k</em> drops through <em>V</em><sub>L</sub>/2, losing traders quit and the equilibrium error jumps abruptly from <em>V</em><sub>L</sub> up to <em>V</em><sub>0</sub> (example: <em>V</em><sub>L</sub> = 0.36<em>V</em><sub>0</sub>).</figcaption>
+        </figure>
         <div class="result-card-foot">
           <a href="chapters/not-corrected.html">Chapter 6</a>
           <a class="result-read-link" href="results/result-3-better-correction-worst-price.html">Read theorem &amp; proof &rarr;</a>
@@ -521,7 +519,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v53.46, 26 December 2026. Text CC BY 4.0; code Apache 2.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v53.52, 26 December 2026. Text CC BY 4.0; code Apache 2.0.</span>
       <span><a href="funding.html">Funding and competing interests</a>. No independent human referee has examined the results.</span>
     </div>
   </footer>
