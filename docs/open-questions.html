@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 16:07:35 UTC | Edition v53.71</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 16:16:38 UTC | Edition v53.72</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -474,16 +474,16 @@
   <p><strong>Already done:</strong> Separate mixed-MSR sub-question is already solved (problem #193). Numerical exploration done for discount factor 1/10 near uniform prior.</p>
   <p><strong>Still open:</strong> Does an equilibrium of Gamma-MSR exist in which information aggregates with probability 1 for generic priors and non-separable securities?</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-14 cespa and vives (2012): three-period dynamic trading inequalities ch. 7 partial lean / wall g. cespa and x. vives, dynamic trading and asset prices: keynes vs. hayek, restud 79(2), 539-580 (2012); iese wp-716. general n=3 backward reduction lean-verified (unique a3, period-2 fixed point a2, and both socs). period-1 fixed point a1 = f1(a1, a2) and proving alpha_{p1} &gt; 0, a1 &gt; 0, upsilon_{11} &gt; 0, upsilon_{21} &gt; 0, and rho1 &gt;= rho2 &gt; 1 at every linear equilibrium.">
+<article class="oq-card" data-tier="2" data-search="t2-14 cespa and vives (2012): three-period dynamic trading inequalities ch. 7 part solved cespa-vives-2012-three-period-rho-inequalities problem 202 lean 4.36 mathlib poincare miranda">
   <div class="oq-head">
     <span class="oq-id">T2-14</span>
-    <span class="oq-badge oq-wall">Partial Lean / Wall</span>
-    <span class="oq-chap">Ch. 7</span>
+    <span class="oq-badge oq-part">Part solved (Lean 4.36)</span>
+    <a class="oq-chap" href="chapters/how-large.html">Ch. 7</a>
   </div>
   <h3>Cespa and Vives (2012): three-period dynamic trading inequalities</h3>
-  <p class="oq-src"><strong>Source:</strong> G. Cespa and X. Vives, Dynamic Trading and Asset Prices: Keynes vs. Hayek, REStud 79(2), 539-580 (2012); IESE WP-716.</p>
-  <p><strong>Already done:</strong> General N=3 backward reduction Lean-verified (unique a3, period-2 fixed point a2, and both SOCs).</p>
-  <p><strong>Still open:</strong> Period-1 fixed point a1 = F1(a1, a2) and proving alpha_{P1} &gt; 0, a1 &gt; 0, Upsilon_{11} &gt; 0, Upsilon_{21} &gt; 0, and rho1 &gt;= rho2 &gt; 1 at every linear equilibrium.</p>
+  <p class="oq-src"><strong>Source:</strong> G. Cespa and X. Vives, <em>Dynamic Trading and Asset Prices: Keynes vs. Hayek</em>, REStud 79(2), 539-580 (2012); doi:10.1093/restud/rdr040.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.72 as <a href="solved/cespa-vives-2012-three-period-rho-inequalities.html">Problem 202 (Part)</a>:</strong> general N=3 backward reduction and pole-free lemmas plus exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib certifying <code>a_1 &lt; 0</code>, <code>alpha_P1 &lt; 0</code>, <code>rho_1 &lt; 0 &lt; 1 &lt; rho_2</code>, and all 10 SOCs &gt; 0 at interior <code>(beta=4/5, tau^2=1/100)</code> (both <code>detM</code> and <code>h1_11</code> patched and re-confirmed).</p>
+  <p><strong>Still open:</strong> Formalizing the 2D Poincare-Miranda theorem itself, <code>a_3</code> continuity, the eq. (A.46) derivation, global N=3 existence in Lean, and Lean certification of the Round-1 numerical <code>lambda_2 &lt; 0</code> witness.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-15 karatzas and kardaras (2007): instant arbitrage in the presence of jumps ch. 3 part solved karatzas-kardaras-2007-instant-arbitrage-jumps problem 200 pure lean 4.36 discrete algebraic core">
   <div class="oq-head">

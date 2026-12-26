@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 16:07:35 UTC | Edition v53.71**
+**Generated: 26 December 2026, 16:16:28 UTC | Edition v53.72**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.71: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.72: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -187,10 +187,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-14. Cespa and Vives (2012): three-period dynamic trading inequalities
 
-- **Status:** Partial Lean / Wall | **Chapter:** Ch. 7
+- **Status:** Part solved (exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib) | **Chapter:** Ch. 7
 - **Source:** G. Cespa and X. Vives, Dynamic Trading and Asset Prices: Keynes vs. Hayek, REStud 79(2), 539-580 (2012); IESE WP-716.
-- **Already done:** General N=3 backward reduction Lean-verified (unique a3, period-2 fixed point a2, and both SOCs).
-- **Still open:** Period-1 fixed point a1 = F1(a1, a2) and proving alpha_{P1} > 0, a1 > 0, Upsilon_{11} > 0, Upsilon_{21} > 0, and rho1 >= rho2 > 1 at every linear equilibrium.
+- **Already done:** **Part solved in v53.72 as [Problem 202 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/cespa-vives-2012-three-period-rho-inequalities.html):** general N=3 backward reduction and pole-free period-2/boundary-sign lemmas plus exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib certifying `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, and all 10 SOCs > 0 at interior `(beta=4/5, tau^2=1/100)` (both `detM` and `h1_11` patched and re-confirmed). Round-1 Python check also exhibits `lambda_2 < 0` (`lam2_lt_0_multi_eq2`).
+- **Still open:** Formalizing the 2D Poincare-Miranda theorem itself, `a_3` continuity, the derivation from eq. (A.46), global N=3 existence in Lean, and Lean certification of the `lambda_2 < 0` witness.
 
 ### T2-15. Karatzas and Kardaras (2007): instant arbitrage in the presence of jumps
 

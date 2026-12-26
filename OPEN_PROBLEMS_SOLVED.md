@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 188 published open problems in this field (145 in full and 43 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 190 published open problems in this field (145 in full and 45 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -196,6 +196,8 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [199. Dealer value-function regularity: continuous barrier, stationary-ODE, and terminal-corner failures](#problem-199-dealer-value-function-regularity) | Barzykin, Bergault and Gueant, 2023 | Part only: Lean 4.36 + Mathlib proves continuous-R barrier, stationary-ODE (`k = 0, lambda_0 = 0`), and terminal-corner regularity failures; full finite-horizon `(HJ)` with `k > 0, lambda_0 > 0`, and `J[u]` remains numerical. | part | [Main.lean](proofs/open-problems-solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity/Main.lean) |
 | [200. Instant arbitrage in the presence of jumps (Remark 3.17)](#problem-200-instant-arbitrage-in-the-presence-of-jumps) | Karatzas and Kardaras, 2007 | Part only: negative answer on paper for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds; discrete `Int`/`Nat` algebraic core in pure Lean 4.36. | part | [Main.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean) |
 | [201. Free one-sided limit order book Brownian limit conjecture](#problem-201-free-one-sided-limit-order-book-brownian-limit-conjecture) | Lakner, Reed and Simatos, 2017 | Part only: pure Lean 4.36 formalizes the discrete/combinatorial core for `conv s <= s.pastInf` (`pinnedInf`, `drop1Inf`), counterexamples for `lastPrice` and `reset0`, Skorokhod coupling, `2^n` expectation identities, and abstract Portmanteau contradiction; continuous-time weak convergence stays on paper and other five conventions are numerical. | part | [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) |
+| [202. Three-period dynamic trading inequalities and equilibrium counterexamples](#problem-202-cespa-vives-2012-three-period-rho-inequalities) | Cespa and Vives, 2012 | Part only. Exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib for interior `(beta=4/5, tau^2=1/100)` certifying `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, and all 10 SOCs > 0 (both `detM` and `h1_11` patched and re-confirmed). Global N=3 existence, 2D Poincare-Miranda, and eq. (A.46) derivation remain outside Lean; Round-1 `lambda_2 < 0` witness is numerical only. | part | [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) |
+| [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only. Lean 4.36 + Mathlib proves exact `delta = epsilon^(1/4)` rescaling invariance and asymptotic positivity under assumed `|rho_k| <= delta`; outward-rounded overlapping intervals certify `local_min_Q0_5.6e-7` (256/256 PASS). Continuous `boundary_1e-30`, continuous `|rho_k| <= delta`, and full-`N_k > 0` across all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [56. How bad is it when option quotes fail only the last condition?](#problem-56-when-option-quotes-fail-only-the-last-condition) | Gerhold and Gülüm, 2020 | No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. Zhiyuan Liu showed this before us, on 21 December 2026. | answered earlier by Zhiyuan Liu | [Main.lean](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean) |
 | [93. How large must trading costs be so that several traders in several assets do not trade back and forth?](#problem-93-the-trading-cost-that-keeps-linked-markets-calm) | Cordoni and Lillo, 2024 | Yes: the largest trading cost that is ever needed to keep trading calm is a quarter of the largest eigenvalue of the cross-impact matrix times the number of traders less one. Zhouding Liu showed this before us, on 5 November 2026. | answered earlier by Zhouding Liu | [Main.lean](proofs/open-problems-solved/cordoni-multi-asset-threshold/Main.lean) |
 
@@ -6727,3 +6729,35 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 *Lean.* [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) (855 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard kernel axioms only).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 202: Three-period dynamic trading inequalities and equilibrium counterexamples (Part)
+
+**Source:** Giovanni Cespa and Xavier Vives, *Dynamic Trading and Asset Prices: Keynes vs. Hayek*, *Review of Economic Studies* 79(2), 539-580 (2012), DOI `10.1093/restud/rdr040`.
+
+**Whole or part:** part.
+
+*The question.* In the three-period (`N = 3`) linear equilibrium of Cespa and Vives (2012), do `a_1 > 0`, `alpha_P1 > 0`, `rho_1 >= rho_2 > 1`, and `lambda_2 > 0` hold universally across admissible parameters, and does a linear equilibrium always exist?
+
+*The answer.* Part only. For the strictly interior tuple `(tau_v, tau_u, tau^1, tau^2, tau^3, tau_delta, gamma, beta) = (1000, 1/500, 1/3, 1/100, 250, 1/3, 250, 4/5)` on the compact box `[-482/100000, -481/100000] x [26322/100000, 26323/100000] x [1667329/100000, 1667331/100000]`, `Main.lean` certifies `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, period-3 IVT existence (`intermediate_value_Icc`) with `df_3 > 0`, strict Poincare-Miranda edge signs for `G2_tilde` and `G1`, and strict positivity of all 10 second-order conditions and denominators (including corrected `detM = detK / detS1` in `[3679, 3683]` and `h1_11 = (s11_t * k22 - s12_t * k21) / detK` in `[495.17, 495.19]`). On the Round-2/3 flagship counterexamples `lambda_2 > 0`; a separate Round-1 numerical witness (`lam2_lt_0_multi_eq2`, `lambda_2 approx -0.0009035`) passes direct eq. (A.46) checks in Python. The 2D Poincare-Miranda theorem itself, `a_3` continuity, the eq. (A.46) derivation, and global `N = 3` existence remain outside Lean.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) (1,735 lines, Lean 4.36 + Mathlib, commit `5d56e65c3`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Patch Confirmation of `5d56e65c3` confirming both `detM` and `h1_11` bugs closed, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 203: Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g) (Part)
+
+**Source:** *The Price of Being Right*, internal monograph open problem `OP-2.6` (Law 2g).
+
+**Whole or part:** part.
+
+*The question.* Does the Law 2g sensitivity ratio `Q(omega) = N(omega^2) / (p_0 D(omega^2))` stay strictly positive uniformly for all continuous `epsilon in (0, 10^(-30))` and across the 119 gaps between the 120 certified grid points in `[10^(-30), 0.5]`?
+
+*The answer.* Part only. Using the singular-perturbation rescaling `delta = epsilon^(1/4)`, Lean 4.36 + Mathlib proves exact invariance of `Q(omega)`, equivalence of the Hurwitz inequalities, and asymptotic positivity on `epsilon in (0, 10^(-30)]` under the assumed remainder bound `|rho_k| <= delta`. Outward-rounded overlapping decimal interval arithmetic (with the `rem.copy_negate()` fix for `iv_sinc`/`iv_cos`) certifies `local_min_Q0_5.6e-7` (`256/256 PASS`, `min Q0_lo = 0.1320228`, `min N_rel_margin = 0.0882356`), along with `global_min_Q0_0.5`, `near_0.3`, and `peak_Q0_0.1` (`4/5` critical boxes) and `357/357` discrete interior points. Continuous `all_N_pos` on `boundary_1e-30` (`0/1`; `N_4, N_5` pass continuously while `N_0..N_3` hit `O(delta^12)` Hessian cancellation), continuous `|rho_k| <= delta` on `(0, 10^(-30)]`, and continuous full-`N_k > 0` across all 119 gaps remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) (418 lines, Lean 4.36 + Mathlib, commit `de6df2549`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Re-Check of `de6df2549`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
