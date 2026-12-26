@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disagreement 3: NUPBR and NLABP vs. SCLMS under proportional transaction costs | The Price of Being Right</title>
+  <meta name="description" content="An explicit discrete-space market satisfies robust NUPBR and NLABP yet admits no CLMS or SCLMS and has an open arbitrage at T = 3, settling the withdrawn implication itself.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.back-link { font-size: 0.9rem; margin: 0 0 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.4rem; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
+}
+.filter-bar input[type="search"] {
+  flex: 1 1 240px;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17202e);
+  font-size: 0.95rem;
+}
+.filter-count { font-size: 0.88rem; color: var(--muted, #526071); margin-left: auto; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2,
+.section-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.callout-neutral {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--muted, #526071);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.table-wrap { overflow-x: auto; width: 100%; }
+table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+table.stack th, table.stack td {
+  text-align: left;
+  padding: 0.52rem 0.55rem;
+  border-bottom: 1px solid var(--border, #dfe4ea);
+  vertical-align: top;
+}
+table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
+table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#disagreements-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#disagreements-table th, #disagreements-table td {
+  padding: 0.55rem 0.55rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#disagreements-table th.col-num, #disagreements-table td.col-num { width: 4%; text-align: right; white-space: nowrap; }
+#disagreements-table th.col-paper, #disagreements-table td.col-paper { width: 31%; }
+#disagreements-table th.col-authors, #disagreements-table td.col-authors { width: 15%; }
+#disagreements-table th.col-finding, #disagreements-table td.col-finding { width: 39%; }
+#disagreements-table th.col-lean, #disagreements-table td.col-lean { width: 11%; white-space: nowrap; text-align: right; }
+.d-title {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.d-title a { text-decoration: none; }
+.d-title a:hover { text-decoration: underline; }
+.d-theorem {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted, #526071);
+  line-height: 1.35;
+}
+.d-status { margin-top: 0.35rem; }
+@media (max-width: 820px) {
+  #disagreements-table { table-layout: auto; }
+  #disagreements-table th, #disagreements-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #disagreements-table thead { display: none; }
+  #disagreements-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.65rem 0;
+  }
+  #disagreements-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #disagreements-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #disagreements-table tbody td.col-paper::before,
+  #disagreements-table tbody td.col-num::before { content: none; }
+  #disagreements-table tbody td.col-num { display: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a href="../solved-problems.html">Open problems solved</a>
+        <a class="active" href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../disagreements.html">Disagreements</a> / Disagreement 3</p>
+<p class="back-link"><a href="../disagreements.html">&larr; Back to Disagreements</a></p>
+<h1>3. NUPBR and NLABP vs. SCLMS under proportional transaction costs (<code>bayraktar-yu-2018-erratum-sclms-nlabp</code>)</h1>
+<p class="problem-meta"><span class="badge badge-whole">Lean 4 checked</span> &middot; <strong>Bayraktar and Yu, 2018 / 2025</strong> &middot; <code title="wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/Main.lean">wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/Main.lean</code></p>
+<div class="callout-neutral"><strong>Affected statement:</strong> Bayraktar and Yu (2018 / 2025 erratum), Theorem 2.8 ((1) =&gt; (2))</div>
+<blockquote class="exact-quote"><p><strong>Note:</strong> The authors themselves withdrew the proof of <code>(1) ⇒ (2)</code> in an erratum of September 2025. We include this entry because our Lean-checked counterexample settles the <strong>statement itself</strong> (not only the withdrawn proof steps). The published 2018 <em>Mathematical Finance</em> PDF (<code>10.1111/mafi.12155</code>) was <strong>not directly opened</strong>; the erratum quotes Definitions 1–2 and Theorem 2.8, and <code>arXiv:1312.3917v6</code> supplies the remaining definitions.</p></blockquote>
+<section class="section-card">
+<h2 id="a-published-statement">(a) Published statement</h2>
+<ul>
+<li><strong>Original published theorem:</strong> Bayraktar and Yu (2018), <em>On the market viability under proportional transaction costs</em>, <em>Mathematical Finance</em> 28(3), 800–838 (<code>doi:10.1111/mafi.12155</code>), <strong>Theorem 2.8</strong> (numbered <strong>Theorem 2.1</strong>, p. 6 in <code>arXiv:1312.3917v6</code>), direction <code>(1) ⇒ (2)</code>.</li>
+<li><strong>Erratum:</strong> Bayraktar and Yu (2025), <em>Erratum to 'On the market viability under proportional transaction costs'</em>, <code>arXiv:1312.3917v7</code> (15 September 2025), <strong>Theorem 1</strong>, pp. 1–3:</li>
+<li><code>(1)</code> <span class="math-inline">$S$</span> satisfies the NUPBR and NLABP conditions with transaction cost <span class="math-inline">$\lambda$</span> in the robust sense.</li>
+<li><code>(2)</code> There exists a strictly consistent local martingale system (SCLMS) <span class="math-inline">$(\tilde{S}, Z)$</span> for the market with transaction cost <span class="math-inline">$\lambda$</span>.</li>
+<li>In the erratum, the authors withdraw the proof of <code>(1) ⇒ (2)</code>, write that they "unfortunately cannot fix this error at the moment", and note that "our proposed NLABP condition likely is not weak enough to guarantee the existence of SCLMS".</li>
+<li><strong>Version status:</strong> <code>arXiv:1312.3917v7</code> (whole) and <code>arXiv:1312.3917v6</code> (pp. 2–8) were read directly. The paywalled <em>Mathematical Finance</em> 28(3) (2018) PDF was <strong>not opened</strong>.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="b-our-result">(b) Our result</h2>
+<p>Our counterexample shows that the implication <code>(1) ⇒ (2)</code> of Theorem 2.8 (Theorem 1 of the erratum) does not hold as stated, and that in fact not even a consistent local martingale system (CLMS) exists. On horizon <span class="math-inline">$T = 3$</span> with discrete probability space <span class="math-inline">$\Omega = \mathbb{N}$</span>, <span class="math-inline">$\mathbb{P}(\{k\}) = 2^{-(k+1)}$</span>, filtration trivial on <span class="math-inline">$[0, 1)$</span> and full on <span class="math-inline">$[1, 3]$</span>, deterministic step price <span class="math-inline">$S = (1, 2, 4)$</span> on <span class="math-inline">$[0, 1), [1, 2), [2, 3]$</span>, and constant proportional cost <span class="math-inline">$\lambda = \frac{1}{2}$</span>, both NUPBR and NLABP hold in the robust sense (witnessed simultaneously by <span class="math-inline">$S' = S$</span> and <span class="math-inline">$\lambda' = \frac{2}{5}$</span>, both spread gaps <span class="math-inline">$\ge \frac{1}{10}$</span>), even without any stock-position bound <span class="math-inline">$M$</span> and with stationary stopping times <span class="math-inline">$\tau_n \uparrow 3$</span>. Yet no CLMS (and hence no SCLMS) exists.</p>
+<p>The same market admits a concrete open arbitrage at <span class="math-inline">$T = 3$</span> under <span class="math-inline">$\lambda = \frac{1}{2}$</span> (buy <span class="math-inline">$1$</span> share at <span class="math-inline">$t = 0^+$</span>, sell at <span class="math-inline">$t = 2^+$</span>, deterministic gain <span class="math-inline">$\frac{1}{2}$</span>).</p>
+<p><em>Not claimed:</em> which alternative condition should replace NLABP, whether <code>(1) ⇒ (2)</code> holds under stronger assumptions (such as continuous prices or finite <span class="math-inline">$\Omega$</span>), or any change to the converse direction <code>(2) ⇒ (1)</code>.</p>
+</section>
+<section class="section-card">
+<h2 id="c-what-lean-checks-vs-what-stays-on-paper">(c) What Lean checks vs. what stays on paper</h2>
+<ul>
+<li><strong>Checked in Lean 4:</strong></li>
+<li><code>BayraktarYuErratum.bayraktar_yu_erratum_counterexample</code>: proves <code>RobustCondition1 market ∧ RobustNUPBR market ∧ RobustNLABP market ∧ ¬ Nonempty (CLMS market) ∧ ¬ Nonempty (SCLMS market)</code> over general finite-variation <code>F_{t-}</code>-measurable strategies on <span class="math-inline">$[0, 3]$</span> (strictly larger than predictable strategies) and <code>CLMS</code> without the semimartingale requirement (strictly larger class).</li>
+<li><code>BayraktarYuErratum.open_arbitrage_at_T</code>: verifies admissibility and deterministic terminal liquidation value <span class="math-inline">$\frac{3}{2}$</span> for the concrete open-arbitrage strategy under <span class="math-inline">$\lambda = \frac{1}{2}$</span>.</li>
+<li>Filtration right-continuity on <span class="math-inline">$[0, 3)$</span>, triviality of <span class="math-inline">$\mathcal{F}_0$</span>, null-set characterization (<code>∅</code> only), stationarity of <span class="math-inline">$\tau_n$</span>, and <span class="math-inline">$\mathbb{P}(\tau_n = 3) \to 1$</span> are all proved in Lean.</li>
+<li>Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only; no <code>sorry</code>, no <code>native_decide</code>.</li>
+<li><strong>Stays on paper / external gaps:</strong></li>
+<li>Direct comparison against the paywalled <em>Mathematical Finance</em> 28(3) (2018) PDF (only <code>arXiv:1312.3917v6</code> and <code>arXiv:1312.3917v7</code> were opened).</li>
+<li>In <code>SCLMS</code>, <code>Main.lean</code> uses pointwise strict inequality rather than the uniform gap <span class="math-inline">$\inf_t(\lambda_t S_t - |S_t - \tilde{S}_t|) &gt; 0$</span> (making nonexistence strictly stronger).</li>
+<li>Exact rational stress test on discrete trees (<code>attack_search.py</code>).</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="d-lean-file--verification-paths">(d) Lean file &amp; verification paths</h2>
+<ul>
+<li>Lean proof &amp; counterexample: <code>wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/Main.lean</code> (SHA-256: <code>7656df64d83f49a91ad989d6fa1d928439b4b39649650295e5bc3e69b881d4fc</code>)</li>
+<li>Paper proof &amp; audits: <code>wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/PROOF.md</code>, <code>STATEMENT_CHECK.md</code>, <code>ATTACK.md</code></li>
+<li>Verification record (JSON): <code>wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/verification.json</code></li>
+<li>Register card: <code>wave216-open-problem/register/bayraktar-yu-2018-erratum-sclms-nlabp.md</code></li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="e-open-invitation-for-correction">(e) Open invitation for correction</h2>
+<p>If the published <em>Mathematical Finance</em> (2018) text contains an additional hypothesis on the market, stopping times, or predictable strategies not present in <code>arXiv:1312.3917v6</code> or quoted in <code>arXiv:1312.3917v7</code>, or if a subsequent erratum or paper addresses <code>(1) ⇒ (2)</code>, please share the exact wording and reference so we can update this entry.</p>
+</section>
+<nav class="turn" aria-label="Disagreement navigation">
+  <a href="tsuzuki-forward-value-infinity-finite.html"><span>&larr; Previous</span>#2: Quasi-stationary convergence with an exit boundary</a>
+  <a href="ostrizek-2026-existence-transparent-prices.html"><span>Next &rarr;</span>#4: Existence of trading equilibria with transparent prices</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.68, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <a href="../funding.html">Funding and competing interests</a>.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

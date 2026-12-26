@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disagreement 4: Existence of trading equilibria with transparent prices | The Price of Being Right</title>
+  <meta name="description" content="Two explicit N = 3 economies satisfy Assumption 1 yet have D(beta) = 0, forcing beta = 0 and refuting existence in both Theorem 1(1) and Theorem 1(2)(a).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.back-link { font-size: 0.9rem; margin: 0 0 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.4rem; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
+}
+.filter-bar input[type="search"] {
+  flex: 1 1 240px;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17202e);
+  font-size: 0.95rem;
+}
+.filter-count { font-size: 0.88rem; color: var(--muted, #526071); margin-left: auto; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2,
+.section-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.callout-neutral {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--muted, #526071);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.table-wrap { overflow-x: auto; width: 100%; }
+table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+table.stack th, table.stack td {
+  text-align: left;
+  padding: 0.52rem 0.55rem;
+  border-bottom: 1px solid var(--border, #dfe4ea);
+  vertical-align: top;
+}
+table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
+table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#disagreements-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#disagreements-table th, #disagreements-table td {
+  padding: 0.55rem 0.55rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#disagreements-table th.col-num, #disagreements-table td.col-num { width: 4%; text-align: right; white-space: nowrap; }
+#disagreements-table th.col-paper, #disagreements-table td.col-paper { width: 31%; }
+#disagreements-table th.col-authors, #disagreements-table td.col-authors { width: 15%; }
+#disagreements-table th.col-finding, #disagreements-table td.col-finding { width: 39%; }
+#disagreements-table th.col-lean, #disagreements-table td.col-lean { width: 11%; white-space: nowrap; text-align: right; }
+.d-title {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.d-title a { text-decoration: none; }
+.d-title a:hover { text-decoration: underline; }
+.d-theorem {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted, #526071);
+  line-height: 1.35;
+}
+.d-status { margin-top: 0.35rem; }
+@media (max-width: 820px) {
+  #disagreements-table { table-layout: auto; }
+  #disagreements-table th, #disagreements-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #disagreements-table thead { display: none; }
+  #disagreements-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.65rem 0;
+  }
+  #disagreements-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #disagreements-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #disagreements-table tbody td.col-paper::before,
+  #disagreements-table tbody td.col-num::before { content: none; }
+  #disagreements-table tbody td.col-num { display: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a href="../solved-problems.html">Open problems solved</a>
+        <a class="active" href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../disagreements.html">Disagreements</a> / Disagreement 4</p>
+<p class="back-link"><a href="../disagreements.html">&larr; Back to Disagreements</a></p>
+<h1>4. Existence of trading equilibria with transparent prices (<code>ostrizek-2026-existence-transparent-prices</code>)</h1>
+<p class="problem-meta"><span class="badge badge-whole">Lean 4 checked</span> &middot; <strong>Ostrizek and Sartori, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/disagreements/ostrizek-2026-existence-transparent-prices/Main.lean">Main.lean</a></p>
+<div class="callout-neutral"><strong>Affected statement:</strong> Ostrizek and Sartori (July 2026), Theorem 1 (parts (1) and (2)(a))</div>
+<section class="section-card">
+<h2 id="a-published-statement-4">(a) Published statement</h2>
+<ul>
+<li><strong>Primary contradicted theorem:</strong> Franz Ostrizek and Elia Sartori (July 2026), <em>The Noise is in the Mind: Existence of Trading Equilibria with Transparent Prices</em> (working paper, July 2026, 37 PDF pages; earlier version: CSEF Working Paper No. 730, July 2024, OpenAlex <code>W7112319345</code>), <strong>Theorem 1</strong>, p. 11:</li>
+<li>Under Assumption 1 (p. 7: regular economy in the sense of Definition 1, <span class="math-inline">N &ge; 3</span>, and <span class="math-inline">&Lambda;<sub>1</sub> &lt; 1&Lambda;<sub>2</sub><sup>&top;</sup> + &Lambda;<sub>p</sub></span>), an equilibrium (Definition 2, p. 9) exists if and only if <code>(1)</code> <span class="math-inline">&Lambda;<sub>z</sub> &gt; 0</span>, or <code>(2)</code> <span class="math-inline">&Lambda;<sub>z</sub> = 0</span> and either <code>(a)</code> <span class="math-inline">b(&vartheta;) &gt; 0</span>, or <code>(b)</code> <span class="math-inline">b(&vartheta;) &lt; 0</span> and (3.6) holds.</li>
+<li><strong>Version status:</strong> The July 2026 working paper PDF (37 pages) was inspected across all pages, with pp. 1–12 and 28–30 visually checked at high resolution for the independent statement check. No author has been contacted. The full text of the earlier July 2024 CSEF Working Paper No. 730 (<code>wp730.pdf</code>) was <strong>not diffed line-by-line</strong> against the July 2026 draft.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="b-our-result-4">(b) Our result</h2>
+<p>Our two concrete <span class="math-inline">N = 3</span> examples show that Theorem 1 does not hold as stated in either part <code>(1)</code> (<span class="math-inline">&Lambda;<sub>z</sub> &gt; 0</span>) or part <code>(2)(a)</code> (<span class="math-inline">&Lambda;<sub>z</sub> = 0</span>, <span class="math-inline">b(&vartheta;) &gt; 0</span>). From the matching-coefficients condition (2.12) and Lemma 1 (p. 9), any equilibrium pair (<span class="math-inline">&beta;, &gamma;</span>) with <span class="math-inline">&beta; &ne; 0</span> and <span class="math-inline">&gamma; &ne; 0</span> satisfies <span class="math-inline">&beta;(&tau;<sub>0</sub> + &tau;&#x0302;<sub>s</sub> + &tau;&#x0302;<sub>p</sub>(&beta;)) = &gamma; D(&beta;)</span>, where <span class="math-inline">D(&beta;) := &tau;&#x0302;<sub>s</sub> + &tau;&#x0302;<sub>p</sub>(&beta;)(1 + &Lambda;<sub>p</sub> / (1&Lambda;<sub>2</sub><sup>&top;</sup> &minus; &Sigma;<sub>11</sub><sup>&minus;1</sup>&Sigma;<sub>12</sub>&Lambda;<sub>2</sub><sup>&top;</sup>))</span>. The proof of Proposition 1 (p. 29) silently divides by <span class="math-inline">D(&beta;)</span> when rewriting this identity as equation (3.4), and the proof of Theorem 1 (pp. 11, 29) claims that the matching-coefficients equations always admit a solution. Whenever <span class="math-inline">1&Lambda;<sub>2</sub><sup>&top;</sup> &minus; &Sigma;<sub>11</sub><sup>&minus;1</sup>&Sigma;<sub>12</sub>&Lambda;<sub>2</sub><sup>&top;</sup> &lt; 0</span> and <span class="math-inline">&Lambda;<sub>p</sub> &gt; &minus;(1&Lambda;<sub>2</sub><sup>&top;</sup> &minus; &Sigma;<sub>11</sub><sup>&minus;1</sup>&Sigma;<sub>12</sub>&Lambda;<sub>2</sub><sup>&top;</sup>)</span>, <span class="math-inline">D(&beta;)</span> can vanish identically, forcing <span class="math-inline">&beta; = 0</span> and contradicting <span class="math-inline">&beta; &ne; 0</span>.</p>
+<ul>
+<li><strong>Linear witness (<code>linearWitness</code>, refuting Theorem 1(2)(a)):</strong> <span class="math-inline">N = 3</span>, <span class="math-inline">&tau;<sub>0</sub> = &tau;<sub>s</sub> = &rho; = 1</span>, <span class="math-inline">&Sigma;<sub>11</sub> = 1</span>, <span class="math-inline">&Sigma;<sub>12</sub> = (2, 2)</span>, <span class="math-inline">&Sigma;<sub>22</sub> = [[5, 4], [4, 5]]</span> (strictly positive definite, leading minors 1, 1, 1), <span class="math-inline">&Lambda;<sub>1</sub> = 1</span>, <span class="math-inline">&Lambda;<sub>2</sub> = (1, 1)</span>, <span class="math-inline">&Lambda;<sub>p</sub> = 3</span>, <span class="math-inline">&Lambda;<sub>z</sub> = 0</span>. All conditions of Section 2, Definition 1, and Assumption 1 hold, <span class="math-inline">b(&vartheta;) = 6 &gt; 0</span>, yet <span class="math-inline">D = 1 + 2(1 + 3/(&minus;2)) = 0</span>, forcing <span class="math-inline">&beta; &middot; 4 = 0</span>.</li>
+<li><strong>Nonlinear witness (<code>nonlinearWitness</code>, refuting Theorem 1(1)):</strong> <span class="math-inline">N = 3</span>, <span class="math-inline">&tau;<sub>0</sub> = &tau;<sub>s</sub> = &rho; = 1</span>, <span class="math-inline">&Sigma;<sub>11</sub> = 1</span>, <span class="math-inline">&Sigma;<sub>12</sub> = (2, 2)</span>, <span class="math-inline">&Sigma;<sub>22</sub> = [[11/2, 4], [4, 11/2]]</span> (strictly positive definite, leading minors 1, 3/2, 9/4), <span class="math-inline">&Lambda;<sub>1</sub> = 1</span>, <span class="math-inline">&Lambda;<sub>2</sub> = (1, 1)</span>, <span class="math-inline">&Lambda;<sub>p</sub> = 4</span>, <span class="math-inline">&Lambda;<sub>z</sub> = 7/2 &gt; 0</span>. Matching coefficients yields <span class="math-inline">(2&beta; &minus; 7)(36&beta;&sup2; &minus; 32&beta; + 35) = 0</span>; since the quadratic factor is strictly positive for all real <span class="math-inline">&beta;</span>, <span class="math-inline">&beta; = 7/2</span> is the unique real root, where <span class="math-inline">&tau;&#x0302;<sub>p</sub>(7/2) = 1</span> and <span class="math-inline">D(7/2) = 0</span>, forcing <span class="math-inline">(7/2) &middot; 3 = 0</span>.</li>
+</ul>
+<p><em>Not claimed:</em> Outside the zero-measure surface <span class="math-inline">D(&beta;) = 0</span>, our numerical sweeps did not find failures of Theorem 1(2)'s sign condition when <span class="math-inline">q &gt; 0</span> and <span class="math-inline">b(&vartheta;) &ne; 0</span>. Nothing is claimed against Corollary 1 (<span class="math-inline">&Sigma;<sub>12</sub> = 0</span>, where <span class="math-inline">D(&beta;) &gt; 0</span> automatically) or against Propositions 1–5 as conditional/asymptotic statements.</p>
+</section>
+<section class="section-card">
+<h2 id="c-what-lean-checks-vs-what-stays-on-paper-4">(c) What Lean checks vs. what stays on paper</h2>
+<ul>
+<li><strong>Checked in Lean 4:</strong></li>
+<li><code>OstrizekSartori2026Audit.counterexample_theorem1_part2a</code>: proves <code>isValidEconomy linearWitness ∧ isLinear linearWitness ∧ satisfiesAssumption1 linearWitness ∧ bCand linearWitness &gt; 0 ∧ ¬ ∃ beta gamma : ℝ, isEquilibrium linearWitness beta gamma</code>.</li>
+<li><code>OstrizekSartori2026Audit.counterexample_theorem1_part1</code>: proves <code>isValidEconomy nonlinearWitness ∧ satisfiesAssumption1 nonlinearWitness ∧ nonlinearWitness.Lz &gt; 0 ∧ ¬ ∃ beta gamma : ℝ, isEquilibrium nonlinearWitness beta gamma</code>.</li>
+<li>Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only; zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code> (Lean 4.36.0 / Mathlib).</li>
+<li><strong>Stays on paper / external checks:</strong></li>
+<li>Independent statement check verifying equation-by-equation correspondence against the rendered July 2026 PDF and confirming no unmodeled hypothesis excludes either witness (<code>VERDICT: YES</code>).</li>
+<li>Prior-correction search across web, OpenAlex, OpenCitations, Zenodo, arXiv, DataCite, and GitHub (<code>VERDICT: YES</code>, no prior correction or counterexample found; note that 13 of 15 individual DataCite creator queries timed out at 15s and were covered by a combined Zenodo query returning 0 hits).</li>
+<li>Line-by-line comparison against the earlier July 2024 CSEF Working Paper No. 730 PDF (<code>wp730.pdf</code>) was not performed.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="d-lean-file--verification-paths-4">(d) Lean file &amp; verification paths</h2>
+<ul>
+<li>Lean proof &amp; counterexamples: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/disagreements/ostrizek-2026-existence-transparent-prices/Main.lean"><code>proofs/disagreements/ostrizek-2026-existence-transparent-prices/Main.lean</code></a> (SHA-256: <code>2e7913ce078558cf08d422ba669526d922e8640056439a7cf74043f5d442f62a</code>)</li>
+<li>Internal audit trail (in research repo): <code>wave217-theorem-audit/audits/ostrizek-2026-existence-transparent-prices/</code> (<code>AUDIT.md</code>, <code>STATEMENT_CHECK.md</code>, <code>SECOND_SEARCH.md</code>, <code>verification.json</code>)</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="e-open-invitation-for-correction-4">(e) Open invitation for correction</h2>
+<p>If a revised draft of <em>The Noise is in the Mind</em> adds a non-vanishing condition <span class="math-inline">D(&beta;) &ne; 0</span> (or a restriction on <span class="math-inline">&Sigma;<sub>12</sub></span>), or if any convention in Section 2 or Definition 2 excludes either <code>linearWitness</code> or <code>nonlinearWitness</code>, please share the exact wording and version so we can update this entry.</p>
+</section>
+<nav class="turn" aria-label="Disagreement navigation">
+  <a href="bayraktar-yu-2018-erratum-sclms-nlabp.html"><span>&larr; Previous</span>#3: NUPBR and NLABP vs. SCLMS under proportional transaction costs</a>
+  <a href="moallemi-robinson-zhu-2026-uniform-loss.html"><span>Next &rarr;</span>#5: Uniform-loss automated market making for prediction markets</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.68, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <a href="../funding.html">Funding and competing interests</a>.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

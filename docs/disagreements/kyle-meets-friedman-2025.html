@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disagreement 6: Informed trading when anticipating future information | The Price of Being Right</title>
+  <meta name="description" content="Two N = 2 economies with positive disclosure noise show condition (52) is insufficient for positive noise trading, (53) inverts rho vs. 1/rho relative to Theorem 5, and commitment value is strictly positive.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.back-link { font-size: 0.9rem; margin: 0 0 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.4rem; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
+}
+.filter-bar input[type="search"] {
+  flex: 1 1 240px;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17202e);
+  font-size: 0.95rem;
+}
+.filter-count { font-size: 0.88rem; color: var(--muted, #526071); margin-left: auto; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2,
+.section-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.callout-neutral {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--muted, #526071);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.table-wrap { overflow-x: auto; width: 100%; }
+table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+table.stack th, table.stack td {
+  text-align: left;
+  padding: 0.52rem 0.55rem;
+  border-bottom: 1px solid var(--border, #dfe4ea);
+  vertical-align: top;
+}
+table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
+table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#disagreements-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#disagreements-table th, #disagreements-table td {
+  padding: 0.55rem 0.55rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#disagreements-table th.col-num, #disagreements-table td.col-num { width: 4%; text-align: right; white-space: nowrap; }
+#disagreements-table th.col-paper, #disagreements-table td.col-paper { width: 31%; }
+#disagreements-table th.col-authors, #disagreements-table td.col-authors { width: 15%; }
+#disagreements-table th.col-finding, #disagreements-table td.col-finding { width: 39%; }
+#disagreements-table th.col-lean, #disagreements-table td.col-lean { width: 11%; white-space: nowrap; text-align: right; }
+.d-title {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.d-title a { text-decoration: none; }
+.d-title a:hover { text-decoration: underline; }
+.d-theorem {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted, #526071);
+  line-height: 1.35;
+}
+.d-status { margin-top: 0.35rem; }
+@media (max-width: 820px) {
+  #disagreements-table { table-layout: auto; }
+  #disagreements-table th, #disagreements-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #disagreements-table thead { display: none; }
+  #disagreements-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.65rem 0;
+  }
+  #disagreements-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #disagreements-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #disagreements-table tbody td.col-paper::before,
+  #disagreements-table tbody td.col-num::before { content: none; }
+  #disagreements-table tbody td.col-num { display: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a href="../solved-problems.html">Open problems solved</a>
+        <a class="active" href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../disagreements.html">Disagreements</a> / Disagreement 6</p>
+<p class="back-link"><a href="../disagreements.html">&larr; Back to Disagreements</a></p>
+<h1>6. Informed trading when anticipating future information (<code>kyle-meets-friedman-2025</code>)</h1>
+<p class="problem-meta"><span class="badge badge-whole">Lean 4 checked</span> &middot; <strong>Yan, Yang, Zhang, and Zhou, 2025</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/disagreements/kyle-meets-friedman-2025/Main.lean">Main.lean</a></p>
+<div class="callout-neutral"><strong>Affected statement:</strong> Yan, Yang, Zhang, and Zhou (2025), Proposition 6</div>
+<section class="section-card">
+<h2 id="a-published-statement-6">(a) Published statement</h2>
+<ul>
+<li><strong>Primary contradicted theorem:</strong> Hongjun Yan, Liyan Yang, Xueyong Zhang, and Deqing Zhou (2025), <em>Kyle Meets Friedman: Informed Trading When Anticipating Future Information</em> (working paper, dated 4 March 2025, 51 PDF pages; SSRN <code>10.2139/ssrn.4737312</code> and <code>10.2139/ssrn.5042739</code>; earlier title: <em>To Dissimulate or Not to Dissimulate? Insider Trading When Anticipating Future Information</em>), <strong>Proposition 6</strong>, printed p. 27 (PDF p. 29):</li>
+<li>Under imperfect disclosure (<span class="math-inline">d<sub>n</sub> = x<sub>n</sub> + &epsilon;<sub>n</sub></span>, <span class="math-inline">&epsilon;<sub>n</sub> ~ N(0, &sigma;<sub>&epsilon;</sub><sup>2</sup>)</span>) and condition (52), <span class="math-inline">((&sigma;<sub>u</sub><sup>2</sup> &minus; &sigma;<sub>&epsilon;</sub><sup>2</sup>)/&sigma;<sub>u</sub><sup>2</sup>)(&Sigma;<sub>n&minus;1</sub> + &sigma;<sub>F<sub>n</sub></sub><sup>2</sup>) &gt; (&Sigma;<sub>n&minus;1</sub> + &sigma;<sub>F<sub>n</sub></sub><sup>2</sup> + &hellip; + &sigma;<sub>F<sub>N</sub></sub><sup>2</sup>)/(N &minus; n + 1)</span> for <span class="math-inline">n = 1, &hellip;, N&minus;1</span>, Proposition 6 states that: <code>(i)</code> the insider uses a mixed strategy (<span class="math-inline">&sigma;<sub>z<sub>n</sub></sub><sup>2</sup> &gt; 0</span>) for <span class="math-inline">n = 1, &hellip;, N&minus;1</span> and a pure strategy (<span class="math-inline">&sigma;<sub>z<sub>N</sub></sub><sup>2</sup> = 0</span>) in period <span class="math-inline">N</span>, with parameters given in the proposition where <span class="math-inline">{k<sub>1</sub>, &hellip;, k<sub>N</sub>}</span> solve (53), <span class="math-inline">max &sum;<sub>n=1</sub><sup>N&minus;1</sup> k<sub>n</sub> + &rho; k<sub>N</sub></span> subject to (15) with <span class="math-inline">&rho; &equiv; &radic;(&sigma;<sub>u</sub><sup>2</sup> / (&sigma;<sub>u</sub><sup>2</sup> + &sigma;<sub>&epsilon;</sub><sup>2</sup>))</span>; and <code>(ii)</code> the insider's commitment value is zero.</li>
+<li><strong>Version status:</strong> The 4 March 2025 working paper PDF (51 pages) was read directly, with pp. 8-12, 26-29, and 38-42 (and PDF p. 29 at high resolution) checked visually for the independent statement check. No author has been contacted.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="b-our-result-6">(b) Our result</h2>
+<p>Three related failures occur in Proposition 6 whenever disclosure noise is positive (<span class="math-inline">&sigma;<sub>&epsilon;</sub><sup>2</sup> &gt; 0</span>), witnessed by two concrete <span class="math-inline">N = 2</span> economies (with <span class="math-inline">&sigma;<sub>u</sub><sup>2</sup> = 1</span>, <span class="math-inline">&sigma;<sub>&epsilon;</sub><sup>2</sup> = 1/3</span>, so <span class="math-inline">&rho;<sup>2</sup> = 3/4</span>):</p>
+<ol>
+<li><strong>Condition (52) is not sufficient for <span class="math-inline">&sigma;<sub>z<sub>1</sub></sub><sup>2</sup> &gt; 0</span> even under (53).</strong> In the proof of Proposition 6 (PDF p. 42 / printed p. 40), the authors substitute equal per-period usage rather than the actual maximizer of (53), which has denominator <span class="math-inline">N &minus; n + &rho;<sup>2</sup></span>. At <span class="math-inline">N = 2</span>, <span class="math-inline">&sigma;<sub>u</sub><sup>2</sup> = 1</span>, <span class="math-inline">&sigma;<sub>&epsilon;</sub><sup>2</sup> = 1/3</span>, <span class="math-inline">&sigma;<sub>F<sub>1</sub></sub><sup>2</sup> = 1</span>, <span class="math-inline">&sigma;<sub>F<sub>2</sub></sub><sup>2</sup> = 1/5</span>, condition (52) holds strictly (<span class="math-inline">2/3 &gt; 3/5</span>), yet the unique maximizer of (53) subject to (15) is <span class="math-inline">(k<sub>1</sub><sup>2</sup>, k<sub>2</sub><sup>2</sup>) = (24/35, 18/35)</span> with <span class="math-inline">&Sigma;<sub>1</sub> = 11/35 &gt; 0</span>, yielding <span class="math-inline">&sigma;<sub>z<sub>1</sub></sub><sup>2</sup> = &minus;1/70 &lt; 0</span>.</li>
+<li><strong>Proposition 6's parameters invert <span class="math-inline">&rho;</span> vs. <span class="math-inline">1/&rho;</span> and violate Theorem 5 equations (48)-(49).</strong> Equating period <span class="math-inline">N</span>'s <span class="math-inline">&alpha;<sub>N&minus;1</sub> = 1/(4&lambda;<sub>N</sub>)</span> with period <span class="math-inline">N&minus;1</span>'s equations (48)-(49) yields <span class="math-inline">k<sub>N&minus;1</sub> = &rho; k<sub>N</sub></span>, the inverse of (53)'s first-order condition <span class="math-inline">k<sub>N</sub> = &rho; k<sub>N&minus;1</sub></span>. At <span class="math-inline">N = 2</span>, <span class="math-inline">&sigma;<sub>u</sub><sup>2</sup> = 1</span>, <span class="math-inline">&sigma;<sub>&epsilon;</sub><sup>2</sup> = 1/3</span>, <span class="math-inline">&sigma;<sub>F<sub>1</sub></sub><sup>2</sup> = 1</span>, <span class="math-inline">&sigma;<sub>F<sub>2</sub></sub><sup>2</sup> = 0</span> (and for every small positive <span class="math-inline">&sigma;<sub>F<sub>2</sub></sub><sup>2</sup> &isin; (0, 1/6)</span>), condition (52) holds strictly (<span class="math-inline">2/3 &gt; 1/2</span>) and Proposition 6's (53) maximizer <span class="math-inline">(4/7, 3/7)</span> even gives <span class="math-inline">&sigma;<sub>z<sub>1</sub></sub><sup>2</sup> = 1/14 &gt; 0</span>, yet equation (48) evaluates to <span class="math-inline">&minus;1/3 &ne; 0</span> and equation (49) evaluates to <span class="math-inline">&minus;2/(3&radic;21) &lt; 0</span>.</li>
+<li><strong>The insider's commitment value is strictly positive when <span class="math-inline">&sigma;<sub>&epsilon;</sub><sup>2</sup> &gt; 0</span>.</strong> In the same <span class="math-inline">N = 2</span> economy (<span class="math-inline">&sigma;<sub>F<sub>1</sub></sub><sup>2</sup> = 1</span>, <span class="math-inline">&sigma;<sub>F<sub>2</sub></sub><sup>2</sup> = 0</span>), the true no-commitment equilibrium <span class="math-inline">(3/7, 4/7)</span> yields total expected profit <span class="math-inline">2/&radic;7</span>, strictly below the feasible commitment strategy <span class="math-inline">(4/7, 3/7)</span> (with <span class="math-inline">&sigma;<sub>z<sub>1</sub></sub><sup>2</sup> = 1/14 &gt; 0</span>), which satisfies (43)-(45) and (A.38) and yields <span class="math-inline">&radic;7/(2&radic;3)</span> (since <span class="math-inline">48/84 &lt; 49/84</span>).</li>
+</ol>
+<p><em>Not claimed:</em> All other audited statements (Theorems 1-5, Propositions 1-4, and Proposition 7) were checked analytically and numerically with no substantive discrepancy found. The special case <span class="math-inline">&sigma;<sub>&epsilon;</sub><sup>2</sup> = 0</span> (perfect disclosure, <span class="math-inline">&rho; = 1</span>) is unaffected.</p>
+</section>
+<section class="section-card">
+<h2 id="c-what-lean-checks-vs-what-stays-on-paper-6">(c) What Lean checks vs. what stays on paper</h2>
+<ul>
+<li><strong>Checked in Lean 4:</strong></li>
+<li><code>KyleMeetsFriedman2025.prop6_cond52_insufficient</code>: verifies condition (52) holds strictly, <code>(k1^2, k2^2) = (24/35, 18/35)</code> uniquely maximizes (53) subject to (15), <code>Sigma1 = 11/35 &gt; 0</code>, and Proposition 6's formula gives <code>sigma_z1^2 = -1/70 &lt; 0</code>.</li>
+<li><code>KyleMeetsFriedman2025.prop6_violates_thm5_and_commitment</code>: verifies condition (52) holds strictly, <code>(4/7, 3/7)</code> yields <code>sigma_z1^2 = 1/14 &gt; 0</code> yet violates Theorem 5 equations (48)-(49), the swapped pair <code>(3/7, 4/7)</code> satisfies (48)-(49) with <code>sigma_z1^2 = 5/28 &gt; 0</code>, and commitment profit <code>sqrt(7)/(2 sqrt(3))</code> strictly exceeds no-commitment profit <code>2/sqrt(7)</code>.</li>
+<li>Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only; zero <code>sorry</code>, zero <code>native_decide</code> (Lean 4.36.0 / Mathlib, exit code 0).</li>
+<li><strong>Stays on paper / external checks:</strong></li>
+<li>Independent statement check matching equations (43)-(49), (52)-(53), Proposition 6 formulas, and expected profit against rendered PDF pages and confirming no unmodeled hypothesis excludes either <code>N = 2</code> witness, plus perturbation check for <code>sigma_F2^2 in (0, 1/6)</code> (<code>VERDICT: YES</code>).</li>
+<li>Second prior-correction search across web, Crossref, OpenCitations v2, Semantic Scholar DOI lookups, Zenodo, DataCite (1,639/1,639 records for the 15 frequent depositors), and GitHub (<code>VERDICT: YES</code>, no prior correction or counterexample found; OpenAlex and Semantic Scholar keyword search returned HTTP 429 and are logged in <code>SECOND_SEARCH.md</code>).</li>
+<li>Full-text reads of the two citing journal articles (<code>10.1016/j.intfin.2025.102259</code>, <code>10.1016/j.jedc.2025.105100</code>) and direct SSRN PDF downloads were not performed.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="d-lean-file--verification-paths-6">(d) Lean file &amp; verification paths</h2>
+<ul>
+<li>Lean proof &amp; counterexamples: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/disagreements/kyle-meets-friedman-2025/Main.lean"><code>proofs/disagreements/kyle-meets-friedman-2025/Main.lean</code></a> (SHA-256: <code>c268241d306ca4b3f7fc29ef70ad0fc9e68a1c17067d0faa15b6b23367711556</code>)</li>
+<li>Internal audit trail (in research repo): <code>wave217-theorem-audit/audits/kyle-meets-friedman-2025/</code> (<code>AUDIT.md</code>, <code>STATEMENT_CHECK.md</code>, <code>SECOND_SEARCH.md</code>, <code>verification.json</code>, commit <code>03b44755a</code>)</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="e-open-invitation-for-correction-6">(e) Open invitation for correction</h2>
+<p>If a later revision of <em>Kyle Meets Friedman: Informed Trading When Anticipating Future Information</em> corrects condition (52), swaps <span class="math-inline">&rho;</span> and <span class="math-inline">1/&rho;</span> in (53), or revises the zero-commitment-value claim in Proposition 6(ii), or if any convention in Sections 2.1 or 3.4 excludes our <span class="math-inline">N = 2</span> witnesses, please share the exact wording and version so we can update this entry.</p>
+</section>
+<nav class="turn" aria-label="Disagreement navigation">
+  <a href="moallemi-robinson-zhu-2026-uniform-loss.html"><span>&larr; Previous</span>#5: Uniform-loss automated market making for prediction markets</a>
+  <a href="lauzier-lin-wang-2025-risk-sharing.html"><span>Next &rarr;</span>#7: Risk sharing, measuring variability, and distortion riskmetrics</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.68, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <a href="../funding.html">Funding and competing interests</a>.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
