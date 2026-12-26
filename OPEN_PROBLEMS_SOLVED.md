@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 185 published open problems in this field (145 in full and 40 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 188 published open problems in this field (145 in full and 43 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -193,6 +193,9 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [196. Do all sequences of Nash equilibria in the risk-averse asymmetric-information trading game have the same CMMV asymptotic (Q1), and does this hold for more general price-based mechanisms (Q2)?](#problem-196-demeyer-fournier-2017-risk-averse-cmmv-all-equilibria) | De Meyer and Fournier, 2017 | Part only (Q1 of Q1-Q2). Yes for Q1: every admissible Nash equilibrium induces the exact same joint law as a reduced equilibrium, so the CMMV limit follows from Theorems 35 and 39 for reduced equilibria. Q2 remains open. | part | [Q1Complete.lean](proofs/open-problems-solved/demeyer-fournier-2017-risk-averse-cmmv-all-equilibria/Q1Complete.lean) |
 | [197. When S is a general positive, continuous process (not necessarily a semimartingale), under which conditions on S is arbitrage without borrowing or short selling excluded in the context of strategies of finite variation?](#problem-197-lukkarinen-pakkanen-2016-no-short-arbitrage) | Lukkarinen and Pakkanen, 2016 | Part only (partial negative answer). Zero quadratic variation and finite p-variation for every p > 1 do not suffice: an explicit continuous price process S >= 1 on [0, 1] admits a non-negative, non-borrowing strategy of exact total variation 2 with proper Riemann-Stieltjes wealth V(0) = 0 and V(1) = 1. Full characterization remains open. | part | [Main.lean](proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean) |
 | [198. Does there exist a polyhedral convex potential and positive direction map for ascending auctions with payment frictions (with convex hull)?](#problem-198-oki-sato-frictions-potential) | Oki and Sato, 2026 | No (whole, with the convex hull included in condition (i)). An explicit two-good, three-buyer market with linear non-separable payment functions yields a 2-row Farkas contradiction (3b <= 0 vs b > 0). Finite/rational market properties and cleared-denominator Farkas algebra are verified in pure Lean 4.36; the polyhedrality-to-constant-gradient bridge is proved on paper. | whole | [Main.lean](proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean) |
+| [199. Dealer value-function regularity: continuous barrier, stationary-ODE, and terminal-corner failures](#problem-199-dealer-value-function-regularity) | Barzykin, Bergault and Gueant, 2023 | Part only: Lean 4.36 + Mathlib proves continuous-R barrier, stationary-ODE (`k = 0, lambda_0 = 0`), and terminal-corner regularity failures; full finite-horizon `(HJ)` with `k > 0, lambda_0 > 0`, and `J[u]` remains numerical. | part | [Main.lean](proofs/open-problems-solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity/Main.lean) |
+| [200. Instant arbitrage in the presence of jumps (Remark 3.17)](#problem-200-instant-arbitrage-in-the-presence-of-jumps) | Karatzas and Kardaras, 2007 | Part only: negative answer on paper for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds; discrete `Int`/`Nat` algebraic core in pure Lean 4.36. | part | [Main.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean) |
+| [201. Free one-sided limit order book Brownian limit conjecture](#problem-201-free-one-sided-limit-order-book-brownian-limit-conjecture) | Lakner, Reed and Simatos, 2017 | Part only: pure Lean 4.36 formalizes the discrete/combinatorial core for `conv s <= s.pastInf` (`pinnedInf`, `drop1Inf`), counterexamples for `lastPrice` and `reset0`, Skorokhod coupling, `2^n` expectation identities, and abstract Portmanteau contradiction; continuous-time weak convergence stays on paper and other five conventions are numerical. | part | [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) |
 | [56. How bad is it when option quotes fail only the last condition?](#problem-56-when-option-quotes-fail-only-the-last-condition) | Gerhold and Gülüm, 2020 | No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. Zhiyuan Liu showed this before us, on 21 December 2026. | answered earlier by Zhiyuan Liu | [Main.lean](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean) |
 | [93. How large must trading costs be so that several traders in several assets do not trade back and forth?](#problem-93-the-trading-cost-that-keeps-linked-markets-calm) | Cordoni and Lillo, 2024 | Yes: the largest trading cost that is ever needed to keep trading calm is a quarter of the largest eigenvalue of the cross-impact matrix times the number of traders less one. Zhouding Liu showed this before us, on 5 November 2026. | answered earlier by Zhouding Liu | [Main.lean](proofs/open-problems-solved/cordoni-multi-asset-threshold/Main.lean) |
 
@@ -6676,3 +6679,51 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 *How we searched.* Independent second prior-answer search performed on 26 December 2026 across arXiv (v3 and authors' later 2026 papers), DBLP, Crossref, OpenCitations v2 (0 citations), OpenAlex, Zenodo API, DataCite API (including all 15 frequent depositors), SSRN, and GitHub `lefttosolve2/open-math-agents` (`VERDICT: YES`, no prior answer found).
 
 *The proof.* An independent AI reader audited the counterexample, the 2-row Farkas argument, and `Main.lean` against all printed Problem 6.2 assumptions with the convex hull included (`STATEMENT_CHECK.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 199: Dealer value-function regularity (Part)
+
+**Source:** Alexander Barzykin, Philippe Bergault, and Olivier Gueant, *Algorithmic market making in dealer markets with hedging and market impact*, *Mathematical Finance* 33(1), 41-79 (2023), `arXiv:2106.06974v6`, Section 2.2, p. 21 (`10.1111/mafi.12367`).
+
+**Whole or part:** part.
+
+*The question.* Under the printed Section 2.2 assumptions, is the dealer value function `theta : [0, T] x Q -> R` (the unique continuous viscosity solution of `(HJ)` from Theorem 2) (a) semi-convex, (b) semi-concave, (c) differentiable, or (d) `C^1` on `[0, T) x Q`?
+
+*The answer.* Part only (not a full formal or paper-complete disproof of the Section 2.2 PDE statement). In Lean 4.36 + Mathlib, `uBarrier(q) = -(2/3)|q|^(3/2)` solves the stationary, deterministic, zero-impact ODE `(u')^2 - |q| = 0` everywhere on `R` and fails semi-convexity on `[-1, 1]`, while `uAbs(c, q) = c|q|` (`c > 0`) fails semi-concavity on `[-1, 1]`, differentiability at `0`, and `C^1` regularity on `R`. Full finite-horizon `(HJ)` with `k > 0`, `lambda_0 > 0`, and nonlocal jump integral `J[u]` remains numerical (`exp1b` and `exp2`, with monotone Lax-Friedrichs `exp4` at `N = 200..1600` confirming the smooth-baseline sonic-point artifact).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity/Main.lean) (305 lines, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Re-Check of commit `366653b74`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 200: Instant arbitrage in the presence of jumps (Part)
+
+**Source:** Ioannis Karatzas and Constantinos Kardaras, *The numeraire portfolio in semimartingale financial models*, *Finance and Stochastics* 11(4), 447-493 (2007), `arXiv:0803.1877`, Remark 3.17, pp. 26-27 (`10.1007/s00780-007-0047-3`).
+
+**Whole or part:** part.
+
+*The question.* In the presence of jumps, can one construct an instant arbitrage on `[0, epsilon]`, i.e., a non-constant wealth process that never falls below its initial capital?
+
+*The answer.* Part only. On paper, for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds `c_-, c_+ > 0`, a predictable survival-cone bound and Doleans-Dade uniqueness force `W_t = 1` a.s. (no zero-cushion instant arbitrage). Pure Lean 4.36 checks the discrete `Int`/`Nat` algebraic skeleton (`jump_survival_cone`, `sharp_two_sided_iff`, `no_instant_arbitrage_two_sided`, `discrete_gronwall_envelope`, `unbounded_two_sided_kills_any_cushion`, and four nonvacuous witnesses). Continuous-time stochastic calculus, non-quasi-left-continuous semimartingales with predictable jumps or singular characteristics, vanishing jump sizes, and multidimensional markets (`d > 1`) remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean) (391 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 283/283 OpenCitations). No independent human referee has examined it.
+
+---
+
+### Problem 201: Free one-sided limit order book Brownian limit conjecture (Part)
+
+**Source:** Peter Lakner, Josh Reed, and Florian Simatos, *Scaling limit of a limit order book model via the regenerative characterization of Levy trees*, *Stochastic Systems* 7(2), 342-373 (2017), `arXiv:1312.2340v3`, Section 6, pp. 48-49 (`10.1287/stsy.2017.0005`).
+
+**Whole or part:** part.
+
+*The question.* When orders can be placed on the negative half-line and there is no market maker, does the price process converge to an unreflected Brownian motion `W_tilde` and the measure-valued book to constant density `1/E(J)` on `[I_t, W_tilde_t]` with `I_t = inf_{[0,t]} W_tilde`?
+
+*The answer.* Part only. Pure Lean 4.36 formalizes the discrete/combinatorial core for every empty-book convention satisfying `conv s <= s.pastInf` (`pinnedInf`, matching the paper's p. 49 collapse remark, and `drop1Inf`, with counterexamples `witness_lastPrice_not_covered` and `witness_reset0_not_covered`), convention-independent pathwise Skorokhod coupling, standalone `2^n`-scaled finite-horizon expectation identities, the abstract Portmanteau contradiction lemma, and eight concrete witnesses. The continuous-time Poissonization, Donsker, Levy, Skorokhod `J_1`/vague-topology, and Gaussian Portmanteau bridge remains on paper, and the five other empty-book conventions are tested numerically only.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) (855 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard kernel axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.

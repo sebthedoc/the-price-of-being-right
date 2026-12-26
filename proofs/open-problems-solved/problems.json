@@ -3153,5 +3153,77 @@
   "edition": "v53.70",
   "part": false,
   "main": "Main.lean"
+ },
+ {
+  "name": "barzykin-bergault-gueant-2023-dealer-value-function-regularity",
+  "title": "Dealer value-function regularity: continuous barrier, stationary-ODE, and terminal-corner failures",
+  "question": "Under the printed Section 2.2 assumptions of Barzykin, Bergault, and Gueant (2023), is the dealer value function theta : [0, T] x Q -> R (the unique continuous viscosity solution of (HJ) from Theorem 2) (a) semi-convex, (b) semi-concave, (c) differentiable, or (d) C^1 on [0, T) x Q?",
+  "source": "Barzykin, Bergault and Gueant",
+  "place": "Mathematical Finance 33(1), 41-79 (2023); arXiv:2106.06974v6, Section 2.2, p. 21; doi:10.1111/mafi.12367",
+  "answer": "Part only (partial formal and numerical result, not a full disproof of the Section 2.2 PDE statement). In Lean 4.36 + Mathlib, the continuous-R barrier uBarrier(q) = -(2/3)|q|^(3/2) solves the stationary deterministic zero-impact ODE (u')^2 - |q| = 0 everywhere on R and fails semi-convexity on [-1, 1], while uAbs(c, q) = c|q| (c > 0) fails semi-concavity on [-1, 1], differentiability at 0, and C^1 regularity on R. The full finite-horizon integro-differential (HJ) equation with k > 0, lambda_0 > 0, and nonlocal jump integral J[u] is not formalized in Lean; its exp1b and exp2 failures remain numerical (with a monotone Lax-Friedrichs exp4 refinement at N = 200..1600 confirming the smooth-baseline sonic-point artifact).",
+  "theorems": [
+   "BBG2023.not_semiConvex_scaled_three_halves",
+   "BBG2023.not_semiConvex_uThreeHalves",
+   "BBG2023.not_semiConvex_uBarrier",
+   "BBG2023.stationary_hj_eq_uBarrier",
+   "BBG2023.not_semiConcave_uAbs",
+   "BBG2023.not_differentiableAt_zero_uAbs",
+   "BBG2023.not_contDiffAt_one_zero_uAbs",
+   "BBG2023.not_contDiff_one_uAbs",
+   "BBG2023.bbg_regularity_failures_real"
+  ],
+  "edition": "v53.71",
+  "part": true,
+  "main": "Main.lean"
+ },
+ {
+  "name": "karatzas-kardaras-2007-instant-arbitrage-jumps",
+  "title": "Instant arbitrage in the presence of jumps (restricted 1D class on paper; discrete algebraic core in Lean)",
+  "question": "In the presence of jumps, can one construct an instant arbitrage on [0, epsilon], i.e., a non-constant wealth process that never falls below its initial capital?",
+  "source": "Karatzas and Kardaras",
+  "place": "Finance and Stochastics 11(4), 447-493 (2007); arXiv:0803.1877, Remark 3.17, pp. 26-27; doi:10.1007/s00780-007-0047-3",
+  "answer": "Part only (partial negative answer on paper for a restricted 1D class; discrete algebraic skeleton in Lean). For a 1D quasi-left-continuous semimartingale on [0, epsilon] with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds c_-, c_+ > 0, a predictable survival-cone bound and Doleans-Dade uniqueness force W_t = 1 a.s. (no zero-cushion instant arbitrage). Pure Lean 4.36 verifies the discrete Int/Nat survival cone, exact two-sided iff, finite-step collapse, bounded-increment discrete Gronwall envelope, unbounded-jump corollary, and four witnesses. Continuous-time stochastic calculus, non-quasi-left-continuous processes with predictable jumps, vanishing jump sizes, and multidimensional markets (d > 1) remain open.",
+  "theorems": [
+   "KK2007Remark317.jump_survival_cone",
+   "KK2007Remark317.zero_cushion_forces_zero_pi",
+   "KK2007Remark317.sharp_two_sided_iff",
+   "KK2007Remark317.no_instant_arbitrage_two_sided",
+   "KK2007Remark317.one_step_gronwall_bound",
+   "KK2007Remark317.discrete_gronwall_envelope",
+   "KK2007Remark317.gronwall_zero_cushion_corollary",
+   "KK2007Remark317.unbounded_two_sided_kills_any_cushion",
+   "KK2007Remark317.witness_one_sided_positive",
+   "KK2007Remark317.witness_one_sided_negative",
+   "KK2007Remark317.witness_positive_cushion_bounded_sym",
+   "KK2007Remark317.witness_one_sided_opposing_no_ia"
+  ],
+  "edition": "v53.71",
+  "part": true,
+  "main": "Main.lean"
+ },
+ {
+  "name": "lakner-reed-simatos-2017-free-lob-brownian-limit",
+  "title": "Free one-sided limit order book Brownian limit conjecture (discrete/combinatorial core in Lean)",
+  "question": "When orders can be placed on the negative half-line and there is no market maker, does the price process converge to an unreflected Brownian motion W_tilde and the measure-valued book to constant density 1/E(J) on [I_t, W_tilde_t] with I_t = inf_{[0,t]} W_tilde?",
+  "source": "Lakner, Reed and Simatos",
+  "place": "Stochastic Systems 7(2), 342-373 (2017); arXiv:1312.2340v3, Section 6, pp. 48-49; doi:10.1287/stsy.2017.0005",
+  "answer": "Part only (partial formalization of the discrete/combinatorial core; continuous-time analytic bridge remains on paper and other conventions are numerical). Pure Lean 4.36 proves the deterministic support bound and pathwise empty-book lower bound rEmpty <= -pastInf for every empty-book convention satisfying conv s <= s.pastInf (instantiated for pinnedInf, matching the paper's p. 49 collapse remark, and drop1Inf, with counterexamples showing lastPrice and reset0 fall outside this bound), convention-independent pathwise Skorokhod mass coupling, 2^n-scaled finite-horizon expectation identities, the abstract Portmanteau monotonicity lemma, and eight concrete witnesses. Continuous-time Poissonization, Donsker's invariance principle, Levy's identity, Skorokhod J_1/vague topology, and the Gaussian Portmanteau step remain on paper; the five other empty-book conventions are tested numerically only.",
+  "theorems": [
+   "LRSFreeLOB.run_support_bound",
+   "LRSFreeLOB.run_empty_lower_bound",
+   "LRSFreeLOB.pinnedInf_le_pastInf",
+   "LRSFreeLOB.drop1Inf_le_pastInf",
+   "LRSFreeLOB.run_coupled_all_conventions",
+   "LRSFreeLOB.skorokhod_mass_identity",
+   "LRSFreeLOB.skorokhod_regulator_identity",
+   "LRSFreeLOB.expAArr_eq_expARem",
+   "LRSFreeLOB.expM_eq_m_plus_expARem",
+   "LRSFreeLOB.expREmpty_eq_eJneg_mul_expAArr",
+   "LRSFreeLOB.portmanteau_contradiction",
+   "LRSFreeLOB.two_point_gap_iff"
+  ],
+  "edition": "v53.71",
+  "part": true,
+  "main": "Main.lean"
  }
 ]

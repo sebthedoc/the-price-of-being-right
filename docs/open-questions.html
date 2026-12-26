@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 15:44:39 UTC | Edition v53.70</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 16:07:35 UTC | Edition v53.71</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -375,16 +375,16 @@
   <p><strong>Already done:</strong> Explicit construction W = U exp(A) proved on paper and checked by independent readers.</p>
   <p><strong>Still open:</strong> Lean formalization blocked by Mathlib 4.36 gap (no continuous-time general theory of processes or stochastic calculus); also check Aksamit-Jeanblanc (2017) Sec. 5.8.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-05 barzykin, bergault, and gueant (2023): dealer value-function regularity ch. 12 hold / lean wall a. barzykin, p. bergault, and o. gueant, mathematical finance (2023). counterexample on paper for c1, differentiability, and semi-concavity; abstract lean lemma passes. semi-convexity remains open; bridging to the real value function hits mathlib 4.36 gap (pdmp/jump-drift control, dpp, viscosity solutions); published mf 2023 pdf unread.">
+<article class="oq-card" data-tier="2" data-search="t2-05 barzykin, bergault, and gueant (2023): dealer value-function regularity ch. 12 part solved barzykin-bergault-gueant-2023-dealer-value-function-regularity problem 199 lean 4.36 mathlib continuous barrier stationary ode terminal corner numerical">
   <div class="oq-head">
     <span class="oq-id">T2-05</span>
-    <span class="oq-badge oq-wall">Hold / Lean wall</span>
-    <span class="oq-chap">Ch. 12</span>
+    <span class="oq-badge oq-part">Part solved (Lean 4.36)</span>
+    <a class="oq-chap" href="chapters/what-helps.html">Ch. 12</a>
   </div>
   <h3>Barzykin, Bergault, and Gueant (2023): dealer value-function regularity</h3>
-  <p class="oq-src"><strong>Source:</strong> A. Barzykin, P. Bergault, and O. Gueant, Mathematical Finance (2023).</p>
-  <p><strong>Already done:</strong> Counterexample on paper for C1, differentiability, and semi-concavity; abstract Lean lemma passes.</p>
-  <p><strong>Still open:</strong> Semi-convexity remains open; bridging to the real value function hits Mathlib 4.36 gap (PDMP/jump-drift control, DPP, viscosity solutions); published MF 2023 PDF unread.</p>
+  <p class="oq-src"><strong>Source:</strong> A. Barzykin, P. Bergault, and O. Gueant, <em>Mathematical Finance</em> 33(1), 41-79 (2023), arXiv:2106.06974v6, p. 21.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.71 as <a href="solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity.html">Problem 199 (Part)</a>:</strong> Lean 4.36 + Mathlib proves the continuous-R barrier, stationary-ODE (<code>k = 0, lambda_0 = 0</code>), and terminal-corner regularity failures (standard axioms only); monotone Lax-Friedrichs <code>exp4</code> refinement (<code>N = 200..1600</code>) confirms the smooth-baseline sonic-point artifact.</p>
+  <p><strong>Still open:</strong> Full finite-horizon <code>(HJ)</code> with <code>k &gt; 0</code>, <code>lambda_0 &gt; 0</code>, cutoff <code>zeta</code>, and nonlocal jump integral <code>J[u]</code> (and comparison-principle link to <code>theta</code>); published MF 2023 PDF unread.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-06 qian and li (2026): transaction-cost consumption boundary monotonicity ch. 7 partial lean qian and li (2026), proportional transaction costs, doi:10.1007/s11579-026-00415-8. buy boundary monotonicity for all gamma in (0, 1) proved on paper; lean comparison lemmas pass under nazarovmaxprinciple hypothesis. instantiating nazarov maximum principle in lean (mathlib parabolic sobolev/abp gap), sell boundary for gamma &lt; 0, and reading the published journal version.">
   <div class="oq-head">
@@ -397,16 +397,16 @@
   <p><strong>Already done:</strong> Buy boundary monotonicity for all gamma in (0, 1) proved on paper; Lean comparison lemmas pass under NazarovMaxPrinciple hypothesis.</p>
   <p><strong>Still open:</strong> Instantiating Nazarov maximum principle in Lean (Mathlib parabolic Sobolev/ABP gap), sell boundary for gamma &lt; 0, and reading the published journal version.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-07 lakner, reed, and simatos (2017): free limit order book brownian limit ch. 9 paper proof / lean open p. lakner, j. reed, and f. simatos (2017), free one-sided limit order book model. disproof on paper (second reading holds) for empty-book conventions with price at most past infimum. lean 4 formalization not yet done; other empty-book conventions remain open.">
+<article class="oq-card" data-tier="2" data-search="t2-07 lakner, reed, and simatos (2017): free limit order book brownian limit ch. 9 part solved lakner-reed-simatos-2017-free-lob-brownian-limit problem 201 pure lean 4.36 discrete combinatorial core">
   <div class="oq-head">
     <span class="oq-id">T2-07</span>
-    <span class="oq-badge oq-part">Paper proof / Lean open</span>
-    <span class="oq-chap">Ch. 9</span>
+    <span class="oq-badge oq-part">Part solved (Lean 4.36)</span>
+    <a class="oq-chap" href="chapters/fast-moves.html">Ch. 9</a>
   </div>
   <h3>Lakner, Reed, and Simatos (2017): free limit order book Brownian limit</h3>
-  <p class="oq-src"><strong>Source:</strong> P. Lakner, J. Reed, and F. Simatos (2017), free one-sided limit order book model.</p>
-  <p><strong>Already done:</strong> Disproof on paper (second reading holds) for empty-book conventions with price at most past infimum.</p>
-  <p><strong>Still open:</strong> Lean 4 formalization not yet done; other empty-book conventions remain open.</p>
+  <p class="oq-src"><strong>Source:</strong> P. Lakner, J. Reed, and F. Simatos, <em>Stochastic Systems</em> 7(2), 342-373 (2017), arXiv:1312.2340v3, Section 6, pp. 48-49.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.71 as <a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html">Problem 201 (Part)</a>:</strong> pure Lean 4.36 formalizes the discrete/combinatorial core for <code>conv s &lt;= s.pastInf</code> (<code>pinnedInf</code>, <code>drop1Inf</code>), counterexamples for <code>lastPrice</code> and <code>reset0</code>, Skorokhod coupling, <code>2^n</code> expectation identities, and the abstract Portmanteau lemma.</p>
+  <p><strong>Still open:</strong> Formalizing the continuous-time Poissonization, Donsker, Levy, Skorokhod <code>J_1</code>/vague-topology, and Gaussian Portmanteau bridge in Lean; proving (beyond numerical simulation) the other five empty-book conventions.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-08 jarrow and larsson (2014): constrained equilibrium with strict local martingale ch. 5 paper proof r. a. jarrow and m. larsson, siam j. financial math. 6(1), 804-824 (2015), arxiv:1401.1851v1, sec. 6, q(ii). yes answer constructed on paper and checked by independent readers. lean formalization of the continuous-time stochastic process; verify against jarrow-larsson (2018, 2020) which were unread.">
   <div class="oq-head">
@@ -485,16 +485,16 @@
   <p><strong>Already done:</strong> General N=3 backward reduction Lean-verified (unique a3, period-2 fixed point a2, and both SOCs).</p>
   <p><strong>Still open:</strong> Period-1 fixed point a1 = F1(a1, a2) and proving alpha_{P1} &gt; 0, a1 &gt; 0, Upsilon_{11} &gt; 0, Upsilon_{21} &gt; 0, and rho1 &gt;= rho2 &gt; 1 at every linear equilibrium.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-15 karatzas and kardaras (2007): instant arbitrage in the presence of jumps ch. 3 partial lean / wall i. karatzas and c. kardaras, finance and stochastics 11(4), 447-493 (2007), arxiv:0803.1877, remark 3.17, pp. 26-27. 54 lean theorems pass across 5 files covering sub-cases. general remark 3.17 (whether instant arbitrage exists in the presence of jumps) hits a documented wall.">
+<article class="oq-card" data-tier="2" data-search="t2-15 karatzas and kardaras (2007): instant arbitrage in the presence of jumps ch. 3 part solved karatzas-kardaras-2007-instant-arbitrage-jumps problem 200 pure lean 4.36 discrete algebraic core">
   <div class="oq-head">
     <span class="oq-id">T2-15</span>
-    <span class="oq-badge oq-wall">Partial Lean / Wall</span>
-    <span class="oq-chap">Ch. 3</span>
+    <span class="oq-badge oq-part">Part solved (Lean 4.36)</span>
+    <a class="oq-chap" href="chapters/seeing-wrong.html">Ch. 3</a>
   </div>
   <h3>Karatzas and Kardaras (2007): instant arbitrage in the presence of jumps</h3>
-  <p class="oq-src"><strong>Source:</strong> I. Karatzas and C. Kardaras, Finance and Stochastics 11(4), 447-493 (2007), arXiv:0803.1877, Remark 3.17, pp. 26-27.</p>
-  <p><strong>Already done:</strong> 54 Lean theorems pass across 5 files covering sub-cases.</p>
-  <p><strong>Still open:</strong> General Remark 3.17 (whether instant arbitrage exists in the presence of jumps) hits a documented wall.</p>
+  <p class="oq-src"><strong>Source:</strong> I. Karatzas and C. Kardaras, <em>Finance and Stochastics</em> 11(4), 447-493 (2007), arXiv:0803.1877, Remark 3.17, pp. 26-27.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.71 as <a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html">Problem 200 (Part)</a>:</strong> negative answer on paper for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds; discrete <code>Int</code>/<code>Nat</code> algebraic core and four witnesses verified in pure Lean 4.36.</p>
+  <p><strong>Still open:</strong> Continuous-time stochastic calculus in Lean; general Remark 3.17 for non-quasi-left-continuous processes with predictable jumps or singular characteristics, vanishing jump sizes, and multidimensional markets (<code>d &gt; 1</code>).</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-16 lukkarinen and pakkanen (2016): no-short arbitrage for non-semimartingales ch. 3 part solved (lean 4.36); full characterization open j. lukkarinen and m. s. pakkanen, arbitrage without borrowing or short selling?, mathematics and financial economics 11(3), 263-274 (2017), arxiv:1604.07690v2, open question 2.14, p. 7. partial negative result verified in lean 4.36 (problem 197, part) refutes zero quadratic variation and finite p-variation (p &gt; 1) as sufficient conditions. full characterization for general non-deterministic, non-anticipating processes remains open.">
   <div class="oq-head">
