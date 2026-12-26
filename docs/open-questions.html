@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 16:40:58 UTC | Edition v53.74</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 16:57:33 UTC | Edition v53.76</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -639,16 +639,16 @@
   <p><strong>Already done:</strong> Sharp sub-case identified (size-invariant continuous increasing belief formation functions g).</p>
   <p><strong>Still open:</strong> Characterize all pairs (g, sigma) of belief formation and decision rule that achieve universal asymptotic learning.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-29 anderson and holmberg (2023): multi-unit auction uniqueness with affiliated signals ch. 12 open e. anderson and p. holmberg, eprg wp 2310 / cwpe 2339, sec. 2.4, p. 10 (2023; ifn wp 1460, 2024). uniqueness proved for independent supply and symmetric bidders. prove or refute equilibrium uniqueness in uniform-price and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.">
+<article class="oq-card" data-tier="2" data-search="t2-29 anderson and holmberg (2023): multi-unit auction uniqueness with affiliated signals ch. 12 13 partial solved problem 209 affiliated-3x3 e. anderson and p. holmberg, eprg wp 2310 / cwpe 2339, sec. 2.4, p. 10 (2023; ifn wp 1460, 2024).">
   <div class="oq-head">
     <span class="oq-id">T2-29</span>
-    <span class="oq-badge oq-open">Open</span>
-    <span class="oq-chap">Ch. 12</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 12, 13</span>
   </div>
   <h3>Anderson and Holmberg (2023): multi-unit auction uniqueness with affiliated signals</h3>
   <p class="oq-src"><strong>Source:</strong> E. Anderson and P. Holmberg, EPRG WP 2310 / CWPE 2339, Sec. 2.4, p. 10 (2023; IFN WP 1460, 2024).</p>
-  <p><strong>Already done:</strong> Uniqueness proved for independent supply and symmetric bidders.</p>
-  <p><strong>Still open:</strong> Prove or refute equilibrium uniqueness in uniform-price and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.</p>
+  <p><strong>Already done:</strong> Uniqueness proved for independent supply and symmetric bidders. <strong>Part solved in v53.76 as <a href="solved/affiliated-3x3.html">Problem 209 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, 17/17 std axioms, over <code>Q</code>, valid verbatim over <code>R</code>) proves <code>2 x m</code> symmetric pure BNE uniqueness, asymmetric <code>2 x 3</code> pure BNE pair, a weakly increasing <code>n = 3, m = 2</code> continuum <code>[361/77, 491/103]</code> for <code>v = (1, 1, 3, 5)</code> (flat tie essential), and sharp <code>r = 1/2</code> non-existence for strictly increasing values.</p>
+  <p><strong>Still open:</strong> Continuous signals, strictly increasing <code>n &gt;= 3</code> counterexample or uniqueness, <code>r = 0</code>, pooled/decreasing symmetric equilibria, and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-30 angeris, evans, and chitra (2021): cfmm trading fees and theta-decay replication ch. 12 open g. angeris, a. evans, and t. chitra, replicating market makers, digital finance 5(2), 367-387 (2023), arxiv:2103.14769v1, pp. 14, 16, 20. three conjectures verified verbatim from arxiv preprint. settle whether positive trading fees can restore self-financing theta-decay replication for arbitrary cfmms.">
   <div class="oq-head">
@@ -760,16 +760,16 @@
   <p><strong>Already done:</strong> <strong>Part solved in v53.73 as <a href="solved/cvitanic-gen-n.html">Problem 204 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, commit <code>02eaa8195</code>, 25/25 std axioms) constructs a <code>C^1</code> strictly IC smooth truth serum for <code>m = 2</code> and all <code>n = N + 1 &gt;= 3</code> with genuinely <code>N</code>-way strict matching bonus.</p>
   <p><strong>Still open:</strong> Complete iff characterization of C1 IC mechanisms in the m x n case with n &gt; 2.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-40 halpern, kehne, and tucker-foltz (2022): asymmetric interval disclosure ch. 12 hold / open d. halpern, g. kehne, and j. tucker-foltz, can buyers reveal for a better deal?, ijcai 2022 (arxiv:2106.13882v2), conj. 3.2. checked open; surplus 11/64 verified for the proposed asymmetric partition. check 2025 theses of halpern and tucker-foltz first, then prove or refute optimality over all partitional equilibria.">
+<article class="oq-card" data-tier="2" data-search="t2-40 halpern, kehne, and tucker-foltz (2022): asymmetric interval disclosure ch. 12 13 partial solved problem 208 disclosure-full-k1 d. halpern, g. kehne, and j. tucker-foltz, can buyers reveal for a better deal?, ijcai 2022 (arxiv:2106.13882v2), conj. 3.2.">
   <div class="oq-head">
     <span class="oq-id">T2-40</span>
-    <span class="oq-badge oq-hold">Hold / Open</span>
-    <span class="oq-chap">Ch. 12</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 12, 13</span>
   </div>
   <h3>Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure</h3>
   <p class="oq-src"><strong>Source:</strong> D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.</p>
-  <p><strong>Already done:</strong> Checked open; surplus 11/64 verified for the proposed asymmetric partition.</p>
-  <p><strong>Still open:</strong> Check 2025 theses of Halpern and Tucker-Foltz first, then prove or refute optimality over all partitional equilibria.</p>
+  <p><strong>Already done:</strong> Checked open; surplus 11/64 verified for the proposed asymmetric partition. <strong>Part solved in v53.76 as <a href="solved/disclosure-full-k1.html">Problem 208 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, 14/14 std axioms) proves the full unrestricted <code>k x 1</code> theorem <code>&lt;= 29/168 - 1/(168 * 8^(m-1))</code> iff dyadic Zeno (3-cell attains <code>265/1536 &gt; 11/64</code>), and companion <code>FullK2.lean</code> (14/14 std axioms) proves unrestricted <code>2 x 2 &lt;= 11/64</code>.</p>
+  <p><strong>Still open:</strong> Complete Lean proof of unrestricted <code>k x 2 &lt; 29/168</code>, general two-sided <code>k x l</code> optimality, and formalizing Myerson's auction theorem from mechanism-design primitives.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-41 frongillo (2025): infinite-time game-theoretic minimax duality ch. 10 partial lean r. frongillo, minimax duality in game-theoretic probability, arxiv:2512.21026v1, sec. 1.4 p. 11 and sec. 6.2 p. 61 (2025). non-full-support lift of example 4.17 to t = infinity verified in lean. printed full-support conjecture for countably infinite time and infinite outcome sets y = [-1,1] or r.">
   <div class="oq-head">
@@ -826,16 +826,16 @@
   <p><strong>Already done:</strong> Exact finite-horizon LP, strong-duality IC-adjusted Bellman characterization, and T=4,5 randomized pooling example.</p>
   <p><strong>Still open:</strong> General closed-form characterization (hits non-indexability and global IC coupling wall).</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-46 luo and wolitzky (2026): folk theorems for social learning joint limits ch. 11 partial / wall d. luo and a. wolitzky, folk theorems for social learning, arxiv:2611.25280v1, sec. 5, p. 26 (2026). event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified. joint limits delta -&gt; 1 faster than n -&gt; inf (or fixed n) beyond binary signals, and dropping extensive-form correlation in general.">
+<article class="oq-card" data-tier="2" data-search="t2-46 luo and wolitzky (2026): folk theorems for social learning joint limits ch. 11 partial / wall solved problem 210 luo-wolitzky-full d. luo and a. wolitzky, folk theorems for social learning, arxiv:2611.25280v2, sec. 5 (2026).">
   <div class="oq-head">
     <span class="oq-id">T2-46</span>
     <span class="oq-badge oq-wall">Partial / Wall</span>
     <span class="oq-chap">Ch. 11</span>
   </div>
   <h3>Luo and Wolitzky (2026): folk theorems for social learning joint limits</h3>
-  <p class="oq-src"><strong>Source:</strong> D. Luo and A. Wolitzky, Folk Theorems for Social Learning, arXiv:2611.25280v1, Sec. 5, p. 26 (2026).</p>
-  <p><strong>Already done:</strong> Event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified.</p>
-  <p><strong>Still open:</strong> Joint limits delta -&gt; 1 faster than N -&gt; inf (or fixed N) beyond binary signals, and dropping extensive-form correlation in general.</p>
+  <p class="oq-src"><strong>Source:</strong> D. Luo and A. Wolitzky, Folk Theorems for Social Learning, arXiv:2611.25280v2, Sec. 5 (2026).</p>
+  <p><strong>Already done:</strong> Event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified. <strong>Part solved in v53.76 as <a href="solved/luo-wolitzky-full.html">Problem 210 (Part)</a>:</strong> Lean 4.36.0 + Mathlib (<code>Main.lean</code>, 32/32 std axioms) verifies core real-valued Bayesian and IC inequalities for generic <code>N = 2, |S| = 3</code>, arbitrary-<code>N</code> unanimity cascades, and the <code>N = 3</code> non-unanimity deviation-profit inequality (minor <code>d = 2</code> vs <code>d = 3</code> delay-exponent slip noted).</p>
+  <p><strong>Still open:</strong> Repeated-game PBE wrapper, <code>V*_N</code> attainment and joint-limit scaling rates, boundary <code>r_tilde</code>, general <code>|Theta|, |A|, |S|</code>, and non-unanimity fixed <code>N &gt;= 3</code>.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-47 oki and sato (2026): potential function for ascending auctions with frictions ch. 12 solved problem 198 t. oki and r. sato, arxiv:2604.10563v3, problem 6.2, pp. 22-23 (2026). convex hull included, linear non-separable payments, 2-row farkas contradiction, pure lean 4.36.">
   <div class="oq-head">

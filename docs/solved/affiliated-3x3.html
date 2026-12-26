@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.76. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 209: Affiliated-signals UP_HRB multi-unit auction uniqueness beyond 2 x 2 | The Price of Being Right</title>
+  <meta name="description" content="Part only. Lean 4.36 + Mathlib proves 2 x m symmetric pure BNE uniqueness, a 2 x 3 asymmetric BNE pair, a weakly increasing n = 3 m = 2 continuum counterexample, and a sharp r = 1/2 threshold for Anderson and Holmberg (2023/2024).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 209</p>
+<h1>Problem 209: Affiliated-signals UP_HRB multi-unit auction uniqueness beyond 2 x 2</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Anderson and Holmberg, 2023/2024</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/affiliated-3x3/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 13: Different markets</a> (and Ch. 12: Remedies).</strong> Maps out a structural split for equilibrium uniqueness in discrete affiliated-signal uniform-price highest-rejected-bid (<code>UP_HRB</code>) multi-unit auctions with uncertain supply.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Edward J. Anderson and P&auml;r Holmberg, <em>Multi-unit auctions with uncertain supply and single-unit demand</em>, EPRG Working Paper 2310 / CWPE 2339 / IFN WP 1460 (DOI <code>10.17863/CAM.105498</code>, 2023/2024), Section 2.4, p. 10:</p>
+<blockquote class="exact-quote">We have not been able to prove uniqueness of equilibria for the affiliated-signals model.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (sharp structural split for finite discrete signals verified in Lean 4.36 + Mathlib over <code>Q</code>, proofs valid verbatim over <code>R</code>).</strong> For symmetric positive weak-<code>TP<sub>2</sub></code> priors and strictly increasing common values with <code>n = 2</code> bidders and any finite <code>m &ge; 1</code> signals (instantiated to <code>m = 3</code> with strict <code>TP<sub>2</sub></code>), symmetric pure-strategy BNE uniqueness survives completely (<code>b*(s) = v(s, s)</code> is the unique symmetric pure BNE across all weak orderings), while asymmetric tie-free pure BNEs still exist (e.g., <code>((1, 6, 8), (2, 4, 9))</code> alongside <code>((1, 5, 9), (1, 5, 9))</code>). For <code>n = 3, m = 2</code> with stochastic supply <code>Q &isin; {1, 2}</code>, asymmetric 3-way tie-breaking weights destroy uniqueness when <code>v</code> is only <strong>weakly</strong> increasing: under a strictly affiliated de Finetti prior, <code>r = P(Q=1) = 1/4</code>, and weakly increasing values <code>v = (1, 1, 3, 5)</code>, every <code>b = (1, b<sub>1</sub>)</code> with <code>b<sub>1</sub> &isin; [361/77, 491/103]</code> is an exact symmetric pure-strategy BNE. Conversely, for strictly increasing common values, no strictly increasing (<code>b<sub>0</sub> &lt; b<sub>1</sub></code>) symmetric pure-strategy BNE exists whenever <code>r &ne; 1/2</code>.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>In uniform-price auctions with uncertain supply and correlated bidder information, tie-breaking rules and flat regions in the common-value schedule interact sharply. Two-bidder symmetry preserves unique diagonal bidding for any number of discrete signals, but with three bidders, asymmetric rationing between 1-unit and 2-unit supply splits either eliminates strictly increasing symmetric equilibria (when values strictly increase and supply probabilities differ from 1/2) or creates an entire continuum of distinct symmetric equilibria (when low signal profiles tie in value).</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>AffiliatedAuction3x3</code> (<code>Main.lean</code>, 17/17 declarations strictly standard axioms):</p><div class="formula-block"><code>sym_pure_bne_unique_2xm, sym_pure_bne_exists_2xm, ex_2x3_two_distinct_bnes,
+ex_n3_m2_sym_bne_continuum (b1 in [361/77, 491/103], v = (1, 1, 3, 5)),
+n3_m2_no_inc_sym_bne_of_r_gt_half, n3_m2_no_inc_sym_bne_of_r_lt_half</code></div></section>
+<section class="section-card"><h2>What it does not say</h2>
+<p><strong>This is a partial result with an essential valuation caveat:</strong></p>
+<ul>
+<li><strong>Crucial weakly increasing valuation caveat:</strong> In <code>ex_n3_m2_sym_bne_continuum</code>, the valuation <code>exVal3b2s</code> (<code>v = (1, 1, 3, 5)</code>) is only <strong>weakly increasing</strong>, not strictly increasing. The flat tie <code>v(0, 0, 0) = v(0, 0, 1) = 1</code> is essential to evade <code>n3_m2_no_inc_sym_bne_of_r_lt_half</code> at <code>r = 1/4 &lt; 1/2</code>. This is not a strictly increasing common-value counterexample.</li>
+<li><code>Main.lean</code> formalizes over <code>Q</code> (not <code>R</code>), though every step holds verbatim over any linearly ordered field including <code>R</code>.</li>
+<li>The theorems treat finite discrete signals only; <code>r = P(Q=1) &gt; 0</code> is implicit in the <code>2 x m</code> unnormalized excess payoff (does not formalize <code>r = 0</code>); and the <code>r != 1/2</code> theorems rule out strictly increasing (<code>b_0 &lt; b_1</code>) symmetric pure BNEs, not pooled or decreasing ones.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (833 lines, 41,003 bytes, Lean 4.36 + Mathlib, from <code>Aff3x3.lean</code> commit <code>a4ca8b12d</code>, exit 0, 0 errors, 0 warnings, 0 <code>sorry</code>, 0 <code>admit</code>, 0 <code>native_decide</code>; all 17/17 lemmas and theorems depend strictly on <code>[propext, Classical.choice, Quot.sound]</code>). Exact rational bounds <code>361/77</code> and <code>491/103</code> were independently confirmed in Python (<code>fractions.Fraction</code>), including strict failure just outside each endpoint. Continuous-signal equilibria and pay-as-bid auctions remain outside this formalization.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/affiliated-3x3/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/affiliated-3x3/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (833 lines total)</summary><pre><code>/-
+  Aff3x3.lean - Lean 4.36 formalization extending Anderson &amp; Holmberg (2023/2024),
+  EPRG WP 2310, Sec. 2.4, p. 10 ("affiliated-signals model") beyond 2&times;2:
+
+    Part 1: n = 2 bidders, ANY m &ge; 1 signals (instantiated to m = 3 with strictly
+            TP&#8322; 3&times;3 prior).
+      - `sym_pure_bne_unique_2xm` &amp; `sym_pure_bne_unique_2x3`:
+          In continuous-bid UP-HRB with ANY symmetric affiliated prior (weak TP&#8322;
+          suffices; strictly TP&#8322; verified for `exPrior3x3`) and ANY symmetric
+          strictly increasing common-value matrix v : Fin m &rarr; Fin m &rarr; &#8474;,
+          the UNIQUE symmetric pure-strategy BNE over ALL bids in &#8474; is
+            b*(s) = v(s, s).
+      - `sym_pure_bne_exists_2xm`:
+          Existence of b*(s) = v(s, s) as an exact symmetric pure-strategy BNE.
+      - `ex_2x3_two_distinct_bnes`:
+          Non-uniqueness among general (asymmetric) pure-strategy BNEs for n=2, m=3:
+          both ((1,5,9),(1,5,9)) and ((1,6,8),(2,4,9)) are exact BNEs.
+
+    Part 2: n = 3 bidders, m = 2 signals, stochastic supply Q &isin; {1, 2}.
+      - `exPrior3b2s_strictly_affiliated`:
+          Exact verification of strict affiliation p(x &or; y) p(x &and; y) &gt; p(x) p(y)
+          for ALL incomparable pairs x, y &isin; {0,1}&sup3; (de Finetti mixture).
+      - `ex_n3_m2_sym_bne_continuum`:
+          EXACT CONTINUUM of distinct continuous-bid SYMMETRIC pure-strategy BNEs
+          b = (1, b&#8321;) for ALL b&#8321; &isin; [361/77, 491/103] at r = P(Q=1) = 1/4, with
+          symmetric common values v(s) = 1 + 2&middot;max(0, s&#8320;+s&#8321;+s&#8322;&minus;1).
+      - `ex_n3_m2_two_distinct_sym_bnes`:
+          Explicit witness pair (1, 47/10) &ne; (1, 19/4).
+
+    Part 3: n = 3 bidders, m = 2 signals, sharp non-existence threshold at r = 1/2
+            for strictly increasing common values (3-way tie-breaking asymmetry).
+
+  Zero `sorry`, zero warnings target.
+-/
+
+import Mathlib.Tactic
+
+namespace AffiliatedAuction3x3
+
+/-! ## Common helper: uniform random tie-breaking win probability for n = 2 -/
+
+/-- Win probability under uniform random tie-breaking for 2 bidders, Q = 1. -/
+def winProb (b y : &#8474;) : &#8474; :=
+  if b &lt; y then 0 else if b = y then (1 / 2 : &#8474;) else 1</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Anderson and Holmberg (2023/2024, EPRG WP 2310 / CWPE 2339 / IFN WP 1460) established equilibrium uniqueness for independent supply and symmetric bidders, and noted in Section 2.4 (p. 10) that they had not been able to prove uniqueness for the affiliated-signals model.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 across arXiv API (initial HTTP 200 batch, 0 hits), EPRG/CWPE/IFN/SSRN/journals (no later version found), OpenCitations v2 (0 citations to <code>10.17863/CAM.105498</code>), Zenodo (positive control passed, 0 relevant hits), DataCite (topic queries and all 15 frequent depositors HTTP 200, 0 relevant hits), and GitHub <code>lefttosolve2/open-math-agents</code> issues search (HTTP 200, 0 relevant hits). Crossref, OpenAlex, Semantic Scholar, follow-up arXiv, and GitHub REST code search returned HTTP 429/403. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>An independent AI audit checked <code>Aff3x3.lean</code> (commit <code>a4ca8b12d</code>), all 17 axiom sets, and all exact-rational payoff and endpoint checks (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>). No independent human referee has examined it.</p></section>
+<p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="disclosure-full-k1.html"><span>Previous</span>Problem 208: Halpern, Kehne and Tucker-Foltz (2022) Conjecture 3.2 (Part)</a>
+<a href="luo-wolitzky-full.html"><span>Next</span>Problem 210: Luo and Wolitzky (2026) correlation-free pure PBE and unanimity cascade (Part)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.76, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

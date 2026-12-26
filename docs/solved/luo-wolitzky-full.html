@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.76. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 210: Correlation-free pure PBE (N = 2, |S| = 3) and arbitrary-N unanimity cascade | The Price of Being Right</title>
+  <meta name="description" content="Part only. Lean 4.36.0 + Mathlib checks core Bayesian and IC inequalities for Luo and Wolitzky (2026, arXiv:2611.25280v2 Sec. 5): generic N = 2 |S| = 3, arbitrary-N unanimity cascade, and N = 3 non-unanimity obstruction.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 210</p>
+<h1>Problem 210: Correlation-free pure PBE (N = 2, |S| = 3) and arbitrary-N unanimity cascade</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Luo and Wolitzky, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/luo-wolitzky-full/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/learning.html">Chapter 11: Learning</a>.</strong> Formalizes the core real-valued Bayesian and incentive-compatibility inequalities for correlation-free information aggregation in repeated social learning beyond binary signals.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Daniel Luo and Alex Wolitzky, <em>Folk Theorems for Social Learning</em>, <code>arXiv:2611.25280v2</code> (<code>econ.TH</code>, DOI <code>10.48550/arXiv.2611.25280</code>, 2026), Section 5:</p>
+<blockquote class="exact-quote">Analyze joint limits as <span class="math-inline">&delta; &rarr; 1</span> and <span class="math-inline">N &rarr; &infin;</span> (and fixed <span class="math-inline">N</span>) beyond binary signals, and determine when extensive-form correlation can be dropped in favor of correlation-free pure-strategy equilibria.</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (core real-valued Bayesian and incentive-compatibility inequalities verified in Lean 4.36.0 + Mathlib; full repeated-game PBE wrapper, general non-unanimity fixed <code>N &ge; 3</code>, and general <code>|&Theta;|, |A|, |S|</code> remain open).</strong> In <code>Main.lean</code> (from <code>FullN2N3.lean</code>, commit <code>05b2fe877</code>, 1,177 lines, 53,375 bytes, 32/32 theorems strictly standard axioms), we formally verify: (i) for generic <code>N = 2, |&Theta;| = |A| = 2, |S| = 3</code> strict-MLRP games with uninformative myopic play (<code>l<sub>2</sub> &lt; r&#771;</code>), exact pooled-signal optimal payoff <code>V*<sub>2</sub></code>, stage-difference signs, positive value-of-information gains, and constructive <code>&delta;&#772; &isin; (0, 1)</code> thresholds; (ii) for arbitrary <code>N &ge; 2</code> and unanimity thresholds <code>s* &isin; {1, 2}</code>, positive stage costs and continuation gains, <code>s* - 1</code> deterrence, player-<code>N</code> myopic separation, and simultaneous <code>&delta;&#772; &isin; (0, 1)</code> existence; and (iii) for <code>N = 3</code> non-unanimity games with <code>l<sub>2</sub> &lt; r&#771;</code> and <code>l<sub>0</sub> l<sub>2</sub><sup>2</sup> &gt; r&#771;</code>, a general algebraic deviation-profit inequality plus exact rational witness checks.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>When long-lived agents learn from one another's repeated actions without a correlating device, the incentive to reveal private signals depends on how quickly downstream players aggregate them. In the two-player three-signal setting and in arbitrary-size unanimity cascades, patient players can sustain full-information payoffs through pure sequential play. In three-player non-unanimity cascades, however, a low-signal first mover can strictly gain by mimicking a high signal to trigger pooling, illustrating why coordination becomes harder without extensive-form correlation.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>LuoWolitzky</code> (<code>Main.lean</code>, 32/32 theorems strictly standard axioms):</p><div class="formula-block"><code>theorem1_n2_classification (N = 2, |S| = 3, generic r_tilde),
+theorem2_unanimity_cascade (arbitrary N &gt;= 2, s* in {1, 2}),
+prop3_general_deviation_profit (N = 3 obstruction, l_2 &lt; r_tilde and l_0*l_2^2 &gt; r_tilde)</code></div></section>
+<section class="section-card"><h2>What it does not say</h2>
+<p><strong>This is a partial, algebraic formalization with several documented gaps:</strong></p>
+<ul>
+<li><strong>Minor delay-exponent slip in <code>prop3_general_deviation_profit</code>:</strong> In a 3-round sequential cascade (<code>P_1</code> at <code>t = 0</code>, <code>P_2</code> at <code>t = 1</code>, <code>P_3</code> at <code>t = 2</code>), player 1 observes <code>a_{3,2}</code> only after <code>t = 2</code>, so the continuation gain from <code>(s_2, s_3) = (2, 2)</code> starts at <code>t = 3</code> (delay <code>d = 3</code>), whereas the Lean theorem uses <code>d = 2</code>. Qualitatively <code>exists delta_bar in (0, 1)</code> still holds for <code>d = 3</code>, and the witness check at <code>delta = 999/1000</code> also still holds: <code>(999/1000)^3 * (1/98) - (1/1000) * (29/3) &gt; 0</code>.</li>
+<li>No repeated-game PBE wrapper (histories, strategies, beliefs, sequential rationality, off-path beliefs, discounted average payoffs) is formalized; <code>theorem1_n2_classification</code> does not bundle <code>p2_ic</code> and <code>p1_no_dev</code> into its own conclusion (they appear as separate lemmas/theorems above it).</li>
+<li>Boundary nongeneric cases <code>r_tilde in {l_1^2, l_1*l_2, l_2^2}</code> and informative myopic play <code>l_2 &gt;= r_tilde</code> are excluded.</li>
+<li><code>theorem2_unanimity_cascade</code> does not define <code>V*_N</code>, prove attainment of <code>V*_N</code>, or prove exponential joint-limit scaling rates (<code>1 - delta = O(q^{N-1})</code>).</li>
+<li>The eight rational witness theorems in Section 4 are disconnected hardcoded <code>norm_num</code> inequalities rather than instantiations of <code>BinarySignalGame</code> or <code>prop3_general_deviation_profit</code>.</li>
+<li>General finite <code>|Theta|, |A|, |S|</code> and general non-unanimity fixed <code>N &gt;= 3</code> with <code>|S| = 3</code> remain open.</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (1,177 lines, 53,375 bytes, Lean 4.36.0 + Mathlib, from <code>FullN2N3.lean</code> commit <code>05b2fe877</code>, exit 0, 0 errors, 0 warnings, 0 <code>sorry</code>, 0 <code>admit</code>, 0 <code>native_decide</code>; all 32/32 theorems depend strictly on <code>[propext, Classical.choice, Quot.sound]</code>). Exact rational witness values in Section 4 were independently confirmed in Python (<code>fractions.Fraction</code>).</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/luo-wolitzky-full/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/luo-wolitzky-full/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (1,177 lines total)</summary><pre><code>/-
+  FullN2N3.lean - Complete zero-sorry, zero-warning Lean 4.36 formalization of:
+    Luo &amp; Wolitzky (2026, arXiv:2611.25280v2), Section 5 open problems.
+
+  Contents:
+    0. General Bayesian model over &#8477;, posterior/odds equivalences, Lemma 0
+       (l0 &lt; 1 &lt; l2), and constructive IC threshold existence (arbitrary delay
+       and finite families).
+    1. Theorem 1 (general N = 2, |&Theta;| = |A| = 2, |S| = 3):
+       For ANY full-support f0, f1 with strictly increasing likelihood ratios
+       l0 &lt; l1 &lt; l2, ANY prior p0 &isin; (0, 1), ANY r &gt; 0 with uninformative myopic
+       play (l2 &lt; r_tilde), and ANY generic r_tilde &notin; {l1^2, l1*l2, l2^2}:
+       there exists &delta;&#772; &isin; (0, 1) such that for all &delta; &isin; [&delta;&#772;, 1), the 2-round
+       correlation-free pure-strategy PBE satisfies all IC inequalities and
+       achieves the exact pooled-signal optimal payoff V*_2 in every t &ge; 2.
+    2. Theorem 2 (arbitrary N &ge; 2 unanimity cascade):
+       For ANY N &ge; 2 and ANY unanimity threshold s* &isin; {1, 2}, proves exact
+       cost positivity, low-type deterrence, last-player myopic separation,
+       continuation gain positivity, and existence of &delta;&#772; &isin; (0, 1) such that
+       all N - 1 cascade IC inequalities hold simultaneously for all &delta; &isin; [&delta;&#772;, 1).
+    3. Proposition 3 (N = 3 non-unanimity obstruction):
+       Proves the general algebraic deviation profit condition whenever
+       l2 &lt; r_tilde &lt; l2^2 and l0 * l2^2 &gt; r_tilde, showing &exist; &delta;&#772; &isin; (0, 1) such
+       that type s1 = 0 strictly profits from deviating for all &delta; &isin; [&delta;&#772;, 1),
+       plus the exact rational witness (f0=(6/7,1/14,1/14), f1=(3/7,1/7,3/7),
+       p0=1/2, r=15, &delta; &isin; [999/1000, 1)).
+    4. Exact rational benchmarks upgraded from Draft.lean (all &#8474; checks).
+-/
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Field.Basic
+
+namespace LuoWolitzky
+
+noncomputable section
+
+/-! ## Section 0: General Model over `&#8477;`, Lemma 0, and IC Thresholds -/</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Luo and Wolitzky (2026, <code>arXiv:2611.25280v2</code>, posted 18 Nov 2026 and updated 24 Dec 2026) developed folk theorems for social learning with repeated actions and posed open questions in Section 5 regarding joint limits beyond binary signals and dropping extensive-form correlation.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer search performed on 26 December 2026 across arXiv (<code>2611.25280</code> remains at v2, no later coauthor paper), Crossref, Semantic Scholar (0 citations), OpenCitations v2 (0 citations), OpenAlex DOI lookup (0 citations), Zenodo (positive control passed, 0 hits), DataCite (title, related ID, topic, and all 15 frequent depositors HTTP 200, 0 relevant hits), and GitHub <code>lefttosolve2/open-math-agents</code> issues search (HTTP 200, 0 relevant hits). Broad arXiv author queries, Semantic Scholar search, and GitHub REST code search returned HTTP 429/403. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>An independent AI audit checked <code>FullN2N3.lean</code> (commit <code>05b2fe877</code>), all 32 axiom sets, and all exact-rational witness values (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>). No independent human referee has examined it.</p></section>
+<p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="affiliated-3x3.html"><span>Previous</span>Problem 209: Anderson and Holmberg (2023/2024) affiliated-signals UP_HRB auctions (Part)</a>
+<a href="../solved-problems.html"><span>Index</span>All solved open problems</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.76, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

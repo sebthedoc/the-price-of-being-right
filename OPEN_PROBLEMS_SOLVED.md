@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 194 published open problems in this field (145 in full and 49 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 197 published open problems in this field (145 in full and 52 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -6827,3 +6827,51 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 *Lean.* [Main.lean](proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean) (1,576 lines, 82,384 bytes, Lean 4.36.0 + Mathlib, from `Main_r3.lean` commit `f1bb0214e`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 39/39 Round-2 theorems and 48/48 new Round-3 theorems strictly `[propext, Classical.choice, Quot.sound]` or subsets).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 208: Unrestricted `k x 1` and `2 x 2` buyer-signaling surplus bounds (`29/168` iff dyadic Zeno) (Part)
+
+**Source:** Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, *Can Buyers Reveal for a Better Deal?*, `arXiv:2106.13882v2` (IJCAI 2022, DOI `10.24963/ijcai.2022/45`), Section 3.2, Conjecture 3.2 (p. 8).
+
+**Whole or part:** part.
+
+*The question.* Determine the maximum total buyer surplus across asymmetric interval-disclosure partitions for two independent uniform `U[0, 1]` buyers under Myerson's optimal auction (approaching `29/168` along the dyadic Zeno partition, beating the 2-cell optimum `11/64`).
+
+*The answer.* Part only. `Main.lean` proves the complete unrestricted one-sided `k x 1` theorem under the Myerson expected-surplus integral formula: for every `m >= 1` and every finite interval partition `P_A` of `[0, 1]` (no halving-dominated restriction, degenerate zero-width cells allowed) paired with `P_B = {[0, 1]}`, `U(P_A, {[0, 1]}) <= 29/168 - 1/(168 * 8^(m-1)) < 29/168`, with equality if and only if `P_A` is the dyadic Zeno partition `x_i = 2^(-(m-i))`. In particular, the 3-cell dyadic partition attains `265/1536 = 11/64 + 1/1536 > 11/64`. Companion `FullK2.lean` completely and unconditionally proves the unrestricted `2 x 2` theorem `U({[0, x], [x, 1]}, {[0, y], [y, 1]}) <= 11/64` (`u22_le`, `u22_eq_iff`), with equality iff `(x, y) in {(1/2, 0), (1/2, 1), (0, 1/2), (1, 1/2)}`. Caveats: `Main.lean` fixes `P_B = {[0, 1]}`, quantifies over finite partitions only, and takes the Myerson integral formula as its definition; in `FullK2.lean`, unconditional `k x 2 < 29/168` is only partially formalized (missing Lemmas 1, 2 non-halving and `y > 1/2`, 3a `y > 1/2`, and 3b), and its header comment mentions three theorem names not matching actual unconditional declarations.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean) (from `FullK1.lean`, commit `8d8d72415`, 525 lines, 23,368 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 14/14 main declarations strictly `[propext, Classical.choice, Quot.sound]`) and companion [FullK2.lean](proofs/open-problems-solved/disclosure-full-k1/FullK2.lean) (commit `b67c125e6`, 1,227 lines, 55,777 bytes, 14/14 main declarations strictly standard axioms).
+
+*Verification.* Independent statement checks (`STATEMENT_CHECK.md`: `YES | SCOPE: part` for `FullK1.lean`, `PARTIAL | SCOPE: part` for `FullK2.lean`) and independent second prior-answer searches (`SECOND_SEARCH.md`: `YES` for both). No independent human referee has examined it.
+
+---
+
+### Problem 209: Affiliated-signals `UP_HRB` multi-unit auction uniqueness beyond `2 x 2` (Part)
+
+**Source:** Edward J. Anderson and Pär Holmberg, *Multi-unit auctions with uncertain supply and single-unit demand*, EPRG Working Paper 2310 / CWPE 2339 / IFN WP 1460 (DOI `10.17863/CAM.105498`), Section 2.4, p. 10.
+
+**Whole or part:** part.
+
+*The question.* Prove or refute uniqueness of equilibria in the affiliated-signals uniform-price highest-rejected-bid (`UP_HRB`) multi-unit auction model with uncertain supply.
+
+*The answer.* Part only. For finite discrete signals (formalized over `Q`, proofs valid verbatim over `R`), `Main.lean` proves a sharp structural split: (i) for `n = 2` bidders and any finite `m >= 1` signals (instantiated to `m = 3` with strict `TP_2`) with symmetric positive weak-`TP_2` priors, strictly increasing common values, and `r = P(Q=1) in (0, 1]`, `b*(s) = v(s, s)` is the unique symmetric pure-strategy BNE, while asymmetric tie-free pure BNEs still exist (`((1,5,9),(1,5,9))` and `((1,6,8),(2,4,9))`); (ii) for `n = 3, m = 2`, stochastic supply `Q in {1, 2}`, strictly affiliated de Finetti prior, `r = 1/4`, and weakly increasing common values `exVal3b2s` (`v = (1, 1, 3, 5)`), every `b = (1, b_1)` with `b_1 in [361/77, 491/103]` is an exact symmetric pure-strategy BNE; and (iii) for strictly increasing common values, no strictly increasing (`b_0 < b_1`) symmetric pure-strategy BNE exists whenever `r != 1/2`. Crucial caveat: `exVal3b2s` (`v = (1, 1, 3, 5)`) is only weakly increasing, and the flat tie `v(0,0,0) = v(0,0,1) = 1` is essential to evade `n3_m2_no_inc_sym_bne_of_r_lt_half` at `r = 1/4 < 1/2`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/affiliated-3x3/Main.lean) (from `Aff3x3.lean`, commit `a4ca8b12d`, 833 lines, 41,003 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 17/17 lemmas and theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+---
+
+### Problem 210: Correlation-free pure PBE (`N = 2, |S| = 3`) and arbitrary-`N` unanimity cascade (Part)
+
+**Source:** Daniel Luo and Alex Wolitzky, *Folk Theorems for Social Learning*, `arXiv:2611.25280v2` (`econ.TH`, DOI `10.48550/arXiv.2611.25280`), Section 5.
+
+**Whole or part:** part.
+
+*The question.* Analyze joint limits as `delta -> 1` and `N -> infinity` (and fixed `N`) beyond binary signals, and determine when extensive-form correlation can be dropped in favor of correlation-free pure-strategy equilibria.
+
+*The answer.* Part only. `Main.lean` formally verifies the core real-valued Bayesian and incentive-compatibility inequalities for: (i) generic `N = 2, |Theta| = |A| = 2, |S| = 3` strict-MLRP games with uninformative myopic play (`l_2 < r_tilde`), proving exact pooled-signal optimality `V*_2`, stage-difference signs, positive value-of-information gains, and constructive `delta_bar in (0, 1)`; (ii) arbitrary `N >= 2` unanimity cascades with `s* in {1, 2}`, proving positive stage costs and continuation gains, `s* - 1` deterrence, player-`N` myopic separation, and simultaneous `delta_bar in (0, 1)` existence; and (iii) the `N = 3` non-unanimity deviation-profit inequality whenever `l_2 < r_tilde` and `l_0 * l_2^2 > r_tilde`, alongside Section 4 exact rational witnesses. Caveats: minor delay-exponent slip (`d = 2` vs `d = 3`) in `prop3_general_deviation_profit` (qualitatively `exists delta_bar in (0, 1)` and the witness check at `delta = 999/1000` still hold for `d = 3`); no repeated-game PBE wrapper; boundary `r_tilde` and informative myopic play excluded; no `V*_N` attainment or joint-limit scaling rates; Section 4 witnesses disconnected from `BinarySignalGame`; general `|Theta|, |A|, |S|` and non-unanimity fixed `N >= 3` remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/luo-wolitzky-full/Main.lean) (from `FullN2N3.lean`, commit `05b2fe877`, 1,177 lines, 53,375 bytes, Lean 4.36.0 + Mathlib, exit 0, zero errors/warnings/`sorry`, 32/32 theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.

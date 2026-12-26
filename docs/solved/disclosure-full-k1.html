@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.76. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 208: Unrestricted k x 1 and 2 x 2 buyer-signaling surplus bounds | The Price of Being Right</title>
+  <meta name="description" content="Part only. Lean 4.36 + Mathlib proves the full unrestricted k x 1 theorem (&lt;= 29/168 - 1/(168*8^(m-1)) iff dyadic Zeno) and the unrestricted 2 x 2 theorem (&lt;= 11/64) for Halpern, Kehne and Tucker-Foltz (2022), Conjecture 3.2.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../our-results.html">Results</a>
+        <a class="active" href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
+        <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
+        <a href="../open-questions.html">Open questions</a>
+        <a href="../checked.html">How it is checked</a>
+        <a href="../swarm.html">Swarm</a>
+        <a href="../open-science.html">Open science</a>
+        <a href="../history.html">Releases</a>
+        <a href="../take-part.html">Take part</a>
+        <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 208</p>
+<h1>Problem 208: Unrestricted k x 1 and 2 x 2 buyer-signaling surplus bounds (29/168 iff dyadic Zeno)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Halpern, Kehne and Tucker-Foltz, 2022</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/disclosure-full-k1/Main.lean">View Lean proof</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/disclosure-full-k1/FullK2.lean">Companion FullK2.lean</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 13: Different markets</a> (and Ch. 12: Remedies).</strong> Resolves the unrestricted one-sided interval-disclosure surplus ceiling and the unrestricted 2 x 2 case in optimal-auction price discrimination with two independent uniform buyers.</div>
+<section class="section-card"><h2>The open problem in its own words</h2>
+<p>Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, <em>Can Buyers Reveal for a Better Deal?</em>, <code>arXiv:2106.13882v2</code> (IJCAI 2022, DOI <code>10.24963/ijcai.2022/45</code>), Section 3.2, Conjecture 3.2 (p. 8):</p>
+<blockquote class="exact-quote">In the two-buyer uniform <span class="math-inline">U[0, 1]<sup>2</sup></span> setting under Myerson's optimal auction, determine the maximum total buyer surplus across asymmetric interval-disclosure partitions (approaching <span class="math-inline">29/168</span> along the one-sided dyadic Zeno partition, beating the 2-cell optimum <span class="math-inline">11/64</span>).</blockquote></section>
+<section class="section-card"><h2>The answer</h2>
+<p><strong>Part only (complete unrestricted <span class="math-inline">k &times; 1</span> theorem and complete unrestricted <span class="math-inline">2 &times; 2</span> theorem proved in Lean 4.36 + Mathlib; general two-sided <span class="math-inline">k &times; &ell;</span> remains open).</strong> In <code>Main.lean</code> (from <code>FullK1.lean</code>, commit <code>8d8d72415</code>, <code>STATEMENT_CHECK = YES | part</code>, 14/14 std axioms), we prove for every integer <span class="math-inline">m &ge; 1</span> and every finite interval partition <span class="math-inline">P<sub>A</sub></span> of <span class="math-inline">[0, 1]</span> (with no halving-dominated restriction and allowing degenerate zero-width cells) paired with <span class="math-inline">P<sub>B</sub> = {[0, 1]}</span> that <span class="math-inline">U(P<sub>A</sub>, {[0, 1]}) &le; 29/168 - 1/(168 &middot; 8<sup>m-1</sup>) &lt; 29/168</span>, with equality if and only if <span class="math-inline">P<sub>A</sub></span> is the dyadic Zeno partition <span class="math-inline">x<sub>i</sub> = 2<sup>-(m-i)</sup></span>. In particular, the 3-cell dyadic partition achieves <span class="math-inline">265/1536 = 11/64 + 1/1536 &gt; 11/64</span>, strictly beating the 2-cell optimum. In companion <code>FullK2.lean</code> (commit <code>b67c125e6</code>, <code>STATEMENT_CHECK = PARTIAL | part</code>, 14/14 std axioms), we also completely and unconditionally prove the unrestricted <span class="math-inline">2 &times; 2</span> bound <span class="math-inline">U({[0, x], [x, 1]}, {[0, y], [y, 1]}) &le; 11/64</span> with equality if and only if <span class="math-inline">(x, y) &isin; {(1/2, 0), (1/2, 1), (0, 1/2), (1, 1/2)}</span>.</p></section>
+<section class="section-card"><h2>What it means for prices and markets</h2>
+<p>When two buyers face an optimal auctioneer who can price-discriminate based on disclosed intervals, partial asymmetric disclosure can raise total buyer surplus above both full pooling (<code>1/6</code>) and a single symmetric split (<code>1/6</code>). The exact one-sided theorem shows that splitting the lower half repeatedly in a dyadic Zeno sequence is uniquely optimal among all finite interval partitions of buyer A when buyer B discloses nothing, converging strictly from below to <code>29/168</code>.</p></section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>In namespace <code>DisclosureFullK1</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>welfare P &lt;= 29 / 168 - 1 / (168 * 8 ^ (m - 1))   with equality iff P is dyadic Zeno</code></div><p>Key declarations in <code>Main.lean</code>: <code>wA_halving_eq</code>, <code>wB_halving_eq</code>, <code>cell_halving_sum</code>, <code>wA_nonhalving_eq</code>, <code>wB_nonhalving_eq</code>, <code>cell_nonhalving_sum</code>, <code>merge_nonhalving_gt</code>, <code>master_step_le</code>, <code>master_step_eq_iff</code>, <code>Partition.welfare_le_zenoBound</code>, <code>Partition.welfare_eq_zenoBound_iff</code>, <code>full_k1_theorem</code>, <code>full_k1_eq_iff</code>, and <code>conjecture_3_2_false</code>. Companion <code>FullK2.lean</code> (namespace <code>DisclosureFullK2</code>) proves <code>u22_le</code> and <code>u22_eq_iff</code> unconditionally over all <code>x, y in [0, 1]</code>.</p></section>
+<section class="section-card"><h2>What it does not say</h2>
+<p><strong>This is a partial result with respect to the full two-sided partition space:</strong></p>
+<ul>
+<li><code>Main.lean</code> fixes <code>P_B = {[0, 1]}</code> (one-sided <code>k x 1</code>) and quantifies over finite interval partitions, not countably infinite partitions.</li>
+<li><code>Main.lean</code> takes the exact Myerson expected-surplus integral formula (eq. (1)) as its starting definition rather than formalizing Myerson's optimal auction theorem from mechanism-design primitives.</li>
+<li>In companion <code>FullK2.lean</code>, unconditional <code>k x 2 &lt; 29/168</code> is <strong>not</strong> proved in Lean (nor completely on paper): only the split-difference identity for <code>y &lt;= 1/2</code>, the halving case <code>delta_halving_le_phi_sub</code>, the lower-half closing inequality <code>closing_k2_lo_lt</code>, and the conditional prefix theorem <code>Partition.snoc_one_k2_lt_lo</code> are formalized. Lemmas 1, 2 (non-halving and <code>y &gt; 1/2</code>), 3a (<code>y &gt; 1/2</code>), and 3b rely only on finite exact-rational checks. The file header comment in <code>FullK2.lean</code> also mentions three theorem names (<code>delta_le_phi_sub</code>, <code>closing_lo_lt</code>, <code>k2_welfare_le_of_last_le_half</code>) that do not match the actual unconditional declarations in that file, and the paper companion <code>PROOF_K2.md</code> line 48 had a minor seam-polynomial typo (the Lean proof is exact).</li>
+</ul></section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p><code>Main.lean</code> (525 lines, 23,368 bytes, Lean 4.36 + Mathlib, commit <code>8d8d72415</code>, exit 0, 0 errors, 0 warnings, 0 <code>sorry</code>, 14/14 main declarations strictly <code>[propext, Classical.choice, Quot.sound]</code>). Companion <code>FullK2.lean</code> (1,227 lines, 55,777 bytes, Lean 4.36 + Mathlib, commit <code>b67c125e6</code>, exit 0, 0 errors, 0 warnings, 0 <code>sorry</code>, 14/14 main declarations strictly <code>[propext, Classical.choice, Quot.sound]</code>). Derivation of the integral formula from Myerson's theorem and the general two-sided <code>k x l</code> bound remain outside Lean.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/disclosure-full-k1/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/disclosure-full-k1/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (525 lines total)</summary><pre><code>import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+
+/-!
+# Full Unrestricted `k = 1` Theorem for Conjecture 3.2
+(Halpern, Kehne, Tucker-Foltz 2022, `arXiv:2106.13882v2`)
+
+Drops the halving-dominated restriction `x_{i-1} &le; x_i / 2` completely!
+
+Main results proved with zero `sorry`:
+1. Exact closed forms for BOTH regimes on `[a, b] &times; [0, 1]` (`0 &le; a &le; b &le; 1`):
+   - Halving-dominated (`a &le; b / 2`):
+     `wA_halving_eq`, `wB_halving_eq`, `cell_halving_sum`
+   - Non-halving-dominated (`b / 2 &le; a &le; b`):
+     `wA_nonhalving_eq`, `wB_nonhalving_eq`, `cell_nonhalving_sum`
+2. `merge_nonhalving_gt`:
+   Whenever `b / 2 &lt; c &lt; a &lt; b &le; 1`, merging `[c, a]` and `[a, b]` into `[c, b]`
+   strictly increases surplus: `cellW c a + cellW a b &lt; cellW c b`.
+3. `master_step_le` &amp; `master_step_eq_iff`:
+   For `zenoBound b m := b / 8 + b^3 / 21 * (1 - 1 / 8^m)` and ANY `0 &le; a &le; b &le; 1`, `m &ge; 1`:
+     `zenoBound a m + cellW a b &le; zenoBound b (m + 1)`,
+   with equality **if and only if** `a = b / 2`.
+4. `full_k1_bound_iff` &amp; `full_k1_theorem`:
+   For EVERY finite interval partition `0 = x_0 &le; x_1 &le; ... &le; x_m = 1` (`m &ge; 1`,
+   NO halving-dominated assumption, even allowing degenerate zero-width cells!)
+   represented inductively by `Partition b m`:
+     `welfare P &le; 29 / 168 - 1 / (168 * 8 ^ (m - 1))`,
+   strictly less than `29 / 168`, with equality **if and only if** `P` is the
+   dyadic Zeno partition `x_i = 2 ^ (-(m - i))`!
+5. `conjecture_3_2_false` and `dyadic_zeno_welfare` retained as immediate corollaries.
+-/
+
+open intervalIntegral
+
+namespace DisclosureFullK1
+
+/-! ## 1. Integral Helpers &amp; Definitions -/</code></pre></details></section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Halpern, Kehne and Tucker-Foltz (2022, IJCAI 2022, <code>arXiv:2106.13882v2</code>) showed that symmetric interval disclosure attains surplus <code>1/6</code> for two independent uniform buyers and studied asymmetric partitions in Section 3.2 (Conjecture 3.2). The dyadic Zeno bound <code>29/168</code> and the unrestricted <code>k x 1</code> iff characterization had not been formally proved in prior literature.</p></section>
+<section class="section-card"><h2>How we searched</h2>
+<p>Independent second prior-answer searches performed on 26 December 2026 for both <code>disclosure-full-k1</code> and <code>disclosure-full-k2</code> across arXiv (<code>2106.13882</code> remains at v2), Crossref (IJCAI 2022 DOI <code>10.24963/ijcai.2022/45</code>), OpenCitations v2 (0 citations for both arXiv and IJCAI DOIs), Semantic Scholar (<code>arXiv:2606.01250</code> and <code>arXiv:2405.02865</code> are distinct models), Zenodo (positive control passed), DataCite (positive control, topic queries, and all 15 frequent depositors inspected), and web search over <code>lefttosolve2/open-math-agents</code> / <code>lefttosolve.com</code>. Verdict for both: <strong>no prior answer found (YES)</strong>.</p></section>
+<section class="section-card"><h2>The proof</h2>
+<p>Independent AI audits checked both files in Lean 4.36 (<code>STATEMENT_CHECK.md</code> verdicts: <code>YES | SCOPE: part</code> for <code>FullK1.lean</code> and <code>PARTIAL | SCOPE: part</code> for <code>FullK2.lean</code>). No independent human referee has examined them.</p></section>
+<p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="sasaki-2026-self-confirming-similarity-collusion.html"><span>Previous</span>Problem 207: Sasaki (2026) self-confirming similarity witnesses (Part)</a>
+<a href="affiliated-3x3.html"><span>Next</span>Problem 209: Anderson and Holmberg (2023/2024) affiliated-signals UP_HRB auctions (Part)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.76, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

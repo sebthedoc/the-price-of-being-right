@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 16:40:58 UTC | Edition v53.74**
+**Generated: 26 December 2026, 16:57:33 UTC | Edition v53.76**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.74: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.76: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -292,10 +292,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-29. Anderson and Holmberg (2023): multi-unit auction uniqueness with affiliated signals
 
-- **Status:** Open | **Chapter:** Ch. 12
+- **Status:** Partial | **Chapter:** Ch. 12, 13
 - **Source:** E. Anderson and P. Holmberg, EPRG WP 2310 / CWPE 2339, Sec. 2.4, p. 10 (2023; IFN WP 1460, 2024).
-- **Already done:** Uniqueness proved for independent supply and symmetric bidders.
-- **Still open:** Prove or refute equilibrium uniqueness in uniform-price and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.
+- **Already done:** Uniqueness proved for independent supply and symmetric bidders. **Part solved in v53.76 as [Problem 209 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/affiliated-3x3.html):** Lean 4.36 + Mathlib (`Main.lean`, 17/17 std axioms, over `Q`, valid verbatim over `R`) proves `2 x m` symmetric pure BNE uniqueness, asymmetric `2 x 3` pure BNE pair, a weakly increasing `n = 3, m = 2` continuum `[361/77, 491/103]` for `v = (1, 1, 3, 5)` (flat tie essential), and sharp `r = 1/2` non-existence for strictly increasing values.
+- **Still open:** Continuous signals, strictly increasing `n >= 3` counterexample or uniqueness, `r = 0`, pooled/decreasing symmetric equilibria, and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.
 
 ### T2-30. Angeris, Evans, and Chitra (2021): CFMM trading fees and theta-decay replication
 
@@ -369,10 +369,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-40. Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure
 
-- **Status:** Hold / Open | **Chapter:** Ch. 12
+- **Status:** Partial | **Chapter:** Ch. 12, 13
 - **Source:** D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.
-- **Already done:** Checked open; surplus 11/64 verified for the proposed asymmetric partition.
-- **Still open:** Check 2025 theses of Halpern and Tucker-Foltz first, then prove or refute optimality over all partitional equilibria.
+- **Already done:** Checked open; surplus 11/64 verified for the proposed asymmetric partition. **Part solved in v53.76 as [Problem 208 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** Lean 4.36 + Mathlib (`Main.lean`, 14/14 std axioms) proves the full unrestricted `k x 1` theorem `<= 29/168 - 1/(168 * 8^(m-1))` iff dyadic Zeno (3-cell attains `265/1536 > 11/64`), and companion `FullK2.lean` (14/14 std axioms) proves unrestricted `2 x 2 <= 11/64`.
+- **Still open:** Complete Lean proof of unrestricted `k x 2 < 29/168`, general two-sided `k x l` optimality, and formalizing Myerson's auction theorem from mechanism-design primitives.
 
 ### T2-41. Frongillo (2025): infinite-time game-theoretic minimax duality
 
@@ -412,9 +412,9 @@ These are high-priority unsolved or partially solved problems from our own theor
 ### T2-46. Luo and Wolitzky (2026): folk theorems for social learning joint limits
 
 - **Status:** Partial / Wall | **Chapter:** Ch. 11
-- **Source:** D. Luo and A. Wolitzky, Folk Theorems for Social Learning, arXiv:2611.25280v1, Sec. 5, p. 26 (2026).
-- **Already done:** Event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified.
-- **Still open:** Joint limits delta -> 1 faster than N -> inf (or fixed N) beyond binary signals, and dropping extensive-form correlation in general.
+- **Source:** D. Luo and A. Wolitzky, Folk Theorems for Social Learning, arXiv:2611.25280v2, Sec. 5 (2026).
+- **Already done:** Event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified. **Part solved in v53.76 as [Problem 210 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/luo-wolitzky-full.html):** Lean 4.36.0 + Mathlib (`Main.lean`, 32/32 std axioms) verifies core real-valued Bayesian and IC inequalities for generic `N = 2, |S| = 3`, arbitrary-`N` unanimity cascades, and the `N = 3` non-unanimity deviation-profit inequality (minor `d = 2` vs `d = 3` delay-exponent slip noted).
+- **Still open:** Repeated-game PBE wrapper, `V*_N` attainment and joint-limit scaling rates, boundary `r_tilde`, general `|Theta|, |A|, |S|`, and non-unanimity fixed `N >= 3`.
 
 ### T2-47. Oki and Sato (2026): potential function for ascending auctions with frictions
 
