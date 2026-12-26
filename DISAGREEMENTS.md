@@ -167,6 +167,45 @@ If a revised draft of *The Noise is in the Mind* adds a non-vanishing condition 
 
 ---
 
+## 5. Uniform-loss automated market making for prediction markets (`moallemi-robinson-zhu-2026-uniform-loss`)
+
+### (a) Published statement
+- **Primary contradicted theorem:** Ciamac C. Moallemi, Dan Robinson, and Brian Zhu (2026), *Uniform-Loss Automated Market Making for Prediction Markets*, `arXiv:2607.17428v2` (23 July 2026; extended abstract published at AFT 2026, LIPIcs Vol. 395, Paper No. 14, pp. 14:1-14:3, `doi:10.4230/LIPIcs.AFT.2026.14`), **Theorem 10**, p. 13 (and **Proof B.6**, pp. 31-32):
+  - Let $G$ satisfy Assumption 3 and let $(\beta, V^*)$ solve the uniformity BVP (Definition 9). For any $V \in C([0,1]) \cap C^2((0,1))$ with $V(0) = V(1) = 0$ and $V(p) > 0$ for $p \in (0,1)$,
+    $$\sup_{p \in (0,1)} \frac{-V''(p) G(p)^2}{V(p)} \ge \beta,$$
+    with equality if and only if $V$ is a positive multiple of $V^*$.
+- **Version status:** Rendered PDF pages of `arXiv:2607.17428v2` were inspected at high resolution: pp. 6-8 (Assumption 3, Sections 2.2-2.3), pp. 9-11 (Section 3, Assumption 5, Propositions 6-8), pp. 12-13 (Definition 9, Theorem 10, Theorem 11), p. 15 (Section 4.2 logistic/CPMM example), pp. 29-30 (Lemma 16 proof), and pp. 31-32 (Proof B.6). No author has been contacted.
+
+### (b) Our result
+Our example shows that Theorem 10 does not hold as stated, even for the paper's own canonical **logistic / CPMM** eigenpair (Section 4.2, p. 15): $G(p) = p(1-p)$ (satisfying Assumption 3(i)-(iii)), $\beta = 1/4$, and $V^*(p) = 2\sqrt{p(1-p)}$ (solving Definition 9: $G(p)^2 (V^*)''(p) + \frac{1}{4} V^*(p) = 0$ on $(0,1)$, $V^*(0) = V^*(1) = 0$, $V^* > 0$ on $(0,1)$).
+
+Take $V(p) = (p(1-p))^{1/4} = \sqrt{\sqrt{p(1-p)}}$. It satisfies every hypothesis of Theorem 10: $V \in C([0,1]) \cap C^2((0,1))$, $V(0) = V(1) = 0$, and $V(p) > 0$ on $(0,1)$. In addition, $V''(p) = \frac{4p(1-p) - 3}{16 V(p)^7} < 0$ everywhere on $(0,1)$, so $V$ is strictly concave (with Inada endpoint limits $V'(0^+) = +\infty$, $V'(1^-) = -\infty$, and positive reserve demands on $(0,1)$). Yet for every $p \in (0,1)$,
+$$\frac{-V''(p) G(p)^2}{V(p)} = \frac{3 - 4p(1-p)}{16} < \frac{3}{16} < \frac{1}{4} = \beta,$$
+so $\sup_{p \in (0,1)} \frac{-V''(p) G(p)^2}{V(p)} \le \frac{3}{16} < \frac{1}{4} = \beta$.
+
+In **Proof B.6** (pp. 31-32), the argument silently introduces an integration-by-parts boundary condition and an $H_0^1(0,1)$ Rayleigh-quotient domain that are absent from Theorem 10 and fail even for the eigenfunction $V^*(p) = 2\sqrt{p(1-p)}$ itself: $V^*(p)(V^*)'(p) = 2(1 - 2p)$, so $[-V^*(p)(V^*)'(p)]_{\varepsilon}^{1-\varepsilon} = 4(1 - 2\varepsilon) \to 4 \neq 0$ as $\varepsilon \searrow 0$, and both Rayleigh-quotient integrals diverge ($\int_0^1 |(V^*)'(p)|^2\,dp = \int_0^1 G(p)^{-2} V^*(p)^2\,dp = +\infty$).
+
+*Not claimed:* Adding $V \in H_0^1(0,1)$ (with concavity) repairs the integration-by-parts lower bound, though it excludes the logistic/CPMM eigenfunction $V^*$ from the equality case. Nothing is claimed against cases where $G(p)$ vanishes more slowly than linearly (such as Wright-Fisher, $G(p) = \sqrt{p(1-p)}$).
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:**
+  - `Thm10Counterexample.thm10_false`: proves existence of `G`, `V_star`, `V`, `β` (instantiated by `G(p) = p(1-p)`, `β = 1/4`, `V_star(p) = 2*sqrt(p(1-p))`, `V(p) = sqrt(sqrt(p(1-p)))`) satisfying Assumption 3(i)-(iii), the Definition 9 BVP, `Continuous V`, `ContDiffOn ℝ 2 V (Set.Ioo 0 1)`, `V 0 = 0`, `V 1 = 0`, `∀ p ∈ Set.Ioo 0 1, 0 < V p`, strict concavity `∀ p ∈ Set.Ioo 0 1, deriv (deriv V) p < 0`, and `sSup { r | ∃ p ∈ Set.Ioo 0 1, r = -deriv (deriv V) p * G p ^ 2 / V p } < β`. Verified with `#print axioms thm10_false` depending only on `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `admit`, and zero `native_decide` (Lean 4.36 / Mathlib, exit code 0).
+  - `Thm10Counterexample.proof_b6_boundary_term_ne_zero`: proves that for `0 < ε < 1/2`, `(-V_star (1 - ε) * deriv V_star (1 - ε)) - (-V_star ε * deriv V_star ε) = 4 * (1 - 2 * ε)`. (Note: `#print axioms` is run on `thm10_false` in the file.)
+- **Stays on paper / external checks:**
+  - Independent statement check confirming exact wording match and that no unmodeled hypothesis excludes `V(p) = (p(1-p))^(1/4)` (`VERDICT: YES`).
+  - Assumption 3(iv) concerns only the information clock `h(t)` and does not enter Definition 9 or Theorem 10.
+  - Prior-correction search across arXiv, DataCite, DROPS Dagstuhl, OpenAlex, web, authors' pages, Zenodo, and GitHub (`VERDICT: YES`, no prior correction or counterexample found; minor non-blocking access gaps documented in `SECOND_SEARCH_THM10.md`).
+  - The one-parameter family `V_α(p) = (p(1-p))^α`, the non-uniqueness function `sqrt(p(1-p))(C - ln(p(1-p)))`, the sine-profile numerical check, and the divergence of the two Rayleigh-quotient integrals for `V*` are checked analytically/numerically on paper rather than in Lean.
+
+### (d) Lean file & verification paths
+- Lean proof & counterexample: `proofs/disagreements/moallemi-robinson-zhu-2026-uniform-loss/Main_thm10.lean` (SHA-256: `bc114db265093795e8b48adcb8f87fba540d587851fc19ef4470907f3aacd605`)
+- Internal audit trail (in research repo): `wave217-theorem-audit/audits/moallemi-robinson-zhu-2026-uniform-loss/` (`THM10_CHECK.md`, `STATEMENT_CHECK_THM10.md`, `SECOND_SEARCH_THM10.md`, `verification_thm10.json`, commit `1d809f241`)
+
+### (e) Open invitation for correction
+If a later revision of *Uniform-Loss Automated Market Making for Prediction Markets* adds a Sobolev or principal-solution boundary condition to Theorem 10, or if any convention in Assumption 3, Definition 9, or Section 3 excludes `V(p) = (p(1-p))^(1/4)`, please share the exact wording and version so we can update this entry.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
