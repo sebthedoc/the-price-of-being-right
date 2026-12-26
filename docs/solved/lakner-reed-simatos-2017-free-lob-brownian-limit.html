@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Standalone solved-problem subpage for Edition v53.71. -->
+<!-- Standalone solved-problem subpage for Edition v53.73. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Problem 201: Free one-sided limit order book Brownian limit conjecture (discrete/combinatorial core in Lean) | The Price of Being Right</title>
-  <meta name="description" content="Part only. Pure Lean 4.36 formalizes the discrete/combinatorial core of the disproof for empty-book conventions with conv s &lt;= s.pastInf (pinnedInf, drop1Inf). Continuous-time weak convergence stays on paper and the other five conventions are numerical.">
+  <meta name="description" content="Part only. Upgraded in v53.73: pure Lean 4.37.1 (Main_r2.lean, 1,516 lines) adds upper-side structural bounds for lastPrice/reset0 and parametric unbounded-gap families, with 67,200 simulated paths (N = 160k to 200k). Continuous-time weak convergence stays on paper and the other five conventions are numerical.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -257,53 +257,54 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <section class="section-card"><h2>What it does not say</h2>
 <p><strong>This is not a complete Lean-verified disproof of the printed conjecture.</strong> <code>Main.lean</code> does not formalize continuous-time Poissonization, Donsker's invariance principle, L&eacute;vy's identity, the drift-pinning argument, Skorokhod <span class="math-inline">J<sub>1</sub></span> or vague-topology extraction of marginal limits, Doob/Chebyshev/Slutsky estimates, or the Gaussian Portmanteau theorem. Also, <code>portmanteau_contradiction</code> takes strict monotonicity and the Portmanteau inequality as hypotheses, the <code>2<sup>n</sup></code>-scaled expectation recurrences are not formally linked to uniform traces of <code>run</code>, and the five non-<span class="math-inline">&le; I<sub>t-</sub></span> empty-book conventions are tested numerically only.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p><code>Main.lean</code> (855 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; standard kernel axioms only) formalizes the discrete/combinatorial core described above. One cosmetic comment on <code>witness_lastPrice_not_covered</code> is stale, though the theorem statement itself is verified accurate.</p>
+<p><code>Main.lean</code> (upgraded to <code>Main_r2.lean</code>, commit <code>984a19509</code>, 1,516 lines, 58,976 bytes, pure Lean 4.37.1, zero Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; standard kernel axioms only) adds upper-side structural bounds (<code>universal_rEmpty_upper_bound</code>, <code>rNonempty_le_neg_pastInf_all</code>, <code>upper_structural_bounds</code>, <code>pinnedInf_exact_identity</code>, <code>lastPrice_structural_bounds</code>, <code>reset0_maxNegEmpty_le_neg_pastInf</code>, <code>reset0_structural_bounds</code>) and parametric unbounded-gap families (<code>reset0_unbounded_gap</code>, <code>lastPrice_unbounded_gap_general</code>, <code>lastPrice_unbounded_gap_two_point</code>). Numerical evidence was expanded to 67,200 paths (4 suites &times; 7 conventions &times; 2,400 paths, <code>N = 160k..200k</code>).</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (855 lines total)</summary><pre><code>/-
-  Main_draft.lean
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (1516 lines total)</summary><pre><code>/-
+  Main.lean
   ---------------------------------------------------------------------------
-  Pure Lean 4.36 (zero Mathlib imports, zero `sorry`, zero `native_decide`)
-  formalization of the exact discrete/combinatorial core of the disproof of
-  the Lakner-Reed-Simatos (2017, Stochastic Systems 7(2), arXiv:1312.2340v3,
-  Section 6, pp. 48-49) free one-sided LOB Brownian limit conjecture, as
-  audited in `wave216-open-problem/night/lakner-reed-simatos/SECOND_READING_2.md`.
+  Pure Lean 4.37.1 (zero Mathlib imports, zero `sorry`, zero `native_decide`,
+  standard axioms only) formalization of the exact discrete/combinatorial core
+  of the Lakner-Reed-Simatos (2017, Stochastic Systems 7(2), arXiv:1312.2340v3,
+  Section 6, pp. 48-49) free one-sided LOB Brownian limit conjecture.
 
-  HONEST SCOPE STATEMENT (matching SECOND_READING_2.md, Section 6):
-  This file is a PARTIAL formalization. It proves, completely self-contained
-  in pure Lean 4:
-    1. The discrete order-book dynamics parameterized by an arbitrary
-       empty-book reference-price convention `conv : BookState → Int`.
-    2. The deterministic support bound (S) and empty-book lower bound (eq. 4)
-       for EVERY convention satisfying `∀ s, conv s ≤ s.pastInf`
-       (including Convention 1 `pinnedInf` and `drop1Inf`).
-    3. Independence of total mass from the jump distribution `J` and from
-       every empty-book convention, together with the exact pathwise discrete
-       Skorokhod identity `M = Y - minPrefix Y` and `A_rem = -minPrefix Y`.
-    4. Exact finite-horizon (2^n-scaled integer) martingale / expectation
-       identities `E[M_n] = E[A_arr(n)] = E[A_rem(n)]` and
-       `E[R_empty(n)] = E[J⁻] · E[A_arr(n)]`.
-    5. The abstract Portmanteau contradiction for `0 &lt; E[J] &lt; E[J⁻]` and the
-       exact two-point distribution criterion.
-    6. Concrete nonvacuous witnesses: `dist_A`, `dist_B`, `dist_C`, traces
-       under `pinnedInf` and `drop1Inf`, and counterexamples showing that
-       `lastPrice` (Convention 2) and `reset0` (Convention 3) violate the
-       empty-book lower bound (4).
+  Round 2 upgrades over Round 1:
+    1. Extended `BookState` tracking `rNonempty` (non-empty-book drops of
+       `pastInf`), `absorbed` (overshoot absorbed on empty-book arrivals),
+       and `maxNegEmpty` (maximum negative empty-book jump).
+    2. Exact two-sided structural theory:
+       - Lower-side family (`∀ s, conv s ≤ s.pastInf`, e.g. `pinnedInf`,
+         `drop1Inf`): `rEmpty ≤ -pastInf` and support bound (S).
+       - Upper-side family (`∀ s, s.pastInf ≤ 0 → s.pastInf ≤ s.pLast →
+         s.pastInf ≤ conv s`, covering `pinnedInf`, `lastPrice`, `reset0`,
+         and `bounce1Inf`):
+           * Exact accounting identity: `-pastInf + absorbed = rEmpty + rNonempty`
+           * Exact two-sided bracket: `rNonempty ≤ -pastInf ≤ rEmpty + rNonempty`
+       - Intersection (`pinnedInf`): exact equality `-pastInf = rEmpty + rNonempty`
+         and `absorbed = 0`.
+       - `reset0`: exact lower bound `maxNegEmpty ≤ -pastInf` and upper bound
+         `rEmpty ≤ jStar * aArr`.
+       - `lastPrice`: exact invariant `pastInf ≤ pLast` and two-sided bracket.
+       - Universal bound (every convention): `rEmpty ≤ jStar * aArr`.
+    3. Parametric unbounded gap theorems (replacing single counterexamples):
+       - `reset0_unbounded_gap`: for ALL `jStar ≥ 0`, `k ≥ 1`, an explicit
+         `2k`-step trace yields `rEmpty = k * jStar`, `pastInf = -jStar`,
+         `absorbed = (k - 1) * jStar`, so `rEmpty - (-pastInf) = (k - 1) * jStar`.
+       - `lastPrice_unbounded_gap_general`: for ALL `jStar ≥ 0`, `k : Nat`,
+         an explicit `4k`-step trace yields `pastInf = 0`, `rEmpty = k * jStar`,
+         `absorbed = k * jStar`.
+       - `lastPrice_unbounded_gap_two_point`: even with jumps restricted
+         strictly to `{1, -jStar}` (`jStar ≥ 1`), for ALL `k : Nat`, an
+         explicit `6k`-step trace yields `pastInf = k * (1 - jStar)`,
+         `rEmpty = k * jStar`, `absorbed = k`, `rEmpty - (-pastInf) = k`.
+    4. Exact pathwise discrete Skorokhod identity, convention-independent
+       coupling, exact `2^n`-scaled finite-horizon martingale identities,
+       abstract Portmanteau contradiction, two-point criterion, and concrete
+       nonvacuous witnesses.
 
-  It does NOT formalize the analytic bridge (Donsker&#x27;s invariance principle,
-  Lévy&#x27;s identity, Skorokhod J₁ topology, or vague topology on measures),
-  which remain outside pure Lean 4 / current Mathlib 4.36.
--/
-
-namespace LRSFreeLOB
-
-/-! ## Section 1: Jump events and positive/negative parts -/
-
-inductive JumpEvent where
-  | arrival (j : Int)
-  | removal
-  deriving Repr, DecidableEq
-
-def posPartInt (j : Int) : Int :=</code></pre></details></section>
+  HONEST SCOPE STATEMENT:
+  This file is a PARTIAL formalization in pure Lean 4. It does NOT formalize
+  Donsker&#x27;s invariance principle, Lévy&#x27;s identity, Skorokhod J₁ topology, or
+</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>Lakner, Reed, and Simatos (2017, <em>Stochastic Systems</em> 7(2), 342-373, <code>arXiv:1312.2340v3</code>) proved the scaling limit for the constrained model via L&eacute;vy trees and stated the free one-sided Brownian limit conjecture in Section 6 (pp. 48-49).</p></section>
 <section class="section-card"><h2>How we searched</h2>
@@ -319,7 +320,7 @@ def posPartInt (j : Int) : Int :=</code></pre></details></section>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.71, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.73, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

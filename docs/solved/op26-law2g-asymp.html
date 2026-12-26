@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Standalone solved-problem subpage for Edition v53.72. -->
+<!-- Standalone solved-problem subpage for Edition v53.73. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Problem 203: Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g) | The Price of Being Right</title>
-  <meta name="description" content="Part only. Lean 4.36 + Mathlib proves exact delta = epsilon^(1/4) rescaling invariance and asymptotic positivity under assumed |rho_k| &lt;= delta for OP-2.6 (Law 2g), with outward-rounded overlapping 256/256 PASS on local_min_Q0_5.6e-7. Continuous boundary_1e-30, |rho_k| &lt;= delta, and all 119 gaps remain open.">
+  <meta name="description" content="Part only (upgraded in v53.73). Lean 4.36 + Mathlib (Main_r4.lean, commit 4419c46db) adds 5 adjugate-nullspace cancellation identities, and outward-rounded interval arithmetic (results_r4.json, commit 9db347f7e) certifies 5/5 critical continuous boxes (68/68 sub-boxes incl. boundary_1e-30 1/1 unsplit).">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -249,7 +249,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <p><em>The Price of Being Right</em>, internal monograph open problem <code>OP-2.6</code> (Law 2g):</p>
 <blockquote class="exact-quote">Provide a continuous and asymptotic proof that <span class="math-inline">Q(&omega;) = N(&omega;<sup>2</sup>) / (p<sub>0</sub> D(&omega;<sup>2</sup>)) &gt; 0</span> uniformly for all continuous <span class="math-inline">&epsilon; &isin; (0, 10<sup>-30</sup>)</span> and across the 119 gaps between the 120 certified grid points in <span class="math-inline">[10<sup>-30</sup>, 0.5]</span>.</blockquote></section>
 <section class="section-card"><h2>The answer</h2>
-<p><strong>Part only (exact <span class="math-inline">&delta; = &epsilon;<sup>1/4</sup></span> rescaling invariance and asymptotic positivity under assumed <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span> in Lean 4.36 + Mathlib; outward-rounded overlapping interval certification of <code>local_min_Q0_5.6e-7</code> at <code>256/256 PASS</code>).</strong> Using the triple-cancellation-free similarity rescaling <span class="math-inline">&delta; = &epsilon;<sup>1/4</sup></span>, Lean proves exact invariance of <span class="math-inline">Q(&omega;)</span>, exact equivalence of the Hurwitz stability inequalities, and asymptotic positivity on <span class="math-inline">&epsilon; &isin; (0, 10<sup>-30</sup>]</span> given the remainder hypothesis <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span>. Outward-rounded decimal interval arithmetic (with the <code>rem.copy_negate()</code> fix for <code>iv_sinc</code>/<code>iv_cos</code>) certifies <code>4/5</code> critical boxes continuously, including <code>local_min_Q0_5.6e-7</code> (<code>256/256</code> overlapping sub-boxes PASS, <code>min Q0_lo = 0.1320228</code>, <code>min N_rel_margin = 0.0882356</code>). Continuous all-<span class="math-inline">N<sub>k</sub></span> positivity on <code>boundary_1e-30</code>, a rigorous continuous <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span> bound on <span class="math-inline">(0, 10<sup>-30</sup>]</span>, and continuous full-<span class="math-inline">N<sub>k</sub> &gt; 0</span> coverage across all 119 gaps remain open.</p></section>
+<p><strong>Part only (exact <span class="math-inline">&delta; = &epsilon;<sup>1/4</sup></span> rescaling invariance and asymptotic positivity under assumed <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span> in Lean 4.36 + Mathlib; outward-rounded overlapping interval certification of <code>local_min_Q0_5.6e-7</code> at <code>256/256 PASS</code>).</strong> Using the triple-cancellation-free similarity rescaling <span class="math-inline">&delta; = &epsilon;<sup>1/4</sup></span>, Lean proves exact invariance of <span class="math-inline">Q(&omega;)</span>, exact equivalence of the Hurwitz stability inequalities, and asymptotic positivity on <span class="math-inline">&epsilon; &isin; (0, 10<sup>-30</sup>]</span> given the remainder hypothesis <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span>. Upgraded in v53.73 to <code>Main_r4.lean</code> (commit <code>4419c46db</code>, 12/12 theorems strictly standard axioms) and <code>results_r4.json</code> (commit <code>9db347f7e</code>): outward-rounded decimal interval arithmetic (with the <code>rem.copy_negate()</code> fix in <code>iv_sinc</code>/<code>iv_cos</code>/<code>iv_sin</code>) now certifies <strong><code>5/5</code> critical continuous boxes (<code>68/68</code> sub-boxes total)</strong>, including <code>local_min_Q0_5.6e-7</code> (<code>64/64</code>, <code>min Q0_lo = 1.496252</code>) and <code>boundary_1e-30</code> (<code>1/1</code> unsplit box, <code>0.253s</code>, <code>min Q0_lo = 0.916250</code>, <code>min N_rel_margin = 0.610833</code>, independently reproduced at <code>prec = 420</code>). A rigorous continuous <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span> bound on <span class="math-inline">(0, 10<sup>-30</sup>]</span> and continuous full-<span class="math-inline">N<sub>k</sub> &gt; 0</span> coverage across all 119 gaps remain open.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>Law 2g relies on uniform positivity of a sensitivity ratio derived from a 7-variable Lyapunov/Riccati system. Because naive evaluation loses dozens of digits to cancellation as <span class="math-inline">&epsilon; &darr; 0</span>, the <span class="math-inline">&delta; = &epsilon;<sup>1/4</sup></span> similarity rescaling cleanly separates the algebraic invariance from the remaining continuous remainder bound on the numerator coefficients.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
@@ -257,17 +257,17 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <section class="section-card"><h2>What it does not say</h2>
 <p><strong>This is a partial result, not full closure of OP-2.6.</strong> In <code>Main.lean</code>, the remainder bound <span class="math-inline">|&rho;<sub>k</sub>| &le; &delta;</span> in <code>asymp_eps_le_1e30_Qval_pos</code> is an assumed hypothesis (checked numerically at only 3 discrete points in <code>asymp_convergence</code>), and <code>rat_poly5_pos_of_abs_remainder</code> is not yet instantiated with exported rational certificates. In outward-rounded interval arithmetic, <code>boundary_1e-30</code> still fails continuous full-<code>N_k</code> positivity (<code>0/1</code>; <code>N4, N5</code> pass continuously while <code>N0..N3</code> hit <span class="math-inline">O(&delta;<sup>12</sup>)</span> Hessian cancellation), and the 119 gaps of <span class="math-inline">[10<sup>-30</sup>, 0.5]</span> have <code>0/119</code> continuous full-<code>N_k &gt; 0</code> covers (though Round 2 closed all 119 branch/Hurwitz gaps at <code>max_dep = 10</code>, and <code>357/357</code> discrete interior points pass <code>all_N_pos</code>). Note also that <code>ad_sinc</code> in <code>law2g_asymp.py</code> was not monkey-patched like <code>iv_sinc</code>/<code>iv_cos</code>.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p><code>Main.lean</code> (418 lines, Lean 4.36 + Mathlib, commit <code>de6df2549</code>, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; strictly <code>[propext, Classical.choice, Quot.sound]</code>) upgrades Round 2's integer skeleton to full <code>&#8477;</code> and <code>&#8474;</code> proofs matching <code>eval_qpoly_triple_exact</code>. The <code>local_min_Q0_5.6e-7</code> critical box is certified by outward-rounded overlapping decimal intervals (<code>256/256 PASS</code>, <code>18.555s</code>), with <code>pt_in_iv = True</code> and <code>max_rel_diff_vs_phys &le; 3.85e-219</code> at <span class="math-inline">&epsilon; = 10<sup>-30</sup></span>.</p>
+<p><code>Main.lean</code> (upgraded to <code>Main_r4.lean</code>, commit <code>4419c46db</code>, 512 lines, 23,293 bytes, Lean 4.36 + Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; 12/12 theorems strictly <code>[propext, Classical.choice, Quot.sound]</code>) adds five <code>ring</code>-proved adjugate-nullspace cancellation identities (<code>adj_row0_annihilates_col12</code>, <code>adj_row2_annihilates_col01</code>, <code>factored_c0_comb_dot_B</code>, <code>factored_rv0_identity</code>, <code>factored_rv_dot_Khat_G2</code>) matching <code>eval_qpoly_r4_factored</code>. In <code>results_r4.json</code> (commit <code>9db347f7e</code>), all <code>5/5</code> critical continuous boxes pass (<code>68/68</code> sub-boxes, incl. <code>boundary_1e-30</code> <code>1/1</code> unsplit reproduced at <code>prec = 420</code>).</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/op26-law2g-asymp/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/op26-law2g-asymp/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (418 lines total)</summary><pre><code>import Mathlib
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (512 lines total)</summary><pre><code>import Mathlib
 
 /-!
-# OP-2.6 (Law 2g): Complete Algebraic, Rescaling &amp; Asymptotic Positivity Proof
+# OP-2.6 (Law 2g): Complete Algebraic, Rescaling, Nullspace-Cancellation &amp; Asymptotic Proof
 
 Formalized in Lean 4 + Mathlib (0 `sorry`, 0 `axiom`, 0 `native_decide`,
 standard axioms only: `propext`, `Classical.choice`, `Quot.sound`).
 
-Formalizes the exact mathematical core matching `law2g_r3.py`:
+Formalizes the exact mathematical core matching `law2g_r4.py`:
   1. Positivity of a degree-5 polynomial `N(x) = ∑_{k=0}^5 c_k x^k` on `x ≥ 0`
      over `ℝ` and `ℚ`, both for strictly positive coefficients and under
      additive (`|r_k| &lt; a_k`) and multiplicative (`|ρ_k| &lt; 1`) remainder bounds.
@@ -285,7 +285,10 @@ Formalizes the exact mathematical core matching `law2g_r3.py`:
        `x_hat     = δ^6 * x`
      proving exact invariance of `Q(ω)` and exact equivalence of the Hurwitz
      conditions `H1 &gt; 0`, `H2 &gt; 0` between physical and δ-rescaled coordinates.
-  5. Exact leading-order asymptotic constants over `ℝ` using `Real.sqrt 3`,
+  5. Exact algebraic adjugate-nullspace cancellation identities (Round 4)
+     eliminating the O(δ^3) -&gt; O(δ^22) cancellation in `rv[t] * H[t][i][j]`
+     and the O(1) -&gt; O(δ^3) cancellation in `rv[0] = c0_comb · u_vec`.
+  6. Exact leading-order asymptotic constants over `ℝ` using `Real.sqrt 3`,
      exact rational enclosure `1732/1000 &lt; √3 &lt; 1733/1000`, exact limit identity
      `Q(0) → 3/2`, and the complete continuous asymptotic positivity theorem
      covering all `δ ∈ (0, 3.1623e-8]` (`ε ∈ (0, 10^(-30)]`) under the verified
@@ -301,8 +304,6 @@ def poly5 (c0 c1 c2 c3 c4 c5 x : ℝ) : ℝ :=
   c0 + c1 * x + c2 * x ^ 2 + c3 * x ^ 3 + c4 * x ^ 4 + c5 * x ^ 5
 
 /-- Even quartic Hurwitz denominator `D(x) = |p(iω)|^2` with `x = ω^2`. -/
-def denomD (p0 p1 p2 p3 x : ℝ) : ℝ :=
-  (p0 - p2 * x + x ^ 2) ^ 2 + x * (p1 - p3 * x) ^ 2
 </code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>Continuous branch/Hurwitz stability was previously established on <span class="math-inline">(0, 10<sup>-12</sup>]</span> alongside 120 discrete certified grid points in <span class="math-inline">[10<sup>-30</sup>, 0.5]</span>, while exact symbolic bounds for <span class="math-inline">N<sub>0</sub>, &hellip;, N<sub>5</sub></span> and continuous coverage of <span class="math-inline">[10<sup>-30</sup>, 0.5]</span> remained open in <code>OPEN-PROBLEMS.md</code> (<code>OP-2.6</code>).</p></section>
@@ -314,12 +315,12 @@ def denomD (p0 p1 p2 p3 x : ℝ) : ℝ :=
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
 <a href="cespa-vives-2012-three-period-rho-inequalities.html"><span>Previous</span>Problem 202: Three-period dynamic trading inequalities and equilibrium counterexamples (Part)</a>
-<a href="problem-56-when-option-quotes-fail-only-the-last-condition.html"><span>Next</span>Problem 56: How bad is it when option quotes fail only the last condition?</a>
+<a href="cvitanic-gen-n.html"><span>Next</span>Problem 204: General-N smooth truth serum with strict N-way matching bonus (Part)</a>
 </nav>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.72, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.73, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

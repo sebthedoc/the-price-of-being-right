@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 16:16:28 UTC | Edition v53.72**
+**Generated: 26 December 2026, 16:33:17 UTC | Edition v53.73**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.72: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.73: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -140,7 +140,7 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Part solved (pure Lean 4.36 core; analytic bridge on paper) | **Chapter:** Ch. 9
 - **Source:** P. Lakner, J. Reed, and F. Simatos, Stochastic Systems 7(2), 342-373 (2017), arXiv:1312.2340v3, Section 6, pp. 48-49.
-- **Already done:** **Part solved in v53.71 as [Problem 201 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html):** pure Lean 4.36 formalizes the discrete/combinatorial core for `conv s <= s.pastInf` (`pinnedInf`, `drop1Inf`), counterexamples for `lastPrice` and `reset0`, Skorokhod coupling, `2^n` expectation identities, and the abstract Portmanteau lemma.
+- **Already done:** **Part solved in v53.71, upgraded in v53.73 as [Problem 201 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html):** pure Lean 4.37.1 (`Main_r2.lean`, commit `984a19509`) adds upper-side structural bounds for `lastPrice`/`reset0` and parametric unbounded-gap families, with 67,200 simulated paths (`N = 160k..200k`).
 - **Still open:** Formalizing the continuous-time Poissonization, Donsker, Levy, Skorokhod `J_1`/vague-topology, and Gaussian Portmanteau bridge in Lean; proving (beyond numerical simulation) the other five empty-book conventions.
 
 ### T2-08. Jarrow and Larsson (2014): constrained equilibrium with strict local martingale
@@ -196,7 +196,7 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Part solved (paper proof for 1D sub-class; pure Lean 4.36 discrete core) | **Chapter:** Ch. 3
 - **Source:** I. Karatzas and C. Kardaras, Finance and Stochastics 11(4), 447-493 (2007), arXiv:0803.1877, Remark 3.17, pp. 26-27.
-- **Already done:** **Part solved in v53.71 as [Problem 200 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html):** negative answer on paper for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds; discrete `Int`/`Nat` algebraic core and four witnesses verified in pure Lean 4.36.
+- **Already done:** **Part solved in v53.71, upgraded in v53.73 as [Problem 200 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html):** negative answer on paper for 1D quasi-left-continuous semimartingales with uniform two-sided jump-support lower bounds; upgraded to continuous-R Mathlib (`Main_r2.lean`, commit `3131305d3`, 14/14 std axioms) with singular `L^1` Gronwall uniqueness, `s^(-1/2)` drift specialization, and 4 real witnesses.
 - **Still open:** Formalizing continuous-time stochastic calculus in Lean; general Remark 3.17 for non-quasi-left-continuous processes with predictable jumps or singular characteristics, vanishing jump sizes, and multidimensional markets (`d > 1`).
 
 ### T2-16. Lukkarinen and Pakkanen (2016): no-short arbitrage for non-semimartingales
@@ -364,7 +364,7 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Partial Lean | **Chapter:** Ch. 12
 - **Source:** J. Cvitanic, D. Prelec, S. Radas, and H. Sikic, arXiv:2611.38434v1, Sec. 7, p. 18 (2026).
-- **Already done:** Lean-verified C1 strictly IC non-pairwise mechanism for m=2, n=3.
+- **Already done:** **Part solved in v53.73 as [Problem 204 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/cvitanic-gen-n.html):** Lean 4.36 + Mathlib (`Main.lean`, commit `02eaa8195`, 25/25 std axioms) constructs a `C^1` strictly IC smooth truth serum for `m = 2` and ALL `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus.
 - **Still open:** Complete iff characterization of C1 IC mechanisms in the m x n case with n > 2.
 
 ### T2-40. Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure
@@ -441,7 +441,7 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 - **Status:** Partial | **Chapter:** Ch. 12
 - **Source:** K. E. Zachariadis and Y. Yang, The Value of Recombining Bundles in Double Auctions, arXiv:2608.06134v4, OA.5.4, p. 65 (2026).
-- **Already done:** Positive-part reading refuted; one-good net reading proved on paper (Lean checks helper steps only).
+- **Already done:** **Part solved in v53.73 as [Problem 205 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/zy-gap-iii.html):** Lean 4.36 + Mathlib (`Main.lean`, commit `52973fe8e`, 21/21 std axioms) proves the finite LP-relaxation parallelogram swap, pointwise four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (Step 3 constant `C_s` and rough interior densities remain open).
 - **Still open:** Net reading across the entire bounded reporting box for multi-good rules.
 
 ### T2-51. Brown and McCormick (2026): margin-call mechanic in combinatorial LMSR

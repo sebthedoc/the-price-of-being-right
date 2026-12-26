@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 16:16:38 UTC | Edition v53.72</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 16:33:17 UTC | Edition v53.73</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -405,7 +405,7 @@
   </div>
   <h3>Lakner, Reed, and Simatos (2017): free limit order book Brownian limit</h3>
   <p class="oq-src"><strong>Source:</strong> P. Lakner, J. Reed, and F. Simatos, <em>Stochastic Systems</em> 7(2), 342-373 (2017), arXiv:1312.2340v3, Section 6, pp. 48-49.</p>
-  <p><strong>Already done:</strong> <strong>Part solved in v53.71 as <a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html">Problem 201 (Part)</a>:</strong> pure Lean 4.36 formalizes the discrete/combinatorial core for <code>conv s &lt;= s.pastInf</code> (<code>pinnedInf</code>, <code>drop1Inf</code>), counterexamples for <code>lastPrice</code> and <code>reset0</code>, Skorokhod coupling, <code>2^n</code> expectation identities, and the abstract Portmanteau lemma.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.71, upgraded in v53.73 as <a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html">Problem 201 (Part)</a>:</strong> pure Lean 4.37.1 (<code>Main_r2.lean</code>, commit <code>984a19509</code>) adds upper-side structural bounds for <code>lastPrice</code>/<code>reset0</code> and parametric unbounded-gap families, with 67,200 simulated paths (<code>N = 160k..200k</code>).</p>
   <p><strong>Still open:</strong> Formalizing the continuous-time Poissonization, Donsker, Levy, Skorokhod <code>J_1</code>/vague-topology, and Gaussian Portmanteau bridge in Lean; proving (beyond numerical simulation) the other five empty-book conventions.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-08 jarrow and larsson (2014): constrained equilibrium with strict local martingale ch. 5 paper proof r. a. jarrow and m. larsson, siam j. financial math. 6(1), 804-824 (2015), arxiv:1401.1851v1, sec. 6, q(ii). yes answer constructed on paper and checked by independent readers. lean formalization of the continuous-time stochastic process; verify against jarrow-larsson (2018, 2020) which were unread.">
@@ -493,7 +493,7 @@
   </div>
   <h3>Karatzas and Kardaras (2007): instant arbitrage in the presence of jumps</h3>
   <p class="oq-src"><strong>Source:</strong> I. Karatzas and C. Kardaras, <em>Finance and Stochastics</em> 11(4), 447-493 (2007), arXiv:0803.1877, Remark 3.17, pp. 26-27.</p>
-  <p><strong>Already done:</strong> <strong>Part solved in v53.71 as <a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html">Problem 200 (Part)</a>:</strong> negative answer on paper for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds; discrete <code>Int</code>/<code>Nat</code> algebraic core and four witnesses verified in pure Lean 4.36.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.71, upgraded in v53.73 as <a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html">Problem 200 (Part)</a>:</strong> negative answer on paper for 1D quasi-left-continuous semimartingales with uniform two-sided jump-support lower bounds; upgraded to continuous-R Mathlib (<code>Main_r2.lean</code>, commit <code>3131305d3</code>, 14/14 std axioms) with singular <code>L^1</code> Gronwall uniqueness, <code>s^(-1/2)</code> drift specialization, and 4 real witnesses.</p>
   <p><strong>Still open:</strong> Continuous-time stochastic calculus in Lean; general Remark 3.17 for non-quasi-left-continuous processes with predictable jumps or singular characteristics, vanishing jump sizes, and multidimensional markets (<code>d &gt; 1</code>).</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-16 lukkarinen and pakkanen (2016): no-short arbitrage for non-semimartingales ch. 3 part solved (lean 4.36); full characterization open j. lukkarinen and m. s. pakkanen, arbitrage without borrowing or short selling?, mathematics and financial economics 11(3), 263-274 (2017), arxiv:1604.07690v2, open question 2.14, p. 7. partial negative result verified in lean 4.36 (problem 197, part) refutes zero quadratic variation and finite p-variation (p &gt; 1) as sufficient conditions. full characterization for general non-deterministic, non-anticipating processes remains open.">
@@ -757,7 +757,7 @@
   </div>
   <h3>Cvitanic, Prelec, Radas, and Sikic (2026): smooth IC truth serums for n &gt; 2</h3>
   <p class="oq-src"><strong>Source:</strong> J. Cvitanic, D. Prelec, S. Radas, and H. Sikic, arXiv:2611.38434v1, Sec. 7, p. 18 (2026).</p>
-  <p><strong>Already done:</strong> Lean-verified C1 strictly IC non-pairwise mechanism for m=2, n=3.</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.73 as <a href="solved/cvitanic-gen-n.html">Problem 204 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, commit <code>02eaa8195</code>, 25/25 std axioms) constructs a <code>C^1</code> strictly IC smooth truth serum for <code>m = 2</code> and all <code>n = N + 1 &gt;= 3</code> with genuinely <code>N</code>-way strict matching bonus.</p>
   <p><strong>Still open:</strong> Complete iff characterization of C1 IC mechanisms in the m x n case with n &gt; 2.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-40 halpern, kehne, and tucker-foltz (2022): asymmetric interval disclosure ch. 12 hold / open d. halpern, g. kehne, and j. tucker-foltz, can buyers reveal for a better deal?, ijcai 2022 (arxiv:2106.13882v2), conj. 3.2. checked open; surplus 11/64 verified for the proposed asymmetric partition. check 2025 theses of halpern and tucker-foltz first, then prove or refute optimality over all partitional equilibria.">
@@ -878,7 +878,7 @@
   </div>
   <h3>Zachariadis and Yang (2026): bundle-recombining double auction ex-ante rate</h3>
   <p class="oq-src"><strong>Source:</strong> K. E. Zachariadis and Y. Yang, The Value of Recombining Bundles in Double Auctions, arXiv:2608.06134v4, OA.5.4, p. 65 (2026).</p>
-  <p><strong>Already done:</strong> Positive-part reading refuted; one-good net reading proved on paper (Lean checks helper steps only).</p>
+  <p><strong>Already done:</strong> <strong>Part solved in v53.73 as <a href="solved/zy-gap-iii.html">Problem 205 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, commit <code>52973fe8e</code>, 21/21 std axioms) proves the finite LP-relaxation parallelogram swap, pointwise four-gap domination, and discrete <code>Fintype</code> Hellinger/TV/Le Cam inequalities (Step 3 constant <code>C_s</code> and rough interior densities remain open).</p>
   <p><strong>Still open:</strong> Net reading across the entire bounded reporting box for multi-good rules.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-51 brown and mccormick (2026): margin-call mechanic in combinatorial lmsr ch. 4, 12 open p. n. brown and c. mccormick, carroll mechanisms, arxiv:2601.01013v1, sec. 4.5.1, p. 20 (2026). initial status check open; full citing-works list still needs review. does a deterministic margin-call mechanic exist in leveraged combinatorial lmsr markets that prevents both insolvency and capital extraction?">

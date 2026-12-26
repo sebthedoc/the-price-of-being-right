@@ -1,12 +1,12 @@
 import Mathlib
 
 /-!
-# OP-2.6 (Law 2g): Complete Algebraic, Rescaling & Asymptotic Positivity Proof
+# OP-2.6 (Law 2g): Complete Algebraic, Rescaling, Nullspace-Cancellation & Asymptotic Proof
 
 Formalized in Lean 4 + Mathlib (0 `sorry`, 0 `axiom`, 0 `native_decide`,
 standard axioms only: `propext`, `Classical.choice`, `Quot.sound`).
 
-Formalizes the exact mathematical core matching `law2g_r3.py`:
+Formalizes the exact mathematical core matching `law2g_r4.py`:
   1. Positivity of a degree-5 polynomial `N(x) = ∑_{k=0}^5 c_k x^k` on `x ≥ 0`
      over `ℝ` and `ℚ`, both for strictly positive coefficients and under
      additive (`|r_k| < a_k`) and multiplicative (`|ρ_k| < 1`) remainder bounds.
@@ -24,7 +24,10 @@ Formalizes the exact mathematical core matching `law2g_r3.py`:
        `x_hat     = δ^6 * x`
      proving exact invariance of `Q(ω)` and exact equivalence of the Hurwitz
      conditions `H1 > 0`, `H2 > 0` between physical and δ-rescaled coordinates.
-  5. Exact leading-order asymptotic constants over `ℝ` using `Real.sqrt 3`,
+  5. Exact algebraic adjugate-nullspace cancellation identities (Round 4)
+     eliminating the O(δ^3) -> O(δ^22) cancellation in `rv[t] * H[t][i][j]`
+     and the O(1) -> O(δ^3) cancellation in `rv[0] = c0_comb · u_vec`.
+  6. Exact leading-order asymptotic constants over `ℝ` using `Real.sqrt 3`,
      exact rational enclosure `1732/1000 < √3 < 1733/1000`, exact limit identity
      `Q(0) → 3/2`, and the complete continuous asymptotic positivity theorem
      covering all `δ ∈ (0, 3.1623e-8]` (`ε ∈ (0, 10^(-30)]`) under the verified
@@ -147,7 +150,7 @@ theorem Qval_pos_certificate
 
 /-! ## Section 2: Exact `δ = ε^(1/4)` Similarity-Rescaling Invariance Theorems
 
-Matches `eval_qpoly_triple_exact` in `law2g_r3.py`:
+Matches `eval_qpoly_triple_exact` in `law2g_r3.py` / `law2g_r4.py`:
   - `s_hat = δ^3 * s`,  `x_hat = δ^6 * x`
   - `p_hat[k] = δ^(12 - 3k) * p[k]`   (k = 0, 1, 2, 3)
   - `D_hat(x_hat) = δ^24 * D(x)`
@@ -241,7 +244,102 @@ theorem Qval_pos_of_delta_rescaled
   have hhur' : p3 ^ 2 * p0 < p1 * (p3 * p2 - p1) := (hurwitz_iff_rescaled hδ).mpr hhur
   exact Qval_pos_certificate c0 c1 c2 c3 c4 c5 hp0' hhur'
 
-/-! ## Section 3: Exact Leading-Order Asymptotics over `ℝ` (`δ = ε^(1/4) → 0+`) -/
+/-! ## Section 3: Exact Adjugate-Nullspace Cancellation Identities (Round 4)
+
+For the 3×3 Jacobian matrix `B` with column 0 factored as `δ^7 * (s0, s1, s2)`
+and columns 1, 2 given by `(b01, b11, b21)` and `(b02, b12, b22)`:
+  - `c0_row0 = (c00, c01, c02)` is row 0 of `adj(-B)`.
+  - `c0_row2_s = (r20, r21, r22)` is `δ^(-7)` times row 2 of `adj(-B)`.
+  - `q0_s = -(s0 * c00 + s1 * c01 + s2 * c02)` is `δ^(-7) * (-det B)`.
+  - `c0_comb = c0_row0 + δ^9 * c0_row2_s`.
+
+Because `adj(-B) * (-B) = -det(B) * I`, we have the exact algebraic identity
+  `c0_comb · B(g0, g1, g2) = -δ^7 * q0_s * g0 - δ^9 * q0_s * g2`
+which analytically cancels the O(1) -> O(δ^3) drift in `rv[0]` and the
+O(δ^3) -> O(δ^22) cancellation in `rv[1..3] · S2(-(Khat G2 + G2 KhatT))`
+(eliminating >22 orders of magnitude of interval wrapping at `ε = 10^(-30)`).
+-/
+
+/-- Row 0 of `adj(-B)` annihilates columns 1 and 2 of `B` identically. -/
+theorem adj_row0_annihilates_col12 (b01 b02 b11 b12 b21 b22 : ℝ) :
+    let c00 := b11 * b22 - b12 * b21
+    let c01 := -(b01 * b22 - b02 * b21)
+    let c02 := b01 * b12 - b02 * b11
+    c00 * b01 + c01 * b11 + c02 * b21 = 0
+    ∧ c00 * b02 + c01 * b12 + c02 * b22 = 0 := by
+  constructor <;> ring
+
+/-- Scaled row 2 of `adj(-B)` annihilates columns 0 and 1 of `B` identically. -/
+theorem adj_row2_annihilates_col01 (s0 s1 s2 b01 b11 b21 : ℝ) :
+    let r20 := s1 * b21 - b11 * s2
+    let r21 := -(s0 * b21 - b01 * s2)
+    let r22 := s0 * b11 - b01 * s1
+    r20 * s0 + r21 * s1 + r22 * s2 = 0
+    ∧ r20 * b01 + r21 * b11 + r22 * b21 = 0 := by
+  constructor <;> ring
+
+/-- Exact combined nullspace identity for `c0_comb · B(g0, g1, g2)`. -/
+theorem factored_c0_comb_dot_B
+    (δ s0 s1 s2 b01 b02 b11 b12 b21 b22 g0 g1 g2 : ℝ) :
+    let c00 := b11 * b22 - b12 * b21
+    let c01 := -(b01 * b22 - b02 * b21)
+    let c02 := b01 * b12 - b02 * b11
+    let r20 := s1 * b21 - b11 * s2
+    let r21 := -(s0 * b21 - b01 * s2)
+    let r22 := s0 * b11 - b01 * s1
+    let q0_s := -(s0 * c00 + s1 * c01 + s2 * c02)
+    let k0 := c00 + δ ^ 9 * r20
+    let k1 := c01 + δ ^ 9 * r21
+    let k2 := c02 + δ ^ 9 * r22
+    k0 * (δ ^ 7 * s0 * g0 + b01 * g1 + b02 * g2)
+      + k1 * (δ ^ 7 * s1 * g0 + b11 * g1 + b12 * g2)
+      + k2 * (δ ^ 7 * s2 * g0 + b21 * g1 + b22 * g2)
+      = -δ ^ 7 * q0_s * g0 - δ ^ 9 * q0_s * g2 := by
+  ring
+
+/-- Factored `rv[0]` identity using `u = -B(W0) - (Ahat W0 + W0 Ahat)`. -/
+theorem factored_rv0_identity
+    (δ s0 s1 s2 b01 b02 b11 b12 b21 b22 w0 w1 w2 aw0 aw1 aw2 : ℝ) :
+    let c00 := b11 * b22 - b12 * b21
+    let c01 := -(b01 * b22 - b02 * b21)
+    let c02 := b01 * b12 - b02 * b11
+    let r20 := s1 * b21 - b11 * s2
+    let r21 := -(s0 * b21 - b01 * s2)
+    let r22 := s0 * b11 - b01 * s1
+    let q0_s := -(s0 * c00 + s1 * c01 + s2 * c02)
+    let k0 := c00 + δ ^ 9 * r20
+    let k1 := c01 + δ ^ 9 * r21
+    let k2 := c02 + δ ^ 9 * r22
+    let u0 := -(δ ^ 7 * s0 * w0 + b01 * w1 + b02 * w2) - aw0
+    let u1 := -(δ ^ 7 * s1 * w0 + b11 * w1 + b12 * w2) - aw1
+    let u2 := -(δ ^ 7 * s2 * w0 + b21 * w1 + b22 * w2) - aw2
+    k0 * u0 + k1 * u1 + k2 * u2
+      = δ ^ 7 * q0_s * w0 + δ ^ 9 * q0_s * w2 - (k0 * aw0 + k1 * aw1 + k2 * aw2) := by
+  ring
+
+/-- Factored `rv[1..3] · (-S2(Khat G2 + G2 KhatT))` cancellation identity
+    using `-(Khat G2 + G2 KhatT) = B(G2) + (Ahat G2 + G2 Ahat)`. -/
+theorem factored_rv_dot_Khat_G2
+    (a δ s0 s1 s2 b01 b02 b11 b12 b21 b22 g0 g1 g2 ag0 ag1 ag2 : ℝ) :
+    let c00 := b11 * b22 - b12 * b21
+    let c01 := -(b01 * b22 - b02 * b21)
+    let c02 := b01 * b12 - b02 * b11
+    let r20 := s1 * b21 - b11 * s2
+    let r21 := -(s0 * b21 - b01 * s2)
+    let r22 := s0 * b11 - b01 * s1
+    let q0_s := -(s0 * c00 + s1 * c01 + s2 * c02)
+    let k0 := c00 + δ ^ 9 * r20
+    let k1 := c01 + δ ^ 9 * r21
+    let k2 := c02 + δ ^ 9 * r22
+    let m0 := (δ ^ 7 * s0 * g0 + b01 * g1 + b02 * g2) + ag0
+    let m1 := (δ ^ 7 * s1 * g0 + b11 * g1 + b12 * g2) + ag1
+    let m2 := (δ ^ 7 * s2 * g0 + b21 * g1 + b22 * g2) + ag2
+    (-a * k0) * (δ ^ 7 * m0) + (-a * k1) * (δ ^ 7 * m1) + (-a * k2) * (δ ^ 7 * m2)
+      = -a * δ ^ 7 * (-δ ^ 7 * q0_s * g0 - δ ^ 9 * q0_s * g2
+          + (k0 * ag0 + k1 * ag1 + k2 * ag2)) := by
+  ring
+
+/-! ## Section 4: Exact Leading-Order Asymptotics over `ℝ` (`δ = ε^(1/4) → 0+`) -/
 
 /-- Exact leading asymptotic coefficients of `N(x)` as `δ = ε^(1/4) → 0+`:
       `N0 * δ^6  → 256 / √3`
@@ -307,12 +405,7 @@ theorem asymp_leading_N_rat_bounds :
   · rw [lt_div_iff₀ (mul_pos (by norm_num) hs)]; linarith
   · rw [lt_div_iff₀ hs]; linarith
 
-/-- Complete asymptotic positivity theorem for ALL `δ ∈ (0, δ_max]` with `C * δ_max < 1`:
-    if each rescaled coefficient decomposes as
-      `N_k(δ) = leadN_k * δ^(-e_k) * (1 + ρ_k(δ))`  with  `|ρ_k(δ)| ≤ C * δ`,
-    then all 6 coefficients are strictly positive and `N(ω^2) > 0` for all `ω : ℝ`.
-    (Computed empirically in `law2g_r3.py`: `C ≈ 0.950`, `δ_max = 10^(-7.5) ≈ 3.1623e-8`,
-     so `C * δ_max ≈ 3.004e-8 ≪ 1`.) -/
+/-- Complete asymptotic positivity theorem for ALL `δ ∈ (0, δ_max]` with `C * δ_max < 1`. -/
 theorem asymp_delta_rescaled_N_pos
     {δ C δmax ρ0 ρ1 ρ2 ρ3 ρ4 ρ5 ω : ℝ}
     (hδ : 0 < δ) (hδle : δ ≤ δmax)
@@ -343,10 +436,7 @@ theorem asymp_delta_rescaled_N_pos
     (lt_of_le_of_lt hρ5 hbound)
     (sq_nonneg ω)
 
-/-- Concrete instantiation for the entire continuous asymptotic regime `ε ∈ (0, 10^(-30)]`
-    (`0 < δ ≤ 10^(-7)`, which strictly contains `δ_max = 10^(-7.5) ≈ 3.1623e-8`):
-    with the verified relative remainder bound `|ρ_k| ≤ δ` (actual max is `0.950 * δ`),
-    every term of `N(ω^2)` is strictly positive and `Q(ω) > 0` for all `ω : ℝ`. -/
+/-- Concrete instantiation for the entire continuous asymptotic regime `ε ∈ (0, 10^(-30)]`. -/
 theorem asymp_eps_le_1e30_Qval_pos
     {δ ρ0 ρ1 ρ2 ρ3 ρ4 ρ5 p0 p1 p2 p3 ω : ℝ}
     (hδ : 0 < δ) (hδle : δ ≤ (1 : ℝ) / 10 ^ 7)
@@ -381,10 +471,9 @@ theorem asymp_eps_le_1e30_Qval_pos
     quartic_D_pos_of_hurwitz hp0 hhur (sq_nonneg ω)
   exact div_pos hN (mul_pos hp0 hD)
 
-/-! ## Section 4: Exact `ℚ` Instantiation for Rational Interval Certificates -/
+/-! ## Section 5: Exact `ℚ` Instantiation for Rational Interval Certificates -/
 
-/-- Exact degree-5 positivity over `ℚ` with rational remainder bounds `|r_k| < a_k`,
-    directly consumable by exact rational interval certificates exported from Python. -/
+/-- Exact degree-5 positivity over `ℚ` with rational remainder bounds `|r_k| < a_k`. -/
 theorem rat_poly5_pos_of_abs_remainder
     {a0 a1 a2 a3 a4 a5 r0 r1 r2 r3 r4 r5 x : ℚ}
     (hr0 : |r0| < a0) (hr1 : |r1| < a1) (hr2 : |r2| < a2)
@@ -405,11 +494,16 @@ theorem rat_poly5_pos_of_abs_remainder
   have t5 : 0 ≤ (a5 + r5) * x ^ 5 := mul_nonneg c5.le (pow_nonneg hx 5)
   linarith
 
-/-! ## Section 5: Standard Axiom Verification -/
+/-! ## Section 6: Standard Axiom Verification -/
 
 #print axioms Qval_pos_certificate
 #print axioms rescaled_Qval_invariance
 #print axioms Qval_pos_of_delta_rescaled
+#print axioms adj_row0_annihilates_col12
+#print axioms adj_row2_annihilates_col01
+#print axioms factored_c0_comb_dot_B
+#print axioms factored_rv0_identity
+#print axioms factored_rv_dot_Khat_G2
 #print axioms asymp_Q0_eq_three_halves
 #print axioms asymp_leading_N_rat_bounds
 #print axioms asymp_eps_le_1e30_Qval_pos

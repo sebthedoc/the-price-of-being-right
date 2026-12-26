@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Standalone solved-problem subpage for Edition v53.71. -->
+<!-- Standalone solved-problem subpage for Edition v53.73. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Problem 200: Instant arbitrage in the presence of jumps (restricted 1D class on paper; discrete algebraic core in Lean) | The Price of Being Right</title>
-  <meta name="description" content="Part only. On paper, for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds, zero-cushion instant arbitrage is impossible. Pure Lean 4.36 checks the discrete Int/Nat algebraic core.">
+  <meta name="description" content="Part only. On paper, for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds, zero-cushion instant arbitrage is impossible. Upgraded in v53.73: Lean 4.36 + Mathlib checks the continuous-R survival cone, singular L^1 Gronwall uniqueness, s^(-1/2) drift specialization, and 4 real witnesses.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -242,68 +242,69 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 200</p>
-<h1>Problem 200: Instant arbitrage in the presence of jumps (restricted 1D class on paper; discrete algebraic core in Lean)</h1>
+<h1>Problem 200: Instant arbitrage in the presence of jumps (restricted 1D class on paper; continuous-R singular L<sup>1</sup> Gr&ouml;nwall in Lean)</h1>
 <p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Karatzas and Kardaras, 2007</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean">View Lean proof</a></p>
 <div class="chapter-box"><strong>Related to <a href="../chapters/seeing-wrong.html">Chapter 3: Seeing a wrong price</a>.</strong> Clarifies when a semimartingale with jumps rules out instant arbitrage (non-constant wealth that never falls below initial capital).</div>
 <section class="section-card"><h2>The open problem in its own words</h2>
 <p>Ioannis Karatzas and Constantinos Kardaras, <em>The num&eacute;raire portfolio in semimartingale financial models</em>, <em>Finance and Stochastics</em> 11(4), 447-493 (2007), <code>arXiv:0803.1877</code>, Remark 3.17, pp. 26-27 (<code>10.1007/s00780-007-0047-3</code>):</p>
 <blockquote class="exact-quote">"In the case of a continuous-path semimartingale <span class="math-inline">X</span> without portfolio constraints (as the one described in this example), Delbaen &amp; Schachermayer [11] and Levental &amp; Skorohod [32] show that one can actually create 'instant arbitrage', i.e., a non-constant wealth process that never falls below its initial capital (almost the definition of an increasing unbounded profit, but weaker, since the wealth process is not assumed to be increasing). In the presence of jumps, it is an open question whether one can still construct this instant arbitrage - we could not."</blockquote></section>
 <section class="section-card"><h2>The answer</h2>
-<p><strong>Part only (partial negative answer on paper for a restricted 1D class; discrete algebraic skeleton in Lean).</strong> For a 1-dimensional quasi-left-continuous semimartingale <span class="math-inline">X</span> on <span class="math-inline">[0, &varepsilon;]</span> with Lebesgue-dominated characteristics (<span class="math-inline">&int;<sub>0</sub><sup>&varepsilon;</sup>(|b<sub>s</sub>| + &sigma;<sub>s</sub><sup>2</sup>) ds &lt; &infin;</span> and predictable jump compensator <span class="math-inline">&nu;<sup>X</sup>(dt, dx) = dt &otimes; K<sub>t</sub>(&omega;, dx)</span>) satisfying uniform two-sided jump-support lower bounds <span class="math-inline">K<sub>t</sub>(&omega;, (-&infin;, -c<sub>-</sub>]) &gt; 0</span> and <span class="math-inline">K<sub>t</sub>(&omega;, [c<sub>+</sub>, &infin;)) &gt; 0</span> for fixed <span class="math-inline">c<sub>-</sub>, c<sub>+</sub> &gt; 0</span> a.e., Remark 3.17 has a <strong>negative</strong> answer on paper: any predictable strategy with <span class="math-inline">W<sub>t</sub> = 1 + (&pi; &middot; X)<sub>t</sub> &ge; 1</span> a.s. satisfies <span class="math-inline">W<sub>t</sub> &equiv; 1</span> a.s.</p></section>
+<p><strong>Part only (partial negative answer on paper for a restricted 1D class; upgraded in v53.73 to continuous-&#8477; Mathlib formalization of the survival cone, singular L<sup>1</sup> Gr&ouml;nwall uniqueness, and s<sup>-1/2</sup> drift specialization).</strong> For a 1-dimensional quasi-left-continuous semimartingale <span class="math-inline">X</span> on <span class="math-inline">[0, &varepsilon;]</span> with Lebesgue-dominated characteristics (<span class="math-inline">&int;<sub>0</sub><sup>&varepsilon;</sup>(|b<sub>s</sub>| + &sigma;<sub>s</sub><sup>2</sup>) ds &lt; &infin;</span> and predictable jump compensator <span class="math-inline">&nu;<sup>X</sup>(dt, dx) = dt &otimes; K<sub>t</sub>(&omega;, dx)</span>) satisfying uniform two-sided jump-support lower bounds <span class="math-inline">K<sub>t</sub>(&omega;, (-&infin;, -c<sub>-</sub>]) &gt; 0</span> and <span class="math-inline">K<sub>t</sub>(&omega;, [c<sub>+</sub>, &infin;)) &gt; 0</span> for fixed <span class="math-inline">c<sub>-</sub>, c<sub>+</sub> &gt; 0</span> a.e., Remark 3.17 has a <strong>negative</strong> answer on paper: any predictable strategy with <span class="math-inline">W<sub>t</sub> = 1 + (&pi; &middot; X)<sub>t</sub> &ge; 1</span> a.s. satisfies <span class="math-inline">W<sub>t</sub> &equiv; 1</span> a.s.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>Unlike continuous paths, zero-cushion survival against jumps does not require unbounded jump sizes, infinite activity, or infinite variation. Even bounded two-sided jumps pin the position proportionally to excess wealth <span class="math-inline">Y<sub>t-</sub> = W<sub>t-</sub> - 1</span>; with zero initial cushion (<span class="math-inline">Y<sub>0</sub> = 0</span>), the resulting homogeneous linear SDE collapses to zero. By contrast, a positive initial cushion (<span class="math-inline">&eta; &gt; 0</span>) admits scalable instant arbitrage under bounded two-sided jumps, while unbounded two-sided jumps kill it even for positive cushion.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
-<p><strong>On paper (1D quasi-left-continuous sub-class):</strong> The failure set <span class="math-inline">A = {(t, &omega;, x) : Y<sub>t-</sub> + &pi;<sub>t</sub> x &lt; 0}</span> is predictable and has zero compensator mass, forcing <span class="math-inline">-Y<sub>t-</sub>/c<sub>+</sub> &le; &pi;<sub>t</sub> &le; Y<sub>t-</sub>/c<sub>-</sub></span> a.e. Setting <span class="math-inline">&phi;<sub>t</sub> = (&pi;<sub>t</sub>/Y<sub>t-</sub>) 1<sub>{Y<sub>t-</sub>&gt;0}</sub></span> gives bounded predictable <span class="math-inline">&phi;</span> and <span class="math-inline">Y = Y<sub>-</sub> &middot; (&phi; &middot; X)</span> with <span class="math-inline">Y<sub>0</sub> = 0</span>, so Dol&eacute;ans-Dade uniqueness yields <span class="math-inline">Y &equiv; 0</span> a.s.</p><div class="formula-block"><code>sharp_two_sided_iff: (forall pi : Int, 0 &lt;= pi * dx_min and 0 &lt;= pi * dx_max -&gt; pi = 0) &lt;-&gt; (dx_min &lt; 0 and 0 &lt; dx_max)<br>discrete_gronwall_envelope: c^k * Y k &lt;= (c + B)^k * Y 0</code></div><p><strong>In Lean 4.36 (<code>KK2007Remark317</code>):</strong> <code>jump_survival_cone</code>, <code>zero_cushion_forces_zero_pi</code>, <code>sharp_two_sided_iff</code>, <code>no_instant_arbitrage_two_sided</code>, <code>one_step_gronwall_bound</code>, <code>discrete_gronwall_envelope</code>, <code>gronwall_zero_cushion_corollary</code>, <code>unbounded_two_sided_kills_any_cushion</code>, and four concrete nonvacuous witnesses.</p></section>
+<p><strong>On paper (1D quasi-left-continuous sub-class):</strong> The failure set <span class="math-inline">A = {(t, &omega;, x) : Y<sub>t-</sub> + &pi;<sub>t</sub> x &lt; 0}</span> is predictable and has zero compensator mass, forcing <span class="math-inline">-Y<sub>t-</sub>/c<sub>+</sub> &le; &pi;<sub>t</sub> &le; Y<sub>t-</sub>/c<sub>-</sub></span> a.e. Setting <span class="math-inline">&phi;<sub>t</sub> = (&pi;<sub>t</sub>/Y<sub>t-</sub>) 1<sub>{Y<sub>t-</sub>&gt;0}</sub></span> gives bounded predictable <span class="math-inline">&phi;</span> and <span class="math-inline">Y = Y<sub>-</sub> &middot; (&phi; &middot; X)</span> with <span class="math-inline">Y<sub>0</sub> = 0</span>, so Dol&eacute;ans-Dade uniqueness yields <span class="math-inline">Y &equiv; 0</span> a.s.</p><div class="formula-block"><code>sharp_two_sided_iff: (forall pi : Int, 0 &lt;= pi * dx_min and 0 &lt;= pi * dx_max -&gt; pi = 0) &lt;-&gt; (dx_min &lt; 0 and 0 &lt; dx_max)<br>discrete_gronwall_envelope: c^k * Y k &lt;= (c + B)^k * Y 0</code></div><p><strong>In Lean 4.36 + Mathlib (<code>KK2007Remark317</code>, upgraded from Round-1 discrete file to <code>Main_r2.lean</code>, commit <code>3131305d3</code>, 14/14 theorems strictly standard axioms):</strong> <code>jump_survival_cone</code>, <code>jump_survival_abs_bound</code>, <code>zero_cushion_forces_zero_pi</code>, <code>sharp_two_sided_iff</code>, <code>unbounded_two_sided_kills_any_cushion</code>, <code>gronwall_singular_no_instant_arbitrage</code>, <code>no_instant_arbitrage_singular_drift_two_sided_jumps</code>, <code>gronwall_continuous_exp_bound</code>, <code>intervalIntegrable_inv_sqrt</code>, <code>no_ia_drift_inv_sqrt</code>, and four nonvacuous real witnesses (<code>*_real</code>).</p></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p><strong>This does not settle the full Remark 3.17.</strong> First, <code>Main.lean</code> proves only the discrete <code>Int</code>/<code>Nat</code> algebraic skeleton; it does <strong>not</strong> formalize continuous time, probability, filtrations, semimartingales, stochastic integrals, compensators, or Dol&eacute;ans-Dade uniqueness. Second, the paper proof leaves open non-quasi-left-continuous semimartingales with predictable jumps or singular characteristics, vanishing jump sizes <span class="math-inline">c<sub>&plusmn;</sub>(t, &omega;) &rarr; 0</span> near <span class="math-inline">t = 0</span>, and multidimensional markets (<span class="math-inline">d &gt; 1</span>).</p></section>
+<p><strong>This does not settle the full Remark 3.17.</strong> First, <code>Main.lean</code> now proves the deterministic continuous-&#8477; pre-jump L<sup>1</sup>-drift inequality (<code>ContinuousOn</code> path <code>Y</code> satisfying <code>Y t &le; &int;<sub>0</sub><sup>t</sup> pi s * b s ds</code>), not probability spaces, filtrations, Brownian motion, c&agrave;dl&agrave;g jump paths, stochastic integrals, compensators, or Dol&eacute;ans-Dade uniqueness. Second, the paper proof leaves open non-quasi-left-continuous semimartingales with predictable jumps or singular characteristics, vanishing jump sizes <span class="math-inline">c<sub>&plusmn;</sub>(t, &omega;) &rarr; 0</span> near <span class="math-inline">t = 0</span>, and multidimensional markets (<span class="math-inline">d &gt; 1</span>).</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p><code>Main.lean</code> (391 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; standard axioms <code>[propext, Classical.choice, Quot.sound]</code> or fewer on every theorem) checks the discrete algebraic core and four nonvacuous witnesses. The continuous-time stochastic calculus proof stays on paper only.</p>
+<p><code>Main.lean</code> (upgraded to <code>Main_r2.lean</code>, commit <code>3131305d3</code>, 561 lines, 28,195 bytes, Lean 4.36 + Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, zero custom axioms; 14/14 theorems strictly <code>[propext, Classical.choice, Quot.sound]</code>) checks the continuous-&#8477; survival cone, singular L<sup>1</sup> Gr&ouml;nwall uniqueness, quantitative exponential Gr&ouml;nwall bound, <code>s<sup>-1/2</sup></code> drift specialization, and four nonvacuous real witnesses. Stochastic integrals and Dol&eacute;ans-Dade uniqueness stay on paper only.</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (391 lines total)</summary><pre><code>/-!
+<details class="lean-preview"><summary>Preview Lean code (first 45 lines) (561 lines total)</summary><pre><code>import Mathlib
+
+/-!
 # Karatzas &amp; Kardaras (2007), Remark 3.17: Instant Arbitrage in the Presence of Jumps
 
-Zero-dependency Lean 4.36 formalization of the sharp jump-support characterization
-for instant arbitrage (no Mathlib required; pure `Init` core).
+Continuous-time Mathlib (`ℝ`) formalization of the sharp two-sided jump-support
+characterization for instant arbitrage in semimartingale models.
 
 ## Main Results
-1. `jump_survival_cone`:
-   For any excess wealth `Y ≥ 0` and two-sided jump bounds `dx_neg &lt; 0 &lt; dx_pos`,
-   survival `Y + pi * dx_neg ≥ 0 ∧ Y + pi * dx_pos ≥ 0` forces the proportional bound
-   `(-dx_neg) * pi ≤ Y ∧ dx_pos * (-pi) ≤ Y`.
-2. `zero_cushion_forces_zero_pi`:
-   At zero cushion `Y = 0`, two-sided jump support forces `pi = 0`.
-3. `sharp_two_sided_iff`:
-   EXACT necessary-and-sufficient condition for one-step no-instant-arbitrage at zero cushion:
-     `(∀ pi : Int, pi * dx_min ≥ 0 ∧ pi * dx_max ≥ 0 → pi = 0) ↔ dx_min &lt; 0 ∧ dx_max &gt; 0`.
-4. `no_instant_arbitrage_two_sided`:
-   Multi-step inductive collapse theorem: if `W 0 = 1`, `W k ≥ 1`, and at every step
-   `k &lt; n` both a strictly negative jump `dx_neg k &lt; 0` and a strictly positive jump
-   `dx_pos k &gt; 0` are admissible, then `∀ k ≤ n, W k = 1` and `∀ k &lt; n, pi k = 0`.
-5. `discrete_gronwall_envelope`:
-   Quantitative discrete Grönwall upper bound for arbitrary initial cushion `Y 0 ≥ 0`:
-   `c ^ k * Y k ≤ (c + B) ^ k * Y 0` for all `k ≤ n`.
-6. `gronwall_zero_cushion_corollary`:
-   Setting `Y 0 = 0` in `discrete_gronwall_envelope` forces `Y k = 0` for all `k ≤ n`.
-7. `unbounded_two_sided_kills_any_cushion`:
-   If jumps are unbounded on both sides (`∀ M, ∃ dx_neg &lt; -M, ∃ dx_pos &gt; M`), then
-   `pi = 0` is forced even for arbitrary positive initial cushion `Y ≥ 0`.
-8. Concrete nonvacuous witnesses:
-   - `witness_one_sided_positive`: `pi = 1` gives instant arbitrage with `W 0 = 1`, `W k ≥ 1`, `W 1 = 3 &gt; 1`.
-   - `witness_one_sided_negative`: `pi = -1` gives instant arbitrage with `W 0 = 1`, `W k ≥ 1`, `W 1 = 3 &gt; 1`.
-   - `witness_positive_cushion_bounded_sym`: `η = 1`, drift `+1`, jumps `{-2, +2}`, `pi = 1`
-     survives all branches (`Y_down = 0`, `Y_nojump = 2`, `Y_up = 4 &gt; 1`), matching
-     `results.json` row `M = 2` of `unbounded_jump_sweep_eta1`.
-   - `witness_one_sided_opposing_no_ia`: negative jump `-2` with positive drift `+1`
-     (`dx_min = -1 &lt; 0 &lt; 1 = dx_max`) blocks all `pi ≠ 0` at zero cushion.
--/
-
-namespace KK2007Remark317
-
-/-! ### 1. Elementary Int sign lemmas (self-contained, zero Mathlib) -/
-
-private theorem int_eq_zero_of_mul_nonneg_of_pos_neg
-    {pi dx_neg dx_pos : Int}
-    (h_neg : dx_neg &lt; 0) (h_pos : 0 &lt; dx_pos)</code></pre></details></section>
+1. **Proportional jump-survival cone over `ℝ` (`jump_survival_cone`):**
+   For excess wealth `Y : ℝ`, position `pi : ℝ`, and two-sided jump bounds
+   `dx_neg ≤ -c_neg &lt; 0 &lt; c_pos ≤ dx_pos` with `c_neg &gt; 0, c_pos &gt; 0`,
+   survival `0 ≤ Y + pi * dx_neg ∧ 0 ≤ Y + pi * dx_pos` implies
+   `-Y / c_pos ≤ pi ∧ pi ≤ Y / c_neg`, and hence
+   `jump_survival_abs_bound`: `|pi| ≤ max (1 / c_neg) (1 / c_pos) * Y`.
+2. **Zero-cushion collapse &amp; sharp two-sided iff over `ℝ`:**
+   - `zero_cushion_forces_zero_pi`: at `Y = 0`, two-sided jumps force `pi = 0`.
+   - `sharp_two_sided_iff`:
+     `(∀ pi : ℝ, 0 ≤ pi * dx_min ∧ 0 ≤ pi * dx_max → pi = 0) ↔ dx_min &lt; 0 ∧ 0 &lt; dx_max`.
+3. **Unbounded two-sided jumps over `ℝ` (`unbounded_two_sided_kills_any_cushion`):**
+   Even for strictly positive initial cushion `Y ≥ 0`, unbounded two-sided jumps
+   force `pi = 0`.
+4. **Continuous Grönwall no-instant-arbitrage theorem for singular `L¹` drift
+   (`gronwall_singular_no_instant_arbitrage`):**
+   For ANY nonneg `IntervalIntegrable` kernel `K : ℝ → ℝ` on `[0, T]` (allowing
+   singularities such as `K(s) = C * s^{-1/2}` that blow up at `s = 0`) and any
+   continuous excess wealth `Y : ℝ → ℝ` with
+   `∀ t ∈ [0, T], 0 ≤ Y t ∧ Y t ≤ ∫ s in 0..t, K s * Y s`,
+   we have `∀ t ∈ [0, T], Y t = 0`.
+5. **No-instant-arbitrage for singular drift + two-sided jumps
+   (`no_instant_arbitrage_singular_drift_two_sided_jumps`):**
+   Combines the proportional jump-survival cone (`|pi s| ≤ max (1/c_neg) (1/c_pos) * Y s`)
+   with `gronwall_singular_no_instant_arbitrage` to force `Y t = 0` on `[0, T]`
+   and `pi s = 0` on `[0, T]`.
+6. **Quantitative continuous Grönwall exponential envelope
+   (`gronwall_continuous_exp_bound`):**
+   For continuous `K ≥ 0` and continuous `Y ≥ 0` satisfying
+   `Y t ≤ Y₀ + ∫ s in 0..t, K s * Y s`, we have
+   `∀ t ∈ [0, T], Y t ≤ Y₀ * Real.exp (∫ s in 0..t, K s)`.
+   (Corollaries: zero cushion `Y₀ = 0 ⇒ Y t = 0`, and positive cushion scales linearly.)
+7. **Singular `s^{-1/2}` drift specialization (`no_ia_drift_inv_sqrt`):**
+   Explicitly instantiates `b(s) = s ^ (-(1/2 : ℝ))` on `[0, T]`, proving it is
+   `IntervalIntegrable` on `[0, T]` and therefore kills instant arbitrage under any
+   two-sided bounded jumps.
+8. **Concrete nonvacuous witnesses over `ℝ`:**
+</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>Karatzas and Kardaras (2007, <em>Finance and Stochastics</em> 11(4), 447-493, <code>arXiv:0803.1877</code>) recalled the continuous-path instant-arbitrage constructions of Delbaen-Schachermayer and Levental-Skorohod and stated Remark 3.17 as open for semimartingales with jumps.</p></section>
 <section class="section-card"><h2>How we searched</h2>
@@ -319,7 +320,7 @@ private theorem int_eq_zero_of_mul_nonneg_of_pos_neg
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.71, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.73, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>
