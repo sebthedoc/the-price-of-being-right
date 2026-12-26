@@ -245,6 +245,69 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <p>We have solved 202 published open problems in this field (147 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.</p>
 <p>If you know an earlier solution or find an error, please <a href="take-part.html">tell us</a>. We will say so here.</p>
 <p>Cases where a result here contradicts a published theorem or stated claim are collected separately on <a href="disagreements.html">Disagreements with published statements</a>.</p>
+
+<section id="why-these-results-matter" style="margin:1.4rem 0 1.6rem;">
+  <h2>Why these results matter</h2>
+  <p>The headline entries below are complete proofs or refutations of published open problems (and core monograph problems), machine-checked in Lean 4.36.0 with zero <code>sorry</code>, zero <code>native_decide</code>, and standard axioms only. Each published result clears two independent gates: a statement audit checking fidelity to the source paper and a prior-answer search screening citing and related literature. Grouping the collection into three scientific significance tiers puts the strongest breakthroughs first while keeping every anchor, row ID, and total count unchanged (204 entries = 202 solved: 147 whole, 55 part; plus 2 earlier).</p>
+</section>
+
+<section id="flagship-breakthroughs" style="margin:1.25rem 0 1.75rem;">
+  <h2>1. Flagship Breakthroughs</h2>
+  <p>Complete proofs or refutations of published open problems (and core monograph problems), machine-checked in Lean 4 without numerical gaps and cleared by both independent gates. Comparable in scope to strong specialty-journal articles or concise top-conference papers.</p>
+  <div class="table-wrap"><table class="stack" id="flagship-table"><thead><tr><th>Problem</th><th>Authors</th><th>Significance &amp; Machine-Checked Artifact</th><th>Status</th><th>Links</th></tr></thead><tbody>
+    <tr id="tier1-211">
+      <td><a href="solved/ak-4agent-disproof.html"><strong>#211.</strong> Disproof of Nash risk-sharing uniqueness for <em>n</em> &ge; 3 (via <em>n</em> = 4, |&Omega;| = 3)</a></td>
+      <td>Anthropelos &amp; Kardaras, 2017 (<em>Finance and Stochastics</em>)</td>
+      <td>Explicit 4-agent, 3-state CARA game with three pairwise distinct Nash equilibria satisfying Propositions 3.5-3.6 (<code>AKDisproofFull.lean</code>, zero numerical gap). Companion public repo <a href="https://github.com/sebthedoc/risk-sharing-nonuniqueness">risk-sharing-nonuniqueness (v1.0.0)</a> adds the lifted all <em>n</em> &ge; 4, |&Omega;| &ge; 3 theorem (<code>AKAllN4.lean</code>), symmetric <em>n</em> = 3 <code>det(J<sub>r</sub>) &gt; 0</code> (<code>AKN3Sym.lean</code>), corner theorem (<code>AKN3Corner.lean</code>), and a prose proof of |&Omega;| = 2 uniqueness across all <em>n</em> &ge; 2 (prose theorem not yet formalized in Lean).</td>
+      <td><span class="badge badge-whole">whole</span></td>
+      <td><a href="solved/ak-4agent-disproof.html">Page</a><br><a href="https://github.com/sebthedoc/risk-sharing-nonuniqueness">Repo v1.0.0</a></td>
+    </tr>
+    <tr id="tier1-198">
+      <td><a href="solved/oki-sato-frictions-potential.html"><strong>#198.</strong> Ascending auctions with payment frictions (Problem 6.2, with convex hull)</a></td>
+      <td>Oki &amp; Sato, 2026</td>
+      <td>Complete continuous R<sup>2</sup> disproof showing no polyhedral convex potential and positive direction map exist even with the convex hull included in condition (i) (<code>Main_r2.lean</code>, Lean 4.36.0 + Mathlib, connectedness and <code>convexHull_pair</code>).</td>
+      <td><span class="badge badge-whole">whole</span></td>
+      <td><a href="solved/oki-sato-frictions-potential.html">Page</a><br><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/oki-sato-frictions-potential/Main_r2.lean">Main_r2.lean</a></td>
+    </tr>
+    <tr id="tier1-215">
+      <td><a href="solved/quint-weretka-2022-learning-cycle.html"><strong>#215.</strong> Counterexample to learning convergence (Conjecture 1 / Idea 1)</a></td>
+      <td>Quint &amp; Weretka, 2022</td>
+      <td>Explicit 3-trader attracting 2-period price-impact learning cycle <code>(3, 3, 6) &lt;-&gt; (3, 3, 2)</code> with log-space contraction factor &le; 4/5 per period (<code>Main.lean</code>, standard axioms only).</td>
+      <td><span class="badge badge-whole">whole</span></td>
+      <td><a href="solved/quint-weretka-2022-learning-cycle.html">Page</a><br><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean">Main.lean</a></td>
+    </tr>
+  </tbody></table></div>
+  <div class="callout-neutral" id="pending-gate-214" style="margin-top:0.75rem;">
+    <strong>Awaiting final independent Statement Check (not counted as Whole yet):</strong> <a href="solved/op25-p6-copositivity.html"><strong>#214 Monograph OP-2.5 (P6, M = 3)</strong></a> is currently published and counted as <strong>Part</strong> (unconditional <code>&tau; &gt; 0</code> copositivity cleared by both gates). Full-regime extensions <code>Main_OP25_WHOLE.lean</code> (6,107 lines) and <code>Main_strong_tau_pos.lean</code> (1,557 lines) compiled green on M5 with standard axioms and await final independent Statement Check.
+  </div>
+</section>
+
+<section id="major-partial-results" style="margin:1.5rem 0 1.75rem;">
+  <h2>2. Major Partial Results &amp; Sharp Bounds</h2>
+  <p>Substantial partial resolutions, sharp new bounds, or structural characterizations closing a major share of an open problem. Comparable to material for solid peer-reviewed journal or conference papers, especially when grouped by theme.</p>
+  <div class="table-wrap"><table class="stack" id="major-partial-table"><thead><tr><th>Problem</th><th>Authors</th><th>Key Result &amp; Scope</th><th>Status</th></tr></thead><tbody>
+    <tr id="tier2-208"><td><a href="solved/disclosure-full-k1.html"><strong>#208.</strong> Buyer-signaling surplus bounds (29/168)</a></td><td>Halpern, Kehne &amp; Tucker-Foltz, 2022</td><td>Unrestricted <code>k &times; 1 &le; 29/168</code> iff dyadic Zeno, unrestricted <code>2 &times; 2 &le; 11/64</code>, and live gated two-sided bound <code>U &le; 533/2646 &lt; 3/14</code> (an improved <code>13/72</code> bound awaits final gate record).</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-202"><td><a href="solved/cespa-vives-2012-three-period-rho-inequalities.html"><strong>#202.</strong> Three-period dynamic trading inequalities</a></td><td>Cespa &amp; Vives, 2012</td><td>Exact-rational nested IVT proving two distinct positive linear equilibria inside Footnote 23's simulation box (<code>&rho;<sub>1</sub> &lt; &rho;<sub>2</sub></code>, <code>&alpha;<sub>P1</sub> &lt; &alpha;<sub>E1</sub></code>) plus Poincare-Miranda edge-sign certificate.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-204"><td><a href="solved/cvitanic-gen-n.html"><strong>#204.</strong> General-N smooth truth serum</a></td><td>Cvitani&cacute;, Prelec, Radas &amp; &Scaron;iki&cacute;, 2026</td><td>Explicit C<sup>1</sup> strictly IC smooth truth serum for <code>m = 2</code> and all <code>n &ge; 3</code> with strict N-way matching bonus.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-206"><td><a href="solved/tang-wang-tight.html"><strong>#206.</strong> SPA with reserve asymptotic recurrence</a></td><td>Tang &amp; Wang, 2026</td><td>Tightened rational certificate <code>vCert = 3292309/2000000</code> (conditional <code>&rho;* &le; 2000000/3292309</code>) plus finite-<em>n</em> lower certificates.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-207"><td><a href="solved/sasaki-2026-self-confirming-similarity-collusion.html"><strong>#207.</strong> Self-confirming similarity equilibrium witnesses</a></td><td>Sasaki, 2026</td><td>Round-3 3&times;3, 4&times;4, 5&times;5, and 6&times;6 supermodular PD witnesses (gaps &gt; 1/2 and &gt; 2/3 over continuous simplices) plus exact <code>N = 10</code> witness.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-197"><td><a href="solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html"><strong>#197.</strong> No-short, no-borrowing finite-variation arbitrage</a></td><td>Lukkarinen &amp; Pakkanen, 2016</td><td>Zero QV and finite <em>p</em>-variation (<em>p</em> &gt; 1) counterexample plus Gronwall BV sufficiency and sharp <code>c = 1</code> turnover phase transition.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-199"><td><a href="solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity.html"><strong>#199.</strong> Dealer value-function regularity</a></td><td>Barzykin, Bergault &amp; Gu&eacute;ant, 2023</td><td>Continuous-R barrier, stationary-ODE, and terminal-corner regularity failures in Lean 4.36 + Mathlib.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-200"><td><a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html"><strong>#200.</strong> Instant arbitrage with jumps (Remark 3.17)</a></td><td>Karatzas &amp; Kardaras, 2007</td><td>1D quasi-left-continuous no-instant-arbitrage class on paper plus continuous-R singular L<sup>1</sup> Gronwall uniqueness in Lean.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-201"><td><a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html"><strong>#201.</strong> Free one-sided LOB Brownian limit conjecture</a></td><td>Lakner, Reed &amp; Simatos, 2017</td><td>Discrete/combinatorial core, upper-side bounds for <code>lastPrice</code>/<code>reset0</code>, and unbounded-gap families (67,200 paths).</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-203"><td><a href="solved/op26-law2g-asymp.html"><strong>#203.</strong> Continuous positivity (OP-2.6, Law 2g)</a></td><td>Monograph OP-2.6, 2026</td><td>Rescaling invariance, adjugate-nullspace cancellation identities, and 5/5 critical continuous boxes certified (68/68 sub-boxes).</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-205"><td><a href="solved/zy-gap-iii.html"><strong>#205.</strong> Two-good double auction (OA.5.4)</a></td><td>Zachariadis &amp; Yang, 2026</td><td>Finite LP-relaxation parallelogram swap and discrete Hellinger/TV/Le Cam shift inequalities.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-209"><td><a href="solved/affiliated-3x3.html"><strong>#209.</strong> Affiliated-signals multi-unit auction uniqueness</a></td><td>Anderson &amp; Holmberg, 2023/2024</td><td><code>2 &times; m</code> symmetric pure BNE uniqueness, weakly increasing <code>n = 3, m = 2</code> continuum <code>[361/77, 491/103]</code>, and sharp <code>r = 1/2</code> threshold.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-210"><td><a href="solved/luo-wolitzky-full.html"><strong>#210.</strong> Correlation-free pure PBE and unanimity cascades</a></td><td>Luo &amp; Wolitzky, 2026</td><td>Generic <code>N = 2, |S| = 3</code> algebraic core, arbitrary-<code>N</code> unanimity cascade, and <code>N = 3</code> deviation obstruction.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-212"><td><a href="solved/frongillo-gt-full.html"><strong>#212.</strong> Game-theoretic minimax duality core</a></td><td>Frongillo, 2025</td><td>Full-support 2-point atom laws, finite-horizon kernel pasting, and algebraic core of Propositions B2-B4.</td><td><span class="badge badge-part">part</span></td></tr>
+    <tr id="tier2-213"><td><a href="solved/babaioff-uncommitted-npt.html"><strong>#213.</strong> Peeling optimum for uncommitted buyers</a></td><td>Babaioff, Kleinberg &amp; Paes Leme, 2012</td><td>Exact Lambert-W peeling optimum (<code>R* &approx; 0.4826981285</code>) and complete convex dual certificate <code>L_full</code>.</td><td><span class="badge badge-part">part</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="archive" style="margin:1.75rem 0 0;">
+  <h2>3. Full Archive</h2>
+  <p>Narrower special cases, supporting lemmas, verified counterexamples, and earlier whole/part solutions that complete the collection. Individually they are generally not standalone journal articles, but together they form a broad machine-checked research archive.</p>
+</section>
 <div class="filter-bar"><input type="search" id="problem-search" placeholder="Filter by problem, author, year, or answer..." aria-label="Filter problems"><button type="button" class="filter-btn active" data-filter="all">All (204)</button><button type="button" class="filter-btn" data-filter="whole">Whole (147)</button><button type="button" class="filter-btn" data-filter="part">Part (55)</button><button type="button" class="filter-btn" data-filter="earlier">Earlier (2)</button><span class="filter-count" id="filter-count">Showing 202 of 202</span></div>
 <div class="table-wrap"><table class="stack" id="solved-table"><thead><tr><th class="col-problem">Problem</th><th class="col-authors">Authors</th><th class="col-answer">Answer</th><th class="col-chapter">Chapter</th><th class="col-status">Status</th><th class="col-lean">Lean</th></tr></thead><tbody>
 <tr data-kind="whole" data-search="1 if it pays to fix how often each grade is given, does it also pay to give some grades by chance? kamenica and lin, 2025 yes: if fixing the shares of the grades pays whoever gives them, so does letting chance decide some of the grades. whole ch 12 chapter 12 remedies"><td class="col-problem" data-label="Problem"><a href="solved/problem-1-whoever-gains-by-fixing-the-shares-of-the-grades-gains-by-mixing-them.html"><strong>1.</strong> If it pays to fix how often each grade is given, does it also pay to give some grades by chance?</a></td><td class="col-authors" data-label="Authors">Kamenica and Lin, 2025</td><td class="col-answer" data-label="Answer">Yes: if fixing the shares of the grades pays whoever gives them, so does letting chance decide some of the grades.</td><td class="col-chapter" data-label="Chapter"><a class="chapter-tag" href="chapters/what-helps.html" title="Chapter 12: Remedies">Ch 12</a></td><td class="col-status" data-label="Status"><span class="badge badge-whole">whole</span></td><td class="col-lean" data-label="Lean"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kamenica-lin/Main.lean" title="Main.lean">Main.lean</a></td></tr>
@@ -499,7 +562,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.77, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.80, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

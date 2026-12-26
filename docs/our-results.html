@@ -37,6 +37,30 @@
     <p class="lead">This page collects the 23 main results proved in this project so far, on how wrong a market price can stay, why correction can fail, and what can or cannot be detected from prices alone. Each result has its own page with the exact statement, full MathML formulas, proof references, ledger records, and limitations. No result on this page has passed a test on market data, and one empirical prediction (Result 8) was tested and refuted.</p>
     <div class="notice"><strong>Call for empirical tests.</strong> Have access to market data? Researchers are warmly invited to test and try to refute the prepared prediction suites on <a href="test-it.html">Call for Empirical Tests</a>.</div>
 
+    <section class="status-summary" id="why-these-results-matter" aria-label="Why these results matter">
+      <h2 style="margin-top:0; border:none; padding-bottom:0.2rem;">Why these results matter</h2>
+      <p>Alongside the 23 core monograph theorems below, this project publishes refutations and complete proofs of published open problems, machine-checked in Lean 4.36.0 with zero <code>sorry</code>, zero <code>native_decide</code>, and standard axioms only. Every open-problem entry passes two independent gates: a statement audit against the source paper and a prior-answer search across citing and related literature. To separate headline breakthroughs from narrower supporting results, our open-problem collection is organized into three significance tiers below (totals unchanged: 204 entries = 202 solved, 147 whole, 55 part, plus 2 earlier).</p>
+      <div class="callout" id="tier-flagship" style="margin:0.85rem 0;">
+        <h3 style="margin-top:0;">1. Flagship Breakthroughs</h3>
+        <p>Complete proofs or refutations of published open problems (and core monograph problems), machine-checked in Lean 4 without numerical gaps and cleared by both independent gates. Comparable in scope to strong specialty-journal articles or concise top-conference papers.</p>
+        <ul>
+          <li><strong><a href="solved/ak-4agent-disproof.html">#211 Anthropelos &amp; Kardaras (2017, <em>Finance and Stochastics</em>, Whole)</a>:</strong> Disproof of Nash risk-sharing uniqueness for <code>n &ge; 3</code> via an explicit 4-agent, 3-state CARA game (<code>AKDisproofFull.lean</code>, zero numerical gap). Companion repo: <a href="https://github.com/sebthedoc/risk-sharing-nonuniqueness">risk-sharing-nonuniqueness</a> (release <code>v1.0.0</code>), including the lifted all <code>n &ge; 4, |&Omega;| &ge; 3</code> result (<code>AKAllN4.lean</code>), symmetric <code>n = 3</code> <code>det(J<sub>r</sub>) &gt; 0</code> (<code>AKN3Sym.lean</code>), corner theorem (<code>AKN3Corner.lean</code>), and a prose proof of <code>|&Omega;| = 2</code> uniqueness across all <code>n &ge; 2</code> (not yet formalized in Lean).</li>
+          <li><strong><a href="solved/oki-sato-frictions-potential.html">#198 Oki &amp; Sato (2026, Problem 6.2, Whole)</a>:</strong> Complete continuous R<sup>2</sup> disproof showing no polyhedral convex potential and positive direction map exist even with the convex hull included in condition (i) (<code>Main_r2.lean</code>).</li>
+          <li><strong><a href="solved/quint-weretka-2022-learning-cycle.html">#215 Quint &amp; Weretka (2022, Whole)</a>:</strong> Explicit 3-trader attracting 2-period learning cycle refuting Conjecture 1 (Idea 1 in the Jan 31, 2022 draft; <code>Main.lean</code>, standard axioms only).</li>
+        </ul>
+        <p class="small-note" style="margin-bottom:0;"><strong>Awaiting final independent Statement Check (not counted as Whole yet):</strong> <a href="solved/op25-p6-copositivity.html">#214 Monograph OP-2.5 (P6, M = 3)</a> remains counted as <strong>Part</strong> (unconditional <code>&tau; &gt; 0</code> cleared by both gates). Full-regime extensions <code>Main_OP25_WHOLE.lean</code> (6,107 lines) and <code>Main_strong_tau_pos.lean</code> (1,557 lines) compiled green on M5 with standard axioms and await final independent Statement Check.</p>
+      </div>
+      <div class="claim-card" id="tier-major-partial" style="margin:0.85rem 0;">
+        <h3 style="margin-top:0;">2. Major Partial Results &amp; Sharp Bounds</h3>
+        <p>Substantial partial resolutions, sharp new bounds, or structural characterizations closing a major share of an open problem. Comparable to material for solid peer-reviewed journal or conference papers, especially when grouped by theme.</p>
+        <p style="margin-bottom:0;"><a href="solved/disclosure-full-k1.html">#208 Halpern, Kehne &amp; Tucker-Foltz (29/168; live gated bound <code>533/2646</code>, <code>13/72</code> awaiting final gate record)</a>, <a href="solved/cespa-vives-2012-three-period-rho-inequalities.html">#202 Cespa &amp; Vives (2012)</a>, <a href="solved/cvitanic-gen-n.html">#204 Cvitani&cacute; et al.</a>, <a href="solved/tang-wang-tight.html">#206 Tang &amp; Wang</a>, <a href="solved/sasaki-2026-self-confirming-similarity-collusion.html">#207 Sasaki (2026)</a>, <a href="solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html">#197 LP2016</a>, <a href="solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity.html">#199 BBG 2023</a>, <a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html">#200 Karatzas-Kardaras 2007</a>, <a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html">#201 LRS 2017</a>, <a href="solved/op26-law2g-asymp.html">#203 OP-2.6 Law 2g</a>, <a href="solved/zy-gap-iii.html">#205 Zachariadis &amp; Yang 2026</a>, <a href="solved/affiliated-3x3.html">#209 Affiliated 3&times;3</a>, <a href="solved/luo-wolitzky-full.html">#210 Luo-Wolitzky</a>, <a href="solved/frongillo-gt-full.html">#212 Frongillo GT</a>, and <a href="solved/babaioff-uncommitted-npt.html">#213 Babaioff EC 2012</a>.</p>
+      </div>
+      <div class="claim-card" id="tier-archive" style="margin:0.85rem 0 0;">
+        <h3 style="margin-top:0;">3. Full Archive</h3>
+        <p style="margin-bottom:0;">Narrower special cases, supporting lemmas, verified counterexamples, and earlier whole/part solutions that complete the collection. Individually they are generally not standalone journal articles, but together they form a broad machine-checked research archive. <a href="solved-problems.html#archive">Browse all 204 entries.</a></p>
+      </div>
+    </section>
+
     <section class="status-summary" aria-label="Verification status summary">
       <div class="status-summary-head">
         <strong>Verification status across 23 results</strong>
@@ -521,7 +545,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v53.52, 26 December 2026. Text CC BY 4.0; code Apache 2.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v53.80, 26 December 2026. Text CC BY 4.0; code Apache 2.0.</span>
       <span><a href="funding.html">Funding and competing interests</a>. No independent human referee has examined the results.</span>
     </div>
   </footer>
