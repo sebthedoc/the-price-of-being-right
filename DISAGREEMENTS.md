@@ -206,6 +206,116 @@ If a later revision of *Uniform-Loss Automated Market Making for Prediction Mark
 
 ---
 
+## 6. Informed trading when anticipating future information (`kyle-meets-friedman-2025`)
+
+### (a) Published statement
+- **Primary contradicted theorem:** Hongjun Yan, Liyan Yang, Xueyong Zhang, and Deqing Zhou (2025), *Kyle Meets Friedman: Informed Trading When Anticipating Future Information* (working paper, dated 4 March 2025, 51 PDF pages; SSRN `10.2139/ssrn.4737312` and `10.2139/ssrn.5042739`; earlier title: *To Dissimulate or Not to Dissimulate? Insider Trading When Anticipating Future Information*), **Proposition 6**, printed p. 27 (PDF p. 29):
+  - Under imperfect disclosure ($d_n = x_n + \epsilon_n$, $\epsilon_n \sim \mathcal{N}(0, \sigma_\epsilon^2)$) and condition (52),
+    $$\frac{\sigma_u^2 - \sigma_\epsilon^2}{\sigma_u^2}(\Sigma_{n-1} + \sigma_{F_n}^2) > \frac{\Sigma_{n-1} + \sigma_{F_n}^2 + \cdots + \sigma_{F_N}^2}{N - n + 1}, \quad n = 1, \dots, N-1,$$
+    Proposition 6 states that: `(i)` the insider uses a mixed strategy ($\sigma_{z_n}^2 > 0$) for $n = 1, \dots, N-1$ and a pure strategy ($\sigma_{z_N}^2 = 0$) in period $N$, with parameters given in the proposition where $\{k_1, \dots, k_N\}$ solve (53), $\max \sum_{n=1}^{N-1} k_n + \rho k_N$ subject to (15) with $\rho \equiv \sqrt{\sigma_u^2 / (\sigma_u^2 + \sigma_\epsilon^2)}$; and `(ii)` the insider's commitment value is zero.
+- **Version status:** The 4 March 2025 working paper PDF (51 pages) was read directly, with pp. 8-12, 26-29, and 38-42 (and PDF p. 29 at high resolution) checked visually for the independent statement check. No author has been contacted.
+
+### (b) Our result
+Three related failures occur in Proposition 6 whenever disclosure noise is positive ($\sigma_\epsilon^2 > 0$), witnessed by two concrete $N = 2$ economies (with $\sigma_u^2 = 1$, $\sigma_\epsilon^2 = 1/3$, so $\rho^2 = 3/4$):
+
+1. **Condition (52) is not sufficient for $\sigma_{z_1}^2 > 0$ even under (53).** In the proof of Proposition 6 (PDF p. 42 / printed p. 40), the authors substitute equal per-period usage $k_n^2 = (\Sigma_{n-1} + \sigma_{F_n}^2 + \cdots + \sigma_{F_N}^2)/(N - n + 1)$ into (A.48) rather than the actual maximizer of (53), which has $k_n^2 = (\Sigma_{n-1} + \sigma_{F_n}^2 + \cdots + \sigma_{F_N}^2)/(N - n + \rho^2)$. At $N = 2$, $\sigma_u^2 = 1$, $\sigma_\epsilon^2 = 1/3$, $\sigma_{F_1}^2 = 1$, $\sigma_{F_2}^2 = 1/5$, condition (52) holds strictly ($2/3 > 3/5$), yet the unique maximizer of (53) subject to (15) is $(k_1^2, k_2^2) = (24/35, 18/35)$ with $\Sigma_1 = 11/35 > 0$, which yields $\sigma_{z_1}^2 = -1/70 < 0$.
+2. **Proposition 6's parameters invert $\rho$ vs. $1/\rho$ and violate Theorem 5 equations (48)-(49).** Equating period $N$'s $\alpha_{N-1} = 1/(4\lambda_N) = \sigma_u / (2k_N)$ with period $N-1$'s equations (48)-(49) yields $k_{N-1} = \rho k_N$, the inverse of (53)'s first-order condition $k_N = \rho k_{N-1}$. At $N = 2$, $\sigma_u^2 = 1$, $\sigma_\epsilon^2 = 1/3$, $\sigma_{F_1}^2 = 1$, $\sigma_{F_2}^2 = 0$ (and for every small positive $\sigma_{F_2}^2 \in (0, 1/6)$), condition (52) holds strictly ($2/3 > 1/2$) and Proposition 6's (53) maximizer $(k_1^2, k_2^2) = (4/7, 3/7)$ even gives $\sigma_{z_1}^2 = 1/14 > 0$, yet equation (48) evaluates to $1 - 2\alpha_1(\lambda_1' + \gamma_1) = -1/3 \neq 0$ and equation (49) evaluates to $-2/(3\sqrt{21}) < 0$.
+3. **The insider's commitment value is strictly positive when $\sigma_\epsilon^2 > 0$.** In the same $N = 2$ economy ($\sigma_{F_1}^2 = 1$, $\sigma_{F_2}^2 = 0$), the true no-commitment equilibrium $(k_1^2, k_2^2) = (3/7, 4/7)$ yields total expected profit $E[\pi_1 + \pi_2] = 2/\sqrt{7}$, strictly below the feasible commitment strategy $(k_1^2, k_2^2) = (4/7, 3/7)$ (with $\sigma_{z_1}^2 = 1/14 > 0$), which satisfies (43)-(45) and (A.38) and yields $E[\pi_1 + \pi_2] = \sqrt{7}/(2\sqrt{3})$ (since $(2/\sqrt{7})^2 = 48/84 < 49/84 = 7/12$).
+
+*Not claimed:* All other audited statements (Theorems 1-5, Propositions 1-4, and Proposition 7) were checked analytically and numerically with no substantive discrepancy found. The special case $\sigma_\epsilon^2 = 0$ (perfect disclosure, $\rho = 1$) is unaffected.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:**
+  - `KyleMeetsFriedman2025.prop6_cond52_insufficient`: verifies condition (52) holds strictly, $(k_1^2, k_2^2) = (24/35, 18/35)$ uniquely maximizes (53) subject to (15), $\Sigma_1 = 11/35 > 0$, and Proposition 6's formula gives $\sigma_{z_1}^2 = -1/70 < 0$.
+  - `KyleMeetsFriedman2025.prop6_violates_thm5_and_commitment`: verifies condition (52) holds strictly, $(k_1^2, k_2^2) = (4/7, 3/7)$ yields $\sigma_{z_1}^2 = 1/14 > 0$ yet violates Theorem 5 equations (48)-(49), the swapped pair $(3/7, 4/7)$ satisfies (48)-(49) with $\sigma_{z_1}^2 = 5/28 > 0$, and commitment profit $\sqrt{7}/(2\sqrt{3})$ strictly exceeds no-commitment profit $2/\sqrt{7}$.
+  - Axioms: `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide` (Lean 4.36.0 / Mathlib, exit code 0).
+- **Stays on paper / external checks:**
+  - Independent statement check matching equations (43)-(49), (52)-(53), Proposition 6 formulas, and expected profit against rendered PDF pages and confirming no unmodeled hypothesis excludes either $N = 2$ witness, plus perturbation check for $\sigma_{F_2}^2 \in (0, 1/6)$ (`VERDICT: YES`).
+  - Second prior-correction search across web, Crossref, OpenCitations v2, Semantic Scholar DOI lookups, Zenodo, DataCite (including 1,639/1,639 records for the 15 frequent depositors), and GitHub (`VERDICT: YES`, no prior correction or counterexample found; OpenAlex and Semantic Scholar keyword search returned HTTP 429 and are logged in `SECOND_SEARCH.md`).
+  - Full-text reads of the two citing journal articles (`10.1016/j.intfin.2025.102259`, `10.1016/j.jedc.2025.105100`) and direct SSRN PDF downloads were not performed.
+
+### (d) Lean file & verification paths
+- Lean proof & counterexamples: `proofs/disagreements/kyle-meets-friedman-2025/Main.lean` (SHA-256: `c268241d306ca4b3f7fc29ef70ad0fc9e68a1c17067d0faa15b6b23367711556`)
+- Internal audit trail (in research repo): `wave217-theorem-audit/audits/kyle-meets-friedman-2025/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verification.json`, commit `03b44755a`)
+
+### (e) Open invitation for correction
+If a later revision of *Kyle Meets Friedman: Informed Trading When Anticipating Future Information* corrects condition (52), swaps $\rho$ and $1/\rho$ in (53), or revises the zero-commitment-value claim in Proposition 6(ii), or if any convention in Sections 2.1 or 3.4 excludes our $N = 2$ witnesses, please share the exact wording and version so we can update this entry.
+
+---
+
+## 7. Risk sharing, measuring variability, and distortion riskmetrics (`lauzier-lin-wang-2025-risk-sharing`)
+
+### (a) Published statement
+- **Primary contradicted theorems:** Jean-Gabriel Lauzier, Liyuan Lin, and Ruodu Wang (2025/2026), *Risk sharing, measuring variability, and distortion riskmetrics*, `arXiv:2302.04034v2` (10 September 2025; published in *Mathematical Finance* 36(2), 330-351, 2026, `doi:10.1111/mafi.70007`, published online 24 September 2025):
+  - **Theorem 4(ii)**, pp. 21-22: claims Pareto optimality of the median-shifted allocation with $c \in [Q_{1/2}^-(X), Q_{1/2}^+(X)]$ for agents using $\mathrm{IQD}_{\alpha_i}$ ($i \in I$) and concave distortion riskmetrics $h_j \in \mathcal{H}^{\mathrm{C}}$ ($j \in N$).
+  - **Theorem 3**, p. 18: forward direction of the uniqueness equivalence (up to constant shifts a.s.) in terms of $|M_x| = 1$ for $\mu_X$-a.e. $x$, assuming only $h_1(1) = \cdots = h_n(1)$.
+- **Version status:** `arXiv:2302.04034v2` was read directly (rendered PDF pages 5-10, 13-15, 18-22, and 40-45 checked visually). The Wiley *Mathematical Finance* article page (`10.1111/mafi.70007`) returned HTTP 403 (Cloudflare anti-bot challenge; stopped without bypassing), so a verbatim PDF diff between `arXiv:2302.04034v2` and the published journal PDF was **not performed**. Note that Ruodu Wang's author-hosted PDF (`last-modified: 10 Sep 2025`) matches the date of `arXiv:2302.04034v2`. No author has been contacted.
+
+### (b) Our result
+Two concrete finite-support examples show that Theorem 4(ii) and the forward direction of the uniqueness equivalence in Theorem 3 do not hold as stated in `arXiv:2302.04034v2`:
+
+- **Counterexample to Theorem 4(ii) (`theorem4_ii_counterexample`):** Take $n = 2$, $I = \{1\}$, $N = \{2\}$, $\alpha_1 = 1/5$, $h_2(t) = \min(3t, 1 - t) \in \mathcal{H}^{\mathrm{C}}$ (continuous, piecewise linear, concave on $[0,1]$, $h_2(0) = h_2(1) = 0$, strictly positive on $(0,1)$), and $X$ uniform on $\{0, 1, 2, 3, 4\}$ (realizable on any atomless probability space and in $L^\infty$). The median is unique ($Q_{1/2}^-(X) = Q_{1/2}^+(X) = 2$), forcing $c = 2$ and yielding risk vector $(\mathrm{IQD}_{1/5}(X_1), \rho_{h_2}(X_2)) = (0, 4/5)$. However, the feasible allocation with shift $c' = 3$ sums to $X$ and achieves risk vector $(0, 3/5) = (0, \rho_{G_1^{1/5}(h_2)}(X))$, strictly Pareto dominating the allocation in Theorem 4(ii). (In `AUDIT.md`, a continuous variant $X \sim \mathrm{Unif}[0,1]$ yields the same strict Pareto domination.)
+- **Counterexample to Theorem 3 uniqueness equivalence (`theorem3_uniqueness_fwd_counterexample`):** Take $X$ uniform on $\{0, 1\}$, $h_1(t) = 2\min(t, 1 - t) \in \mathcal{H}^{\mathrm{C}}$, and $h_2(t) = \min(t, 1 - t) \in \mathcal{H}^{\mathrm{C}}$ ($h_1(1) = h_2(1) = 0$). The sum-optimal comonotonic allocation is unique up to constant shifts a.s. (minimized uniquely at $\theta = 0$), yet at $x = 1$ we have $\mu_X(\{1\}) = 1/2 > 0$ and $\mathbb{P}(X > 1) = 0$, so $h_1(0) = h_2(0) = 0$ and $|M_1| = 2 \neq 1$.
+
+*Not claimed:* Section 5 defines $\mathcal{H}^{\mathrm{C}}$ without requiring symmetry (and Figure 3(a) depicts an asymmetric concave distortion), and Theorem 3 states no continuity hypothesis on $X$ (unlike Example 2 on p. 19). Adding symmetry around $1/2$ to $\mathcal{H}^{\mathrm{C}}$ (for Theorem 4(ii)) or continuity/excluding atoms at the essential supremum (for Theorem 3) is not refuted here.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:**
+  - `theorem4_ii_counterexample`: verifies $X$ uniform on $\{0, 1, 2, 3, 4\}$ has unique median $c = 2$, $h_2(t) = \min(3t, 1 - t)$ is concave with $h_2(0) = h_2(1) = 0$ and positive on $(0,1)$, the allocation $(X_1, X_2)$ with $c = 2$ gives $(0, 4/5)$, and $(X_1', X_2')$ with $c' = 3$ sums to $X$ and gives $(0, 3/5) = (0, \rho_{G_1^{1/5}(h_2)}(X))$.
+  - `theorem3_uniqueness_fwd_counterexample`: verifies the algebraic core of the uniqueness equivalence failure ($h_1, h_2 \in \mathcal{H}^{\mathrm{C}}$, unique minimizer $\theta = 0$ on $[0, 1]$, and tie $h_1(0) = h_2(0) = \min(h_1(0), h_2(0))$).
+  - Axioms: `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide` (Lean 4.36.0 / Mathlib, exit code 0).
+- **Stays on paper / external checks:**
+  - Independent statement check confirming exact match against rendered PDF pages and no unmodeled hypothesis excluding either counterexample (`VERDICT: YES`). Note minor formalization omissions recorded there (re-bundling `AB_are_tail_events` and Pareto optimality of $(0, Y)$ in `theorem4_ii_counterexample`, general sorting lemma for `rhoSorted5`, and measure-space packaging of $\mathbb{A}_2^+(X)$ in `theorem3_uniqueness_fwd_counterexample`).
+  - Second prior-correction search across arXiv, Crossref (including all 75 *Mathematical Finance* works since Sep 2025), OpenCitations v2, Semantic Scholar (18/18 citing papers inspected), authors' pages, Zenodo, DataCite (3 batches of 5 frequent depositors, all HTTP 200), and GitHub (`VERDICT: YES`, no prior correction or counterexample found).
+  - Verbatim PDF diff against the paywalled Wiley article page (`10.1111/mafi.70007`) was not performed.
+
+### (d) Lean file & verification paths
+- Lean proof & counterexamples: `proofs/disagreements/lauzier-lin-wang-2025-risk-sharing/Main.lean` (SHA-256: `0139bc5d2cced3db38d7aba56dc819328afe2c47192612736a12dc8a8f8e6f69`)
+- Internal audit trail (in research repo): `wave217-theorem-audit/audits/lauzier-lin-wang-2025-risk-sharing/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verification.json`, latest commit `b47318ea6`)
+
+### (e) Open invitation for correction
+If the published *Mathematical Finance* (2026) PDF or a subsequent erratum adds a symmetry condition to $\mathcal{H}^{\mathrm{C}}$ in Theorem 4(ii), adds a continuity or top-atom exclusion condition to Theorem 3, or resolves either statement differently, please share the exact wording and version so we can update this entry.
+
+---
+
+## 8. The value of information: a puzzle (`kadan-manela-2026-value-info`)
+
+### (a) Published statement
+- **Primary contradicted step and inequality:** Ohad Kadan and Asaf Manela (2026), *The Value of Information: A Puzzle*, `arXiv:2605.11180v2` (30 August 2026, 71 PDF pages; SSRN `10.2139/ssrn.6242398`), Section 4.2.14, **equation (23) to equation (24)** and **equation (24)**, printed p. 50 (PDF p. 51):
+  - Under the stated setup (a stochastic discount factor $M_t > 0$ assumed to be a continuous Itô process with $E[M_t] \le 1$ for all $t$, and log-normality with uniform entropy bound $L(M)$), equation (23) writes
+    $$\Omega^M \le \Omega + \int_0^T \sigma(M_t)\,\sigma(dP_t dY_t)\,dt,$$
+    and equation (24) asserts
+    $$\Omega^M \le \Omega + \sigma(\Omega)\sqrt{e^{2L(M)} - 1},$$
+    where the prose defines $\sigma(\Omega)$ as the standard deviation of cumulative informed-trading profits over $[0, T]$, i.e., $\sigma(\int_0^T g_t\,dt)$ with $g_t = \lambda_t \sigma_y^2$.
+- **Version status:** `arXiv:2605.11180v2` was read directly (rendered PDF pages 49-52 and 61-62 checked visually, plus full-text search for "martingale", "SDF", "discount factor", and "entropy"). No author has been contacted.
+
+### (b) Our result
+The transition from equation (23) to equation (24) replaces the integral of pointwise standard deviations $\int_0^T \sigma(g_t)\,dt$ with the standard deviation of the cumulative sum $\sigma(\int_0^T g_t\,dt)$. By Minkowski's integral inequality, $\sigma(\int_0^T g_t\,dt) \le \int_0^T \sigma(g_t)\,dt$, so this step reverses the inequality for an upper bound.
+
+Without a martingale assumption on the SDF $M_t$ (nowhere assumed in the 71-page PDF), equation (24) itself fails strictly:
+- **Discrete two-state, two-period witness (`Main.lean`):** With $g_1 = M_1 = (3/2, 1/2)$, $g_2 = M_2 = (1/2, 3/2)$, and $dt = 1/2$ on two equiprobable states, we have $g_t > 0$, $M_t > 0$, $E[M_t] = 1 \le 1$, cumulative profit $\Pi = 1$ identically ($\Omega = 1$, $\sigma(\Omega) = 0$), and $\Omega^M = 5/4 > 1 = \Omega + \sigma(\Omega)\sqrt{e^{2L(M)} - 1}$. Scaling $M_t$ by $9/10$ gives strict $E[M_t] < 1$ with $\Omega^M = 9/8 > 1$.
+- **Continuous-time log-normal Itô witness (`AUDIT.md` / `verify.py`):** Using an Ornstein-Uhlenbeck process $dx_t = -\kappa x_t\,dt + \eta\,dB_t^M$ with $M_t = \exp(x_t - v(t)/2)$ (strictly positive, continuous Itô process, log-normal at every $t$, $E[M_t] = 1$, or $M_t e^{-rt}$ with strict $E < 1$, and uniform entropy bound $L(M) = L(M_1) \approx 0.249916$) and adapted strictly positive $\lambda_t$ yields a cumulative-profit example satisfying Assumptions 1-4 with $\Omega^M = 1.0642389404 > 1$.
+
+*Not claimed:* Propositions 1-4 themselves are clean. As noted in `AUDIT.md`, if $M_t$ is additionally assumed to be a martingale with $E[M_t] = 1$ and $g_t$ is adapted, equation (24) can be recovered directly from equation (22) without passing through equation (23).
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:**
+  - `eq22_holds_with_equality`, `eq23_to_eq24_step_fails`, `eq24_counterexample`, and `eq24_counterexample_strict`: prove the exact discrete two-state, two-period analogue for both $E[M_t] = 1$ and strict $E[M_t] < 1$, showing eq. (22) holds with equality, the Minkowski step fails strictly, and eq. (24) fails strictly.
+  - Axioms: `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide` (Lean 4.36.0 / Mathlib, exit code 0).
+- **Stays on paper / external checks:**
+  - The continuous-time log-normal Ornstein-Uhlenbeck Itô process example (Assumptions 1-4, log-normality, and exact covariance formula) is verified analytically and numerically in `AUDIT.md` and `verify.py` rather than in Lean.
+  - Independent statement check confirming no unstated martingale or independence hypothesis rules out the counterexamples and that $\sigma(\Omega)$ is defined unambiguously as the standard deviation of cumulative profits (`VERDICT: YES`).
+  - Second prior-correction search across arXiv, Crossref, SSRN `10.2139/ssrn.6242398`, Semantic Scholar, OpenCitations v2, Zenodo, DataCite, and GitHub (`VERDICT: YES`, no prior correction or counterexample found; OpenAlex returned HTTP 429 and direct HTTP loads of faculty profile URLs returned HTTP 404).
+
+### (d) Lean file & verification paths
+- Lean proof & counterexamples: `proofs/disagreements/kadan-manela-2026-value-info/Main.lean` (SHA-256: `fc94d60526bbcc709f65ceb33422641f17b9ffa95af86351fde10662df063398`)
+- Internal audit trail (in research repo): `wave217-theorem-audit/audits/kadan-manela-2026-value-info/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verify.py`, `verification.json`, ready commit `0d4782cbe`, latest search commit `628303270`)
+
+### (e) Open invitation for correction
+If a later revision of *The Value of Information: A Puzzle* adds a martingale condition on the SDF $M_t$ (or derives equation (24) directly from equation (22) under that condition), please share the exact wording and version so we can update this entry.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
