@@ -85,7 +85,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.65<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.67<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 

@@ -1,10 +1,10 @@
 # Master List of Open Questions and Goals
 
-**Generated: 26 December 2026, 13:35:19 UTC | Edition v53.48**
+**Generated: 26 December 2026, 15:01:00 UTC | Edition v53.67**
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.48: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.67: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -37,7 +37,7 @@ Interactive web version with search and tier filters: [open-questions.html](http
 ### T1-3. Complete Lean 4 formalization of the 23 main results
 
 - **Status:** Partial | **Where:** [Proofs & Ledger](https://sebthedoc.github.io/the-price-of-being-right/our-results.html)
-- **Question:** Several of the 23 main theorems are already verified in Lean 4, while others still rely on continuous-time stochastic calculus, PDE/viscosity theory, or measure-theoretic results not yet in Mathlib. Closing those formalization gaps would remove remaining paper-only proof steps.
+- **Question:** All 23 main results now have Lean 4.36-checked math (1 full: Result 4; 21 core-checked with documented unformalized bridges; 1 core-checked mathematically but refuted on data: Result 8). The remaining 22 theorems still rely on continuous-time stochastic calculus, PDE/viscosity theory, or measure-theoretic bridges not yet in Mathlib. Closing those formalization gaps would remove remaining paper-only proof steps.
 - **What counts as a solution:** Lean 4 proofs compiling with zero sorry, zero native_decide, standard axioms only (propext, Classical.choice, Quot.sound), plus a concrete nonvacuous witness.
 - **Reference:** docs/our-results.html, docs/results-lean.html, and verification/ledger/TABLE.md.
 
@@ -101,12 +101,12 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Already done:** Paper proof of non-uniqueness for the Oct 2012 numerical example (analytic part of 12 Lean files passes).
 - **Still open:** Full formalization of the step from ODE solution to equilibrium (Mathlib lacks stochastic integrals).
 
-### T2-02. De Meyer and Fournier (2017): risk-averse CMMV equilibria (Q1 and Q2)
+### T2-02. De Meyer and Fournier (2017): risk-averse CMMV equilibria (Q1 solved; Q2 open)
 
-- **Status:** Partial Lean | **Chapter:** Ch. 7
-- **Source:** B. De Meyer and G. Fournier (2017), risk-averse continuous-time market model with asymmetric information.
-- **Already done:** Q1 proved whole on paper; several Lean 4 sub-lemmas pass with zero sorry.
-- **Still open:** Completing the remaining Lean glue lemmas for Q1; Q2 (general price-based mechanisms) is not sharply formulated in print.
+- **Status:** Q1 solved (Lean 4.36); Q2 open | **Chapter:** Ch. 7
+- **Source:** B. De Meyer and G. Fournier (2017), risk-averse continuous-time market model with asymmetric information (`arXiv:1701.03341v1`, Section 10, PDF p. 33).
+- **Already done:** Q1 is solved and verified in Lean 4.36 (`proofs/open-problems-solved/demeyer-fournier-2017-risk-averse-cmmv-all-equilibria/Q1Complete.lean`, 15/15 standard axioms, zero `sorry` or `native_decide`; published as [Problem 196 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/demeyer-fournier-2017-risk-averse-cmmv-all-equilibria.html)).
+- **Still open:** Only Q2 (general price-based mechanisms), which is not formally defined in print.
 
 ### T2-03. Assa (2026): six-state common-prior worst-case VaR representation
 
@@ -702,4 +702,4 @@ Empirical tests, measurements, source checks, journal-version comparisons, and v
 
 ---
 
-Sebastian Sonntag, Tampere University. Edition v53.48, 26 December 2026. No independent human referee has examined the results.
+Sebastian Sonntag, Tampere University. Edition v53.67, 26 December 2026. No independent human referee has examined the results.

@@ -184,7 +184,7 @@
 
   <main>
 <h1>Open questions and goals</h1>
-<p class="oq-meta"><strong>Generated: 26 December 2026, 13:35:19 UTC | Edition v53.48</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 15:01:00 UTC | Edition v53.67</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
 <p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
 <p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
@@ -238,14 +238,14 @@
   <p><strong>Counts as a solution:</strong> An out-of-sample, pre-specified empirical test using independently measured inputs, a plain rival benchmark, and public reproduction code, reporting confirmations and refutations equally.</p>
   <p class="oq-src"><strong>Reference:</strong> EMPIRICAL_TESTS.md, verification/predictions/, and docs/test-it.html.</p>
 </article>
-<article class="oq-card" data-tier="1" data-search="t1-3 complete lean 4 formalization of the 23 main results proofs &amp; ledger several of the 23 main theorems are already verified in lean 4, while others still rely on continuous-time stochastic calculus, pde/viscosity theory, or measure-theoretic results not yet in mathlib. closing those formalization gaps would remove remaining paper-only proof steps. lean 4 proofs compiling with zero sorry, zero native_decide, standard axioms only (propext, classical.choice, quot.sound), plus a concrete nonvacuous witness. docs/our-results.html, docs/results-lean.html, and verification/ledger/table.md.">
+<article class="oq-card" data-tier="1" data-search="t1-3 complete lean 4 formalization of the 23 main results proofs &amp; ledger all 23 main results now have lean 4.36-checked math (1 full: result 4; 21 core-checked with documented unformalized bridges; 1 core-checked mathematically but refuted on data: result 8). the remaining 22 theorems still rely on continuous-time stochastic calculus, pde/viscosity theory, or measure-theoretic bridges not yet in mathlib. closing those formalization gaps would remove remaining paper-only proof steps. lean 4 proofs compiling with zero sorry, zero native_decide, standard axioms only (propext, classical.choice, quot.sound), plus a concrete nonvacuous witness. docs/our-results.html, docs/results-lean.html, and verification/ledger/table.md.">
   <div class="oq-head">
     <span class="oq-id">T1-3</span>
     <span class="oq-badge oq-part">Partial</span>
     <a class="oq-chap" href="our-results.html">Proofs &amp; Ledger</a>
   </div>
   <h3>Complete Lean 4 formalization of the 23 main results</h3>
-  <p><strong>Question:</strong> Several of the 23 main theorems are already verified in Lean 4, while others still rely on continuous-time stochastic calculus, PDE/viscosity theory, or measure-theoretic results not yet in Mathlib. Closing those formalization gaps would remove remaining paper-only proof steps.</p>
+  <p><strong>Question:</strong> All 23 main results now have Lean 4.36-checked math (1 full: Result 4; 21 core-checked with documented unformalized bridges; 1 core-checked mathematically but refuted on data: Result 8). The remaining 22 theorems still rely on continuous-time stochastic calculus, PDE/viscosity theory, or measure-theoretic bridges not yet in Mathlib. Closing those formalization gaps would remove remaining paper-only proof steps.</p>
   <p><strong>Counts as a solution:</strong> Lean 4 proofs compiling with zero sorry, zero native_decide, standard axioms only (propext, Classical.choice, Quot.sound), plus a concrete nonvacuous witness.</p>
   <p class="oq-src"><strong>Reference:</strong> docs/our-results.html, docs/results-lean.html, and verification/ledger/TABLE.md.</p>
 </article>
@@ -342,16 +342,16 @@
   <p><strong>Already done:</strong> Paper proof of non-uniqueness for the Oct 2012 numerical example (analytic part of 12 Lean files passes).</p>
   <p><strong>Still open:</strong> Full formalization of the step from ODE solution to equilibrium (Mathlib lacks stochastic integrals).</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-02 de meyer and fournier (2017): risk-averse cmmv equilibria (q1 and q2) ch. 7 partial lean b. de meyer and g. fournier (2017), risk-averse continuous-time market model with asymmetric information. q1 proved whole on paper; several lean 4 sub-lemmas pass with zero sorry. completing the remaining lean glue lemmas for q1; q2 (general price-based mechanisms) is not sharply formulated in print.">
+<article class="oq-card" data-tier="2" data-search="t2-02 de meyer and fournier (2017): risk-averse cmmv equilibria (q1 solved; q2 open) ch. 7 q1 solved lean 4.36 q2 open problem 196 b. de meyer and g. fournier (2017), risk-averse continuous-time market model with asymmetric information (arxiv:1701.03341v1). q1 is solved and verified in lean 4.36 (q1complete.lean, 15/15 standard axioms, zero sorry/native_decide). only q2 (general price-based mechanisms) remains open.">
   <div class="oq-head">
     <span class="oq-id">T2-02</span>
-    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-badge oq-part">Q1 solved (Lean 4.36); Q2 open</span>
     <span class="oq-chap">Ch. 7</span>
   </div>
-  <h3>De Meyer and Fournier (2017): risk-averse CMMV equilibria (Q1 and Q2)</h3>
-  <p class="oq-src"><strong>Source:</strong> B. De Meyer and G. Fournier (2017), risk-averse continuous-time market model with asymmetric information.</p>
-  <p><strong>Already done:</strong> Q1 proved whole on paper; several Lean 4 sub-lemmas pass with zero sorry.</p>
-  <p><strong>Still open:</strong> Completing the remaining Lean glue lemmas for Q1; Q2 (general price-based mechanisms) is not sharply formulated in print.</p>
+  <h3>De Meyer and Fournier (2017): risk-averse CMMV equilibria (Q1 solved; Q2 open)</h3>
+  <p class="oq-src"><strong>Source:</strong> B. De Meyer and G. Fournier (2017), risk-averse continuous-time market model with asymmetric information (<code>arXiv:1701.03341v1</code>, Section 10, PDF p. 33).</p>
+  <p><strong>Already done:</strong> Q1 is solved and verified in Lean 4.36 (<code>Q1Complete.lean</code>, 15/15 standard axioms, zero <code>sorry</code> or <code>native_decide</code>; published as <a href="solved/demeyer-fournier-2017-risk-averse-cmmv-all-equilibria.html">Problem 196 (Part)</a>).</p>
+  <p><strong>Still open:</strong> Only Q2 (general price-based mechanisms), which is not formally defined in print.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-03 assa (2026): six-state common-prior worst-case var representation ch. 13 paper proof / lean wall h. assa, choquet quantiles: minimal axioms, worst-case representations and risk sharing, arxiv:2612.33680v1 (2026). self-contained proof on paper with exact certificate verification (read independently). kernel-scale lean 4 verification without native_decide (~1.6 mb certificates, 1,173 downsets, 3,165 farkas leaves).">
   <div class="oq-head">
