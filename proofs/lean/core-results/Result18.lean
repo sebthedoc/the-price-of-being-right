@@ -11,10 +11,13 @@ Compiled cleanly under Lean 4.36 / Mathlib via M4 `lean_slot.sh`.
 
 ## Model boundary
 The deterministic, calculus, algebraic, and variational core is fully proved with zero `sorry`,
-zero `admit`, and zero `native_decide`. The continuous-time Poisson jump-process interpretation
-that identifies the instantaneous expected crash return with `m * x` is a stochastic modeling
-input (not yet in Mathlib); the fractional crash drop `(P - W) / P = x` itself is proved here
-in `crash_fractional_drop`.
+zero `admit`, and zero `native_decide`. The fractional crash drop `(P - W) / P = x` is proved in
+`crash_fractional_drop`, the discrete-step expected crash return with jump probability `p = m * dt`
+is proved in `discrete_expected_crash_return` (and its `dt → 0⁺` limit in
+`tendsto_discrete_expected_crash_return`), and the Poisson jump-probability limit with
+`p(dt) = 1 - exp(-m * dt)` is proved in `tendsto_poisson_expected_crash_return`. The remaining
+modeling assumption outside Mathlib is the full continuous-time stochastic Poisson jump-process
+construction whose instantaneous crash rate is identified with this `dt → 0⁺` limit `m * x`.
 -/
 
 namespace Result18
@@ -73,13 +76,99 @@ theorem crash_fractional_drop {W x : ℝ} (hW : W ≠ 0) (hx : x ≠ 1) :
   field_simp [hW, h1x]
   ring
 
+/-- Discrete-step expected crash return per unit time for jump probability `p = m * dt`
+    (with `0 ≤ m * dt ≤ 1`, `dt > 0`) and fractional crash drop `(P - W) / P = x`. -/
+theorem discrete_expected_crash_return {W x m dt : ℝ}
+    (hW : W ≠ 0) (hx : x ≠ 1) (hdt : 0 < dt)
+    (_hp0 : 0 ≤ m * dt) (_hp1 : m * dt ≤ 1) :
+    let p := m * dt
+    let drop := (priceFromError W x - W) / priceFromError W x
+    (p * drop + (1 - p) * 0) / dt = m * x := by
+  dsimp only
+  rw [crash_fractional_drop hW hx]
+  field_simp [hdt.ne']
+  ring
+
+/-- Finite-difference limit of the linear discrete-step expected crash return as `dt → 0⁺`. -/
+theorem tendsto_discrete_expected_crash_return {W x m : ℝ}
+    (hW : W ≠ 0) (hx : x ≠ 1) (hm : 0 ≤ m) :
+    Filter.Tendsto
+      (fun dt : ℝ =>
+        ((m * dt) * ((priceFromError W x - W) / priceFromError W x) + (1 - m * dt) * 0) / dt)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (m * x)) := by
+  have hdrop : (priceFromError W x - W) / priceFromError W x = x :=
+    crash_fractional_drop hW hx
+  have heq : ∀ᶠ dt in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      ((m * dt) * ((priceFromError W x - W) / priceFromError W x) + (1 - m * dt) * 0) / dt =
+        m * x := by
+    filter_upwards [self_mem_nhdsWithin] with dt hdt
+    rw [hdrop]
+    have hdt_ne : dt ≠ 0 := ne_of_gt hdt
+    field_simp [hdt_ne]
+    ring
+  have _ : 0 ≤ m := hm
+  exact tendsto_const_nhds.congr' (heq.mono fun _ h => h.symm)
+
+/-- For hazard rate `m ≥ 0` and step `dt ≥ 0`, the Poisson jump probability
+    `1 - exp(-m * dt)` lies in `[0, 1]`. -/
+theorem poisson_crash_prob_bounds {m dt : ℝ} (hm : 0 ≤ m) (hdt : 0 ≤ dt) :
+    0 ≤ 1 - Real.exp (-m * dt) ∧ 1 - Real.exp (-m * dt) ≤ 1 := by
+  constructor
+  · have hle : -m * dt ≤ 0 := by nlinarith
+    linarith [Real.exp_le_one_iff.mpr hle]
+  · linarith [Real.exp_pos (-m * dt)]
+
+/-- Finite-difference limit of the Poisson expected crash return per unit time as `dt → 0⁺`,
+    with jump probability `p(dt) = 1 - exp(-m * dt)` and fractional drop `(P - W) / P = x`. -/
+theorem tendsto_poisson_expected_crash_return {W x m : ℝ}
+    (hW : W ≠ 0) (hx : x ≠ 1) :
+    Filter.Tendsto
+      (fun dt : ℝ =>
+        ((1 - Real.exp (-m * dt)) * ((priceFromError W x - W) / priceFromError W x) +
+          (1 - (1 - Real.exp (-m * dt))) * 0) / dt)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (m * x)) := by
+  have hdrop : (priceFromError W x - W) / priceFromError W x = x :=
+    crash_fractional_drop hW hx
+  have hlin : HasDerivAt (fun dt : ℝ => -m * dt) (-m) 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).const_mul (-m)
+  have hexp : HasDerivAt (fun dt : ℝ => Real.exp (-m * dt)) (-m) 0 := by
+    simpa using hlin.exp
+  have hp : HasDerivAt (fun dt : ℝ => 1 - Real.exp (-m * dt)) m 0 := by
+    simpa using hexp.const_sub 1
+  have hslope : Filter.Tendsto
+      (fun dt : ℝ => (1 - Real.exp (-m * dt)) / dt)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds m) := by
+    have h0 := (hasDerivAt_iff_tendsto_slope_zero.mp hp).mono_left
+      (nhdsWithin_mono (0 : ℝ) (s := Set.Ioi 0) (fun _ h => ne_of_gt h))
+    refine h0.congr ?_
+    intro dt
+    simp [smul_eq_mul, div_eq_inv_mul]
+  have hmul : Filter.Tendsto
+      (fun dt : ℝ => ((1 - Real.exp (-m * dt)) / dt) * x)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (m * x)) :=
+    hslope.mul_const x
+  refine hmul.congr ?_
+  intro dt
+  rw [hdrop]
+  ring
+
+/-- Log-price decomposition `log(W / (1 - x)) = log W - log(1 - x)`.
+    Stated with `W ≠ 0` and `x ≠ 1` (slightly more general than the economic domain
+    `W > 0`, `x < 1` under Mathlib's `Real.log` convention); see `log_price_eq_pos`. -/
 theorem log_price_eq {W x : ℝ} (hW : W ≠ 0) (hx : x ≠ 1) :
     Real.log (priceFromError W x) = Real.log W - Real.log (1 - x) := by
   have h1x : 1 - x ≠ 0 := sub_ne_zero.mpr hx.symm
   unfold priceFromError
   exact Real.log_div hW h1x
 
-/-- Instantaneous derivative of `ln W(s) - ln(1 - x(s))` equals `W'/W + g/(1-x)`. -/
+/-- Economic-domain specialization of `log_price_eq` for `W > 0` and `x < 1`. -/
+theorem log_price_eq_pos {W x : ℝ} (hW : 0 < W) (hx : x < 1) :
+    Real.log (priceFromError W x) = Real.log W - Real.log (1 - x) :=
+  log_price_eq hW.ne' hx.ne
+
+/-- Instantaneous derivative of `ln W(s) - ln(1 - x(s))` equals `W'/W + g/(1-x)`.
+    Stated with `W t ≠ 0` and `x t ≠ 1` (slightly more general than the economic domain
+    `W t > 0`, `x t < 1` under Mathlib's `Real.log` convention); see `hasDerivAt_log_price_pos`. -/
 theorem hasDerivAt_log_price {W x : ℝ → ℝ} {W' g t : ℝ}
     (hW : HasDerivAt W W' t) (hx : HasDerivAt x g t)
     (hW0 : W t ≠ 0) (hx1 : x t ≠ 1) :
@@ -92,6 +181,14 @@ theorem hasDerivAt_log_price {W x : ℝ → ℝ} {W' g t : ℝ}
   have hlog1x : HasDerivAt (fun s => Real.log (1 - x s)) (-g / (1 - x t)) t := hsub.log h1x
   convert hlogW.sub hlog1x using 1
   ring
+
+/-- Economic-domain specialization of `hasDerivAt_log_price` for `W t > 0` and `x t < 1`. -/
+theorem hasDerivAt_log_price_pos {W x : ℝ → ℝ} {W' g t : ℝ}
+    (hW : HasDerivAt W W' t) (hx : HasDerivAt x g t)
+    (hW0 : 0 < W t) (hx1 : x t < 1) :
+    HasDerivAt (fun s => Real.log (W s) - Real.log (1 - x s))
+      (W' / W t + g / (1 - x t)) t :=
+  hasDerivAt_log_price hW hx hW0.ne' hx1.ne
 
 /-- Instantaneous relative price growth `P'(t) / P(t) = W'(t) / W(t) + g / (1 - x(t))`. -/
 theorem hasDerivAt_price_rel_growth {W x : ℝ → ℝ} {W' g t : ℝ}
@@ -375,8 +472,14 @@ end Result18
 #print axioms Result18.priceFromError_eq_iff
 #print axioms Result18.errorShare_priceFromError
 #print axioms Result18.crash_fractional_drop
+#print axioms Result18.discrete_expected_crash_return
+#print axioms Result18.tendsto_discrete_expected_crash_return
+#print axioms Result18.poisson_crash_prob_bounds
+#print axioms Result18.tendsto_poisson_expected_crash_return
 #print axioms Result18.log_price_eq
+#print axioms Result18.log_price_eq_pos
 #print axioms Result18.hasDerivAt_log_price
+#print axioms Result18.hasDerivAt_log_price_pos
 #print axioms Result18.hasDerivAt_price_rel_growth
 #print axioms Result18.payoutYield_eq
 #print axioms Result18.short_pre_crash_excess

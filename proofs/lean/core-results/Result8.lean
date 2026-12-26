@@ -7,8 +7,11 @@ Lean 4 formalization draft (Lean 4.36 / Mathlib style) of the core mathematical
 content of Result 8 (`vi:thm:scarce` and `vi:thm:cap` from *How long can a mistake
 last that everybody sees?*, ledger record V-03239).
 
-**Status:** Draft prepared on M5 (Lean is not installed here); awaits compilation
-and checking via M4 `lean_slot.sh`.
+**Status:** Upgraded draft prepared on M5 (Lean is not installed here), preserving
+every proved theorem from `Result8.lean` (which compiled cleanly on M4 per
+`REPORT.md`). Adds ODE uniqueness, IVT existence and uniqueness for halving and
+threshold times, strengthened borrowing-cap border theorems, and full witness
+wiring; awaits compilation and checking via M4 `lean_slot.sh`.
 
 ## Contents
 
@@ -774,6 +777,101 @@ lemma strictMonoOn_gapY {a : ℝ} (ha : 0 < a) :
   have hlt : Real.log x < Real.log y := Real.log_lt_log hx hxy
   simpa [Real.exp_log hx, Real.exp_log hy] using strictMono_gapY_T ha hlt
 
+/-- Continuity of `gapY a ha` on `(0, ∞)`. -/
+lemma continuousOn_gapY {a : ℝ} (ha : 0 < a) : ContinuousOn (gapY a ha) (Ioi 0) := by
+  intro x hx
+  have hcomp : ContinuousAt (fun y : ℝ => gapY a ha (Real.exp (Real.log y))) x :=
+    (hasDerivAt_gapY_T ha (Real.log x)).continuousAt.comp (Real.continuousAt_log hx.ne')
+  have heq : (fun y : ℝ => gapY a ha (Real.exp (Real.log y))) =ᶠ[𝓝 x] gapY a ha := by
+    filter_upwards [Ioi_mem_nhds (Set.mem_Ioi.mp hx)] with y hy
+    rw [Real.exp_log hy]
+  exact (hcomp.congr heq).continuousWithinAt
+
+/-- Extension of `hasDerivAt_gapY_lead_ode` to `T = 0` (`0 ≤ T`). -/
+theorem hasDerivAt_gapY_lead_ode_nonneg {a : ℝ} (ha : 0 < a) {T : ℝ} (hT : 0 ≤ T) :
+    HasDerivAt (fun s => gapY a ha (Real.exp s))
+      (max 1 ((Real.exp T - gapY a ha (Real.exp T)) / a)) T := by
+  rcases eq_or_lt_of_le hT with rfl | hpos
+  · have hd := hasDerivAt_gapY_T ha 0
+    convert hd using 1
+    simp [relRate, gapY]
+  · exact hasDerivAt_gapY_lead_ode ha hpos
+
+/-- One-sided comparison principle for the leading-order ODE
+`dy/dT = max(1, (e^T - y)/a)` on `[0, T]`. Since the right-hand side is
+non-increasing in `y`, any two solutions ordered at `0` stay ordered on `[0, T]`. -/
+lemma ode_lead_comparison {a T : ℝ} {y₁ y₂ : ℝ → ℝ}
+    (ha : 0 < a) (hT : 0 ≤ T)
+    (hcont₁ : ContinuousOn y₁ (Icc 0 T))
+    (hcont₂ : ContinuousOn y₂ (Icc 0 T))
+    (hd₁ : ∀ s ∈ Ioo 0 T, HasDerivAt y₁ (max 1 ((Real.exp s - y₁ s) / a)) s)
+    (hd₂ : ∀ s ∈ Ioo 0 T, HasDerivAt y₂ (max 1 ((Real.exp s - y₂ s) / a)) s)
+    (hinit : y₁ 0 ≤ y₂ 0) :
+    y₁ T ≤ y₂ T := by
+  by_contra hneg
+  have hgt : y₂ T < y₁ T := not_le.mp hneg
+  let d : ℝ → ℝ := fun s => y₁ s - y₂ s
+  let S : Set ℝ := { s ∈ Icc 0 T | d s ≤ 0 }
+  have hS_ne : S.Nonempty := ⟨0, ⟨le_rfl, hT⟩, sub_nonpos.mpr hinit⟩
+  have hS_bdd : BddAbove S := ⟨T, fun s hs => hs.1.2⟩
+  have hd_cont : ContinuousOn d (Icc 0 T) := hcont₁.sub hcont₂
+  have hS_closed : IsClosed S :=
+    hd_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
+  let t₀ : ℝ := sSup S
+  have ht₀_mem : t₀ ∈ S := hS_closed.csSup_mem hS_ne hS_bdd
+  have ht₀_in : t₀ ∈ Icc 0 T := ht₀_mem.1
+  have ht₀_le : d t₀ ≤ 0 := ht₀_mem.2
+  have ht₀_lt : t₀ < T := by
+    by_contra h
+    have heq : t₀ = T := le_antisymm ht₀_in.2 (not_lt.mp h)
+    rw [heq] at ht₀_le
+    dsimp [d] at ht₀_le
+    linarith
+  have hd_pos_right : ∀ s ∈ Ioc t₀ T, 0 < d s := by
+    intro s hs
+    by_contra hn
+    have hs_mem : s ∈ S := ⟨⟨le_trans ht₀_in.1 hs.1.le, hs.2⟩, not_lt.mp hn⟩
+    have := le_csSup hS_bdd hs_mem
+    linarith [hs.1]
+  have hd_sub_cont : ContinuousOn d (Icc t₀ T) :=
+    hd_cont.mono (Icc_subset_Icc ht₀_in.1 le_rfl)
+  have hd_sub_diff : DifferentiableOn ℝ d (Ioo t₀ T) := fun s hs =>
+    ((hd₁ s ⟨lt_of_le_of_lt ht₀_in.1 hs.1, hs.2⟩).sub
+      (hd₂ s ⟨lt_of_le_of_lt ht₀_in.1 hs.1, hs.2⟩)).differentiableAt.differentiableWithinAt
+  obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope d ht₀_lt hd_sub_cont hd_sub_diff
+  have hc_Ioo : c ∈ Ioo 0 T := ⟨lt_of_le_of_lt ht₀_in.1 hc.1, hc.2⟩
+  have hderiv_c : deriv d c =
+      max 1 ((Real.exp c - y₁ c) / a) - max 1 ((Real.exp c - y₂ c) / a) :=
+    ((hd₁ c hc_Ioo).sub (hd₂ c hc_Ioo)).deriv
+  have hdc_pos : 0 < d c := hd_pos_right c ⟨hc.1, hc.2.le⟩
+  have hdiv_le : (Real.exp c - y₁ c) / a ≤ (Real.exp c - y₂ c) / a :=
+    div_le_div_of_nonneg_right (by dsimp [d] at hdc_pos; linarith) ha.le
+  have hmax_le : max 1 ((Real.exp c - y₁ c) / a) ≤ max 1 ((Real.exp c - y₂ c) / a) :=
+    max_le_max_left 1 hdiv_le
+  have hderiv_le : deriv d c ≤ 0 := by rw [hderiv_c]; linarith
+  have hslope_pos : 0 < (d T - d t₀) / (T - t₀) :=
+    div_pos (by dsimp [d] at hgt ⊢; linarith) (sub_pos.mpr ht₀_lt)
+  linarith
+
+/-- **ODE uniqueness**: `gapY a ha (exp T)` is the unique solution on `[0, ∞)` of the
+leading-order ODE `dy/dT = max(1, (e^T - y)/a)` with initial condition `y(0) = 1`. -/
+theorem eq_gapY_of_lead_ode {a T : ℝ} {y : ℝ → ℝ}
+    (ha : 0 < a) (hT : 0 ≤ T)
+    (hcont : ContinuousOn y (Icc 0 T))
+    (hd : ∀ s ∈ Ioo 0 T, HasDerivAt y (max 1 ((Real.exp s - y s) / a)) s)
+    (hinit : y 0 = 1) :
+    y T = gapY a ha (Real.exp T) := by
+  have hg_cont : ContinuousOn (fun s => gapY a ha (Real.exp s)) (Icc 0 T) :=
+    fun s _ => (hasDerivAt_gapY_T ha s).continuousAt.continuousWithinAt
+  have hg_d : ∀ s ∈ Ioo 0 T,
+      HasDerivAt (fun u => gapY a ha (Real.exp u))
+        (max 1 ((Real.exp s - gapY a ha (Real.exp s)) / a)) s :=
+    fun s hs => hasDerivAt_gapY_lead_ode ha hs.1
+  have hg_0 : gapY a ha (Real.exp 0) = 1 := by simp [gapY]
+  refine le_antisymm ?_ ?_
+  · exact ode_lead_comparison ha hT hcont hg_cont hd hg_d (by rw [hinit, hg_0])
+  · exact ode_lead_comparison ha hT hg_cont hcont hg_d hd (by rw [hinit, hg_0])
+
 /-! ### 5. Core Comparison Theorems (More Money, Smaller Gap, Slower Halving) -/
 
 /-- Elementary Riccati single-crossing lemma: if `r₁, r₂` satisfy
@@ -1066,6 +1164,112 @@ theorem threshold_time_le_of_wealth_lt {a₁ a₂ ν x₀ ybar t₁ t₂ : ℝ}
   have := Real.exp_le_exp.mp hexp_le
   nlinarith
 
+/-- **Existence of threshold-hitting time (IVT)**: for any `x₀ > 0`, `ν > 0`, and
+`0 < ybar ≤ gapY a ha x₀`, there exists `t ≥ 0` with `gapY a ha (x₀ e^{-ν t}) = ybar`. -/
+theorem exists_threshold_time {a ν x₀ ybar : ℝ} (ha : 0 < a) (hν : 0 < ν) (hx₀ : 0 < x₀)
+    (hy_pos : 0 < ybar) (hy_le : ybar ≤ gapY a ha x₀) :
+    ∃ t : ℝ, 0 ≤ t ∧ gapY a ha (x₀ * Real.exp (-(ν * t))) = ybar := by
+  let x_lo : ℝ := min x₀ (min 1 ybar)
+  have hx_lo_pos : 0 < x_lo := lt_min hx₀ (lt_min zero_lt_one hy_pos)
+  have hx_lo_le_x₀ : x_lo ≤ x₀ := min_le_left _ _
+  have hx_lo_le_one : x_lo ≤ 1 := le_trans (min_le_right _ _) (min_le_left _ _)
+  have hx_lo_le_ybar : x_lo ≤ ybar := le_trans (min_le_right _ _) (min_le_right _ _)
+  have hg_lo : gapY a ha x_lo ≤ ybar := by
+    unfold gapY
+    rw [ite_eq_left hx_lo_le_one]
+    exact hx_lo_le_ybar
+  have hcont : ContinuousOn (gapY a ha) (Icc x_lo x₀) :=
+    (continuousOn_gapY ha).mono (fun _ hx => lt_of_lt_of_le hx_lo_pos hx.1)
+  obtain ⟨x, hx_mem, hx_eq⟩ := intermediate_value_Icc hx_lo_le_x₀ hcont ⟨hg_lo, hy_le⟩
+  have hx_pos : 0 < x := lt_of_lt_of_le hx_lo_pos hx_mem.1
+  let t : ℝ := -(Real.log (x / x₀)) / ν
+  have ht_nonneg : 0 ≤ t := by
+    dsimp [t]
+    have hlog_le : Real.log (x / x₀) ≤ 0 :=
+      Real.log_nonpos (div_pos hx_pos hx₀).le ((div_le_one hx₀).mpr hx_mem.2)
+    exact div_nonneg (neg_nonneg.mpr hlog_le) hν.le
+  have harg : x₀ * Real.exp (-(ν * t)) = x := by
+    dsimp [t]
+    rw [mul_div_cancel₀ _ hν.ne', neg_neg, Real.exp_log (div_pos hx_pos hx₀),
+        mul_div_cancel₀ _ hx₀.ne']
+  exact ⟨t, ht_nonneg, by rw [harg, hx_eq]⟩
+
+/-- **Unique existence of threshold-hitting time (IVT + strict monotonicity)**. -/
+theorem existsUnique_threshold_time {a ν x₀ ybar : ℝ} (ha : 0 < a) (hν : 0 < ν) (hx₀ : 0 < x₀)
+    (hy_pos : 0 < ybar) (hy_le : ybar ≤ gapY a ha x₀) :
+    ∃! t : ℝ, 0 ≤ t ∧ gapY a ha (x₀ * Real.exp (-(ν * t))) = ybar := by
+  obtain ⟨t, ht_nonneg, ht_eq⟩ := exists_threshold_time ha hν hx₀ hy_pos hy_le
+  refine ⟨t, ⟨ht_nonneg, ht_eq⟩, ?_⟩
+  rintro s ⟨_, hs_eq⟩
+  have hx_eq : x₀ * Real.exp (-(ν * s)) = x₀ * Real.exp (-(ν * t)) :=
+    (strictMonoOn_gapY ha).injOn
+      (mul_pos hx₀ (Real.exp_pos _))
+      (mul_pos hx₀ (Real.exp_pos _))
+      (hs_eq.trans ht_eq.symm)
+  have hexp_eq : Real.exp (-(ν * s)) = Real.exp (-(ν * t)) :=
+    mul_left_cancel₀ hx₀.ne' hx_eq
+  exact mul_left_cancel₀ hν.ne' (neg_injective (Real.exp_injective hexp_eq))
+
+/-- **Existence of halving time (IVT)**: for any `a > 0`, `ν > 0`, and `x₀ > 0`,
+there exists `t > 0` with `gapY a ha (x₀ e^{-ν t}) = gapY a ha x₀ / 2`. -/
+theorem exists_halfLife {a ν x₀ : ℝ} (ha : 0 < a) (hν : 0 < ν) (hx₀ : 0 < x₀) :
+    ∃ t : ℝ, 0 < t ∧ gapY a ha (x₀ * Real.exp (-(ν * t))) = gapY a ha x₀ / 2 := by
+  have hy_pos : 0 < gapY a ha x₀ := gapY_pos ha hx₀
+  obtain ⟨t, ht_nonneg, ht_eq⟩ :=
+    exists_threshold_time ha hν hx₀ (div_pos hy_pos two_pos) (by linarith)
+  have ht_pos : 0 < t := by
+    refine lt_of_le_of_ne ht_nonneg ?_
+    intro h0
+    subst h0
+    simp only [mul_zero, neg_zero, Real.exp_zero, mul_one] at ht_eq
+    linarith
+  exact ⟨t, ht_pos, ht_eq⟩
+
+/-- **Unique existence of halving time (IVT + strict monotonicity)**. -/
+theorem existsUnique_halfLife {a ν x₀ : ℝ} (ha : 0 < a) (hν : 0 < ν) (hx₀ : 0 < x₀) :
+    ∃! t : ℝ, 0 < t ∧ gapY a ha (x₀ * Real.exp (-(ν * t))) = gapY a ha x₀ / 2 := by
+  obtain ⟨t, ht_pos, ht_eq⟩ := exists_halfLife ha hν hx₀
+  refine ⟨t, ⟨ht_pos, ht_eq⟩, ?_⟩
+  rintro s ⟨_, hs_eq⟩
+  have hx_eq : x₀ * Real.exp (-(ν * s)) = x₀ * Real.exp (-(ν * t)) :=
+    (strictMonoOn_gapY ha).injOn
+      (mul_pos hx₀ (Real.exp_pos _))
+      (mul_pos hx₀ (Real.exp_pos _))
+      (hs_eq.trans ht_eq.symm)
+  have hexp_eq : Real.exp (-(ν * s)) = Real.exp (-(ν * t)) :=
+    mul_left_cancel₀ hx₀.ne' hx_eq
+  exact mul_left_cancel₀ hν.ne' (neg_injective (Real.exp_injective hexp_eq))
+
+/-- **Unconditional strict halving-time lengthening (IVT-backed main theorem)**:
+proves the existence of `t₁, t₂ > 0` via IVT and concludes `t₁ < t₂` strictly. -/
+theorem exists_halfLife_lt_of_wealth_lt {a₁ a₂ ν x₀ : ℝ}
+    (ha₁ : 0 < a₁) (ha : a₁ < a₂) (hν : 0 < ν)
+    (hx₀ : transition a₁ ha₁ < x₀) :
+    ∃ t₁ t₂ : ℝ, 0 < t₁ ∧ 0 < t₂ ∧
+      gapY a₁ ha₁ (x₀ * Real.exp (-(ν * t₁))) = gapY a₁ ha₁ x₀ / 2 ∧
+      gapY a₂ (ha₁.trans ha) (x₀ * Real.exp (-(ν * t₂))) = gapY a₂ (ha₁.trans ha) x₀ / 2 ∧
+      t₁ < t₂ := by
+  have hx₀_pos : 0 < x₀ := lt_trans (transition_pos ha₁) hx₀
+  obtain ⟨t₁, ht₁_pos, ht₁_eq⟩ := exists_halfLife ha₁ hν hx₀_pos
+  obtain ⟨t₂, ht₂_pos, ht₂_eq⟩ := exists_halfLife (ha₁.trans ha) hν hx₀_pos
+  exact ⟨t₁, t₂, ht₁_pos, ht₂_pos, ht₁_eq, ht₂_eq,
+    halfLife_lt_of_wealth_lt ha₁ ha hν hx₀ ht₁_eq ht₂_eq⟩
+
+/-- **Unconditional fixed-threshold comparison (IVT-backed)**:
+proves the existence of `t₁, t₂ ≥ 0` hitting `ybar` via IVT and concludes `t₂ ≤ t₁`. -/
+theorem exists_threshold_time_le_of_wealth_lt {a₁ a₂ ν x₀ ybar : ℝ}
+    (ha₁ : 0 < a₁) (ha : a₁ < a₂) (hν : 0 < ν) (hx₀ : 0 < x₀)
+    (hy_pos : 0 < ybar) (hy_le : ybar ≤ gapY a₂ (ha₁.trans ha) x₀) :
+    ∃ t₁ t₂ : ℝ, 0 ≤ t₁ ∧ 0 ≤ t₂ ∧
+      gapY a₁ ha₁ (x₀ * Real.exp (-(ν * t₁))) = ybar ∧
+      gapY a₂ (ha₁.trans ha) (x₀ * Real.exp (-(ν * t₂))) = ybar ∧
+      t₂ ≤ t₁ := by
+  have hy_le₁ : ybar ≤ gapY a₁ ha₁ x₀ := le_trans hy_le (gapY_le_of_wealth_lt ha₁ ha hx₀)
+  obtain ⟨t₁, ht₁_nn, ht₁_eq⟩ := exists_threshold_time ha₁ hν hx₀ hy_pos hy_le₁
+  obtain ⟨t₂, ht₂_nn, ht₂_eq⟩ := exists_threshold_time (ha₁.trans ha) hν hx₀ hy_pos hy_le
+  exact ⟨t₁, t₂, ht₁_nn, ht₂_nn, ht₁_eq, ht₂_eq,
+    threshold_time_le_of_wealth_lt ha₁ ha hν hx₀ ht₁_eq ht₂_eq⟩
+
 /-! ### 6. Contrast Under a Binding Borrowing Cap (`vi:thm:cap`) -/
 
 /-- Gap under a binding borrowing cap: `y = x - a·c`. -/
@@ -1101,6 +1305,59 @@ theorem rate_jump_down_at_cap_border {a c x : ℝ} (ha : 0 < a) (hc : 0 < c)
     (hx_cap : a * c < x) (hx_gt1 : 1 < x) :
     rAmple x < 1 ∧ 1 < rCap a c x :=
   ⟨rAmple_lt_one hx_gt1, rCap_gt_one ha hc hx_cap⟩
+
+/-- Strengthened ample-branch cap-border theorem: given gap continuity
+`yCap a c x = yAmple x` at `x > 1`, the cap feasibility `a * c < x` holds
+automatically and `r` jumps strictly across `1` (`rAmple x < 1 < rCap a c x`). -/
+theorem rate_jump_down_at_ample_cap_border {a c x : ℝ} (ha : 0 < a) (hc : 0 < c)
+    (hx_gt1 : 1 < x) (hborder : yCap a c x = yAmple x) :
+    yCap a c x = yAmple x ∧ a * c < x ∧
+      rAmple x < 1 ∧ 1 < rCap a c x ∧ rAmple x < rCap a c x := by
+  have hy_pos : 0 < yAmple x := yAmple_pos hx_gt1.le
+  have hx_cap : a * c < x := by
+    have : 0 < x - a * c := by rw [show x - a * c = yCap a c x from rfl, hborder]; exact hy_pos
+    linarith
+  have hr_lt : rAmple x < 1 := rAmple_lt_one hx_gt1
+  have hr_gt : 1 < rCap a c x := rCap_gt_one ha hc hx_cap
+  exact ⟨hborder, hx_cap, hr_lt, hr_gt, lt_trans hr_lt hr_gt⟩
+
+/-- Short-wealth cap-border theorem: given gap continuity
+`yCap a c x = yShort a (transition a ha) x` at `x > transition a ha`, `a * c < x`
+holds automatically and `r` jumps strictly across `1` (`rShort < 1 < rCap`). -/
+theorem rate_jump_down_at_short_cap_border {a c x : ℝ} (ha : 0 < a) (hc : 0 < c)
+    (hx_gt : transition a ha < x) (hborder : yCap a c x = yShort a (transition a ha) x) :
+    yCap a c x = yShort a (transition a ha) x ∧ a * c < x ∧
+      rShort a (transition a ha) x < 1 ∧ 1 < rCap a c x ∧
+      rShort a (transition a ha) x < rCap a c x := by
+  have hx_pos : 0 < x := lt_trans (transition_pos ha) hx_gt
+  have hy_pos : 0 < yShort a (transition a ha) x := yShort_pos ha (transition_gt_one ha) hx_pos
+  have hx_cap : a * c < x := by
+    have : 0 < x - a * c := by rw [show x - a * c = yCap a c x from rfl, hborder]; exact hy_pos
+    linarith
+  have hr_lt : rShort a (transition a ha) x < 1 := rShort_lt_one ha (transition_gt_one ha) hx_pos
+  have hr_gt : 1 < rCap a c x := rCap_gt_one ha hc hx_cap
+  exact ⟨hborder, hx_cap, hr_lt, hr_gt, lt_trans hr_lt hr_gt⟩
+
+/-- Unified global cap-border theorem covering both ample and short-wealth borders:
+whenever `yCap a c x = gapY a ha x` at `x > 1`, `a * c < x` holds automatically and
+`relRate a ha x < 1 < rCap a c x`. -/
+theorem rate_jump_down_at_global_cap_border {a c x : ℝ} (ha : 0 < a) (hc : 0 < c)
+    (hx_gt1 : 1 < x) (hborder : yCap a c x = gapY a ha x) :
+    yCap a c x = gapY a ha x ∧ a * c < x ∧
+      relRate a ha x < 1 ∧ 1 < rCap a c x ∧ relRate a ha x < rCap a c x := by
+  have hx_pos : 0 < x := lt_trans zero_lt_one hx_gt1
+  have hy_pos : 0 < gapY a ha x := gapY_pos ha hx_pos
+  have hx_cap : a * c < x := by
+    have : 0 < x - a * c := by rw [show x - a * c = yCap a c x from rfl, hborder]; exact hy_pos
+    linarith
+  have hr_lt : relRate a ha x < 1 := by
+    unfold relRate
+    split_ifs with h1 h2
+    · exact absurd hx_gt1 (not_lt.mpr h1)
+    · exact rAmple_lt_one hx_gt1
+    · exact rShort_lt_one ha (transition_gt_one ha) hx_pos
+  have hr_gt : 1 < rCap a c x := rCap_gt_one ha hc hx_cap
+  exact ⟨hborder, hx_cap, hr_lt, hr_gt, lt_trans hr_lt hr_gt⟩
 
 /-! ### 7. Concrete Nonvacuous Witnesses from the Worked Table -/
 
@@ -1218,6 +1475,183 @@ theorem witness_borrowing_cap :
     rCap_gt_one (by norm_num) (by norm_num) (by norm_num),
     rCap_gt_of_wealth_lt (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
 
+/-- Ample-wealth invariance witness wiring `witness_ample_exp2` parameters
+(`x₀ = exp 2`, `a₁ = exp 2 - 2`, `a₂ = exp 2 - 1`) directly to
+`gapY_ample_invariant` and `relRate_ample_invariant`. -/
+theorem witness_ample_exp2_invariance :
+    let x₀ := Real.exp 2
+    let a₁ := Real.exp 2 - 2
+    let a₂ := Real.exp 2 - 1
+    ∃ (ha₁ : 0 < a₁) (ha₂ : 0 < a₂),
+      gapY a₁ ha₁ x₀ = gapY a₂ ha₂ x₀ ∧
+      relRate a₁ ha₁ x₀ = relRate a₂ ha₂ x₀ := by
+  have he2_gt : (2 : ℝ) < Real.exp 2 := by
+    have := Real.add_one_lt_exp (by norm_num : (2 : ℝ) ≠ 0)
+    linarith
+  have ha₁ : 0 < Real.exp 2 - 2 := by linarith
+  have ha₂ : 0 < Real.exp 2 - 1 := by linarith
+  have hx : 1 < Real.exp 2 := Real.one_lt_exp_iff.mpr (by norm_num)
+  have h₁ : ampleThreshold (Real.exp 2) ≤ Real.exp 2 - 2 := by
+    unfold ampleThreshold; rw [Real.log_exp]; linarith
+  have h₂ : ampleThreshold (Real.exp 2) ≤ Real.exp 2 - 1 := by linarith
+  exact ⟨ha₁, ha₂,
+    gapY_ample_invariant ha₁ ha₂ hx h₁ h₂,
+    relRate_ample_invariant ha₁ ha₂ hx h₁ h₂⟩
+
+/-- Witness wiring `witness_ample_exp2`'s exact half-life `t₁ = t₂ = 3/2` and
+threshold `ybar = 3/2` directly into `threshold_time_le_of_wealth_lt`. -/
+theorem witness_ample_exp2_threshold_time :
+    let x₀ := Real.exp 2
+    let a₁ := Real.exp 2 - 2
+    let a₂ := Real.exp 2 - 1
+    ∃ (ha₁ : 0 < a₁) (ha : a₁ < a₂),
+      gapY a₁ ha₁ (x₀ * Real.exp (-(1 * (3 / 2)))) = 3 / 2 ∧
+      gapY a₂ (ha₁.trans ha) (x₀ * Real.exp (-(1 * (3 / 2)))) = 3 / 2 ∧
+      (3 / 2 : ℝ) ≤ (3 / 2 : ℝ) := by
+  have he2_gt : (2 : ℝ) < Real.exp 2 := by
+    have := Real.add_one_lt_exp (by norm_num : (2 : ℝ) ≠ 0)
+    linarith
+  have ha₁ : 0 < Real.exp 2 - 2 := by linarith
+  have ha : Real.exp 2 - 2 < Real.exp 2 - 1 := by linarith
+  have ha₂ : 0 < Real.exp 2 - 1 := ha₁.trans ha
+  have hhalf_eq : Real.exp 2 * Real.exp (-(1 * (3 / 2))) = Real.exp (1 / 2) := by
+    rw [← Real.exp_add]; congr 1; norm_num
+  have hgt1_half : 1 < Real.exp (1 / 2) := Real.one_lt_exp_iff.mpr (by norm_num)
+  have hgt1_e2 : 1 < Real.exp 2 := Real.one_lt_exp_iff.mpr (by norm_num)
+  have hamp_half : ampleThreshold (Real.exp (1 / 2)) ≤ Real.exp 2 - 2 := by
+    calc ampleThreshold (Real.exp (1 / 2))
+        ≤ ampleThreshold (Real.exp 2) :=
+          strictMonoOn_ampleThreshold.monotoneOn hgt1_half.le hgt1_e2.le
+            (Real.exp_le_exp.mpr (by norm_num))
+      _ ≤ Real.exp 2 - 2 := by unfold ampleThreshold; rw [Real.log_exp]; linarith
+  have hle1 : Real.exp (1 / 2) ≤ transition (Real.exp 2 - 2) ha₁ := by
+    by_contra h
+    have := strictMonoOn_ampleThreshold (transition_gt_one ha₁).le hgt1_half.le (lt_of_not_ge h)
+    rw [transition_spec ha₁] at this
+    linarith
+  have hle2 : Real.exp (1 / 2) ≤ transition (Real.exp 2 - 1) ha₂ :=
+    le_trans hle1 (transition_strictMono ha₁ ha).le
+  have ht₁ : gapY (Real.exp 2 - 2) ha₁ (Real.exp 2 * Real.exp (-(1 * (3 / 2)))) = 3 / 2 := by
+    rw [hhalf_eq]; unfold gapY yAmple
+    rw [ite_eq_right (not_le.mpr hgt1_half), ite_eq_left hle1, Real.log_exp]; norm_num
+  have ht₂ : gapY (Real.exp 2 - 1) ha₂ (Real.exp 2 * Real.exp (-(1 * (3 / 2)))) = 3 / 2 := by
+    rw [hhalf_eq]; unfold gapY yAmple
+    rw [ite_eq_right (not_le.mpr hgt1_half), ite_eq_left hle2, Real.log_exp]; norm_num
+  have hcmp := threshold_time_le_of_wealth_lt ha₁ ha one_pos (Real.exp_pos 2) ht₁ ht₂
+  exact ⟨ha₁, ha, ht₁, ht₂, hcmp⟩
+
+/-- Concrete witness instantiating BOTH `halfLife_lt_of_wealth_lt` and
+`threshold_time_le_of_wealth_lt` (with IVT-constructed `(t₁, t₂)` and `(s₁, s₂)`)
+at `a₁ = 1/2`, `a₂ = exp 1 - 2`, `x₀ = exp 2`, `ν = 1`, `ybar = 1`. -/
+theorem witness_strict_halflife_and_threshold_exp :
+    let a₁ : ℝ := 1 / 2
+    let a₂ : ℝ := Real.exp 1 - 2
+    let x₀ : ℝ := Real.exp 2
+    ∃ (ha₁ : 0 < a₁) (ha : a₁ < a₂),
+      (∃ t₁ t₂ : ℝ, 0 < t₁ ∧ 0 < t₂ ∧
+        gapY a₁ ha₁ (x₀ * Real.exp (-(1 * t₁))) = gapY a₁ ha₁ x₀ / 2 ∧
+        gapY a₂ (ha₁.trans ha) (x₀ * Real.exp (-(1 * t₂))) = gapY a₂ (ha₁.trans ha) x₀ / 2 ∧
+        t₁ < t₂) ∧
+      (∃ s₁ s₂ : ℝ, 0 ≤ s₁ ∧ 0 ≤ s₂ ∧
+        gapY a₁ ha₁ (x₀ * Real.exp (-(1 * s₁))) = 1 ∧
+        gapY a₂ (ha₁.trans ha) (x₀ * Real.exp (-(1 * s₂))) = 1 ∧
+        s₂ ≤ s₁) := by
+  have ha₁ : (0 : ℝ) < 1 / 2 := by norm_num
+  have he_gt : (2.7 : ℝ) < Real.exp 1 := by
+    have := Real.exp_one_gt_d9
+    linarith
+  have ha : (1 / 2 : ℝ) < Real.exp 1 - 2 := by linarith
+  have ha₂ : 0 < Real.exp 1 - 2 := ha₁.trans ha
+  have hx₂ : transition (Real.exp 1 - 2) ha₂ = Real.exp 1 := by
+    refine transition_eq_of_spec ha₂ (Real.one_lt_exp_iff.mpr one_pos) ?_
+    unfold ampleThreshold; rw [Real.log_exp]; ring
+  have hx₀_gt_x₁ : transition (1 / 2) ha₁ < Real.exp 2 := by
+    have h1 := transition_strictMono ha₁ ha
+    rw [hx₂] at h1
+    exact lt_trans h1 (Real.exp_lt_exp.mpr (by norm_num))
+  have hy_le : (1 : ℝ) ≤ gapY (Real.exp 1 - 2) ha₂ (Real.exp 2) := by
+    have h1 : gapY (Real.exp 1 - 2) ha₂ 1 = 1 := by simp [gapY]
+    exact h1.symm.trans_le <| (strictMonoOn_gapY ha₂).monotoneOn (Set.mem_Ioi.mpr zero_lt_one)
+      (Set.mem_Ioi.mpr (Real.exp_pos 2)) (Real.one_lt_exp_iff.mpr (by norm_num)).le
+  exact ⟨ha₁, ha,
+    exists_halfLife_lt_of_wealth_lt ha₁ ha one_pos hx₀_gt_x₁,
+    exists_threshold_time_le_of_wealth_lt ha₁ ha one_pos (Real.exp_pos 2) one_pos hy_le⟩
+
+/-- Witness wiring the worked-example parameters (`w = 1/4`, `γ = 3`, `χ = 1/100`)
+through `dimWealth` directly into `exists_halfLife_lt_of_wealth_lt` and
+`exists_threshold_time_le_of_wealth_lt` at `x₀ = 10`, `ν = 1`, `ybar = 1`. -/
+theorem witness_worked_threshold_wiring :
+    let h := thresholdFall (1 / 4) 3 (1 / 100)
+    let a₁ := dimWealth 1 (1 / 2) 3 1 (1 / 4)
+    let a₂ := dimWealth 1 1 3 1 (1 / 4)
+    (612 / 10000 : ℝ) < h ∧ h < (613 / 10000 : ℝ) ∧
+      ∃ (ha₁ : 0 < a₁) (ha : a₁ < a₂),
+        (∃ t₁ t₂ : ℝ, 0 < t₁ ∧ 0 < t₂ ∧
+          gapY a₁ ha₁ (10 * Real.exp (-(1 * t₁))) = gapY a₁ ha₁ 10 / 2 ∧
+          gapY a₂ (ha₁.trans ha) (10 * Real.exp (-(1 * t₂))) = gapY a₂ (ha₁.trans ha) 10 / 2 ∧
+          t₁ < t₂) ∧
+        (∃ s₁ s₂ : ℝ, 0 ≤ s₁ ∧ 0 ≤ s₂ ∧
+          gapY a₁ ha₁ (10 * Real.exp (-(1 * s₁))) = 1 ∧
+          gapY a₂ (ha₁.trans ha) (10 * Real.exp (-(1 * s₂))) = 1 ∧
+          s₂ ≤ s₁) := by
+  have hw := witness_worked_threshold
+  have ha₁_eq : dimWealth 1 (1 / 2) 3 1 (1 / 4) = 8 / 3 := by
+    unfold dimWealth; norm_num
+  have ha₂_eq : dimWealth 1 1 3 1 (1 / 4) = 16 / 3 := by
+    unfold dimWealth; norm_num
+  have ha₁ : 0 < dimWealth 1 (1 / 2) 3 1 (1 / 4) := by rw [ha₁_eq]; norm_num
+  have ha : dimWealth 1 (1 / 2) 3 1 (1 / 4) < dimWealth 1 1 3 1 (1 / 4) := by
+    rw [ha₁_eq, ha₂_eq]; norm_num
+  have ha₂ : 0 < dimWealth 1 1 3 1 (1 / 4) := ha₁.trans ha
+  have hlog2 : Real.log 2 ≤ 1 := by
+    have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
+    linarith
+  have hlog10 : Real.log 10 ≤ 5 := by
+    have := log_le_half_add_const (by norm_num : (0 : ℝ) < 10)
+    linarith
+  have hx₀_gt : transition (dimWealth 1 (1 / 2) 3 1 (1 / 4)) ha₁ < 10 := by
+    by_contra h
+    have hle : (10 : ℝ) ≤ transition (dimWealth 1 (1 / 2) 3 1 (1 / 4)) ha₁ := not_lt.mp h
+    have hmono := strictMonoOn_ampleThreshold.monotoneOn
+      (by norm_num : (1 : ℝ) ≤ 10) (transition_gt_one ha₁).le hle
+    rw [transition_spec ha₁, ha₁_eq] at hmono
+    unfold ampleThreshold at hmono
+    linarith
+  have hy_le : (1 : ℝ) ≤ gapY (dimWealth 1 1 3 1 (1 / 4)) ha₂ 10 := by
+    have h1 : gapY (dimWealth 1 1 3 1 (1 / 4)) ha₂ 1 = 1 := by simp [gapY]
+    exact h1.symm.trans_le <| (strictMonoOn_gapY ha₂).monotoneOn (Set.mem_Ioi.mpr zero_lt_one)
+      (Set.mem_Ioi.mpr (by norm_num)) (by norm_num)
+  exact ⟨hw.2.1, hw.2.2, ha₁, ha,
+    exists_halfLife_lt_of_wealth_lt ha₁ ha one_pos hx₀_gt,
+    exists_threshold_time_le_of_wealth_lt ha₁ ha one_pos (by norm_num) one_pos hy_le⟩
+
+/-- Concrete cap-border witness at `x = exp 1`, `a = exp 1 - 2`, `c = 1`, where
+`yCap = yAmple = gapY = 2`, wiring directly to `rate_jump_down_at_ample_cap_border`
+and `rate_jump_down_at_global_cap_border`. -/
+theorem witness_cap_border_concrete :
+    let a := Real.exp 1 - 2
+    let x := Real.exp 1
+    ∃ ha : 0 < a,
+      yCap a 1 x = yAmple x ∧
+      yCap a 1 x = gapY a ha x ∧
+      rAmple x < 1 ∧ 1 < rCap a 1 x ∧ relRate a ha x < rCap a 1 x := by
+  have he_gt : (2.7 : ℝ) < Real.exp 1 := by
+    have := Real.exp_one_gt_d9
+    linarith
+  have ha : 0 < Real.exp 1 - 2 := by linarith
+  have hx_gt1 : 1 < Real.exp 1 := Real.one_lt_exp_iff.mpr one_pos
+  have hborder_ample : yCap (Real.exp 1 - 2) 1 (Real.exp 1) = yAmple (Real.exp 1) := by
+    unfold yCap yAmple; rw [Real.log_exp]; ring
+  have hx_eq : transition (Real.exp 1 - 2) ha = Real.exp 1 := by
+    refine transition_eq_of_spec ha hx_gt1 ?_
+    unfold ampleThreshold; rw [Real.log_exp]; ring
+  have hborder_global : yCap (Real.exp 1 - 2) 1 (Real.exp 1) = gapY (Real.exp 1 - 2) ha (Real.exp 1) := by
+    rw [hborder_ample]; unfold gapY
+    rw [ite_eq_right (not_le.mpr hx_gt1), ite_eq_left hx_eq.symm.le]
+  have hamp := rate_jump_down_at_ample_cap_border ha one_pos hx_gt1 hborder_ample
+  have hglob := rate_jump_down_at_global_cap_border ha one_pos hx_gt1 hborder_global
+  exact ⟨ha, hborder_ample, hborder_global, hamp.2.2.1, hamp.2.2.2.1, hglob.2.2.2.2⟩
+
 end Result8
 
 /-! ### Axiom Audit -/
@@ -1239,3 +1673,21 @@ end Result8
 #print axioms Result8.witness_ample_exp2
 #print axioms Result8.witness_strict_comparison_exp
 #print axioms Result8.witness_borrowing_cap
+#print axioms Result8.continuousOn_gapY
+#print axioms Result8.hasDerivAt_gapY_lead_ode_nonneg
+#print axioms Result8.ode_lead_comparison
+#print axioms Result8.eq_gapY_of_lead_ode
+#print axioms Result8.exists_threshold_time
+#print axioms Result8.existsUnique_threshold_time
+#print axioms Result8.exists_halfLife
+#print axioms Result8.existsUnique_halfLife
+#print axioms Result8.exists_halfLife_lt_of_wealth_lt
+#print axioms Result8.exists_threshold_time_le_of_wealth_lt
+#print axioms Result8.rate_jump_down_at_ample_cap_border
+#print axioms Result8.rate_jump_down_at_short_cap_border
+#print axioms Result8.rate_jump_down_at_global_cap_border
+#print axioms Result8.witness_ample_exp2_invariance
+#print axioms Result8.witness_ample_exp2_threshold_time
+#print axioms Result8.witness_strict_halflife_and_threshold_exp
+#print axioms Result8.witness_worked_threshold_wiring
+#print axioms Result8.witness_cap_border_concrete

@@ -6,9 +6,8 @@ import Mathlib
 Formalization draft of **Result 7** (Theorem 7.2, `cr:thm:risk`; Assumption `cr:ass:risk`)
 from *The Price of Being Right* (Sebastian Sonntag, Tampere University, Edition v53.52).
 
-Status: Draft prepared on M1PRO16 (no local Lean toolchain). Awaits compilation check via
-`lean_slot.sh` on M4 (target: Lean 4.36 / Mathlib, zero `sorry`, zero `admit`, zero
-`native_decide`).
+Status: Compiled cleanly under Lean 4.36 / Mathlib via `lean_slot.sh` (exit code 0, zero
+errors, zero warnings, zero `sorry`, zero `admit`, zero `native_decide`, standard axioms only).
 
 ## Structure
 1. Mean-variance optimal demand and certainty equivalent (`mv_complete_square`,
@@ -823,49 +822,111 @@ theorem worked_example_omega20 :
   rw [worked_rms_cap (2 / 10) (by norm_num)]
   norm_num
 
-/-- Table row 1 (`ω = 10%`): cap = `0.0004`, RMS cap = `2%`, both 8% and 20% yield 2%. -/
+/-- Helper: instantiate `result7_free_entry` at `A = 1`, `g = 2`, `χ = 1%`. -/
+private lemma worked_table_equil (ω rms₀ : ℝ) (hω : 0 < ω) (hrms : 0 < rms₀) :
+    ∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 (ω ^ 2) (1 / 100 : ℝ) (rms₀ ^ 2) Rstar ∧
+        rms₀ ^ 2 / (1 + Rstar) ^ 2 =
+          min (rms₀ ^ 2) (2 * (1 / 100 : ℝ) * 2 * ω ^ 2) := by
+  have h := result7_free_entry 1 2 (ω ^ 2) (1 / 100 : ℝ) (rms₀ ^ 2)
+    (by norm_num) (by norm_num) (by positivity) (by norm_num) (by positivity)
+  simpa only [one_pow, div_one] using h
+
+/-- Table row 1 (`ω = 10%`): cap = `0.0004`, RMS cap = `2%`, both 8% and 20% yield 2%,
+with unique free-entry equilibrium from `result7_free_entry`. -/
 theorem worked_table_row1 :
     2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2 = (4 / 10000 : ℝ) ∧
     √(min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2)) = (2 / 100 : ℝ) ∧
-    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2)) = (2 / 100 : ℝ) := by
-  refine ⟨by norm_num, ?_, ?_⟩
+    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2)) = (2 / 100 : ℝ) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((1 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((8 / 100 : ℝ) ^ 2) Rstar ∧
+        (8 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (4 / 10000 : ℝ)) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((1 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) Rstar ∧
+        (20 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (4 / 10000 : ℝ)) := by
+  refine ⟨by norm_num, ?_, ?_, ?_, ?_⟩
   · rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2) = (2 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   · rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2) = (2 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
+  · have h := worked_table_equil (1 / 10) (8 / 100) (by norm_num) (by norm_num)
+    rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2) = (4 / 10000 : ℝ) by norm_num] at h
+    exact h
+  · have h := worked_table_equil (1 / 10) (20 / 100) (by norm_num) (by norm_num)
+    rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (1 / 10 : ℝ) ^ 2) = (4 / 10000 : ℝ) by norm_num] at h
+    exact h
 
-/-- Table row 2 (`ω = 20%`): cap = `0.0016`, RMS cap = `4%`, both 8% and 20% yield 4%. -/
+/-- Table row 2 (`ω = 20%`): cap = `0.0016`, RMS cap = `4%`, both 8% and 20% yield 4%,
+with unique free-entry equilibrium from `result7_free_entry`. -/
 theorem worked_table_row2 :
     2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2 = (16 / 10000 : ℝ) ∧
     √(min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2)) = (4 / 100 : ℝ) ∧
-    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2)) = (4 / 100 : ℝ) := by
-  refine ⟨by norm_num, ?_, ?_⟩
+    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2)) = (4 / 100 : ℝ) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((2 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((8 / 100 : ℝ) ^ 2) Rstar ∧
+        (8 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (16 / 10000 : ℝ)) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((2 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) Rstar ∧
+        (20 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (16 / 10000 : ℝ)) := by
+  refine ⟨by norm_num, ?_, ?_, ?_, ?_⟩
   · rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2) = (4 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   · rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2) = (4 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
+  · have h := worked_table_equil (2 / 10) (8 / 100) (by norm_num) (by norm_num)
+    rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2) = (16 / 10000 : ℝ) by norm_num] at h
+    exact h
+  · have h := worked_table_equil (2 / 10) (20 / 100) (by norm_num) (by norm_num)
+    rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (2 / 10 : ℝ) ^ 2) = (16 / 10000 : ℝ) by norm_num] at h
+    exact h
 
-/-- Table row 3 (`ω = 30%`): cap = `0.0036`, RMS cap = `6%`, both 8% and 20% yield 6%. -/
+/-- Table row 3 (`ω = 30%`): cap = `0.0036`, RMS cap = `6%`, both 8% and 20% yield 6%,
+with unique free-entry equilibrium from `result7_free_entry`. -/
 theorem worked_table_row3 :
     2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2 = (36 / 10000 : ℝ) ∧
     √(min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2)) = (6 / 100 : ℝ) ∧
-    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2)) = (6 / 100 : ℝ) := by
-  refine ⟨by norm_num, ?_, ?_⟩
+    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2)) = (6 / 100 : ℝ) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((3 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((8 / 100 : ℝ) ^ 2) Rstar ∧
+        (8 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (36 / 10000 : ℝ)) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((3 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) Rstar ∧
+        (20 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (36 / 10000 : ℝ)) := by
+  refine ⟨by norm_num, ?_, ?_, ?_, ?_⟩
   · rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2) = (6 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   · rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2) = (6 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
+  · have h := worked_table_equil (3 / 10) (8 / 100) (by norm_num) (by norm_num)
+    rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2) = (36 / 10000 : ℝ) by norm_num] at h
+    exact h
+  · have h := worked_table_equil (3 / 10) (20 / 100) (by norm_num) (by norm_num)
+    rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (3 / 10 : ℝ) ^ 2) = (36 / 10000 : ℝ) by norm_num] at h
+    exact h
 
-/-- Table row 4 (`ω = 40%`): cap = `0.0064`, RMS cap = `8%` (exact boundary for 8%). -/
+/-- Table row 4 (`ω = 40%`): cap = `0.0064`, RMS cap = `8%` (exact boundary for 8%),
+with unique free-entry equilibrium from `result7_free_entry`. -/
 theorem worked_table_row4 :
     2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2 = (64 / 10000 : ℝ) ∧
     √(min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2)) = (8 / 100 : ℝ) ∧
-    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2)) = (8 / 100 : ℝ) := by
-  refine ⟨by norm_num, ?_, ?_⟩
+    √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2)) = (8 / 100 : ℝ) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((4 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((8 / 100 : ℝ) ^ 2) Rstar ∧
+        (8 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (64 / 10000 : ℝ)) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((4 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) Rstar ∧
+        (20 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (64 / 10000 : ℝ)) := by
+  refine ⟨by norm_num, ?_, ?_, ?_, ?_⟩
   · rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2) = (8 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   · rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2) = (8 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
+  · have h := worked_table_equil (4 / 10) (8 / 100) (by norm_num) (by norm_num)
+    rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2) = (64 / 10000 : ℝ) by norm_num] at h
+    exact h
+  · have h := worked_table_equil (4 / 10) (20 / 100) (by norm_num) (by norm_num)
+    rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (4 / 10 : ℝ) ^ 2) = (64 / 10000 : ℝ) by norm_num] at h
+    exact h
 
 /-- Table row 5 (`ω = 50%`): cap = `0.0100`, RMS cap = `10%`.
 At 8% uncorrected error no corrector enters (`R* = 0`, error stays 8%);
@@ -875,8 +936,14 @@ theorem worked_table_row5 :
     √(min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (5 / 10 : ℝ) ^ 2)) = (8 / 100 : ℝ) ∧
     √(min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (5 / 10 : ℝ) ^ 2)) = (10 / 100 : ℝ) ∧
     FreeEntryEquil 1 2 ((5 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((8 / 100 : ℝ) ^ 2) 0 ∧
-    FreeEntryEquil 1 2 ((5 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) 1 := by
-  refine ⟨by norm_num, ?_, ?_, ?_, ?_⟩
+    FreeEntryEquil 1 2 ((5 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) 1 ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((5 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((8 / 100 : ℝ) ^ 2) Rstar ∧
+        (8 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (8 / 100 : ℝ) ^ 2) ∧
+    (∃! Rstar : ℝ,
+      FreeEntryEquil 1 2 ((5 / 10 : ℝ) ^ 2) (1 / 100 : ℝ) ((20 / 100 : ℝ) ^ 2) Rstar ∧
+        (20 / 100 : ℝ) ^ 2 / (1 + Rstar) ^ 2 = (1 / 100 : ℝ)) := by
+  refine ⟨by norm_num, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (5 / 10 : ℝ) ^ 2) = (8 / 100 : ℝ) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   · rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (5 / 10 : ℝ) ^ 2) = (10 / 100 : ℝ) ^ 2 by norm_num]
@@ -885,6 +952,12 @@ theorem worked_table_row5 :
     unfold expectedEntryPayoff
     norm_num
   · refine ⟨by norm_num, ?_, fun _ => ?_⟩ <;> (unfold expectedEntryPayoff; norm_num)
+  · have h := worked_table_equil (5 / 10) (8 / 100) (by norm_num) (by norm_num)
+    rw [show min ((8 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (5 / 10 : ℝ) ^ 2) = (8 / 100 : ℝ) ^ 2 by norm_num] at h
+    exact h
+  · have h := worked_table_equil (5 / 10) (20 / 100) (by norm_num) (by norm_num)
+    rw [show min ((20 / 100 : ℝ) ^ 2) (2 * (1 / 100 : ℝ) * 2 * (5 / 10 : ℝ) ^ 2) = (1 / 100 : ℝ) by norm_num] at h
+    exact h
 
 /-- Concrete nonvacuous witness of the 4-state orthogonal probability space
 matching `check_result7.py` section 4 (`A = 1`, `c₁ = c₂ = 1/2`, `B = 3/50`,
@@ -899,15 +972,83 @@ noncomputable def uniformFin4 : FinProb (Fin 4) where
 def witnessF : Fin 4 → ℝ := ![1, 1, -1, -1]
 noncomputable def witnessU1 : Fin 4 → ℝ := ![2 / 25, -(2 / 25), 2 / 25, -(2 / 25)]
 noncomputable def witnessU2 : Fin 4 → ℝ := ![2 / 25, -(2 / 25), -(2 / 25), 2 / 25]
+noncomputable def witnessU : Fin 2 → Fin 4 → ℝ := ![witnessU1, witnessU2]
+noncomputable def witnessW : Fin 2 → ℝ := ![1 / 2, 1 / 2]
 
+/-- Sign orthogonality `E[sign(f) · uᵢ] = 0` for the 4-state witness. -/
+theorem witness_h_sign :
+    ∀ i : Fin 2,
+      uniformFin4.E (fun ω => (if 0 ≤ witnessF ω then (1 : ℝ) else -1) * witnessU i ω) = 0 := by
+  intro i
+  fin_cases i <;>
+    (unfold FinProb.E uniformFin4 witnessF witnessU witnessU1 witnessU2
+     rw [Fin.sum_univ_four]
+     norm_num)
+
+/-- Common-factor orthogonality `E[f · uᵢ] = 0` for the 4-state witness. -/
+theorem witness_h_fu :
+    ∀ i : Fin 2, uniformFin4.E (fun ω => witnessF ω * witnessU i ω) = 0 := by
+  intro i
+  fin_cases i <;>
+    (unfold FinProb.E uniformFin4 witnessF witnessU witnessU1 witnessU2
+     rw [Fin.sum_univ_four]
+     norm_num)
+
+/-- Pairwise idiosyncratic orthogonality `E[uᵢ · uⱼ] = 0` (`i ≠ j`) for the 4-state witness. -/
+theorem witness_h_uu :
+    ∀ i j : Fin 2, i ≠ j → uniformFin4.E (fun ω => witnessU i ω * witnessU j ω) = 0 := by
+  intro i j hij
+  fin_cases i <;> fin_cases j
+  · exact absurd rfl hij
+  · unfold FinProb.E uniformFin4 witnessU witnessU1 witnessU2
+    rw [Fin.sum_univ_four]
+    norm_num
+  · unfold FinProb.E uniformFin4 witnessU witnessU1 witnessU2
+    rw [Fin.sum_univ_four]
+    norm_num
+  · exact absurd rfl hij
+
+/-- Variance bound `E[uᵢ²] ≤ σ̄²` (`σ̄ = 2/25`) for the 4-state witness. -/
+theorem witness_h_var :
+    ∀ i : Fin 2, uniformFin4.E (fun ω => witnessU i ω ^ 2) ≤ (2 / 25 : ℝ) ^ 2 := by
+  intro i
+  fin_cases i <;>
+    (unfold FinProb.E uniformFin4 witnessU witnessU1 witnessU2
+     rw [Fin.sum_univ_four]
+     norm_num)
+
+/-- Variance evaluation `E[D²] = 17/2500` proved via `L2_decomp` using the verified
+orthogonality hypotheses `witness_h_fu` and `witness_h_uu`. -/
 theorem witness_four_state_ED2 :
     uniformFin4.E (fun ω =>
       ((3 / 50 : ℝ) * witnessF ω + ((1 / 2 : ℝ) * witnessU1 ω + (1 / 2 : ℝ) * witnessU2 ω)) ^ 2) =
       (17 / 2500 : ℝ) := by
-  unfold FinProb.E uniformFin4 witnessF witnessU1 witnessU2
-  rw [Fin.sum_univ_four]
-  simp
+  have hrew : (fun ω =>
+      ((3 / 50 : ℝ) * witnessF ω + ((1 / 2 : ℝ) * witnessU1 ω + (1 / 2 : ℝ) * witnessU2 ω)) ^ 2) =
+      (fun ω =>
+        ((3 / 50 : ℝ) * witnessF ω + ∑ i : Fin 2, (1 * witnessW i) * witnessU i ω) ^ 2) := by
+    ext ω
+    rw [Fin.sum_univ_two]
+    simp [witnessW, witnessU]
+  rw [hrew, L2_decomp uniformFin4 (3 / 50) (fun i => 1 * witnessW i) witnessF witnessU
+    witness_h_fu witness_h_uu]
+  rw [Fin.sum_univ_two]
+  unfold FinProb.E uniformFin4 witnessF witnessW witnessU witnessU1 witnessU2
+  simp only [Fin.sum_univ_four]
   norm_num
+
+/-- Two-sided `L¹` expected error bounds for the 4-state witness, obtained by invoking
+`gap_two_sided_bound` with `witness_h_sign`, `witness_h_uu`, and `witness_h_var`. -/
+theorem witness_four_state_gap_bounds :
+    |(3 / 50 : ℝ)| * uniformFin4.E (fun ω => |witnessF ω|) / (1 + 0) ≤
+        uniformFin4.E (fun ω =>
+          |(3 / 50 : ℝ) * witnessF ω + ∑ i : Fin 2, (1 * witnessW i) * witnessU i ω| / (1 + 0)) ∧
+      uniformFin4.E (fun ω =>
+          |(3 / 50 : ℝ) * witnessF ω + ∑ i : Fin 2, (1 * witnessW i) * witnessU i ω| / (1 + 0)) ≤
+        (|(3 / 50 : ℝ)| * uniformFin4.E (fun ω => |witnessF ω|) +
+          1 * (2 / 25 : ℝ) * √(herfindahl witnessW)) / (1 + 0) :=
+  gap_two_sided_bound uniformFin4 1 0 (3 / 50) (2 / 25) witnessW witnessF witnessU
+    (by norm_num) (by norm_num) (by norm_num) witness_h_sign witness_h_uu witness_h_var
 
 /-- Nonvacuous witness of `result7_free_entry` at row 3 (`ω = 30%`, `χ = 1%`, `g = 2`)
 with `A = 1`, `E[D²] = 17/2500 > 36/10000 = 2 χ g ω²`. -/
@@ -948,5 +1089,10 @@ end Result7
 #print axioms Result7.worked_table_row3
 #print axioms Result7.worked_table_row4
 #print axioms Result7.worked_table_row5
+#print axioms Result7.witness_h_sign
+#print axioms Result7.witness_h_fu
+#print axioms Result7.witness_h_uu
+#print axioms Result7.witness_h_var
 #print axioms Result7.witness_four_state_ED2
+#print axioms Result7.witness_four_state_gap_bounds
 #print axioms Result7.witness_result7_active_entry

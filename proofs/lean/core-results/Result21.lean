@@ -37,8 +37,9 @@ and calculus core of Result 21 from *The Price of Being Right* (Chapter 12: Reme
 3. Itô's formula and optional stopping for driftless geometric Brownian motion yielding
    `T = (2 / σ²) ln (1 / b)` (`δ = 0`) and `T_δ = (1 - b^w) / δ` (`δ > 0`).
 
-**Status:** Verified with Lean 4.36 / Mathlib via `lean_slot.sh` (zero errors, zero warnings,
-zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms).
+**Status:** Verified with Lean 4.36 / Mathlib via `lean_slot.sh` (Wave 3 upgraded version:
+zero errors, zero warnings, zero `sorry`, zero `admit`, zero `native_decide`, zero custom
+axioms; all 47 `#print axioms` checks depend only on `[propext, Classical.choice, Quot.sound]`).
 -/
 
 namespace Result21
@@ -229,6 +230,18 @@ theorem theorem_2_1_power_law_safe {R δ k p e : ℝ}
     linarith
   rw [theorem_2_1_pos_iff hR hden (hasDerivAt_powerHazard he)]
   have hrhs := powerHazard_rhs_nonpos he hk hp
+  have hlhs : 0 < 1 / R + δ := by
+    have : 0 < 1 / R := one_div_pos.mpr hR
+    linarith
+  linarith
+
+/-- General corollary of Theorem 2.1: for any hazard `a(e)` rising proportionally or more
+    slowly (`e * a'(e) ≤ a(e)`), shrinking `e` strictly lowers long-run mean error. -/
+theorem theorem_2_1_safe_of_elasticity_nonpos {R δ e a' : ℝ} {a : ℝ → ℝ}
+    (hR : 0 < R) (hδ : 0 ≤ δ) (hden : 0 < 1 + R * (δ + a e))
+    (ha : HasDerivAt a a' e) (hel : e * a' - a e ≤ 0) :
+    0 < deriv (meanError R δ a) e := by
+  rw [theorem_2_1_pos_iff hR hden ha]
   have hlhs : 0 < 1 / R + δ := by
     have : 0 < 1 / R := one_div_pos.mpr hR
     linarith
@@ -597,6 +610,59 @@ theorem prop_5_1_delta_zero_unique_peak {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
   have h2 := hb'.2.2.2.2 bstar ⟨hbstar_gt.le, hbstar_lt.le⟩ (Ne.symm hne)
   linarith
 
+/-- Proposition 5.1(ii) (`s:prop:loans`), boundary case `c = 0` (`y = 1`), `δ = 0`:
+    `f0 0 b = b * ln (1 / b)` has a unique peak at `b* = exp (-1) ∈ (0, 1)`, is strictly
+    increasing on `(0, exp (-1)]`, strictly decreasing on `[exp (-1), 1]`, and uniquely
+    maximized at `exp (-1)` on `[0, 1]`. -/
+theorem prop_5_1_delta_zero_c_zero_unique_peak :
+    ∃! bstar : ℝ,
+      bstar = Real.exp (-1) ∧
+      bstar ∈ Set.Ioo (0 : ℝ) 1 ∧
+      f0' 0 bstar = 0 ∧
+      StrictMonoOn (f0 0) (Set.Ioc 0 bstar) ∧
+      StrictAntiOn (f0 0) (Set.Icc bstar 1) ∧
+      ∀ b ∈ Set.Icc (0 : ℝ) 1, b ≠ bstar → f0 0 b < f0 0 bstar := by
+  set bstar : ℝ := Real.exp (-1)
+  have hbstar_pos : 0 < bstar := Real.exp_pos (-1)
+  have hbstar_lt : bstar < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  have hbstar_zero : f0' 0 bstar = 0 := by
+    unfold f0'
+    rw [zero_div, sub_zero, one_div, Real.log_inv, Real.log_exp]
+    ring
+  have hf0_bstar_pos : 0 < f0 0 bstar := by
+    unfold f0
+    rw [sub_zero, one_div, Real.log_inv, Real.log_exp]
+    linarith
+  have hmono : StrictMonoOn (f0 0) (Set.Ioc 0 bstar) := by
+    apply strictMonoOn_of_deriv_pos (convex_Ioc 0 bstar)
+    · intro b hb
+      exact (hasDerivAt_f0 hb.1).continuousAt.continuousWithinAt
+    · intro b hb
+      have hb' : b ∈ Set.Ioo 0 bstar := by simpa [interior_Ioc] using hb
+      rw [(hasDerivAt_f0 hb'.1).deriv]
+      exact lt_of_eq_of_lt hbstar_zero.symm (f0'_strictAntiOn le_rfl hb'.1 hbstar_pos hb'.2)
+  have hanti : StrictAntiOn (f0 0) (Set.Icc bstar 1) := by
+    apply strictAntiOn_of_deriv_neg (convex_Icc bstar 1)
+    · intro b hb
+      exact (hasDerivAt_f0 (lt_of_lt_of_le hbstar_pos hb.1)).continuousAt.continuousWithinAt
+    · intro b hb
+      have hb' : b ∈ Set.Ioo bstar 1 := by simpa [interior_Icc] using hb
+      have hb_pos : 0 < b := lt_trans hbstar_pos hb'.1
+      rw [(hasDerivAt_f0 hb_pos).deriv]
+      exact lt_of_lt_of_eq (f0'_strictAntiOn le_rfl hbstar_pos hb_pos hb'.1) hbstar_zero
+  have hmax : ∀ b ∈ Set.Icc (0 : ℝ) 1, b ≠ bstar → f0 0 b < f0 0 bstar := by
+    intro b hb hne
+    rcases eq_or_lt_of_le hb.1 with rfl | hb_pos
+    · unfold f0
+      rw [sub_self, zero_mul]
+      exact hf0_bstar_pos
+    · rcases lt_or_gt_of_ne hne with hlt | hgt
+      · exact hmono ⟨hb_pos, hlt.le⟩ ⟨hbstar_pos, le_rfl⟩ hlt
+      · exact hanti ⟨le_rfl, hbstar_lt.le⟩ ⟨hgt.le, hb.2⟩ hgt
+  refine ⟨bstar, ⟨rfl, ⟨hbstar_pos, hbstar_lt⟩, hbstar_zero, hmono, hanti, hmax⟩, ?_⟩
+  intro b' hb'
+  exact hb'.1
+
 /-! ### Case `δ > 0`: `fDelta c w b = (b - c) * (1 - b^w)` -/
 
 /-- Scaled cumulative error for `δ > 0`, with `c = 1 - y` and characteristic root `w > 0`. -/
@@ -684,6 +750,23 @@ theorem fDelta'_strictAntiOn {c w : ℝ} (hc : 0 ≤ c) (hw : 0 < w) :
     rw [(hasDerivAt_fDelta' hb_pos).deriv]
     exact fDelta''_neg hc hw hb'
 
+theorem fDelta_strictConcaveOn {c w : ℝ} (hc : 0 ≤ c) (hw : 0 < w) :
+    StrictConcaveOn ℝ (Set.Ioi c) (fDelta c w) := by
+  apply strictConcaveOn_of_deriv2_neg (convex_Ioi c)
+  · intro b hb
+    exact (hasDerivAt_fDelta (lt_of_le_of_lt hc hb)).continuousAt.continuousWithinAt
+  · intro b hb
+    have hb' : c < b := by simpa [interior_Ioi] using hb
+    have hb_pos : 0 < b := lt_of_le_of_lt hc hb'
+    have hderiv_eq : deriv (fDelta c w) =ᶠ[nhds b] fDelta' c w := by
+      filter_upwards [eventually_gt_nhds hb_pos] with x hx
+      exact (hasDerivAt_fDelta hx).deriv
+    have hd2 : HasDerivAt (deriv (fDelta c w)) (fDelta'' c w b) b :=
+      (hasDerivAt_fDelta' hb_pos).congr_of_eventuallyEq hderiv_eq
+    change deriv (deriv (fDelta c w)) b < 0
+    rw [hd2.deriv]
+    exact fDelta''_neg hc hw hb'
+
 /-- Proposition 5.1(iii) (`s:prop:loans`), `δ > 0`:
     For `0 < c < 1` and `w > 0`, `fDelta c w` has a unique peak `b* ∈ (c, 1)`,
     is strictly increasing on `[c, b*]`, strictly decreasing on `[b*, 1]`,
@@ -761,6 +844,69 @@ theorem prop_5_1_delta_pos_unique_peak {c w : ℝ} (hc0 : 0 < c) (hc1 : c < 1) (
   have h1 := hmax b' ⟨hb'.1.1.le, hb'.1.2.le⟩ hne
   have h2 := hb'.2.2.2.2 bstar ⟨hbstar_gt.le, hbstar_lt.le⟩ (Ne.symm hne)
   linarith
+
+/-- Proposition 5.1(iii) (`s:prop:loans`), boundary case `c = 0` (`y = 1`), `δ > 0`:
+    `fDelta 0 w b = b * (1 - b^w)` has a unique peak at `b* = (1 / (w + 1)) ^ (1 / w) ∈ (0, 1)`,
+    is strictly increasing on `(0, b*]`, strictly decreasing on `[b*, 1]`, and uniquely
+    maximized at `b*` on `[0, 1]`. -/
+theorem prop_5_1_delta_pos_c_zero_unique_peak {w : ℝ} (hw : 0 < w) :
+    ∃! bstar : ℝ,
+      bstar = (1 / (w + 1)) ^ (1 / w) ∧
+      bstar ∈ Set.Ioo (0 : ℝ) 1 ∧
+      fDelta' 0 w bstar = 0 ∧
+      StrictMonoOn (fDelta 0 w) (Set.Ioc 0 bstar) ∧
+      StrictAntiOn (fDelta 0 w) (Set.Icc bstar 1) ∧
+      ∀ b ∈ Set.Icc (0 : ℝ) 1, b ≠ bstar → fDelta 0 w b < fDelta 0 w bstar := by
+  have hwp1_pos : 0 < w + 1 := by linarith
+  have hfrac_pos : 0 < 1 / (w + 1) := one_div_pos.mpr hwp1_pos
+  have hfrac_lt : 1 / (w + 1) < 1 := by
+    rw [div_lt_one hwp1_pos]
+    linarith
+  set bstar : ℝ := (1 / (w + 1)) ^ (1 / w)
+  have hbstar_pos : 0 < bstar := Real.rpow_pos_of_pos hfrac_pos (1 / w)
+  have hbstar_lt : bstar < 1 := Real.rpow_lt_one hfrac_pos.le hfrac_lt (one_div_pos.mpr hw)
+  have hbstar_pow : bstar ^ w = 1 / (w + 1) := by
+    rw [show bstar = (1 / (w + 1)) ^ (1 / w) from rfl,
+      ← Real.rpow_mul hfrac_pos.le, one_div_mul_cancel hw.ne', Real.rpow_one]
+  have hbstar_zero : fDelta' 0 w bstar = 0 := by
+    unfold fDelta'
+    rw [hbstar_pow]
+    field_simp [hwp1_pos.ne']
+    ring
+  have hf_bstar_pos : 0 < fDelta 0 w bstar := by
+    unfold fDelta
+    rw [sub_zero, hbstar_pow]
+    have h1 : 0 < 1 - 1 / (w + 1) := by linarith
+    exact mul_pos hbstar_pos h1
+  have hmono : StrictMonoOn (fDelta 0 w) (Set.Ioc 0 bstar) := by
+    apply strictMonoOn_of_deriv_pos (convex_Ioc 0 bstar)
+    · intro b hb
+      exact (hasDerivAt_fDelta hb.1).continuousAt.continuousWithinAt
+    · intro b hb
+      have hb' : b ∈ Set.Ioo 0 bstar := by simpa [interior_Ioc] using hb
+      rw [(hasDerivAt_fDelta hb'.1).deriv]
+      exact lt_of_eq_of_lt hbstar_zero.symm (fDelta'_strictAntiOn le_rfl hw hb'.1 hbstar_pos hb'.2)
+  have hanti : StrictAntiOn (fDelta 0 w) (Set.Icc bstar 1) := by
+    apply strictAntiOn_of_deriv_neg (convex_Icc bstar 1)
+    · intro b hb
+      exact (hasDerivAt_fDelta (lt_of_lt_of_le hbstar_pos hb.1)).continuousAt.continuousWithinAt
+    · intro b hb
+      have hb' : b ∈ Set.Ioo bstar 1 := by simpa [interior_Icc] using hb
+      have hb_pos : 0 < b := lt_trans hbstar_pos hb'.1
+      rw [(hasDerivAt_fDelta hb_pos).deriv]
+      exact lt_of_lt_of_eq (fDelta'_strictAntiOn le_rfl hw hbstar_pos hb_pos hb'.1) hbstar_zero
+  have hmax : ∀ b ∈ Set.Icc (0 : ℝ) 1, b ≠ bstar → fDelta 0 w b < fDelta 0 w bstar := by
+    intro b hb hne
+    rcases eq_or_lt_of_le hb.1 with rfl | hb_pos
+    · unfold fDelta
+      rw [sub_self, zero_mul]
+      exact hf_bstar_pos
+    · rcases lt_or_gt_of_ne hne with hlt | hgt
+      · exact hmono ⟨hb_pos, hlt.le⟩ ⟨hbstar_pos, le_rfl⟩ hlt
+      · exact hanti ⟨le_rfl, hbstar_lt.le⟩ ⟨hgt.le, hb.2⟩ hgt
+  refine ⟨bstar, ⟨rfl, ⟨hbstar_pos, hbstar_lt⟩, hbstar_zero, hmono, hanti, hmax⟩, ?_⟩
+  intro b' hb'
+  exact hb'.1
 
 /-! ## Section 4: Concrete Nonvacuous Witnesses -/
 
@@ -857,13 +1003,21 @@ theorem witness_prop_5_1_worked_example :
     linarith
 
 /-- Witness 3 (Proposition 5.1, `δ > 0`): `σ = 1, δ = 1, y = 3/4, c = 1/4`.
-    Here `charRoot 1 1 = 1` and the unique peak is `b* = 5/8`. -/
+    Here `charRoot 1 1 = 1`, `prop_5_1_delta_pos_unique_peak` certifies uniqueness of the
+    peak on `[1/4, 1]`, and the exact unique peak is `b* = 5/8`. -/
 theorem witness_prop_5_1_delta_pos :
     charRoot 1 1 = 1 ∧
+    (∃! bstar : ℝ,
+      bstar ∈ Set.Ioo (1 / 4) 1 ∧
+      fDelta' (1 / 4) 1 bstar = 0 ∧
+      StrictMonoOn (fDelta (1 / 4) 1) (Set.Icc (1 / 4) bstar) ∧
+      StrictAntiOn (fDelta (1 / 4) 1) (Set.Icc bstar 1) ∧
+      ∀ b ∈ Set.Icc (1 / 4) 1, b ≠ bstar → fDelta (1 / 4) 1 b < fDelta (1 / 4) 1 bstar) ∧
     fDelta' (1 / 4) 1 (5 / 8) = 0 ∧
     fDelta (1 / 4) 1 (1 / 2) < fDelta (1 / 4) 1 (5 / 8) ∧
     fDelta (1 / 4) 1 (3 / 4) < fDelta (1 / 4) 1 (5 / 8) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, prop_5_1_delta_pos_unique_peak (by norm_num) (by norm_num) (by norm_num),
+    ?_, ?_, ?_⟩
   · symm
     exact charRoot_unique_pos (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · unfold fDelta'
@@ -876,6 +1030,27 @@ theorem witness_prop_5_1_delta_pos :
     simp only [Real.rpow_one]
     norm_num
 
+/-- In Witness 3 (`c = 1/4, w = 1`), any peak certified by `prop_5_1_delta_pos_unique_peak`
+    equals `5/8`. -/
+theorem witness_prop_5_1_delta_pos_peak_eq {bstar : ℝ}
+    (h : bstar ∈ Set.Ioo (1 / 4) 1 ∧
+      fDelta' (1 / 4) 1 bstar = 0 ∧
+      StrictMonoOn (fDelta (1 / 4) 1) (Set.Icc (1 / 4) bstar) ∧
+      StrictAntiOn (fDelta (1 / 4) 1) (Set.Icc bstar 1) ∧
+      ∀ b ∈ Set.Icc (1 / 4) 1, b ≠ bstar → fDelta (1 / 4) 1 b < fDelta (1 / 4) 1 bstar) :
+    bstar = 5 / 8 := by
+  have h58_zero : fDelta' (1 / 4) 1 (5 / 8) = 0 := by
+    unfold fDelta'
+    simp only [Real.rpow_one, sub_self, Real.rpow_zero]
+    norm_num
+  by_contra hne
+  have hanti := fDelta'_strictAntiOn (c := 1 / 4) (w := 1) (by norm_num) (by norm_num)
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · have hlt' := hanti h.1.1 (by norm_num : (1 / 4 : ℝ) < 5 / 8) hlt
+    linarith [h.2.1, h58_zero]
+  · have hlt' := hanti (by norm_num : (1 / 4 : ℝ) < 5 / 8) h.1.1 hgt
+    linarith [h.2.1, h58_zero]
+
 /-! ## Axiom Audit -/
 
 #print axioms meanError_eq_renewal_reward
@@ -883,26 +1058,47 @@ theorem witness_prop_5_1_delta_pos :
 #print axioms theorem_2_1_pos_iff
 #print axioms theorem_2_1_neg_iff
 #print axioms theorem_2_1_zero_iff
+#print axioms hasDerivAt_singleError
 #print axioms singleError_pos_iff
 #print axioms singleError_neg_iff
+#print axioms hasDerivAt_powerHazard
 #print axioms powerHazard_elasticity
+#print axioms powerHazard_rhs_nonpos
 #print axioms theorem_2_1_power_law_safe
+#print axioms theorem_2_1_safe_of_elasticity_nonpos
 #print axioms finite_step_singleError_iff
 #print axioms learning_from_ends_tsum
 #print axioms learning_from_ends_lt_iff
+#print axioms hasDerivAt_meanError_sizeDepPause
 #print axioms theorem_2_2_iii_pos_iff
+#print axioms hasDerivAt_meanError_foreseen
 #print axioms theorem_2_2_iv_neg_iff
 #print axioms concurrent_errors_lt_iff
 #print axioms loanOfLimit_strictMonoOn
+#print axioms limitOfLoan_loanOfLimit
+#print axioms loanOfLimit_limitOfLoan
 #print axioms charRoot_pos
 #print axioms charRoot_spec
 #print axioms charRoot_unique_pos
+#print axioms f0_eq_neg_log
+#print axioms f0'_eq_neg_log
+#print axioms hasDerivAt_f0
+#print axioms hasDerivAt_f0'
+#print axioms f0''_neg
+#print axioms f0'_strictAntiOn
 #print axioms f0_strictConcaveOn
 #print axioms prop_5_1_delta_zero_unique_peak
+#print axioms prop_5_1_delta_zero_c_zero_unique_peak
+#print axioms hasDerivAt_fDelta
+#print axioms hasDerivAt_fDelta'
+#print axioms fDelta''_neg
 #print axioms fDelta'_strictAntiOn
+#print axioms fDelta_strictConcaveOn
 #print axioms prop_5_1_delta_pos_unique_peak
+#print axioms prop_5_1_delta_pos_c_zero_unique_peak
 #print axioms witness_theorem_2_1_reversal
 #print axioms witness_prop_5_1_worked_example
 #print axioms witness_prop_5_1_delta_pos
+#print axioms witness_prop_5_1_delta_pos_peak_eq
 
 end Result21

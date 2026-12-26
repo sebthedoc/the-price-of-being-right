@@ -1,5 +1,5 @@
 /-
-  Result13.lean — Formalization of Result 13:
+  Result13_upgraded.lean — Upgraded formalization of Result 13:
   "Condition for a wrong price to stand still"
   from *The Price of Being Right* (Sebastian Sonntag, Tampere University).
 
@@ -9,10 +9,23 @@
   Numerical & symbolic companion check:
     - check_result13.py -> check_result13.txt (ALL CHECKS PASSED)
 
-  STATUS: Compiled cleanly via `lean_slot.sh` (Lean 4.36 / Mathlib).
+  Upgrades over Result13.lean (mapped to STATEMENT_CHECK.md):
+    - Keeps every existing proved theorem, definition, and witness intact.
+    - Note 2: Adds `positive_stake_steady_state_iff` (drops `s.e ≤ p.e_c` from the LHS
+      when `0 < s.x`) plus `witness_positive_stake_iff_inst`.
+    - Note 3: Adds `dw_dt_rest_neg_of_lt_ec`, `dw_dt_rest_zero_iff`,
+      `w_zero_of_dw_zero_of_lt_ec`, `x_zero_of_dw_zero_of_lt_ec`,
+      `dw_dt_exact_eq_of_x_eq_Lw`, and `positive_steady_state_sufficiency_exact`.
+    - Note 4: Adds `standing_error_of_R0_gt_one_strong` (drops unused `c 0 = 0`).
+    - Note 1 (supporting ingredients only; full ODE convergence remains out of scope):
+      Adds `one_sub_Lx_ge_one_sub_Lv`, `dx_dt_pos_of_e_gt_and_dB_nonpos`,
+      `dx_dt_neg_of_e_lt_and_dB_nonneg`, `lyapunov_deriv_pos_of_e_gt`,
+      `lyapunov_deriv_neg_of_e_lt`, `lyapunov_deriv_zero_iff`, and `rest_point_eq_iff_G_eq`.
+    - Emits `#print axioms` for every existing main theorem, every new theorem/lemma,
+      and the key `Params` lemmas referenced in STATEMENT_CHECK.md.
 
-  Zero `sorry`, zero `admit`, zero `native_decide`.
-  `#print axioms` is emitted at the bottom for every main theorem.
+  Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms.
+  STATUS: Compiled cleanly via `lean_slot.sh` (Lean 4.36 / Mathlib).
 -/
 import Mathlib
 
@@ -130,6 +143,53 @@ lemma wealth_grows_above_ec (p : Params) {e w : ℝ} (he : p.e_c < e) (hw : 0 < 
   have h1 : 0 < p.L * p.y * w := mul_pos (mul_pos p.L_pos p.y_pos) hw
   have h2 : 0 < e - p.e_c := sub_pos.mpr he
   exact mul_pos h1 h2
+
+/-- Below `e_c`, positive corrector wealth shrinks strictly at rest (`de/dt = 0`). -/
+lemma dw_dt_rest_neg_of_lt_ec (p : Params) {e w : ℝ} (he : e < p.e_c) (hw : 0 < w) :
+    p.L * w * (p.y * e - p.h) - p.δ * w < 0 := by
+  rw [p.dw_dt_rest_eq e w]
+  have h1 : 0 < p.L * p.y * w := mul_pos (mul_pos p.L_pos p.y_pos) hw
+  have h2 : e - p.e_c < 0 := sub_neg.mpr he
+  exact mul_neg_of_pos_of_neg h1 h2
+
+/-- For positive corrector wealth `w > 0`, rest-state wealth drift vanishes iff `e = e_c`. -/
+lemma dw_dt_rest_zero_iff (p : Params) {e w : ℝ} (hw : 0 < w) :
+    p.L * w * (p.y * e - p.h) - p.δ * w = 0 ↔ e = p.e_c := by
+  rw [p.dw_dt_rest_eq e w]
+  have hcoef : p.L * p.y * w ≠ 0 := (mul_pos (mul_pos p.L_pos p.y_pos) hw).ne'
+  constructor
+  · intro h
+    have hsub : e - p.e_c = 0 := (mul_eq_zero.mp h).resolve_left hcoef
+    linarith
+  · intro h
+    rw [h, sub_self, mul_zero]
+
+/-- Justifies `x_zero_of_lt` (STATEMENT_CHECK Note 3): if `e < e_c` and rest-state wealth drift
+vanishes for nonnegative wealth `w ≥ 0`, then `w = 0`. -/
+lemma w_zero_of_dw_zero_of_lt_ec (p : Params) {e w : ℝ}
+    (he : e < p.e_c) (hw : 0 ≤ w)
+    (hdw : p.L * w * (p.y * e - p.h) - p.δ * w = 0) :
+    w = 0 := by
+  rcases eq_or_lt_of_le hw with hw0 | hwpos
+  · exact hw0.symm
+  · linarith [p.dw_dt_rest_neg_of_lt_ec he hwpos]
+
+/-- Justifies `x_zero_of_lt` (STATEMENT_CHECK Note 3): if `e < e_c`, `0 ≤ x ≤ L * w`, `w ≥ 0`,
+and rest-state wealth drift vanishes, then `x = 0`. -/
+lemma x_zero_of_dw_zero_of_lt_ec (p : Params) {e x w : ℝ}
+    (he : e < p.e_c) (hx : 0 ≤ x) (hw : 0 ≤ w) (hxLw : x ≤ p.L * w)
+    (hdw : p.L * w * (p.y * e - p.h) - p.δ * w = 0) :
+    x = 0 := by
+  have hw0 : w = 0 := p.w_zero_of_dw_zero_of_lt_ec he hw hdw
+  rw [hw0, mul_zero] at hxLw
+  linarith
+
+/-- Justifies `dw_zero_of_x_pos` (STATEMENT_CHECK Note 3): when correctors are fully leveraged
+(`x = L * w`), the exact wealth drift `x * (y * e - h) - δ * w` agrees identically with the
+`L * w` form. -/
+lemma dw_dt_exact_eq_of_x_eq_Lw (p : Params) {e x w : ℝ} (h : x = p.L * w) :
+    x * (p.y * e - p.h) - p.δ * w = p.L * w * (p.y * e - p.h) - p.δ * w := by
+  rw [h]
 
 /-- Equivalence between the believer steady-state equation (with `F = v * B > 0`)
 and `g(e, F) = a`. -/
@@ -347,15 +407,152 @@ theorem positive_steady_state_sufficiency {p : Params}
       dw_zero_of_x_pos := fun hx => (lt_irrefl 0 hx).elim
     }, he_mem.2⟩
 
+/-- **Result 13 — Exact-Leverage Sufficiency** (addresses STATEMENT_CHECK Note 3):
+when `∃ e ∈ (0, e_c]` with `G(e) ≥ a`, the constructed steady state additionally
+satisfies full leverage `s.x = p.L * s.w` and the exact wealth equilibrium equation
+`s.x * (p.y * s.e - p.h) - p.δ * s.w = 0`. -/
+theorem positive_steady_state_sufficiency_exact {p : Params}
+    (hex : ∃ e, 0 < e ∧ e ≤ p.e_c ∧ p.a ≤ p.G e) :
+    ∃ s : SteadyState p, s.e ≤ p.e_c ∧ s.x = p.L * s.w ∧
+      s.x * (p.y * s.e - p.h) - p.δ * s.w = 0 := by
+  rcases hex with ⟨e_hat, he_pos, he_le, hGe⟩
+  have hec_pos : 0 < p.e_c := lt_of_lt_of_le he_pos he_le
+  by_cases hGec : p.a ≤ p.G p.e_c
+  · have hF0_pos : 0 < p.e_c + p.N p.e_c := p.e_add_N_pos hec_pos
+    have hF0_lt_v : p.e_c + p.N p.e_c < p.v := p.G_lt_a_implies_e_add_N_lt_v hec_pos.le hGec
+    have hcont : ContinuousOn (fun F => p.g p.e_c F) (Icc (p.e_c + p.N p.e_c) p.v) :=
+      p.continuousOn_g_right p.e_c hF0_pos
+    have hmem : p.a ∈ Icc (p.g p.e_c p.v) (p.g p.e_c (p.e_c + p.N p.e_c)) := by
+      rw [p.g_self_eq_zero p.e_c]
+      exact ⟨p.a_pos.le, hGec⟩
+    obtain ⟨F_star, hF_mem, hF_eq_a⟩ := intermediate_value_Icc' hF0_lt_v.le hcont hmem
+    let x_star : ℝ := F_star - (p.e_c + p.N p.e_c)
+    let w_star : ℝ := x_star / p.L
+    have hx_nonneg : 0 ≤ x_star := sub_nonneg.mpr hF_mem.1
+    have hw_nonneg : 0 ≤ w_star := div_nonneg hx_nonneg p.L_pos.le
+    have hx_eq_Lw : x_star = p.L * w_star := by
+      change x_star = p.L * (x_star / p.L)
+      field_simp [p.L_pos.ne']
+    have hdw_zero : p.L * w_star * (p.y * p.e_c - p.h) - p.δ * w_star = 0 := by
+      rw [p.dw_dt_rest_eq p.e_c w_star, sub_self, mul_zero]
+    have hdw_exact : x_star * (p.y * p.e_c - p.h) - p.δ * w_star = 0 := by
+      rw [p.dw_dt_exact_eq_of_x_eq_Lw hx_eq_Lw]
+      exact hdw_zero
+    refine ⟨{
+      e := p.e_c
+      F := F_star
+      x := x_star
+      w := w_star
+      e_pos := hec_pos
+      F_eq := by change F_star = p.e_c + p.N p.e_c + (F_star - (p.e_c + p.N p.e_c)); ring
+      F_le_v := hF_mem.2
+      x_nonneg := hx_nonneg
+      w_nonneg := hw_nonneg
+      g_eq_a := hF_eq_a
+      x_le_Lw := hx_eq_Lw.le
+      x_zero_of_lt := fun hlt => (lt_irrefl p.e_c hlt).elim
+      dw_zero_of_gt := fun hgt => (lt_irrefl p.e_c hgt).elim
+      dw_zero_of_x_pos := fun _ => hdw_zero
+    }, le_rfl, hx_eq_Lw, hdw_exact⟩
+  · push Not at hGec
+    have hcont : ContinuousOn p.G (Icc e_hat p.e_c) := p.continuousOn_G he_pos
+    have hmem : p.a ∈ Icc (p.G p.e_c) (p.G e_hat) := ⟨hGec.le, hGe⟩
+    obtain ⟨e_star, he_mem, he_eq_a⟩ := intermediate_value_Icc' he_le hcont hmem
+    have he_star_pos : 0 < e_star := lt_of_lt_of_le he_pos he_mem.1
+    have hF_le_v : e_star + p.N e_star ≤ p.v :=
+      (p.G_lt_a_implies_e_add_N_lt_v he_star_pos.le he_eq_a.symm.le).le
+    refine ⟨{
+      e := e_star
+      F := e_star + p.N e_star
+      x := 0
+      w := 0
+      e_pos := he_star_pos
+      F_eq := by ring
+      F_le_v := hF_le_v
+      x_nonneg := le_rfl
+      w_nonneg := le_rfl
+      g_eq_a := he_eq_a
+      x_le_Lw := by simp
+      x_zero_of_lt := fun _ => rfl
+      dw_zero_of_gt := fun hgt => (not_lt.mpr he_mem.2 hgt).elim
+      dw_zero_of_x_pos := fun hx => (lt_irrefl 0 hx).elim
+    }, he_mem.2, by simp, by simp⟩
+
 /-- **Result 13 — Main Theorem** (`z:thm:cond`, `wl:thm:cond`):
 a positive steady state with `e ≤ e_c` exists if and only if
-`G(e) ≥ a` for some `e ∈ (0, e_c]`. -/
+`G(e) ≥ a` for some `e ∈ (0, e_c]`.
+Note (STATEMENT_CHECK Note 2): `s.e ≤ p.e_c` cannot be dropped while `SteadyState`
+permits `w = 0`; see `positive_money_steady_state_necessity` (where `s.e ≤ p.e_c`
+is derived from `0 < s.w`) and `positive_stake_steady_state_iff` (where `s.e = p.e_c`
+is derived from `0 < s.x` with no `s.e ≤ p.e_c` hypothesis on the LHS). -/
 theorem positive_steady_state_iff (p : Params) :
     (∃ s : SteadyState p, s.e ≤ p.e_c) ↔ ∃ e, 0 < e ∧ e ≤ p.e_c ∧ p.a ≤ p.G e := by
   constructor
   · rintro ⟨s, hle⟩
     exact positive_steady_state_necessity s hle
   · exact positive_steady_state_sufficiency
+
+/-- **Result 13 — Tightened Positive-Stake Equivalence** (addresses STATEMENT_CHECK Note 2):
+without assuming `s.e ≤ p.e_c` on the left-hand side, a steady state with strictly positive
+corrector stake (`0 < s.x`) exists if and only if `0 < p.e_c` and `p.a < p.G p.e_c`. -/
+theorem positive_stake_steady_state_iff (p : Params) :
+    (∃ s : SteadyState p, 0 < s.x) ↔ 0 < p.e_c ∧ p.a < p.G p.e_c := by
+  constructor
+  · rintro ⟨s, hx⟩
+    have he_eq : s.e = p.e_c := steady_state_e_eq_ec_of_x_pos s hx
+    have hec_pos : 0 < p.e_c := he_eq ▸ s.e_pos
+    have hF1 : 0 < s.e + p.N s.e := p.e_add_N_pos s.e_pos
+    have hlt : s.e + p.N s.e < s.F := by linarith [s.F_eq]
+    have hgpos : 0 < p.g s.e s.F := by rw [s.g_eq_a]; exact p.a_pos
+    have hstrict : p.g s.e s.F < p.g s.e (s.e + p.N s.e) :=
+      p.g_strict_anti_of_pos s.e_pos.le hF1 hlt s.F_le_v hgpos
+    refine ⟨hec_pos, ?_⟩
+    unfold Params.G
+    rw [← he_eq]
+    linarith [s.g_eq_a]
+  · rintro ⟨hec_pos, hGec⟩
+    have hF0_pos : 0 < p.e_c + p.N p.e_c := p.e_add_N_pos hec_pos
+    have hF0_lt_v : p.e_c + p.N p.e_c < p.v := p.G_lt_a_implies_e_add_N_lt_v hec_pos.le hGec.le
+    have hcont : ContinuousOn (fun F => p.g p.e_c F) (Icc (p.e_c + p.N p.e_c) p.v) :=
+      p.continuousOn_g_right p.e_c hF0_pos
+    have hmem : p.a ∈ Icc (p.g p.e_c p.v) (p.g p.e_c (p.e_c + p.N p.e_c)) := by
+      rw [p.g_self_eq_zero p.e_c]
+      exact ⟨p.a_pos.le, hGec.le⟩
+    obtain ⟨F_star, hF_mem, hF_eq_a⟩ := intermediate_value_Icc' hF0_lt_v.le hcont hmem
+    have hF_gt : p.e_c + p.N p.e_c < F_star := by
+      rcases eq_or_lt_of_le hF_mem.1 with heq | hlt
+      · exfalso
+        have hga : p.G p.e_c = p.a := by
+          unfold Params.G
+          rw [heq]
+          exact hF_eq_a
+        linarith
+      · exact hlt
+    let x_star : ℝ := F_star - (p.e_c + p.N p.e_c)
+    let w_star : ℝ := x_star / p.L
+    have hx_pos : 0 < x_star := sub_pos.mpr hF_gt
+    have hw_nonneg : 0 ≤ w_star := div_nonneg hx_pos.le p.L_pos.le
+    have hx_eq_Lw : x_star = p.L * w_star := by
+      change x_star = p.L * (x_star / p.L)
+      field_simp [p.L_pos.ne']
+    have hdw_zero : p.L * w_star * (p.y * p.e_c - p.h) - p.δ * w_star = 0 := by
+      rw [p.dw_dt_rest_eq p.e_c w_star, sub_self, mul_zero]
+    refine ⟨{
+      e := p.e_c
+      F := F_star
+      x := x_star
+      w := w_star
+      e_pos := hec_pos
+      F_eq := by change F_star = p.e_c + p.N p.e_c + (F_star - (p.e_c + p.N p.e_c)); ring
+      F_le_v := hF_mem.2
+      x_nonneg := hx_pos.le
+      w_nonneg := hw_nonneg
+      g_eq_a := hF_eq_a
+      x_le_Lw := hx_eq_Lw.le
+      x_zero_of_lt := fun hlt => (lt_irrefl p.e_c hlt).elim
+      dw_zero_of_gt := fun hgt => (lt_irrefl p.e_c hgt).elim
+      dw_zero_of_x_pos := fun _ => hdw_zero
+    }, hx_pos⟩
 
 /-- **Corollary (`z:thm:small`)**:
 if `G(0) > a` (i.e. `R₀ > 1` near the right price, with `N(0) = 0`) and `e_c > 0`,
@@ -364,6 +561,41 @@ theorem standing_error_of_R0_gt_one (p : Params)
     (hec_pos : 0 < p.e_c) (hN0 : p.N 0 = 0) (_hc0 : p.c 0 = 0) (hb0 : p.a < p.b 0) :
     ∃ s : SteadyState p, s.e ≤ p.e_c := by
   -- Use continuity of e ↦ b(e) * (1 - (e + N(e)) / v) at 0, which is ≤ G(e) for e > 0.
+  let G0 : ℝ → ℝ := fun e => p.b e * (1 - (e + p.N e) / p.v)
+  have hG0_cont : Continuous G0 := by
+    exact p.b_cont.mul (continuous_const.sub ((continuous_id.add p.N_cont).div_const p.v))
+  have hG0_at0 : G0 0 = p.b 0 := by
+    simp [G0, hN0]
+  have hev : ∀ᶠ e in 𝓝 0, p.a < G0 e :=
+    hG0_cont.continuousAt.eventually (by rw [hG0_at0]; exact lt_mem_nhds hb0)
+  rw [Metric.eventually_nhds_iff] at hev
+  rcases hev with ⟨r, hr_pos, hr⟩
+  let e_hat : ℝ := min (r / 2) p.e_c
+  have he_hat_pos : 0 < e_hat := lt_min (by linarith) hec_pos
+  have he_hat_le_ec : e_hat ≤ p.e_c := min_le_right _ _
+  have hdist : dist e_hat 0 < r := by
+    rw [Real.dist_eq, sub_zero, abs_of_pos he_hat_pos]
+    exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hG0_gt : p.a < G0 e_hat := hr hdist
+  have hG0_le_G : G0 e_hat ≤ p.G e_hat := by
+    unfold G0 Params.G Params.g
+    have hF_pos : 0 < e_hat + p.N e_hat := p.e_add_N_pos he_hat_pos
+    have hfac2_pos : 0 < 1 - (e_hat + p.N e_hat) / p.v := by
+      have hb_pos : 0 < p.b e_hat := lt_of_lt_of_le (lt_trans p.a_pos hb0) (p.b_mono he_hat_pos.le)
+      by_contra h
+      push Not at h
+      have : G0 e_hat ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hb_pos.le h
+      linarith [p.a_pos]
+    have hdiv_nonneg : 0 ≤ p.c e_hat / (e_hat + p.N e_hat) :=
+      div_nonneg (p.c_nonneg e_hat he_hat_pos.le) hF_pos.le
+    exact mul_le_mul_of_nonneg_right (by linarith) hfac2_pos.le
+  exact positive_steady_state_sufficiency ⟨e_hat, he_hat_pos, he_hat_le_ec, (lt_of_lt_of_le hG0_gt hG0_le_G).le⟩
+
+/-- **Corollary (`z:thm:small`, sharpened)** (addresses STATEMENT_CHECK Note 4):
+drops the unused hypothesis `_hc0 : p.c 0 = 0` from `standing_error_of_R0_gt_one`. -/
+theorem standing_error_of_R0_gt_one_strong (p : Params)
+    (hec_pos : 0 < p.e_c) (hN0 : p.N 0 = 0) (hb0 : p.a < p.b 0) :
+    ∃ s : SteadyState p, s.e ≤ p.e_c := by
   let G0 : ℝ → ℝ := fun e => p.b e * (1 - (e + p.N e) / p.v)
   have hG0_cont : Continuous G0 := by
     exact p.b_cont.mul (continuous_const.sub ((continuous_id.add p.N_cont).div_const p.v))
@@ -412,6 +644,50 @@ theorem one_sub_Lx_pos {L v x : ℝ} (hL : 0 < L) (hLv : L * v < 1) (hx : x ≤ 
     0 < 1 - L * x := by
   nlinarith
 
+/-- Uniform lower bound on the gearing denominator `1 - L * x` when `L > 0` and `x ≤ v`. -/
+theorem one_sub_Lx_ge_one_sub_Lv {L v x : ℝ} (hL : 0 < L) (hx : x ≤ v) :
+    1 - L * v ≤ 1 - L * x := by
+  nlinarith
+
+/-- Sign corollary of `fixed_unit_dx_identity`: above `e₀ = h / y`, whenever believers
+are not growing (`dB_dt ≤ 0`) and `0 < x ≤ v` with `L * v < 1`, corrector holdings
+increase strictly (`0 < dx_dt`). -/
+theorem dx_dt_pos_of_e_gt_and_dB_nonpos {L y h v x e dB_dt dx_dt : ℝ}
+    (hL : 0 < L) (hy : 0 < y) (hv : 0 < v) (hLv : L * v < 1)
+    (hx_pos : 0 < x) (hx_le : x ≤ v)
+    (he_gt : h / y < e) (hdB : dB_dt ≤ 0)
+    (hode : dx_dt = L * x * (y * e - h - (v * dB_dt - dx_dt))) :
+    0 < dx_dt := by
+  have hid := fixed_unit_dx_identity hy.ne' hode
+  have hden : 0 < 1 - L * x := one_sub_Lx_pos hL hLv hx_le
+  have hterm1 : 0 < L * y * (e - h / y) := mul_pos (mul_pos hL hy) (sub_pos.mpr he_gt)
+  have hterm2 : L * v * dB_dt ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (mul_pos hL hv).le hdB
+  have hrhs : 0 < x * (L * y * (e - h / y) - L * v * dB_dt) :=
+    mul_pos hx_pos (by linarith)
+  have hprod : 0 < (1 - L * x) * dx_dt := by linarith [hid, hrhs]
+  exact pos_of_mul_pos_right hprod hden.le
+
+/-- Dual sign corollary of `fixed_unit_dx_identity`: below `e₀ = h / y`, whenever believers
+are not shrinking (`0 ≤ dB_dt`) and `0 < x ≤ v` with `L * v < 1`, corrector holdings
+decrease strictly (`dx_dt < 0`). -/
+theorem dx_dt_neg_of_e_lt_and_dB_nonneg {L y h v x e dB_dt dx_dt : ℝ}
+    (hL : 0 < L) (hy : 0 < y) (hv : 0 < v) (hLv : L * v < 1)
+    (hx_pos : 0 < x) (hx_le : x ≤ v)
+    (he_lt : e < h / y) (hdB : 0 ≤ dB_dt)
+    (hode : dx_dt = L * x * (y * e - h - (v * dB_dt - dx_dt))) :
+    dx_dt < 0 := by
+  have hid := fixed_unit_dx_identity hy.ne' hode
+  have hden : 0 < 1 - L * x := one_sub_Lx_pos hL hLv hx_le
+  have hterm1 : L * y * (e - h / y) < 0 := mul_neg_of_pos_of_neg (mul_pos hL hy) (sub_neg.mpr he_lt)
+  have hterm2 : 0 ≤ L * v * dB_dt := mul_nonneg (mul_pos hL hv).le hdB
+  have hrhs : x * (L * y * (e - h / y) - L * v * dB_dt) < 0 :=
+    mul_neg_of_pos_of_neg hx_pos (by linarith)
+  have hprod : (1 - L * x) * dx_dt < 0 := by linarith [hid, hrhs]
+  by_contra h
+  push Not at h
+  have : 0 ≤ (1 - L * x) * dx_dt := mul_nonneg hden.le h
+  linarith
+
 /-- Lyapunov-like drift identity (`z:thm:amount`):
 when `e > e_0`, `x = L * w`, `δ = 0`, and `w > 0`, the quantity
 `u(t) = log(w(t)) + L * e(t)` has exact derivative `L * y * (e(t) - h / y)`. -/
@@ -433,6 +709,44 @@ theorem lyapunov_deriv_eq {w e : ℝ → ℝ} {t dw de L y h : ℝ}
   rw [← hval]
   exact hsum
 
+/-- Positivity corollary of `lyapunov_deriv_eq`: whenever `e(t) > e₀ = h / y`,
+the Lyapunov function `u(t) = log(w(t)) + L * e(t)` has strictly positive derivative. -/
+theorem lyapunov_deriv_pos_of_e_gt {w e : ℝ → ℝ} {t dw de L y h : ℝ}
+    (hL : 0 < L) (hy : 0 < y)
+    (hw_pos : 0 < w t)
+    (hw : HasDerivAt w dw t)
+    (he : HasDerivAt e de t)
+    (he_gt : h / y < e t)
+    (hode : dw = L * w t * (y * e t - h - de)) :
+    ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun s => Real.log (w s) + L * e s) d t := by
+  refine ⟨L * y * (e t - h / y), mul_pos (mul_pos hL hy) (sub_pos.mpr he_gt), ?_⟩
+  exact lyapunov_deriv_eq hy.ne' hw_pos hw he hode
+
+/-- Negativity corollary of `lyapunov_deriv_eq`: whenever `e(t) < e₀ = h / y`,
+the Lyapunov function `u(t) = log(w(t)) + L * e(t)` has strictly negative derivative. -/
+theorem lyapunov_deriv_neg_of_e_lt {w e : ℝ → ℝ} {t dw de L y h : ℝ}
+    (hL : 0 < L) (hy : 0 < y)
+    (hw_pos : 0 < w t)
+    (hw : HasDerivAt w dw t)
+    (he : HasDerivAt e de t)
+    (he_lt : e t < h / y)
+    (hode : dw = L * w t * (y * e t - h - de)) :
+    ∃ d : ℝ, d < 0 ∧ HasDerivAt (fun s => Real.log (w s) + L * e s) d t := by
+  refine ⟨L * y * (e t - h / y), mul_neg_of_pos_of_neg (mul_pos hL hy) (sub_neg.mpr he_lt), ?_⟩
+  exact lyapunov_deriv_eq hy.ne' hw_pos hw he hode
+
+/-- The Lyapunov drift `L * y * (e - h / y)` vanishes if and only if `e = h / y`
+(for `L > 0`, `y > 0`). -/
+theorem lyapunov_deriv_zero_iff {L y h e : ℝ} (hL : 0 < L) (hy : 0 < y) :
+    L * y * (e - h / y) = 0 ↔ e = h / y := by
+  have hcoef : L * y ≠ 0 := (mul_pos hL hy).ne'
+  constructor
+  · intro hz
+    have hsub : e - h / y = 0 := (mul_eq_zero.mp hz).resolve_left hcoef
+    linarith
+  · intro heq
+    rw [heq, sub_self, mul_zero]
+
 /-- On `F ≥ e_0` with `e = e_0` (`c = 0`, `N = 0`), the believer rest point `1 - a / b(e_0)`
 exceeds `e_0 / v` if and only if `G(e_0) = b(e_0) * (1 - e_0 / v) > a`. -/
 theorem rest_point_gt_iff_G_gt {a v e₀ b₀ : ℝ} (hv : 0 < v) (hb : 0 < b₀) :
@@ -447,6 +761,22 @@ theorem rest_point_gt_iff_G_gt {a v e₀ b₀ : ℝ} (hv : 0 < v) (hb : 0 < b₀
   · intro h
     have : 0 < b₀ * ((1 - a / b₀) - e₀ / v) := by linarith
     have : 0 < (1 - a / b₀) - e₀ / v := pos_of_mul_pos_right this hb.le
+    linarith
+
+/-- Exact equality companion to `rest_point_gt_iff_G_gt`:
+the believer rest point `1 - a / b(e₀)` equals `e₀ / v` iff `b(e₀) * (1 - e₀ / v) = a`. -/
+theorem rest_point_eq_iff_G_eq {a v e₀ b₀ : ℝ} (hb : 0 < b₀) :
+    e₀ / v = 1 - a / b₀ ↔ b₀ * (1 - e₀ / v) = a := by
+  have h1 : b₀ * ((1 - a / b₀) - e₀ / v) = b₀ * (1 - e₀ / v) - a := by
+    field_simp [hb.ne']
+    ring
+  constructor
+  · intro h
+    have hz : b₀ * ((1 - a / b₀) - e₀ / v) = 0 := by rw [h, sub_self, mul_zero]
+    linarith
+  · intro h
+    have hz : b₀ * ((1 - a / b₀) - e₀ / v) = 0 := by linarith
+    have hsub : (1 - a / b₀) - e₀ / v = 0 := (mul_eq_zero.mp hz).resolve_left hb.ne'
     linarith
 
 /-! ## 4. Nonvacuous concrete witnesses (Section 2 & Section 3 benchmark) -/
@@ -511,6 +841,13 @@ noncomputable def witnessSteadyState : SteadyState benchmarkStanding where
 theorem witness_standing_error_necessity_inst :
     ∃ e, 0 < e ∧ e ≤ benchmarkStanding.e_c ∧ benchmarkStanding.a ≤ benchmarkStanding.G e :=
   positive_money_steady_state_necessity witnessSteadyState (by norm_num [witnessSteadyState])
+
+/-- Witness 5: instantiates the tightened `positive_stake_steady_state_iff`
+on `benchmarkStanding` (no `s.e ≤ p.e_c` hypothesis on the LHS). -/
+theorem witness_positive_stake_iff_inst :
+    0 < benchmarkStanding.e_c ∧ benchmarkStanding.a < benchmarkStanding.G benchmarkStanding.e_c := by
+  rw [← positive_stake_steady_state_iff]
+  exact ⟨witnessSteadyState, by norm_num [witnessSteadyState]⟩
 
 /-- Exact benchmark parameters with collapse (`e_c = 9/100 < e₁ ≈ 0.1798`). -/
 noncomputable def benchmarkCollapse : Params where
@@ -611,18 +948,48 @@ theorem witness_reinforcement :
 
 end Result13
 
+-- Key Params helper lemmas
+#print axioms Result13.Params.G_lt_a_implies_e_add_N_lt_v
+#print axioms Result13.Params.dw_dt_rest_eq
+#print axioms Result13.Params.wealth_grows_above_ec
+#print axioms Result13.Params.dw_dt_rest_neg_of_lt_ec
+#print axioms Result13.Params.dw_dt_rest_zero_iff
+#print axioms Result13.Params.w_zero_of_dw_zero_of_lt_ec
+#print axioms Result13.Params.x_zero_of_dw_zero_of_lt_ec
+#print axioms Result13.Params.dw_dt_exact_eq_of_x_eq_Lw
+#print axioms Result13.Params.believer_rest_iff_g_eq
+#print axioms Result13.Params.g_strict_anti_of_pos
+#print axioms Result13.Params.continuousOn_g_right
+#print axioms Result13.Params.continuousOn_G
+
+-- Main theorems and corollaries
 #print axioms Result13.steady_state_e_le_ec
 #print axioms Result13.steady_state_e_eq_ec_of_x_pos
 #print axioms Result13.positive_steady_state_necessity
 #print axioms Result13.positive_money_steady_state_necessity
 #print axioms Result13.positive_steady_state_sufficiency
+#print axioms Result13.positive_steady_state_sufficiency_exact
 #print axioms Result13.positive_steady_state_iff
+#print axioms Result13.positive_stake_steady_state_iff
 #print axioms Result13.standing_error_of_R0_gt_one
+#print axioms Result13.standing_error_of_R0_gt_one_strong
+
+-- Section 3 (z:thm:amount) algebraic, positivity, Lyapunov, and rest-point lemmas
 #print axioms Result13.fixed_unit_dx_identity
 #print axioms Result13.one_sub_Lx_pos
+#print axioms Result13.one_sub_Lx_ge_one_sub_Lv
+#print axioms Result13.dx_dt_pos_of_e_gt_and_dB_nonpos
+#print axioms Result13.dx_dt_neg_of_e_lt_and_dB_nonneg
 #print axioms Result13.lyapunov_deriv_eq
+#print axioms Result13.lyapunov_deriv_pos_of_e_gt
+#print axioms Result13.lyapunov_deriv_neg_of_e_lt
+#print axioms Result13.lyapunov_deriv_zero_iff
 #print axioms Result13.rest_point_gt_iff_G_gt
+#print axioms Result13.rest_point_eq_iff_G_eq
+
+-- Concrete witnesses
 #print axioms Result13.witness_standing_error_exists
 #print axioms Result13.witness_standing_error_necessity_inst
+#print axioms Result13.witness_positive_stake_iff_inst
 #print axioms Result13.witness_collapse_no_steady_state
 #print axioms Result13.witness_reinforcement

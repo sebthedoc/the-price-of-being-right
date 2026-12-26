@@ -637,25 +637,66 @@ lemma theta_le_theta_one_of_le {q r rbar : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
       _ ≤ √rbar * (1 + √rbar) / √(1 - rbar) := div_le_div_of_nonneg_left hnum_pos hs1_pos hs1
   exact lt_of_lt_of_le hstep1 hstep2
 
-/-- **Duopoly ceiling**: `π₂(Δ) < (scale * √Δ / 2) * C₂`, where `C₂ = θ(1, r̄₂)`. -/
+/-- For any `q ∈ (0, 1)`, the duopoly equilibrium root `r₂*(q)` lies strictly below any
+limit root `r̄₂ ∈ (1/3, 1)` solving `g 2 r̄₂ = 1`, because both lie on the strictly increasing
+branch of `g 2` before its unique peak. -/
+lemma duopoly_root_lt_limit_root {q r₂ rbar : ℝ} (_hq0 : 0 < q) (hq1 : q < 1)
+    (hr₂ : r₂ ∈ Ioo (1 / 3 : ℝ) 1) (hrbar : rbar ∈ Ioo (1 / 3 : ℝ) 1)
+    (hg₂ : g 2 r₂ = q) (hgbar : g 2 rbar = 1) :
+    r₂ < rbar := by
+  obtain ⟨rmax, ⟨hrm_lo, hrm_hi⟩, hQ_pos, hQ_neg⟩ := exists_peak_Q 2 (by decide)
+  have hmono := g_strictMono_before_peak 2 (by decide) hQ_pos
+  have hanti := g_gt_one_after_peak 2 (by decide) hrm_lo hrm_hi hQ_neg
+  have hlo_eq : (1 / (((2 : ℕ) : ℝ) + 1)) = (1 / 3 : ℝ) := by norm_num
+  rw [hlo_eq] at hrm_lo hmono
+  have hg_one : g 2 1 = 1 := g_at_one 2 (by decide)
+  have hrbar_lt : rbar < rmax := by
+    by_contra h
+    push Not at h
+    have hgt : 1 < g 2 rbar := by
+      rw [← hg_one]
+      exact hanti ⟨h, hrbar.2.le⟩ ⟨hrm_hi.le, le_rfl⟩ hrbar.2
+    linarith
+  have hr₂_lt : r₂ < rmax := by
+    by_contra h
+    push Not at h
+    have hgt : 1 < g 2 r₂ := by
+      rw [← hg_one]
+      exact hanti ⟨h, hr₂.2.le⟩ ⟨hrm_hi.le, le_rfl⟩ hr₂.2
+    linarith
+  by_contra h
+  push Not at h
+  have hle : g 2 rbar ≤ g 2 r₂ :=
+    hmono.monotoneOn ⟨hrbar.1.le, hrbar_lt.le⟩ ⟨hr₂.1.le, hr₂_lt.le⟩ h
+  linarith
+
+/-- **Duopoly ceiling**: `π₂(Δ) < (scale * √Δ / 2) * C₂`, where `C₂ = θ(1, r̄₂)`.
+Derives `r₂*(q) < r̄₂` directly from `g 2 r₂ = q < 1 = g 2 r̄₂` on the increasing branch. -/
 theorem duopoly_profit_ceiling {scale Δ q r₂ rbar : ℝ}
     (hs : 0 < scale) (hΔ : 0 < Δ) (hq0 : 0 < q) (hq1 : q < 1)
-    (hr₂0 : 0 < r₂) (hrbar1 : rbar < 1) (hle : r₂ ≤ rbar) :
+    (hr₂ : r₂ ∈ Ioo (1 / 3 : ℝ) 1) (hrbar : rbar ∈ Ioo (1 / 3 : ℝ) 1)
+    (hg₂ : g 2 r₂ = q) (hgbar : g 2 rbar = 1) :
     perInsiderProfit scale Δ q r₂ 2 < (scale * √Δ / 2) * theta 1 rbar := by
-  have ht : theta q r₂ < theta 1 rbar := theta_le_theta_one_of_le hq0 hq1 hr₂0 hrbar1 hle
+  have hle : r₂ ≤ rbar := (duopoly_root_lt_limit_root hq0 hq1 hr₂ hrbar hg₂ hgbar).le
+  have hr₂0 : 0 < r₂ := by linarith [hr₂.1]
+  have ht : theta q r₂ < theta 1 rbar := theta_le_theta_one_of_le hq0 hq1 hr₂0 hrbar.2 hle
   unfold perInsiderProfit aggProfit
   have hpos : 0 < scale * √Δ := mul_pos hs (Real.sqrt_pos.mpr hΔ)
   calc scale * √Δ * theta q r₂ / (2 : ℝ)
       = (scale * √Δ / 2) * theta q r₂ := by ring
     _ < (scale * √Δ / 2) * theta 1 rbar := mul_lt_mul_of_pos_left ht (by positivity)
 
-/-- **Duopoly MSE ceiling**: `f₂(q) < (1 - q) / (1 - r̄₂)`. -/
-theorem duopoly_mse_ceiling {q r₂ rbar : ℝ} (_hq0 : 0 < q) (hq1 : q < 1)
-    (hr₂0 : 0 < r₂) (hrbar1 : rbar < 1) (hle : r₂ ≤ rbar) :
+/-- **Duopoly MSE ceiling**: `f₂(q) < (1 - q) / (1 - r̄₂)`.
+Derives `r₂*(q) < r̄₂` directly from `g 2 r₂ = q < 1 = g 2 r̄₂` on the increasing branch. -/
+theorem duopoly_mse_ceiling {q r₂ rbar : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
+    (hr₂ : r₂ ∈ Ioo (1 / 3 : ℝ) 1) (hrbar : rbar ∈ Ioo (1 / 3 : ℝ) 1)
+    (hg₂ : g 2 r₂ = q) (hgbar : g 2 rbar = 1) :
     mseShare q r₂ < (1 - q) / (1 - rbar) := by
+  have hle : r₂ ≤ rbar := (duopoly_root_lt_limit_root hq0 hq1 hr₂ hrbar hg₂ hgbar).le
+  have hr₂0 : 0 < r₂ := by linarith [hr₂.1]
   unfold mseShare
   have hnum : 0 < 1 - q := by linarith
-  have hden1 : 0 < 1 - rbar := by linarith
+  have hden1 : 0 < 1 - rbar := by linarith [hrbar.2]
   have hden_lt : 1 - rbar < 1 - q * r₂ := by nlinarith
   exact div_lt_div_of_pos_left hnum hden1 hden_lt
 
@@ -728,24 +769,191 @@ theorem duopoly_mse_const_bound {rbar : ℝ} (h : rbar < 5304 / 10000) :
       < 1 / (1 - 5304 / 10000) := div_lt_div_of_pos_left one_pos (by norm_num) (by linarith)
     _ < 213 / 100 := by norm_num
 
-/-- Exact rational evaluations for the second table: `1/3 + (11/9) * (1/N)`. -/
+/-- **Duopoly linear MSE ceiling**: chains `duopoly_mse_ceiling`, `duopoly_mse_const_bound`,
+`exists_duopoly_limit_root`, and `1 - exp(-νΔ) ≤ νΔ` (`Real.add_one_le_exp`) to prove
+`f₂(exp(-νΔ)) ≤ 2.130 * ν * Δ` directly. -/
+theorem duopoly_mse_linear_bound {ν Δ r₂ : ℝ} (hν : 0 < ν) (hΔ : 0 < Δ)
+    (hr₂ : r₂ ∈ Ioo (1 / 3 : ℝ) 1) (hg₂ : g 2 r₂ = Real.exp (-(ν * Δ))) :
+    mseShare (Real.exp (-(ν * Δ))) r₂ ≤ (213 / 100 : ℝ) * ν * Δ := by
+  set q := Real.exp (-(ν * Δ))
+  have hq0 : 0 < q := Real.exp_pos _
+  have hq1 : q < 1 := Real.exp_lt_one_iff.mpr (by nlinarith)
+  have h1q_le : 1 - q ≤ ν * Δ := by
+    have hexp := Real.add_one_le_exp (-(ν * Δ))
+    linarith
+  obtain ⟨rbar, hrbar_br, hgbar⟩ := exists_duopoly_limit_root
+  have hrbar_mem : rbar ∈ Ioo (1 / 3 : ℝ) 1 := ⟨by linarith [hrbar_br.1], by linarith [hrbar_br.2]⟩
+  have hceil : mseShare q r₂ < (1 - q) / (1 - rbar) :=
+    duopoly_mse_ceiling hq0 hq1 hr₂ hrbar_mem hg₂ hgbar
+  have hconst : 1 / (1 - rbar) < 213 / 100 := duopoly_mse_const_bound hrbar_br.2
+  have h1q_pos : 0 < 1 - q := by linarith
+  have hbound : (1 - q) / (1 - rbar) < (213 / 100 : ℝ) * ν * Δ := by
+    calc (1 - q) / (1 - rbar)
+        = (1 - q) * (1 / (1 - rbar)) := by ring
+      _ < (1 - q) * (213 / 100) := mul_lt_mul_of_pos_left hconst h1q_pos
+      _ ≤ (ν * Δ) * (213 / 100) := mul_le_mul_of_nonneg_right h1q_le (by norm_num)
+      _ = (213 / 100 : ℝ) * ν * Δ := by ring
+  exact (lt_trans hceil hbound).le
+
+/-- Exact algebraic remainder for `mseShare` at the second-order single-insider expansion
+`q = 1 - D + D^2/2`, `r = 1 - 2D + 10D^2`. Since the denominator is `O(D)`, the `D^3`
+numerator yields an `O(D^2)` remainder. -/
+lemma mseShare_second_order_remainder {D : ℝ}
+    (hden : 1 - (1 - D + D ^ 2 / 2) * (1 - 2 * D + 10 * D ^ 2) ≠ 0) :
+    mseShare (1 - D + D ^ 2 / 2) (1 - 2 * D + 10 * D ^ 2) -
+        ((1 / 3 : ℝ) + (11 / 9 : ℝ) * D) =
+      D ^ 3 * (209 / 18 - (106 / 9) * D + (55 / 9) * D ^ 2) /
+        (1 - (1 - D + D ^ 2 / 2) * (1 - 2 * D + 10 * D ^ 2)) := by
+  unfold mseShare
+  rw [div_sub' hden]
+  congr 1
+  ring
+
+/-- Exact rational evaluations for the second table: `1/3 + (11/9) * (1/N)`, wired to
+`first_order_mse_coeff` and `mseShare` (via the leading-order limit and second-order
+remainder formula). -/
 theorem table2_exact_values :
-    (1 / 3 : ℝ) + (11 / 9) * (1 / 16) = 59 / 144 ∧
-    (1 / 3 : ℝ) + (11 / 9) * (1 / 64) = 203 / 576 ∧
-    (1 / 3 : ℝ) + (11 / 9) * (1 / 256) = 779 / 2304 ∧
-    (1 / 3 : ℝ) + (11 / 9) * (1 / 1024) = 3083 / 9216 ∧
-    (1 / 3 : ℝ) + (11 / 9) * 0 = 1 / 3 := by
+    (1 / 3 : ℝ) + ((1 / 3 : ℝ) * (25 / 6 - 1 / 2)) * (1 / 16) = 59 / 144 ∧
+    (1 / 3 : ℝ) + ((1 / 3 : ℝ) * (25 / 6 - 1 / 2)) * (1 / 64) = 203 / 576 ∧
+    (1 / 3 : ℝ) + ((1 / 3 : ℝ) * (25 / 6 - 1 / 2)) * (1 / 256) = 779 / 2304 ∧
+    (1 / 3 : ℝ) + ((1 / 3 : ℝ) * (25 / 6 - 1 / 2)) * (1 / 1024) = 3083 / 9216 ∧
+    mseShare (1 - (1 / 256 : ℝ) + (1 / 256 : ℝ) ^ 2 / 2)
+      (1 - 2 * (1 / 256 : ℝ) + 10 * (1 / 256 : ℝ) ^ 2) > 1 / 3 ∧
+    (1 / 3 : ℝ) + ((1 / 3 : ℝ) * (25 / 6 - 1 / 2)) * 0 = 1 / 3 := by
+  rw [first_order_mse_coeff]
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_, by norm_num⟩
+  unfold mseShare
   norm_num
 
-/-- Concrete entry-reversal witness from the Chapter 4 worked table (`K = 100,000` EUR):
-at `N = 16`, two insiders earn positive net profit (`174,000 > 100,000 > 78,000`);
-at `N = 256`, only one insider enters (`703,000 > 100,000 > 56,000`);
-typical RMS error rises from 34% to 58%. -/
+/-- Concrete entry-reversal witness for the Chapter 4 worked calibration
+(`scale = 1,000,000` EUR, `K = 100,000` EUR, `N = 256`, `Δ = 1/256`, `q = exp(-1/256)`),
+directly instantiating `exists_unique_root_g_one`, `exists_unique_root_g`, `pi_strict_anti`,
+`duopoly_profit_ceiling`, `exists_duopoly_limit_root`, `theta_one_eq_rational`, and
+`visible_entry_unique_entrant`. -/
 theorem worked_example_entry_reversal :
-    ((174000 : ℝ) > 100000 ∧ (78000 : ℝ) < 100000) ∧
-    ((703000 : ℝ) > 100000 ∧ (56000 : ℝ) < 100000) ∧
-    ((34 : ℝ) / 100 < (58 : ℝ) / 100) := by
-  norm_num
+    let scale : ℝ := 1000000
+    let Δ : ℝ := 1 / 256
+    let q : ℝ := Real.exp (-(1 / 256 : ℝ))
+    let K : ℝ := 100000
+    ∃ r₁ r₂ r₃ : ℝ,
+      r₁ ∈ Ioo (1 / 2 : ℝ) 1 ∧ g 1 r₁ = q ∧
+      r₂ ∈ Ioo (1 / 3 : ℝ) 1 ∧ g 2 r₂ = q ∧
+      r₃ ∈ Ioo (1 / 4 : ℝ) 1 ∧ g 3 r₃ = q ∧
+      perInsiderProfit scale Δ q r₃ 3 < perInsiderProfit scale Δ q r₂ 2 ∧
+      perInsiderProfit scale Δ q r₂ 2 < perInsiderProfit scale Δ q r₁ 1 ∧
+      0 < perInsiderProfit scale Δ q r₁ 1 - K ∧
+      perInsiderProfit scale Δ q r₂ 2 - K < 0 := by
+  intro scale Δ q K
+  have hq0 : 0 < q := Real.exp_pos _
+  have hq1 : q < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  have hq_ge : (255 / 256 : ℝ) ≤ q := by
+    have h := Real.add_one_le_exp (-(1 / 256 : ℝ))
+    dsimp [q]
+    linarith
+  obtain ⟨r₁, ⟨hr₁, hg₁⟩, _⟩ := exists_unique_root_g_one hq0 hq1
+  obtain ⟨r₂, ⟨hr₂', hg₂⟩, _⟩ := exists_unique_root_g 2 (by decide) hq0 hq1
+  obtain ⟨r₃, ⟨hr₃', hg₃⟩, _⟩ := exists_unique_root_g 3 (by decide) hq0 hq1
+  have hr₂ : r₂ ∈ Ioo (1 / 3 : ℝ) 1 := by
+    have hlo : (1 / (((2 : ℕ) : ℝ) + 1)) = (1 / 3 : ℝ) := by norm_num
+    rwa [hlo] at hr₂'
+  have hr₃ : r₃ ∈ Ioo (1 / 4 : ℝ) 1 := by
+    have hlo : (1 / (((3 : ℕ) : ℝ) + 1)) = (1 / 4 : ℝ) := by norm_num
+    rwa [hlo] at hr₃'
+  have hs : 0 < scale := by dsimp [scale]; norm_num
+  have hΔ : 0 < Δ := by dsimp [Δ]; norm_num
+  have hsqrtΔ : √Δ = 1 / 16 := by
+    dsimp [Δ]
+    rw [show (1 / 256 : ℝ) = (1 / 16 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hpi32 : perInsiderProfit scale Δ q r₃ 3 < perInsiderProfit scale Δ q r₂ 2 :=
+    pi_strict_anti 2 (by decide) hs hΔ hq0 hq1 hr₂' (by norm_num; exact hr₃) hr₁ hg₂ hg₃ hg₁
+  have hpi21 : perInsiderProfit scale Δ q r₂ 2 < perInsiderProfit scale Δ q r₁ 1 :=
+    pi_strict_anti 1 le_rfl hs hΔ hq0 hq1
+      (by norm_num; exact hr₁) (by norm_num; exact hr₂) hr₁ hg₁ hg₂ hg₁
+  -- Upper bound on duopoly profit via `duopoly_profit_ceiling` and `exists_duopoly_limit_root`
+  have hpi2_lt : perInsiderProfit scale Δ q r₂ 2 < K := by
+    obtain ⟨rbar, hrbar_br, hgbar⟩ := exists_duopoly_limit_root
+    have hrbar_mem : rbar ∈ Ioo (1 / 3 : ℝ) 1 :=
+      ⟨by linarith [hrbar_br.1], by linarith [hrbar_br.2]⟩
+    have hceil := duopoly_profit_ceiling hs hΔ hq0 hq1 hr₂ hrbar_mem hg₂ hgbar
+    have htheta_lt : theta 1 rbar < 2 := by
+      have hrbar0 : 0 < rbar := by linarith [hrbar_br.1]
+      rw [theta_one_eq_rational hrbar0 hrbar_mem.2]
+      have hsr_lt : √rbar < 73 / 100 := by
+        have hsq : √rbar ^ 2 = rbar := Real.sq_sqrt hrbar0.le
+        have hpos : 0 ≤ √rbar := Real.sqrt_nonneg rbar
+        nlinarith [hrbar_br.2, hsq, hpos]
+      have hs1_gt : 68 / 100 < √(1 - rbar) := by
+        have hsq : √(1 - rbar) ^ 2 = 1 - rbar := Real.sq_sqrt (by linarith [hrbar_br.2])
+        have hpos : 0 ≤ √(1 - rbar) := Real.sqrt_nonneg (1 - rbar)
+        nlinarith [hrbar_br.2, hsq, hpos]
+      have hnum_lt : √rbar * (1 + √rbar) < (73 / 100) * (1 + 73 / 100) := by
+        have hpos : 0 ≤ √rbar := Real.sqrt_nonneg rbar
+        nlinarith
+      calc √rbar * (1 + √rbar) / √(1 - rbar)
+          < ((73 / 100 : ℝ) * (1 + 73 / 100)) / √(1 - rbar) :=
+            div_lt_div_of_pos_right hnum_lt (by linarith)
+        _ < ((73 / 100 : ℝ) * (1 + 73 / 100)) / (68 / 100) :=
+            div_lt_div_of_pos_left (by norm_num) (by norm_num) hs1_gt
+        _ < 2 := by norm_num
+    have hbound : (scale * √Δ / 2) * theta 1 rbar < K := by
+      rw [hsqrtΔ]
+      dsimp [scale, K]
+      nlinarith
+    exact lt_trans hceil hbound
+  -- Lower bound on monopoly profit via `g 1 (99/100) < q = g 1 r₁` and `thetaSq_strictMonoOn_below_r1`
+  have hpi1_gt : K < perInsiderProfit scale Δ q r₁ 1 := by
+    have hg_99 : g 1 (99 / 100 : ℝ) < q := by
+      rw [g_one_eq]
+      have hpos : (0 : ℝ) < 99 / 100 := by norm_num
+      have hden_pos : 0 < (99 / 100 : ℝ) * √(99 / 100 : ℝ) :=
+        mul_pos hpos (Real.sqrt_pos.mpr hpos)
+      have hsq : √(99 / 100 : ℝ) ^ 2 = 99 / 100 := Real.sq_sqrt hpos.le
+      have hsr_gt : (994 / 1000 : ℝ) < √(99 / 100 : ℝ) := by
+        have h0 : 0 ≤ √(99 / 100 : ℝ) := Real.sqrt_nonneg _
+        nlinarith
+      have hlt_frac : (2 * (99 / 100 : ℝ) - 1) / ((99 / 100 : ℝ) * √(99 / 100 : ℝ)) < 255 / 256 := by
+        rw [div_lt_iff₀ hden_pos]
+        nlinarith
+      linarith
+    have h99_lt_r1 : (99 / 100 : ℝ) < r₁ := by
+      have hmem99 : (99 / 100 : ℝ) ∈ Ioo (1 / (((1 : ℕ) : ℝ) + 1)) 1 := by norm_num
+      have hmemr1 : r₁ ∈ Ioo (1 / (((1 : ℕ) : ℝ) + 1)) 1 := by norm_num; exact hr₁
+      exact (g_lt_q_iff_lt_root 1 le_rfl hq0 hq1 hmem99 hmemr1 hg₁).mp hg_99
+    have htsq_lt : thetaSq q (99 / 100 : ℝ) < thetaSq q r₁ :=
+      thetaSq_strictMonoOn_below_r1 hq0 hq1 (by norm_num) h99_lt_r1 le_rfl hr₁ hg₁
+    have hden99 : 0 < 1 - q * √(99 / 100 : ℝ) :=
+      one_sub_q_sqrt_pos hq0.le hq1 (by norm_num) (by norm_num)
+    have hdenr1 : 0 < 1 - q * √r₁ :=
+      one_sub_q_sqrt_pos hq0.le hq1 (by linarith [hr₁.1]) hr₁.2.le
+    rw [thetaSq_eq_theta_sq hq0.le (by norm_num) (by norm_num) hden99,
+        thetaSq_eq_theta_sq hq0.le (by linarith [hr₁.1]) hr₁.2.le hdenr1] at htsq_lt
+    have ht_lt : theta q (99 / 100 : ℝ) < theta q r₁ := by
+      have h0a : 0 ≤ theta q (99 / 100 : ℝ) := by
+        unfold theta; exact div_nonneg (mul_nonneg hq0.le (Real.sqrt_nonneg _)) hden99.le
+      have h0b : 0 ≤ theta q r₁ := by
+        unfold theta; exact div_nonneg (mul_nonneg hq0.le (Real.sqrt_nonneg _)) hdenr1.le
+      nlinarith
+    have ht99_gt : (2 : ℝ) < theta q (99 / 100 : ℝ) := by
+      unfold theta
+      have hsr_gt : (99 / 100 : ℝ) < √(99 / 100 : ℝ) := by
+        have hsq : √(99 / 100 : ℝ) ^ 2 = 99 / 100 := Real.sq_sqrt (by norm_num)
+        have h0 : 0 ≤ √(99 / 100 : ℝ) := Real.sqrt_nonneg _
+        nlinarith
+      have hprod_gt : (9 / 100 : ℝ) < √((99 / 100 : ℝ) * (1 - 99 / 100)) := by
+        have hsq : √((99 / 100 : ℝ) * (1 - 99 / 100)) ^ 2 = (99 / 100) * (1 - 99 / 100) :=
+          Real.sq_sqrt (by norm_num)
+        have h0 : 0 ≤ √((99 / 100 : ℝ) * (1 - 99 / 100)) := Real.sqrt_nonneg _
+        nlinarith
+      have hden_lt : 1 - q * √(99 / 100 : ℝ) < 2 / 100 := by nlinarith
+      rw [lt_div_iff₀ hden99]
+      nlinarith
+    have htheta_r1_gt : (2 : ℝ) < theta q r₁ := lt_trans ht99_gt ht_lt
+    unfold perInsiderProfit aggProfit
+    rw [hsqrtΔ]
+    dsimp [scale, K]
+    nlinarith
+  have ⟨hpos_net, hneg_net⟩ := visible_entry_unique_entrant hpi2_lt hpi1_gt
+  exact ⟨r₁, r₂, r₃, hr₁, hg₁, hr₂, hg₂, hr₃, hg₃, hpi32, hpi21, hpos_net, hneg_net⟩
 
 end Result12
 
@@ -760,11 +968,14 @@ end
 #print axioms Result12.root_strict_anti
 #print axioms Result12.aggProfit_strict_anti
 #print axioms Result12.pi_strict_anti
+#print axioms Result12.duopoly_root_lt_limit_root
 #print axioms Result12.duopoly_profit_ceiling
 #print axioms Result12.duopoly_mse_ceiling
+#print axioms Result12.duopoly_mse_linear_bound
 #print axioms Result12.visible_entry_unique_entrant
 #print axioms Result12.first_order_mse_coeff
 #print axioms Result12.exists_duopoly_limit_root
 #print axioms Result12.duopoly_mse_const_bound
+#print axioms Result12.mseShare_second_order_remainder
 #print axioms Result12.table2_exact_values
 #print axioms Result12.worked_example_entry_reversal

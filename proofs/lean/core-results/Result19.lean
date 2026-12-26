@@ -7,7 +7,7 @@ Draft Lean 4.36 / Mathlib formalization of the deterministic, algebraic, variati
 and information-theoretic core of Result 19 from *The Price of Being Right*
 (Chapter 3, `lw:lem:delta`, `lw:thm:wait`, `ww:thm:kind`, `ww:cor:kind`).
 
-**Status:** Draft prepared on M5 (Lean is not installed locally here).
+**Status:** Upgraded draft prepared on M5 (Lean is not installed locally here).
 Awaits compilation and verification via M4 `lean_slot.sh`.
 
 ## What is proved here
@@ -22,15 +22,18 @@ Awaits compilation and verification via M4 `lean_slot.sh`.
    threshold standardization.
 4. Multi-asset joint-hypothesis barrier (`ww:thm:kind`) for an arbitrary symmetric
    positive-definite precision form `PrecisionForm N`: exact Pythagorean completion
-   of the square, global optimality & uniqueness of `e*`, orthogonality FOC
-   `1ᵀ K⁻¹ (δ - e* 1) = 0`, vanishing evidence `J = 0` when all `δ_i = δ₀` (giving
-   power `≤ α`), and strictly positive evidence when `δ` is nonconstant.
-5. Equicorrelated Corollary `ww:cor:kind`(b): exact Sherman-Morrison precision form
-   (positive definiteness proved via Cauchy-Schwarz), closed-form `e* = δ₀ * m / N`,
-   exact `J = δ₀^2 * m * (N - m) / (N * s^2 * (1 - c))`, exact wait formula
+   of the square, global optimality & standalone uniqueness (`optimalShift_unique`) of `e*`,
+   orthogonality FOC `1ᵀ K⁻¹ (δ - e* 1) = 0`, vanishing evidence `J = 0` when all `δ_i = δ₀`
+   (giving power `≤ α`), and strictly positive evidence when `δ` is nonconstant.
+5. Equicorrelated Corollary `ww:cor:kind`(b): explicit covariance matrix `equicorrCov`
+   and Sherman-Morrison inverse matrix `equicorrInv` with `K * K⁻¹ = I`, `K⁻¹ * K = I`,
+   and bilinear-form bridge `equicorrB_eq_dot_inv`; positive definiteness proved via
+   Cauchy-Schwarz; closed-form `e* = δ₀ * m / N`, exact
+   `J = δ₀^2 * m * (N - m) / (N * s^2 * (1 - c))`, exact wait formula
    `(z * s / δ₀)^2 * (1 - c) * (1 / m + 1 / (N - m))`, `m ↔ N - m` symmetry, and
    `m = N` impossibility.
-6. Concrete nonvacuous numerical witnesses matching `check_result19.py`.
+6. Concrete nonvacuous numerical witnesses matching `check_result19.py`, including
+   both `J` (`witness_equicorr_20`) and `z^2 / J` wait-time checks (`witness_equicorr_20_waits`).
 
 ## External stochastic inputs (not formalized in this file)
 - Existence/uniqueness of the coupled SDEs (`lw:eq:y`, `lw:eq:p`),
@@ -335,6 +338,24 @@ theorem minProfileEvidence_le {N : ℕ} (hN : 0 < N) (P : PrecisionForm N)
   have hsq : 0 ≤ (e - optimalShift P δ) ^ 2 := sq_nonneg _
   nlinarith
 
+/-- Uniqueness of the least-favorable return shift `e*`: any shift attaining
+evidence at most `J` equals `optimalShift P δ`. -/
+theorem optimalShift_unique {N : ℕ} (hN : 0 < N) (P : PrecisionForm N)
+    (δ : Fin N → ℝ) (e : ℝ)
+    (hmin : profileEvidence P δ e ≤ minProfileEvidence P δ) :
+    e = optimalShift P δ := by
+  have hpyth := profileEvidence_pythagoras hN P δ e
+  have hden : 0 < P.B (onesVec N) (onesVec N) := P.pos_def (onesVec N) (onesVec_ne_zero hN)
+  have hprod_le : (e - optimalShift P δ) ^ 2 * P.B (onesVec N) (onesVec N) ≤ 0 := by
+    linarith
+  have hprod_nn : 0 ≤ (e - optimalShift P δ) ^ 2 * P.B (onesVec N) (onesVec N) :=
+    mul_nonneg (sq_nonneg _) (le_of_lt hden)
+  have hprod_eq : (e - optimalShift P δ) ^ 2 * P.B (onesVec N) (onesVec N) = 0 :=
+    le_antisymm hprod_le hprod_nn
+  have hsq : (e - optimalShift P δ) ^ 2 = 0 :=
+    (mul_eq_zero.mp hprod_eq).resolve_right (ne_of_gt hden)
+  linarith [sq_eq_zero_iff.mp hsq]
+
 /-- Profiled evidence `J` is always nonnegative. -/
 theorem minProfileEvidence_nonneg {N : ℕ} (P : PrecisionForm N) (δ : Fin N → ℝ) :
     0 ≤ minProfileEvidence P δ :=
@@ -393,6 +414,17 @@ theorem nonconstant_delta_pos_evidence {N : ℕ} (P : PrecisionForm N)
 
 /-! ## Section 5: Equicorrelated Corollary (`ww:cor:kind`(b)) -/
 
+/-- Equicorrelated covariance matrix `K = s^2 * ((1 - c) I + c 1 1ᵀ)`. -/
+def equicorrCov (N : ℕ) (s c : ℝ) : Matrix (Fin N) (Fin N) ℝ :=
+  Matrix.of (fun i j => s ^ 2 * ((if i = j then 1 - c else 0) + c))
+
+/-- Explicit Sherman-Morrison inverse matrix
+`K⁻¹ = (1 / (s^2 * (1 - c))) * (I - (c / (1 + (N - 1) * c)) 1 1ᵀ)`. -/
+def equicorrInv (N : ℕ) (s c : ℝ) : Matrix (Fin N) (Fin N) ℝ :=
+  Matrix.of (fun i j =>
+    (1 / (s ^ 2 * (1 - c))) *
+      ((if i = j then (1 : ℝ) else 0) - c / (1 + ((N : ℝ) - 1) * c)))
+
 /-- Exact Sherman-Morrison bilinear form for `K = s^2 * ((1 - c) I + c 1 1ᵀ)`:
 `K⁻¹ = (1 / (s^2 * (1 - c))) * (I - (c / (1 + (N - 1) * c)) 1 1ᵀ)`. -/
 def equicorrB (N : ℕ) (s c : ℝ) (u v : Fin N → ℝ) : ℝ :=
@@ -400,6 +432,100 @@ def equicorrB (N : ℕ) (s c : ℝ) (u v : Fin N → ℝ) : ℝ :=
     (Finset.sum Finset.univ (fun i => u i * v i) -
       (c / (1 + ((N : ℝ) - 1) * c)) *
         (Finset.sum Finset.univ u) * (Finset.sum Finset.univ v))
+
+/-- `equicorrB` is the bilinear form induced by the explicit matrix `equicorrInv`. -/
+theorem equicorrB_eq_dot_inv {N : ℕ} (s c : ℝ) (u v : Fin N → ℝ) :
+    equicorrB N s c u v =
+      Finset.sum Finset.univ (fun i =>
+        Finset.sum Finset.univ (fun j => u i * equicorrInv N s c i j * v j)) := by
+  unfold equicorrB equicorrInv
+  simp only [Matrix.of_apply]
+  have hexp : ∀ i j : Fin N,
+      u i * (1 / (s ^ 2 * (1 - c)) *
+          ((if i = j then (1 : ℝ) else 0) - c / (1 + ((N : ℝ) - 1) * c))) * v j =
+        (1 / (s ^ 2 * (1 - c))) *
+          ((if i = j then u i * v j else 0) -
+           (c / (1 + ((N : ℝ) - 1) * c)) * u i * v j) := by
+    intro i j
+    split_ifs <;> ring
+  simp_rw [hexp]
+  simp_rw [← Finset.mul_sum, Finset.sum_sub_distrib]
+  have h1 : Finset.sum Finset.univ (fun i : Fin N =>
+      Finset.sum Finset.univ (fun j : Fin N => if i = j then u i * v j else 0)) =
+      Finset.sum Finset.univ (fun i : Fin N => u i * v i) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp [Finset.sum_ite_eq]
+  have h2 : Finset.sum Finset.univ (fun i : Fin N =>
+      Finset.sum Finset.univ (fun j : Fin N =>
+        c / (1 + ((N : ℝ) - 1) * c) * u i * v j)) =
+      c / (1 + ((N : ℝ) - 1) * c) *
+        Finset.sum Finset.univ u * Finset.sum Finset.univ v := by
+    rw [mul_assoc, Finset.sum_mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [h1, h2]
+
+/-- Explicit Sherman-Morrison right-inverse identity `K * K⁻¹ = I`. -/
+theorem equicorrCov_mul_inv {N : ℕ} {s c : ℝ}
+    (hs : 0 < s) (hc : c < 1) (hpd : 0 < 1 + ((N : ℝ) - 1) * c) :
+    equicorrCov N s c * equicorrInv N s c = 1 := by
+  have hs0 : s ≠ 0 := ne_of_gt hs
+  have h1mc0 : 1 - c ≠ 0 := by linarith
+  have hpd0 : 1 + ((N : ℝ) - 1) * c ≠ 0 := ne_of_gt hpd
+  set b : ℝ := c / (1 + ((N : ℝ) - 1) * c) with hb
+  ext i k
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  have hexpand : ∀ j : Fin N,
+      equicorrCov N s c i j * equicorrInv N s c j k =
+        (1 / (1 - c)) *
+          ((if i = j then (1 - c) * (if j = k then (1 : ℝ) else 0) else 0) -
+           (if i = j then (1 - c) * b else 0) +
+           (if j = k then c else 0) -
+           c * b) := by
+    intro j
+    simp only [equicorrCov, equicorrInv, Matrix.of_apply, ← hb]
+    split_ifs <;> field_simp [hs0, h1mc0] <;> ring
+  simp_rw [hexpand]
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  have h1 : Finset.sum Finset.univ
+      (fun j : Fin N => if i = j then (1 - c) * (if j = k then (1 : ℝ) else 0) else 0) =
+      (1 - c) * (if i = k then (1 : ℝ) else 0) := by
+    simp [Finset.sum_ite_eq]
+  have h2 : Finset.sum Finset.univ (fun j : Fin N => if i = j then (1 - c) * b else 0) =
+      (1 - c) * b := by
+    simp [Finset.sum_ite_eq]
+  have h3 : Finset.sum Finset.univ (fun j : Fin N => if j = k then c else 0) = c := by
+    simp [Finset.sum_ite_eq']
+  have h4 : Finset.sum Finset.univ (fun _ : Fin N => c * b) = (N : ℝ) * (c * b) := by
+    simp [Finset.sum_const, nsmul_eq_mul]
+  have hcancel : (1 - c) * b + (N : ℝ) * (c * b) = c := by
+    have : (1 - c) * b + (N : ℝ) * (c * b) =
+        c * (1 + ((N : ℝ) - 1) * c) / (1 + ((N : ℝ) - 1) * c) := by
+      rw [hb]; simp only [div_eq_mul_inv]; ring
+    rw [this, mul_div_cancel_right₀ _ hpd0]
+  rw [h1, h2, h3, h4]
+  split_ifs
+  · rw [show (1 - c) * (1 : ℝ) - (1 - c) * b + c - (N : ℝ) * (c * b) = 1 - c by linarith]
+    field_simp [h1mc0]
+  · rw [show (1 - c) * (0 : ℝ) - (1 - c) * b + c - (N : ℝ) * (c * b) = 0 by linarith]
+    simp
+
+/-- Explicit Sherman-Morrison left-inverse identity `K⁻¹ * K = I`. -/
+theorem equicorrInv_mul_cov {N : ℕ} {s c : ℝ}
+    (hs : 0 < s) (hc : c < 1) (hpd : 0 < 1 + ((N : ℝ) - 1) * c) :
+    equicorrInv N s c * equicorrCov N s c = 1 := by
+  have h := congr_arg Matrix.transpose (equicorrCov_mul_inv hs hc hpd)
+  rw [Matrix.transpose_mul, Matrix.transpose_one] at h
+  have hK : (equicorrCov N s c).transpose = equicorrCov N s c := by
+    ext i j
+    simp [equicorrCov, Matrix.transpose_apply, eq_comm]
+  have hM : (equicorrInv N s c).transpose = equicorrInv N s c := by
+    ext i j
+    simp [equicorrInv, Matrix.transpose_apply, eq_comm]
+  rw [hK, hM] at h
+  exact h
 
 /-- Positive definiteness of `equicorrB` for `s > 0`, `c < 1`, `1 + (N - 1) * c > 0`,
 proved directly using Cauchy-Schwarz (`sq_sum_le_card_mul_sum_sq`). -/
@@ -670,6 +796,26 @@ theorem witness_equicorr_20 :
     norm_num
   · exact equicorr_all_overpriced_zero (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
+/-- Concrete wait-time (`z^2 / J`) checks for the `N = 20, c = 0.8, s = 10%, δ₀ = 2%, z = 1.645`
+corollary example: `m = 1` and `m = 19` give `108241 / 7600 ≈ 14.24 yr`, and `m = 10` gives
+`108241 / 40000 = 2.706025 yr`. -/
+theorem witness_equicorr_20_waits :
+    let P := equicorrPrecision 20 (1 / 10) (4 / 5) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (1645 / 1000 : ℝ) ^ 2 / minProfileEvidence P (partialDelta 20 1 (1 / 50)) = 108241 / 7600 ∧
+    (1645 / 1000 : ℝ) ^ 2 / minProfileEvidence P (partialDelta 20 10 (1 / 50)) = 108241 / 40000 ∧
+    (1645 / 1000 : ℝ) ^ 2 / minProfileEvidence P (partialDelta 20 19 (1 / 50)) = 108241 / 7600 := by
+  dsimp only
+  refine ⟨?_, ?_, ?_⟩
+  · rw [equicorr_least_wait (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+    norm_num [leastWait]
+  · rw [equicorr_least_wait (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+    norm_num [leastWait]
+  · rw [equicorr_least_wait (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+    norm_num [leastWait]
+
 end Result19
 
 #print axioms Result19.gordon_equilibrium
@@ -691,10 +837,14 @@ end Result19
 #print axioms Result19.foc_orthogonal_to_ones
 #print axioms Result19.profileEvidence_pythagoras
 #print axioms Result19.minProfileEvidence_le
+#print axioms Result19.optimalShift_unique
 #print axioms Result19.minProfileEvidence_nonneg
 #print axioms Result19.common_delta_zero_evidence
 #print axioms Result19.common_delta_power_eq_alpha
 #print axioms Result19.nonconstant_delta_pos_evidence
+#print axioms Result19.equicorrB_eq_dot_inv
+#print axioms Result19.equicorrCov_mul_inv
+#print axioms Result19.equicorrInv_mul_cov
 #print axioms Result19.equicorr_optimal_shift
 #print axioms Result19.equicorr_min_evidence
 #print axioms Result19.equicorr_least_wait
@@ -702,3 +852,4 @@ end Result19
 #print axioms Result19.equicorr_symmetry
 #print axioms Result19.witness_headline_single
 #print axioms Result19.witness_equicorr_20
+#print axioms Result19.witness_equicorr_20_waits

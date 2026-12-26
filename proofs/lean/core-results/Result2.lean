@@ -27,10 +27,18 @@ recovery of Result 1, and concrete numerical witness for Result 2 from
   every `s > a`.
 
 Note: Continuous-time filtering (Wiener formula in Lemma 4.2, innovation
-process in Lemma 4.3) and complex-analytic fixed-point / Liouville steps
-(Lemmas 4.4–4.5, Schwarz reflection in Theorem 4.6) are documented separately
-in `PROOF_MAP.md`. This file is completely self-contained with zero `sorry`,
-zero `admit`, and zero `native_decide`.
+process and stationary variance balance in Lemma 4.3) and complex-analytic
+fixed-point / Liouville steps (Lemmas 4.4–4.5, Schwarz reflection and global
+outer-function uniqueness in Theorem 4.6) are external inputs documented
+separately in `PROOF_MAP.md` and `STATEMENT_CHECK.md`.
+In this file, `free_entry_rent_identity` is a definitional rearrangement of
+`zOf`, `zOf_eq_rent_balance` is an algebraic consistency check for the solved
+curve `VOverV0`, and `rent_capacity_balance_iff` strengthens both into a
+non-definitional uniqueness characterization of the balance system.
+Similarly, `result1_exact_at_m_eq_one` is a pointwise algebraic check at
+`m = 1` (not an instantiation of `yOfRent`, which requires `m > 1`).
+This file is completely self-contained with zero `sorry`, zero `admit`, and
+zero `native_decide`.
 -/
 
 noncomputable section
@@ -586,7 +594,9 @@ lemma sqrt_one_sub_VOverV0 {m y : ℝ} (hm : 1 < m) (hy : 1 < y) :
       (√((zetaOf m y) ^ 2 + 1 - theta m * vOf y) - zetaOf m y) ^ 2 by ring]
   exact Real.sqrt_sq (le_of_lt hu_pos)
 
-/-- Rent-capacity balance identity (Lemma 4.3 `pa:lem:rent`): `z = 2 ζ √(1 - V / V₀)`. -/
+/-- Rent-capacity balance consistency check (algebraic core of Lemma 4.3 `pa:lem:rent`):
+    the solved parametric curve satisfies `z = 2 ζ √(1 - V / V₀)`.
+    (Does not derive the balance from the innovation process or stationary variance balance.) -/
 theorem zOf_eq_rent_balance {m y : ℝ} (hm : 1 < m) (hy : 1 < y) :
     zOf m y = 2 * zetaOf m y * √(1 - VOverV0 m y) := by
   rw [sqrt_one_sub_VOverV0 hm hy]
@@ -622,11 +632,99 @@ lemma VOverV0_lt_one {m y : ℝ} (hm : 1 < m) (hy : 1 < y) : VOverV0 m y < 1 := 
   have := Real.sqrt_pos.mp hsr
   linarith
 
-/-- Free-entry rent identity (Lemma 4.2 `pa:lem:eq`): `V = Vᵢ + 2k`. -/
+/-- Free-entry rent identity (definitional rearrangement of `zOf`, Lemma 4.2 `pa:lem:eq`):
+    `V = Vᵢ + 2k`. (Does not derive best-reply optimality or zero profit from primitives.) -/
 theorem free_entry_rent_identity (m y V0 : ℝ) :
     VOverV0 m y * V0 = theta m * vOf y * V0 + zOf m y * V0 := by
   rw [VOverV0_eq_theta_v_add_z m y]
   ring
+
+/-- Non-definitional uniqueness characterization of the Lemma 4.2 / Lemma 4.3
+    free-entry and rent-capacity balance system: for any `m > 1` and `y > 1`,
+    a pair `(V_ratio, z)` with `V_ratio ≤ 1` and `z ≥ 0` satisfies both
+    `V_ratio = θ(m) v(y) + z` and `z = 2 ζ(m, y) √(1 - V_ratio)` if and only if
+    it equals the solved parametric curve `(VOverV0 m y, zOf m y)`. -/
+theorem rent_capacity_balance_iff {m y V_ratio z : ℝ} (hm : 1 < m) (hy : 1 < y)
+    (hV_le : V_ratio ≤ 1) (hz_nn : 0 ≤ z) :
+    (V_ratio = theta m * vOf y + z ∧ z = 2 * zetaOf m y * √(1 - V_ratio)) ↔
+      (V_ratio = VOverV0 m y ∧ z = zOf m y) := by
+  constructor
+  · rintro ⟨h_free, h_bal⟩
+    set u : ℝ := √(1 - V_ratio)
+    set ζ : ℝ := zetaOf m y
+    set S : ℝ := ζ ^ 2 + 1 - theta m * vOf y
+    have hu_nn : 0 ≤ u := Real.sqrt_nonneg _
+    have hu_sq : u ^ 2 = 1 - V_ratio := Real.sq_sqrt (by linarith)
+    have hζ_pos : 0 < ζ := zetaOf_pos hm hy
+    have hquad : (u + ζ) ^ 2 = S := by
+      dsimp [S]
+      nlinarith [hu_sq, h_free, h_bal]
+    have hu_add_nn : 0 ≤ u + ζ := by linarith
+    have hsum_eq : u + ζ = √S := by
+      rw [← hquad, Real.sqrt_sq hu_add_nn]
+    have hu_eq : u = √S - ζ := by linarith
+    have hV_eq : V_ratio = VOverV0 m y := by
+      unfold VOverV0
+      have : 1 - V_ratio = (√S - ζ) ^ 2 := by rw [← hu_eq, hu_sq]
+      linarith
+    have hz_eq : z = zOf m y := by
+      rw [hV_eq] at h_free
+      unfold zOf
+      linarith
+    exact ⟨hV_eq, hz_eq⟩
+  · rintro ⟨rfl, rfl⟩
+    exact ⟨VOverV0_eq_theta_v_add_z m y, zOf_eq_rent_balance hm hy⟩
+
+/-- Exact identity `1 - v(y) = y (y - 1) / (y + 1)²` on the parametric curve. -/
+lemma one_sub_vOf {y : ℝ} (hy : -1 < y) :
+    1 - vOf y = y * (y - 1) / (y + 1) ^ 2 := by
+  unfold vOf
+  have hy1 : y + 1 ≠ 0 := by linarith
+  field_simp [hy1]
+  ring
+
+/-- Exact two-sided parametric-curve bounds on `v(y) = (3y + 1)/(y + 1)²` for `y > 1`:
+    `2/(y + 1) < v(y) < 3/(y + 1) < 3/y`. -/
+theorem vOf_curve_bounds {y : ℝ} (hy : 1 < y) :
+    2 / (y + 1) < vOf y ∧ vOf y < 3 / (y + 1) ∧ 3 / (y + 1) < 3 / y := by
+  have hy_pos : 0 < y := by linarith
+  have hy1_pos : 0 < y + 1 := by linarith
+  unfold vOf
+  refine ⟨?_, ?_, ?_⟩
+  · rw [div_lt_div_iff₀ hy1_pos (by positivity)]; nlinarith
+  · rw [div_lt_div_iff₀ (by positivity) hy1_pos]; nlinarith
+  · rw [div_lt_div_iff₀ hy1_pos hy_pos]; nlinarith
+
+/-- Exact error identity and `O(1/y)` bound for `y * v(y) → 3`:
+    for all `y > 0`, `3 - y * v(y) = (5y + 3)/(y + 1)²` and `0 < 3 - y * v(y) < 5/y`. -/
+theorem mul_vOf_error_bound {y : ℝ} (hy : 0 < y) :
+    3 - y * vOf y = (5 * y + 3) / (y + 1) ^ 2 ∧
+      0 < 3 - y * vOf y ∧ 3 - y * vOf y < 5 / y := by
+  have hy1_pos : 0 < y + 1 := by linarith
+  have hident : 3 - y * vOf y = (5 * y + 3) / (y + 1) ^ 2 := by
+    unfold vOf
+    have hy1 : (y + 1) ^ 2 ≠ 0 := by positivity
+    field_simp [hy1]
+    ring
+  refine ⟨hident, ?_, ?_⟩
+  · rw [hident]; positivity
+  · rw [hident, div_lt_div_iff₀ (by positivity) hy]; nlinarith
+
+/-- Exact upper bound on normalized rent along the curve: `z(m, y) < 2 ζ(m, y)`. -/
+theorem zOf_lt_two_zetaOf {m y : ℝ} (hm : 1 < m) (hy : 1 < y) :
+    zOf m y < 2 * zetaOf m y := by
+  rw [zOf_eq_rent_balance hm hy]
+  have hζ_pos : 0 < zetaOf m y := zetaOf_pos hm hy
+  have hV_pos : 0 < VOverV0 m y := by
+    rw [VOverV0_eq_theta_v_add_z m y]
+    have := mul_pos (theta_pos hm) (v_pos hy)
+    have := zOf_pos hm hy
+    linarith
+  have hsr_lt : √(1 - VOverV0 m y) < 1 := by
+    calc √(1 - VOverV0 m y) < √1 :=
+          Real.sqrt_lt_sqrt (by linarith [VOverV0_lt_one hm hy]) (by linarith)
+      _ = 1 := Real.sqrt_one
+  nlinarith
 
 /-- Equation `pa:eq:one` from the proof of Theorem 4.1. -/
 theorem eq_one_identity {a m y : ℝ} (ha : 0 < a) (hm : 1 < m) (hy : 1 < y) :
@@ -1300,6 +1398,71 @@ theorem V_sub_two_k_bounds {m y V0 : ℝ} (hm : 1 < m) (hy : 1 < y) (hV0 : 0 < V
     have : (1 - 1 / m) * vOf y ≤ 1 - 1 / m := by nlinarith
     exact mul_le_mul_of_nonneg_right this (le_of_lt hV0)
 
+/-- Strict two-sided error bound on individual information error:
+    `0 < V - 2k < (1 - 1/m) V₀` for all `m > 1, y > 1, V₀ > 0`. -/
+theorem V_sub_two_k_strict_bounds {m y V0 : ℝ} (hm : 1 < m) (hy : 1 < y) (hV0 : 0 < V0) :
+    0 < VOverV0 m y * V0 - zOf m y * V0 ∧
+      VOverV0 m y * V0 - zOf m y * V0 < (1 - 1 / m) * V0 := by
+  have heq : VOverV0 m y * V0 - zOf m y * V0 = theta m * vOf y * V0 := by
+    rw [VOverV0_eq_theta_v_add_z m y]; ring
+  rw [heq]
+  have hth_pos : 0 < theta m := theta_pos hm
+  have hv_pos : 0 < vOf y := v_pos hy
+  have hv_lt : vOf y < 1 := v_lt_one hy
+  constructor
+  · positivity
+  · unfold theta at *
+    have : (1 - 1 / m) * vOf y < 1 - 1 / m := by nlinarith
+    exact mul_lt_mul_of_pos_right this hV0
+
+/-- Sharper curve-dependent bound on `V - 2k`:
+    `0 < V - 2k < 3 * (m - 1) * V₀ / (m * (y + 1))`. -/
+theorem V_sub_two_k_curve_bound {m y V0 : ℝ} (hm : 1 < m) (hy : 1 < y) (hV0 : 0 < V0) :
+    0 < VOverV0 m y * V0 - zOf m y * V0 ∧
+      VOverV0 m y * V0 - zOf m y * V0 < 3 * (m - 1) * V0 / (m * (y + 1)) := by
+  have heq : VOverV0 m y * V0 - zOf m y * V0 = theta m * vOf y * V0 := by
+    rw [VOverV0_eq_theta_v_add_z m y]; ring
+  rw [heq]
+  have hth_pos : 0 < theta m := theta_pos hm
+  have hv_pos : 0 < vOf y := v_pos hy
+  have hv_lt : vOf y < 3 / (y + 1) := (vOf_curve_bounds hy).2.1
+  have hm_pos : 0 < m := by linarith
+  have hth_eq : theta m = (m - 1) / m := by
+    unfold theta
+    field_simp [ne_of_gt hm_pos]
+  constructor
+  · positivity
+  · calc theta m * vOf y * V0
+        < theta m * (3 / (y + 1)) * V0 :=
+          mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hv_lt hth_pos) hV0
+      _ = 3 * (m - 1) * V0 / (m * (y + 1)) := by
+          rw [hth_eq]
+          field_simp [ne_of_gt hm_pos, show y + 1 ≠ 0 by linarith]
+
+/-- Quantitative `m → 1⁺` recovery error bound: for every `m > 1`, `V₀ > 0`, and
+    `0 < 2k < V₀ / m`, the equilibrium error satisfies
+    `0 < V(m) - 2k < ((m - 1) / m) * V₀ < (m - 1) * V₀`,
+    hence `|V(m) - 2k| < (m - 1) * V₀` (explicit `O(m - 1)` rate). -/
+theorem result1_recovery_error_bound {m V0 k : ℝ} (hm : 1 < m) (hV0 : 0 < V0)
+    (hk_pos : 0 < 2 * k) (hk_lt : 2 * k < V0 / m) :
+    0 < VOverV0 m (yOfRent m V0 k) * V0 - 2 * k ∧
+      VOverV0 m (yOfRent m V0 k) * V0 - 2 * k < ((m - 1) / m) * V0 ∧
+      |VOverV0 m (yOfRent m V0 k) * V0 - 2 * k| < (m - 1) * V0 := by
+  obtain ⟨hy_gt, hz_eq⟩ := yOfRent_spec hm hV0 hk_pos hk_lt
+  have hbd := V_sub_two_k_strict_bounds hm hy_gt hV0
+  rw [hz_eq, div_mul_cancel₀ _ (ne_of_gt hV0)] at hbd
+  have hm_pos : 0 < m := by linarith
+  have hfrac : 1 - 1 / m = (m - 1) / m := by field_simp [ne_of_gt hm_pos]
+  have hlt_m1 : (m - 1) / m < m - 1 := by
+    rw [div_lt_iff₀ hm_pos]
+    nlinarith
+  have hupper : ((m - 1) / m) * V0 < (m - 1) * V0 :=
+    mul_lt_mul_of_pos_right hlt_m1 hV0
+  rw [hfrac] at hbd
+  refine ⟨hbd.1, hbd.2, ?_⟩
+  rw [abs_of_pos hbd.1]
+  exact lt_trans hbd.2 hupper
+
 /-- As `m → 1⁺`, for fixed `0 < 2k < V₀`, the equilibrium price error converges to `2k`
     (recovering Result 1). -/
 theorem tendsto_result1_recovery {V0 k : ℝ} (hV0 : 0 < V0)
@@ -1335,7 +1498,9 @@ theorem tendsto_result1_recovery {V0 k : ℝ} (hV0 : 0 < V0)
     rw [hz_eq, div_mul_cancel₀ _ (ne_of_gt hV0)] at hbd
     linarith
 
-/-- At `m = 1` (everybody knows the whole value), `θ = 0` and `Vᵢ = 0`, so `V = 2k`. -/
+/-- Pointwise algebraic check at `m = 1` (everybody knows the whole value):
+    `θ(1) = 0` and `Vᵢ = 0`, so `θ(1) v(y) V₀ + 2k = 2k`.
+    (Not an instantiation of `yOfRent`, which requires `m > 1`.) -/
 theorem result1_exact_at_m_eq_one (y V0 k : ℝ) :
     theta 1 = 0 ∧ theta 1 * vOf y * V0 = 0 ∧ theta 1 * vOf y * V0 + 2 * k = 2 * k := by
   rw [theta_one]
@@ -1368,6 +1533,57 @@ theorem witness_equilibrium :
   have hVi := witness_exact_values.2.2.2
   linarith
 
+/-- Direct witness instantiation of all four uniqueness theorems
+    (`existsUnique_y_of_rent`, `existsUnique_y_of_kappa`,
+    `cubic_unique_pos_root`, and `quadratic_g_unique_pos`)
+    at `(a = 1, m = 10, y = 99, V₀ = 9 / 100)`. -/
+theorem witness_instantiates_uniqueness :
+    (let k : ℝ := zOf 10 99 * (9 / 100) / 2
+     yOfRent 10 (9 / 100) k = 99 ∧
+       ∀ y' : ℝ, (1 < y' ∧ zOf 10 y' = 2 * k / (9 / 100)) → y' = 99) ∧
+    (∀ y' : ℝ, (1 < y' ∧ (kappaOverA 99) ^ 2 / (1 : ℝ) ^ 2 = kappaSqOverASq y') → y' = 99) ∧
+    (∃! E : ℝ, 0 < E ∧
+      (2 : ℝ) ^ 2 = (1 : ℝ) ^ 2 + E ^ 2 * (E - etaOf 1 99) / (E + gOf 1 99)) ∧
+    (∀ g' : ℝ, (0 < g' ∧ g' * (etaOf 1 99 + g') = (kappaOverA 99) ^ 2) → g' = gOf 1 99) := by
+  have ha : (0 : ℝ) < 1 := by norm_num
+  have hm : (1 : ℝ) < 10 := by norm_num
+  have hy : (1 : ℝ) < 99 := by norm_num
+  have hV0 : (0 : ℝ) < 9 / 100 := by norm_num
+  have hκ_pos : 0 < kappaOverA 99 := kappaOverA_pos hy
+  refine ⟨?_, ?_, cubic_unique_pos_root ha hy (by norm_num : (1 : ℝ) < 2), ?_⟩
+  · dsimp only
+    set k : ℝ := zOf 10 99 * (9 / 100) / 2
+    have hz_pos : 0 < zOf 10 99 := zOf_pos hm hy
+    have hz_lt : zOf 10 99 < 1 / 10 := zOf_lt_inv_m hm hy
+    have hk_pos : 0 < 2 * k := by dsimp [k]; linarith
+    have hk_lt : 2 * k < (9 / 100 : ℝ) / 10 := by dsimp [k]; linarith
+    have hz_eq : zOf 10 99 = 2 * k / (9 / 100 : ℝ) := by dsimp [k]; ring
+    obtain ⟨y0, _, hy0_uniq⟩ := existsUnique_y_of_rent hm hV0 hk_pos hk_lt
+    have h99 : (99 : ℝ) = y0 := hy0_uniq 99 ⟨hy, hz_eq⟩
+    refine ⟨?_, ?_⟩
+    · have hspec := hy0_uniq (yOfRent 10 (9 / 100) k) (yOfRent_spec hm hV0 hk_pos hk_lt)
+      linarith
+    · intro y' hy'
+      have := hy0_uniq y' hy'
+      linarith
+  · intro y' hy'
+    obtain ⟨y0, _, hy0_uniq⟩ := existsUnique_y_of_kappa ha hκ_pos
+    have hκ_sq : (kappaOverA 99) ^ 2 / (1 : ℝ) ^ 2 = kappaSqOverASq 99 := by
+      simp [kappaOverA_sq (le_of_lt hy)]
+    have h99 : (99 : ℝ) = y0 := hy0_uniq 99 ⟨hy, hκ_sq⟩
+    have := hy0_uniq y' hy'
+    linarith
+  · intro g' hg'
+    have hη : 0 < etaOf 1 99 := eta_pos ha hy
+    have hg_pos : 0 < gOf 1 99 := g_pos ha hy
+    have hg_eq : gOf 1 99 * (etaOf 1 99 + gOf 1 99) = (kappaOverA 99) ^ 2 := by
+      rw [g_mul_eta_add_g (by norm_num : (0 : ℝ) < 99), kappaOverA_sq (le_of_lt hy)]
+      ring
+    obtain ⟨g0, _, hg0_uniq⟩ := quadratic_g_unique_pos hη hκ_pos
+    have h99 : gOf 1 99 = g0 := hg0_uniq (gOf 1 99) ⟨hg_pos, hg_eq⟩
+    have := hg0_uniq g' hg'
+    linarith
+
 end Result2
 
 /-! ## Section 7: Axiom audit -/
@@ -1392,3 +1608,11 @@ end Result2
 #print axioms Result2.tendsto_result1_recovery
 #print axioms Result2.witness_exact_values
 #print axioms Result2.witness_equilibrium
+#print axioms Result2.rent_capacity_balance_iff
+#print axioms Result2.vOf_curve_bounds
+#print axioms Result2.mul_vOf_error_bound
+#print axioms Result2.zOf_lt_two_zetaOf
+#print axioms Result2.V_sub_two_k_strict_bounds
+#print axioms Result2.V_sub_two_k_curve_bound
+#print axioms Result2.result1_recovery_error_bound
+#print axioms Result2.witness_instantiates_uniqueness

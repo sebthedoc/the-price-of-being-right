@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Result 23: Orders move a price also when nobody knows anything, and prices and orders need not show it
 
-Draft formalization targeting **Lean 4.36 / Mathlib**.
+Upgraded draft formalization targeting **Lean 4.36 / Mathlib**.
 Status: **Draft on M5 (no Lean installed locally) — awaits M4 `lean_slot.sh` compilation.**
 
 Source: `wave218-big-results/core-lean/sources/result-23-orders-move-price-nobody-knows.html`
@@ -31,6 +31,8 @@ Source: `wave218-big-results/core-lean/sources/result-23-orders-move-price-nobod
    - Calibration split identity: `(1 - g) * E_N[P^2] = g * E_K[(V - P) * P]`.
    - Sharp variance bound (`wn:eq:cap_v` and `wn:eq:cap_main`):
      `E_N[P^2] ≤ v_* * g / (4 * (1 - g)) * σ^2 ≤ g / (4 * (1 - g)) * σ^2`.
+     (Parameter `vRatio` denotes the dimensionless ratio `v_* = E_K[(V*)^2] / σ^2`,
+      distinct from `vStar` denoting the random value `V*` in `completing_the_square*`.)
    - Factor-of-4 comparison to Shiller / LeRoy-Porter variance bound (`varOnlyBound = 4 * sharpVarBound`)
      and factor-of-2 RMS comparison.
    - Inverted calibration bound (`wn:cor:cap_turned`):
@@ -39,9 +41,13 @@ Source: `wave218-big-results/core-lean/sources/result-23-orders-move-price-nobod
    - Path-maximum excursion bound (`wn:cor:cap_ever`) assuming optional stopping / Doob's inequality.
    - Finite-distribution structure `TwoRegimeMarket` proving the main bound directly from
      regime weights, zero correlation in `N`, variance bound in `K`, and calibration.
-   - **Both** sharpness constructions (`g ≤ 1/2` two-point and `g > 1/2` three-point)
-     instantiating `TwoRegimeMarket` with exact pointwise calibration and exact equality.
-   - Concrete numeric witnesses at `(g = 1/2, σ = 2)` and `(g = 4/5, σ = 1)`.
+   - **Both** original sharpness constructions (`g ≤ 1/2` and `g > 1/2`) kept intact, plus
+     **non-degenerate full-variance (`E_N[V^2] = σ^2`) sharpness variants** (`lowGMarketFullVar`
+     and `highGMarketFullVar`) using an independent zero-mean `±σ` draw in `N` so that
+     `E_N[V] = 0`, `E_N[V^2] = σ^2`, `E_N[VP] = 0`, overall `E[V^2] = σ^2`, and exact
+     pointwise calibration `E[V | P = p] = p` all hold simultaneously.
+   - Concrete numeric witnesses at `(g = 1/2, σ = 2)` and `(g = 4/5, σ = 1)` for both
+     the original and full-variance constructions.
 -/
 
 namespace Result23
@@ -324,40 +330,42 @@ theorem calibration_split_identity {g ek_errP en_errP en_p2 : ℝ}
   rw [hunrel] at hcal
   linarith
 
-/-- Equation `wn:eq:cap_v`: sharpened calibration bound with `v_* = E_K[(V*)²] / σ²`. -/
-theorem sharp_calibration_bound_vstar {g sigma vStar en_p2 ek_errP : ℝ}
+/-- Equation `wn:eq:cap_v`: sharpened calibration bound with dimensionless ratio
+`vRatio = v_* = E_K[(V*)²] / σ²`. -/
+theorem sharp_calibration_bound_vstar {g sigma vRatio en_p2 ek_errP : ℝ}
     (hg0 : 0 ≤ g) (hg1 : g < 1)
     (hcal : g * ek_errP + (1 - g) * (-en_p2) = 0)
-    (hsq : ek_errP ≤ (1 / 4) * vStar * sigma ^ 2) :
-    en_p2 ≤ vStar * sharpVarBound g sigma := by
+    (hsq : ek_errP ≤ (1 / 4) * vRatio * sigma ^ 2) :
+    en_p2 ≤ vRatio * sharpVarBound g sigma := by
   have h1g : 0 < 1 - g := by linarith
   have hsplit : (1 - g) * en_p2 = g * ek_errP := calibration_split_identity hcal rfl
-  have hmul : g * ek_errP ≤ g * ((1 / 4) * vStar * sigma ^ 2) :=
+  have hmul : g * ek_errP ≤ g * ((1 / 4) * vRatio * sigma ^ 2) :=
     mul_le_mul_of_nonneg_left hsq hg0
-  have hdiv : en_p2 ≤ g * ((1 / 4) * vStar * sigma ^ 2) / (1 - g) := by
+  have hdiv : en_p2 ≤ g * ((1 / 4) * vRatio * sigma ^ 2) / (1 - g) := by
     rw [le_div_iff₀ h1g]
     linarith
-  have hrhs : g * ((1 / 4) * vStar * sigma ^ 2) / (1 - g) = vStar * sharpVarBound g sigma := by
+  have hrhs : g * ((1 / 4) * vRatio * sigma ^ 2) / (1 - g) = vRatio * sharpVarBound g sigma := by
     simp only [sharpVarBound]
     field_simp [h1g.ne']
   rw [hrhs] at hdiv
   exact hdiv
 
-/-- Main bound `wn:thm:cap` (`wn:eq:cap_main`): `E_N[P²] ≤ g / (4 * (1 - g)) * σ²`. -/
-theorem sharp_calibration_bound {g sigma vStar en_p2 ek_errP : ℝ}
-    (hg0 : 0 ≤ g) (hg1 : g < 1) (hvStar : vStar ≤ 1)
+/-- Main bound `wn:thm:cap` (`wn:eq:cap_main`): `E_N[P²] ≤ g / (4 * (1 - g)) * σ²`,
+where `vRatio = v_* = E_K[(V*)²] / σ² ≤ 1`. -/
+theorem sharp_calibration_bound {g sigma vRatio en_p2 ek_errP : ℝ}
+    (hg0 : 0 ≤ g) (hg1 : g < 1) (hvRatio : vRatio ≤ 1)
     (hcal : g * ek_errP + (1 - g) * (-en_p2) = 0)
-    (hsq : ek_errP ≤ (1 / 4) * vStar * sigma ^ 2) :
+    (hsq : ek_errP ≤ (1 / 4) * vRatio * sigma ^ 2) :
     en_p2 ≤ sharpVarBound g sigma := by
   have h1g : 0 < 1 - g := by linarith
   have hcap_nonneg : 0 ≤ sharpVarBound g sigma := by
     simp only [sharpVarBound]
     positivity
   calc
-    en_p2 ≤ vStar * sharpVarBound g sigma :=
+    en_p2 ≤ vRatio * sharpVarBound g sigma :=
       sharp_calibration_bound_vstar hg0 hg1 hcal hsq
     _ ≤ 1 * sharpVarBound g sigma :=
-      mul_le_mul_of_nonneg_right hvStar hcap_nonneg
+      mul_le_mul_of_nonneg_right hvRatio hcap_nonneg
     _ = sharpVarBound g sigma := one_mul _
 
 /-- All-market contribution bound: `(1 - g) * E_N[P²] ≤ (g / 4) * σ²`. -/
@@ -777,6 +785,441 @@ theorem witness_g_four_fifths_sigma_one :
   · exact TwoRegimeMarket.en_p2_le_sharp _
   · rw [rms_one_sigma_at_four_fifths (by norm_num)]
 
+/-! ### Section 5: Non-Degenerate Full-Variance (`E_N[V²] = σ²`) Sharpness Witnesses -/
+
+/-- Non-degenerate low-prior sharpness construction (`0 ≤ g ≤ 1/2`): pairs each price
+`P ∈ {σ/2, -σ/2, 0}` in `N` with an independent uniform draw `V ∈ {σ, -σ}`, giving
+`E_N[V] = 0`, `E_N[V²] = σ²`, `E_N[VP] = 0`, overall `E[V²] = σ²`, and exact pointwise
+calibration `E[V | P = p] = p`. -/
+noncomputable def lowGMarketFullVar {g sigma : ℝ} (hg0 : 0 ≤ g) (hg_half : g ≤ 1 / 2) :
+    TwoRegimeMarket 2 6 g sigma where
+  wK := fun _ => 1 / 2
+  vK := fun i => if i = 0 then sigma else -sigma
+  pK := fun i => if i = 0 then sigma / 2 else -sigma / 2
+  wN := fun j =>
+    match j with
+    | ⟨0, _⟩ => g / (4 * (1 - g))
+    | ⟨1, _⟩ => g / (4 * (1 - g))
+    | ⟨2, _⟩ => g / (4 * (1 - g))
+    | ⟨3, _⟩ => g / (4 * (1 - g))
+    | ⟨4, _⟩ => (1 - 2 * g) / (2 * (1 - g))
+    | ⟨5, _⟩ => (1 - 2 * g) / (2 * (1 - g))
+  vN := fun j =>
+    match j with
+    | ⟨0, _⟩ => sigma
+    | ⟨1, _⟩ => -sigma
+    | ⟨2, _⟩ => sigma
+    | ⟨3, _⟩ => -sigma
+    | ⟨4, _⟩ => sigma
+    | ⟨5, _⟩ => -sigma
+  pN := fun j =>
+    match j with
+    | ⟨0, _⟩ => sigma / 2
+    | ⟨1, _⟩ => sigma / 2
+    | ⟨2, _⟩ => -sigma / 2
+    | ⟨3, _⟩ => -sigma / 2
+    | ⟨4, _⟩ => 0
+    | ⟨5, _⟩ => 0
+  hg0 := hg0
+  hg1 := by linarith
+  hwK_nonneg := by intro i; norm_num
+  hwK_sum := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  hwN_nonneg := by
+    intro j
+    have h1g : 0 < 1 - g := by linarith
+    fin_cases j
+    · exact div_nonneg hg0 (by linarith)
+    · exact div_nonneg hg0 (by linarith)
+    · exact div_nonneg hg0 (by linarith)
+    · exact div_nonneg hg0 (by linarith)
+    · exact div_nonneg (by linarith) (by linarith)
+    · exact div_nonneg (by linarith) (by linarith)
+  hwN_sum := by
+    have h1g : 1 - g ≠ 0 := by linarith
+    rw [Fin.sum_univ_six]
+    change
+      g / (4 * (1 - g)) + g / (4 * (1 - g)) + g / (4 * (1 - g)) + g / (4 * (1 - g)) +
+        (1 - 2 * g) / (2 * (1 - g)) + (1 - 2 * g) / (2 * (1 - g)) = 1
+    field_simp [h1g]
+    ring
+  hvarK := by
+    rw [Fin.sum_univ_two]
+    simp only [Fin.isValue, ↓reduceIte, show (1 : Fin 2) ≠ 0 by decide]
+    rw [neg_sq]
+    linarith
+  hzero_corrN := by
+    rw [Fin.sum_univ_six]
+    change
+      g / (4 * (1 - g)) * (sigma * (sigma / 2)) +
+      g / (4 * (1 - g)) * (-sigma * (sigma / 2)) +
+      g / (4 * (1 - g)) * (sigma * (-sigma / 2)) +
+      g / (4 * (1 - g)) * (-sigma * (-sigma / 2)) +
+      (1 - 2 * g) / (2 * (1 - g)) * (sigma * 0) +
+      (1 - 2 * g) / (2 * (1 - g)) * (-sigma * 0) = 0
+    ring
+  hcal := by
+    have h1g : 1 - g ≠ 0 := by linarith
+    rw [Fin.sum_univ_two, Fin.sum_univ_six]
+    change
+      g * ((1 / 2) * ((sigma - sigma / 2) * (sigma / 2)) +
+           (1 / 2) * ((-sigma - -sigma / 2) * (-sigma / 2))) +
+      (1 - g) * (g / (4 * (1 - g)) * ((sigma - sigma / 2) * (sigma / 2)) +
+                 g / (4 * (1 - g)) * ((-sigma - sigma / 2) * (sigma / 2)) +
+                 g / (4 * (1 - g)) * ((sigma - -sigma / 2) * (-sigma / 2)) +
+                 g / (4 * (1 - g)) * ((-sigma - -sigma / 2) * (-sigma / 2)) +
+                 (1 - 2 * g) / (2 * (1 - g)) * ((sigma - 0) * 0) +
+                 (1 - 2 * g) / (2 * (1 - g)) * ((-sigma - 0) * 0)) = 0
+    field_simp [h1g]
+    ring
+
+/-- For every `g ∈ [0, 1/2]`, `lowGMarketFullVar` attains the sharp bound with equality
+while maintaining `E_N[V] = 0`, `E_N[V²] = σ²`, `E_N[VP] = 0`, and overall `E[V²] = σ²`. -/
+theorem sharpness_low_g_full_var {g sigma : ℝ} (hg0 : 0 ≤ g) (hg_half : g ≤ 1 / 2) :
+    let M := lowGMarketFullVar (sigma := sigma) hg0 hg_half
+    ∑ j, M.wN j * M.pN j ^ 2 = sharpVarBound g sigma ∧
+      ∑ j, M.wN j * M.vN j = 0 ∧
+      ∑ j, M.wN j * M.vN j ^ 2 = sigma ^ 2 ∧
+      ∑ j, M.wN j * (M.vN j * M.pN j) = 0 ∧
+      g * (∑ i, M.wK i * M.vK i ^ 2) + (1 - g) * (∑ j, M.wN j * M.vN j ^ 2) = sigma ^ 2 := by
+  have h1g : 1 - g ≠ 0 := by linarith
+  have hvarN :
+      ∑ j, (lowGMarketFullVar (sigma := sigma) hg0 hg_half).wN j *
+        (lowGMarketFullVar (sigma := sigma) hg0 hg_half).vN j ^ 2 = sigma ^ 2 := by
+    dsimp [lowGMarketFullVar]
+    rw [Fin.sum_univ_six]
+    change
+      g / (4 * (1 - g)) * sigma ^ 2 +
+      g / (4 * (1 - g)) * (-sigma) ^ 2 +
+      g / (4 * (1 - g)) * sigma ^ 2 +
+      g / (4 * (1 - g)) * (-sigma) ^ 2 +
+      (1 - 2 * g) / (2 * (1 - g)) * sigma ^ 2 +
+      (1 - 2 * g) / (2 * (1 - g)) * (-sigma) ^ 2 = sigma ^ 2
+    field_simp [h1g]
+    ring
+  refine ⟨?_, ?_, hvarN, (lowGMarketFullVar (sigma := sigma) hg0 hg_half).hzero_corrN, ?_⟩
+  · dsimp [lowGMarketFullVar, sharpVarBound]
+    rw [Fin.sum_univ_six]
+    change
+      g / (4 * (1 - g)) * (sigma / 2) ^ 2 +
+      g / (4 * (1 - g)) * (sigma / 2) ^ 2 +
+      g / (4 * (1 - g)) * (-sigma / 2) ^ 2 +
+      g / (4 * (1 - g)) * (-sigma / 2) ^ 2 +
+      (1 - 2 * g) / (2 * (1 - g)) * 0 ^ 2 +
+      (1 - 2 * g) / (2 * (1 - g)) * 0 ^ 2 =
+      g / (4 * (1 - g)) * sigma ^ 2
+    field_simp [h1g]
+    ring
+  · dsimp [lowGMarketFullVar]
+    rw [Fin.sum_univ_six]
+    change
+      g / (4 * (1 - g)) * sigma +
+      g / (4 * (1 - g)) * (-sigma) +
+      g / (4 * (1 - g)) * sigma +
+      g / (4 * (1 - g)) * (-sigma) +
+      (1 - 2 * g) / (2 * (1 - g)) * sigma +
+      (1 - 2 * g) / (2 * (1 - g)) * (-sigma) = 0
+    ring
+  · have hvarK :
+        ∑ i, (lowGMarketFullVar (sigma := sigma) hg0 hg_half).wK i *
+          (lowGMarketFullVar (sigma := sigma) hg0 hg_half).vK i ^ 2 = sigma ^ 2 := by
+      dsimp [lowGMarketFullVar]
+      rw [Fin.sum_univ_two]
+      simp only [Fin.isValue, ↓reduceIte, show (1 : Fin 2) ≠ 0 by decide]
+      ring
+    rw [hvarK, hvarN]
+    ring
+
+/-- Exact pointwise calibration `E[V | P = p] = p` for `lowGMarketFullVar` at every price `p`. -/
+theorem lowGMarketFullVar_pointwise_cal {g sigma : ℝ} (hg0 : 0 ≤ g) (hg_half : g ≤ 1 / 2)
+    (p : ℝ) :
+    let M := lowGMarketFullVar (sigma := sigma) hg0 hg_half
+    g * ∑ i, (if M.pK i = p then M.wK i * (M.vK i - p) else 0) +
+      (1 - g) * ∑ j, (if M.pN j = p then M.wN j * (M.vN j - p) else 0) = 0 := by
+  have h1g : 1 - g ≠ 0 := by linarith
+  dsimp [lowGMarketFullVar]
+  rw [Fin.sum_univ_two, Fin.sum_univ_six]
+  simp only [Fin.isValue, ↓reduceIte, show (1 : Fin 2) ≠ 0 by decide]
+  have ht1 :
+      g * (if sigma / 2 = p then (1 / 2 : ℝ) * (sigma - p) else 0) +
+        (1 - g) * ((if sigma / 2 = p then g / (4 * (1 - g)) * (sigma - p) else 0) +
+                   (if sigma / 2 = p then g / (4 * (1 - g)) * (-sigma - p) else 0)) = 0 := by
+    by_cases h : sigma / 2 = p
+    · rw [← h]; simp; field_simp [h1g]; ring
+    · simp only [h, ↓reduceIte]; ring
+  have ht2 :
+      g * (if -sigma / 2 = p then (1 / 2 : ℝ) * (-sigma - p) else 0) +
+        (1 - g) * ((if -sigma / 2 = p then g / (4 * (1 - g)) * (sigma - p) else 0) +
+                   (if -sigma / 2 = p then g / (4 * (1 - g)) * (-sigma - p) else 0)) = 0 := by
+    by_cases h : -sigma / 2 = p
+    · rw [← h]; simp; field_simp [h1g]; ring
+    · simp only [h, ↓reduceIte]; ring
+  have ht3 :
+      (1 - g) * ((if 0 = p then (1 - 2 * g) / (2 * (1 - g)) * (sigma - p) else 0) +
+                 (if 0 = p then (1 - 2 * g) / (2 * (1 - g)) * (-sigma - p) else 0)) = 0 := by
+    by_cases h : 0 = p
+    · rw [← h]; simp
+    · simp only [h, ↓reduceIte]; ring
+  change
+    g * ((if sigma / 2 = p then (1 / 2 : ℝ) * (sigma - p) else 0) +
+         (if -sigma / 2 = p then (1 / 2 : ℝ) * (-sigma - p) else 0)) +
+    (1 - g) * ((if sigma / 2 = p then g / (4 * (1 - g)) * (sigma - p) else 0) +
+               (if sigma / 2 = p then g / (4 * (1 - g)) * (-sigma - p) else 0) +
+               (if -sigma / 2 = p then g / (4 * (1 - g)) * (sigma - p) else 0) +
+               (if -sigma / 2 = p then g / (4 * (1 - g)) * (-sigma - p) else 0) +
+               (if 0 = p then (1 - 2 * g) / (2 * (1 - g)) * (sigma - p) else 0) +
+               (if 0 = p then (1 - 2 * g) / (2 * (1 - g)) * (-sigma - p) else 0)) = 0
+  linarith [ht1, ht2, ht3]
+
+/-- Non-degenerate high-prior sharpness construction (`1/2 < g < 1`): pairs each price
+`P ∈ {±(σ/2) √(g/(1-g))}` in `N` with an independent uniform draw `V ∈ {σ, -σ}`, giving
+`E_N[V] = 0`, `E_N[V²] = σ²`, `E_N[VP] = 0`, overall `E[V²] = σ²`, and exact pointwise
+calibration `E[V | P = p] = p`. -/
+noncomputable def highGMarketFullVar {g sigma : ℝ} (hg_half : 1 / 2 < g) (hg1 : g < 1) :
+    TwoRegimeMarket 3 4 g sigma where
+  wK := fun i =>
+    match i with
+    | ⟨0, _⟩ => (1 - g) / (2 * g)
+    | ⟨1, _⟩ => (1 - g) / (2 * g)
+    | ⟨2, _⟩ => (2 * g - 1) / g
+  vK := fun i =>
+    let a := Real.sqrt (g / (1 - g))
+    match i with
+    | ⟨0, _⟩ => sigma * a
+    | ⟨1, _⟩ => -sigma * a
+    | ⟨2, _⟩ => 0
+  pK := fun i =>
+    let a := Real.sqrt (g / (1 - g))
+    match i with
+    | ⟨0, _⟩ => sigma * a / 2
+    | ⟨1, _⟩ => -sigma * a / 2
+    | ⟨2, _⟩ => 0
+  wN := fun _ => 1 / 4
+  vN := fun j =>
+    match j with
+    | ⟨0, _⟩ => sigma
+    | ⟨1, _⟩ => -sigma
+    | ⟨2, _⟩ => sigma
+    | ⟨3, _⟩ => -sigma
+  pN := fun j =>
+    let a := Real.sqrt (g / (1 - g))
+    match j with
+    | ⟨0, _⟩ => sigma * a / 2
+    | ⟨1, _⟩ => sigma * a / 2
+    | ⟨2, _⟩ => -sigma * a / 2
+    | ⟨3, _⟩ => -sigma * a / 2
+  hg0 := by linarith
+  hg1 := hg1
+  hwK_nonneg := by
+    intro i
+    have hgpos : 0 < g := by linarith
+    have h1g : 0 < 1 - g := by linarith
+    fin_cases i
+    · exact div_nonneg h1g.le (by linarith)
+    · exact div_nonneg h1g.le (by linarith)
+    · exact div_nonneg (by linarith) hgpos.le
+  hwK_sum := by
+    have hgpos : g ≠ 0 := by linarith
+    rw [Fin.sum_univ_three]
+    change (1 - g) / (2 * g) + (1 - g) / (2 * g) + (2 * g - 1) / g = 1
+    field_simp [hgpos]
+    ring
+  hwN_nonneg := by intro j; norm_num
+  hwN_sum := by rw [Fin.sum_univ_four]; norm_num
+  hvarK := by
+    have hgpos : 0 < g := by linarith
+    have h1g : 0 < 1 - g := by linarith
+    have ha2 : Real.sqrt (g / (1 - g)) ^ 2 = g / (1 - g) :=
+      Real.sq_sqrt (div_nonneg hgpos.le h1g.le)
+    rw [Fin.sum_univ_three]
+    change
+      (1 - g) / (2 * g) * (sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+        (1 - g) / (2 * g) * (-sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+        (2 * g - 1) / g * 0 ^ 2 ≤ sigma ^ 2
+    have heq :
+        (1 - g) / (2 * g) * (sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+          (1 - g) / (2 * g) * (-sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+          (2 * g - 1) / g * 0 ^ 2 =
+        ((1 - g) / g) * (sigma ^ 2 * Real.sqrt (g / (1 - g)) ^ 2) := by
+      ring
+    rw [heq, ha2]
+    have hsimp : ((1 - g) / g) * (sigma ^ 2 * (g / (1 - g))) = sigma ^ 2 := by
+      field_simp [hgpos.ne', h1g.ne']
+    rw [hsimp]
+  hzero_corrN := by
+    rw [Fin.sum_univ_four]
+    change
+      (1 / 4 : ℝ) * (sigma * (sigma * Real.sqrt (g / (1 - g)) / 2)) +
+      (1 / 4 : ℝ) * (-sigma * (sigma * Real.sqrt (g / (1 - g)) / 2)) +
+      (1 / 4 : ℝ) * (sigma * (-sigma * Real.sqrt (g / (1 - g)) / 2)) +
+      (1 / 4 : ℝ) * (-sigma * (-sigma * Real.sqrt (g / (1 - g)) / 2)) = 0
+    ring
+  hcal := by
+    have hgpos : g ≠ 0 := by linarith
+    have h1g : 1 - g ≠ 0 := by linarith
+    rw [Fin.sum_univ_three, Fin.sum_univ_four]
+    change
+      g * ((1 - g) / (2 * g) * ((sigma * Real.sqrt (g / (1 - g)) - sigma * Real.sqrt (g / (1 - g)) / 2) *
+            (sigma * Real.sqrt (g / (1 - g)) / 2)) +
+           (1 - g) / (2 * g) * ((-sigma * Real.sqrt (g / (1 - g)) - -sigma * Real.sqrt (g / (1 - g)) / 2) *
+            (-sigma * Real.sqrt (g / (1 - g)) / 2)) +
+           (2 * g - 1) / g * ((0 - 0) * 0)) +
+      (1 - g) * ((1 / 4) * ((sigma - sigma * Real.sqrt (g / (1 - g)) / 2) *
+                    (sigma * Real.sqrt (g / (1 - g)) / 2)) +
+                 (1 / 4) * ((-sigma - sigma * Real.sqrt (g / (1 - g)) / 2) *
+                    (sigma * Real.sqrt (g / (1 - g)) / 2)) +
+                 (1 / 4) * ((sigma - -sigma * Real.sqrt (g / (1 - g)) / 2) *
+                    (-sigma * Real.sqrt (g / (1 - g)) / 2)) +
+                 (1 / 4) * ((-sigma - -sigma * Real.sqrt (g / (1 - g)) / 2) *
+                    (-sigma * Real.sqrt (g / (1 - g)) / 2))) = 0
+    field_simp [hgpos, h1g]
+    ring
+
+/-- For every `g ∈ (1/2, 1)`, `highGMarketFullVar` attains the sharp bound with equality
+while maintaining `E_N[V] = 0`, `E_N[V²] = σ²`, `E_N[VP] = 0`, and overall `E[V²] = σ²`. -/
+theorem sharpness_high_g_full_var {g sigma : ℝ} (hg_half : 1 / 2 < g) (hg1 : g < 1) :
+    let M := highGMarketFullVar (sigma := sigma) hg_half hg1
+    ∑ j, M.wN j * M.pN j ^ 2 = sharpVarBound g sigma ∧
+      ∑ j, M.wN j * M.vN j = 0 ∧
+      ∑ j, M.wN j * M.vN j ^ 2 = sigma ^ 2 ∧
+      ∑ j, M.wN j * (M.vN j * M.pN j) = 0 ∧
+      g * (∑ i, M.wK i * M.vK i ^ 2) + (1 - g) * (∑ j, M.wN j * M.vN j ^ 2) = sigma ^ 2 := by
+  have hgpos : 0 < g := by linarith
+  have h1g : 0 < 1 - g := by linarith
+  have ha2 : Real.sqrt (g / (1 - g)) ^ 2 = g / (1 - g) :=
+    Real.sq_sqrt (div_nonneg hgpos.le h1g.le)
+  have hvarN :
+      ∑ j, (highGMarketFullVar (sigma := sigma) hg_half hg1).wN j *
+        (highGMarketFullVar (sigma := sigma) hg_half hg1).vN j ^ 2 = sigma ^ 2 := by
+    dsimp [highGMarketFullVar]
+    rw [Fin.sum_univ_four]
+    change
+      (1 / 4 : ℝ) * sigma ^ 2 +
+      (1 / 4 : ℝ) * (-sigma) ^ 2 +
+      (1 / 4 : ℝ) * sigma ^ 2 +
+      (1 / 4 : ℝ) * (-sigma) ^ 2 = sigma ^ 2
+    ring
+  refine ⟨?_, ?_, hvarN, (highGMarketFullVar (sigma := sigma) hg_half hg1).hzero_corrN, ?_⟩
+  · dsimp [highGMarketFullVar, sharpVarBound]
+    rw [Fin.sum_univ_four]
+    change
+      (1 / 4 : ℝ) * (sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 +
+      (1 / 4 : ℝ) * (sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 +
+      (1 / 4 : ℝ) * (-sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 +
+      (1 / 4 : ℝ) * (-sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 =
+      g / (4 * (1 - g)) * sigma ^ 2
+    have heq :
+        (1 / 4 : ℝ) * (sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 +
+        (1 / 4 : ℝ) * (sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 +
+        (1 / 4 : ℝ) * (-sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 +
+        (1 / 4 : ℝ) * (-sigma * Real.sqrt (g / (1 - g)) / 2) ^ 2 =
+        (1 / 4 : ℝ) * (sigma ^ 2 * Real.sqrt (g / (1 - g)) ^ 2) := by
+      ring
+    rw [heq, ha2]
+    field_simp [h1g.ne']
+  · dsimp [highGMarketFullVar]
+    rw [Fin.sum_univ_four]
+    change
+      (1 / 4 : ℝ) * sigma +
+      (1 / 4 : ℝ) * (-sigma) +
+      (1 / 4 : ℝ) * sigma +
+      (1 / 4 : ℝ) * (-sigma) = 0
+    ring
+  · have hvarK :
+        ∑ i, (highGMarketFullVar (sigma := sigma) hg_half hg1).wK i *
+          (highGMarketFullVar (sigma := sigma) hg_half hg1).vK i ^ 2 = sigma ^ 2 := by
+      dsimp [highGMarketFullVar]
+      rw [Fin.sum_univ_three]
+      change
+        (1 - g) / (2 * g) * (sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+          (1 - g) / (2 * g) * (-sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+          (2 * g - 1) / g * 0 ^ 2 = sigma ^ 2
+      have heq :
+          (1 - g) / (2 * g) * (sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+            (1 - g) / (2 * g) * (-sigma * Real.sqrt (g / (1 - g))) ^ 2 +
+            (2 * g - 1) / g * 0 ^ 2 =
+          ((1 - g) / g) * (sigma ^ 2 * Real.sqrt (g / (1 - g)) ^ 2) := by
+        ring
+      rw [heq, ha2]
+      field_simp [hgpos.ne', h1g.ne']
+    rw [hvarK, hvarN]
+    ring
+
+/-- Exact pointwise calibration `E[V | P = p] = p` for `highGMarketFullVar` at every price `p`. -/
+theorem highGMarketFullVar_pointwise_cal {g sigma : ℝ} (hg_half : 1 / 2 < g) (hg1 : g < 1)
+    (p : ℝ) :
+    let M := highGMarketFullVar (sigma := sigma) hg_half hg1
+    g * ∑ i, (if M.pK i = p then M.wK i * (M.vK i - p) else 0) +
+      (1 - g) * ∑ j, (if M.pN j = p then M.wN j * (M.vN j - p) else 0) = 0 := by
+  have hgpos : g ≠ 0 := by linarith
+  dsimp [highGMarketFullVar]
+  rw [Fin.sum_univ_three, Fin.sum_univ_four]
+  have ht1 :
+      g * (if sigma * Real.sqrt (g / (1 - g)) / 2 = p then
+            (1 - g) / (2 * g) * (sigma * Real.sqrt (g / (1 - g)) - p) else 0) +
+        (1 - g) * ((if sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (sigma - p) else 0) +
+                   (if sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (-sigma - p) else 0)) = 0 := by
+    by_cases h : sigma * Real.sqrt (g / (1 - g)) / 2 = p
+    · rw [← h]; simp; field_simp [hgpos]; ring
+    · simp only [h, ↓reduceIte]; ring
+  have ht2 :
+      g * (if -sigma * Real.sqrt (g / (1 - g)) / 2 = p then
+            (1 - g) / (2 * g) * (-sigma * Real.sqrt (g / (1 - g)) - p) else 0) +
+        (1 - g) * ((if -sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (sigma - p) else 0) +
+                   (if -sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (-sigma - p) else 0)) = 0 := by
+    by_cases h : -sigma * Real.sqrt (g / (1 - g)) / 2 = p
+    · rw [← h]; simp; field_simp [hgpos]; ring
+    · simp only [h, ↓reduceIte]; ring
+  have ht3 :
+      g * (if 0 = p then (2 * g - 1) / g * (0 - p) else 0) = 0 := by
+    by_cases h : 0 = p
+    · rw [← h]; simp
+    · simp only [h, ↓reduceIte]; ring
+  change
+    g * ((if sigma * Real.sqrt (g / (1 - g)) / 2 = p then
+            (1 - g) / (2 * g) * (sigma * Real.sqrt (g / (1 - g)) - p) else 0) +
+         (if -sigma * Real.sqrt (g / (1 - g)) / 2 = p then
+            (1 - g) / (2 * g) * (-sigma * Real.sqrt (g / (1 - g)) - p) else 0) +
+         (if 0 = p then (2 * g - 1) / g * (0 - p) else 0)) +
+    (1 - g) * ((if sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (sigma - p) else 0) +
+               (if sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (-sigma - p) else 0) +
+               (if -sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (sigma - p) else 0) +
+               (if -sigma * Real.sqrt (g / (1 - g)) / 2 = p then (1 / 4 : ℝ) * (-sigma - p) else 0)) = 0
+  linarith [ht1, ht2, ht3]
+
+/-- Concrete non-degenerate witness at `g = 1/2`, `σ = 2`: attains `E_N[P²] = 1`,
+`E_N[V] = 0`, `E_N[V²] = 4 = σ²`, `E_N[VP] = 0`, and overall `E[V²] = 4`. -/
+theorem witness_full_var_g_half_sigma_two :
+    let M := lowGMarketFullVar (g := 1 / 2) (sigma := 2) (by norm_num) (by norm_num)
+    ∑ j, M.wN j * M.pN j ^ 2 = 1 ∧
+      ∑ j, M.wN j * M.pN j ^ 2 ≤ sharpVarBound (1 / 2) 2 ∧
+      ∑ j, M.wN j * M.vN j = 0 ∧
+      ∑ j, M.wN j * M.vN j ^ 2 = 4 ∧
+      ∑ j, M.wN j * (M.vN j * M.pN j) = 0 ∧
+      sharpRmsBound (1 / 2) 2 = 1 := by
+  have h := sharpness_low_g_full_var (g := 1 / 2) (sigma := 2) (by norm_num) (by norm_num)
+  refine ⟨?_, TwoRegimeMarket.en_p2_le_sharp _, h.2.1, ?_, h.2.2.2.1, ?_⟩
+  · rw [h.1]; simp only [sharpVarBound]; norm_num
+  · rw [h.2.2.1]; norm_num
+  · rw [rms_half_sigma_at_half (by norm_num)]; norm_num
+
+/-- Concrete non-degenerate witness at `g = 4/5`, `σ = 1`: attains `E_N[P²] = 1`,
+`E_N[V] = 0`, `E_N[V²] = 1 = σ²`, `E_N[VP] = 0`, and overall `E[V²] = 1`. -/
+theorem witness_full_var_g_four_fifths_sigma_one :
+    let M := highGMarketFullVar (g := 4 / 5) (sigma := 1) (by norm_num) (by norm_num)
+    ∑ j, M.wN j * M.pN j ^ 2 = 1 ∧
+      ∑ j, M.wN j * M.pN j ^ 2 ≤ sharpVarBound (4 / 5) 1 ∧
+      ∑ j, M.wN j * M.vN j = 0 ∧
+      ∑ j, M.wN j * M.vN j ^ 2 = 1 ∧
+      ∑ j, M.wN j * (M.vN j * M.pN j) = 0 ∧
+      sharpRmsBound (4 / 5) 1 = 1 := by
+  have h := sharpness_high_g_full_var (g := 4 / 5) (sigma := 1) (by norm_num) (by norm_num)
+  refine ⟨?_, TwoRegimeMarket.en_p2_le_sharp _, h.2.1, ?_, h.2.2.2.1, ?_⟩
+  · rw [h.1]; simp only [sharpVarBound]; norm_num
+  · rw [h.2.2.1]; norm_num
+  · rw [rms_one_sigma_at_four_fifths (by norm_num)]
+
 end Result23
 
 /-! ### Axiom audit for every main theorem -/
@@ -808,3 +1251,9 @@ end Result23
 #print axioms Result23.sharpness_high_g
 #print axioms Result23.witness_g_half_sigma_two
 #print axioms Result23.witness_g_four_fifths_sigma_one
+#print axioms Result23.sharpness_low_g_full_var
+#print axioms Result23.lowGMarketFullVar_pointwise_cal
+#print axioms Result23.sharpness_high_g_full_var
+#print axioms Result23.highGMarketFullVar_pointwise_cal
+#print axioms Result23.witness_full_var_g_half_sigma_two
+#print axioms Result23.witness_full_var_g_four_fifths_sigma_one

@@ -3,7 +3,17 @@ Result 5: Returns alone cannot certify a price
 Theorem cr:thm:tests in "A billion investors" (Section 11, s11_tests.tex),
 with companion Proposition cr:prop:terminal and Proposition cr:prop:panel.
 
-Status: Draft prepared on M1PRO16 (no local Lean installation).
+Status: Upgraded draft prepared on M1PRO16 (no local Lean installation).
+Extends Result5.lean without altering any existing theorem signature:
+- Adds `errCorrMatrix_trace_zero` and `errCorrMatrix_isHermitian`.
+- Adds `theorem5_kl_bound_of_eigenvectors`, deriving `|e j| ≤ 1/2` from
+  `2 * (1 - theta) * v ≤ sigmaXi2` via `eigenvalue_abs_le_half` and routing
+  through `theorem5_kl_bound` / `errCorrMatrix_half_frobenius_le_klBound`.
+- Adds `theorem5_power_bound_of_eigenvectors`, tying Pinsker's `D` directly
+  to the spectral KL divergence `-(1/2) * ∑ j, Real.log (1 + e j)`.
+- Clarifies `theorem5_choice` docstring to match its exact Lean signature.
+- Adds concrete witnesses for previously unwitnessed main theorems.
+- Adds `#print axioms` for every new lemma, theorem, and witness.
 Awaits compilation and axiom check on M4 via lean_slot.sh.
 
 Design:
@@ -107,6 +117,15 @@ lemma errCorrMatrix_symm (n : ℕ) (sigmaXi2 v theta : ℝ) (i j : Fin n) :
   unfold errCorrMatrix
   congr 1
   rw [show (j : ℤ) - (i : ℤ) = -((i : ℤ) - (j : ℤ)) by ring, Int.natAbs_neg]
+
+lemma errCorrMatrix_trace_zero (n : ℕ) (sigmaXi2 v theta : ℝ) :
+    (errCorrMatrix n sigmaXi2 v theta).trace = 0 := by
+  simp [Matrix.trace, Matrix.diag, errCorrMatrix_diag]
+
+lemma errCorrMatrix_isHermitian (n : ℕ) (sigmaXi2 v theta : ℝ) :
+    (errCorrMatrix n sigmaXi2 v theta).IsHermitian := by
+  ext i j
+  simp [Matrix.conjTranspose_apply, errCorrMatrix_symm]
 
 lemma abs_gammaEntry_of_pos {sigmaXi2 v theta : ℝ}
     (hsx : 0 < sigmaXi2) (hv : 0 ≤ v) (ht0 : 0 ≤ theta) (ht1 : theta < 1)
@@ -615,6 +634,28 @@ theorem theorem5_kl_bound {n : ℕ} {sigmaXi2 v theta : ℝ}
     _ ≤ klBound n sigmaXi2 v theta :=
         errCorrMatrix_half_frobenius_le_klBound hsx hv ht0 ht1
 
+/-- Theorem 5 (KL divergence bound wired through Gershgorin):
+    Under the technical condition `2 * (1 - theta) * v ≤ sigmaXi2`,
+    given eigenpairs `(e j, u j)` of `E = errCorrMatrix n sigmaXi2 v theta`
+    with `u j ≠ 0`, `∑ j, e j = 0`, and `∑ j, (e j)² = tr(E²)`, the bound
+    `|e j| ≤ 1 / 2` is *derived* via `eigenvalue_abs_le_half` (not assumed),
+    and `theorem5_kl_bound` (via `errCorrMatrix_half_frobenius_le_klBound`)
+    yields `-(1/2) ∑ ln(1 + e_j) ≤ klBound n sigmaXi2 v theta`. -/
+theorem theorem5_kl_bound_of_eigenvectors {n : ℕ} {sigmaXi2 v theta : ℝ}
+    (hsx : 0 < sigmaXi2) (hv : 0 ≤ v) (ht0 : 0 ≤ theta) (ht1 : theta < 1)
+    (hcond : 2 * (1 - theta) * v ≤ sigmaXi2)
+    (e : Fin n → ℝ) (u : Fin n → Fin n → ℝ)
+    (hvec : ∀ j : Fin n, (errCorrMatrix n sigmaXi2 v theta).mulVec (u j) = e j • u j)
+    (hne : ∀ j : Fin n, u j ≠ 0)
+    (htrace : ∑ j : Fin n, e j = 0)
+    (hfrob : ∑ j : Fin n, (e j) ^ 2 =
+      ((errCorrMatrix n sigmaXi2 v theta) * (errCorrMatrix n sigmaXi2 v theta)).trace) :
+    -(1 / 2 : ℝ) * ∑ j : Fin n, Real.log (1 + e j) ≤ klBound n sigmaXi2 v theta := by
+  have heig : ∀ j : Fin n, |e j| ≤ 1 / 2 := fun j =>
+    eigenvalue_abs_le_half (Nat.lt_of_le_of_lt (Nat.zero_le j.val) j.isLt)
+      hsx hv ht0 ht1 hcond (e j) (u j) (hvec j) (hne j)
+  exact theorem5_kl_bound hsx hv ht0 ht1 e htrace hfrob heig
+
 /-- Theorem 5 (Pinsker power bound):
     Every test of false-alarm rate α satisfying the Pinsker bound
     power ≤ α + √(D/2) has power at most α + √(klBound / 2). -/
@@ -626,10 +667,32 @@ theorem theorem5_power_bound {n : ℕ} {sigmaXi2 v theta alpha power D : ℝ}
     Real.sqrt_le_sqrt (by linarith)
   linarith
 
+/-- Theorem 5 (Pinsker power bound wired through Gershgorin and spectral KL):
+    Chains `theorem5_kl_bound_of_eigenvectors` into `theorem5_power_bound`,
+    connecting Pinsker's divergence directly to `-(1/2) ∑ ln(1 + e_j)`. -/
+theorem theorem5_power_bound_of_eigenvectors {n : ℕ} {sigmaXi2 v theta alpha power : ℝ}
+    (hsx : 0 < sigmaXi2) (hv : 0 ≤ v) (ht0 : 0 ≤ theta) (ht1 : theta < 1)
+    (hcond : 2 * (1 - theta) * v ≤ sigmaXi2)
+    (e : Fin n → ℝ) (u : Fin n → Fin n → ℝ)
+    (hvec : ∀ j : Fin n, (errCorrMatrix n sigmaXi2 v theta).mulVec (u j) = e j • u j)
+    (hne : ∀ j : Fin n, u j ≠ 0)
+    (htrace : ∑ j : Fin n, e j = 0)
+    (hfrob : ∑ j : Fin n, (e j) ^ 2 =
+      ((errCorrMatrix n sigmaXi2 v theta) * (errCorrMatrix n sigmaXi2 v theta)).trace)
+    (hPinsker : power ≤ alpha + Real.sqrt ((-(1 / 2 : ℝ) * ∑ j : Fin n, Real.log (1 + e j)) / 2)) :
+    power ≤ alpha + Real.sqrt (klBound n sigmaXi2 v theta / 2) :=
+  theorem5_power_bound
+    (theorem5_kl_bound_of_eigenvectors hsx hv ht0 ht1 hcond e u hvec hne htrace hfrob)
+    hPinsker
+
 /-- Theorem 5 (explicit quantifier choice, `Theorem5_choice`):
-    If 0 < ϑ < 1 satisfies both 2(1-ϑ)v ≤ σ_ξ² and
-    n * v² * (1 - ϑ)³ ≤ 2 * η² * σ_ξ⁴, then
-    klBound ≤ 2η² and α + √(klBound / 2) ≤ α + η. -/
+    For `σ_ξ² > 0`, `v ≥ 0`, `0 ≤ ϑ < 1`, and `η ≥ 0`, if
+    `n * v² * (1 - ϑ)³ ≤ 2 * η² * σ_ξ⁴`, then
+    `klBound ≤ 2η²` and `α + √(klBound / 2) ≤ α + η`.
+    Note: The Gershgorin condition `2(1 - ϑ)v ≤ σ_ξ²` is not required here
+    because this lemma bounds `klBound` directly (not `D`); it is only needed
+    when invoking `theorem5_kl_bound_of_eigenvectors` / `eigenvalue_abs_le_half`.
+    See `theorem5_choice_exists` for existence of `0 < ϑ < 1` satisfying both. -/
 theorem theorem5_choice {n : ℕ} {sigmaXi2 v theta alpha eta : ℝ}
     (hsx : 0 < sigmaXi2) (hv : 0 ≤ v) (ht0 : 0 ≤ theta) (ht1 : theta < 1)
     (heta : 0 ≤ eta)
@@ -901,16 +964,75 @@ theorem witness_panel_kl_deriv_neg :
   · refine ⟨0, 2, ?_⟩
     norm_num
 
+/-- Nonvacuous instantiation of `theorem5_kl_bound_of_eigenvectors` (and hence
+    `theorem5_kl_bound` and `eigenvalue_abs_le_half`) at n = 2, σ_ξ² = 1, v = 1, ϑ = 1/2,
+    where E = [[0, -1/8], [-1/8, 0]] has eigenpairs (-1/8, ![1, 1]) and (1/8, ![1, -1]). -/
+theorem witness_theorem5_kl_bound_n2 :
+    let e : Fin 2 → ℝ := ![-(1 / 8), 1 / 8]
+    (-(1 / 2 : ℝ) * ∑ j : Fin 2, Real.log (1 + e j)) ≤ klBound 2 1 1 (1 / 2) := by
+  refine theorem5_kl_bound_of_eigenvectors (n := 2) (sigmaXi2 := 1) (v := 1) (theta := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    ![-(1 / 8), 1 / 8] (fun j => if j = 0 then ![1, 1] else ![1, -1]) ?_ ?_ ?_ ?_
+  · intro j
+    ext i
+    fin_cases j <;> fin_cases i <;>
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, errCorrMatrix, gammaEntry, returnVar] <;>
+      norm_num
+  · intro j h
+    have h0 := congrFun h 0
+    fin_cases j <;> simp at h0
+  · simp [Fin.sum_univ_two]
+  · simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two,
+          errCorrMatrix, gammaEntry, returnVar]
+    norm_num
+
+/-- Nonvacuous instantiation of `theorem5_power_bound` using `witness_theorem5_kl_bound_n2`. -/
+theorem witness_theorem5_power_bound :
+    let e : Fin 2 → ℝ := ![-(1 / 8), 1 / 8]
+    (5 / 100 : ℝ) + Real.sqrt ((-(1 / 2 : ℝ) * ∑ j : Fin 2, Real.log (1 + e j)) / 2) ≤
+      (5 / 100 : ℝ) + Real.sqrt (klBound 2 1 1 (1 / 2) / 2) :=
+  theorem5_power_bound witness_theorem5_kl_bound_n2 le_rfl
+
+/-- Nonvacuous instantiation of `theorem5_choice_exists` at n = 600, σ_ξ² = 0.0016,
+    v = 0.0256, η = 0.05. -/
+theorem witness_theorem5_choice_exists :
+    ∃ theta : ℝ, 0 < theta ∧ theta < 1 ∧
+      2 * (1 - theta) * (256 / 10000 : ℝ) ≤ (16 / 10000 : ℝ) ∧
+      klBound 600 (16 / 10000 : ℝ) (256 / 10000 : ℝ) theta ≤ 2 * (5 / 100 : ℝ) ^ 2 :=
+  theorem5_choice_exists 600 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Nonvacuous instantiation of `terminal_payout_eq` over ℝ with constant fair price. -/
+theorem witness_terminal_payout_eq :
+    ∀ t, t ≤ 2 → (fun _ : ℕ => (1 : ℝ)) t = (fun _ : ℕ => fun x : ℝ => x) t 1 :=
+  terminal_payout_eq (X := ℝ) 2 (fun _ x => x) (· - ·) 0
+    (fun _ _ h => sub_eq_zero.mp h) (fun _ _ _ => rfl) (fun _ _ => rfl)
+    (fun _ => 1) 1 rfl (fun _ _ => rfl) (fun _ _ => by simp)
+
+/-- Nonvacuous instantiation of `panel_kl_strictAnti` with μ = (1/10, 1/5, 1/2), 1/2 < 1. -/
+theorem witness_panel_kl_strictAnti :
+    let mu : Fin 3 → ℝ := ![1 / 10, 1 / 5, 1 / 2]
+    let gamma0 := (∑ j : Fin 3, mu j) / (3 : ℝ)
+    (3 : ℝ) * Real.log (1 + gamma0) - ∑ j : Fin 3, Real.log (1 + mu j) <
+      (3 : ℝ) * Real.log (1 / 2 + gamma0) - ∑ j : Fin 3, Real.log (1 / 2 + mu j) := by
+  have h := panel_kl_strictAnti (n := 3) (by norm_num) ![1 / 10, 1 / 5, 1 / 2]
+    (fun j => by fin_cases j <;> norm_num) ⟨0, 2, by norm_num⟩
+  exact h (Set.mem_Ioi.mpr (by norm_num : (0 : ℝ) < 1 / 2))
+    (Set.mem_Ioi.mpr (by norm_num : (0 : ℝ) < 1)) (by norm_num : (1 / 2 : ℝ) < 1)
+
 /-! ## Section 10: Axiom audit for every main theorem -/
 
 #print axioms theorem5_kl_bound
+#print axioms theorem5_kl_bound_of_eigenvectors
 #print axioms theorem5_power_bound
+#print axioms theorem5_power_bound_of_eigenvectors
 #print axioms theorem5_choice
 #print axioms theorem5_choice_exists
 #print axioms terminal_payout_eq
 #print axioms panel_kl_deriv_neg
 #print axioms panel_kl_strictAnti
 #print axioms gershgorin_bound_of_eigenvector
+#print axioms errCorrMatrix_trace_zero
+#print axioms errCorrMatrix_isHermitian
 #print axioms log_ineq_lower
 #print axioms log_ineq_upper
 #print axioms errCorrMatrix_half_frobenius_le_klBound
@@ -918,5 +1040,10 @@ theorem witness_panel_kl_deriv_neg :
 #print axioms witness_table1_theta099
 #print axioms witness_theorem5_choice
 #print axioms witness_panel_kl_deriv_neg
+#print axioms witness_theorem5_kl_bound_n2
+#print axioms witness_theorem5_power_bound
+#print axioms witness_theorem5_choice_exists
+#print axioms witness_terminal_payout_eq
+#print axioms witness_panel_kl_strictAnti
 
 end Result5

@@ -15,7 +15,17 @@ ceiling `ψ*(e_t) ≤ k`, 1D diffusion time reversal, and reflected Brownian mot
 local time) enter cleanly as explicit hypotheses rather than axioms.
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms.
-Compiled cleanly against Mathlib (Lean 4.36) via `lean_slot.sh`.
+Upgraded from `Result9.lean` to close the concrete fixable items identified in
+`STATEMENT_CHECK.md`:
+- Explicit variational `IsGreatest` / `sSup` characterizations of `psiStarQuad`
+  and `psiStarTruncQuad`, plus pointwise convergence `ψ*_m(z) → ψ*(z)` as `m → ∞`.
+- Limiting `x = 0` `IsGLB` companion to `min_capacity_cost_isLeast`.
+- Non-vacuity (`Nonempty ι` and `V₀ > 2k` entry condition) companions to
+  `advance_hire_eq_two_k`.
+- Direct links from `uniformBandVar` and `onDemandRWVar` to the integral
+  theorem `uniformBand_second_moment`.
+- Additional nonvacuous witnesses for `advance_hire_eq_two_k_nonvacuous`,
+  `gibbs_unique_capacity`, and `result9_core_comparison`.
 -/
 
 open scoped BigOperators
@@ -69,6 +79,21 @@ theorem fenchel_young_quad_eq_iff (x z : ℝ) :
   · intro h
     subst h
     ring
+
+/-- Variational optimality of `psiStarQuad`: `z² / 2` is the greatest value of
+    `x * z - psiQuad x` over all `x : ℝ`. -/
+theorem psiStarQuad_isGreatest (z : ℝ) :
+    IsGreatest ((fun x : ℝ => x * z - psiQuad x) '' univ) (psiStarQuad z) := by
+  refine ⟨⟨z, mem_univ z, ?_⟩, ?_⟩
+  · exact (fenchel_young_quad_eq_iff z z).mpr rfl
+  · rintro _ ⟨x, -, rfl⟩
+    exact fenchel_young_quad x z
+
+/-- `psiStarQuad z` equals the explicit Legendre–Fenchel supremum
+    `sup_{x : ℝ} {x z - ψ(x)}`. -/
+theorem psiStarQuad_eq_sSup (z : ℝ) :
+    psiStarQuad z = sSup ((fun x : ℝ => x * z - psiQuad x) '' univ) :=
+  (psiStarQuad_isGreatest z).csSup_eq.symm
 
 /-- Scaled capacity profit bound: `x e - T ψ(x / T) ≤ T ψ*(e)` for `T > 0`. -/
 theorem scaled_profit_le_quad {T : ℝ} (hT : 0 < T) (x e : ℝ) :
@@ -144,6 +169,63 @@ lemma psiStarTruncQuad_mono (z : ℝ) {m₁ m₂ : ℝ} (hm : m₁ ≤ m₂) :
   · rw [hz2]
     nlinarith [sq_nonneg (|z| - m₁)]
   · nlinarith
+
+/-- Variational optimality of `psiStarTruncQuad`: for `m ≥ 0`, the piecewise formula
+    is the greatest value of `x * z - psiQuad x` over `{x : ℝ | |x| ≤ m}`. -/
+theorem psiStarTruncQuad_isGreatest (z : ℝ) {m : ℝ} (hm : 0 ≤ m) :
+    IsGreatest ((fun x : ℝ => x * z - psiQuad x) '' {x : ℝ | |x| ≤ m})
+      (psiStarTruncQuad z m) := by
+  unfold psiStarTruncQuad
+  split_ifs with h
+  · refine ⟨⟨z, h, ?_⟩, ?_⟩
+    · exact (fenchel_young_quad_eq_iff z z).mpr rfl
+    · rintro _ ⟨x, -, rfl⟩
+      exact fenchel_young_quad x z
+  · have hlt : m < |z| := lt_of_not_ge h
+    constructor
+    · by_cases hz : 0 ≤ z
+      · refine ⟨m, by show |m| ≤ m; rw [abs_of_nonneg hm], ?_⟩
+        unfold psiQuad
+        rw [abs_of_nonneg hz]
+      · have hz' : z ≤ 0 := le_of_not_ge hz
+        refine ⟨-m, by show |-m| ≤ m; rw [abs_neg, abs_of_nonneg hm], ?_⟩
+        unfold psiQuad
+        rw [abs_of_nonpos hz']
+        ring
+    · rintro _ ⟨x, hx, rfl⟩
+      have hax : |x| ≤ m := hx
+      unfold psiQuad
+      have hxz : x * z ≤ |x| * |z| := by
+        calc x * z ≤ |x * z| := le_abs_self (x * z)
+          _ = |x| * |z| := abs_mul x z
+      have hx2 : x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+      dsimp only
+      rw [hx2]
+      have hprod : 0 ≤ (m - |x|) * (2 * |z| - m - |x|) :=
+        mul_nonneg (by linarith) (by linarith)
+      have hexp : 2 * (m * |z| - m ^ 2 / 2 - (|x| * |z| - |x| ^ 2 / 2)) =
+          (m - |x|) * (2 * |z| - m - |x|) := by ring
+      linarith
+
+/-- `psiStarTruncQuad z m` equals the explicit truncated Legendre–Fenchel supremum
+    `sup_{|x| ≤ m} {x z - ψ(x)}` for `m ≥ 0`. -/
+theorem psiStarTruncQuad_eq_sSup (z : ℝ) {m : ℝ} (hm : 0 ≤ m) :
+    psiStarTruncQuad z m =
+      sSup ((fun x : ℝ => x * z - psiQuad x) '' {x : ℝ | |x| ≤ m}) :=
+  (psiStarTruncQuad_isGreatest z hm).csSup_eq.symm
+
+/-- Exact attainment of the untruncated conjugate once `m ≥ |z|`. -/
+lemma psiStarTruncQuad_eq_psiStarQuad_of_abs_le (z : ℝ) {m : ℝ} (hm : |z| ≤ m) :
+    psiStarTruncQuad z m = psiStarQuad z := by
+  unfold psiStarTruncQuad psiStarQuad
+  simp [hm]
+
+/-- Pointwise convergence of the truncated conjugate: `ψ*_m(z) → ψ*(z)` as `m → ∞`. -/
+theorem psiStarTruncQuad_tendsto_psiStarQuad (z : ℝ) :
+    Filter.Tendsto (fun m : ℝ => psiStarTruncQuad z m) Filter.atTop (nhds (psiStarQuad z)) := by
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [Filter.eventually_ge_atTop |z|] with m hm
+  exact (psiStarTruncQuad_eq_psiStarQuad_of_abs_le z hm).symm
 
 /-! ## 2. Band half-width duality (Theorem 3.1 / Proposition 3.4 core) -/
 
@@ -244,6 +326,29 @@ theorem min_capacity_cost_isLeast {k : ℝ} (hk : 0 < k) {x : ℝ} (hx : x ≠ 0
   · rintro _ ⟨T, hT, rfl⟩
     exact min_capacity_cost_le hk hT x
 
+/-- Limiting case `x = 0` for `min_capacity_cost`: the infimum over `T > 0` is `0`,
+    approached as `T ↓ 0`. -/
+theorem min_capacity_cost_isGLB_zero {k : ℝ} (hk : 0 < k) :
+    IsGLB ((fun T : ℝ => (0 : ℝ) ^ 2 / (2 * T) + k * T) '' Ioi 0) 0 := by
+  constructor
+  · rintro _ ⟨T, hT, rfl⟩
+    have hT_pos : 0 < T := hT
+    positivity
+  · intro y hy
+    by_contra h
+    have hy_pos : 0 < y := lt_of_not_ge h
+    have hT_pos : 0 < y / (2 * k) := div_pos hy_pos (by linarith)
+    have hmem : (0 : ℝ) ^ 2 / (2 * (y / (2 * k))) + k * (y / (2 * k)) ∈
+        (fun T : ℝ => (0 : ℝ) ^ 2 / (2 * T) + k * T) '' Ioi 0 :=
+      ⟨y / (2 * k), hT_pos, rfl⟩
+    have hle : y ≤ (0 : ℝ) ^ 2 / (2 * (y / (2 * k))) + k * (y / (2 * k)) := hy hmem
+    have hk_ne : k ≠ 0 := ne_of_gt hk
+    have hval : (0 : ℝ) ^ 2 / (2 * (y / (2 * k))) + k * (y / (2 * k)) = y / 2 := by
+      have h0 : (0 : ℝ) ^ 2 = 0 := by norm_num
+      rw [h0, zero_div, zero_add]
+      field_simp [hk_ne]
+    linarith
+
 /-! ## 4. Free-entry inequality to zero-net-profit equality (Proposition 3.4) -/
 
 /-- If every active trader `i` satisfies `profit i ≤ bound i ≤ 0` and they do not
@@ -283,6 +388,48 @@ theorem advance_hire_eq_two_k {ι : Type*} [Fintype ι]
   have hzero : V i / 2 - k = 0 := (mul_eq_zero.mp (hb i)).resolve_left hTi_ne
   linarith
 
+/-- Non-vacuous companion to `advance_hire_eq_two_k`: assuming `Nonempty ι` (at least one
+    active advance contract), every active contract satisfies `V i = 2 * k` and there
+    exists a concrete contract witnessing `profit i = 0` and `V i = 2 * k`. -/
+theorem advance_hire_eq_two_k_nonvacuous {ι : Type*} [Fintype ι] [Nonempty ι]
+    (k : ℝ) (T profit V : ι → ℝ)
+    (hT : ∀ i, 0 < T i)
+    (h_le : ∀ i, profit i ≤ T i * (V i / 2 - k))
+    (h_entry : ∀ i, V i / 2 ≤ k)
+    (h_no_loss : 0 ≤ ∑ i : ι, profit i) :
+    (∀ i, V i = 2 * k) ∧ ∃ i : ι, profit i = 0 ∧ V i = 2 * k := by
+  have hbound : ∀ i, T i * (V i / 2 - k) ≤ 0 := fun i =>
+    mul_nonpos_of_nonneg_of_nonpos (le_of_lt (hT i)) (by linarith [h_entry i])
+  have ⟨hp, hb⟩ := zero_net_profit_of_free_entry profit (fun i => T i * (V i / 2 - k))
+    h_le hbound h_no_loss
+  have hV : ∀ i, V i = 2 * k := fun i => by
+    have hTi_ne : T i ≠ 0 := ne_of_gt (hT i)
+    have hzero : V i / 2 - k = 0 := (mul_eq_zero.mp (hb i)).resolve_left hTi_ne
+    linarith
+  obtain ⟨i₀⟩ := ‹Nonempty ι›
+  exact ⟨hV, i₀, hp i₀, hV i₀⟩
+
+/-- Entry-condition companion (`V₀ > 2k`): if the no-trade variance `V₀` strictly exceeds
+    `2k` and an empty contract set would force `V₀ ≤ 2k`, then `ι` is nonempty, every
+    active contract achieves `V i = 2k`, and a concrete active contract witnesses zero
+    net profit with `V i = 2k`. -/
+theorem advance_hire_active_of_entry_condition {ι : Type*} [Fintype ι]
+    (k V₀ : ℝ) (T profit V : ι → ℝ)
+    (h_V0 : 2 * k < V₀)
+    (h_empty_bound : IsEmpty ι → V₀ ≤ 2 * k)
+    (hT : ∀ i, 0 < T i)
+    (h_le : ∀ i, profit i ≤ T i * (V i / 2 - k))
+    (h_entry : ∀ i, V i / 2 ≤ k)
+    (h_no_loss : 0 ≤ ∑ i : ι, profit i) :
+    Nonempty ι ∧ (∀ i, V i = 2 * k) ∧ ∃ i : ι, profit i = 0 ∧ V i = 2 * k := by
+  have hne : Nonempty ι := by
+    by_contra h
+    have he : IsEmpty ι := not_nonempty_iff.mp h
+    linarith [h_empty_bound he]
+  have : Nonempty ι := hne
+  have hres := advance_hire_eq_two_k_nonvacuous k T profit V hT h_le h_entry h_no_loss
+  exact ⟨hne, hres.1, hres.2⟩
+
 /-! ## 5. Uniform band variance and core Result 9 vs. Result 1 comparison -/
 
 /-- The uniform probability density `1 / (2b)` on `[-b, b]` integrates to `1`. -/
@@ -307,8 +454,22 @@ def advanceVar (k : ℝ) : ℝ := 2 * k
 /-- Variance of a uniform band on `[-b, b]`. -/
 def uniformBandVar (b : ℝ) : ℝ := b ^ 2 / 3
 
+/-- Direct link between `uniformBandVar` and the integral second moment of `Uniform[-b, b]`. -/
+theorem uniformBandVar_eq_second_moment {b : ℝ} (hb : 0 < b) :
+    uniformBandVar b = (1 / (2 * b)) * ∫ z in (-b)..b, z ^ 2 := by
+  unfold uniformBandVar
+  exact (uniformBand_second_moment hb).symm
+
 /-- On-demand random-walk mean-square error (Result 9): `Uniform[-√(2k), √(2k)]`. -/
 def onDemandRWVar (k : ℝ) : ℝ := uniformBandVar (Real.sqrt (2 * k))
+
+/-- Direct integral expression for `onDemandRWVar k` when `k > 0`. -/
+theorem onDemandRWVar_eq_second_moment {k : ℝ} (hk : 0 < k) :
+    onDemandRWVar k =
+      (1 / (2 * Real.sqrt (2 * k))) *
+        ∫ z in (-Real.sqrt (2 * k))..Real.sqrt (2 * k), z ^ 2 := by
+  unfold onDemandRWVar
+  exact uniformBandVar_eq_second_moment (Real.sqrt_pos.mpr (by linarith))
 
 theorem onDemandRWVar_eq {k : ℝ} (hk : 0 ≤ k) :
     onDemandRWVar k = 2 * k / 3 := by
@@ -552,25 +713,64 @@ theorem witness_variational_limit :
   have hval : (3 / 100 : ℝ) * |(3 / 100 : ℝ)| = 9 / 10000 := by norm_num
   rwa [hsqrt, hval] at h
 
+/-- Nonvacuous witness instantiating `advance_hire_eq_two_k_nonvacuous` at `k = k0`. -/
+theorem witness_advance_hire_nonvacuous :
+    (∀ i : Fin 1, (fun _ : Fin 1 => 2 * k0) i = 2 * k0) ∧
+    ∃ i : Fin 1, (fun _ : Fin 1 => (0 : ℝ)) i = 0 ∧ (fun _ : Fin 1 => 2 * k0) i = 2 * k0 := by
+  exact advance_hire_eq_two_k_nonvacuous k0 (fun _ => 1) (fun _ => 0) (fun _ => 2 * k0)
+    (fun _ => by norm_num)
+    (fun _ => by linarith)
+    (fun _ => by linarith)
+    (by simp)
+
+/-- Nonvacuous witness instantiating `gibbs_unique_capacity` at `varsigma = 9 / 10000`, `k = k0`. -/
+theorem witness_gibbs_unique_capacity :
+    gibbsEPsiStar (9 / 10000) 1 = k0 ∧
+    (9 / 10000 : ℝ) / 1 = 2 * k0 ∧
+    ∀ T : ℝ, 0 < T → gibbsEPsiStar (9 / 10000) T = k0 → T = 1 := by
+  have h := gibbs_unique_capacity (show (0 : ℝ) < 9 / 10000 by norm_num) k0_pos
+  have hT : (9 / 10000 : ℝ) / (2 * k0) = 1 := by unfold k0; norm_num
+  simpa [hT] using h
+
+/-- Nonvacuous witness directly instantiating `result9_core_comparison` at `k = k0`. -/
+theorem witness_result9_core_comparison :
+    advanceVar k0 = 2 * k0 ∧
+    (∀ e : ℝ, psiStarQuad e ≤ k0 ↔ |e| ≤ Real.sqrt (2 * k0)) ∧
+    onDemandRWVar k0 = 2 * k0 / 3 ∧
+    advanceVar k0 / onDemandRWVar k0 = 3 ∧
+    Real.sqrt (advanceVar k0) / Real.sqrt (onDemandRWVar k0) = Real.sqrt 3 :=
+  result9_core_comparison k0_pos
+
 end
 
 end Result9
 
-/-! ## Axiom checks for all main theorems -/
+/-! ## Axiom checks for all main theorems (original and upgraded) -/
 
 #print axioms Result9.fenchel_young_quad
 #print axioms Result9.fenchel_young_quad_eq_iff
+#print axioms Result9.psiStarQuad_isGreatest
+#print axioms Result9.psiStarQuad_eq_sSup
 #print axioms Result9.scaled_profit_le_quad
 #print axioms Result9.scaled_profit_eq_iff_quad
+#print axioms Result9.psiStarTruncQuad_isGreatest
+#print axioms Result9.psiStarTruncQuad_eq_sSup
+#print axioms Result9.psiStarTruncQuad_eq_psiStarQuad_of_abs_le
+#print axioms Result9.psiStarTruncQuad_tendsto_psiStarQuad
 #print axioms Result9.band_halfwidth_weak_duality
 #print axioms Result9.psiStarQuad_le_iff_abs_le_sqrt
 #print axioms Result9.band_halfwidth_isGreatest_quad
 #print axioms Result9.band_halfwidth_isLeast_quad
 #print axioms Result9.min_capacity_cost_isLeast
+#print axioms Result9.min_capacity_cost_isGLB_zero
 #print axioms Result9.zero_net_profit_of_free_entry
 #print axioms Result9.advance_hire_eq_two_k
+#print axioms Result9.advance_hire_eq_two_k_nonvacuous
+#print axioms Result9.advance_hire_active_of_entry_condition
 #print axioms Result9.uniformBand_density_integral
 #print axioms Result9.uniformBand_second_moment
+#print axioms Result9.uniformBandVar_eq_second_moment
+#print axioms Result9.onDemandRWVar_eq_second_moment
 #print axioms Result9.advanceVar_div_onDemandRWVar
 #print axioms Result9.rms_advance_div_onDemandRW
 #print axioms Result9.result9_core_comparison
@@ -586,3 +786,6 @@ end Result9
 #print axioms Result9.witness_rms_mixed2k_bounds
 #print axioms Result9.witness_two_level_separation
 #print axioms Result9.witness_variational_limit
+#print axioms Result9.witness_advance_hire_nonvacuous
+#print axioms Result9.witness_gibbs_unique_capacity
+#print axioms Result9.witness_result9_core_comparison

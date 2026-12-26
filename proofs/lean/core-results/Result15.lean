@@ -663,7 +663,7 @@ theorem table_row1_coexist :
   · unfold eMean monographParams; norm_num
   · unfold mRepro monographParams; norm_num
   · rw [monograph_nRepro]; unfold mRepro monographParams; norm_num
-  · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
+  · exact (coexist_iff _).mpr (by rw [monograph_nRepro]; unfold mRepro monographParams; norm_num)
 
 /-- Row 2: `c = 0.0, δ = 0.14` ⇒ `e_m = 7/10 = 0.7000`, `m = 20/7`, `1/n + 1/m = 3/5 = 0.6000` (Coexist). -/
 theorem table_row2_coexist :
@@ -674,7 +674,7 @@ theorem table_row2_coexist :
   · unfold eMean monographParams; norm_num
   · unfold mRepro monographParams; norm_num
   · rw [monograph_nRepro]; unfold mRepro monographParams; norm_num
-  · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
+  · exact (coexist_iff _).mpr (by rw [monograph_nRepro]; unfold mRepro monographParams; norm_num)
 
 /-- Row 3: `c = 1.2, δ = 0.14` ⇒ `e_m = 7/22 ≈ 0.3182`, `m = 44/7`, `1/n + 1/m = 9/22 ≈ 0.4091` (Coexist). -/
 theorem table_row3_coexist :
@@ -685,7 +685,7 @@ theorem table_row3_coexist :
   · unfold eMean monographParams; norm_num
   · unfold mRepro monographParams; norm_num
   · rw [monograph_nRepro]; unfold mRepro monographParams; norm_num
-  · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
+  · exact (coexist_iff _).mpr (by rw [monograph_nRepro]; unfold mRepro monographParams; norm_num)
 
 /-- Row 4: `c = 1.2, δ = 0.25` ⇒ `e_m = 25/44 ≈ 0.5682`, `m = 88/25`, `1/n + 1/m = 47/88 ≈ 0.5341` (Coexist). -/
 theorem table_row4_coexist :
@@ -696,7 +696,7 @@ theorem table_row4_coexist :
   · unfold eMean monographParams; norm_num
   · unfold mRepro monographParams; norm_num
   · rw [monograph_nRepro]; unfold mRepro monographParams; norm_num
-  · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
+  · exact (coexist_iff _).mpr (by rw [monograph_nRepro]; unfold mRepro monographParams; norm_num)
 
 /-- Row 5: `c = 0.0, δ = 0.30` ⇒ `e_m = 3/2 = 1.5000 = E`, `m = 4/3`, `1/n + 1/m = 1` (Boundary). -/
 theorem table_row5_boundary :
@@ -707,7 +707,7 @@ theorem table_row5_boundary :
   · unfold eMean monographParams; norm_num
   · unfold mRepro monographParams; norm_num
   · rw [monograph_nRepro]; unfold mRepro monographParams; norm_num
-  · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
+  · exact (boundary_iff _).mpr (by rw [monograph_nRepro]; unfold mRepro monographParams; norm_num)
 
 /-- Row 6: `c = 0.0, δ = 0.35` ⇒ `e_m = 7/4 = 1.7500 > E`, `min(E, e_m) = 3/2`,
 `m = 8/7`, `1/n + 1/m = 9/8 = 1.1250 > 1` (Correctors die out). -/
@@ -721,11 +721,198 @@ theorem table_row6_extinct :
   · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
   · unfold mRepro monographParams; norm_num
   · rw [monograph_nRepro]; unfold mRepro monographParams; norm_num
-  · rw [monograph_standaloneError]; unfold eMean monographParams; norm_num
+  · exact (extinct_iff _).mpr (by rw [monograph_nRepro]; unfold mRepro monographParams; norm_num)
+
+/-! ## 6b. Explicit Constant Steady-State ODE Trajectory Witness -/
+
+/-- Constant steady-state believer push `F* = v n e_m / (v + n e_m)` for `j = 0`. -/
+noncomputable def steadyF (p : Params) : ℝ :=
+  p.v * nRepro p * eMean p / (p.v + nRepro p * eMean p)
+
+/-- Constant steady-state corrector wealth `w* = (F* - e_m) / L`. -/
+noncomputable def steadyW (p : Params) : ℝ :=
+  (steadyF p - eMean p) / p.L
+
+/-- Constant steady-state instant return `r* = L y e_m = δ / (1 + c)`. -/
+noncomputable def steadyR (p : Params) : ℝ :=
+  p.L * p.y * eMean p
+
+lemma steadyF_den_pos (p : Params) : 0 < p.v + nRepro p * eMean p := by
+  have h1 : 0 < nRepro p * eMean p := mul_pos (nRepro_pos p) (eMean_pos p)
+  linarith [p.hv]
+
+lemma steadyF_pos (p : Params) : 0 < steadyF p := by
+  unfold steadyF
+  exact div_pos (mul_pos (mul_pos p.hv (nRepro_pos p)) (eMean_pos p)) (steadyF_den_pos p)
+
+lemma steadyF_lt_v (p : Params) : steadyF p < p.v := by
+  unfold steadyF
+  rw [div_lt_iff₀ (steadyF_den_pos p)]
+  have hv2 : 0 < p.v * p.v := mul_pos p.hv p.hv
+  linarith
+
+lemma eMean_lt_steadyF (p : Params) (hcoex : eMean p < standaloneError p) :
+    eMean p < steadyF p := by
+  unfold steadyF
+  rw [lt_div_iff₀ (steadyF_den_pos p)]
+  have hn_ne : nRepro p ≠ 0 := ne_of_gt (nRepro_pos p)
+  have hsub : p.v * nRepro p - p.v - nRepro p * eMean p =
+      nRepro p * (standaloneError p - eMean p) := by
+    unfold standaloneError
+    field_simp
+  have hpos : 0 < nRepro p * (standaloneError p - eMean p) :=
+    mul_pos (nRepro_pos p) (sub_pos.mpr hcoex)
+  have heq : p.v * nRepro p * eMean p - eMean p * (p.v + nRepro p * eMean p) =
+      eMean p * (p.v * nRepro p - p.v - nRepro p * eMean p) := by ring
+  have hpos2 : 0 < eMean p * (p.v * nRepro p - p.v - nRepro p * eMean p) := by
+    rw [hsub]
+    exact mul_pos (eMean_pos p) hpos
+  linarith
+
+lemma steadyW_pos (p : Params) (hcoex : eMean p < standaloneError p) : 0 < steadyW p := by
+  unfold steadyW
+  exact div_pos (sub_pos.mpr (eMean_lt_steadyF p hcoex)) p.hL
+
+lemma steady_error_eq (p : Params) (_hcoex : eMean p < standaloneError p) :
+    steadyF p - min (steadyF p) (p.L * steadyW p) = eMean p := by
+  have hLw : p.L * steadyW p = steadyF p - eMean p := by
+    unfold steadyW
+    have hL : p.L ≠ 0 := ne_of_gt p.hL
+    field_simp
+  have hle : p.L * steadyW p ≤ steadyF p := by
+    rw [hLw]
+    linarith [eMean_pos p]
+  rw [min_eq_right hle, hLw]
+  ring
+
+lemma steady_F_ode_eq_zero (p : Params) :
+    -p.a * steadyF p + p.γ * eMean p * (1 - steadyF p / p.v) = 0 := by
+  unfold steadyF
+  have hden : p.v + nRepro p * eMean p ≠ 0 := ne_of_gt (steadyF_den_pos p)
+  have hv : p.v ≠ 0 := ne_of_gt p.hv
+  have hγ : p.γ = p.a * nRepro p := by
+    unfold nRepro
+    have ha : p.a ≠ 0 := ne_of_gt p.ha
+    field_simp
+  rw [hγ]
+  field_simp
+  ring
+
+lemma steady_r_eq (p : Params) : steadyR p = p.δ / (1 + p.c) := by
+  unfold steadyR eMean
+  have hL : p.L ≠ 0 := ne_of_gt p.hL
+  have hy : p.y ≠ 0 := ne_of_gt p.hy
+  have hc : 1 + p.c ≠ 0 := ne_of_gt (one_add_c_pos p)
+  field_simp
+
+lemma steady_w_ode_eq_zero (p : Params) :
+    steadyW p * (steadyR p + p.c * steadyR p - p.δ) = 0 := by
+  rw [steady_r_eq]
+  have hc : 1 + p.c ≠ 0 := ne_of_gt (one_add_c_pos p)
+  have hzero : p.δ / (1 + p.c) + p.c * (p.δ / (1 + p.c)) - p.δ = 0 := by
+    field_simp
+    ring
+  rw [hzero, mul_zero]
+
+lemma steady_r_const_eq (p : Params) :
+    steadyR p = p.L * (p.y * eMean p - 0) := by
+  unfold steadyR
+  ring
+
+/-- Along the constant steady-state trajectory `(F*, w*, e_m)` with `r = I_delay = r*`,
+the general-`c` integral identity holds for every `T : ℝ` with zero in-transit remainder. -/
+theorem steady_state_integral_identity (p : Params) (hcoex : eMean p < standaloneError p) (T : ℝ) :
+    (1 + p.c) * p.L * p.y * (∫ _t in (0 : ℝ)..T, eMean p) - p.δ * T =
+      (Real.log (steadyW p) - Real.log (steadyW p)) +
+        (1 + p.c) * p.L * (eMean p - eMean p) +
+        p.c * ((∫ _t in (0 : ℝ)..T, steadyR p) - (∫ _t in (0 : ℝ)..T, steadyR p)) := by
+  refine general_c_integral_identity
+    (w := fun _ => steadyW p) (e := fun _ => eMean p) (e' := fun _ => 0)
+    (r := fun _ => steadyR p) (I_delay := fun _ => steadyR p)
+    (fun _ _ => ne_of_gt (steadyW_pos p hcoex))
+    (fun t _ => ?_)
+    (fun t _ => hasDerivAt_const t (eMean p))
+    (fun _ _ => steady_r_const_eq p)
+    intervalIntegrable_const
+    intervalIntegrable_const
+    intervalIntegrable_const
+  rw [steady_w_ode_eq_zero p]
+  exact hasDerivAt_const t (steadyW p)
+
+/-- Non-vacuous instantiation of `tendsto_mean_error_eMean` on the explicit
+constant steady-state ODE trajectory `(F, w, e) = (F*, w*, e_m)` whenever `e_m < E`. -/
+theorem steady_state_tendsto_mean_error_eMean (p : Params)
+    (hcoex : eMean p < standaloneError p) :
+    Tendsto (fun T : ℝ => (1 / T) * (∫ _t in (0 : ℝ)..T, eMean p))
+      atTop (nhds (eMean p)) := by
+  have hw_pos : 0 < steadyW p := steadyW_pos p hcoex
+  have he_lo : 0 ≤ eMean p := le_of_lt (eMean_pos p)
+  have he_hi : eMean p ≤ p.v :=
+    le_of_lt (lt_trans (eMean_lt_steadyF p hcoex) (steadyF_lt_v p))
+  refine tendsto_mean_error_eMean p
+    (w := fun _ => steadyW p) (e := fun _ => eMean p) (R := fun _ => 0)
+    (w_lo := steadyW p) (w_hi := steadyW p) (C := 0)
+    hw_pos le_rfl le_rfl he_lo he_hi ?_
+  filter_upwards with T
+  refine ⟨le_rfl, le_rfl, he_lo, he_hi, by norm_num, ?_⟩
+  simpa [sub_self] using steady_state_integral_identity p hcoex T
+
+/-- Non-vacuous instantiation of `mean_error_le_eMean_add_bound` on the explicit
+constant steady-state ODE trajectory `(F, w, e) = (F*, w*, e_m)` for every `T > 0`. -/
+theorem steady_state_mean_error_le_eMean_add_bound (p : Params)
+    (hcoex : eMean p < standaloneError p) {T : ℝ} (hT : 0 < T) :
+    (1 / T) * (∫ _t in (0 : ℝ)..T, eMean p) ≤
+      eMean p + ((Real.log (steadyW p) - Real.log (steadyW p) + (1 + p.c) * p.L * p.v + p.c * 0) /
+        ((1 + p.c) * p.L * p.y)) / T := by
+  have hw_pos : 0 < steadyW p := steadyW_pos p hcoex
+  have he_lo : 0 ≤ eMean p := le_of_lt (eMean_pos p)
+  have he_hi : eMean p ≤ p.v :=
+    le_of_lt (lt_trans (eMean_lt_steadyF p hcoex) (steadyF_lt_v p))
+  exact mean_error_le_eMean_add_bound p
+    (w := fun _ => steadyW p) (e := fun _ => eMean p) (R := fun _ => 0)
+    (w_hi := steadyW p) (C := 0)
+    hw_pos hw_pos hT le_rfl he_hi he_lo (by norm_num)
+    (by simpa [sub_self] using steady_state_integral_identity p hcoex T)
+
+/-- Non-vacuous instantiation of `mean_error_le_standalone_add_bound` on the explicit
+constant steady-state ODE trajectory `(F, w, e) = (F*, w*, e_m)` for every `T > 0`. -/
+theorem steady_state_mean_error_le_standalone_add_bound (p : Params)
+    (hcoex : eMean p < standaloneError p) {T : ℝ} (hT : 0 < T) :
+    (1 / T) * (∫ _t in (0 : ℝ)..T, eMean p) ≤
+      standaloneError p + (p.v * (Real.log (steadyF p) - Real.log (steadyF p)) / p.γ) / T := by
+  have hF_pos : 0 < steadyF p := steadyF_pos p
+  have he_le_F : eMean p ≤ steadyF p := le_of_lt (eMean_lt_steadyF p hcoex)
+  refine mean_error_le_standalone_add_bound p
+    (F := fun _ => steadyF p) (e := fun _ => eMean p) (F_lo := steadyF p)
+    hF_pos hT (fun _ _ => hF_pos) le_rfl (fun t _ => ?_) (fun _ _ => he_le_F)
+    intervalIntegrable_const intervalIntegrable_const
+  rw [steady_F_ode_eq_zero p]
+  exact hasDerivAt_const t (steadyF p)
+
+/-- Concrete explicit steady-state witness at Table Row 1 (`c = 0, δ = 1/20`):
+`F* = 2/3`, `w* = 25/24`, `e_m = 1/4`, `r* = 1/20`, satisfying `e = F - min(F, Lw)`
+and instantiating `tendsto_mean_error_eMean`. -/
+theorem table_row1_steady_state_witness :
+    let p := monographParams 0 (1 / 20) (by norm_num) (by norm_num)
+    steadyF p = 2 / 3 ∧
+    steadyW p = 25 / 24 ∧
+    steadyR p = 1 / 20 ∧
+    steadyF p - min (steadyF p) (p.L * steadyW p) = eMean p ∧
+    Tendsto (fun T : ℝ => (1 / T) * (∫ _t in (0 : ℝ)..T, eMean p))
+      atTop (nhds (eMean p)) := by
+  have hcoex :
+      eMean (monographParams 0 (1 / 20) (by norm_num) (by norm_num)) <
+        standaloneError (monographParams 0 (1 / 20) (by norm_num) (by norm_num)) :=
+    table_row1_coexist.2.2.2
+  refine ⟨?_, ?_, ?_, steady_error_eq _ hcoex, steady_state_tendsto_mean_error_eMean _ hcoex⟩
+  · unfold steadyF nRepro eMean monographParams; norm_num
+  · unfold steadyW steadyF nRepro eMean monographParams; norm_num
+  · unfold steadyR eMean monographParams; norm_num
 
 /-! ## 7. Axiom Audit -/
 
 #print axioms eMean_eq_v_div_mRepro
+#print axioms standaloneError_sub_eMean
 #print axioms coexist_iff
 #print axioms boundary_iff
 #print axioms extinct_iff
@@ -736,6 +923,7 @@ theorem table_row6_extinct :
 #print axioms eMean_halving_delta
 #print axioms eMean_strictMono_delta
 #print axioms eMean_strictAnti_c
+#print axioms eMean_indep_gamma
 #print axioms quiet_spell_doubling_wealth
 #print axioms hasDerivAt_log_w_add_Le
 #print axioms integral_instant_return
@@ -757,5 +945,10 @@ theorem table_row6_extinct :
 #print axioms table_row4_coexist
 #print axioms table_row5_boundary
 #print axioms table_row6_extinct
+#print axioms steady_state_integral_identity
+#print axioms steady_state_tendsto_mean_error_eMean
+#print axioms steady_state_mean_error_le_eMean_add_bound
+#print axioms steady_state_mean_error_le_standalone_add_bound
+#print axioms table_row1_steady_state_witness
 
 end Result15

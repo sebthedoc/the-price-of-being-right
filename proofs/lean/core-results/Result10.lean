@@ -659,10 +659,525 @@ theorem bathtubWitness_le :
     (by intro ω; fin_cases ω <;> norm_num)
   simpa using h
 
+/-!
+## Section 6: Random `F_0`-measurable opening price `p0` and Ito-isometry / trading bridges
+
+Closes the finite-space scope gaps noted in `STATEMENT_CHECK.md`:
+- `RandomOpenContractModel`: allows `p0 : Omega → ℝ` (`F_0`-measurable opening price)
+  with `E[p0 * N] = 0`, embedding `ContractModel` as the constant-`p0` special case.
+- `theorem_wi_thm_contract_part1_of_ito_isometry`: connects `m.Ssq = S_vol ^ 2`
+  (the Ito-isometry noise-volatility definition of `S`) directly to the ceiling.
+- `theorem_wi_thm_contract_part1_of_trading_split`: separates the two tower-property
+  cancellations `E[Xhat_t * (xi - p_t)] = 0` and `E[(X_t - Xhat_t) * p_t] = 0`.
+-/
+
+/-- Finite probability model allowing an `F_0`-measurable (random) opening price
+`p0 : Omega → ℝ` satisfying `E[p0 * N] = 0`. -/
+structure RandomOpenContractModel (Omega : Type*) [Fintype Omega] where
+  w : Omega → ℝ
+  xi : Omega → ℝ
+  p0 : Omega → ℝ
+  p1 : Omega → ℝ
+  N : Omega → ℝ
+  hw_nonneg : ∀ ω, 0 ≤ w ω
+  hw_sum : ∑ ω, w ω = 1
+  h_forecast_orth : ∑ ω, w ω * (xi ω - p1 ω) * N ω = 0
+  h_p0_N_orth : ∑ ω, w ω * p0 ω * N ω = 0
+  h_pyth_orth : ∑ ω, w ω * (p1 ω - p0 ω) * (xi ω - p1 ω) = 0
+
+/-- Every deterministic-`p0` `ContractModel` embeds into `RandomOpenContractModel`. -/
+def ContractModel.toRandomOpen {Omega : Type*} [Fintype Omega]
+    (m : ContractModel Omega) : RandomOpenContractModel Omega where
+  w := m.w
+  xi := m.xi
+  p0 := fun _ => m.p0
+  p1 := m.p1
+  N := m.N
+  hw_nonneg := m.hw_nonneg
+  hw_sum := m.hw_sum
+  h_forecast_orth := m.h_forecast_orth
+  h_p0_N_orth := by
+    have : ∑ ω, m.w ω * m.p0 * m.N ω = m.p0 * ∑ ω, m.w ω * m.N ω := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun ω _ => ?_
+      ring
+    rw [this, m.h_N_mean_zero, mul_zero]
+  h_pyth_orth := m.h_pyth_orth
+
+namespace RandomOpenContractModel
+
+variable {Omega : Type*} [Fintype Omega] (m : RandomOpenContractModel Omega)
+
+noncomputable def G : ℝ := ∑ ω, m.w ω * m.xi ω * m.N ω
+
+noncomputable def Ssq : ℝ := ∑ ω, m.w ω * m.N ω ^ 2
+
+noncomputable def S : ℝ := Real.sqrt m.Ssq
+
+noncomputable def M0 : ℝ := ∑ ω, m.w ω * (m.xi ω - m.p0 ω) ^ 2
+
+noncomputable def M1 : ℝ := ∑ ω, m.w ω * (m.xi ω - m.p1 ω) ^ 2
+
+noncomputable def priceVar : ℝ := ∑ ω, m.w ω * (m.p1 ω - m.p0 ω) ^ 2
+
+/-- Equation `wi:eq:GN` for random `F_0`-measurable opening price `p0`:
+`G = E[(p1 - p0) * N]`. -/
+theorem expected_profit_eq_price_change_cov_random_p0 :
+    m.G = ∑ ω, m.w ω * (m.p1 ω - m.p0 ω) * m.N ω := by
+  have h1 : ∑ ω, m.w ω * (m.xi ω - m.p1 ω) * m.N ω =
+      (∑ ω, m.w ω * m.xi ω * m.N ω) - ∑ ω, m.w ω * m.p1 ω * m.N ω := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun ω _ => ?_
+    ring
+  have hG : m.G = ∑ ω, m.w ω * m.p1 ω * m.N ω := by
+    rw [m.h_forecast_orth] at h1
+    unfold G
+    linarith
+  have hsub : ∑ ω, m.w ω * (m.p1 ω - m.p0 ω) * m.N ω =
+      (∑ ω, m.w ω * m.p1 ω * m.N ω) - ∑ ω, m.w ω * m.p0 ω * m.N ω := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun ω _ => ?_
+    ring
+  rw [hG, hsub, m.h_p0_N_orth, sub_zero]
+
+/-- Pythagorean decomposition for random `F_0`-measurable opening price `p0`:
+`M0 = M1 + E[(p1 - p0)^2]`. -/
+theorem pythagorean_error_decomp_random_p0 :
+    m.M0 = m.M1 + m.priceVar := by
+  unfold M0 M1 priceVar
+  have h_expand : ∀ ω : Omega,
+      m.w ω * (m.xi ω - m.p0 ω) ^ 2 =
+        m.w ω * (m.xi ω - m.p1 ω) ^ 2 +
+        m.w ω * (m.p1 ω - m.p0 ω) ^ 2 +
+        2 * (m.w ω * (m.p1 ω - m.p0 ω) * (m.xi ω - m.p1 ω)) := by
+    intro ω
+    ring
+  simp_rw [h_expand, Finset.sum_add_distrib, ← Finset.mul_sum, m.h_pyth_orth, mul_zero, add_zero]
+
+lemma priceVar_eq_M0_sub_M1 : m.priceVar = m.M0 - m.M1 := by
+  linarith [m.pythagorean_error_decomp_random_p0]
+
+end RandomOpenContractModel
+
+/-- **Result 10, Theorem `wi:thm:contract` (i) with random `F_0`-measurable `p0`**:
+`|G| ≤ S * sqrt(M0 - M1)`. -/
+theorem theorem_wi_thm_contract_part1_random_p0_abs {Omega : Type*} [Fintype Omega]
+    (m : RandomOpenContractModel Omega) :
+    |m.G| ≤ m.S * Real.sqrt (m.M0 - m.M1) := by
+  rw [m.expected_profit_eq_price_change_cov_random_p0]
+  have hcs := weighted_cauchy_schwarz_abs m.w (fun ω => m.p1 ω - m.p0 ω) m.N m.hw_nonneg
+  calc |∑ ω, m.w ω * (m.p1 ω - m.p0 ω) * m.N ω|
+      ≤ Real.sqrt m.priceVar * m.S := hcs
+    _ = m.S * Real.sqrt m.priceVar := mul_comm _ _
+    _ = m.S * Real.sqrt (m.M0 - m.M1) := by rw [m.priceVar_eq_M0_sub_M1]
+
+/-- **Result 10, Theorem `wi:thm:contract` (i) with random `F_0`-measurable `p0`**:
+`G ≤ S * sqrt(M0 - M1)`. -/
+theorem theorem_wi_thm_contract_part1_random_p0 {Omega : Type*} [Fintype Omega]
+    (m : RandomOpenContractModel Omega) :
+    m.G ≤ m.S * Real.sqrt (m.M0 - m.M1) :=
+  (le_abs_self m.G).trans (theorem_wi_thm_contract_part1_random_p0_abs m)
+
+/-- Noise-volatility / Ito-isometry bridge: if `E[N^2] = S_vol^2` with `S_vol ≥ 0`,
+then `G ≤ S_vol * sqrt(M0 - M1)`. -/
+theorem theorem_wi_thm_contract_part1_of_ito_isometry {Omega : Type*} [Fintype Omega]
+    (m : ContractModel Omega) {S_vol : ℝ}
+    (hS_vol : 0 ≤ S_vol)
+    (h_ito : m.Ssq = S_vol ^ 2) :
+    m.G ≤ S_vol * Real.sqrt (m.M0 - m.M1) := by
+  have hS : m.S = S_vol := by
+    unfold ContractModel.S
+    rw [h_ito, Real.sqrt_sq hS_vol]
+  simpa [hS] using theorem_wi_thm_contract_part1 m
+
+/-- Multi-period trading bridge with the two tower-property cancellations separated:
+`E[Xhat_t * (xi - p_t)] = 0` and `E[(X_t - Xhat_t) * p_t] = 0`. -/
+theorem theorem_wi_thm_contract_part1_of_trading_split
+    {Omega Time : Type*} [Fintype Omega] [Fintype Time]
+    (m : ContractModel Omega)
+    (X Xhat p : Time → Omega → ℝ)
+    (noise : Omega → ℝ)
+    (h_Xhat_orth : ∀ t : Time, ∑ ω, m.w ω * Xhat t ω * (m.xi ω - p t ω) = 0)
+    (h_X_price_orth : ∀ t : Time, ∑ ω, m.w ω * (X t ω - Xhat t ω) * p t ω = 0)
+    (h_N_def : ∀ ω : Omega,
+      m.N ω = (∑ t : Time, (X t ω - Xhat t ω)) + noise ω)
+    (h_noise_orth : ∑ ω, m.w ω * m.xi ω * noise ω = 0) :
+    (∑ t : Time, ∑ ω, m.w ω * X t ω * (m.xi ω - p t ω)) ≤
+      m.S * Real.sqrt (m.M0 - m.M1) := by
+  refine theorem_wi_thm_contract_part1_of_trading m X Xhat p noise ?_ h_N_def h_noise_orth
+  intro t
+  have h1 : ∑ ω, m.w ω * X t ω * (m.xi ω - p t ω) =
+      (∑ ω, m.w ω * (X t ω - Xhat t ω) * (m.xi ω - p t ω)) +
+        ∑ ω, m.w ω * Xhat t ω * (m.xi ω - p t ω) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun ω _ => ?_
+    ring
+  have h2 : ∑ ω, m.w ω * (X t ω - Xhat t ω) * (m.xi ω - p t ω) =
+      (∑ ω, m.w ω * (X t ω - Xhat t ω) * m.xi ω) -
+        ∑ ω, m.w ω * (X t ω - Xhat t ω) * p t ω := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun ω _ => ?_
+    ring
+  linarith [h_Xhat_orth t, h_X_price_orth t]
+
+/-!
+## Section 7: Strengthened Part (ii) — continuous & discrete Gaussian bathtub bounds
+and numerical bounds on `phi(0)`
+
+Directly connects `bathtub_pointwise`, `bathtub_expectation`,
+`stdNormal_tail_first_moment`, and `theorem_wi_thm_contract_part2_of_tail`.
+-/
+
+/-- The standard normal PDF `phi` is integrable on `ℝ`. -/
+lemma integrable_stdNormalPdf : Integrable stdNormalPdf volume := by
+  have h : Integrable (fun u : ℝ => Real.exp (-(1 / 2 : ℝ) * u ^ 2)) volume :=
+    integrable_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 1 / 2)
+  have heq : stdNormalPdf =
+      fun u : ℝ => (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(1 / 2 : ℝ) * u ^ 2) := by
+    funext u
+    unfold stdNormalPdf
+    congr 2
+    ring
+  rw [heq]
+  exact h.const_mul _
+
+/-- `u * phi(u)` is integrable on `ℝ` (proved by reflecting the `Ioi 0` integral). -/
+lemma integrable_mul_stdNormalPdf :
+    Integrable (fun u : ℝ => u * stdNormalPdf u) volume := by
+  have hIoi : IntegrableOn (fun u : ℝ => u * stdNormalPdf u) (Ioi 0) :=
+    integrableOn_Ioi_deriv_of_nonneg'
+      (fun x _ => hasDerivAt_neg_stdNormalPdf x)
+      (fun x hx => mul_nonneg hx.le (stdNormalPdf_nonneg x))
+      tendsto_neg_stdNormalPdf_atTop
+  have hind_Ioi : Integrable ((Ioi (0 : ℝ)).indicator (fun u : ℝ => u * stdNormalPdf u)) volume :=
+    hIoi.integrable_indicator measurableSet_Ioi
+  have hind_Iio :
+      Integrable (fun u : ℝ => (Ioi (0 : ℝ)).indicator (fun v : ℝ => v * stdNormalPdf v) (-u))
+        volume :=
+    hind_Ioi.comp_neg
+  have hsub :
+      Integrable
+        (fun u : ℝ =>
+          (Ioi (0 : ℝ)).indicator (fun v : ℝ => v * stdNormalPdf v) u -
+            (Ioi (0 : ℝ)).indicator (fun v : ℝ => v * stdNormalPdf v) (-u))
+        volume :=
+    hind_Ioi.sub hind_Iio
+  have heq :
+      (fun u : ℝ =>
+        (Ioi (0 : ℝ)).indicator (fun v : ℝ => v * stdNormalPdf v) u -
+          (Ioi (0 : ℝ)).indicator (fun v : ℝ => v * stdNormalPdf v) (-u)) =
+      fun u : ℝ => u * stdNormalPdf u := by
+    funext u
+    rcases lt_trichotomy u 0 with hneg | rfl | hpos
+    · have h1 : u ∉ Ioi (0 : ℝ) := not_lt_of_ge hneg.le
+      have h2 : -u ∈ Ioi (0 : ℝ) := by simp [hneg]
+      simp [Set.indicator, h1, h2, stdNormalPdf_even]
+    · simp [Set.indicator]
+    · have h1 : u ∈ Ioi (0 : ℝ) := hpos
+      have h2 : -u ∉ Ioi (0 : ℝ) := by simp [hpos.le]
+      simp [Set.indicator, h1, h2]
+  rwa [heq] at hsub
+
+lemma integrable_sub_mul_stdNormalPdf (z : ℝ) :
+    Integrable (fun u : ℝ => (u - z) * stdNormalPdf u) volume := by
+  have h : (fun u : ℝ => (u - z) * stdNormalPdf u) =
+      fun u : ℝ => u * stdNormalPdf u - z * stdNormalPdf u := by
+    funext u; ring
+  rw [h]
+  exact integrable_mul_stdNormalPdf.sub (integrable_stdNormalPdf.const_mul z)
+
+/-- **Continuous standard normal Neyman-Pearson / bathtub inequality**:
+for any `[0, 1]`-valued measurable `p : ℝ → ℝ` with `E[p(U)] = P(U > z)` under
+`U ~ N(0, 1)`, the upper-tail indicator `1_{u > z}` maximizes `E[p(U) * U]`. -/
+theorem stdNormal_bathtub_expectation
+    (p : ℝ → ℝ) (z : ℝ)
+    (hp_meas : AEStronglyMeasurable p volume)
+    (hp0 : ∀ u, 0 ≤ p u)
+    (hp1 : ∀ u, p u ≤ 1)
+    (hmean : ∫ u : ℝ, p u * stdNormalPdf u = ∫ u in Ioi z, stdNormalPdf u) :
+    ∫ u : ℝ, p u * u * stdNormalPdf u ≤ ∫ u in Ioi z, u * stdNormalPdf u := by
+  have hphi_int : Integrable stdNormalPdf volume := integrable_stdNormalPdf
+  have huphi_int : Integrable (fun u : ℝ => u * stdNormalPdf u) volume := integrable_mul_stdNormalPdf
+  have hp_phi_int : Integrable (fun u : ℝ => p u * stdNormalPdf u) volume := by
+    refine hphi_int.mono' (hp_meas.mul hphi_int.aestronglyMeasurable) ?_
+    filter_upwards with u
+    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hp0 u) (stdNormalPdf_nonneg u))]
+    exact mul_le_of_le_one_left (stdNormalPdf_nonneg u) (hp1 u)
+  have hp_uphi_int : Integrable (fun u : ℝ => p u * u * stdNormalPdf u) volume := by
+    refine huphi_int.norm.mono'
+      ((hp_meas.mul continuous_id.aestronglyMeasurable).mul hphi_int.aestronglyMeasurable) ?_
+    filter_upwards with u
+    rw [mul_assoc, norm_mul, Real.norm_eq_abs, abs_of_nonneg (hp0 u)]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hp1 u)
+  have hp_sub_int : Integrable (fun u : ℝ => p u * (u - z) * stdNormalPdf u) volume := by
+    have heq : (fun u : ℝ => p u * (u - z) * stdNormalPdf u) =
+        fun u : ℝ => p u * u * stdNormalPdf u - z * (p u * stdNormalPdf u) := by
+      funext u; ring
+    rw [heq]
+    exact hp_uphi_int.sub (hp_phi_int.const_mul z)
+  have hind_sub_int :
+      Integrable ((Ioi z).indicator (fun u : ℝ => (u - z) * stdNormalPdf u)) volume :=
+    (integrable_sub_mul_stdNormalPdf z).integrableOn.integrable_indicator measurableSet_Ioi
+  have hpt : ∀ u : ℝ,
+      p u * (u - z) * stdNormalPdf u ≤
+        (Ioi z).indicator (fun v : ℝ => (v - z) * stdNormalPdf v) u := by
+    intro u
+    have hbat := bathtub_pointwise (p := p u) (y := u) (t := z) (hp0 u) (hp1 u)
+    have hmul := mul_le_mul_of_nonneg_right hbat (stdNormalPdf_nonneg u)
+    by_cases hu : z < u
+    · simpa [Set.indicator, hu] using hmul
+    · simpa [Set.indicator, hu] using hmul
+  have hmono :
+      ∫ u : ℝ, p u * (u - z) * stdNormalPdf u ≤
+        ∫ u : ℝ, (Ioi z).indicator (fun v : ℝ => (v - z) * stdNormalPdf v) u :=
+    integral_mono hp_sub_int hind_sub_int hpt
+  have hlhs :
+      ∫ u : ℝ, p u * (u - z) * stdNormalPdf u =
+        (∫ u : ℝ, p u * u * stdNormalPdf u) - z * ∫ u : ℝ, p u * stdNormalPdf u := by
+    have heq : (fun u : ℝ => p u * (u - z) * stdNormalPdf u) =
+        fun u : ℝ => p u * u * stdNormalPdf u - z * (p u * stdNormalPdf u) := by
+      funext u; ring
+    rw [heq, integral_sub hp_uphi_int (hp_phi_int.const_mul z), integral_const_mul]
+  have hrhs :
+      ∫ u : ℝ, (Ioi z).indicator (fun v : ℝ => (v - z) * stdNormalPdf v) u =
+        (∫ u in Ioi z, u * stdNormalPdf u) - z * ∫ u in Ioi z, stdNormalPdf u := by
+    rw [integral_indicator measurableSet_Ioi]
+    have heq : (fun v : ℝ => (v - z) * stdNormalPdf v) =
+        fun v : ℝ => v * stdNormalPdf v - z * stdNormalPdf v := by
+      funext v; ring
+    rw [heq, integral_sub huphi_int.integrableOn (hphi_int.integrableOn.const_mul z),
+      integral_const_mul]
+  rw [hmean] at hlhs
+  linarith
+
+/-- Closed-form standard normal bathtub cap:
+`∫ u, p(u) * u * phi(u) du ≤ phi(z)` whenever `0 ≤ p ≤ 1` and `E[p(U)] = P(U > z)`. -/
+theorem stdNormal_bathtub_le_pdf
+    (p : ℝ → ℝ) (z : ℝ)
+    (hp_meas : AEStronglyMeasurable p volume)
+    (hp0 : ∀ u, 0 ≤ p u)
+    (hp1 : ∀ u, p u ≤ 1)
+    (hmean : ∫ u : ℝ, p u * stdNormalPdf u = ∫ u in Ioi z, stdNormalPdf u) :
+    ∫ u : ℝ, p u * u * stdNormalPdf u ≤ stdNormalPdf z := by
+  calc ∫ u : ℝ, p u * u * stdNormalPdf u
+      ≤ ∫ u in Ioi z, u * stdNormalPdf u :=
+        stdNormal_bathtub_expectation p z hp_meas hp0 hp1 hmean
+    _ = stdNormalPdf z := stdNormal_tail_first_moment z
+
+/-- **Result 10, Theorem `wi:thm:contract` (ii) via continuous Gaussian bathtub**:
+if `G ≤ Sbar * ∫ u, p(u) * u * phi(u) du` with `Sbar ≥ 0`, `0 ≤ p ≤ 1`, and
+`E[p(U)] = P(U > z)`, then `stdNormal_bathtub_expectation` and
+`theorem_wi_thm_contract_part2_of_tail` yield `G ≤ Sbar * phi(z)`. -/
+theorem theorem_wi_thm_contract_part2_of_gaussian_bathtub
+    {G Sbar z : ℝ} (p : ℝ → ℝ)
+    (hSbar : 0 ≤ Sbar)
+    (hp_meas : AEStronglyMeasurable p volume)
+    (hp0 : ∀ u, 0 ≤ p u)
+    (hp1 : ∀ u, p u ≤ 1)
+    (hmean : ∫ u : ℝ, p u * stdNormalPdf u = ∫ u in Ioi z, stdNormalPdf u)
+    (h_gauss_cov : G ≤ Sbar * ∫ u : ℝ, p u * u * stdNormalPdf u) :
+    G ≤ Sbar * stdNormalPdf z := by
+  have hbat : ∫ u : ℝ, p u * u * stdNormalPdf u ≤ ∫ u in Ioi z, u * stdNormalPdf u :=
+    stdNormal_bathtub_expectation p z hp_meas hp0 hp1 hmean
+  exact theorem_wi_thm_contract_part2_of_tail
+    (h_gauss_cov.trans (mul_le_mul_of_nonneg_left hbat hSbar))
+
+/-- **Result 10, Theorem `wi:thm:contract` (ii) via discrete `bathtub_expectation`**:
+connects `ContractModel.G`, `ContractModel.G_eq_final_price_cov`,
+`bathtub_expectation`, and `theorem_wi_thm_contract_part2_of_tail` directly. -/
+theorem theorem_wi_thm_contract_part2_of_discrete_bathtub
+    {Omega : Type*} [Fintype Omega]
+    (m : ContractModel Omega) (t Sbar z : ℝ)
+    (hp0 : ∀ ω, 0 ≤ m.p1 ω)
+    (hp1 : ∀ ω, m.p1 ω ≤ 1)
+    (hmean : ∑ ω, m.w ω * m.p1 ω = ∑ ω, m.w ω * (if t < m.N ω then (1 : ℝ) else 0))
+    (h_tail_le :
+      (∑ ω, m.w ω * (if t < m.N ω then (1 : ℝ) else 0) * m.N ω) ≤
+        Sbar * ∫ u in Ioi z, u * stdNormalPdf u) :
+    m.G ≤ Sbar * stdNormalPdf z := by
+  have hbat :
+      m.G ≤ ∑ ω, m.w ω * (if t < m.N ω then (1 : ℝ) else 0) * m.N ω := by
+    rw [m.G_eq_final_price_cov]
+    exact bathtub_expectation m.w m.p1 m.N t m.hw_nonneg hp0 hp1 hmean
+  exact theorem_wi_thm_contract_part2_of_tail (hbat.trans h_tail_le)
+
+/-- Certified numerical enclosure for the monograph's even-odds constant
+`phi(0) = 1 / sqrt(2 * pi) ≈ 0.39894`: `0.398 < phi(0) < 0.399`. -/
+theorem stdNormalPdf_zero_bounds :
+    (398 / 1000 : ℝ) < stdNormalPdf 0 ∧ stdNormalPdf 0 < (399 / 1000 : ℝ) := by
+  rw [stdNormalPdf_zero]
+  have hpi_lo : (3.1415 : ℝ) < Real.pi := Real.pi_gt_d4
+  have hpi_hi : Real.pi < (3.1416 : ℝ) := Real.pi_lt_d4
+  have h2pi_pos : 0 < 2 * Real.pi := by positivity
+  have hsqrt_pos : 0 < Real.sqrt (2 * Real.pi) := Real.sqrt_pos.mpr h2pi_pos
+  constructor
+  · have hlt_sq : (2 * Real.pi) < (1000 / 398 : ℝ) ^ 2 := by nlinarith
+    have hlt : Real.sqrt (2 * Real.pi) < 1000 / 398 := by
+      calc Real.sqrt (2 * Real.pi)
+          < Real.sqrt ((1000 / 398 : ℝ) ^ 2) := Real.sqrt_lt_sqrt h2pi_pos.le hlt_sq
+        _ = 1000 / 398 := Real.sqrt_sq (by norm_num)
+    calc (398 / 1000 : ℝ)
+        = (1000 / 398 : ℝ)⁻¹ := by norm_num
+      _ < (Real.sqrt (2 * Real.pi))⁻¹ := inv_strictAnti₀ hsqrt_pos hlt
+  · have hgt_sq : (1000 / 399 : ℝ) ^ 2 < 2 * Real.pi := by nlinarith
+    have hgt : 1000 / 399 < Real.sqrt (2 * Real.pi) := by
+      calc (1000 / 399 : ℝ)
+          = Real.sqrt ((1000 / 399 : ℝ) ^ 2) := (Real.sqrt_sq (by norm_num)).symm
+        _ < Real.sqrt (2 * Real.pi) := Real.sqrt_lt_sqrt (by norm_num) hgt_sq
+    calc (Real.sqrt (2 * Real.pi))⁻¹
+        < (1000 / 399 : ℝ)⁻¹ := inv_strictAnti₀ (by norm_num : (0 : ℝ) < 1000 / 399) hgt
+      _ = 399 / 1000 := by norm_num
+
+/-!
+## Section 8: Additional concrete witnesses instantiating exact theorems
+-/
+
+/-- Concrete witness directly instantiating `bathtub_expectation` (with nonzero
+threshold `t = -1/2`, interior `p1 = ![1/4, 7/8, 1]`, and exact mean constraint
+`E[p1] = P(N > -1/2) = 3/4`), showing strict gain `3/16 < 1/4`. -/
+theorem bathtubExpectationWitness_le :
+    (∑ ω : Fin 3,
+      (![1 / 4, 1 / 2, 1 / 4] : Fin 3 → ℝ) ω *
+      (![1 / 4, 7 / 8, 1] : Fin 3 → ℝ) ω *
+      (![-1, 0, 1] : Fin 3 → ℝ) ω) ≤
+    (∑ ω : Fin 3,
+      (![1 / 4, 1 / 2, 1 / 4] : Fin 3 → ℝ) ω *
+      (if (-1 / 2 : ℝ) < (![-1, 0, 1] : Fin 3 → ℝ) ω then (1 : ℝ) else 0) *
+      (![-1, 0, 1] : Fin 3 → ℝ) ω) := by
+  exact bathtub_expectation
+    (![1 / 4, 1 / 2, 1 / 4] : Fin 3 → ℝ)
+    (![1 / 4, 7 / 8, 1] : Fin 3 → ℝ)
+    (![-1, 0, 1] : Fin 3 → ℝ)
+    (-1 / 2)
+    (by intro ω; fin_cases ω <;> norm_num)
+    (by intro ω; fin_cases ω <;> norm_num)
+    (by intro ω; fin_cases ω <;> norm_num)
+    (by simp [Fin.sum_univ_three]; norm_num)
+
+/-- Concrete witness instantiating `theorem_wi_thm_contract_part2_of_discrete_bathtub`
+on `workedContractWitness` (`t = 0`, `Sbar = 1300`, `z = 0`). -/
+theorem part2DiscreteWitness_le :
+    workedContractWitness.G ≤ (1300 : ℝ) * stdNormalPdf 0 := by
+  refine theorem_wi_thm_contract_part2_of_discrete_bathtub
+    workedContractWitness 0 1300 0
+    (by intro ω; simp only [workedContractWitness]; fin_cases ω <;> norm_num)
+    (by intro ω; simp only [workedContractWitness]; fin_cases ω <;> norm_num)
+    (by simp [workedContractWitness, Fin.sum_univ_four]; norm_num)
+    ?_
+  rw [stdNormal_tail_first_moment 0]
+  have hlo : (398 / 1000 : ℝ) < stdNormalPdf 0 := stdNormalPdf_zero_bounds.1
+  have hsum : (∑ ω : Fin 4,
+      workedContractWitness.w ω *
+        (if (0 : ℝ) < workedContractWitness.N ω then (1 : ℝ) else 0) *
+        workedContractWitness.N ω) = 500 := by
+    simp [workedContractWitness, Fin.sum_univ_four]
+    norm_num
+  rw [hsum]
+  linarith
+
+/-- Concrete tight witness instantiating `theorem_wi_thm_contract_part2_of_gaussian_bathtub`
+at `z = 0`, `Sbar = 1000` with the optimal threshold rule `p = 1_{Ioi 0}`. -/
+theorem part2GaussianWitness_tight :
+    let p : ℝ → ℝ := (Ioi (0 : ℝ)).indicator (fun _ => (1 : ℝ))
+    (1000 : ℝ) * (∫ u : ℝ, p u * u * stdNormalPdf u) ≤ (1000 : ℝ) * stdNormalPdf 0 ∧
+    (1000 : ℝ) * (∫ u : ℝ, p u * u * stdNormalPdf u) = (1000 : ℝ) * stdNormalPdf 0 := by
+  dsimp
+  have hp_eq : (fun u : ℝ => (Ioi (0 : ℝ)).indicator (fun _ => (1 : ℝ)) u * stdNormalPdf u) =
+      (Ioi (0 : ℝ)).indicator stdNormalPdf := by
+    funext u
+    by_cases hu : u ∈ Ioi (0 : ℝ) <;> simp [Set.indicator, hu]
+  have hup_eq :
+      (fun u : ℝ => (Ioi (0 : ℝ)).indicator (fun _ => (1 : ℝ)) u * u * stdNormalPdf u) =
+        (Ioi (0 : ℝ)).indicator (fun u : ℝ => u * stdNormalPdf u) := by
+    funext u
+    by_cases hu : u ∈ Ioi (0 : ℝ) <;> simp [Set.indicator, hu]
+  constructor
+  · refine theorem_wi_thm_contract_part2_of_gaussian_bathtub
+      (p := (Ioi (0 : ℝ)).indicator (fun _ => (1 : ℝ)))
+      (by norm_num)
+      (measurable_const.indicator measurableSet_Ioi).aestronglyMeasurable
+      (fun u => Set.indicator_nonneg (fun _ _ => zero_le_one) u)
+      (fun u => by by_cases hu : u ∈ Ioi (0 : ℝ) <;> simp [Set.indicator, hu])
+      (by rw [hp_eq, integral_indicator measurableSet_Ioi])
+      le_rfl
+  · rw [hup_eq, integral_indicator measurableSet_Ioi, stdNormal_tail_first_moment 0]
+
+/-- Non-constant `p0` witness with positive final miss `M1 = 1/64 > 0`
+instantiating `theorem_wi_thm_contract_part1_random_p0` with exact equality
+`G = 1/4 = 1 * sqrt(5/64 - 1/64)`. -/
+noncomputable def randomOpenContractWitness : RandomOpenContractModel (Fin 4) where
+  w := ![1 / 4, 1 / 4, 1 / 4, 1 / 4]
+  xi := ![1 / 8, 5 / 8, 3 / 8, 7 / 8]
+  p0 := ![1 / 4, 1 / 4, 3 / 4, 3 / 4]
+  p1 := ![0, 1 / 2, 1 / 2, 1]
+  N := ![-1, 1, -1, 1]
+  hw_nonneg := by intro ω; fin_cases ω <;> norm_num
+  hw_sum := by simp [Fin.sum_univ_four]; norm_num
+  h_forecast_orth := by simp [Fin.sum_univ_four]; norm_num
+  h_p0_N_orth := by simp [Fin.sum_univ_four]
+  h_pyth_orth := by simp [Fin.sum_univ_four]; norm_num
+
+theorem randomOpenWitness_achieves_ceiling :
+    randomOpenContractWitness.p0 0 ≠ randomOpenContractWitness.p0 2 ∧
+    randomOpenContractWitness.G ≤
+      randomOpenContractWitness.S *
+        Real.sqrt (randomOpenContractWitness.M0 - randomOpenContractWitness.M1) ∧
+    randomOpenContractWitness.G =
+      randomOpenContractWitness.S *
+        Real.sqrt (randomOpenContractWitness.M0 - randomOpenContractWitness.M1) := by
+  refine ⟨by simp [randomOpenContractWitness]; norm_num,
+    theorem_wi_thm_contract_part1_random_p0 randomOpenContractWitness, ?_⟩
+  have hG : randomOpenContractWitness.G = 1 / 4 := by
+    unfold RandomOpenContractModel.G randomOpenContractWitness
+    simp [Fin.sum_univ_four]; norm_num
+  have hS : randomOpenContractWitness.S = 1 := by
+    unfold RandomOpenContractModel.S RandomOpenContractModel.Ssq randomOpenContractWitness
+    simp [Fin.sum_univ_four]; norm_num
+  have hM0 : randomOpenContractWitness.M0 = 5 / 64 := by
+    unfold RandomOpenContractModel.M0 randomOpenContractWitness
+    simp [Fin.sum_univ_four]; norm_num
+  have hM1 : randomOpenContractWitness.M1 = 1 / 64 := by
+    unfold RandomOpenContractModel.M1 randomOpenContractWitness
+    simp [Fin.sum_univ_four]; norm_num
+  rw [hG, hS, hM0, hM1]
+  have : (5 / 64 : ℝ) - 1 / 64 = (1 / 4 : ℝ) ^ 2 := by norm_num
+  rw [this, Real.sqrt_sq (by norm_num)]
+  norm_num
+
+/-- Concrete witness instantiating `theorem_wi_thm_contract_part1_of_trading_split`. -/
+theorem tradingSplitWitness_le :
+    (∑ _t : Fin 1, ∑ ω : Fin 4,
+      workedContractWitness.w ω *
+        (workedContractWitness.N ω + 1) *
+        (workedContractWitness.xi ω - workedContractWitness.p0)) ≤
+      workedContractWitness.S *
+        Real.sqrt (workedContractWitness.M0 - workedContractWitness.M1) := by
+  refine theorem_wi_thm_contract_part1_of_trading_split
+    (Time := Fin 1)
+    workedContractWitness
+    (fun _ ω => workedContractWitness.N ω + 1)
+    (fun _ _ => 1)
+    (fun _ _ => workedContractWitness.p0)
+    (fun _ => 0)
+    (by intro _; simp [workedContractWitness, Fin.sum_univ_four]; norm_num)
+    (by intro _; simp [workedContractWitness, Fin.sum_univ_four])
+    (by intro ω; simp)
+    (by simp)
+
+/-- Concrete witness instantiating `theorem_wi_thm_contract_part1_of_ito_isometry`. -/
+theorem itoIsometryWitness_le :
+    workedContractWitness.G ≤
+      (1000 : ℝ) * Real.sqrt (workedContractWitness.M0 - workedContractWitness.M1) := by
+  refine theorem_wi_thm_contract_part1_of_ito_isometry
+    workedContractWitness (S_vol := 1000) (by norm_num) ?_
+  unfold ContractModel.Ssq workedContractWitness
+  simp [Fin.sum_univ_four]
+  norm_num
+
 end Result10
 
 /-!
-## Axiom audit for every main theorem
+## Axiom audit for every main theorem (original + upgraded)
 -/
 
 #print axioms Result10.ContractModel.expected_profit_eq_price_change_cov
@@ -692,3 +1207,24 @@ end Result10
 #print axioms Result10.workedWitness_achieves_ceiling
 #print axioms Result10.lastingNewsWitness_tight
 #print axioms Result10.bathtubWitness_le
+#print axioms Result10.ContractModel.toRandomOpen
+#print axioms Result10.RandomOpenContractModel.expected_profit_eq_price_change_cov_random_p0
+#print axioms Result10.RandomOpenContractModel.pythagorean_error_decomp_random_p0
+#print axioms Result10.theorem_wi_thm_contract_part1_random_p0_abs
+#print axioms Result10.theorem_wi_thm_contract_part1_random_p0
+#print axioms Result10.theorem_wi_thm_contract_part1_of_ito_isometry
+#print axioms Result10.theorem_wi_thm_contract_part1_of_trading_split
+#print axioms Result10.integrable_stdNormalPdf
+#print axioms Result10.integrable_mul_stdNormalPdf
+#print axioms Result10.integrable_sub_mul_stdNormalPdf
+#print axioms Result10.stdNormal_bathtub_expectation
+#print axioms Result10.stdNormal_bathtub_le_pdf
+#print axioms Result10.theorem_wi_thm_contract_part2_of_gaussian_bathtub
+#print axioms Result10.theorem_wi_thm_contract_part2_of_discrete_bathtub
+#print axioms Result10.stdNormalPdf_zero_bounds
+#print axioms Result10.bathtubExpectationWitness_le
+#print axioms Result10.part2DiscreteWitness_le
+#print axioms Result10.part2GaussianWitness_tight
+#print axioms Result10.randomOpenWitness_achieves_ceiling
+#print axioms Result10.tradingSplitWitness_le
+#print axioms Result10.itoIsometryWitness_le

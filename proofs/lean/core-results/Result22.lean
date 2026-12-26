@@ -1,9 +1,9 @@
 import Mathlib
 
 /-!
-# Result 22: No cheaper way to pay correctors
+# Result 22: No cheaper way to pay correctors (Upgraded)
 
-Lean 4.36 / Mathlib formalization draft of the deterministic, algebraic, and
+Lean 4.36 / Mathlib formalization of the deterministic, algebraic, and
 variational core of Result 22 ("No way to pay those who correct a price is
 cheaper than to raise every gain and every loss of theirs by the same share")
 from *The Price of Being Right*, Chapter 12 (*Remedies*).
@@ -23,6 +23,19 @@ Scope note:
   Kalman-Bucy Riccati steady state, Plancherel manipulation bound, and
   two-level Bessel K_0/K_1 filter) are isolated as explicit hypotheses rather
   than axioms; see `PROOF_MAP.md`.
+- Upgrade summary (see `UPGRADE_NOTES.md`):
+  1. Replaced trivial `equal_retainer_strictly_worse` with a free-entry
+     zero-profit invariance proof under a capacity-independent retainer `m`,
+     showing the marginal capacity condition `V / 2 = k` is unchanged,
+     `L*(2k) = c(2k)`, total payers' loss rises by `n * m`, and higher
+     lump-sum costs per active trader reduce active count or block entry when
+     they exceed surplus.
+  2. Tightened docstrings and added helper lemmas for `minLoss_admissible_ge`
+     (AM-GM solvency bound and tightness), `lotHull` (exact convexity of
+     `minLoss` on `(0, V_0 / 2]` via supporting tangent lines), and
+     `topup_optimality_normal` (explicit `L = (1 + rho) * c(V) = L*(V)`).
+  3. Added algebraic corollaries for `nv:thm:rule` and `#print axioms` for
+     every theorem.
 - Status: draft prepared on M5 (Lean not installed locally); awaits M4
   `lean_slot.sh` compilation.
 -/
@@ -88,6 +101,10 @@ noncomputable def correctorProfit (rho k Ti x e : ℝ) : ℝ :=
 /-- Rescaled (Result 1) corrector flow profit at effective rent `k'` and capacity `T'`. -/
 noncomputable def baseProfit (k' T' x e : ℝ) : ℝ :=
   x * e - x ^ 2 / (2 * T') - k' * T'
+
+/-- Corrector flow profit with a capacity-independent lump-sum retainer `m`. -/
+noncomputable def retainerProfit (k m Ti x e : ℝ) : ℝ :=
+  x * e - x ^ 2 / (2 * Ti) - k * Ti + m
 
 /-- Cost-inflation ratio `L / L*(V)` of a capacity rebate `f ∈ (0, k)`. -/
 noncomputable def rebateRatio (k f : ℝ) : ℝ :=
@@ -231,10 +248,14 @@ theorem minLoss_minError_eq {Sig a sz k L : ℝ}
   field_simp [hsz.ne']
   ring
 
-/-- Deterministic core of Theorem `bp:thm:frontier`:
-any admissible rule satisfying the solvency/closed-purse lower bound
-`L ≥ 2 * sz * sqrt (k * i)` and the Gaussian rate-distortion bound `i ≥ R(V)`
-must inflict payers' loss at least `L*(V)`. -/
+/-- Deterministic monotonicity step of Theorem `bp:thm:frontier`:
+given the closed-purse solvency bound `hsolv : 2 * sz * √(k * i) ≤ L` and the
+Gaussian rate-distortion bound `hrd : rateDistortion Sig a V ≤ i` as explicit
+hypotheses (the stochastic (P1)–(P3) and rate-distortion derivations sit outside
+this file; see `PROOF_MAP.md`), payers' loss is at least `L*(V)`.
+See `solvency_amgm_bound`, `solvency_amgm_tight_iff`, and
+`minLoss_admissible_of_budget` below for the AM-GM derivation of `hsolv` from a
+capacity-and-information budget. -/
 theorem minLoss_admissible_ge {Sig a sz k V i L : ℝ}
     (hsz : 0 ≤ sz) (hk : 0 ≤ k) (hV : 0 < V) (hdiff : 0 ≤ Sig - 2 * a * V)
     (hsolv : 2 * sz * √(k * i) ≤ L)
@@ -246,6 +267,57 @@ theorem minLoss_admissible_ge {Sig a sz k V i L : ℝ}
         apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by norm_num) hsz)
         exact sqrt_le_sqrt (mul_le_mul_of_nonneg_left hrd hk)
     _ ≤ L := hsolv
+
+/-- AM-GM solvency bound: any total capacity `T > 0` and information rate `i ≥ 0`
+satisfying the combined capacity-rent and information-cost budget
+`k * T + sz^2 * i / T ≤ L` automatically satisfies `2 * sz * √(k * i) ≤ L`. -/
+theorem solvency_amgm_bound {sz k T i L : ℝ}
+    (_hsz : 0 ≤ sz) (hk : 0 ≤ k) (hT : 0 < T) (hi : 0 ≤ i)
+    (hbudget : k * T + sz ^ 2 * i / T ≤ L) :
+    2 * sz * √(k * i) ≤ L := by
+  have hamgm : 2 * sz * √(k * i) ≤ k * T + sz ^ 2 * i / T := by
+    apply le_of_sq_le_sq_nonneg (by positivity)
+    rw [mul_pow, mul_pow, sq_sqrt (mul_nonneg hk hi)]
+    have hsq : 0 ≤ (k * T - sz ^ 2 * i / T) ^ 2 := sq_nonneg _
+    have hprod : k * T * (sz ^ 2 * i / T) = sz ^ 2 * (k * i) := by
+      field_simp [hT.ne']
+    nlinarith
+  linarith
+
+/-- Equality characterization for `solvency_amgm_bound`: the budget hits the
+AM-GM floor `2 * sz * √(k * i)` if and only if capacity rent equals
+information cost (`k * T = sz^2 * i / T`). -/
+theorem solvency_amgm_tight_iff {sz k T i : ℝ}
+    (hsz : 0 ≤ sz) (hk : 0 ≤ k) (hT : 0 < T) (hi : 0 ≤ i) :
+    k * T + sz ^ 2 * i / T = 2 * sz * √(k * i) ↔ k * T = sz ^ 2 * i / T := by
+  have hlhs_nonneg : 0 ≤ k * T + sz ^ 2 * i / T := by positivity
+  have hrhs_nonneg : 0 ≤ 2 * sz * √(k * i) := by positivity
+  have hprod : k * T * (sz ^ 2 * i / T) = sz ^ 2 * (k * i) := by
+    field_simp [hT.ne']
+  have hdiff : (k * T + sz ^ 2 * i / T) ^ 2 - (2 * sz * √(k * i)) ^ 2 =
+      (k * T - sz ^ 2 * i / T) ^ 2 := by
+    rw [mul_pow, mul_pow, sq_sqrt (mul_nonneg hk hi)]
+    nlinarith
+  constructor
+  · intro heq
+    have hsq_eq : (k * T + sz ^ 2 * i / T) ^ 2 = (2 * sz * √(k * i)) ^ 2 := by rw [heq]
+    have hzero : (k * T - sz ^ 2 * i / T) ^ 2 = 0 := by linarith
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hzero)
+  · intro heq
+    apply eq_of_sq_eq_sq_nonneg hlhs_nonneg hrhs_nonneg
+    have hzero : (k * T - sz ^ 2 * i / T) ^ 2 = 0 := by rw [heq, sub_self]; ring
+    linarith
+
+/-- End-to-end deterministic frontier bound from the combined capacity-rent and
+information-cost budget `k * T + sz^2 * i / T ≤ L` and rate-distortion bound
+`rateDistortion Sig a V ≤ i`. -/
+theorem minLoss_admissible_of_budget {Sig a sz k V T i L : ℝ}
+    (hsz : 0 ≤ sz) (hk : 0 ≤ k) (hV : 0 < V) (hT : 0 < T) (hi : 0 ≤ i)
+    (hdiff : 0 ≤ Sig - 2 * a * V)
+    (hbudget : k * T + sz ^ 2 * i / T ≤ L)
+    (hrd : rateDistortion Sig a V ≤ i) :
+    minLoss Sig a sz k V ≤ L :=
+  minLoss_admissible_ge hsz hk hV hdiff (solvency_amgm_bound hsz hk hT hi hbudget) hrd
 
 /-- Exact algebraic factorization of `L*(V)^2 - L_lot(V)^2` for the initial-lot hull. -/
 theorem lotHull_sq_diff {Sig a sz k V : ℝ}
@@ -308,6 +380,160 @@ theorem lotHull_eq_zero_at_V0 {Sig a sz k : ℝ} (ha : 0 < a) (hSig : 0 < Sig) :
   have hV0_pos : 0 < stationaryVar Sig a := by unfold stationaryVar; positivity
   unfold lotHullLine
   rw [div_self hV0_pos.ne', sub_self, mul_zero]
+
+/-! ### Convexity of `minLoss` on `(0, V_0 / 2]` via supporting tangent lines -/
+
+private noncomputable def shapeFun (u : ℝ) : ℝ :=
+  √((1 - u) / u)
+
+private noncomputable def shapeTangent (u₀ u : ℝ) : ℝ :=
+  (3 * u₀ - 2 * u₀ ^ 2 - u) / (2 * u₀ * √(u₀ * (1 - u₀)))
+
+private lemma shapeTangent_self {u₀ : ℝ} (hu₀ : 0 < u₀) (hu₁ : u₀ < 1) :
+    shapeTangent u₀ u₀ = shapeFun u₀ := by
+  have h1u : 0 < 1 - u₀ := by linarith
+  have hnum_eq : 3 * u₀ - 2 * u₀ ^ 2 - u₀ = 2 * u₀ * (1 - u₀) := by ring
+  apply eq_of_sq_eq_sq_nonneg
+  · unfold shapeTangent
+    rw [hnum_eq]
+    exact div_nonneg (by positivity) (by positivity)
+  · unfold shapeFun; exact sqrt_nonneg _
+  · unfold shapeTangent shapeFun
+    rw [hnum_eq, div_pow, mul_pow (2 * u₀) (√(u₀ * (1 - u₀))),
+        sq_sqrt (mul_nonneg hu₀.le h1u.le), sq_sqrt (div_nonneg h1u.le hu₀.le)]
+    field_simp [hu₀.ne', h1u.ne']
+
+private lemma shapeTangent_le_shapeFun {u₀ u : ℝ}
+    (hu₀ : 0 < u₀) (hu₀_half : u₀ ≤ 1 / 2) (hu : 0 < u) (hu_le : u ≤ 1) :
+    shapeTangent u₀ u ≤ shapeFun u := by
+  have h1u₀ : 0 < 1 - u₀ := by linarith
+  have h1u : 0 ≤ 1 - u := by linarith
+  have hden_pos : 0 < 2 * u₀ * √(u₀ * (1 - u₀)) := by
+    apply mul_pos (by positivity) (sqrt_pos.mpr (mul_pos hu₀ h1u₀))
+  by_cases hnum : 3 * u₀ - 2 * u₀ ^ 2 - u ≤ 0
+  · have htan_le : shapeTangent u₀ u ≤ 0 := by
+      unfold shapeTangent
+      exact div_nonpos_of_nonpos_of_nonneg hnum hden_pos.le
+    unfold shapeFun
+    linarith [sqrt_nonneg ((1 - u) / u)]
+  · have hnum_pos : 0 < 3 * u₀ - 2 * u₀ ^ 2 - u := not_le.mp hnum
+    have hfac_nonneg : 0 ≤ 4 * u₀ * (1 - u₀) - u := by nlinarith
+    apply le_of_sq_le_sq_nonneg (sqrt_nonneg _)
+    have hdiff : shapeFun u ^ 2 - shapeTangent u₀ u ^ 2 =
+        (u - u₀) ^ 2 * (4 * u₀ * (1 - u₀) - u) / (4 * u * u₀ ^ 3 * (1 - u₀)) := by
+      unfold shapeFun shapeTangent
+      rw [sq_sqrt (div_nonneg h1u hu.le), div_pow,
+          mul_pow (2 * u₀) (√(u₀ * (1 - u₀))),
+          sq_sqrt (mul_nonneg hu₀.le h1u₀.le)]
+      field_simp [hu.ne', hu₀.ne', h1u₀.ne']
+      ring
+    have hrhs : 0 ≤ (u - u₀) ^ 2 * (4 * u₀ * (1 - u₀) - u) /
+        (4 * u * u₀ ^ 3 * (1 - u₀)) := by
+      apply div_nonneg (mul_nonneg (sq_nonneg _) hfac_nonneg) (by positivity)
+    unfold shapeFun at hdiff
+    linarith
+
+private lemma shapeFun_convex_comb {u₁ u₂ s t : ℝ}
+    (hu₁ : 0 < u₁) (hu₁_half : u₁ ≤ 1 / 2)
+    (hu₂ : 0 < u₂) (hu₂_half : u₂ ≤ 1 / 2)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) :
+    shapeFun (s * u₁ + t * u₂) ≤ s * shapeFun u₁ + t * shapeFun u₂ := by
+  set u₀ := s * u₁ + t * u₂ with hu₀_def
+  have hu₀_pos : 0 < u₀ := by
+    by_cases hs0 : s = 0
+    · subst hs0; simp at hst; simp [hu₀_def, hst, hu₂]
+    · have hspos : 0 < s := lt_of_le_of_ne hs (Ne.symm hs0)
+      nlinarith
+  have hu₀_half : u₀ ≤ 1 / 2 := by nlinarith
+  have hu₀_lt1 : u₀ < 1 := by linarith
+  have haff : shapeTangent u₀ u₀ = s * shapeTangent u₀ u₁ + t * shapeTangent u₀ u₂ := by
+    unfold shapeTangent
+    have hlin : (s + t) * (3 * u₀ - 2 * u₀ ^ 2) - (s * u₁ + t * u₂) =
+        3 * u₀ - 2 * u₀ ^ 2 - u₀ := by
+      rw [hst, hu₀_def]; ring
+    rw [← hlin]
+    ring
+  calc shapeFun u₀
+      = shapeTangent u₀ u₀ := (shapeTangent_self hu₀_pos hu₀_lt1).symm
+    _ = s * shapeTangent u₀ u₁ + t * shapeTangent u₀ u₂ := haff
+    _ ≤ s * shapeFun u₁ + t * shapeFun u₂ :=
+          add_le_add
+            (mul_le_mul_of_nonneg_left
+              (shapeTangent_le_shapeFun hu₀_pos hu₀_half hu₁ (by linarith)) hs)
+            (mul_le_mul_of_nonneg_left
+              (shapeTangent_le_shapeFun hu₀_pos hu₀_half hu₂ (by linarith)) ht)
+
+private lemma minLoss_eq_scale_shapeFun {Sig a sz k V : ℝ}
+    (ha : 0 < a) (hSig : 0 < Sig) (hsz : 0 ≤ sz) (hk : 0 ≤ k)
+    (hV : 0 < V) (hVle : V ≤ stationaryVar Sig a) :
+    minLoss Sig a sz k V =
+      2 * sz * √(k * a) * shapeFun (V / stationaryVar Sig a) := by
+  set V0 := stationaryVar Sig a with hV0_def
+  have hV0_pos : 0 < V0 := by
+    rw [hV0_def]; unfold stationaryVar; positivity
+  have hSig_eq : Sig = 2 * a * V0 := by
+    rw [hV0_def]; unfold stationaryVar; field_simp [ha.ne']
+  have hdiff : 0 ≤ Sig - 2 * a * V := by rw [hSig_eq]; nlinarith
+  have hu_pos : 0 < V / V0 := div_pos hV hV0_pos
+  have hu_le1 : V / V0 ≤ 1 := by
+    have : V / V0 ≤ V0 / V0 := div_le_div_of_nonneg_right hVle hV0_pos.le
+    rwa [div_self hV0_pos.ne'] at this
+  have h1u : 0 ≤ 1 - V / V0 := by linarith
+  apply eq_of_sq_eq_sq_nonneg
+  · exact minLoss_nonneg hsz
+  · unfold shapeFun
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hsz) (sqrt_nonneg _)) (sqrt_nonneg _)
+  · rw [minLoss_sq hk hV hdiff]
+    unfold shapeFun
+    rw [mul_pow, mul_pow, mul_pow, sq_sqrt (mul_nonneg hk ha.le),
+        sq_sqrt (div_nonneg h1u hu_pos.le), hSig_eq]
+    field_simp [hV.ne', hV0_pos.ne']
+
+/-- Direct convex-combination inequality showing `minLoss` is convex on
+`(0, V_0 / 2]` (closing Note 2 of `STATEMENT_CHECK.md`). -/
+theorem minLoss_convex_comb {Sig a sz k V₁ V₂ s t : ℝ}
+    (ha : 0 < a) (hSig : 0 < Sig) (hsz : 0 ≤ sz) (hk : 0 ≤ k)
+    (hV₁ : 0 < V₁) (hV₁_half : V₁ ≤ stationaryVar Sig a / 2)
+    (hV₂ : 0 < V₂) (hV₂_half : V₂ ≤ stationaryVar Sig a / 2)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) :
+    minLoss Sig a sz k (s * V₁ + t * V₂) ≤
+      s * minLoss Sig a sz k V₁ + t * minLoss Sig a sz k V₂ := by
+  set V0 := stationaryVar Sig a with hV0_def
+  have hV0_pos : 0 < V0 := by
+    rw [hV0_def]; unfold stationaryVar; positivity
+  have hV_pos : 0 < s * V₁ + t * V₂ := by
+    by_cases hs0 : s = 0
+    · subst hs0; simp at hst; simp [hst, hV₂]
+    · have hspos : 0 < s := lt_of_le_of_ne hs (Ne.symm hs0)
+      nlinarith
+  have hV_half : s * V₁ + t * V₂ ≤ V0 / 2 := by nlinarith
+  have hu₁ : 0 < V₁ / V0 := div_pos hV₁ hV0_pos
+  have hu₂ : 0 < V₂ / V0 := div_pos hV₂ hV0_pos
+  have hu₁_half : V₁ / V0 ≤ 1 / 2 := by
+    rw [div_le_iff₀ hV0_pos]; linarith
+  have hu₂_half : V₂ / V0 ≤ 1 / 2 := by
+    rw [div_le_iff₀ hV0_pos]; linarith
+  rw [minLoss_eq_scale_shapeFun ha hSig hsz hk hV_pos (by linarith),
+      minLoss_eq_scale_shapeFun ha hSig hsz hk hV₁ (by linarith),
+      minLoss_eq_scale_shapeFun ha hSig hsz hk hV₂ (by linarith)]
+  have harg : (s * V₁ + t * V₂) / V0 = s * (V₁ / V0) + t * (V₂ / V0) := by ring
+  rw [harg]
+  have hconv := shapeFun_convex_comb hu₁ hu₁_half hu₂ hu₂_half hs ht hst
+  have hc : 0 ≤ 2 * sz * √(k * a) := by positivity
+  calc 2 * sz * √(k * a) * shapeFun (s * (V₁ / V0) + t * (V₂ / V0))
+      ≤ 2 * sz * √(k * a) * (s * shapeFun (V₁ / V0) + t * shapeFun (V₂ / V0)) :=
+          mul_le_mul_of_nonneg_left hconv hc
+    _ = s * (2 * sz * √(k * a) * shapeFun (V₁ / V0)) +
+          t * (2 * sz * √(k * a) * shapeFun (V₂ / V0)) := by ring
+
+/-- Mathlib `ConvexOn` packaging of `minLoss_convex_comb` on `(0, V_0 / 2]`. -/
+theorem minLoss_convexOn_half {Sig a sz k : ℝ}
+    (ha : 0 < a) (hSig : 0 < Sig) (hsz : 0 ≤ sz) (hk : 0 ≤ k) :
+    ConvexOn ℝ (Set.Ioc 0 (stationaryVar Sig a / 2)) (minLoss Sig a sz k) := by
+  refine ⟨convex_Ioc 0 (stationaryVar Sig a / 2), ?_⟩
+  intro x hx y hy s t hs ht hst
+  simp only [smul_eq_mul]
+  exact minLoss_convex_comb ha hSig hsz hk hx.1 hx.2 hy.1 hy.2 hs ht hst
 
 /-! ## Section 2: Proportional top-up rescaling & optimality (`bp:thm:topup`) -/
 
@@ -422,9 +648,13 @@ theorem topup_loss_general {rho k sz z b T V i : ℝ}
               field_simp [hk.ne', hV_pos.ne']; ring
 
 /-- Main optimality theorem (`bp:thm:topup`):
-for normal mean-reverting news satisfying the Kalman-Bucy steady-state Riccati
-equation `Sig - 2 * a * V = z^2 * V^2`, the proportional top-up achieves the
-information-theoretic lower bound `L*(V)` exactly. -/
+assuming the Kalman-Bucy steady-state Riccati equation
+`hriccati : Sig - 2 * a * V = z^2 * V^2` and the equilibrium identities
+(`hV`, `hb`, `hT`, `hi`) as explicit hypotheses, the proportional top-up
+achieves `b = c(V) / V`, `i = R(V)`, and exact frontier attainment
+`(1 + rho) * b * V = L*(V)`.
+See `topup_loss_eq_scaled_ceiling` and `topup_optimality_normal_full` for the
+explicit scaled-ceiling form `L = (1 + rho) * c(V) = L*(V)`. -/
 theorem topup_optimality_normal {Sig a sz k rho z b T V i : ℝ}
     (hrho : 0 < 1 + rho) (hk : 0 < k) (hsz : 0 < sz) (hz : 0 ≤ z)
     (hV : V = topupError k rho)
@@ -453,6 +683,41 @@ theorem topup_optimality_normal {Sig a sz k rho z b T V i : ℝ}
   have hL_eq : (1 + rho) * b * V = minLoss Sig a sz k V := by
     rw [hgen.1, hgen.2, hi_eq, minLoss_eq_two_sz_sqrt_kR hsz.le hk.le hV_pos hdiff]
   exact ⟨hb_eq, hi_eq, hL_eq⟩
+
+/-- Direct scaled-ceiling identity under proportional top-up:
+`(1 + rho) * c(V) = L*(V)` when `V = 2 * k / (1 + rho)^2`. -/
+theorem topup_loss_eq_scaled_ceiling {Sig a sz k rho V : ℝ}
+    (hrho : 0 < 1 + rho) (hk : 0 < k) (hsz : 0 ≤ sz)
+    (hV : V = topupError k rho) (hdiff : 0 ≤ Sig - 2 * a * V) :
+    (1 + rho) * revenueCeiling Sig a sz V = minLoss Sig a sz k V := by
+  have hV_pos : 0 < V := by rw [hV]; unfold topupError; positivity
+  rw [minLoss_eq_ceiling_mul_sqrt hsz hk.le hV_pos hdiff]
+  have hsq : √(2 * k / V) = 1 + rho := by
+    apply eq_of_sq_eq_sq_nonneg (sqrt_nonneg _) hrho.le
+    rw [sq_sqrt (div_nonneg (by positivity) hV_pos.le), hV]
+    unfold topupError
+    field_simp [hrho.ne', hk.ne']
+  rw [hsq, mul_comm]
+
+/-- Four-conjunct optimality theorem explicitly stating the paper identity
+`L = (1 + rho) * b * V = (1 + rho) * c(V) = L*(V)`. -/
+theorem topup_optimality_normal_full {Sig a sz k rho z b T V i : ℝ}
+    (hrho : 0 < 1 + rho) (hk : 0 < k) (hsz : 0 < sz) (hz : 0 ≤ z)
+    (hV : V = topupError k rho)
+    (hriccati : Sig - 2 * a * V = z ^ 2 * V ^ 2)
+    (hb : b = sz * z)
+    (hT : T = b / (1 + rho))
+    (hi : i = z ^ 2 * V / 2) :
+    b = revenueCeiling Sig a sz V / V ∧
+    i = rateDistortion Sig a V ∧
+    (1 + rho) * b * V = (1 + rho) * revenueCeiling Sig a sz V ∧
+    (1 + rho) * revenueCeiling Sig a sz V = minLoss Sig a sz k V := by
+  have h := topup_optimality_normal hrho hk hsz hz hV hriccati hb hT hi
+  have hV_pos : 0 < V := by rw [hV]; unfold topupError; positivity
+  have hdiff : 0 ≤ Sig - 2 * a * V := by rw [hriccati]; positivity
+  have hceil : (1 + rho) * revenueCeiling Sig a sz V = minLoss Sig a sz k V :=
+    topup_loss_eq_scaled_ceiling hrho hk hsz.le hV hdiff
+  exact ⟨h.1, h.2.1, by rw [h.2.2, hceil], hceil⟩
 
 /-! ## Section 3: Capacity rebates and equal retainers (`bp:prop:rebate`) -/
 
@@ -566,10 +831,109 @@ theorem pureRebateRatio_gt_one {k V : ℝ} (hk : 0 < k) (hV : 0 < V) (hne : V �
   have hsum_sq : 4 < (√(V / (2 * k)) + √(2 * k / V)) ^ 2 := by nlinarith
   nlinarith
 
-/-- An equal retainer `M > 0` shared among free entrants leaves `V = 2 * k` and
-strictly increases payers' loss above `L*(2 * k)`. -/
-theorem equal_retainer_strictly_worse {Sig a sz k M : ℝ} (hM : 0 < M) :
-    minLoss Sig a sz k (2 * k) < minLoss Sig a sz k (2 * k) + M := by
+/-! ### Free-entry zero-profit invariance under a capacity-independent retainer -/
+
+/-- A capacity-independent retainer `m` adds a constant shift to `baseProfit`. -/
+theorem retainerProfit_eq_baseProfit_add (k m Ti x e : ℝ) :
+    retainerProfit k m Ti x e = baseProfit k Ti x e + m := by
+  unfold retainerProfit baseProfit
+  ring
+
+theorem retainer_profit_le_optimal {k m Ti x e : ℝ} (hTi : 0 < Ti) :
+    retainerProfit k m Ti x e ≤ (e ^ 2 / 2 - k) * Ti + m := by
+  rw [retainerProfit_eq_baseProfit_add]
+  linarith [profit_le_optimal (k' := k) (T' := Ti) (x := x) (e := e) hTi]
+
+theorem retainer_unique_maximizer {k m Ti x e : ℝ} (hTi : 0 < Ti) :
+    retainerProfit k m Ti x e = (e ^ 2 / 2 - k) * Ti + m ↔ x = Ti * e := by
+  rw [retainerProfit_eq_baseProfit_add]
+  constructor
+  · intro h
+    have hbase : baseProfit k Ti x e = (e ^ 2 / 2 - k) * Ti := by linarith
+    exact (profit_unique_maximizer hTi).mp hbase
+  · intro hx
+    have hbase : baseProfit k Ti x e = (e ^ 2 / 2 - k) * Ti :=
+      (profit_unique_maximizer hTi).mpr hx
+    linarith
+
+/-- Marginal unit-capacity zero-profit invariance: comparing optimal flow profit
+at any two distinct capacities `T₁ ≠ T₂`, the lump-sum retainer `m` cancels
+identically, leaving the marginal condition `V / 2 = k` (`V = 2 * k`) unchanged. -/
+theorem retainer_marginal_zero_profit_iff {k m V T₁ T₂ : ℝ} (hne : T₁ ≠ T₂) :
+    ((V / 2 - k) * T₂ + m) - ((V / 2 - k) * T₁ + m) = 0 ↔ V = 2 * k := by
+  have hfac : ((V / 2 - k) * T₂ + m) - ((V / 2 - k) * T₁ + m) =
+      (V / 2 - k) * (T₂ - T₁) := by ring
+  rw [hfac, mul_eq_zero]
+  have hTne : T₂ - T₁ ≠ 0 := sub_ne_zero.mpr hne.symm
+  constructor
+  · intro h
+    have hvk : V / 2 - k = 0 := h.resolve_right hTne
+    linarith
+  · intro hV
+    left
+    linarith
+
+/-- At the unsubsidized free-entry error `V = 2 * k`, the frontier equals the
+revenue ceiling: `L*(2 * k) = c(2 * k)`. -/
+theorem minLoss_at_two_k_eq_ceiling {Sig a sz k : ℝ}
+    (hsz : 0 ≤ sz) (hk : 0 < k) (hdiff : 0 ≤ Sig - 2 * a * (2 * k)) :
+    minLoss Sig a sz k (2 * k) = revenueCeiling Sig a sz (2 * k) := by
+  have h2k : 0 < 2 * k := by positivity
+  rw [minLoss_eq_ceiling_mul_sqrt hsz hk.le h2k hdiff, div_self h2k.ne', sqrt_one, mul_one]
+
+/-- Free-entry zero-profit invariance under a capacity-independent retainer `m > 0`:
+if `n > 0` active traders each receive retainer `m` while marginal capacity
+choice satisfies the invariant zero-profit condition `V / 2 - k = 0` and
+aggregate capacity satisfies `T = c(V) / V`, then:
+1. the equilibrium error remains pinned at `V = 2 * k`,
+2. the frontier equals the revenue ceiling `L*(V) = c(V)`,
+3. total payers' loss equals `L*(V) + n * m`, and
+4. payers' loss strictly exceeds the frontier `L*(V)`. -/
+theorem equal_retainer_strictly_worse {Sig a sz k m n V T : ℝ}
+    (hsz : 0 ≤ sz) (hk : 0 < k) (hm : 0 < m) (hn : 0 < n)
+    (hmarg : V / 2 - k = 0)
+    (hdiff : 0 ≤ Sig - 2 * a * V)
+    (hT : T = revenueCeiling Sig a sz V / V) :
+    V = 2 * k ∧
+    minLoss Sig a sz k V = revenueCeiling Sig a sz V ∧
+    2 * k * T + n * m = minLoss Sig a sz k V + n * m ∧
+    minLoss Sig a sz k V < 2 * k * T + n * m := by
+  have hV : V = 2 * k := by linarith
+  have h2k : 0 < 2 * k := by positivity
+  have hL_eq_c : minLoss Sig a sz k V = revenueCeiling Sig a sz V := by
+    rw [hV] at hdiff ⊢
+    exact minLoss_at_two_k_eq_ceiling hsz hk hdiff
+  have hcost_eq : 2 * k * T = minLoss Sig a sz k V := by
+    rw [hL_eq_c, hT, hV]
+    field_simp [h2k.ne']
+  have htotal : 2 * k * T + n * m = minLoss Sig a sz k V + n * m := by linarith
+  have hstrict : minLoss Sig a sz k V < 2 * k * T + n * m := by
+    have hnm : 0 < n * m := mul_pos hn hm
+    linarith
+  exact ⟨hV, hL_eq_c, htotal, hstrict⟩
+
+/-- Active trader count bound: under gross surplus `S` and lump-sum cost `M > 0`
+per active trader, any nonnegative participation constraint `n * M ≤ S` forces
+`n ≤ S / M`. -/
+theorem retainer_entry_count_le {S M n : ℝ} (hM : 0 < M) (hpart : n * M ≤ S) :
+    n ≤ S / M := by
+  rwa [le_div_iff₀ hM]
+
+/-- Raising a per-trader lump-sum cost from `M₁` to `M₂` strictly reduces the
+maximum sustainable active trader count whenever gross surplus `S > 0`. -/
+theorem retainer_higher_reduces_entry {S M₁ M₂ : ℝ}
+    (hS : 0 < S) (hM₁ : 0 < M₁) (hlt : M₁ < M₂) :
+    S / M₂ < S / M₁ :=
+  div_lt_div_of_pos_left hS hM₁ hlt
+
+/-- Exclusion under excessive lump-sum cost: when `M` exceeds available surplus
+`S`, no active trader count `n ≥ 1` can satisfy the participation constraint
+`n * M ≤ S`, so entry is impossible. -/
+theorem retainer_blocks_entry {S M n : ℝ}
+    (hM : 0 < M) (hexceed : S < M) (hn : 1 ≤ n) :
+    ¬ (n * M ≤ S) := by
+  intro hpart
+  have hle : M ≤ n * M := by nlinarith
   linarith
 
 /-! ## Section 4: Never-seen value settlement (`nv:thm:rule`, algebraic core) -/
@@ -585,6 +949,24 @@ theorem nv_effective_topup {a R eta : ℝ} (hR : 0 < R) (ha : 0 ≤ a) :
   rw [hadd]
   field_simp [hden, h2R]
 
+/-- For `a > 0` and `R > 0`, the conditional-mean gain factor `G` lies strictly
+in `(0, 1)`, so reaching a target effective top-up `eta` requires a strictly
+larger nominal top-up. -/
+theorem nvGain_mem_Ioo {a R : ℝ} (ha : 0 < a) (hR : 0 < R) :
+    0 < nvGain (nvLambda a R) R ∧ nvGain (nvLambda a R) R < 1 := by
+  unfold nvGain nvLambda
+  have hden : 0 < 2 * a + R + 2 * R := by linarith
+  constructor
+  · exact div_pos (by linarith) hden
+  · rw [div_lt_one hden]; linarith
+
+theorem nvRho_gt_eta {a R eta : ℝ} (ha : 0 < a) (hR : 0 < R) (heta : 0 < eta) :
+    eta < nvRho a R eta := by
+  unfold nvRho
+  have h2R : 0 < 2 * R := by linarith
+  rw [lt_div_iff₀ h2R]
+  nlinarith
+
 /-- With `lam = 2 * a + R`, the Plancherel non-manipulation condition `rho * a ≤ lam - a`
 simplifies to `rho * a ≤ a + R`. -/
 theorem nv_non_manipulation_iff {a R rho : ℝ} :
@@ -592,7 +974,19 @@ theorem nv_non_manipulation_iff {a R rho : ℝ} :
   unfold nvLambda
   constructor <;> intro h <;> linarith
 
-/-! ## Section 5: Concrete nonvacuous witness (Table 2: `rho = 1`, `V = 1/20`) -/
+/-- Closed-form non-manipulation condition in terms of the effective top-up `eta`. -/
+theorem nv_non_manipulation_eta_iff {a R eta : ℝ} (hR : 0 < R) :
+    nvRho a R eta * a ≤ nvLambda a R - a ↔
+      eta * a * (2 * a + 3 * R) ≤ 2 * R * (a + R) := by
+  rw [nv_non_manipulation_iff]
+  unfold nvRho
+  have h2R : 0 < 2 * R := by linarith
+  rw [show eta * (2 * a + 3 * R) / (2 * R) * a =
+        eta * a * (2 * a + 3 * R) / (2 * R) by ring]
+  rw [div_le_iff₀ h2R]
+  constructor <;> intro h <;> linarith
+
+/-! ## Section 5: Concrete nonvacuous witnesses (Table 2: `rho = 1`, `V = 1/20`) -/
 
 def wSig : ℝ := 1
 noncomputable def wA : ℝ := 1 / 2
@@ -636,6 +1030,13 @@ theorem witness_topup_attains_minLoss :
   · rfl
   · rfl
 
+/-- Nonvacuous instantiation of `topup_loss_eq_scaled_ceiling` on Table 2. -/
+theorem witness_topup_loss_eq_scaled_ceiling :
+    (1 + wRho) * revenueCeiling wSig wA wSz wV = minLoss wSig wA wSz wK wV :=
+  topup_loss_eq_scaled_ceiling
+    (by norm_num [wRho]) (by norm_num [wK]) (by norm_num [wSz])
+    witness_topupError.symm (by norm_num [wSig, wA, wV])
+
 /-- Nonvacuous instantiation of `rebateRatio_gt_one` and `rebateRatio_eq_pureRebateRatio`
 on Table 2 (`V = 0.05`, `f = 0.075`): exact cost ratio `5/4 = 1.250 > 1`. -/
 theorem witness_rebate_exact_ratio :
@@ -653,26 +1054,62 @@ theorem witness_rebate_exact_ratio :
       (by norm_num [wV, wK, wF])
   · exact rebateRatio_gt_one (by norm_num [wF]) (by norm_num [wF, wK])
 
+/-- Nonvacuous instantiation of `equal_retainer_strictly_worse` on Table 2 parameters
+with `V = 2 * wK = 1/5`, `n = 2` active traders, and retainer `m = 1/10`. -/
+theorem witness_equal_retainer_strictly_worse :
+    let V := (1 / 5 : ℝ)
+    let T := revenueCeiling wSig wA wSz V / V
+    V = 2 * wK ∧
+    minLoss wSig wA wSz wK V = revenueCeiling wSig wA wSz V ∧
+    2 * wK * T + 2 * (1 / 10 : ℝ) = minLoss wSig wA wSz wK V + 2 * (1 / 10 : ℝ) ∧
+    minLoss wSig wA wSz wK V < 2 * wK * T + 2 * (1 / 10 : ℝ) :=
+  equal_retainer_strictly_worse
+    (by norm_num [wSz]) (by norm_num [wK]) (by norm_num) (by norm_num)
+    (by norm_num [wK]) (by norm_num [wSig, wA]) rfl
+
+/-- Nonvacuous instantiation of `minLoss_convex_comb` on `(0, V_0 / 2] = (0, 1/2]`. -/
+theorem witness_minLoss_convex_comb :
+    minLoss wSig wA wSz wK ((1 / 2 : ℝ) * (1 / 10) + (1 / 2) * (1 / 2)) ≤
+      (1 / 2 : ℝ) * minLoss wSig wA wSz wK (1 / 10) +
+      (1 / 2) * minLoss wSig wA wSz wK (1 / 2) :=
+  minLoss_convex_comb
+    (by norm_num [wA]) (by norm_num [wSig]) (by norm_num [wSz]) (by norm_num [wK])
+    (by norm_num) (by norm_num [stationaryVar, wSig, wA])
+    (by norm_num) (by norm_num [stationaryVar, wSig, wA])
+    (by norm_num) (by norm_num) (by norm_num)
+
 /-- Nonvacuous instantiation of `nv_effective_topup` on Table 2 (`a = 1/2`, `R = 19/2`, `eta = 1`). -/
 theorem witness_nv_effective_topup :
     nvRho wA (19 / 2) 1 * nvGain (nvLambda wA (19 / 2)) (19 / 2) = 1 :=
   nv_effective_topup (by norm_num) (by norm_num [wA])
+
+/-- Nonvacuous instantiation of `nv_non_manipulation_eta_iff` on Table 2 (`a = 1/2`, `R = 19/2`, `eta = 1`). -/
+theorem witness_nv_non_manipulation_eta :
+    nvRho wA (19 / 2) 1 * wA ≤ nvLambda wA (19 / 2) - wA :=
+  (nv_non_manipulation_eta_iff (by norm_num)).mpr (by norm_num [wA])
 
 end Result22
 
 /-! ## Axiom audit on every main theorem -/
 
 #print axioms Result22.minLoss_sq
+#print axioms Result22.minLoss_nonneg
+#print axioms Result22.minLoss_pos
 #print axioms Result22.minLoss_eq_two_sz_sqrt_kR
 #print axioms Result22.minLoss_eq_ceiling_mul_sqrt
 #print axioms Result22.minLoss_strictAnti
 #print axioms Result22.minError_minLoss_eq
 #print axioms Result22.minLoss_minError_eq
 #print axioms Result22.minLoss_admissible_ge
+#print axioms Result22.solvency_amgm_bound
+#print axioms Result22.solvency_amgm_tight_iff
+#print axioms Result22.minLoss_admissible_of_budget
 #print axioms Result22.lotHull_sq_diff
 #print axioms Result22.lotHull_le_minLoss
 #print axioms Result22.lotHull_eq_minLoss_at_half
 #print axioms Result22.lotHull_eq_zero_at_V0
+#print axioms Result22.minLoss_convex_comb
+#print axioms Result22.minLoss_convexOn_half
 #print axioms Result22.profit_rescaling
 #print axioms Result22.profit_complete_square
 #print axioms Result22.profit_le_optimal
@@ -684,15 +1121,32 @@ end Result22
 #print axioms Result22.topupRate_neg_of_gt
 #print axioms Result22.topup_loss_general
 #print axioms Result22.topup_optimality_normal
+#print axioms Result22.topup_loss_eq_scaled_ceiling
+#print axioms Result22.topup_optimality_normal_full
 #print axioms Result22.rebate_ratio_sq_diff
 #print axioms Result22.rebateRatio_gt_one
 #print axioms Result22.rebate_loss_eq_ratio_mul_minLoss
 #print axioms Result22.rebate_loss_strictly_gt_minLoss
 #print axioms Result22.rebateRatio_eq_pureRebateRatio
 #print axioms Result22.pureRebateRatio_gt_one
+#print axioms Result22.retainerProfit_eq_baseProfit_add
+#print axioms Result22.retainer_profit_le_optimal
+#print axioms Result22.retainer_unique_maximizer
+#print axioms Result22.retainer_marginal_zero_profit_iff
+#print axioms Result22.minLoss_at_two_k_eq_ceiling
 #print axioms Result22.equal_retainer_strictly_worse
+#print axioms Result22.retainer_entry_count_le
+#print axioms Result22.retainer_higher_reduces_entry
+#print axioms Result22.retainer_blocks_entry
 #print axioms Result22.nv_effective_topup
+#print axioms Result22.nvGain_mem_Ioo
+#print axioms Result22.nvRho_gt_eta
 #print axioms Result22.nv_non_manipulation_iff
+#print axioms Result22.nv_non_manipulation_eta_iff
 #print axioms Result22.witness_topup_attains_minLoss
+#print axioms Result22.witness_topup_loss_eq_scaled_ceiling
 #print axioms Result22.witness_rebate_exact_ratio
+#print axioms Result22.witness_equal_retainer_strictly_worse
+#print axioms Result22.witness_minLoss_convex_comb
 #print axioms Result22.witness_nv_effective_topup
+#print axioms Result22.witness_nv_non_manipulation_eta

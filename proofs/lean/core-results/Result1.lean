@@ -41,13 +41,14 @@ Proved in FULL in Lean 4 (no sorry, no admit, no native_decide, no custom axioms
          positively correlated with (μ-p)² can cover costs with V < 2k).
   4. Theorem B.3 (cl:thm:finite):
        - Deviation lower bound (cl:eq:dev) from the Girsanov/Pinsker/Cauchy-Schwarz
-         inequality.
+         inequality (given the Girsanov entropy bound as hypothesis).
        - Part (i): ‖x_i - T_i (μ-p)‖ ≤ θ(T_i) T_i √V and total payoff sandwich
          [½ V ∑ T_i (1 - θ(T_i)²), ½ V ∑ T_i].
        - Part (ii): exact finite-rival bound 0 ≤ 1 - 2k/V ≤ θ(1 + √θ)² via optimal
          ε = √θ.
        - Part (iii): θ(T_min) ≤ 2√2 μ̄ Γ √ℓ / (k N) (with exact σ_z cancellation),
-         convergence V_N → 2k and 𝒯_N / σ_z → s* as N → ∞.
+         convergence V_N → 2k and 𝒯_N / σ_z → s* as N → ∞ (via continuous inverse
+         of V̂ in MMSECurve.tendsto_of_tendsto_Vhat / thm_finite_iii_cap_tendsto).
        - Existence of near-equilibrium (cl:prop:exist): max unilateral gain
          ≤ ½ (μ̄⁴ ℓ / σ_z²) T_i³ by exact completion of squares.
   5. Proposition B.4 (cl:prop:costs):
@@ -494,7 +495,7 @@ where the filtered error variance is `V = c.Vhat (𝒯 / σ_z)`:
 - total revenue is `𝒯 V`, half of which (`𝒯 V / 2`) pays trading costs;
 - net profit per unit of capacity is `V / 2 - k`. -/
 theorem thm_law_i {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (c : MMSECurve) {σz k 𝒯 : ℝ} (hσz : 0 < σz) (h𝒯 : 0 ≤ 𝒯)
+    (c : MMSECurve) {σz k 𝒯 : ℝ} (_hσz : 0 < σz) (_h𝒯 : 0 ≤ 𝒯)
     (e : H) (he : ‖e‖ ^ 2 = c.Vhat (𝒯 / σz)) :
     let V := c.Vhat (𝒯 / σz)
     (∀ y : H, unitPay k e y ≤ V / 2 - k) ∧
@@ -791,7 +792,7 @@ theorem thm_finite_iii_theta_bound {μbar ℓ σz Γ k Tmin 𝒯 : ℝ} {N : ℕ
     _ = 2 * √2 * μbar * Γ * √ℓ / (k * N) := by field_simp
 
 /-- Theorem B.3(iii), convergence of equilibrium error `V_N → 2k` as `N → ∞`. -/
-theorem thm_finite_iii_tendsto {k C : ℝ} (hk : 0 < k) (hC : 0 ≤ C)
+theorem thm_finite_iii_tendsto {k C : ℝ} (hk : 0 < k) (_hC : 0 ≤ C)
     (V : ℕ → ℝ)
     (hbd : ∀ N : ℕ, 0 < N →
       0 ≤ 1 - 2 * k / V N ∧
@@ -823,6 +824,67 @@ theorem thm_finite_iii_tendsto {k C : ℝ} (hk : 0 < k) (hC : 0 ≤ C)
     funext N; field_simp
   rw [heq, mul_one] at hV
   exact hV
+
+/-- Continuous inverse of `MMSECurve.Vhat`: if `s_N ≥ 0` eventually and
+`V̂(s_N) → V̂(s*)` with `s* > 0`, then `s_N → s*`. -/
+theorem MMSECurve.tendsto_of_tendsto_Vhat (c : MMSECurve) {s : ℕ → ℝ} {s_star : ℝ}
+    (hs_star : 0 < s_star)
+    (hs_nonneg : ∀ᶠ N in atTop, 0 ≤ s N)
+    (hV : Tendsto (fun N => c.Vhat (s N)) atTop (nhds (c.Vhat s_star))) :
+    Tendsto s atTop (nhds s_star) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  let δ := min ε (s_star / 2)
+  have hδ_pos : 0 < δ := lt_min hε (half_pos hs_star)
+  have hδ_le_ε : δ ≤ ε := min_le_left _ _
+  have hlo_nn : 0 ≤ s_star - δ := by
+    have : δ ≤ s_star / 2 := min_le_right _ _
+    linarith
+  have hhi_nn : 0 ≤ s_star + δ := by linarith
+  have hlt_lo : c.Vhat s_star < c.Vhat (s_star - δ) :=
+    c.strictAntiOn hlo_nn hs_star.le (by linarith)
+  have hlt_hi : c.Vhat (s_star + δ) < c.Vhat s_star :=
+    c.strictAntiOn hs_star.le hhi_nn (by linarith)
+  have hev_lo : ∀ᶠ N in atTop, c.Vhat (s N) < c.Vhat (s_star - δ) :=
+    hV.eventually (gt_mem_nhds hlt_lo)
+  have hev_hi : ∀ᶠ N in atTop, c.Vhat (s_star + δ) < c.Vhat (s N) :=
+    hV.eventually (lt_mem_nhds hlt_hi)
+  have hev_all := hs_nonneg.and (hev_lo.and hev_hi)
+  obtain ⟨N0, hN0⟩ := Filter.eventually_atTop.mp hev_all
+  refine ⟨N0, fun N hN => ?_⟩
+  obtain ⟨hsn, hlo, hhi⟩ := hN0 N hN
+  have h1 : s_star - δ < s N := by
+    by_contra hle
+    push Not at hle
+    have := c.strictAntiOn.antitoneOn hsn hlo_nn hle
+    linarith
+  have h2 : s N < s_star + δ := by
+    by_contra hle
+    push Not at hle
+    have := c.strictAntiOn.antitoneOn hhi_nn hsn hle
+    linarith
+  rw [Real.dist_eq, abs_lt]
+  constructor <;> linarith
+
+/-- Theorem B.3(iii), convergence of scaled equilibrium capacity `𝒯_N / σ_z → s*`
+as `N → ∞`, deduced from `V_N = V̂(𝒯_N / σ_z) → 2k = V̂(s*)` and the continuous
+inverse of `V̂`. -/
+theorem thm_finite_iii_cap_tendsto (c : MMSECurve) {k C σz s_star : ℝ}
+    (hk : 0 < k) (hC : 0 ≤ C) (hσz : 0 < σz)
+    (hs_star : 0 < s_star) (hroot : c.Vhat s_star = 2 * k)
+    (𝒯 : ℕ → ℝ)
+    (h𝒯_nonneg : ∀ᶠ N in atTop, 0 ≤ 𝒯 N)
+    (hbd : ∀ N : ℕ, 0 < N →
+      0 ≤ 1 - 2 * k / c.Vhat (𝒯 N / σz) ∧
+      1 - 2 * k / c.Vhat (𝒯 N / σz) ≤ (C / N) * (1 + √(C / N)) ^ 2 ∧
+      0 < c.Vhat (𝒯 N / σz)) :
+    Tendsto (fun N => 𝒯 N / σz) atTop (nhds s_star) := by
+  have hV : Tendsto (fun N => c.Vhat (𝒯 N / σz)) atTop (nhds (c.Vhat s_star)) := by
+    rw [hroot]
+    exact thm_finite_iii_tendsto hk hC (fun N => c.Vhat (𝒯 N / σz)) hbd
+  have hs_nn : ∀ᶠ N in atTop, 0 ≤ 𝒯 N / σz :=
+    h𝒯_nonneg.mono fun _ h => div_nonneg h hσz.le
+  exact c.tendsto_of_tendsto_Vhat hs_star hs_nn hV
 
 /-- Proposition B.3 / `cl:prop:exist`:
 In the competitive profile `x_i = T_i (μ - p)`, no single trader with capacity `T_i > 0`
@@ -1106,7 +1168,8 @@ theorem witness_i_quadruple_k :
     norm_num
 
 /-- Witness (ii): `V₀ = 0.36` (RMS 60%), `k = 0.00405` → SAME unique equilibrium
-variance `V = 0.0081` (RMS 9%) as Witness (i)! -/
+variance `V = 0.0081` (RMS 9%) as Witness (i), and doubling `σ_z` doubles `𝒯`
+and noise-trader loss while leaving `V` unchanged (instantiating `prop_bill_scaling`). -/
 theorem witness_ii :
     let c₁ := rationalMMSE (9 / 100) (by norm_num)
     let c₂ := rationalMMSE (36 / 100) (by norm_num)
@@ -1117,7 +1180,10 @@ theorem witness_ii :
         c₁.Vhat (𝒯₁ / σz) = 81 / 10000 ∧
         c₂.Vhat (𝒯₂ / σz) = 81 / 10000 ∧
         c₁.Vhat (𝒯₁ / σz) = c₂.Vhat (𝒯₂ / σz) ∧
-        √(c₂.Vhat (𝒯₂ / σz)) = 9 / 100) := by
+        √(c₂.Vhat (𝒯₂ / σz)) = 9 / 100 ∧
+        IsCompEquil c₁ (2 * σz) k (2 * 𝒯₁) ∧
+        c₁.Vhat ((2 * 𝒯₁) / (2 * σz)) = 81 / 10000 ∧
+        (2 * k * (2 * 𝒯₁)) / (2 * k * 𝒯₁) = 2) := by
   dsimp only
   intro σz hσz
   have hk : (0 : ℝ) < 405 / 100000 := by norm_num
@@ -1129,7 +1195,22 @@ theorem witness_ii :
     linarith [h𝒯₁.2.2.1]
   have hV₂ : (rationalMMSE (36 / 100) (by norm_num)).Vhat (𝒯₂ / σz) = 81 / 10000 := by
     linarith [h𝒯₂.2.2.1]
-  refine ⟨𝒯₁, 𝒯₂, h𝒯₁.1, h𝒯₂.1, hV₁, hV₂, hV₁.trans hV₂.symm, ?_⟩
+  have hs_pos : 0 < 𝒯₁ / σz := div_pos h𝒯₁.2.1 hσz
+  have hscale := prop_bill_scaling (k := 405 / 100000) (s_star := 𝒯₁ / σz)
+    (σz₁ := σz) (σz₂ := 2 * σz) (α := 4) hσz (by norm_num) hk hs_pos
+  have hdiv2 : (2 * 𝒯₁) / (2 * σz) = 𝒯₁ / σz := by field_simp
+  have hV₁_2 : (rationalMMSE (9 / 100) (by norm_num)).Vhat ((2 * 𝒯₁) / (2 * σz)) = 81 / 10000 := by
+    rw [hdiv2, hV₁]
+  have hEq2 : IsCompEquil (rationalMMSE (9 / 100) (by norm_num)) (2 * σz) (405 / 100000) (2 * 𝒯₁) := by
+    refine ⟨by linarith [h𝒯₁.1.1], fun _ => by linarith [hV₁_2], by linarith [hV₁_2]⟩
+  have hloss2 : (2 * (405 / 100000 : ℝ) * (2 * 𝒯₁)) / (2 * (405 / 100000 : ℝ) * 𝒯₁) = 2 := by
+    have h1 : σz * (𝒯₁ / σz) = 𝒯₁ := by field_simp
+    have h2 : 2 * σz * (𝒯₁ / σz) = 2 * 𝒯₁ := by field_simp
+    have hratio := hscale.1
+    simp only [h1, h2] at hratio
+    rw [hratio]
+    field_simp
+  refine ⟨𝒯₁, 𝒯₂, h𝒯₁.1, h𝒯₂.1, hV₁, hV₂, hV₁.trans hV₂.symm, ?_, hEq2, hV₁_2, hloss2⟩
   rw [hV₂, show (81 / 10000 : ℝ) = (9 / 100) ^ 2 by norm_num, sqrt_sq (by norm_num)]
 
 /-- Witness (iii): `V₀ = 0.09`, `k = 0.05` (so `2k = 0.10 ≥ 0.09 = V₀`) →
@@ -1158,6 +1239,26 @@ theorem witness_universal_lb :
     simp [capPay]
     norm_num
 
+/-- Nonvacuous witness for the finite-rival rate bound (Theorem B.3(ii)):
+`k = 0.015`, `V = 0.032` (strictly above `2k = 0.030`), `θ = 1/16`, yielding
+`0 < 1 - 2k/V = 1/16 ≤ 25/256 = θ (1 + √θ)²`. -/
+theorem witness_finite_ii :
+    let k : ℝ := 15 / 1000
+    let V : ℝ := 32 / 1000
+    let θ : ℝ := 1 / 16
+    0 < 1 - 2 * k / V ∧
+    1 - 2 * k / V ≤ θ * (1 + √θ) ^ 2 ∧
+    θ * (1 + √θ) ^ 2 = 25 / 256 := by
+  dsimp only
+  have h := thm_finite_ii (k := 15 / 1000) (V := 32 / 1000) (θ := 1 / 16)
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun ε hε => by nlinarith [sq_nonneg ε])
+  have hsqrt : √(1 / 16 : ℝ) = 1 / 4 := by
+    rw [show (1 / 16 : ℝ) = (1 / 4) ^ 2 by norm_num, sqrt_sq (by norm_num)]
+  refine ⟨by norm_num, h.2, ?_⟩
+  rw [hsqrt]
+  norm_num
+
 /-! ## Section 7. Axiom checks -/
 
 #print axioms pointwise_pay_eq
@@ -1182,6 +1283,8 @@ theorem witness_universal_lb :
 #print axioms thm_finite_ii
 #print axioms thm_finite_iii_theta_bound
 #print axioms thm_finite_iii_tendsto
+#print axioms MMSECurve.tendsto_of_tendsto_Vhat
+#print axioms thm_finite_iii_cap_tendsto
 #print axioms prop_exist_gain_bound
 #print axioms legendre_quadratic
 #print axioms prop_costs_ii
@@ -1195,6 +1298,7 @@ theorem witness_universal_lb :
 #print axioms witness_ii
 #print axioms witness_iii
 #print axioms witness_universal_lb
+#print axioms witness_finite_ii
 
 end
 

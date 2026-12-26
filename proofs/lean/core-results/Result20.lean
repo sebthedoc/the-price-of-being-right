@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # Result 20: Two causes, each too weak to keep a price wrong, can do it together
 
-Formalization draft for Lean 4.36 / Mathlib (self-contained single file).
+Upgraded formalization for Lean 4.36 / Mathlib (self-contained single file).
 
-NOTE: Prepared on M1PRO16 without a local Lean installation.
+NOTE: Upgraded on M1PRO16 without a local Lean installation.
 Awaits compilation and verification via `M4 lean_slot.sh`.
 
 Source:
@@ -39,13 +39,17 @@ Mathematical summary:
      `-(∂D/∂s) / (∂D/∂ℓ)` equals
      `1/(s*(s+a)) - 1/(s*(s+a-b)) - 1/(s*(s+ω)) - ℓ/s`,
      whose real part is `P'(ν^2) / ((ν^2 + (a-b)^2)*(ν^2 + ω^2)) > 0`.
-  7. Phase equation (`h:eq:least`) and existence of a positive critical
-     delay `ℓ > 0` such that `D(I * sqrt(crossRoot p), ℓ) = 0`.
+  7. Phase equation (`h:eq:least`), conjugate symmetry, and existence of the
+     LEAST positive critical delay `ℓ* > 0` such that
+     `D(I * sqrt(crossRoot p), ℓ*) = 0` and `ℓ* ≤ ℓ'` for every `ℓ' > 0` and
+     every `ν' : ℝ` with `D(I * ν', ℓ') = 0` (and `0 ≤ ℓ'` under `n < 1`).
   8. Algebraic extensions from Sections 1, 2, 6 (adaptive expectations
      equivalence `n = χ / (η + χ) < 1`, supply-elasticity asymmetry,
      value-trader rescaling) and concrete nonvacuous witnesses instantiating
      both Part (a) and Part (b) (including the paper's highlighted row
-     `n = 0.9, r = 0.5` and row 2 `n = 0.7, r = 0.5` with exact `ν = 0.4`).
+     `n = 0.9, r = 0.5` and row 2 `n = 0.7, r = 0.5` with exact `ν = 0.4`,
+     now also instantiating `exists_unique_pos_crossRoot` and
+     `harmless_apart_package`).
 
   External analytic input (not formalized in this deterministic/algebraic core):
   * Relating absence/presence of roots of `D(s, ℓ) = 0` with `s.re ≥ 0` to
@@ -606,7 +610,7 @@ theorem re_inv_ds_dell_eq_at_imag (p : Params) (ℓ ν : ℝ) (hν : 0 < ν)
   simp only [neg_div]
   linarith
 
-/-! ## 7. Phase Equation (`h:eq:least`) and Existence of Critical Delay `ℓ* > 0` -/
+/-! ## 7. Phase Equation (`h:eq:least`) and Least Critical Delay `ℓ* > 0` -/
 
 /-- Unique positive crossing frequency `ν = √y₊`. -/
 noncomputable def Params.crossFreq (p : Params) : ℝ := Real.sqrt p.crossRoot
@@ -623,6 +627,21 @@ theorem crossFreq_pos (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n < 1 + p.r
 theorem crossFreq_sq (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n < 1 + p.r) :
     p.crossFreq ^ 2 = p.crossRoot :=
   Real.sq_sqrt (crossRoot_pos p hsum hdiff).le
+
+/-- Conjugate symmetry of `D(s, ℓ)` since all model parameters and `ℓ` are real. -/
+theorem charFun_conj (p : Params) (ℓ : ℝ) (s : ℂ) :
+    p.charFun ℓ (starRingEnd ℂ s) = starRingEnd ℂ (p.charFun ℓ s) := by
+  unfold Params.charFun
+  simp [map_add, map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
+
+/-- Imaginary-axis roots occur in conjugate pairs `± I * ν`. -/
+theorem isCharRoot_neg_imag (p : Params) (ℓ ν : ℝ)
+    (h : p.isCharRoot ℓ (Complex.I * (ν : ℂ))) :
+    p.isCharRoot ℓ (Complex.I * ((-ν : ℝ) : ℂ)) := by
+  unfold Params.isCharRoot at h ⊢
+  have hconj : starRingEnd ℂ (Complex.I * (ν : ℂ)) = Complex.I * ((-ν : ℝ) : ℂ) := by
+    simp [Complex.conj_I, Complex.conj_ofReal]
+  rw [← hconj, charFun_conj, h, map_zero]
 
 /-- Exact equivalence between `D(I * ν, ℓ) = 0` and the phase equation (`h:eq:least`). -/
 theorem isCharRoot_iff_phase (p : Params) (ℓ ν : ℝ) :
@@ -685,11 +704,15 @@ theorem norm_phaseRHS_eq_one (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n < 
     rw [hkk, hfac, div_self hden_pos.ne']
   rw [Complex.norm_def, hns, Real.sqrt_one]
 
-/-- **Result 20, Part (b) (Existence of a positive critical delay).**
+/-- **Result 20, Part (b) (Least positive critical delay `ℓ*`).**
     Under `1 < n + r` and `n < 1 + r`, there exists a positive delivery delay
-    `ℓ > 0` such that `s = I * crossFreq p` is a characteristic root at delay `ℓ`. -/
-theorem exists_critical_delay (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n < 1 + p.r) :
-    ∃ ℓ : ℝ, 0 < ℓ ∧ p.isCharRoot ℓ (Complex.I * (p.crossFreq : ℂ)) := by
+    `ℓ* > 0` such that:
+    1. `s = I * crossFreq p` is a characteristic root at delay `ℓ*`;
+    2. `ℓ*` is minimal among ALL positive delays `ℓ' > 0` having any
+       imaginary-axis characteristic root `s = I * ν'` (`ν' : ℝ`). -/
+theorem exists_least_critical_delay (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n < 1 + p.r) :
+    ∃ ℓ : ℝ, 0 < ℓ ∧ p.isCharRoot ℓ (Complex.I * (p.crossFreq : ℂ)) ∧
+      ∀ ℓ' : ℝ, 0 < ℓ' → ∀ ν' : ℝ, p.isCharRoot ℓ' (Complex.I * (ν' : ℂ)) → ℓ ≤ ℓ' := by
   set z : ℂ := p.phaseRHS p.crossFreq
   have hz_norm : ‖z‖ = 1 := norm_phaseRHS_eq_one p hsum hdiff
   have hz_exp : Complex.exp ((z.arg : ℂ) * Complex.I) = z := by
@@ -703,6 +726,13 @@ theorem exists_critical_delay (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n <
     · simp only [φ, ite_eq_right hθ]
       have hle : θ ≤ Real.pi := Complex.arg_le_pi z
       linarith [Real.pi_pos]
+  have hφ_le : φ ≤ 2 * Real.pi := by
+    by_cases hθ : θ < 0
+    · simp only [φ, ite_eq_left hθ]
+      have hgt : -Real.pi < θ := Complex.neg_pi_lt_arg z
+      linarith [Real.pi_pos]
+    · simp only [φ, ite_eq_right hθ]
+      linarith
   have hexp_φ : Complex.exp (-(Complex.I * (φ : ℂ))) = z := by
     by_cases hθ : θ < 0
     · simp only [φ, ite_eq_left hθ]
@@ -715,23 +745,88 @@ theorem exists_critical_delay (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n <
           (θ : ℂ) * Complex.I - (2 * (Real.pi : ℂ) * Complex.I) := by ring
       rw [this, Complex.exp_sub, hz_exp, Complex.exp_two_pi_mul_I, div_one]
   have hν_pos : 0 < p.crossFreq := crossFreq_pos p hsum hdiff
-  refine ⟨φ / p.crossFreq, div_pos hφ_pos hν_pos, ?_⟩
-  rw [isCharRoot_iff_phase]
-  have hcancel : (p.crossFreq : ℂ) * ((φ / p.crossFreq : ℝ) : ℂ) = (φ : ℂ) := by
-    push_cast
-    exact mul_div_cancel₀ (φ : ℂ) (Complex.ofReal_ne_zero.mpr hν_pos.ne')
-  rw [mul_assoc, hcancel]
-  exact hexp_φ
+  have hmin_pos : ∀ ℓ' : ℝ, 0 < ℓ' → ∀ ν' : ℝ, 0 < ν' →
+      p.isCharRoot ℓ' (Complex.I * (ν' : ℂ)) → φ / p.crossFreq ≤ ℓ' := by
+    intro ℓ' hℓ' ν' hν' hroot'
+    have hP' : p.crossPoly (ν' ^ 2) = 0 := normSq_imaginary_crossing p ℓ' ν' hroot'
+    obtain ⟨y₀, _, hy₀_uniq⟩ := exists_unique_pos_crossRoot p hsum hdiff
+    have hy_eq : ν' ^ 2 = p.crossRoot := by
+      rw [hy₀_uniq (ν' ^ 2) ⟨sq_pos_of_pos hν', hP'⟩,
+        hy₀_uniq p.crossRoot
+          ⟨crossRoot_pos p hsum hdiff, crossPoly_crossRoot p hsum hdiff⟩]
+    have hν_eq : ν' = p.crossFreq := by
+      rw [← Real.sqrt_sq hν'.le, hy_eq]
+      rfl
+    rw [hν_eq] at hroot'
+    have hphase' : Complex.exp (-(Complex.I * (p.crossFreq : ℂ) * (ℓ' : ℂ))) = z :=
+      (isCharRoot_iff_phase p ℓ' p.crossFreq).mp hroot'
+    have hexp_eq :
+        Complex.exp (Complex.I * ((p.crossFreq * ℓ' - φ : ℝ) : ℂ)) = 1 := by
+      have hmul :
+          Complex.exp (Complex.I * ((p.crossFreq * ℓ' - φ : ℝ) : ℂ)) *
+            Complex.exp (-(Complex.I * (p.crossFreq : ℂ) * (ℓ' : ℂ))) =
+          Complex.exp (-(Complex.I * (φ : ℂ))) := by
+        rw [← Complex.exp_add]
+        congr 1
+        push_cast
+        ring
+      rw [hphase', hexp_φ] at hmul
+      have hz_ne : z ≠ 0 := by
+        intro hz0
+        rw [hz0, norm_zero] at hz_norm
+        norm_num at hz_norm
+      exact mul_right_cancel₀ hz_ne (hmul.trans (one_mul z).symm)
+    obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.mp hexp_eq
+    have hreal_eq : p.crossFreq * ℓ' - φ = (k : ℝ) * (2 * Real.pi) := by
+      have hI : Complex.I * ((p.crossFreq * ℓ' - φ : ℝ) : ℂ) =
+          Complex.I * (((k : ℝ) * (2 * Real.pi) : ℝ) : ℂ) := by
+        calc Complex.I * ((p.crossFreq * ℓ' - φ : ℝ) : ℂ)
+            = (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := hk
+          _ = Complex.I * (((k : ℝ) * (2 * Real.pi) : ℝ) : ℂ) := by
+                push_cast
+                ring
+      have hcancel := mul_left_cancel₀ Complex.I_ne_zero hI
+      exact_mod_cast hcancel
+    have hk_nonneg : 0 ≤ k := by
+      by_contra hneg
+      push Not at hneg
+      have hk_le : k ≤ -1 := by omega
+      have hk_le_real : (k : ℝ) ≤ -1 := by exact_mod_cast hk_le
+      have hprod_pos : 0 < p.crossFreq * ℓ' := mul_pos hν_pos hℓ'
+      nlinarith [Real.pi_pos, hφ_le]
+    have hk_real_nonneg : (0 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk_nonneg
+    have hle_mul : φ ≤ p.crossFreq * ℓ' := by nlinarith [Real.pi_pos]
+    exact (div_le_iff₀ hν_pos).mpr (by linarith)
+  refine ⟨φ / p.crossFreq, div_pos hφ_pos hν_pos, ?_, ?_⟩
+  · rw [isCharRoot_iff_phase]
+    have hcancel : (p.crossFreq : ℂ) * ((φ / p.crossFreq : ℝ) : ℂ) = (φ : ℂ) := by
+      push_cast
+      exact mul_div_cancel₀ (φ : ℂ) (Complex.ofReal_ne_zero.mpr hν_pos.ne')
+    rw [mul_assoc, hcancel]
+    exact hexp_φ
+  · intro ℓ' hℓ' ν' hroot'
+    rcases lt_trichotomy ν' 0 with hlt | heq | hgt
+    · have hroot_pos : p.isCharRoot ℓ' (Complex.I * ((-ν' : ℝ) : ℂ)) :=
+        isCharRoot_neg_imag p ℓ' ν' hroot'
+      exact hmin_pos ℓ' hℓ' (-ν') (neg_pos.mpr hlt) hroot_pos
+    · exfalso
+      rw [heq] at hroot'
+      simp only [Complex.ofReal_zero, mul_zero] at hroot'
+      exact no_zero_root_of_n_lt_one_add_r p hdiff ℓ' hroot'
+    · exact hmin_pos ℓ' hℓ' ν' hgt hroot'
 
-/-- **Combined Result 20, Part (b) (Harmless-apart package).**
-    For any parameter set with `n < 1`, `r < 1`, and `1 < n + r`:
-    1. prompt-supply stability holds automatically at `ℓ = 0` (all roots have `s.re < 0`);
-    2. `s = 0` is never a root for any delay `ℓ`;
-    3. there is a unique positive crossing frequency `ν = crossFreq p`;
-    4. the transversality real part `Re((ds/dℓ)⁻¹)` is strictly positive at `ν`;
-    5. there exists a positive critical delay `ℓ > 0` with `D(I * ν, ℓ) = 0`. -/
-theorem harmless_apart_package (p : Params)
-    (hn : p.n < 1) (hr : p.r < 1) (hsum : 1 < p.n + p.r) :
+/-- **Result 20, Part (b) (Existence of a positive critical delay).**
+    Under `1 < n + r` and `n < 1 + r`, there exists a positive delivery delay
+    `ℓ > 0` such that `s = I * crossFreq p` is a characteristic root at delay `ℓ`. -/
+theorem exists_critical_delay (p : Params) (hsum : 1 < p.n + p.r) (hdiff : p.n < 1 + p.r) :
+    ∃ ℓ : ℝ, 0 < ℓ ∧ p.isCharRoot ℓ (Complex.I * (p.crossFreq : ℂ)) := by
+  obtain ⟨ℓ, hℓ, hroot, _⟩ := exists_least_critical_delay p hsum hdiff
+  exact ⟨ℓ, hℓ, hroot⟩
+
+/-- Stronger form of `harmless_apart_package` without the unused hypothesis `hr : p.r < 1`.
+    Only `n < 1` and `1 < n + r` are needed (since `r > 0` already yields `n < 1 + r`). -/
+theorem harmless_apart_package_of_n_lt_one (p : Params)
+    (hn : p.n < 1) (hsum : 1 < p.n + p.r) :
     (∀ s : ℂ, p.isCharRoot 0 s → s.re < 0) ∧
     (∀ ℓ : ℝ, ¬ p.isCharRoot ℓ 0) ∧
     (∃! y : ℝ, 0 < y ∧ p.crossPoly y = 0) ∧
@@ -739,7 +834,6 @@ theorem harmless_apart_package (p : Params)
         1 / (p.crossRoot + p.ω ^ 2) -
         1 / (p.crossRoot + p.a ^ 2)) ∧
     (∃ ℓ : ℝ, 0 < ℓ ∧ p.isCharRoot ℓ (Complex.I * (p.crossFreq : ℂ))) := by
-  have _ := hr
   have hdiff : p.n < 1 + p.r := by linarith [p.r_pos]
   have htrace : p.b < p.a + p.ω + p.κ := prompt_supply_of_n_lt_one p hn
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -748,6 +842,55 @@ theorem harmless_apart_package (p : Params)
   · exact exists_unique_pos_crossRoot p hsum hdiff
   · exact transversality_re_inv_pos p hsum hdiff
   · exact exists_critical_delay p hsum hdiff
+
+/-- **Combined Result 20, Part (b) (Harmless-apart package).**
+    For any parameter set with `n < 1`, `r < 1`, and `1 < n + r`:
+    1. prompt-supply stability holds automatically at `ℓ = 0` (all roots have `s.re < 0`);
+    2. `s = 0` is never a root for any delay `ℓ`;
+    3. there is a unique positive crossing frequency `ν = crossFreq p`;
+    4. the transversality real part `Re((ds/dℓ)⁻¹)` is strictly positive at `ν`;
+    5. there exists a positive critical delay `ℓ > 0` with `D(I * ν, ℓ) = 0`.
+    Note: `_hr` is retained for signature compatibility with the HTML statement;
+    `harmless_apart_package_of_n_lt_one` drops it. -/
+theorem harmless_apart_package (p : Params)
+    (hn : p.n < 1) (_hr : p.r < 1) (hsum : 1 < p.n + p.r) :
+    (∀ s : ℂ, p.isCharRoot 0 s → s.re < 0) ∧
+    (∀ ℓ : ℝ, ¬ p.isCharRoot ℓ 0) ∧
+    (∃! y : ℝ, 0 < y ∧ p.crossPoly y = 0) ∧
+    (0 < 1 / (p.crossRoot + (p.a - p.b) ^ 2) +
+        1 / (p.crossRoot + p.ω ^ 2) -
+        1 / (p.crossRoot + p.a ^ 2)) ∧
+    (∃ ℓ : ℝ, 0 < ℓ ∧ p.isCharRoot ℓ (Complex.I * (p.crossFreq : ℂ))) :=
+  harmless_apart_package_of_n_lt_one p hn hsum
+
+/-- **Strengthened Result 20, Part (b) (with least critical delay `ℓ*` over all `ℓ' ≥ 0`).**
+    Same as `harmless_apart_package_of_n_lt_one`, with conjunct 5 strengthened to
+    assert minimality of `ℓ* > 0` among all nonnegative delays `ℓ' ≥ 0` having any
+    imaginary-axis characteristic root `I * ν'` (`ν' : ℝ`). -/
+theorem harmless_apart_least_package (p : Params)
+    (hn : p.n < 1) (hsum : 1 < p.n + p.r) :
+    (∀ s : ℂ, p.isCharRoot 0 s → s.re < 0) ∧
+    (∀ ℓ : ℝ, ¬ p.isCharRoot ℓ 0) ∧
+    (∃! y : ℝ, 0 < y ∧ p.crossPoly y = 0) ∧
+    (0 < 1 / (p.crossRoot + (p.a - p.b) ^ 2) +
+        1 / (p.crossRoot + p.ω ^ 2) -
+        1 / (p.crossRoot + p.a ^ 2)) ∧
+    (∃ ℓ : ℝ, 0 < ℓ ∧ p.isCharRoot ℓ (Complex.I * (p.crossFreq : ℂ)) ∧
+      ∀ ℓ' : ℝ, 0 ≤ ℓ' → ∀ ν' : ℝ, p.isCharRoot ℓ' (Complex.I * (ν' : ℂ)) → ℓ ≤ ℓ') := by
+  have hdiff : p.n < 1 + p.r := by linarith [p.r_pos]
+  have htrace : p.b < p.a + p.ω + p.κ := prompt_supply_of_n_lt_one p hn
+  obtain ⟨ℓ, hℓ, hroot, hmin⟩ := exists_least_critical_delay p hsum hdiff
+  refine ⟨zero_delay_roots_stable p htrace hdiff,
+    fun ℓ₀ => no_zero_root_of_n_lt_one_add_r p hdiff ℓ₀,
+    exists_unique_pos_crossRoot p hsum hdiff,
+    transversality_re_inv_pos p hsum hdiff,
+    ⟨ℓ, hℓ, hroot, ?_⟩⟩
+  intro ℓ' hℓ' ν' hroot'
+  rcases hℓ'.eq_or_lt with rfl | hpos
+  · exfalso
+    have hre := zero_delay_roots_stable p htrace hdiff (Complex.I * (ν' : ℂ)) hroot'
+    simp at hre
+  · exact hmin ℓ' hpos ν' hroot'
 
 /-! ## 8. Extensions from Sections 1, 2, and 6 -/
 
@@ -834,6 +977,15 @@ theorem witnessHarmlessApart_instantiated :
   have hp := witnessHarmlessApart_params
   exact harmless_apart_package witnessHarmlessApart hp.2.2.1 hp.2.2.2.1 hp.2.2.2.2
 
+/-- Nonvacuous instantiation of the least critical delay `ℓ*` on `(n = 0.9, r = 0.5)`. -/
+theorem witnessHarmlessApart_least_delay :
+    ∃ ℓ : ℝ, 0 < ℓ ∧
+      witnessHarmlessApart.isCharRoot ℓ (Complex.I * (witnessHarmlessApart.crossFreq : ℂ)) ∧
+      ∀ ℓ' : ℝ, 0 ≤ ℓ' → ∀ ν' : ℝ,
+        witnessHarmlessApart.isCharRoot ℓ' (Complex.I * (ν' : ℂ)) → ℓ ≤ ℓ' := by
+  have hp := witnessHarmlessApart_params
+  exact (harmless_apart_least_package witnessHarmlessApart hp.2.2.1 hp.2.2.2.2).2.2.2.2
+
 /-- Exact closed-form row 2 witness:
     `a = 1, b = 7/10, ω = 1, κ = 1/2` (`n = 0.7, r = 0.5, y₊ = 0.16, ν = 0.4`). -/
 noncomputable def witnessRow2 : Params where
@@ -853,12 +1005,49 @@ theorem witnessRow2_exact_crossing :
     Params.n Params.r witnessRow2
   norm_num
 
+theorem witnessRow2_params :
+    witnessRow2.n = 7 / 10 ∧
+    witnessRow2.r = 1 / 2 ∧
+    witnessRow2.n < 1 ∧
+    witnessRow2.r < 1 ∧
+    1 < witnessRow2.n + witnessRow2.r := by
+  unfold Params.n Params.r witnessRow2
+  norm_num
+
+/-- Instantiates `exists_unique_pos_crossRoot` on row 2 to identify `crossRoot = 4 / 25`. -/
+theorem witnessRow2_crossRoot_eq : witnessRow2.crossRoot = 4 / 25 := by
+  have hp := witnessRow2_params
+  have hdiff : witnessRow2.n < 1 + witnessRow2.r := by linarith [hp.2.2.1, witnessRow2.r_pos]
+  obtain ⟨y₀, _, hy₀_uniq⟩ := exists_unique_pos_crossRoot witnessRow2 hp.2.2.2.2 hdiff
+  rw [hy₀_uniq witnessRow2.crossRoot
+        ⟨crossRoot_pos witnessRow2 hp.2.2.2.2 hdiff,
+         crossPoly_crossRoot witnessRow2 hp.2.2.2.2 hdiff⟩,
+      hy₀_uniq (4 / 25) ⟨by norm_num, witnessRow2_exact_crossing.1⟩]
+
+/-- Nonvacuous instantiation of Part (b) (`harmless_apart_package`) on row 2 `(n = 0.7, r = 0.5)`. -/
+theorem witnessRow2_instantiated :
+    (∀ s : ℂ, witnessRow2.isCharRoot 0 s → s.re < 0) ∧
+    (∀ ℓ : ℝ, ¬ witnessRow2.isCharRoot ℓ 0) ∧
+    (∃! y : ℝ, 0 < y ∧ witnessRow2.crossPoly y = 0) ∧
+    (0 < 1 / (witnessRow2.crossRoot + (witnessRow2.a - witnessRow2.b) ^ 2) +
+        1 / (witnessRow2.crossRoot + witnessRow2.ω ^ 2) -
+        1 / (witnessRow2.crossRoot + witnessRow2.a ^ 2)) ∧
+    (∃ ℓ : ℝ, 0 < ℓ ∧
+      witnessRow2.isCharRoot ℓ (Complex.I * (witnessRow2.crossFreq : ℂ))) := by
+  have hp := witnessRow2_params
+  exact harmless_apart_package witnessRow2 hp.2.2.1 hp.2.2.2.1 hp.2.2.2.2
+
 end Result20
 
-/-! ## 10. Axiom Audit on Every Main Theorem -/
+/-! ## 10. Axiom Audit on Every Theorem and Public Lemma -/
 
+#print axioms Result20.Params.n_nonneg
+#print axioms Result20.Params.r_pos
+#print axioms Result20.Params.b_eq_n_mul_a
+#print axioms Result20.Params.κ_eq_r_mul_ω
 #print axioms Result20.Params.charFun_eq_from_mode
 #print axioms Result20.Params.charFun_divided
+#print axioms Result20.charFun_at_zero
 #print axioms Result20.no_zero_root_of_n_lt_one_add_r
 #print axioms Result20.no_unstable_root_of_sum_le_one
 #print axioms Result20.part_a_roots_strictly_stable
@@ -868,6 +1057,7 @@ end Result20
 #print axioms Result20.crossPoly_eq_factor
 #print axioms Result20.normSq_imaginary_crossing
 #print axioms Result20.c0_neg_of_threshold
+#print axioms Result20.disc_pos_of_threshold
 #print axioms Result20.crossRoot_pos
 #print axioms Result20.crossPoly_crossRoot
 #print axioms Result20.exists_unique_pos_crossRoot
@@ -876,14 +1066,27 @@ end Result20
 #print axioms Result20.transversality_re_inv_pos
 #print axioms Result20.inv_ds_dell_eq
 #print axioms Result20.re_inv_ds_dell_eq_at_imag
+#print axioms Result20.crossFreq_pos
+#print axioms Result20.crossFreq_sq
+#print axioms Result20.charFun_conj
+#print axioms Result20.isCharRoot_neg_imag
 #print axioms Result20.isCharRoot_iff_phase
 #print axioms Result20.norm_phaseRHS_eq_one
+#print axioms Result20.exists_least_critical_delay
 #print axioms Result20.exists_critical_delay
+#print axioms Result20.harmless_apart_package_of_n_lt_one
 #print axioms Result20.harmless_apart_package
+#print axioms Result20.harmless_apart_least_package
 #print axioms Result20.adaptive_expectations_n_lt_one
 #print axioms Result20.supply_elasticity_asymmetry
 #print axioms Result20.value_traders_threshold
 #print axioms Result20.harmless_apart_triangle_nonempty
+#print axioms Result20.witnessStable_n_add_r
 #print axioms Result20.witnessStable_delay_independent
+#print axioms Result20.witnessHarmlessApart_params
 #print axioms Result20.witnessHarmlessApart_instantiated
+#print axioms Result20.witnessHarmlessApart_least_delay
 #print axioms Result20.witnessRow2_exact_crossing
+#print axioms Result20.witnessRow2_params
+#print axioms Result20.witnessRow2_crossRoot_eq
+#print axioms Result20.witnessRow2_instantiated

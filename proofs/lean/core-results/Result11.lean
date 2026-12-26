@@ -4,6 +4,19 @@ import Mathlib
 # Result 11: Nearly free trading does not make a price right, if the news jumps
 
 Lean 4 / Mathlib formalization draft (Lean 4.36 style, awaits M4 `lean_slot.sh` compilation).
+Upgraded edition closing the concrete fixable items from `STATEMENT_CHECK.md`:
+- Restores the `√(τ_a / τ)` factor in `JumpStepInputs.hsc_small` and adds
+  `step1_block_upper_bound_sharp`.
+- Adds `step3_guaranteed_surplus_strict` (with strict `cutoffLoss < γ / 4` and upper bound
+  `PiV ≤ F`) and `result11_variance_floor_strict` (with strict `cutoffLoss < (γ₀ / 2) / 4`),
+  while keeping every existing proved theorem intact.
+- Adds bridge/comparison lemmas between `steadyBound` and `varianceFloor`
+  (`stationaryVar_pos`, `steadyBound_nonneg`, `steadyBound_monotone`,
+   `steadyBound_lt_normalized_varianceFloor`, `steadyBound_mul_lt_varianceFloor`,
+   `result11_steady_vs_jump_separation`).
+- Adds `sCSq_div_tau_eq`.
+- Completes the `#print axioms` audit in Section 7 for all previously unlisted theorems and
+  all newly added theorems.
 
 Source:
   `wave218-big-results/core-lean/sources/result-11-nearly-free-trading-jumps.txt`
@@ -17,19 +30,24 @@ This file proves, with zero `sorry`, zero `admit`, and zero `native_decide`:
 1. Exact OU block parameter definitions and inequalities (`tauA`, `sCSq`, `stationaryVar`,
    `bridgeFactor`), including `0 < tauA ≤ τ`, `tauA / τ ≥ 1 / (1 + 2aτ)`, and the exact
    product identity `sCSq * tauA = Σ_c * (e^{2aτ} - 2 + e^{-2aτ}) / (4 a^2)`.
-2. Elementary subadditivity and Step 1 (`st:lem:above`) deterministic upper-bound closure,
-   including the zero-error ceiling at `V = 0`.
+2. Elementary subadditivity and Step 1 (`st:lem:above`) deterministic upper-bound closure
+   (both simplified and sharp `√(τ_a / τ)`-preserving forms), including the zero-error ceiling
+   at `V = 0`.
 3. Step 3 (`st:lem:guarantee`) charge-threshold guarantee `κ ≤ γ / (4K) → κ K ≤ γ / 4`
-   and surplus floor `Π ≥ F - γ`.
+   and surplus floor `Π ≥ F - γ` (plus strict `< γ / 4` variant including `Π ≤ F`).
 4. Step 4 (`st:thm:jumps` parts (ii) and (iii)) core theorem:
-   - `result11_variance_floor`: uniform strictly positive variance floor `V ≥ τ * γ₀² / 16 > 0`
-     across all equilibria with `0 ≤ κ ≤ κ₀`, conditioned cleanly on the continuous-time
-     stochastic inputs from Steps 1–3 (`JumpStepInputs`).
+   - `result11_variance_floor` (and strict-cutoff `result11_variance_floor_strict`):
+     uniform strictly positive variance floor `V ≥ τ * γ₀² / 16 > 0` across all equilibria
+     with `0 ≤ κ ≤ κ₀`, conditioned cleanly on the continuous-time stochastic inputs from
+     Steps 1–3 (`JumpStepInputs`).
    - `result11_horizon_upper_bound`: `V_H ≤ V₀ * (1 - Π_H² / Σ) + E₀ / (2 a H)`.
    - `result11_asymptotic_upper_bound`: `∀ ε > 0, ∃ H₀, ∀ H ≥ H₀, V_H ≤ V₀ * (1 - Π² / Σ) + ε`.
 5. Steady normal news cube-root upper bound `3.26 * (k / V₀)^{1/3}` (`cr:thm:cube`) vs.
-   the switching-share floor `0.386`:
+   the switching-share floor `0.386` and vs. `varianceFloor`:
    - `steadyBound_vanishes`: vanishes as `κ → 0`.
+   - `steadyBound_lt_normalized_varianceFloor`, `steadyBound_mul_lt_varianceFloor`, and
+     `result11_steady_vs_jump_separation`: bridge/comparison lemmas connecting `steadyBound`
+     directly to `varianceFloor`.
    - Concrete witnesses from the Section 3 worked table:
      * `κ / √V₀ = 1/20` (0.050): `k/V₀ = 1/800 ≤ 1/15` and `3.26 * (1/800)^{1/3} < 0.386`.
      * `κ / √V₀ = 1/10` (0.100): `k/V₀ = 1/200 ≤ 1/15` and `3.26 * (1/200)^{1/3} > 0.386`.
@@ -60,6 +78,12 @@ def sCSq (Sig_c a τ : ℝ) : ℝ :=
 /-- Stationary variance `V₀ = Σ / (2a)` of the OU value process. -/
 def stationaryVar (Sig a : ℝ) : ℝ :=
   Sig / (2 * a)
+
+/-- Stationary OU variance `V₀ = Σ / (2a)` is strictly positive for `Σ > 0, a > 0`. -/
+theorem stationaryVar_pos {Sig a : ℝ} (hSig : 0 < Sig) (ha : 0 < a) :
+    0 < stationaryVar Sig a := by
+  unfold stationaryVar
+  positivity
 
 /-- Brownian-bridge decay factor `(1 - e^{-aτ}) / (aτ)` from Lemma `st:lem:wait`. -/
 def bridgeFactor (a τ : ℝ) : ℝ :=
@@ -140,6 +164,13 @@ theorem sCSq_nonneg {Sig_c a τ : ℝ} (hSig : 0 ≤ Sig_c) (ha : 0 < a) (hτ : 
   have hnum : 0 ≤ Sig_c * (Real.exp (2 * a * τ) - 1) := mul_nonneg hSig (by linarith)
   exact div_nonneg hnum (by linarith)
 
+/-- Normalized continuous-news block variance identity:
+`s_c² / τ = Σ_c * (e^{2aτ} - 1) / (2aτ)`. -/
+theorem sCSq_div_tau_eq {Sig_c a τ : ℝ} :
+    sCSq Sig_c a τ / τ = Sig_c * (Real.exp (2 * a * τ) - 1) / (2 * a * τ) := by
+  unfold sCSq
+  rw [div_div]
+
 /-- Exact product identity:
 `s_c² * τ_a = Σ_c * (e^{2aτ} - 2 + e^{-2aτ}) / (4 a²)`. -/
 theorem sCSq_mul_tauA_eq {Sig_c a τ : ℝ} (ha : a ≠ 0) :
@@ -187,6 +218,42 @@ theorem sqrt_add_sq_le {V s : ℝ} (hV : 0 ≤ V) (hs : 0 ≤ s) :
       exact mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg V)) hs
     nlinarith
 
+/-- Sharp Step 1 (`st:lem:above`) deterministic simplification preserving the `√(τ_a / τ)`
+factor on the continuous-news term `s_c / √τ`:
+from `Π ≤ √(τ_a / τ) * (√(V / τ + s_c² / τ) + r_J / √τ)`,
+deduce `Π ≤ √(V / τ) + √(τ_a / τ) * (s_c / √τ) + r_J / √τ`. -/
+theorem step1_block_upper_bound_sharp {a τ V s_c r_J PiV : ℝ}
+    (ha : 0 < a) (hτ : 0 < τ) (hV : 0 ≤ V) (hs : 0 ≤ s_c) (hr : 0 ≤ r_J)
+    (hPi : PiV ≤ Real.sqrt (tauA a τ / τ) *
+      (Real.sqrt (V / τ + s_c ^ 2 / τ) + r_J / Real.sqrt τ)) :
+    PiV ≤ Real.sqrt (V / τ) +
+      Real.sqrt (tauA a τ / τ) * (s_c / Real.sqrt τ) +
+      r_J / Real.sqrt τ := by
+  have hfac : Real.sqrt (tauA a τ / τ) ≤ 1 := sqrt_tauA_div_tau_le_one ha hτ
+  have hfac_nonneg : 0 ≤ Real.sqrt (tauA a τ / τ) := Real.sqrt_nonneg _
+  have hsqrt_div : s_c ^ 2 / τ = (s_c / Real.sqrt τ) ^ 2 := by
+    rw [div_pow, Real.sq_sqrt (le_of_lt hτ)]
+  have hsub : Real.sqrt (V / τ + s_c ^ 2 / τ) ≤ Real.sqrt (V / τ) + s_c / Real.sqrt τ := by
+    rw [hsqrt_div]
+    exact sqrt_add_sq_le (div_nonneg hV (le_of_lt hτ)) (div_nonneg hs (Real.sqrt_nonneg _))
+  have hmul_sub :
+      Real.sqrt (tauA a τ / τ) * (Real.sqrt (V / τ + s_c ^ 2 / τ) + r_J / Real.sqrt τ) ≤
+      Real.sqrt (tauA a τ / τ) * (Real.sqrt (V / τ) + s_c / Real.sqrt τ + r_J / Real.sqrt τ) := by
+    exact mul_le_mul_of_nonneg_left (by linarith) hfac_nonneg
+  have hV_term : Real.sqrt (tauA a τ / τ) * Real.sqrt (V / τ) ≤ Real.sqrt (V / τ) := by
+    have := mul_le_mul_of_nonneg_right hfac (Real.sqrt_nonneg (V / τ))
+    linarith
+  have hr_term : Real.sqrt (tauA a τ / τ) * (r_J / Real.sqrt τ) ≤ r_J / Real.sqrt τ := by
+    have := mul_le_mul_of_nonneg_right hfac (div_nonneg hr (Real.sqrt_nonneg τ))
+    linarith
+  have hdist :
+      Real.sqrt (tauA a τ / τ) * (Real.sqrt (V / τ) + s_c / Real.sqrt τ + r_J / Real.sqrt τ) =
+      Real.sqrt (tauA a τ / τ) * Real.sqrt (V / τ) +
+      Real.sqrt (tauA a τ / τ) * (s_c / Real.sqrt τ) +
+      Real.sqrt (tauA a τ / τ) * (r_J / Real.sqrt τ) := by
+    ring
+  linarith
+
 /-- Step 1 (`st:lem:above`) deterministic simplification:
 from `Π ≤ √(τ_a / τ) * (√(V / τ + s_c² / τ) + r_J / √τ)`,
 deduce `Π ≤ √(V / τ) + s_c / √τ + r_J / √τ`. -/
@@ -231,7 +298,7 @@ theorem kappa_mul_bound {γ K κ : ℝ} (hK : 0 < K) (hκ : κ ≤ kappaGamma γ
   linarith
 
 /-- Step 3 deterministic surplus guarantee:
-base strategy earns `≥ F - γ/2`, cutoff loss is `< γ/4`, charge cost is `≤ κ * K`,
+base strategy earns `≥ F - γ/2`, cutoff loss is `≤ γ/4`, charge cost is `≤ κ * K`,
 and `κ ≤ κ_γ = γ / (4K)` yields `Π ≥ F - γ`. -/
 theorem step3_guaranteed_surplus {F γ K κ cutoffLoss PiV : ℝ}
     (hK : 0 < K) (hκ : κ ≤ kappaGamma γ K)
@@ -240,6 +307,17 @@ theorem step3_guaranteed_surplus {F γ K κ cutoffLoss PiV : ℝ}
     PiV ≥ F - γ := by
   have hcharge : κ * K ≤ γ / 4 := kappa_mul_bound hK hκ
   linarith
+
+/-- Step 3 deterministic surplus guarantee matching the monograph's printed strict cutoff loss
+`cutoffLoss < γ / 4` and including the upper bound `PiV ≤ F` from Lemma `st:lem:guarantee`
+(`F - γ ≤ Π ≤ F`). -/
+theorem step3_guaranteed_surplus_strict {F γ K κ cutoffLoss PiV : ℝ}
+    (hK : 0 < K) (hκ : κ ≤ kappaGamma γ K)
+    (hcut : cutoffLoss < γ / 4)
+    (hPi_low : PiV ≥ F - γ / 2 - cutoffLoss - κ * K)
+    (hPi_high : PiV ≤ F) :
+    F - γ ≤ PiV ∧ PiV ≤ F := by
+  exact ⟨step3_guaranteed_surplus hK hκ (le_of_lt hcut) hPi_low, hPi_high⟩
 
 /-! ## Section 4: Step 4 Core Theorem (`st:thm:jumps` (ii) & (iii)) -/
 
@@ -266,8 +344,11 @@ structure JumpStepInputs where
   hK_pos : 0 < K
   hτ_pos : 0 < τ
   hrJ_nonneg : 0 ≤ r_J
-  /-- Small-`τ` choice for the continuous-news term: `s_c / √τ ≤ √Σ_c + γ₀ / 8`. -/
-  hsc_small : Real.sqrt (sCSq Sig_c a τ) / Real.sqrt τ ≤ Real.sqrt Sig_c + γ₀ / 8
+  /-- Small-`τ` choice for the continuous-news term (retaining the `√(τ_a / τ)` factor):
+  `√(τ_a / τ) * s_c / √τ ≤ √Σ_c + γ₀ / 8`. -/
+  hsc_small :
+    Real.sqrt (tauA a τ / τ) * (Real.sqrt (sCSq Sig_c a τ) / Real.sqrt τ) ≤
+      Real.sqrt Sig_c + γ₀ / 8
   /-- Small-`τ` choice for the jump remainder: `r_J / √τ ≤ γ₀ / 8`. -/
   hrJ_small : r_J / Real.sqrt τ ≤ γ₀ / 8
 
@@ -306,9 +387,10 @@ theorem result11_variance_floor (inp : JumpStepInputs)
         inp.r_J / Real.sqrt inp.τ) := by
     simpa [hs_sq] using hhigh
   have hPi_high : PiV ≤ Real.sqrt (V / inp.τ) +
-      Real.sqrt (sCSq inp.Sig_c inp.a inp.τ) / Real.sqrt inp.τ +
+      Real.sqrt (tauA inp.a inp.τ / inp.τ) *
+        (Real.sqrt (sCSq inp.Sig_c inp.a inp.τ) / Real.sqrt inp.τ) +
       inp.r_J / Real.sqrt inp.τ :=
-    step1_block_upper_bound inp.ha inp.hτ_pos hV hs_nonneg inp.hrJ_nonneg hhigh'
+    step1_block_upper_bound_sharp inp.ha inp.hτ_pos hV hs_nonneg inp.hrJ_nonneg hhigh'
   have hroot : inp.γ₀ / 4 ≤ Real.sqrt (V / inp.τ) := by
     linarith [inp.hsc_small, inp.hrJ_small, hF_eq]
   have hsq : (inp.γ₀ / 4) ^ 2 ≤ V / inp.τ := by
@@ -321,6 +403,19 @@ theorem result11_variance_floor (inp : JumpStepInputs)
   have hcancel : V / inp.τ * inp.τ = V := by
     field_simp [ne_of_gt inp.hτ_pos]
   nlinarith
+
+/-- Variant of `result11_variance_floor` with the monograph's printed strict cutoff hypothesis
+`cutoffLoss < (γ₀ / 2) / 4`. -/
+theorem result11_variance_floor_strict (inp : JumpStepInputs)
+    {κ V PiV cutoffLoss : ℝ}
+    (hV : 0 ≤ V)
+    (hκ : κ ≤ kappaGamma (inp.γ₀ / 2) inp.K)
+    (hcut : cutoffLoss < (inp.γ₀ / 2) / 4)
+    (hlow : PiV ≥ inp.F - (inp.γ₀ / 2) / 2 - cutoffLoss - κ * inp.K)
+    (hhigh : PiV ≤ Real.sqrt (tauA inp.a inp.τ / inp.τ) *
+      (Real.sqrt (V / inp.τ + sCSq inp.Sig_c inp.a inp.τ / inp.τ) + inp.r_J / Real.sqrt inp.τ)) :
+    V ≥ varianceFloor inp :=
+  result11_variance_floor inp hV hκ (le_of_lt hcut) hlow hhigh
 
 /-- Uniform existence form of Theorem 9.1(ii): there exist `κ₀ > 0` and `c > 0` such that
 every equilibrium outcome with `0 ≤ κ ≤ κ₀` obeys `V ≥ c`. -/
@@ -425,6 +520,22 @@ theorem lt_rpow_one_third_of_cube_lt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (
     norm_num
   linarith
 
+/-- `steadyBound k V₀ ≥ 0` for `k ≥ 0` and `V₀ > 0`. -/
+theorem steadyBound_nonneg {k V₀ : ℝ} (hk : 0 ≤ k) (hV₀ : 0 < V₀) :
+    0 ≤ steadyBound k V₀ := by
+  unfold steadyBound
+  exact mul_nonneg (by norm_num) (Real.rpow_nonneg (div_nonneg hk (le_of_lt hV₀)) _)
+
+/-- `steadyBound` is monotone in the cost parameter `k` for `0 ≤ k₁ ≤ k₂` and `V₀ > 0`. -/
+theorem steadyBound_monotone {k₁ k₂ V₀ : ℝ} (hk₁ : 0 ≤ k₁) (hle : k₁ ≤ k₂) (hV₀ : 0 < V₀) :
+    steadyBound k₁ V₀ ≤ steadyBound k₂ V₀ := by
+  unfold steadyBound
+  have hdiv_nonneg : 0 ≤ k₁ / V₀ := div_nonneg hk₁ (le_of_lt hV₀)
+  have hdiv_le : k₁ / V₀ ≤ k₂ / V₀ := div_le_div_of_nonneg_right hle (le_of_lt hV₀)
+  have hrpow : (k₁ / V₀) ^ ((1 : ℝ) / 3) ≤ (k₂ / V₀) ^ ((1 : ℝ) / 3) :=
+    Real.rpow_le_rpow hdiv_nonneg hdiv_le (by norm_num)
+  exact mul_le_mul_of_nonneg_left hrpow (by norm_num)
+
 /-- Steady normal news upper bound vanishes as `κ → 0`:
 for every `ε > 0`, there is `κ₀ > 0` such that `steadyBound (κ²/2) V₀ < ε` for `0 ≤ κ ≤ κ₀`. -/
 theorem steadyBound_vanishes {V₀ ε : ℝ} (hV₀ : 0 < V₀) (hε : 0 < ε) :
@@ -454,6 +565,73 @@ theorem steadyBound_vanishes {V₀ ε : ℝ} (hV₀ : 0 < V₀) (hε : 0 < ε) :
     dsimp [y]
     ring
   linarith
+
+/-- Bridge lemma (normalized share form): for any `inp : JumpStepInputs`, setting
+`V₀ = stationaryVar inp.Sig inp.a`, there exists `κ₀ > 0` such that for all `0 ≤ κ ≤ κ₀`,
+the steady-normal-news error share upper bound `steadyBound (κ² / 2) V₀` lies strictly
+below the normalized jump variance floor `varianceFloor inp / V₀`. -/
+theorem steadyBound_lt_normalized_varianceFloor (inp : JumpStepInputs) :
+    ∃ κ₀ : ℝ, 0 < κ₀ ∧
+      ∀ κ : ℝ, 0 ≤ κ → κ ≤ κ₀ →
+        steadyBound (κ ^ 2 / 2) (stationaryVar inp.Sig inp.a) <
+          varianceFloor inp / stationaryVar inp.Sig inp.a := by
+  have hV₀ : 0 < stationaryVar inp.Sig inp.a := stationaryVar_pos inp.hSig_pos inp.ha
+  have hε : 0 < varianceFloor inp / stationaryVar inp.Sig inp.a :=
+    div_pos (varianceFloor_pos inp) hV₀
+  exact steadyBound_vanishes hV₀ hε
+
+/-- Bridge lemma (unnormalized variance form): there exists `κ₀ > 0` such that for all
+`0 ≤ κ ≤ κ₀`, the unnormalized steady-normal-news error variance bound
+`V₀ * steadyBound (κ² / 2) V₀` is strictly below `varianceFloor inp`. -/
+theorem steadyBound_mul_lt_varianceFloor (inp : JumpStepInputs) :
+    ∃ κ₀ : ℝ, 0 < κ₀ ∧
+      ∀ κ : ℝ, 0 ≤ κ → κ ≤ κ₀ →
+        stationaryVar inp.Sig inp.a *
+          steadyBound (κ ^ 2 / 2) (stationaryVar inp.Sig inp.a) <
+          varianceFloor inp := by
+  have hV₀ : 0 < stationaryVar inp.Sig inp.a := stationaryVar_pos inp.hSig_pos inp.ha
+  obtain ⟨κ₀, hκ₀, hlt⟩ := steadyBound_lt_normalized_varianceFloor inp
+  refine ⟨κ₀, hκ₀, ?_⟩
+  intro κ hκ0 hκ1
+  have h := hlt κ hκ0 hκ1
+  have hmul := mul_lt_mul_of_pos_left h hV₀
+  have hcancel : stationaryVar inp.Sig inp.a *
+      (varianceFloor inp / stationaryVar inp.Sig inp.a) = varianceFloor inp := by
+    field_simp [ne_of_gt hV₀]
+  linarith
+
+/-- Unified separation theorem comparing steady normal news against jumps:
+for any `inp : JumpStepInputs`, there exists a single positive charge threshold `κ₀ > 0`
+such that for every charge `0 ≤ κ ≤ κ₀`, any steady-normal-news variance satisfying
+`V_steady ≤ V₀ * steadyBound (κ² / 2) V₀` is strictly smaller than any jump-equilibrium
+variance `V_jump` satisfying the Step 1 and Step 3 bounds. -/
+theorem result11_steady_vs_jump_separation (inp : JumpStepInputs) :
+    ∃ κ₀ : ℝ, 0 < κ₀ ∧
+      ∀ κ V_steady V_jump PiV cutoffLoss : ℝ,
+        0 ≤ κ → κ ≤ κ₀ →
+        V_steady ≤ stationaryVar inp.Sig inp.a *
+          steadyBound (κ ^ 2 / 2) (stationaryVar inp.Sig inp.a) →
+        0 ≤ V_jump →
+        cutoffLoss ≤ (inp.γ₀ / 2) / 4 →
+        PiV ≥ inp.F - (inp.γ₀ / 2) / 2 - cutoffLoss - κ * inp.K →
+        PiV ≤ Real.sqrt (tauA inp.a inp.τ / inp.τ) *
+          (Real.sqrt (V_jump / inp.τ + sCSq inp.Sig_c inp.a inp.τ / inp.τ) +
+            inp.r_J / Real.sqrt inp.τ) →
+        V_steady < V_jump := by
+  obtain ⟨κ₁, hκ₁, hsteady⟩ := steadyBound_mul_lt_varianceFloor inp
+  have hκ₂ : 0 < kappaGamma (inp.γ₀ / 2) inp.K := by
+    unfold kappaGamma
+    have h1 : 0 < inp.γ₀ / 2 := by linarith [inp.hγ₀_pos]
+    have h2 : 0 < 4 * inp.K := by linarith [inp.hK_pos]
+    exact div_pos h1 h2
+  refine ⟨min κ₁ (kappaGamma (inp.γ₀ / 2) inp.K), lt_min hκ₁ hκ₂, ?_⟩
+  intro κ V_steady V_jump PiV cutoffLoss hκ0 hκ_le hVs hVj hcut hlow hhigh
+  have hκ_le₁ : κ ≤ κ₁ := le_trans hκ_le (min_le_left _ _)
+  have hκ_le₂ : κ ≤ kappaGamma (inp.γ₀ / 2) inp.K := le_trans hκ_le (min_le_right _ _)
+  have hst : V_steady < varianceFloor inp := lt_of_le_of_lt hVs (hsteady κ hκ0 hκ_le₁)
+  have hjp : varianceFloor inp ≤ V_jump :=
+    result11_variance_floor inp hVj hκ_le₂ hcut hlow hhigh
+  exact lt_of_lt_of_le hst hjp
 
 /-- Concrete worked-table witness at `κ / √V₀ = 0.050` (`1/20`):
 `k / V₀ = 1/800 ≤ 1/15` and `3.26 * (1/800)^{1/3} < 0.386`. -/
@@ -547,7 +725,10 @@ def pureJumpWitness : JumpStepInputs where
   hτ_pos := by norm_num
   hrJ_nonneg := by norm_num
   hsc_small := by
-    unfold sCSq
+    have h0 : sCSq 0 1 1 = 0 := by
+      unfold sCSq
+      ring
+    rw [h0, Real.sqrt_zero, zero_div, mul_zero, zero_add]
     norm_num
   hrJ_small := by norm_num
 
@@ -587,22 +768,38 @@ end Result11
 
 /-! ## Section 7: Axiom Audit -/
 
+#print axioms Result11.stationaryVar_pos
 #print axioms Result11.tauA_pos
 #print axioms Result11.tauA_le
+#print axioms Result11.tauA_div_tau_le_one
+#print axioms Result11.sqrt_tauA_div_tau_le_one
 #print axioms Result11.inv_one_add_le_tauA_div_tau
+#print axioms Result11.sCSq_nonneg
+#print axioms Result11.sCSq_div_tau_eq
 #print axioms Result11.sCSq_mul_tauA_eq
 #print axioms Result11.bridgeFactor_pos
 #print axioms Result11.bridgeFactor_le_one
 #print axioms Result11.sqrt_add_sq_le
+#print axioms Result11.step1_block_upper_bound_sharp
 #print axioms Result11.step1_block_upper_bound
 #print axioms Result11.step1_zero_error_ceiling
 #print axioms Result11.kappa_mul_bound
 #print axioms Result11.step3_guaranteed_surplus
+#print axioms Result11.step3_guaranteed_surplus_strict
+#print axioms Result11.varianceFloor_pos
 #print axioms Result11.result11_variance_floor
+#print axioms Result11.result11_variance_floor_strict
 #print axioms Result11.result11_variance_floor_uniform
 #print axioms Result11.result11_horizon_upper_bound
 #print axioms Result11.result11_asymptotic_upper_bound
+#print axioms Result11.rpow_one_third_lt_of_lt_cube
+#print axioms Result11.lt_rpow_one_third_of_cube_lt
+#print axioms Result11.steadyBound_nonneg
+#print axioms Result11.steadyBound_monotone
 #print axioms Result11.steadyBound_vanishes
+#print axioms Result11.steadyBound_lt_normalized_varianceFloor
+#print axioms Result11.steadyBound_mul_lt_varianceFloor
+#print axioms Result11.result11_steady_vs_jump_separation
 #print axioms Result11.steadyBound_lt_switchFloor_at_0050
 #print axioms Result11.steadyBound_gt_switchFloor_at_0100
 #print axioms Result11.steadyBound_lt_switchFloor_at_0056

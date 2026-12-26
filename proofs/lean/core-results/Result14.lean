@@ -28,20 +28,36 @@ Machine-checked formalization of Section 5 of *Can more correction keep a price 
      Strict convexity of `ψ(s) = ν s (1 + s) - γ s / (1 + s)`, exact tangent-excess
      factorization, choice `α = ψ'(s*) / ω > 0` at `s* = κ / ω`, and
      `s D(s) ≥ ψ(s*) ≥ 0` iff `n ≤ n₀² (1 - ω / a)`, strictly positive for `s ≠ s*`.
-   - Step 4 (`step4_riccati_blowup_bound`):
+   - Step 4 (`step4_riccati_lower_bound`, `step4_riccati_blowup_bound`,
+     `step4_boundary_rest_points`, `step4_boundary_jacobian_hasDerivAt`,
+     `step4_boundary_eigenvalues`, `step4_dulacW_mul_vecG_eq`,
+     `step4_dulacW_mul_vecG_bound`, `step4_dulacW_mul_vecG_tendsto_zero`):
      Explicit Riccati comparison `s' ≥ (ν/2) s²` for `s ≥ 2γ/ν` giving the exact
-     finite-time survival bound `t - t₀ < 2 / (ν * s(t₀))`.
-   - Step 5 (`step5_jacobian_det`, `step5_jacobian_trace`, `step5_standing_error_repels`):
-     Exact 2×2 Jacobian at `(s*, a n₀)` with `det = ω(γ - a n₀) > 0` and
-     `trace = (ν n₀² - γ) / n₀ ≥ 0` (strictly positive when `n < n₀²(1 - ω/a)`).
-   - Step 6 (`step6_nonreturn_linear`, `step6_nonreturn_general`, `step6_e_deriv_at_zero`):
-     Non-return after `e = 0` when `ω < a`.
+     finite-time survival bound `t - t₀ < 2 / (ν * s(t₀))`; exact boundary rest points
+     `0 < s₁ < s* < s₂` on `g = γ` for `n > n₀` with their complete root classification
+     and upper-triangular Jacobian eigenvalues (`λ_s(s₁) < 0 < λ_g(s₁)` and
+     `λ_g(s₂) < 0 < λ_s(s₂)`); exact `W g' = s^α (1+s)^(-1-α) (a - g/(1+s)) (γ-g)^α`
+     factorization, `O((γ - g)^α)` bound, and limit `W g' → 0` as `g → γ⁻`.
+   - Step 5 (`step5_jacobian_hasDerivAt`, `step5_jacobian_det`, `step5_jacobian_trace`,
+     `step5_standing_error_repels`, `step5_trace_zero_iff`, `step5_trace_zero_case`,
+     `step5_boundary_dulac_eq_p_sub_alpha_m`, `step5_boundary_not_attracting_strict`,
+     `step5_boundary_not_attracting_of_n_lt_n0`, `step5_boundary_non_attracting_of_n_le_n0`):
+     Exact 2×2 Jacobian of `(vecS, vecG)` at `(s*, a n₀)` linked directly to `HasDerivAt`,
+     with `det = ω(γ - a n₀) > 0` and `trace = (ν n₀² - γ) / n₀ ≥ 0` (strictly positive
+     when `n < n₀²(1 - ω/a)`); borderline `tr = 0` characterization with `D(s*) = 0` and
+     `D(s) > 0` for `s ≠ s*`; boundary identity `D(s) = p - α m` ruling out attracting
+     boundary rest points when `n ≤ n₀` (and `n ≤ n₀²(1 - ω/a)`).
+   - Step 6 (`step6_nonreturn_exact`, `step6_nonreturn_general`,
+     `step6_nonreturn_general_of_F0_pos`, `step6_e_deriv_at_zero`):
+     Non-return after `e = 0` when `ω < a`, including deriving `F t > 0` directly from
+     `F t₀ > 0` and `F' = -a F`.
 
    *Note on planar ODE bridges*: Green's theorem (used in Step 4 of `5-keep.tex` to exclude
    closed orbits and boundary loops from `W D > 0`) and the Poincaré–Bendixson theorem (used
-   in Step 5 of `5-keep.tex` to conclude bounded orbits converge to a rest point) are classical
-   planar ODE theorems not currently imported as theorems in Mathlib v4.36.0; we do NOT add any
-   custom axioms for them, and instead prove every analytic ingredient of Theorem 5.2 directly.
+   in Step 5 of `5-keep.tex` to conclude bounded orbits converge to a rest point), together
+   with the global post-crossing analysis of the second clause in Step 6 (`V' = κ e - ω V`),
+   are not formalized here; we do NOT add any custom axioms for them, and instead prove every
+   analytic ingredient of Theorem 5.2 directly.
 
 3. **Proposition 5.3 (`z:prop:drain`)**:
    - Exact exponential drain solution `w t = w 0 * exp (-δ t)`.
@@ -49,7 +65,8 @@ Machine-checked formalization of Section 5 of *Can more correction keep a price 
      (and strict version).
 
 4. **Concrete nonvacuous witness** (`a = 1/2, κ = 3/10, ω = 1/10, v = 20, n₀ = 4, n = 6, e₀ = 1/2`),
-   proving all inequalities and instantiating Theorems 5.1 and 5.2 directly.
+   proving all inequalities and instantiating Theorems 5.1 and 5.2 directly (including the
+   boundary rest points `s₁ < 3 < s₂` and their saddle eigenvalue signs).
 -/
 
 noncomputable section
@@ -169,7 +186,8 @@ theorem supply_ode_closed_form {V : ℝ → ℝ} {η₀ ω : ℝ}
     exact this
   linarith
 
-/-- Supply drag stays bounded above by `ρ * e₀ = η₀ / ω` whenever it starts there. -/
+/-- Supply drag stays bounded above by `ρ * e₀ = η₀ / ω` whenever it starts at or below that
+level (`V 0 ≤ ρ * e₀`). -/
 theorem supply_upper_bound {V : ℝ → ℝ} {η₀ ω ρ e₀ : ℝ}
     (hω : 0 < ω) (hρ : ρ * e₀ = η₀ / ω)
     (hV : ∀ t ≥ 0, HasDerivAt V (η₀ - ω * V t) t)
@@ -323,7 +341,7 @@ def vecG (a γ s g : ℝ) : ℝ :=
 
 /-- Step 2: Exact Dulac weighted-divergence identity:
 `(1 / W(s, g)) * [∂_s(W(s, g) * s'(s, g)) + ∂_g(W(s, g) * g'(s, g))] = D(s)`
-for all `s > 0`, `0 < g < γ`, and `ν = a - ω`. -/
+for all `s > 0`, `g < γ` (in particular `0 < g < γ`), and `ν = a - ω`. -/
 theorem step2_dulac_divergence {a γ κ ω α s g : ℝ}
     (hs : 0 < s) (hg : g < γ) :
     let ν := a - ω
@@ -652,12 +670,341 @@ theorem step4_riccati_blowup_bound {s s' : ℝ → ℝ} {ν t₀ t : ℝ}
   field_simp [hst0_pos.ne'] at this
   linarith
 
+/-- Discriminant of the boundary quadratic `vecS ν κ s γ = ν s² + (ν + κ - γ) s + κ` on `g = γ`. -/
+def boundaryDisc (ν γ κ : ℝ) : ℝ :=
+  (ν + κ - γ) ^ 2 - 4 * ν * κ
+
+/-- Smaller boundary rest point `s₁` on `g = γ`. -/
+def boundaryS1 (ν γ κ : ℝ) : ℝ :=
+  (-(ν + κ - γ) - Real.sqrt (boundaryDisc ν γ κ)) / (2 * ν)
+
+/-- Larger boundary rest point `s₂` on `g = γ`. -/
+def boundaryS2 (ν γ κ : ℝ) : ℝ :=
+  (-(ν + κ - γ) + Real.sqrt (boundaryDisc ν γ κ)) / (2 * ν)
+
+/-- Step 4: Existence, ordering, and complete classification of the two boundary rest points
+`0 < s₁ < s* < s₂` on `g = γ` when `n > n₀` (`a * (1 + κ / ω) < γ`). -/
+theorem step4_boundary_rest_points {a γ κ ω : ℝ}
+    (ha : 0 < a) (hκ : 0 < κ) (hω : 0 < ω) (hωa : ω < a)
+    (hn : 1 + κ / ω < γ / a) :
+    let ν := a - ω
+    let sStar := κ / ω
+    let s1 := boundaryS1 ν γ κ
+    let s2 := boundaryS2 ν γ κ
+    0 < boundaryDisc ν γ κ ∧
+    0 < s1 ∧ s1 < sStar ∧ sStar < s2 ∧
+    vecS ν κ s1 γ = 0 ∧ vecG a γ s1 γ = 0 ∧
+    vecS ν κ s2 γ = 0 ∧ vecG a γ s2 γ = 0 ∧
+    (∀ s, vecS ν κ s γ = 0 ↔ s = s1 ∨ s = s2) := by
+  dsimp
+  have hν : 0 < a - ω := by linarith
+  have hsStar : 0 < κ / ω := div_pos hκ hω
+  have hγ_gt : a * (1 + κ / ω) < γ := by
+    have := (lt_div_iff₀ ha).mp hn; linarith
+  have hvecS_star : vecS (a - ω) κ (κ / ω) γ = (κ / ω) * (a * (1 + κ / ω) - γ) := by
+    unfold vecS
+    field_simp [hω.ne']
+    ring
+  have hvecS_neg : vecS (a - ω) κ (κ / ω) γ < 0 := by
+    rw [hvecS_star]
+    exact mul_neg_of_pos_of_neg hsStar (by linarith)
+  have hdisc_id :
+      boundaryDisc (a - ω) γ κ =
+        (2 * (a - ω) * (κ / ω) + ((a - ω) + κ - γ)) ^ 2 -
+          4 * (a - ω) * vecS (a - ω) κ (κ / ω) γ := by
+    unfold boundaryDisc vecS
+    ring
+  have hdisc_pos : 0 < boundaryDisc (a - ω) γ κ := by
+    rw [hdisc_id]
+    have h1 : 0 ≤ (2 * (a - ω) * (κ / ω) + ((a - ω) + κ - γ)) ^ 2 := sq_nonneg _
+    nlinarith
+  have hsq_Δ : Real.sqrt (boundaryDisc (a - ω) γ κ) ^ 2 = boundaryDisc (a - ω) γ κ :=
+    Real.sq_sqrt hdisc_pos.le
+  have hsqrt_nn : 0 ≤ Real.sqrt (boundaryDisc (a - ω) γ κ) := Real.sqrt_nonneg _
+  have hsqrt_pos : 0 < Real.sqrt (boundaryDisc (a - ω) γ κ) := Real.sqrt_pos.mpr hdisc_pos
+  have hlin_neg : (a - ω) + κ - γ < 0 := by
+    have hq : (a - ω) * (κ / ω) ^ 2 + ((a - ω) + κ - γ) * (κ / ω) + κ < 0 := by
+      have : vecS (a - ω) κ (κ / ω) γ =
+          (a - ω) * (κ / ω) ^ 2 + ((a - ω) + κ - γ) * (κ / ω) + κ := by
+        unfold vecS; ring
+      linarith
+    have hmul_neg : ((a - ω) + κ - γ) * (κ / ω) < 0 := by nlinarith
+    nlinarith
+  have hs1_pos : 0 < boundaryS1 (a - ω) γ κ := by
+    unfold boundaryS1
+    apply div_pos _ (by linarith)
+    have hlt_sq : Real.sqrt (boundaryDisc (a - ω) γ κ) ^ 2 < (-((a - ω) + κ - γ)) ^ 2 := by
+      rw [hsq_Δ]; unfold boundaryDisc; nlinarith
+    nlinarith
+  have hs_between :
+      -Real.sqrt (boundaryDisc (a - ω) γ κ) <
+        2 * (a - ω) * (κ / ω) + ((a - ω) + κ - γ) ∧
+      2 * (a - ω) * (κ / ω) + ((a - ω) + κ - γ) <
+        Real.sqrt (boundaryDisc (a - ω) γ κ) := by
+    have hlt_sq :
+        (2 * (a - ω) * (κ / ω) + ((a - ω) + κ - γ)) ^ 2 <
+          Real.sqrt (boundaryDisc (a - ω) γ κ) ^ 2 := by
+      rw [hsq_Δ, hdisc_id]; nlinarith
+    constructor <;> nlinarith
+  have hs1_lt : boundaryS1 (a - ω) γ κ < κ / ω := by
+    unfold boundaryS1
+    rw [div_lt_iff₀ (by linarith : 0 < 2 * (a - ω))]
+    linarith [hs_between.1]
+  have hs2_gt : κ / ω < boundaryS2 (a - ω) γ κ := by
+    unfold boundaryS2
+    rw [lt_div_iff₀ (by linarith : 0 < 2 * (a - ω))]
+    linarith [hs_between.2]
+  have hroot_iff : ∀ s, vecS (a - ω) κ s γ = 0 ↔
+      s = boundaryS1 (a - ω) γ κ ∨ s = boundaryS2 (a - ω) γ κ := by
+    intro s
+    have hcs : 4 * (a - ω) * vecS (a - ω) κ s γ =
+        (2 * (a - ω) * s + ((a - ω) + κ - γ)) ^ 2 - boundaryDisc (a - ω) γ κ := by
+      unfold vecS boundaryDisc; ring
+    have hfac :
+        (2 * (a - ω) * s + ((a - ω) + κ - γ)) ^ 2 - boundaryDisc (a - ω) γ κ =
+          (2 * (a - ω) * s + ((a - ω) + κ - γ) + Real.sqrt (boundaryDisc (a - ω) γ κ)) *
+          (2 * (a - ω) * s + ((a - ω) + κ - γ) - Real.sqrt (boundaryDisc (a - ω) γ κ)) := by
+      have : (2 * (a - ω) * s + ((a - ω) + κ - γ) + Real.sqrt (boundaryDisc (a - ω) γ κ)) *
+          (2 * (a - ω) * s + ((a - ω) + κ - γ) - Real.sqrt (boundaryDisc (a - ω) γ κ)) =
+          (2 * (a - ω) * s + ((a - ω) + κ - γ)) ^ 2 - Real.sqrt (boundaryDisc (a - ω) γ κ) ^ 2 := by ring
+      rw [this, hsq_Δ]
+    constructor
+    · intro h
+      have hz : 4 * (a - ω) * vecS (a - ω) κ s γ = 0 := by simp [h]
+      rw [hcs, hfac, mul_eq_zero] at hz
+      rcases hz with h1 | h2
+      · left; unfold boundaryS1; field_simp [hν.ne']; linarith
+      · right; unfold boundaryS2; field_simp [hν.ne']; linarith
+    · rintro (rfl | rfl)
+      · have hz : 4 * (a - ω) * vecS (a - ω) κ (boundaryS1 (a - ω) γ κ) γ = 0 := by
+          rw [hcs, hfac]
+          have : 2 * (a - ω) * boundaryS1 (a - ω) γ κ + ((a - ω) + κ - γ) +
+              Real.sqrt (boundaryDisc (a - ω) γ κ) = 0 := by
+            unfold boundaryS1; field_simp [hν.ne']; ring
+          simp [this]
+        exact (mul_eq_zero.mp hz).resolve_left (by linarith)
+      · have hz : 4 * (a - ω) * vecS (a - ω) κ (boundaryS2 (a - ω) γ κ) γ = 0 := by
+          rw [hcs, hfac]
+          have : 2 * (a - ω) * boundaryS2 (a - ω) γ κ + ((a - ω) + κ - γ) -
+              Real.sqrt (boundaryDisc (a - ω) γ κ) = 0 := by
+            unfold boundaryS2; field_simp [hν.ne']; ring
+          simp [this]
+        exact (mul_eq_zero.mp hz).resolve_left (by linarith)
+  refine ⟨hdisc_pos, hs1_pos, hs1_lt, hs2_gt,
+    (hroot_iff _).mpr (Or.inl rfl), by unfold vecG; ring,
+    (hroot_iff _).mpr (Or.inr rfl), by unfold vecG; ring,
+    hroot_iff⟩
+
+/-- Step 4: Exact partial derivatives of `(vecS, vecG)` at any boundary point `(s, γ)`
+with `1 + s ≠ 0`. The Jacobian is upper triangular (`∂_s vecG = 0`). -/
+theorem step4_boundary_jacobian_hasDerivAt {a γ κ ω s : ℝ} (_h1s : 1 + s ≠ 0) :
+    HasDerivAt (fun x => vecS (a - ω) κ x γ) (2 * (a - ω) * s + ((a - ω) + κ - γ)) s ∧
+    HasDerivAt (fun y => vecS (a - ω) κ s y) (-s) γ ∧
+    HasDerivAt (fun x => vecG a γ x γ) 0 s ∧
+    HasDerivAt (fun y => vecG a γ s y) (γ / (1 + s) - a) γ := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold vecS
+    have h1 : HasDerivAt (fun x => 1 + x) 1 s := by
+      simpa [Pi.add_def] using (hasDerivAt_const s (1 : ℝ)).add (hasDerivAt_id s)
+    have h2 : HasDerivAt (fun x => κ + (a - ω) * x) (a - ω) s := by
+      simpa [Pi.add_def] using (hasDerivAt_const s κ).add ((hasDerivAt_id s).const_mul (a - ω))
+    have h3 : HasDerivAt (fun x => γ * x) γ s := by
+      simpa using (hasDerivAt_id s).const_mul γ
+    convert (h1.mul h2).sub h3 using 1; ring
+  · unfold vecS
+    have h3 : HasDerivAt (fun y => y * s) s γ := by
+      simpa using (hasDerivAt_id γ).mul_const s
+    convert (hasDerivAt_const γ ((1 + s) * (κ + (a - ω) * s))).sub h3 using 1; ring
+  · have hconst : (fun x => vecG a γ x γ) = fun _ => (0 : ℝ) := by
+      funext x; unfold vecG; ring
+    rw [hconst]
+    exact hasDerivAt_const s (0 : ℝ)
+  · unfold vecG
+    have h1 : HasDerivAt (fun y => γ - y) (-1) γ := by
+      simpa [Pi.sub_def] using (hasDerivAt_const γ γ).sub (hasDerivAt_id γ)
+    have h2 : HasDerivAt (fun y => a - y / (1 + s)) (-(1 / (1 + s))) γ := by
+      have := (hasDerivAt_const γ a).sub ((hasDerivAt_id γ).div_const (1 + s))
+      convert this using 1
+      · funext y; simp [div_eq_mul_inv]
+      · ring
+    convert h1.mul h2 using 1; ring
+
+/-- Step 4: Exact eigenvalue signs of the upper-triangular boundary Jacobian at `s₁` and `s₂`
+when `n > n₀`:
+- At `s₁ < s*`: `λ_s(s₁) = -√Δ < 0` (attracting along `g = γ`) and
+  `λ_g(s₁) = κ / s₁ - ω > 0` (repelling into the interior `g < γ`), so `det < 0` (saddle).
+- At `s₂ > s*`: `λ_s(s₂) = √Δ > 0` (repelling along `g = γ`) and
+  `λ_g(s₂) = κ / s₂ - ω < 0` (attracting transverse to `g = γ` from the interior),
+  so `det < 0` (saddle). -/
+theorem step4_boundary_eigenvalues {a γ κ ω : ℝ}
+    (ha : 0 < a) (hκ : 0 < κ) (hω : 0 < ω) (hωa : ω < a)
+    (hn : 1 + κ / ω < γ / a) :
+    let ν := a - ω
+    let s1 := boundaryS1 ν γ κ
+    let s2 := boundaryS2 ν γ κ
+    let lamS := fun s => 2 * ν * s + (ν + κ - γ)
+    let lamG := fun s => γ / (1 + s) - a
+    lamS s1 = -Real.sqrt (boundaryDisc ν γ κ) ∧ lamS s1 < 0 ∧
+    lamG s1 = κ / s1 - ω ∧ 0 < lamG s1 ∧
+    lamS s1 * lamG s1 < 0 ∧
+    lamS s2 = Real.sqrt (boundaryDisc ν γ κ) ∧ 0 < lamS s2 ∧
+    lamG s2 = κ / s2 - ω ∧ lamG s2 < 0 ∧
+    lamS s2 * lamG s2 < 0 := by
+  dsimp
+  have hν : 0 < a - ω := by linarith
+  rcases step4_boundary_rest_points ha hκ hω hωa hn with
+    ⟨hdisc_pos, hs1_pos, hs1_lt, hs2_gt, hs1_root, _, hs2_root, _, _⟩
+  have hsqrt_pos : 0 < Real.sqrt (boundaryDisc (a - ω) γ κ) := Real.sqrt_pos.mpr hdisc_pos
+  have hs2_pos : 0 < boundaryS2 (a - ω) γ κ := lt_trans (lt_trans hs1_pos hs1_lt) hs2_gt
+  have hlamG_eq : ∀ s > 0, vecS (a - ω) κ s γ = 0 → γ / (1 + s) - a = κ / s - ω := by
+    intro s hs hroot
+    have h1s : 0 < 1 + s := by linarith
+    unfold vecS at hroot
+    field_simp [hs.ne', h1s.ne']
+    linarith
+  have hlamS1 : 2 * (a - ω) * boundaryS1 (a - ω) γ κ + ((a - ω) + κ - γ) =
+      -Real.sqrt (boundaryDisc (a - ω) γ κ) := by
+    unfold boundaryS1; field_simp [hν.ne']; ring
+  have hlamS2 : 2 * (a - ω) * boundaryS2 (a - ω) γ κ + ((a - ω) + κ - γ) =
+      Real.sqrt (boundaryDisc (a - ω) γ κ) := by
+    unfold boundaryS2; field_simp [hν.ne']; ring
+  have hlamG1_eq : γ / (1 + boundaryS1 (a - ω) γ κ) - a = κ / boundaryS1 (a - ω) γ κ - ω :=
+    hlamG_eq _ hs1_pos hs1_root
+  have hlamG2_eq : γ / (1 + boundaryS2 (a - ω) γ κ) - a = κ / boundaryS2 (a - ω) γ κ - ω :=
+    hlamG_eq _ hs2_pos hs2_root
+  have hlamG1_pos : 0 < κ / boundaryS1 (a - ω) γ κ - ω := by
+    have hmul : boundaryS1 (a - ω) γ κ * ω < κ := (lt_div_iff₀ hω).mp hs1_lt
+    have : ω < κ / boundaryS1 (a - ω) γ κ := (lt_div_iff₀ hs1_pos).mpr (by linarith)
+    linarith
+  have hlamG2_neg : κ / boundaryS2 (a - ω) γ κ - ω < 0 := by
+    have hmul : κ < boundaryS2 (a - ω) γ κ * ω := (div_lt_iff₀ hω).mp hs2_gt
+    have : κ / boundaryS2 (a - ω) γ κ < ω := (div_lt_iff₀ hs2_pos).mpr (by linarith)
+    linarith
+  refine ⟨hlamS1, by linarith, hlamG1_eq, by linarith, by nlinarith,
+    hlamS2, by linarith, hlamG2_eq, by linarith, by nlinarith⟩
+
+/-- Step 4: Exact factorization of `W * g'` for `g < γ`:
+`W(s, g) * g'(s, g) = s^α * (1 + s)^(-1 - α) * (a - g / (1 + s)) * (γ - g)^α`. -/
+theorem step4_dulacW_mul_vecG_eq {a γ α s g : ℝ} (hg : g < γ) :
+    dulacW α γ s g * vecG a γ s g =
+      s ^ α * (1 + s) ^ (-1 - α) * (a - g / (1 + s)) * (γ - g) ^ α := by
+  have hγg : 0 < γ - g := by linarith
+  unfold dulacW vecG
+  rw [Real.rpow_sub_one hγg.ne' α]
+  field_simp [hγg.ne']
+
+/-- Step 4: Explicit `O((γ - g)^α)` bound on `|W(s, g) * g'(s, g)|` for `s > 0` and
+`0 ≤ g < γ`. -/
+theorem step4_dulacW_mul_vecG_bound {a γ α s g : ℝ}
+    (ha : 0 ≤ a) (hs : 0 < s) (hg0 : 0 ≤ g) (hg : g < γ) :
+    |dulacW α γ s g * vecG a γ s g| ≤
+      (s ^ α * (1 + s) ^ (-1 - α) * (a + γ)) * (γ - g) ^ α := by
+  have h1s : 0 < 1 + s := by linarith
+  have hγg : 0 < γ - g := by linarith
+  rw [step4_dulacW_mul_vecG_eq hg]
+  have hfac_pos : 0 < s ^ α * (1 + s) ^ (-1 - α) := by positivity
+  have hpow_pos : 0 < (γ - g) ^ α := Real.rpow_pos_of_pos hγg α
+  have hcoeff : |a - g / (1 + s)| ≤ a + γ := by
+    have hdiv_nn : 0 ≤ g / (1 + s) := div_nonneg hg0 h1s.le
+    have hdiv_le : g / (1 + s) ≤ γ := by
+      calc g / (1 + s) ≤ g / 1 := div_le_div_of_nonneg_left hg0 (by norm_num) (by linarith)
+        _ = g := div_one g
+        _ ≤ γ := hg.le
+    rw [abs_le]
+    constructor <;> linarith
+  rw [abs_mul, abs_mul, abs_of_pos hfac_pos, abs_of_pos hpow_pos]
+  exact mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left hcoeff hfac_pos.le) hpow_pos.le
+
+/-- Step 4: As `g → γ⁻`, `W(s, g) * g'(s, g) → 0` for every fixed `s` whenever `α > 0`. -/
+theorem step4_dulacW_mul_vecG_tendsto_zero {a γ α s : ℝ} (hα : 0 < α) :
+    Tendsto (fun g => dulacW α γ s g * vecG a γ s g) (𝓝[<] γ) (𝓝 0) := by
+  have hsub : Tendsto (fun g : ℝ => γ - g) (𝓝[<] γ) (𝓝 0) := by
+    have h := (continuous_const.sub continuous_id : Continuous (fun g : ℝ => γ - g)).continuousAt
+      (x := γ)
+    simpa [Pi.sub_def, sub_self] using h.tendsto.mono_left nhdsWithin_le_nhds
+  have hrpow : Tendsto (fun g : ℝ => (γ - g) ^ α) (𝓝[<] γ) (𝓝 0) := by
+    have hc : Continuous (fun x : ℝ => x ^ α) := Real.continuous_rpow_const hα.le
+    have ht := (hc.continuousAt (x := (0 : ℝ))).tendsto.comp hsub
+    simpa [Function.comp_def, Real.zero_rpow hα.ne'] using ht
+  have hfac : Tendsto (fun g : ℝ => s ^ α * (1 + s) ^ (-1 - α) * (a - g / (1 + s)))
+      (𝓝[<] γ) (𝓝 (s ^ α * (1 + s) ^ (-1 - α) * (a - γ / (1 + s)))) := by
+    have hc : Continuous (fun g : ℝ => s ^ α * (1 + s) ^ (-1 - α) * (a - g / (1 + s))) :=
+      continuous_const.mul (continuous_const.sub (continuous_id.div_const (1 + s)))
+    exact (hc.continuousAt (x := γ)).tendsto.mono_left nhdsWithin_le_nhds
+  have hmul : Tendsto (fun g : ℝ =>
+      s ^ α * (1 + s) ^ (-1 - α) * (a - g / (1 + s)) * (γ - g) ^ α) (𝓝[<] γ) (𝓝 0) := by
+    simpa [mul_zero] using hfac.mul hrpow
+  refine hmul.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with g hg
+  exact (step4_dulacW_mul_vecG_eq (a := a) (α := α) (s := s) hg).symm
+
 /-- Step 5: Exact entries of the 2×2 Jacobian of `(vecS, vecG)` at the standing error
 `(s*, g*) = (κ/ω, a * (1 + κ/ω))`. -/
 def jacobian11 (a κ ω : ℝ) : ℝ := (a - ω) * (κ / ω) - ω
 def jacobian12 (κ ω : ℝ) : ℝ := -(κ / ω)
 def jacobian21 (a γ κ ω : ℝ) : ℝ := (γ - a * (1 + κ / ω)) * a / (1 + κ / ω)
 def jacobian22 (a γ κ ω : ℝ) : ℝ := -(γ - a * (1 + κ / ω)) / (1 + κ / ω)
+
+/-- Step 5: Links `jacobian11`, `jacobian12`, `jacobian21`, `jacobian22` directly to the actual
+partial derivatives (`HasDerivAt`) of `vecS` and `vecG` at `(s*, g*) = (κ/ω, a * (1 + κ/ω))`. -/
+theorem step5_jacobian_hasDerivAt {a γ κ ω : ℝ} (hω : ω ≠ 0) (hn0 : 1 + κ / ω ≠ 0) :
+    let sStar := κ / ω
+    let gStar := a * (1 + κ / ω)
+    HasDerivAt (fun s => vecS (a - ω) κ s gStar) (jacobian11 a κ ω) sStar ∧
+    HasDerivAt (fun g => vecS (a - ω) κ sStar g) (jacobian12 κ ω) gStar ∧
+    HasDerivAt (fun s => vecG a γ s gStar) (jacobian21 a γ κ ω) sStar ∧
+    HasDerivAt (fun g => vecG a γ sStar g) (jacobian22 a γ κ ω) gStar := by
+  dsimp
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold vecS jacobian11
+    have h1 : HasDerivAt (fun s => 1 + s) 1 (κ / ω) := by
+      simpa [Pi.add_def] using (hasDerivAt_const (κ / ω) (1 : ℝ)).add (hasDerivAt_id (κ / ω))
+    have h2 : HasDerivAt (fun s => κ + (a - ω) * s) (a - ω) (κ / ω) := by
+      simpa [Pi.add_def] using
+        (hasDerivAt_const (κ / ω) κ).add ((hasDerivAt_id (κ / ω)).const_mul (a - ω))
+    have h3 : HasDerivAt (fun s => a * (1 + κ / ω) * s) (a * (1 + κ / ω)) (κ / ω) := by
+      simpa using (hasDerivAt_id (κ / ω)).const_mul (a * (1 + κ / ω))
+    convert (h1.mul h2).sub h3 using 1
+    field_simp [hω]
+    ring
+  · unfold vecS jacobian12
+    have h3 : HasDerivAt (fun g => g * (κ / ω)) (κ / ω) (a * (1 + κ / ω)) := by
+      simpa using (hasDerivAt_id (a * (1 + κ / ω))).mul_const (κ / ω)
+    convert (hasDerivAt_const (a * (1 + κ / ω))
+      ((1 + κ / ω) * (κ + (a - ω) * (κ / ω)))).sub h3 using 1
+    ring
+  · unfold vecG jacobian21
+    have h1 : HasDerivAt (fun s => 1 + s) 1 (κ / ω) := by
+      simpa [Pi.add_def] using (hasDerivAt_const (κ / ω) (1 : ℝ)).add (hasDerivAt_id (κ / ω))
+    have hdiv : HasDerivAt (fun s => a * (1 + κ / ω) / (1 + s))
+        (-(a * (1 + κ / ω)) / (1 + κ / ω) ^ 2) (κ / ω) := by
+      convert (hasDerivAt_const (κ / ω) (a * (1 + κ / ω))).div h1 hn0 using 1
+      ring
+    have hsub : HasDerivAt (fun s => a - a * (1 + κ / ω) / (1 + s))
+        (a * (1 + κ / ω) / (1 + κ / ω) ^ 2) (κ / ω) := by
+      convert (hasDerivAt_const (κ / ω) a).sub hdiv using 1
+      ring
+    have hωκ : ω + κ ≠ 0 := by
+      intro h; apply hn0; field_simp [hω]; linarith
+    convert hsub.const_mul (γ - a * (1 + κ / ω)) using 1
+    field_simp [hω, hωκ]
+  · unfold vecG jacobian22
+    have h1 : HasDerivAt (fun g => γ - g) (-1) (a * (1 + κ / ω)) := by
+      simpa [Pi.sub_def] using (hasDerivAt_const (a * (1 + κ / ω)) γ).sub
+        (hasDerivAt_id (a * (1 + κ / ω)))
+    have h2 : HasDerivAt (fun g => a - g / (1 + κ / ω)) (-(1 / (1 + κ / ω)))
+        (a * (1 + κ / ω)) := by
+      have := (hasDerivAt_const (a * (1 + κ / ω)) a).sub
+        ((hasDerivAt_id (a * (1 + κ / ω))).div_const (1 + κ / ω))
+      convert this using 1
+      · funext g; simp [div_eq_mul_inv]
+      · ring
+    have hωκ : ω + κ ≠ 0 := by
+      intro h; apply hn0; field_simp [hω]; linarith
+    convert h1.mul h2 using 1
+    field_simp [hω, hωκ]
+    ring
 
 /-- Step 5: Exact determinant `det J = ω * (γ - a * n₀)`. -/
 theorem step5_jacobian_det {a γ κ ω : ℝ} (hω : ω ≠ 0) (hn0 : 1 + κ / ω ≠ 0) :
@@ -706,6 +1053,159 @@ theorem step5_standing_error_repels {a γ κ ω : ℝ}
     rw [heq, div_lt_div_iff_of_pos_right ha] at hstrict
     exact hstrict
   exact div_pos (by linarith) hn0_pos
+
+/-- Step 5: Exact characterization of the borderline case `tr J = 0`:
+`tr J = 0 ↔ n = n₀² * (1 - ω / a)`. -/
+theorem step5_trace_zero_iff {a γ κ ω : ℝ}
+    (ha : 0 < a) (hκ : 0 < κ) (hω : 0 < ω) :
+    jacobian11 a κ ω + jacobian22 a γ κ ω = 0 ↔
+      γ / a = (1 + κ / ω) ^ 2 * (1 - ω / a) := by
+  have hn0_pos : 0 < 1 + κ / ω := by positivity
+  rw [step5_jacobian_trace hω.ne' hn0_pos.ne', div_eq_zero_iff]
+  have hne : 1 + κ / ω ≠ 0 := hn0_pos.ne'
+  simp only [hne, or_false]
+  have heq : (1 + κ / ω) ^ 2 * (1 - ω / a) = ((a - ω) * (1 + κ / ω) ^ 2) / a := by
+    field_simp [ha.ne']
+  rw [heq]
+  constructor
+  · intro h
+    rw [eq_div_iff ha.ne', div_mul_cancel₀ γ ha.ne']
+    linarith
+  · intro h
+    rw [eq_div_iff ha.ne', div_mul_cancel₀ γ ha.ne'] at h
+    linarith
+
+/-- Step 5: Borderline case `tr J = 0` with `n₀ < n`:
+`det J > 0`, `ψ(s*) = 0`, `D(s*) = 0`, and strictly `D(s) > 0` for all `s > 0` with `s ≠ s*`.
+(Combined with the Dulac weight `W > 0`, this rules out a sink/attractor at `(s*, g*)`.) -/
+theorem step5_trace_zero_case {a γ κ ω : ℝ}
+    (ha : 0 < a) (hγ : 0 < γ) (hκ : 0 < κ) (hω : 0 < ω) (hωa : ω < a)
+    (hlow : 1 + κ / ω < γ / a)
+    (htr0 : jacobian11 a κ ω + jacobian22 a γ κ ω = 0) :
+    let α := psiDeriv (a - ω) γ (κ / ω) / ω
+    let det := jacobian11 a κ ω * jacobian22 a γ κ ω - jacobian12 κ ω * jacobian21 a γ κ ω
+    0 < det ∧
+    0 < α ∧
+    psi (a - ω) γ (κ / ω) = 0 ∧
+    dulacD (a - ω) γ κ ω α (κ / ω) = 0 ∧
+    (∀ s > 0, s ≠ κ / ω → 0 < dulacD (a - ω) γ κ ω α s) := by
+  dsimp
+  have hn0_pos : 0 < 1 + κ / ω := by positivity
+  have hsStar_pos : 0 < κ / ω := div_pos hκ hω
+  have hbound_eq : γ / a = (1 + κ / ω) ^ 2 * (1 - ω / a) :=
+    (step5_trace_zero_iff ha hκ hω).mp htr0
+  have hbound_le : γ / a ≤ (1 + κ / ω) ^ 2 * (1 - ω / a) := hbound_eq.le
+  have hγ_eq : γ = (a - ω) * (1 + κ / ω) ^ 2 := by
+    have heq : (1 + κ / ω) ^ 2 * (1 - ω / a) = ((a - ω) * (1 + κ / ω) ^ 2) / a := by
+      field_simp [ha.ne']
+    rw [heq] at hbound_eq
+    rw [eq_div_iff ha.ne', div_mul_cancel₀ γ ha.ne'] at hbound_eq
+    linarith
+  have hpsi_zero : psi (a - ω) γ (κ / ω) = 0 := by
+    rw [step3_psi_star_eq hω.ne' hn0_pos.ne', hγ_eq]
+    ring
+  have hD_zero : dulacD (a - ω) γ κ ω (psiDeriv (a - ω) γ (κ / ω) / ω) (κ / ω) = 0 := by
+    have hsD := step3_sD_ge_psi_star (ν := a - ω) (γ := γ) hκ hω hsStar_pos
+    dsimp at hsD
+    rw [hpsi_zero] at hsD
+    have : (κ / ω) * dulacD (a - ω) γ κ ω (psiDeriv (a - ω) γ (κ / ω) / ω) (κ / ω) = 0 := by
+      simpa using hsD
+    exact (mul_eq_zero.mp this).resolve_left hsStar_pos.ne'
+  refine ⟨(step5_standing_error_repels ha hκ hω hlow hbound_le).1,
+    step3_alpha_pos ha hκ hω hωa hbound_le,
+    hpsi_zero,
+    hD_zero,
+    fun s hs hne => step3_D_pos_of_ne ha hγ hκ hω hωa hbound_le hs hne⟩
+
+/-- Step 5: At any boundary rest point `(s, γ)` (`s > 0`, `vecS (a - ω) κ s γ = 0`),
+writing `p = ∂_s vecS (s, γ)` and `m = -∂_g vecG (s, γ) = a - γ / (1 + s)`,
+the Dulac divergence factor satisfies the exact identity `D(s) = p - α * m`. -/
+theorem step5_boundary_dulac_eq_p_sub_alpha_m {a γ κ ω α s : ℝ}
+    (hs : 0 < s) (hroot : vecS (a - ω) κ s γ = 0) :
+    let p := 2 * (a - ω) * s + ((a - ω) + κ - γ)
+    let m := a - γ / (1 + s)
+    dulacD (a - ω) γ κ ω α s = p - α * m := by
+  dsimp
+  have h1s : 0 < 1 + s := by linarith
+  unfold vecS at hroot
+  unfold dulacD
+  have hdiff :
+      ((a - ω) * (1 + s) ^ 2 * s - γ * s + α * (κ * (1 + s) - ω * s * (1 + s))) -
+        ((2 * (a - ω) * s + ((a - ω) + κ - γ)) * (s * (1 + s)) -
+          α * (a * (1 + s) - γ) * s) =
+        (α - s) * ((1 + s) * (κ + (a - ω) * s) - γ * s) := by ring
+  field_simp [hs.ne', h1s.ne']
+  rw [hroot, mul_zero] at hdiff
+  linarith
+
+/-- Step 5: Boundary non-attractivity via `D = p - α m < 0` contradiction.
+Under `n ≤ n₀² * (1 - ω / a)`, at any boundary rest point `(s, γ)` with `s > 0`,
+we have `α > 0` and `0 ≤ D(s) = p - α * m`, so it is impossible to have
+`p < 0 ∧ 0 ≤ m` or `p ≤ 0 ∧ 0 < m`. -/
+theorem step5_boundary_not_attracting_strict {a γ κ ω s : ℝ}
+    (ha : 0 < a) (hγ : 0 < γ) (hκ : 0 < κ) (hω : 0 < ω) (hωa : ω < a)
+    (hbound : γ / a ≤ (1 + κ / ω) ^ 2 * (1 - ω / a))
+    (hs : 0 < s) (hroot : vecS (a - ω) κ s γ = 0) :
+    let p := 2 * (a - ω) * s + ((a - ω) + κ - γ)
+    let m := a - γ / (1 + s)
+    ¬ ((p < 0 ∧ 0 ≤ m) ∨ (p ≤ 0 ∧ 0 < m)) := by
+  dsimp
+  set α := psiDeriv (a - ω) γ (κ / ω) / ω
+  have hα : 0 < α := step3_alpha_pos ha hκ hω hωa hbound
+  have hD_nn : 0 ≤ dulacD (a - ω) γ κ ω α s := step3_D_nonneg ha hγ hκ hω hωa hbound hs
+  have hD_eq := step5_boundary_dulac_eq_p_sub_alpha_m (α := α) hs hroot
+  dsimp at hD_eq
+  rw [hD_eq] at hD_nn
+  rintro (⟨hp, hm⟩ | ⟨hp, hm⟩) <;> nlinarith
+
+/-- Step 5: For `n < n₀` (and `n ≤ n₀² * (1 - ω / a)`), every boundary rest point `(s, γ)` with
+`s > 0` satisfies `s ≠ s*`, so `0 < D(s) = p - α * m`, ruling out even weak non-repulsion
+`p ≤ 0 ∧ 0 ≤ m`. -/
+theorem step5_boundary_not_attracting_of_n_lt_n0 {a γ κ ω s : ℝ}
+    (ha : 0 < a) (hγ : 0 < γ) (hκ : 0 < κ) (hω : 0 < ω) (hωa : ω < a)
+    (hn_lt : γ / a < 1 + κ / ω)
+    (hbound : γ / a ≤ (1 + κ / ω) ^ 2 * (1 - ω / a))
+    (hs : 0 < s) (hroot : vecS (a - ω) κ s γ = 0) :
+    let p := 2 * (a - ω) * s + ((a - ω) + κ - γ)
+    let m := a - γ / (1 + s)
+    ¬ (p ≤ 0 ∧ 0 ≤ m) := by
+  dsimp
+  set α := psiDeriv (a - ω) γ (κ / ω) / ω
+  have hα : 0 < α := step3_alpha_pos ha hκ hω hωa hbound
+  have hγ_lt : γ < a * (1 + κ / ω) := by
+    have := (div_lt_iff₀ ha).mp hn_lt; linarith
+  have hne : s ≠ κ / ω := by
+    intro heq
+    subst heq
+    have hsStar : 0 < κ / ω := div_pos hκ hω
+    have hval : vecS (a - ω) κ (κ / ω) γ = (κ / ω) * (a * (1 + κ / ω) - γ) := by
+      unfold vecS; field_simp [hω.ne']; ring
+    rw [hval] at hroot
+    have : 0 < (κ / ω) * (a * (1 + κ / ω) - γ) := mul_pos hsStar (by linarith)
+    linarith
+  have hD_pos : 0 < dulacD (a - ω) γ κ ω α s :=
+    step3_D_pos_of_ne ha hγ hκ hω hωa hbound hs hne
+  have hD_eq := step5_boundary_dulac_eq_p_sub_alpha_m (α := α) hs hroot
+  dsimp at hD_eq
+  rw [hD_eq] at hD_pos
+  rintro ⟨hp, hm⟩
+  nlinarith
+
+/-- Step 5: Combined `n ≤ n₀` boundary non-attractivity statement:
+when `n ≤ n₀` and `n ≤ n₀² * (1 - ω / a)`, at any boundary rest point `(s, γ)` with `s > 0`,
+`D(s) = p - α m` forbids `(p < 0 ∧ 0 ≤ m) ∨ (p ≤ 0 ∧ 0 < m)`, and when `n < n₀` even forbids
+`p ≤ 0 ∧ 0 ≤ m`. -/
+theorem step5_boundary_non_attracting_of_n_le_n0 {a γ κ ω s : ℝ}
+    (ha : 0 < a) (hγ : 0 < γ) (hκ : 0 < κ) (hω : 0 < ω) (hωa : ω < a)
+    (_hn_le : γ / a ≤ 1 + κ / ω)
+    (hbound : γ / a ≤ (1 + κ / ω) ^ 2 * (1 - ω / a))
+    (hs : 0 < s) (hroot : vecS (a - ω) κ s γ = 0) :
+    let p := 2 * (a - ω) * s + ((a - ω) + κ - γ)
+    let m := a - γ / (1 + s)
+    ¬ ((p < 0 ∧ 0 ≤ m) ∨ (p ≤ 0 ∧ 0 < m)) ∧
+    (γ / a < 1 + κ / ω → ¬ (p ≤ 0 ∧ 0 ≤ m)) := by
+  exact ⟨step5_boundary_not_attracting_strict ha hγ hκ hω hωa hbound hs hroot,
+    fun hlt => step5_boundary_not_attracting_of_n_lt_n0 ha hγ hκ hω hωa hlt hbound hs hroot⟩
 
 /-- Step 6: At `e = 0` (`F = V > 0`), `e' = -(a - ω) * F < 0` when `ω < a`. -/
 theorem step6_e_deriv_at_zero {a κ ω F V : ℝ}
@@ -767,6 +1267,40 @@ theorem step6_nonreturn_general {F V V' : ℝ → ℝ} {a ω t₀ : ℝ}
   rw [ht₀_zero] at hlt
   have hdiff : 0 < V t - F t := (mul_pos_iff_of_pos_left (Real.exp_pos (ω * t))).mp hlt
   linarith
+
+/-- Step 6 (general post-crossing non-return, deriving `∀ t ≥ t₀, 0 < F t` automatically
+from `0 < F t₀` and `F' = -a F`). -/
+theorem step6_nonreturn_general_of_F0_pos {F V V' : ℝ → ℝ} {a ω t₀ : ℝ}
+    (hωa : ω < a)
+    (hF0 : 0 < F t₀)
+    (heq : F t₀ = V t₀)
+    (hF_deriv : ∀ t ≥ t₀, HasDerivAt F (-a * F t) t)
+    (hV_deriv : ∀ t ≥ t₀, HasDerivAt V (V' t) t)
+    (hV_ge : ∀ t ≥ t₀, -ω * V t ≤ V' t) :
+    ∀ t > t₀, F t < V t := by
+  have hF_pos : ∀ t ≥ t₀, 0 < F t := by
+    let g : ℝ → ℝ := fun τ => Real.exp (a * τ) * F τ
+    have hg_deriv : ∀ τ ≥ t₀, HasDerivAt g 0 τ := by
+      intro τ hτ
+      have h1 : HasDerivAt (fun x => Real.exp (a * x)) (Real.exp (a * τ) * a) τ := by
+        have := (hasDerivAt_id τ).const_mul a
+        simpa [mul_comm] using this.exp
+      convert h1.mul (hF_deriv τ hτ) using 1
+      ring
+    intro t ht
+    have hconst : g t = g t₀ :=
+      (convex_Ici t₀).is_const_of_fderivWithin_eq_zero
+        (fun τ hτ => (hg_deriv τ hτ).differentiableAt.differentiableWithinAt)
+        (fun τ hτ => by
+          rw [(hg_deriv τ hτ).hasFDerivAt.hasFDerivWithinAt.fderivWithin
+            (uniqueDiffOn_Ici t₀ τ hτ)]
+          ext; simp)
+        ht (by simp : t₀ ∈ Ici t₀)
+    have hpos_g : 0 < g t := by
+      rw [hconst]
+      exact mul_pos (Real.exp_pos _) hF0
+    exact (mul_pos_iff_of_pos_left (Real.exp_pos (a * t))).mp hpos_g
+  exact step6_nonreturn_general hωa heq hF_pos hF_deriv hV_deriv hV_ge
 
 /-! ## Section 3: Proposition 5.3 (`z:prop:drain`) — Exact drain law -/
 
@@ -913,6 +1447,26 @@ theorem witness_jacobian_repels :
   simp only [jacobian11, jacobian12, jacobian21, jacobian22, w_γ, w_n, w_a, w_κ, w_ω]
   norm_num
 
+/-- In the worked example, the two boundary rest points on `g = 3` satisfy
+`0 < s₁ < 3 < s₂` and both have saddle eigenvalue signs (`λ_s(s₁) < 0 < λ_g(s₁)` and
+`λ_g(s₂) < 0 < λ_s(s₂)`). -/
+theorem witness_boundary_rest_points :
+    0 < boundaryS1 w_ν w_γ w_κ ∧
+    boundaryS1 w_ν w_γ w_κ < 3 ∧
+    3 < boundaryS2 w_ν w_γ w_κ ∧
+    vecS w_ν w_κ (boundaryS1 w_ν w_γ w_κ) w_γ = 0 ∧
+    vecS w_ν w_κ (boundaryS2 w_ν w_γ w_κ) w_γ = 0 := by
+  have ha : 0 < w_a := by simp only [w_a]; norm_num
+  have hκ : 0 < w_κ := by simp only [w_κ]; norm_num
+  have hω : 0 < w_ω := by simp only [w_ω]; norm_num
+  have hωa : w_ω < w_a := by simp only [w_ω, w_a]; norm_num
+  have hn : 1 + w_κ / w_ω < w_γ / w_a := by simp only [w_γ, w_n, w_a, w_κ, w_ω]; norm_num
+  have hs_star : w_κ / w_ω = 3 := by simp only [w_κ, w_ω]; norm_num
+  rcases step4_boundary_rest_points ha hκ hω hωa hn with
+    ⟨_, hs1_pos, hs1_lt, hs2_gt, hs1_root, _, hs2_root, _, _⟩
+  rw [hs_star] at hs1_lt hs2_gt
+  exact ⟨hs1_pos, hs1_lt, hs2_gt, hs1_root, hs2_root⟩
+
 /-- In the worked example, Theorem 5.1 holds directly: starting with `F 0 ≥ 2` and `V 0 ≤ 3/2`,
 every `C¹` solution with `e = e₀ = 1/2` satisfies `F t ≥ 2`, `V t ≤ 3/2`, and `F t - V t ≥ 1/2`
 for all `t ≥ 0`. -/
@@ -937,34 +1491,56 @@ theorem witness_theorem_5_1 {F V : ℝ → ℝ}
 
 end Result14
 
-/-! ## Axiom audit for all main theorems -/
+/-! ## Axiom audit for all main and upgraded theorems -/
 
 #print axioms Result14.invariance_ge_of_deriv_pos_at_boundary
 #print axioms Result14.supply_ode_closed_form
+#print axioms Result14.supply_upper_bound
 #print axioms Result14.theorem_5_1_keep_general
 #print axioms Result14.theorem_5_1_keep_linear
 #print axioms Result14.step1_s_deriv
 #print axioms Result14.step1_g_deriv
+#print axioms Result14.step1_s_zero_pos
 #print axioms Result14.step1_standing_error
 #print axioms Result14.step2_dulac_divergence
+#print axioms Result14.step3_psi_hasDerivAt
+#print axioms Result14.step3_psiDeriv_hasDerivAt
 #print axioms Result14.step3_psi_strictConvexOn
 #print axioms Result14.step3_psi_tangent_excess
+#print axioms Result14.step3_s_mul_D_eq
+#print axioms Result14.step3_psi_star_eq
 #print axioms Result14.step3_psi_star_nonneg_iff
 #print axioms Result14.step3_alpha_pos
+#print axioms Result14.step3_sD_ge_psi_star
 #print axioms Result14.step3_D_nonneg
 #print axioms Result14.step3_D_pos_of_ne
 #print axioms Result14.step4_riccati_lower_bound
 #print axioms Result14.step4_riccati_blowup_bound
+#print axioms Result14.step4_boundary_rest_points
+#print axioms Result14.step4_boundary_jacobian_hasDerivAt
+#print axioms Result14.step4_boundary_eigenvalues
+#print axioms Result14.step4_dulacW_mul_vecG_eq
+#print axioms Result14.step4_dulacW_mul_vecG_bound
+#print axioms Result14.step4_dulacW_mul_vecG_tendsto_zero
+#print axioms Result14.step5_jacobian_hasDerivAt
 #print axioms Result14.step5_jacobian_det
 #print axioms Result14.step5_jacobian_trace
 #print axioms Result14.step5_standing_error_repels
+#print axioms Result14.step5_trace_zero_iff
+#print axioms Result14.step5_trace_zero_case
+#print axioms Result14.step5_boundary_dulac_eq_p_sub_alpha_m
+#print axioms Result14.step5_boundary_not_attracting_strict
+#print axioms Result14.step5_boundary_not_attracting_of_n_lt_n0
+#print axioms Result14.step5_boundary_non_attracting_of_n_le_n0
 #print axioms Result14.step6_e_deriv_at_zero
 #print axioms Result14.step6_nonreturn_exact
 #print axioms Result14.step6_nonreturn_general
+#print axioms Result14.step6_nonreturn_general_of_F0_pos
 #print axioms Result14.drain_ode_closed_form
 #print axioms Result14.prop_5_3_drain_iff
 #print axioms Result14.prop_5_3_drain_lt_iff
 #print axioms Result14.witness_parameters
 #print axioms Result14.witness_dulac_D_pos
 #print axioms Result14.witness_jacobian_repels
+#print axioms Result14.witness_boundary_rest_points
 #print axioms Result14.witness_theorem_5_1

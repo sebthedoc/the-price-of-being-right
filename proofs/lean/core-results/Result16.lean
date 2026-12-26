@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Result 16: An error can end only because its end is expected
 
-Self-contained Lean 4 / Mathlib formalization draft for Result 16 of
+Self-contained Lean 4 / Mathlib formalization (upgraded) for Result 16 of
 *The Price of Being Right* (Sebastian Sonntag, Edition v53.52).
 
 Sources:
@@ -13,19 +13,22 @@ Sources:
   (Theorems `wl:thm:one`, `wl:thm:cheap`, `wl:thm:otherside`)
 - `wave218-big-results/core-lean/sources/result-16-error-ends-when-expected.txt`
 
-Status: Draft prepared on M1PRO16 (no local Lean toolchain). Awaits compilation
-on M4 via `lean_slot.sh` against Lean 4.36 / Mathlib.
+Status: Upgraded from `Result16.lean` on M1PRO16 (no local Lean toolchain) to close
+all concrete fixable items from `STATEMENT_CHECK.md`. Awaits re-compilation on M4
+via `lean_slot.sh` against Lean 4.36 / Mathlib.
 
 Structure:
 - Part I: Model definitions, steady state `f*`, stake `x*`, and belief drift.
 - Part II: No-arbitrage envelope formula (`wl:thm:expected` (i)) and escape above `e₀`.
-- Part III: Touch function `Θ(e)` and exact upper bound `y₂` (`wl:thm:expected` (ii)).
+- Part III: Touch function `Θ(e)`, exact upper bound `y₂`, and exact tangency /
+  double-root existence (`wl:thm:expected` (ii)).
 - Part IV: Cubic structure of `Θ(e)` for linear recruitment `b(e) = b₀ + β e`,
+  exact derivative `hasDerivAt_theta_lin`, linear tangency existence,
   at-most-two-roots theorem on `(0, e₁)`, and IVT root existence (`wl:thm:expected` (iii)).
 - Part V: Concavity lemma for `wl:thm:otherside` (`G(e) > a - ζ` on `[0, e₀]`).
 - Part VI: Waiting-bound and contagion-step algebra for `wl:thm:cheap` (`wl:eq:wait`).
 - Part VII: Concrete nonvacuous witnesses from the Section 3 benchmark table
-  `(a, v, b₀, β, e₀) = (1, 1, 1/2, 4, 3/10)`.
+  `(a, v, b₀, β, e₀) = (1, 1, 1/2, 4, 3/10)`, wired directly through Parts I–IV.
 
 Notice on scope: Continuous-time stochastic inputs (Brownian motion, reflection
 coupling, optimal stopping value function, shift invariance for `wl:thm:one`, and
@@ -339,6 +342,95 @@ theorem touch_in_Ioo_and_eq_q (b : ℝ → ℝ) (a v e0 y e1 e : ℝ)
     linarith
   exact ⟨⟨he.1, hlt_e1⟩, heq_y⟩
 
+/-- Exact tangency / double-root existence at `y₂ = max_{e ∈ [0, e₁]} q(e)`
+(`wl:thm:expected` (ii)): if `0 < e₁ < e₀`, `G` is continuous on `[0, e₁]` and
+differentiable on `(0, e₁)`, `G(e₁) = a`, and `G(e_test) < a` for some
+`e_test ∈ (0, e₁)`, then `q` attains a strictly positive maximum `y₂ = q(e*)`
+at an interior point `e* ∈ (0, e₁)` where BOTH `Θ(e*, y₂) = 0` AND
+`deriv (Θ(·, y₂)) e* = 0`. -/
+theorem theta_tangency_exists (b : ℝ → ℝ) (a v e0 e1 : ℝ)
+    (he1_pos : 0 < e1) (he1_lt : e1 < e0)
+    (hG_cont : ContinuousOn (G b v) (Icc 0 e1))
+    (hG_diff : ∀ e ∈ Ioo 0 e1, DifferentiableAt ℝ (G b v) e)
+    (hG_e1 : G b v e1 = a)
+    (hG_lt : ∃ e ∈ Ioo 0 e1, G b v e < a) :
+    ∃ e_star ∈ Ioo 0 e1, ∃ y2 : ℝ,
+      y2 = q b a v e0 e_star ∧
+      0 < y2 ∧
+      (∀ e ∈ Ioo 0 e1, q b a v e0 e ≤ y2) ∧
+      Theta b a v e0 y2 e_star = 0 ∧
+      deriv (Theta b a v e0 y2) e_star = 0 := by
+  have hq_cont : ContinuousOn (q b a v e0) (Icc 0 e1) := by
+    unfold q
+    refine (continuousOn_id.mul (continuousOn_const.sub hG_cont)).div
+      (continuousOn_const.sub continuousOn_id) ?_
+    intro e he
+    linarith [he.2, he1_lt]
+  obtain ⟨e_star, he_star_Icc, hmax⟩ :=
+    isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr (le_of_lt he1_pos)) hq_cont
+  let y2 : ℝ := q b a v e0 e_star
+  obtain ⟨e_test, he_test_mem, hG_test⟩ := hG_lt
+  have hq_test_pos : 0 < q b a v e0 e_test := by
+    unfold q
+    exact div_pos
+      (mul_pos he_test_mem.1 (sub_pos.mpr hG_test))
+      (sub_pos.mpr (lt_trans he_test_mem.2 he1_lt))
+  have hy2_pos : 0 < y2 :=
+    lt_of_lt_of_le hq_test_pos (hmax ⟨le_of_lt he_test_mem.1, le_of_lt he_test_mem.2⟩)
+  have he_star_ne_zero : e_star ≠ 0 := by
+    intro h0
+    have hq0 : q b a v e0 0 = 0 := by unfold q; simp
+    have hy0 : y2 = 0 := by dsimp [y2]; rw [h0, hq0]
+    linarith
+  have he_star_ne_e1 : e_star ≠ e1 := by
+    intro h1
+    have hq1 : q b a v e0 e1 = 0 := by unfold q; simp [hG_e1]
+    have hy0 : y2 = 0 := by dsimp [y2]; rw [h1, hq1]
+    linarith
+  have he_star_mem : e_star ∈ Ioo 0 e1 :=
+    ⟨lt_of_le_of_ne he_star_Icc.1 (Ne.symm he_star_ne_zero),
+     lt_of_le_of_ne he_star_Icc.2 he_star_ne_e1⟩
+  have he_lt_e0 : e_star < e0 := lt_trans he_star_mem.2 he1_lt
+  have hloc : IsLocalMax (q b a v e0) e_star := by
+    refine Filter.mem_of_superset (isOpen_Ioo.mem_nhds he_star_mem) ?_
+    intro e he
+    exact hmax ⟨le_of_lt he.1, le_of_lt he.2⟩
+  have hq_deriv_zero : deriv (q b a v e0) e_star = 0 := hloc.deriv_eq_zero
+  have hsub_ne : e0 - e_star ≠ 0 := sub_ne_zero.mpr (ne_of_gt he_lt_e0)
+  have hdiff_q : DifferentiableAt ℝ (q b a v e0) e_star := by
+    unfold q
+    exact (differentiableAt_id.mul ((differentiableAt_const a).sub (hG_diff e_star he_star_mem))).div
+      ((differentiableAt_const e0).sub differentiableAt_id) hsub_ne
+  have hq_hasDeriv : HasDerivAt (q b a v e0) 0 e_star := by
+    rw [← hq_deriv_zero]
+    exact hdiff_q.hasDerivAt
+  have hprod : HasDerivAt (fun e => (e0 - e) * (q b a v e0 e - y2))
+      ((-1) * (q b a v e0 e_star - y2) + (e0 - e_star) * 0) e_star := by
+    have h1 : HasDerivAt (fun e => e0 - e) (-1) e_star := by
+      have hsub := (hasDerivAt_const e_star e0).sub (hasDerivAt_id e_star)
+      rw [zero_sub] at hsub
+      exact hsub
+    have h2 : HasDerivAt (fun e => q b a v e0 e - y2) 0 e_star := by
+      have hsub := hq_hasDeriv.sub (hasDerivAt_const e_star y2)
+      rw [sub_zero] at hsub
+      exact hsub
+    exact h1.mul h2
+  have hprod0 : HasDerivAt (fun e => (e0 - e) * (q b a v e0 e - y2)) 0 e_star := by
+    simpa [y2] using hprod
+  have hEq : Filter.EventuallyEq (nhds e_star) (Theta b a v e0 y2)
+      (fun e => (e0 - e) * (q b a v e0 e - y2)) := by
+    refine Filter.mem_of_superset (isOpen_Iio.mem_nhds he_lt_e0) ?_
+    intro e he
+    exact theta_eq_mul_q_sub_y b a v e0 y2 e (ne_of_lt he)
+  have htheta_deriv : deriv (Theta b a v e0 y2) e_star = 0 :=
+    (hprod0.congr_of_eventuallyEq hEq).deriv
+  have htheta_zero : Theta b a v e0 y2 e_star = 0 := by
+    rw [theta_eq_mul_q_sub_y b a v e0 y2 e_star (ne_of_lt he_lt_e0)]
+    simp [y2]
+  exact ⟨e_star, he_star_mem, y2, rfl, hy2_pos,
+    fun e he => hmax ⟨le_of_lt he.1, le_of_lt he.2⟩,
+    htheta_zero, htheta_deriv⟩
+
 /-! ## Part IV: Cubic structure and root count for linear `b` (`wl:thm:expected` (iii)) -/
 
 /-- The touch function `Θ` as an explicit cubic polynomial over `ℝ`. -/
@@ -373,6 +465,50 @@ theorem thetaPoly_ne_zero (b0 β a v e0 y : ℝ) (hy : 0 < y) (he0 : 0 < e0) :
   unfold thetaPoly at heval
   simp only [eval_sub, eval_add, eval_mul, eval_pow, eval_C, eval_X] at heval
   nlinarith
+
+/-- Exact derivative of the touch function `Θ(e)` for linear recruitment `b(e) = b₀ + β e`. -/
+theorem hasDerivAt_theta_lin (b0 β a v e0 y e : ℝ) (hv : v ≠ 0) :
+    HasDerivAt (Theta (bLin b0 β) a v e0 y)
+      (3 * (β / v) * e ^ 2 + 2 * ((b0 - β * v) / v) * e + (a - b0 + y)) e := by
+  have hfun : Theta (bLin b0 β) a v e0 y =
+      fun x => (β / v) * x ^ 3 + ((b0 - β * v) / v) * x ^ 2 + (a - b0 + y) * x - y * e0 := by
+    ext x
+    rw [← thetaPoly_eval b0 β a v e0 y x hv]
+    unfold thetaPoly
+    simp only [eval_sub, eval_add, eval_mul, eval_pow, eval_C, eval_X]
+  rw [hfun]
+  have h3 : HasDerivAt (fun x => (β / v) * x ^ 3) ((β / v) * (3 * e ^ 2)) e := by
+    simpa using (hasDerivAt_pow 3 e).const_mul (β / v)
+  have h2 : HasDerivAt (fun x => ((b0 - β * v) / v) * x ^ 2)
+      (((b0 - β * v) / v) * (2 * e)) e := by
+    simpa using (hasDerivAt_pow 2 e).const_mul ((b0 - β * v) / v)
+  have h1 : HasDerivAt (fun x => (a - b0 + y) * x) (a - b0 + y) e := by
+    simpa using (hasDerivAt_id e).const_mul (a - b0 + y)
+  have h0 : HasDerivAt (fun _ : ℝ => y * e0) 0 e := hasDerivAt_const e (y * e0)
+  convert ((h3.add h2).add h1).sub h0 using 1
+  ring
+
+/-- Linear-recruitment specialization of `theta_tangency_exists`: exact double-root
+existence at `y₂ = max_{e ∈ [0, e₁]} q(e)`. -/
+theorem theta_lin_tangency_exists (b0 β a v e0 e1 : ℝ)
+    (_hv : 0 < v) (he1_pos : 0 < e1) (he1_lt : e1 < e0)
+    (hG_e1 : G (bLin b0 β) v e1 = a)
+    (hG_lt : ∃ e ∈ Ioo 0 e1, G (bLin b0 β) v e < a) :
+    ∃ e_star ∈ Ioo 0 e1, ∃ y2 : ℝ,
+      y2 = q (bLin b0 β) a v e0 e_star ∧
+      0 < y2 ∧
+      (∀ e ∈ Ioo 0 e1, q (bLin b0 β) a v e0 e ≤ y2) ∧
+      Theta (bLin b0 β) a v e0 y2 e_star = 0 ∧
+      deriv (Theta (bLin b0 β) a v e0 y2) e_star = 0 := by
+  have hG_diff_all : Differentiable ℝ (G (bLin b0 β) v) := by
+    unfold G bLin
+    intro e
+    exact ((differentiableAt_const b0).add ((differentiableAt_const β).mul differentiableAt_id)).mul
+      ((differentiableAt_const (1 : ℝ)).sub (differentiableAt_id.div_const v))
+  exact theta_tangency_exists (bLin b0 β) a v e0 e1 he1_pos he1_lt
+    hG_diff_all.continuous.continuousOn
+    (fun e _ => hG_diff_all e)
+    hG_e1 hG_lt
 
 /-- For linear `b` with `e₀ ∈ (e₁, e₂)`, `G(e₂) = a`, `y > 0`, `e₀ > 0`,
 there exists a real root of `Θ` strictly above `e₀` (in `(e₀, e₂)`). -/
@@ -611,20 +747,135 @@ def benchMarket : Market where
   hv := by norm_num
   he0 := by norm_num
 
+/-- Exact lower root `e₁ = (7 - √17) / 16 ≈ 0.1798` of `G(e) = 1` for `benchMarket`. -/
+def benchE1 : ℝ := (7 - Real.sqrt 17) / 16
+
+/-- Exact upper root `e₂ = (7 + √17) / 16 ≈ 0.6952` of `G(e) = 1` for `benchMarket`. -/
+def benchE2 : ℝ := (7 + Real.sqrt 17) / 16
+
+/-- Exact specification of `benchE1`: `benchE1 ∈ (1/10, 18/100) ⊆ (0, 3/10)` and `G(benchE1) = 1`. -/
+theorem benchE1_spec :
+    benchE1 ∈ Ioo (1 / 10 : ℝ) (18 / 100) ∧ G (bLin (1 / 2) 4) 1 benchE1 = 1 := by
+  have hsqrt_pos : 0 < Real.sqrt 17 := Real.sqrt_pos.mpr (by norm_num)
+  have hsqrt_sq : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by norm_num)
+  have hlo : 206 / 50 < Real.sqrt 17 := by nlinarith
+  have hhi : Real.sqrt 17 < 54 / 10 := by nlinarith
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · unfold benchE1; linarith
+  · unfold benchE1; linarith
+  · unfold G bLin benchE1
+    have hmul : (1 / 2 + 4 * ((7 - Real.sqrt 17) / 16)) * (1 - (7 - Real.sqrt 17) / 16 / 1) =
+        1 + (17 - Real.sqrt 17 ^ 2) / 64 := by ring
+    rw [hmul, hsqrt_sq]
+    norm_num
+
+/-- Exact specification of `benchE2`: `benchE2 ∈ (3/10, 7/10)` and `G(benchE2) = 1`. -/
+theorem benchE2_spec :
+    benchE2 ∈ Ioo (3 / 10 : ℝ) (7 / 10) ∧ G (bLin (1 / 2) 4) 1 benchE2 = 1 := by
+  have hsqrt_pos : 0 < Real.sqrt 17 := Real.sqrt_pos.mpr (by norm_num)
+  have hsqrt_sq : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by norm_num)
+  have hhi : Real.sqrt 17 < 42 / 10 := by nlinarith
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · unfold benchE2; linarith
+  · unfold benchE2; linarith
+  · unfold G bLin benchE2
+    have hmul : (1 / 2 + 4 * ((7 + Real.sqrt 17) / 16)) * (1 - (7 + Real.sqrt 17) / 16 / 1) =
+        1 + (17 - Real.sqrt 17 ^ 2) / 64 := by ring
+    rw [hmul, hsqrt_sq]
+    norm_num
+
+/-- On `[benchE1, benchE2]` (and hence on `[benchE1, 3/10]`), `G(e) ≥ 1`. -/
+theorem benchG_ge_one_on_Icc (e : ℝ) (he : e ∈ Icc benchE1 benchE2) :
+    1 ≤ G (bLin (1 / 2) 4) 1 e := by
+  have hsqrt_sq : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by norm_num)
+  have hmul : -4 * (e - (7 - Real.sqrt 17) / 16) * (e - (7 + Real.sqrt 17) / 16) =
+      -4 * e ^ 2 + (7 / 2) * e - (49 - Real.sqrt 17 ^ 2) / 64 := by ring
+  rw [hsqrt_sq] at hmul
+  have hfac : G (bLin (1 / 2) 4) 1 e - 1 = -4 * (e - benchE1) * (e - benchE2) := by
+    unfold G bLin benchE1 benchE2
+    linarith [hmul]
+  have hprod : 0 ≤ -4 * (e - benchE1) * (e - benchE2) := by
+    have h1 : 0 ≤ e - benchE1 := sub_nonneg.mpr he.1
+    have h2 : e - benchE2 ≤ 0 := sub_nonpos.mpr he.2
+    nlinarith
+  linarith
+
+/-- Exact algebraic certificate that `q(e) ≤ 99/1000` for all `e ∈ (0, benchE1)`,
+proved via the single shift `u = e - 1/10` (no case split needed). -/
+theorem bench_q_le_0099 (e : ℝ) (he : e ∈ Ioo 0 benchE1) :
+    q (bLin (1 / 2) 4) 1 1 (3 / 10) e ≤ 99 / 1000 := by
+  have he1_lt_018 : benchE1 < 18 / 100 := benchE1_spec.1.2
+  have he_lt_e0 : e < 3 / 10 := by linarith [he.2, he1_lt_018]
+  let u : ℝ := e - 1 / 10
+  have hu_hi : u ≤ 2 / 25 := by dsimp [u]; linarith [he.2, he1_lt_018]
+  have htheta_eq : Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (99 / 1000) e =
+      4 * u ^ 3 - (23 / 10) * u ^ 2 + (19 / 1000) * u - 1 / 1250 := by
+    unfold Theta G bLin
+    dsimp [u]
+    ring
+  have hcube : 4 * u ^ 3 ≤ (8 / 25) * u ^ 2 := by
+    have hmul := mul_le_mul_of_nonneg_left hu_hi (sq_nonneg u)
+    nlinarith
+  have hquad_neg : -(99 / 50) * u ^ 2 + (19 / 1000) * u - 1 / 1250 < 0 := by
+    have hcomp : -(99 / 50) * u ^ 2 + (19 / 1000) * u - 1 / 1250 =
+        -((99 / 50) * (u - 19 / 3960) ^ 2 + 239 / 316800) := by ring
+    rw [hcomp]
+    nlinarith [sq_nonneg (u - 19 / 3960)]
+  have htheta_neg : Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (99 / 1000) e < 0 := by
+    linarith [htheta_eq, hcube, hquad_neg]
+  rw [theta_eq_mul_q_sub_y (bLin (1 / 2) 4) 1 1 (3 / 10) (99 / 1000) e (ne_of_lt he_lt_e0)] at htheta_neg
+  have hsub_pos : 0 < 3 / 10 - e := sub_pos.mpr he_lt_e0
+  have hdiff_neg : q (bLin (1 / 2) 4) 1 1 (3 / 10) e - 99 / 1000 < 0 := by
+    by_contra h
+    have hge : 0 ≤ q (bLin (1 / 2) 4) 1 1 (3 / 10) e - 99 / 1000 := le_of_not_gt h
+    nlinarith
+  linarith
+
 /-- Exact steady-state verification for benchmark row 2:
-`b(3/10) = 17/10`, `G(3/10) = 119/100 > 1`, `f* = 7/17`, `x* = 19/170 > 0`. -/
+`b(3/10) = 17/10`, `G(3/10) = 119/100 > 1`, `f* = 7/17`, `x* = 19/170 > 0`.
+Wired directly through `steadyX_eq_formula` and `steadyX_pos` from Part I. -/
 theorem witness_steady_state :
     benchMarket.b benchMarket.e0 = 17 / 10 ∧
     G benchMarket.b benchMarket.v benchMarket.e0 = 119 / 100 ∧
     steadyF benchMarket = 7 / 17 ∧
     steadyX benchMarket = 19 / 170 ∧
     0 < steadyX benchMarket := by
-  simp only [benchMarket, steadyF, steadyX, G, bLin]
-  norm_num
+  have hb_eq : benchMarket.b benchMarket.e0 = 17 / 10 := by
+    simp only [benchMarket, bLin]; norm_num
+  have hG_eq : G benchMarket.b benchMarket.v benchMarket.e0 = 119 / 100 := by
+    simp only [benchMarket, G, bLin]; norm_num
+  have hf_eq : steadyF benchMarket = 7 / 17 := by
+    simp only [benchMarket, steadyF, bLin]; norm_num
+  have hb_pos : 0 < benchMarket.b benchMarket.e0 := by linarith [hb_eq]
+  have hG_gt : benchMarket.a < G benchMarket.b benchMarket.v benchMarket.e0 := by
+    change (1 : ℝ) < G benchMarket.b benchMarket.v benchMarket.e0
+    linarith [hG_eq]
+  have hx_eq : steadyX benchMarket = 19 / 170 := by
+    rw [steadyX_eq_formula benchMarket (ne_of_gt hb_pos), hG_eq, hb_eq]
+    change (1 : ℝ) * (119 / 100 - 1) / (17 / 10) = 19 / 170
+    norm_num
+  have hx_pos : 0 < steadyX benchMarket := steadyX_pos benchMarket hb_pos hG_gt
+  exact ⟨hb_eq, hG_eq, hf_eq, hx_eq, hx_pos⟩
 
-/-- At `y = 4/100 = 0.04` (below `y₂ ≈ 0.0951`), the benchmark touch function satisfies
-`Θ(0) < 0`, `Θ(1/10) = 11/1000 > 0`, `Θ(3/10) < 0`, and `Θ(7/10) > 0`, certifying
-two distinct roots in `(0, 3/10)` and a third root in `(3/10, 7/10)`. -/
+/-- Additional Part I steady-state theorems instantiated on `benchMarket`:
+`f* < v`, `f* > 0`, and zero belief drift at `(e₀, f*)`. -/
+theorem witness_steady_state_corollaries :
+    steadyF benchMarket < benchMarket.v ∧
+    0 < steadyF benchMarket ∧
+    steadyF benchMarket * (benchMarket.b benchMarket.e0 * (1 - steadyF benchMarket / benchMarket.v) - benchMarket.a) = 0 := by
+  have hb_pos : 0 < benchMarket.b benchMarket.e0 := by
+    rw [witness_steady_state.1]; norm_num
+  have hG_gt : benchMarket.a < G benchMarket.b benchMarket.v benchMarket.e0 := by
+    change (1 : ℝ) < G benchMarket.b benchMarket.v benchMarket.e0
+    rw [witness_steady_state.2.1]; norm_num
+  exact ⟨steadyF_lt_v benchMarket hb_pos,
+    steadyF_pos benchMarket hb_pos hG_gt,
+    steady_belief_drift_zero benchMarket (ne_of_gt hb_pos)⟩
+
+/-- At `y = 4/100 = 0.04` (below `y₂ ≈ 0.0951`), the benchmark touch function has
+two distinct roots in `(0, 3/10)` and a third root in `(3/10, 7/10)`.
+Wired directly through `theta_lin_exists_two_roots_of_pos` and
+`theta_lin_exists_root_gt_e0` from Part IV (using exact `benchE1` and `benchE2`). -/
 theorem witness_y_004_roots :
     ∃ r₁ ∈ Ioo (0 : ℝ) (1 / 10), ∃ r₂ ∈ Ioo (1 / 10 : ℝ) (3 / 10),
     ∃ r₃ ∈ Ioo (3 / 10 : ℝ) (7 / 10),
@@ -632,93 +883,171 @@ theorem witness_y_004_roots :
       Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) r₂ = 0 ∧
       Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) r₃ = 0 ∧
       r₁ < r₂ ∧ r₂ < r₃ := by
-  have hcont : Continuous (Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100)) := by
-    have hfun : Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) =
-        fun e => (thetaPoly (1 / 2) 4 1 1 (3 / 10) (4 / 100)).eval e := by
-      ext e
-      exact (thetaPoly_eval (1 / 2) 4 1 1 (3 / 10) (4 / 100) e (by norm_num)).symm
-    rw [hfun]
-    exact (thetaPoly (1 / 2) 4 1 1 (3 / 10) (4 / 100)).continuous
-  have h0 : Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) 0 < 0 := by
+  have he1_lo : (1 / 10 : ℝ) < benchE1 := benchE1_spec.1.1
+  have he1_hi : benchE1 < 3 / 10 := by linarith [benchE1_spec.1.2]
+  have he2_lo : (3 / 10 : ℝ) < benchE2 := benchE2_spec.1.1
+  have he2_hi : benchE2 < 7 / 10 := benchE2_spec.1.2
+  have hpos_mid : 0 < Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) (1 / 10) := by
     unfold Theta G bLin; norm_num
-  have h1 : 0 < Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) (1 / 10) := by
-    unfold Theta G bLin; norm_num
-  have h2 : Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) (3 / 10) < 0 := by
-    unfold Theta G bLin; norm_num
-  have h3 : 0 < Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (4 / 100) (7 / 10) := by
-    unfold Theta G bLin; norm_num
-  obtain ⟨r₁, hr₁, hz₁⟩ :=
-    intermediate_value_Ioo (by norm_num : (0 : ℝ) ≤ 1 / 10) hcont.continuousOn ⟨h0, h1⟩
-  obtain ⟨r₂, hr₂, hz₂⟩ :=
-    intermediate_value_Ioo' (by norm_num : (1 / 10 : ℝ) ≤ 3 / 10) hcont.continuousOn ⟨h2, h1⟩
+  have hG_e0 : (1 : ℝ) < G (bLin (1 / 2) 4) 1 (3 / 10) := by
+    unfold G bLin; norm_num
+  obtain ⟨r₁, hr₁, r₂, hr₂, hz₁, hz₂, hr₁₂⟩ :=
+    theta_lin_exists_two_roots_of_pos (1 / 2) 4 1 1 (3 / 10) (4 / 100) benchE1 (1 / 10)
+      (by norm_num) (by norm_num) (by norm_num)
+      ⟨by norm_num, he1_lo⟩ he1_hi benchE1_spec.2 hpos_mid
   obtain ⟨r₃, hr₃, hz₃⟩ :=
-    intermediate_value_Ioo (by norm_num : (3 / 10 : ℝ) ≤ 7 / 10) hcont.continuousOn ⟨h2, h3⟩
-  exact ⟨r₁, hr₁, r₂, hr₂, r₃, hr₃, hz₁, hz₂, hz₃,
-    lt_trans hr₁.2 hr₂.1, lt_trans hr₂.2 hr₃.1⟩
+    theta_lin_exists_root_gt_e0 (1 / 2) 4 1 1 (3 / 10) (4 / 100) benchE2
+      (by norm_num) (by norm_num) (by norm_num)
+      he2_lo hG_e0 benchE2_spec.2
+  have hr₂' : r₂ ∈ Ioo (1 / 10 : ℝ) (3 / 10) := ⟨hr₂.1, lt_trans hr₂.2 he1_hi⟩
+  have hr₃' : r₃ ∈ Ioo (3 / 10 : ℝ) (7 / 10) := ⟨hr₃.1, lt_trans hr₃.2 he2_hi⟩
+  exact ⟨r₁, hr₁, r₂, hr₂', r₃, hr₃', hz₁, hz₂, hz₃, hr₁₂, lt_trans hr₂'.2 hr₃'.1⟩
 
-/-- Exact tangency witness from the Section 3 plot: at `y = 0.095 = 95/1000`,
-`e = 1/10 = 0.1` is an exact root of `Θ(e) = 0`. -/
+/-- Exact simple-root witness from the Section 3 plot: at `y = 0.095 = 95/1000`,
+`e = 1/10 = 0.1` is an exact simple root of `Θ(e) = 0` (NOT a tangency / double root,
+since `95/1000 < y₂ ≈ 0.0951` and `deriv Θ (1/10) = 3/200 ≠ 0`).
+Wired through `theta_eq_mul_q_sub_y` from Part III. -/
 theorem witness_y_0095_exact_root :
     Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (95 / 1000) (1 / 10) = 0 := by
-  unfold Theta G bLin
-  norm_num
+  rw [theta_eq_mul_q_sub_y (bLin (1 / 2) 4) 1 1 (3 / 10) (95 / 1000) (1 / 10) (by norm_num)]
+  have hq : q (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) = 95 / 1000 := by
+    unfold q G bLin; norm_num
+  rw [hq, sub_self, mul_zero]
+
+/-- Companion certification that `(y, e) = (95/1000, 1/10)` lies in `(0, benchE1)`,
+satisfies `q(1/10) = 95/1000` (via `touch_in_Ioo_and_eq_q`), and is a **simple** root
+with `deriv Θ (1/10) = 3/200 ≠ 0` (via `hasDerivAt_theta_lin`). -/
+theorem witness_y_0095_simple_root :
+    (1 / 10 : ℝ) ∈ Ioo 0 benchE1 ∧
+    (95 / 1000 : ℝ) = q (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) ∧
+    deriv (Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (95 / 1000)) (1 / 10) = 3 / 200 ∧
+    deriv (Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (95 / 1000)) (1 / 10) ≠ 0 := by
+  have he1_hi : benchE1 < 3 / 10 := by linarith [benchE1_spec.1.2]
+  have he2_lo : (3 / 10 : ℝ) < benchE2 := benchE2_spec.1.1
+  have hG_ge : ∀ x ∈ Icc benchE1 (3 / 10), (1 : ℝ) ≤ G (bLin (1 / 2) 4) 1 x :=
+    fun x hx => benchG_ge_one_on_Icc x ⟨hx.1, le_trans hx.2 (le_of_lt he2_lo)⟩
+  have htouch :=
+    touch_in_Ioo_and_eq_q (bLin (1 / 2) 4) 1 1 (3 / 10) (95 / 1000) benchE1 (1 / 10)
+      (by norm_num) hG_ge ⟨by norm_num, by norm_num⟩ witness_y_0095_exact_root
+  have hderiv : deriv (Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (95 / 1000)) (1 / 10) = 3 / 200 := by
+    rw [(hasDerivAt_theta_lin (1 / 2) 4 1 1 (3 / 10) (95 / 1000) (1 / 10) (by norm_num)).deriv]
+    norm_num
+  exact ⟨htouch.1, htouch.2, hderiv, by rw [hderiv]; norm_num⟩
+
+/-- Exact tangency / double-root witness on `benchMarket`: instantiates
+`theta_lin_tangency_exists` to obtain the true maximum `y₂ = max_{e ∈ (0, benchE1)} q(e)`
+at an interior point `e* ∈ (0, benchE1)` with `Θ(e*, y₂) = 0` and `deriv Θ e* = 0`. -/
+theorem witness_bench_tangency :
+    ∃ e_star ∈ Ioo 0 benchE1, ∃ y2 : ℝ,
+      y2 = q (bLin (1 / 2) 4) 1 1 (3 / 10) e_star ∧
+      0 < y2 ∧
+      (∀ e ∈ Ioo 0 benchE1, q (bLin (1 / 2) 4) 1 1 (3 / 10) e ≤ y2) ∧
+      Theta (bLin (1 / 2) 4) 1 1 (3 / 10) y2 e_star = 0 ∧
+      deriv (Theta (bLin (1 / 2) 4) 1 1 (3 / 10) y2) e_star = 0 := by
+  have he1_pos : 0 < benchE1 := by linarith [benchE1_spec.1.1]
+  have he1_lt : benchE1 < 3 / 10 := by linarith [benchE1_spec.1.2]
+  have hG_lt : ∃ e ∈ Ioo 0 benchE1, G (bLin (1 / 2) 4) 1 e < 1 :=
+    ⟨1 / 10, ⟨by norm_num, benchE1_spec.1.1⟩, by unfold G bLin; norm_num⟩
+  exact theta_lin_tangency_exists (1 / 2) 4 1 1 (3 / 10) benchE1
+    (by norm_num) he1_pos he1_lt benchE1_spec.2 hG_lt
 
 /-- Nonvacuous blocking witness: at `y = 1/10 = 0.10 > y₂ ≈ 0.0951`,
-`Θ(e) < 0` strictly for ALL `e ∈ [0, 3/10]` (elementary algebraic certificate,
-no calculus needed). -/
+`Θ(e) ≠ 0` on `(0, 3/10)`. Wired directly through `no_touch_above_y2` from Part III
+using the certified upper bound `y₂ ≤ 99/1000` (`bench_q_le_0099`). -/
+theorem witness_y_010_no_touch :
+    ∀ e ∈ Ioo (0 : ℝ) (3 / 10), Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) e ≠ 0 := by
+  have he1_le : benchE1 ≤ 3 / 10 := by linarith [benchE1_spec.1.2]
+  have he2_lo : (3 / 10 : ℝ) < benchE2 := benchE2_spec.1.1
+  have hG_ge : ∀ x ∈ Icc benchE1 (3 / 10), (1 : ℝ) ≤ G (bLin (1 / 2) 4) 1 x :=
+    fun x hx => benchG_ge_one_on_Icc x ⟨hx.1, le_trans hx.2 (le_of_lt he2_lo)⟩
+  exact no_touch_above_y2 (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) (99 / 1000) benchE1
+    (by norm_num) he1_le hG_ge bench_q_le_0099 (by norm_num)
+
+/-- Nonvacuous blocking witness: at `y = 1/10 = 0.10 > y₂ ≈ 0.0951`,
+`Θ(e) < 0` strictly for ALL `e ∈ [0, 3/10]`.
+Wired directly through `theta_zero_neg`, `theta_neg_of_gt_y2` (with `bench_q_le_0099`),
+and `theta_neg_of_G_ge_a` (with `benchG_ge_one_on_Icc`) from Part III. -/
 theorem witness_y_010_strictly_neg (e : ℝ) (he : e ∈ Icc (0 : ℝ) (3 / 10)) :
     Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) e < 0 := by
-  have hexpand : Theta (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) e =
-      4 * e ^ 3 - (7 / 2) * e ^ 2 + (3 / 5) * e - 3 / 100 := by
-    unfold Theta G bLin
-    ring
-  rw [hexpand]
-  by_cases hsplit : e ≤ 3 / 25
-  · -- On [0, 3/25], 4 e³ ≤ (12/25) e², leaving a strictly negative quadratic
-    have hcube : 4 * e ^ 3 ≤ (12 / 25) * e ^ 2 := by
-      have hmul := mul_le_mul_of_nonneg_left hsplit (sq_nonneg e)
-      nlinarith
-    have hquad : -(151 / 50) * e ^ 2 + (3 / 5) * e - 3 / 100 < 0 := by
-      have hsq : 0 ≤ (151 * e - 15) ^ 2 := sq_nonneg _
-      nlinarith
-    linarith
-  · -- On (3/25, 3/10], substitute u = e - 3/25 ∈ (0, 9/50]
-    let u := e - 3 / 25
-    have hu0 : 0 ≤ u := by dsimp [u]; linarith
-    have hu1 : u ≤ 9 / 50 := by dsimp [u]; linarith [he.2]
-    have hrew : 4 * e ^ 3 - (7 / 2) * e ^ 2 + (3 / 5) * e - 3 / 100 =
-        4 * u ^ 3 - (103 / 50) * u ^ 2 - (42 / 625) * u - 93 / 62500 := by
-      dsimp [u]
-      ring
-    rw [hrew]
-    have hcube : 4 * u ^ 3 ≤ (18 / 25) * u ^ 2 := by
-      have hmul := mul_le_mul_of_nonneg_left hu1 (sq_nonneg u)
-      nlinarith
-    nlinarith [sq_nonneg u]
+  have he1_le : benchE1 ≤ 3 / 10 := by linarith [benchE1_spec.1.2]
+  have he2_lo : (3 / 10 : ℝ) < benchE2 := benchE2_spec.1.1
+  by_cases h0 : e = 0
+  · rw [h0]
+    exact theta_zero_neg (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) (by norm_num) (by norm_num)
+  · have he_pos : 0 < e := lt_of_le_of_ne he.1 (Ne.symm h0)
+    by_cases hlt1 : e < benchE1
+    · exact theta_neg_of_gt_y2 (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) (99 / 1000) benchE1
+        he1_le bench_q_le_0099 (by norm_num) e ⟨he_pos, hlt1⟩
+    · have hge1 : benchE1 ≤ e := le_of_not_gt hlt1
+      by_cases hlt0 : e < 3 / 10
+      · exact theta_neg_of_G_ge_a (bLin (1 / 2) 4) 1 1 (3 / 10) (1 / 10) e
+          (by norm_num) (le_of_lt he_pos) hlt0
+          (benchG_ge_one_on_Icc e ⟨hge1, le_trans he.2 (le_of_lt he2_lo)⟩)
+      · have he_eq : e = 3 / 10 := le_antisymm he.2 (le_of_not_gt hlt0)
+        rw [he_eq]
+        unfold Theta G bLin
+        norm_num
 
 /-! ## Axiom audit -/
 
+-- Part I (all theorems)
 #print axioms steadyX_eq_formula
+#print axioms steadyF_lt_v
+#print axioms steadyX_pos
+#print axioms steadyF_pos
 #print axioms steady_belief_drift_zero
+#print axioms zero_stake_drift_eq
+
+-- Part II (all theorems)
 #print axioms hasDerivAt_discount_gap
 #print axioms discount_gap_antitone
 #print axioms no_arb_upper_bound
 #print axioms discount_gap_const
 #print axioms above_e0_no_uniform_bound
+
+-- Part III (all theorems)
 #print axioms theta_eq_zero_iff
 #print axioms theta_eq_mul_q_sub_y
+#print axioms theta_zero_neg
+#print axioms theta_neg_of_G_ge_a
+#print axioms theta_e1_neg
+#print axioms theta_neg_of_gt_y2
 #print axioms no_touch_above_y2
 #print axioms touch_in_Ioo_and_eq_q
+#print axioms theta_tangency_exists
+
+-- Part IV (all theorems)
 #print axioms thetaPoly_eval
+#print axioms thetaPoly_natDegree_le_three
+#print axioms thetaPoly_ne_zero
+#print axioms hasDerivAt_theta_lin
+#print axioms theta_lin_tangency_exists
+#print axioms theta_lin_exists_root_gt_e0
 #print axioms theta_lin_at_most_two_roots_lt_e0
 #print axioms theta_lin_exists_two_roots_of_pos
+
+-- Part V (all theorems)
+#print axioms inv_one_sub_le_chord
 #print axioms otherside_G_gt
 #print axioms otherside_drift_pos
+
+-- Part VI (all theorems)
+#print axioms one_sub_le_exp_neg
 #print axioms waiting_bound_pointwise
 #print axioms contagion_step_ineq
+
+-- Part VII (all witnesses and benchmark helpers)
+#print axioms benchE1_spec
+#print axioms benchE2_spec
+#print axioms benchG_ge_one_on_Icc
+#print axioms bench_q_le_0099
 #print axioms witness_steady_state
+#print axioms witness_steady_state_corollaries
 #print axioms witness_y_004_roots
 #print axioms witness_y_0095_exact_root
+#print axioms witness_y_0095_simple_root
+#print axioms witness_bench_tangency
+#print axioms witness_y_010_no_touch
 #print axioms witness_y_010_strictly_neg
 
 end Result16

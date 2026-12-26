@@ -230,6 +230,27 @@ theorem corrector_optimal_order_attained {T gap : ℝ} (hT : 0 < T) :
     (T * gap) * gap - (T * gap) ^ 2 / (2 * T) = T * gap ^ 2 / 2 := by
   field_simp [hT.ne']; ring
 
+/-- Strict optimality of `x = T * gap`: any other order `x ≠ T * gap` achieves strictly
+lower payoff than `T * gap ^ 2 / 2`. -/
+theorem corrector_optimal_order_strict {T gap x : ℝ} (hT : 0 < T) (hx : x ≠ T * gap) :
+    x * gap - x ^ 2 / (2 * T) < T * gap ^ 2 / 2 := by
+  have h : T * gap ^ 2 / 2 - (x * gap - x ^ 2 / (2 * T)) = (x - T * gap) ^ 2 / (2 * T) := by
+    field_simp [hT.ne']; ring
+  have hsub : x - T * gap ≠ 0 := sub_ne_zero.mpr hx
+  have hpos : 0 < (x - T * gap) ^ 2 / (2 * T) :=
+    div_pos (sq_pos_of_ne_zero hsub) (by positivity)
+  linarith
+
+/-- Uniqueness of the optimal order: equality holds iff `x = T * gap`. -/
+theorem corrector_optimal_order_unique {T gap x : ℝ} (hT : 0 < T) :
+    x * gap - x ^ 2 / (2 * T) = T * gap ^ 2 / 2 ↔ x = T * gap := by
+  constructor
+  · intro heq
+    by_contra hne
+    exact absurd heq (ne_of_lt (corrector_optimal_order_strict hT hne))
+  · rintro rfl
+    exact corrector_optimal_order_attained hT
+
 /-- Lemma 2.1 (`st:lem:loss`): For any `σ > 0` and `T > 0`, there is a unique
 `V ∈ (0, V₀)` solving `σ s(V) = T V`. At this `V`, the Kalman–Bucy Riccati steady-state
 equation holds and payer loss per unit equals `s(V)`. -/
@@ -415,6 +436,107 @@ theorem free_entry_volume_tendsto_zero {a S L : ℝ} {g : ℝ → ℝ}
   rw [hval] at h
   exact h.mono_left nhdsWithin_le_nhds
 
+/-- Payer surplus (gain) `∫_ℓ^L g(s) ds` when payers face loss `ℓ` and quit at `L`. -/
+noncomputable def payerSurplus (L : ℝ) (g : ℝ → ℝ) (ℓ : ℝ) : ℝ :=
+  ∫ s in ℓ..L, g s
+
+/-- Theorem 4.1(iii) (`st:thm:entry`): Payer surplus `∫_ℓ^L g(s) ds → 0` as `ℓ → L⁻`. -/
+theorem payer_surplus_tendsto_zero {L : ℝ} {g : ℝ → ℝ} (hg : PayerDemand L g) :
+    Tendsto (payerSurplus L g) (nhdsWithin L (Iio L)) (nhds 0) := by
+  have h_le : ∀ᶠ ℓ in nhdsWithin L (Iio L), 0 ≤ payerSurplus L g ℓ := by
+    filter_upwards [self_mem_nhdsWithin] with ℓ hℓ
+    have hle : ℓ ≤ L := le_of_lt (by simpa [mem_Iio] using hℓ)
+    exact intervalIntegral.integral_nonneg hle fun s hs => by
+      have hgL : g L = 0 := hg.zero_of_ge L le_rfl
+      linarith [hg.antitone hs.2]
+  have h_ub : ∀ᶠ ℓ in nhdsWithin L (Iio L), payerSurplus L g ℓ ≤ (L - ℓ) * g ℓ := by
+    filter_upwards [self_mem_nhdsWithin] with ℓ hℓ
+    have hle : ℓ ≤ L := le_of_lt (by simpa [mem_Iio] using hℓ)
+    calc payerSurplus L g ℓ
+        ≤ ∫ _ in ℓ..L, g ℓ :=
+          intervalIntegral.integral_mono_on hle
+            (hg.continuous.intervalIntegrable ℓ L)
+            intervalIntegrable_const
+            fun s hs => hg.antitone hs.1
+      _ = (L - ℓ) * g ℓ := by simp [intervalIntegral.integral_const]
+  have h_rhs : Tendsto (fun ℓ : ℝ => (L - ℓ) * g ℓ) (nhdsWithin L (Iio L)) (nhds 0) := by
+    have hcont : Continuous (fun ℓ : ℝ => (L - ℓ) * g ℓ) :=
+      (continuous_const.sub continuous_id).mul hg.continuous
+    have h := hcont.tendsto L
+    simp only [sub_self, zero_mul] at h
+    exact h.mono_left nhdsWithin_le_nhds
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h_rhs h_le h_ub
+
+/-- Theorem 4.1(iii) (`st:thm:entry`): As capacity rent `k → (V_L/2)⁺`, payer surplus
+`∫_{s(2k)}^L g(s) ds` falls continuously to `0` (matching the closed-market surplus `0`). -/
+theorem free_entry_surplus_tendsto_zero {a S L : ℝ} {g : ℝ → ℝ}
+    (ha : 0 < a) (hL_pos : 0 < L) (hg : PayerDemand L g) :
+    Tendsto (fun k => if VL a S L < 2 * k then payerSurplus L g (sCeil a S (2 * k)) else 0)
+      (nhdsWithin (VL a S L / 2) (Ioi (VL a S L / 2)))
+      (nhds 0) := by
+  have hVL_lt_V0 : VL a S L / 2 < V0 a S / 2 := by
+    linarith [VL_lt_V0 (a := a) (S := S) ha hL_pos]
+  have hmem : Iio (V0 a S / 2) ∈ nhds (VL a S L / 2) := isOpen_Iio.mem_nhds hVL_lt_V0
+  have h_le : ∀ᶠ k in nhdsWithin (VL a S L / 2) (Ioi (VL a S L / 2)),
+      0 ≤ (if VL a S L < 2 * k then payerSurplus L g (sCeil a S (2 * k)) else 0) := by
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hmem] with k hk_gt hk_lt
+    have h2gt : VL a S L < 2 * k := by simp only [mem_Ioi] at hk_gt; linarith
+    have h2lt : 2 * k < V0 a S := by simp only [mem_Iio] at hk_lt; linarith
+    have hsc_le : sCeil a S (2 * k) ≤ L :=
+      le_of_lt ((sCeil_lt_iff_VL_lt ha hL_pos.le h2lt.le).mpr h2gt)
+    simp only [h2gt, ite_true]
+    exact intervalIntegral.integral_nonneg hsc_le fun s hs => by
+      have hgL : g L = 0 := hg.zero_of_ge L le_rfl
+      linarith [hg.antitone hs.2]
+  have h_ub : ∀ᶠ k in nhdsWithin (VL a S L / 2) (Ioi (VL a S L / 2)),
+      (if VL a S L < 2 * k then payerSurplus L g (sCeil a S (2 * k)) else 0) ≤
+        (L - sCeil a S (2 * k)) * g (sCeil a S (2 * k)) := by
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hmem] with k hk_gt hk_lt
+    have h2gt : VL a S L < 2 * k := by simp only [mem_Ioi] at hk_gt; linarith
+    have h2lt : 2 * k < V0 a S := by simp only [mem_Iio] at hk_lt; linarith
+    have hsc_le : sCeil a S (2 * k) ≤ L :=
+      le_of_lt ((sCeil_lt_iff_VL_lt ha hL_pos.le h2lt.le).mpr h2gt)
+    simp only [h2gt, ite_true]
+    calc payerSurplus L g (sCeil a S (2 * k))
+        ≤ ∫ _ in sCeil a S (2 * k)..L, g (sCeil a S (2 * k)) :=
+          intervalIntegral.integral_mono_on hsc_le
+            (hg.continuous.intervalIntegrable (sCeil a S (2 * k)) L)
+            intervalIntegrable_const
+            fun s hs => hg.antitone hs.1
+      _ = (L - sCeil a S (2 * k)) * g (sCeil a S (2 * k)) := by
+          simp [intervalIntegral.integral_const]
+  have h_rhs : Tendsto (fun k => (L - sCeil a S (2 * k)) * g (sCeil a S (2 * k)))
+      (nhdsWithin (VL a S L / 2) (Ioi (VL a S L / 2))) (nhds 0) := by
+    have hsc_cont : Continuous (fun k : ℝ => sCeil a S (2 * k)) :=
+      (sCeil_continuous a S).comp (continuous_const.mul continuous_id)
+    have hcont : Continuous (fun k : ℝ => (L - sCeil a S (2 * k)) * g (sCeil a S (2 * k))) :=
+      (continuous_const.sub hsc_cont).mul (hg.continuous.comp hsc_cont)
+    have h := hcont.tendsto (VL a S L / 2)
+    have hval : (L - sCeil a S (2 * (VL a S L / 2))) * g (sCeil a S (2 * (VL a S L / 2))) = 0 := by
+      have h2 : 2 * (VL a S L / 2) = VL a S L := by ring
+      rw [h2, sCeil_VL ha hL_pos.le, sub_self, zero_mul]
+    rw [hval] at h
+    exact h.mono_left nhdsWithin_le_nhds
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h_rhs h_le h_ub
+
+/-- Corrector net profit per unit of capacity in a market with error `V` and rent `k`. -/
+noncomputable def correctorNetProfitPerUnit (V k : ℝ) : ℝ := V / 2 - k
+
+/-- Theorem 4.1(iii) (`st:thm:entry`): In any active free-entry equilibrium, correctors
+earn zero net profit after rent, both per unit of capacity and in total. -/
+theorem free_entry_zero_net_profit {a S k V σ T : ℝ} {g : ℝ → ℝ}
+    (heq : ActiveEquilibrium a S g k V σ T) :
+    correctorNetProfitPerUnit V k = 0 ∧ T * correctorNetProfitPerUnit V k = 0 := by
+  have h : correctorNetProfitPerUnit V k = 0 := by
+    unfold correctorNetProfitPerUnit; linarith [heq.free_entry]
+  exact ⟨h, by rw [h, mul_zero]⟩
+
+/-- Theorem 4.1(iii) (`st:thm:entry`): In the closed market (`T = 0`), total corrector net
+profit after rent is `0`. -/
+theorem free_entry_closed_zero_net_profit (V k : ℝ) :
+    (0 : ℝ) * correctorNetProfitPerUnit V k = 0 := by
+  ring
+
 /-! ## Section 4: Fixed-capacity cliff (Theorem 3.1, `st:thm:close`) -/
 
 lemma zBar_pos {S L : ℝ} (hS : 0 < S) (hL_pos : 0 < L) : 0 < zBar S L := by
@@ -548,6 +670,126 @@ theorem fixed_capacity_cliff {a S L : ℝ} {g : ℝ → ℝ}
       unfold zb zBar at this
       rwa [mul_div_cancel₀ L hsqrt.ne'] at this
     exact ⟨z, hz0, lt_trans hz_lt_zb hzb_lt, hg.pos_of_lt _ hsz_lt, hz_eq⟩
+
+/-- Theorem 3.1(ii) (`st:thm:close`): For any `0 < T ≤ T_c` (where `T_c` is attained on
+`[0, z̄]`), there exists a least open-market root `z₀` of `Φ(z) = T`, and it achieves the
+largest open payer volume among all open markets at capacity `T`. -/
+theorem fixed_capacity_least_root_exists {a S L : ℝ} {g : ℝ → ℝ}
+    (ha : 0 < a) (hS : 0 < S) (_hL_pos : 0 < L) (hL_lt : L < √S)
+    (hg : PayerDemand L g)
+    {T_c T : ℝ}
+    (hTc_exists : ∃ z_max ∈ Icc 0 (zBar S L), Phi a S g z_max = T_c)
+    (hT_pos : 0 < T) (hT_le : T ≤ T_c) :
+    ∃ z₀,
+      OpenMarket a S g T z₀ ∧
+      (∀ z, OpenMarket a S g T z → z₀ ≤ z ∧ g (√S * z) ≤ g (√S * z₀)) := by
+  set zb := zBar S L
+  have hzb_lt : zb < 1 := zBar_lt_one hS hL_lt
+  have hsqrt : 0 < √S := Real.sqrt_pos.mpr hS
+  have hcont : ContinuousOn (Phi a S g) (Icc 0 zb) := Phi_continuousOn_Icc ha hS hL_lt hg
+  obtain ⟨z_max, hz_max, hPhi_max⟩ := hTc_exists
+  set ST : Set ℝ := Icc 0 zb ∩ Phi a S g ⁻¹' {T}
+  have hST_closed : IsClosed ST :=
+    hcont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton
+  have hST_compact : IsCompact ST :=
+    isCompact_Icc.of_isClosed_subset hST_closed inter_subset_left
+  have hST_ne : ST.Nonempty := by
+    have hcont_sub : ContinuousOn (Phi a S g) (Icc 0 z_max) :=
+      hcont.mono (Icc_subset_Icc_right hz_max.2)
+    have hmem : T ∈ Icc (Phi a S g 0) (Phi a S g z_max) := by
+      rw [Phi_zero, hPhi_max]; exact ⟨hT_pos.le, hT_le⟩
+    obtain ⟨z, hz_Icc, hz_eq⟩ := intermediate_value_Icc hz_max.1 hcont_sub hmem
+    exact ⟨z, ⟨hz_Icc.1, le_trans hz_Icc.2 hz_max.2⟩, hz_eq⟩
+  obtain ⟨z₀, hz₀_mem, hz₀_min⟩ := hST_compact.exists_isMinOn hST_ne continuousOn_id
+  have hz₀_pos : 0 < z₀ := by
+    by_contra h; push Not at h
+    have hz_eq : z₀ = 0 := le_antisymm h hz₀_mem.1.1
+    have hPhi0 : Phi a S g z₀ = T := hz₀_mem.2
+    rw [hz_eq, Phi_zero] at hPhi0; linarith
+  have hz₀_lt_zb : z₀ < zb := by
+    by_contra h; push Not at h
+    have hz_eq : z₀ = zb := le_antisymm hz₀_mem.1.2 h
+    have hPhib : Phi a S g z₀ = T := hz₀_mem.2
+    rw [hz_eq, Phi_zBar hS hg] at hPhib; linarith
+  have hsz₀_lt : √S * z₀ < L := by
+    have := mul_lt_mul_of_pos_left hz₀_lt_zb hsqrt
+    unfold zb zBar at this
+    rwa [mul_div_cancel₀ L hsqrt.ne'] at this
+  have hopen₀ : OpenMarket a S g T z₀ :=
+    ⟨hz₀_pos, lt_trans hz₀_lt_zb hzb_lt, hg.pos_of_lt _ hsz₀_lt, hz₀_mem.2⟩
+  refine ⟨z₀, hopen₀, ?_⟩
+  intro z ho
+  have hz_lt_zb : z < zb := by
+    by_contra h; push Not at h
+    have hge : L ≤ √S * z := by
+      have := mul_le_mul_of_nonneg_left h hsqrt.le
+      unfold zb zBar at this
+      rwa [mul_div_cancel₀ L hsqrt.ne'] at this
+    linarith [ho.hvol_pos, hg.zero_of_ge _ hge]
+  have hz_in : z ∈ ST := ⟨⟨ho.hz_pos.le, hz_lt_zb.le⟩, ho.hcap⟩
+  have hle : z₀ ≤ z := hz₀_min hz_in
+  exact ⟨hle, hg.antitone (mul_le_mul_of_nonneg_left hle hsqrt.le)⟩
+
+/-- Theorem 3.1(ii) (`st:thm:close`): Monotonicity of the least root (largest open volume).
+For any `0 < T₁ < T₂ ≤ T_c`, the least open-market root `z₁` at `T₁` and the least
+open-market root `z₂` at `T₂` satisfy `z₁ < z₂`, so the largest open volume is
+non-increasing (`g(√S z₂) ≤ g(√S z₁)`) and the corresponding error is strictly decreasing
+(`V₀(1 - z₂²) < V₀(1 - z₁²)`). -/
+theorem fixed_capacity_least_root_mono {a S L : ℝ} {g : ℝ → ℝ}
+    (ha : 0 < a) (hS : 0 < S) (hL_pos : 0 < L) (hL_lt : L < √S)
+    (hg : PayerDemand L g)
+    {T_c T₁ T₂ : ℝ}
+    (hTc_exists : ∃ z_max ∈ Icc 0 (zBar S L), Phi a S g z_max = T_c)
+    (hT₁_pos : 0 < T₁) (hT₁₂ : T₁ < T₂) (hT₂_le : T₂ ≤ T_c) :
+    ∃ z₁ z₂,
+      OpenMarket a S g T₁ z₁ ∧
+      OpenMarket a S g T₂ z₂ ∧
+      (∀ z, OpenMarket a S g T₁ z → z₁ ≤ z ∧ g (√S * z) ≤ g (√S * z₁)) ∧
+      (∀ z, OpenMarket a S g T₂ z → z₂ ≤ z ∧ g (√S * z) ≤ g (√S * z₂)) ∧
+      z₁ < z₂ ∧
+      g (√S * z₂) ≤ g (√S * z₁) ∧
+      V0 a S * (1 - z₂ ^ 2) < V0 a S * (1 - z₁ ^ 2) := by
+  set zb := zBar S L
+  have hsqrt : 0 < √S := Real.sqrt_pos.mpr hS
+  have hzb_lt : zb < 1 := zBar_lt_one hS hL_lt
+  have hV0_pos : 0 < V0 a S := V0_pos ha hS
+  obtain ⟨z₁, ho₁, hmin₁⟩ := fixed_capacity_least_root_exists ha hS hL_pos hL_lt hg
+    hTc_exists hT₁_pos (le_trans hT₁₂.le hT₂_le)
+  obtain ⟨z₂, ho₂, hmin₂⟩ := fixed_capacity_least_root_exists ha hS hL_pos hL_lt hg
+    hTc_exists (lt_trans hT₁_pos hT₁₂) hT₂_le
+  have hz₂_lt_zb : z₂ < zb := by
+    by_contra h; push Not at h
+    have hge : L ≤ √S * z₂ := by
+      have := mul_le_mul_of_nonneg_left h hsqrt.le
+      unfold zb zBar at this
+      rwa [mul_div_cancel₀ L hsqrt.ne'] at this
+    linarith [ho₂.hvol_pos, hg.zero_of_ge _ hge]
+  have hcont_sub : ContinuousOn (Phi a S g) (Icc 0 z₂) :=
+    (Phi_continuousOn_Icc ha hS hL_lt hg).mono (Icc_subset_Icc_right hz₂_lt_zb.le)
+  have hmem : T₁ ∈ Icc (Phi a S g 0) (Phi a S g z₂) := by
+    rw [Phi_zero, ho₂.hcap]; exact ⟨hT₁_pos.le, hT₁₂.le⟩
+  obtain ⟨z, hz_Icc, hz_eq⟩ := intermediate_value_Icc ho₂.hz_pos.le hcont_sub hmem
+  have hz_pos : 0 < z := by
+    by_contra h; push Not at h
+    have : z = 0 := le_antisymm h hz_Icc.1
+    rw [this, Phi_zero] at hz_eq; linarith
+  have hz_lt_zb : z < zb := lt_of_le_of_lt hz_Icc.2 hz₂_lt_zb
+  have hsz_lt : √S * z < L := by
+    have := mul_lt_mul_of_pos_left hz_lt_zb hsqrt
+    unfold zb zBar at this
+    rwa [mul_div_cancel₀ L hsqrt.ne'] at this
+  have ho_z : OpenMarket a S g T₁ z :=
+    ⟨hz_pos, lt_trans hz_lt_zb hzb_lt, hg.pos_of_lt _ hsz_lt, hz_eq⟩
+  have hz₁_le_z : z₁ ≤ z := (hmin₁ z ho_z).1
+  have hz_ne_z₂ : z ≠ z₂ := by
+    intro h; rw [h, ho₂.hcap] at hz_eq; linarith
+  have hz₁_lt_z₂ : z₁ < z₂ := lt_of_le_of_lt hz₁_le_z (lt_of_le_of_ne hz_Icc.2 hz_ne_z₂)
+  have hvol_le : g (√S * z₂) ≤ g (√S * z₁) :=
+    hg.antitone (mul_le_mul_of_nonneg_left hz₁_lt_z₂.le hsqrt.le)
+  have herr_lt : V0 a S * (1 - z₂ ^ 2) < V0 a S * (1 - z₁ ^ 2) := by
+    have hzsq : z₁ ^ 2 < z₂ ^ 2 := by nlinarith [ho₁.hz_pos, ho₂.hz_pos]
+    nlinarith
+  exact ⟨z₁, z₂, ho₁, ho₂, hmin₁, hmin₂, hz₁_lt_z₂, hvol_le, herr_lt⟩
 
 /-! ## Section 5: Linear demand (Theorems 3.1(iv) and 4.2, `st:thm:seen`) -/
 
@@ -791,6 +1033,95 @@ theorem linear_demand_cliff_props {a S D0 L : ℝ}
     field_simp [hzc_ne, hd_ne]
     ring
 
+/-- Theorem 3.1(iv) (`st:thm:close`), explicit root count for linear demand:
+Let `T_c = Φ(z_c)`.
+1. For every `0 < T < T_c`, there are *exactly two* open markets `z₁, z₂` solving `Φ(z) = T`,
+   strictly separated by `z_c`: `0 < z₁ < z_c < z₂ < z̄`.
+2. At `T = T_c`, there is a *unique* open market, namely `z_c`. -/
+theorem linear_demand_root_count {a S D0 L : ℝ}
+    (ha : 0 < a) (hS : 0 < S) (hD0 : 0 < D0) (hL_pos : 0 < L) (hL_lt : L < √S) :
+    let g := linDemand D0 L
+    let zc := zCrit S L
+    let zb := zBar S L
+    let Tc := Phi a S g zc
+    (∀ T, 0 < T → T < Tc →
+      ∃ z₁ z₂,
+        0 < z₁ ∧ z₁ < zc ∧ zc < z₂ ∧ z₂ < zb ∧
+        OpenMarket a S g T z₁ ∧ OpenMarket a S g T z₂ ∧
+        (∀ z, OpenMarket a S g T z → z = z₁ ∨ z = z₂)) ∧
+    (∃! z, OpenMarket a S g Tc z) := by
+  intro g zc zb Tc
+  have hsqrt : 0 < √S := Real.sqrt_pos.mpr hS
+  have hzb_lt : zb < 1 := zBar_lt_one hS hL_lt
+  have hzc_pos : 0 < zc := zCrit_pos hS hL_pos hL_lt
+  have hzc_lt_b : zc < zb := zCrit_lt_zBar hS hL_pos hL_lt
+  have hg : PayerDemand L g := linDemand_is_PayerDemand hD0 hL_pos
+  have hcont : ContinuousOn (Phi a S g) (Icc 0 zb) := Phi_continuousOn_Icc ha hS hL_lt hg
+  obtain ⟨hmono, hanti, _⟩ := linear_demand_cliff_props ha hS hD0 hL_pos hL_lt
+  have hmk_open : ∀ T z, 0 < z → z < zb → Phi a S g z = T → OpenMarket a S g T z := by
+    intro T z hz0 hzb heq
+    have hsz : √S * z < L := by
+      have := mul_lt_mul_of_pos_left hzb hsqrt
+      unfold zb zBar at this
+      rwa [mul_div_cancel₀ L hsqrt.ne'] at this
+    exact ⟨hz0, lt_trans hzb hzb_lt, hg.pos_of_lt _ hsz, heq⟩
+  have hopen_lt_zb : ∀ T z, OpenMarket a S g T z → z < zb := by
+    intro T z ho
+    by_contra h; push Not at h
+    have hge : L ≤ √S * z := by
+      have := mul_le_mul_of_nonneg_left h hsqrt.le
+      unfold zb zBar at this
+      rwa [mul_div_cancel₀ L hsqrt.ne'] at this
+    linarith [ho.hvol_pos, hg.zero_of_ge _ hge]
+  constructor
+  · intro T hT_pos hT_lt
+    have hcont1 : ContinuousOn (Phi a S g) (Icc 0 zc) :=
+      hcont.mono (Icc_subset_Icc_right hzc_lt_b.le)
+    have hmem1 : T ∈ Icc (Phi a S g 0) (Phi a S g zc) := by
+      rw [Phi_zero]; exact ⟨hT_pos.le, hT_lt.le⟩
+    obtain ⟨z₁, hz₁_Icc, hz₁_eq⟩ := intermediate_value_Icc hzc_pos.le hcont1 hmem1
+    have hz₁_pos : 0 < z₁ := by
+      by_contra h; push Not at h
+      have : z₁ = 0 := le_antisymm h hz₁_Icc.1
+      rw [this, Phi_zero] at hz₁_eq; linarith
+    have hz₁_lt : z₁ < zc := by
+      by_contra h; push Not at h
+      have : z₁ = zc := le_antisymm hz₁_Icc.2 h
+      rw [this] at hz₁_eq; linarith
+    have hcont2 : ContinuousOn (Phi a S g) (Icc zc zb) :=
+      hcont.mono (Icc_subset_Icc_left hzc_pos.le)
+    have hmem2 : T ∈ Icc (Phi a S g zb) (Phi a S g zc) := by
+      rw [Phi_zBar hS hg]; exact ⟨hT_pos.le, hT_lt.le⟩
+    obtain ⟨z₂, hz₂_Icc, hz₂_eq⟩ := intermediate_value_Icc' hzc_lt_b.le hcont2 hmem2
+    have hzc_lt_z₂ : zc < z₂ := by
+      by_contra h; push Not at h
+      have : z₂ = zc := le_antisymm h hz₂_Icc.1
+      rw [this] at hz₂_eq; linarith
+    have hz₂_lt : z₂ < zb := by
+      by_contra h; push Not at h
+      have : z₂ = zb := le_antisymm hz₂_Icc.2 h
+      rw [this, Phi_zBar hS hg] at hz₂_eq; linarith
+    refine ⟨z₁, z₂, hz₁_pos, hz₁_lt, hzc_lt_z₂, hz₂_lt,
+      hmk_open T z₁ hz₁_pos (lt_trans hz₁_lt hzc_lt_b) hz₁_eq,
+      hmk_open T z₂ (lt_trans hzc_pos hzc_lt_z₂) hz₂_lt hz₂_eq, ?_⟩
+    intro z ho
+    have hz_lt_b : z < zb := hopen_lt_zb T z ho
+    by_cases hle : z ≤ zc
+    · left
+      exact hmono.injOn ⟨ho.hz_pos.le, hle⟩ ⟨hz₁_pos.le, hz₁_lt.le⟩ (by rw [ho.hcap, hz₁_eq])
+    · right
+      push Not at hle
+      exact hanti.injOn ⟨hle.le, hz_lt_b.le⟩ ⟨hzc_lt_z₂.le, hz₂_lt.le⟩ (by rw [ho.hcap, hz₂_eq])
+  · refine ⟨zc, hmk_open Tc zc hzc_pos hzc_lt_b rfl, ?_⟩
+    intro z ho
+    have hz_lt_b : z < zb := hopen_lt_zb Tc z ho
+    rcases lt_trichotomy z zc with hlt | heq | hgt
+    · have hlt_phi := hmono ⟨ho.hz_pos.le, hlt.le⟩ ⟨hzc_pos.le, le_rfl⟩ hlt
+      linarith [ho.hcap]
+    · exact heq
+    · have hlt_phi := hanti ⟨le_rfl, hzc_lt_b.le⟩ ⟨hgt.le, hz_lt_b.le⟩ hgt
+      linarith [ho.hcap]
+
 /-- Theorem 4.2 (`st:thm:seen`): Under linear demand, `V_L < V_c < V₀`, and `V_c`
 satisfies the closed-form identity `V_c = 2 √(V_L V₀) / (1 + √(V_L / V₀)) ≥ √(V_L V₀)`. -/
 theorem foreseeing_Vc_bounds_and_formula {a S L : ℝ}
@@ -871,6 +1202,148 @@ theorem foreseeing_preserves_active_market {a S D0 L k : ℝ}
   have hvol : 0 < linDemand D0 L (√S * zCrit S L) :=
     (linDemand_is_PayerDemand hD0 hL_pos).pos_of_lt _ hsz_lt
   refine ⟨hb.1, hvol, by linarith, ⟨hzc_pos, hzc_lt_one, hvol, rfl⟩⟩
+
+private lemma hasDerivAt_Phi {a S zc dD : ℝ} {D : ℝ → ℝ}
+    (ha : 0 < a) (hS : 0 < S) (hzc_pos : 0 < zc) (hzc_lt : zc < 1)
+    (hD_deriv : HasDerivAt D dD (√S * zc)) :
+    HasDerivAt (Phi a S D)
+      (((√S * D (√S * zc) + √S * zc * (dD * √S)) * (V0 a S * (1 - zc ^ 2)) -
+        (√S * zc * D (√S * zc)) * (V0 a S * (-(2 * zc)))) /
+       (V0 a S * (1 - zc ^ 2)) ^ 2) zc := by
+  have hsz : HasDerivAt (fun z : ℝ => √S * z) √S zc := by
+    simpa using (hasDerivAt_id zc).const_mul √S
+  have hDcomp : HasDerivAt (fun z : ℝ => D (√S * z)) (dD * √S) zc :=
+    hD_deriv.comp zc hsz
+  have hnum : HasDerivAt (fun z : ℝ => √S * z * D (√S * z))
+      (√S * D (√S * zc) + √S * zc * (dD * √S)) zc :=
+    hsz.mul hDcomp
+  have hpow : HasDerivAt (fun z : ℝ => 1 - z ^ 2) (-(2 * zc)) zc := by
+    have h2 : HasDerivAt (fun z : ℝ => z ^ 2) (2 * zc) zc := by
+      simpa using hasDerivAt_pow 2 zc
+    convert (hasDerivAt_const zc (1 : ℝ)).sub h2 using 1
+    ring
+  have hden : HasDerivAt (fun z : ℝ => V0 a S * (1 - z ^ 2)) (V0 a S * (-(2 * zc))) zc :=
+    hpow.const_mul (V0 a S)
+  have hV0_ne : V0 a S ≠ 0 := (V0_pos ha hS).ne'
+  have h1z_ne : 1 - zc ^ 2 ≠ 0 := by nlinarith
+  have hden_ne : V0 a S * (1 - zc ^ 2) ≠ 0 := mul_ne_zero hV0_ne h1z_ne
+  unfold Phi
+  exact hnum.div hden hden_ne
+
+/-- Theorem 4.2 (`st:thm:seen`), elasticity formula at a stationary point:
+For any demand `D` differentiable at `ℓ_c = √S * z_c` with `D(ℓ_c) > 0`, if `z_c ∈ (0, 1)`
+satisfies `Phi'(z_c) = 0`, then the demand elasticity `-ℓ_c * D'(ℓ_c) / D(ℓ_c)` equals
+`(2 * V₀ - V_c) / V_c`, where `V_c = V₀ * (1 - z_c²)`. -/
+theorem foreseeing_elasticity_at_peak {a S zc dD : ℝ} {D : ℝ → ℝ}
+    (ha : 0 < a) (hS : 0 < S) (hzc_pos : 0 < zc) (hzc_lt : zc < 1)
+    (hD_pos : 0 < D (√S * zc))
+    (hD_deriv : HasDerivAt D dD (√S * zc))
+    (hPhi_peak : HasDerivAt (Phi a S D) 0 zc) :
+    let Vc := V0 a S * (1 - zc ^ 2);
+    -(√S * zc * dD / D (√S * zc)) = (2 * V0 a S - Vc) / Vc := by
+  have hcalc := hasDerivAt_Phi ha hS hzc_pos hzc_lt hD_deriv
+  have hzero := hcalc.unique hPhi_peak
+  have hV0_pos : 0 < V0 a S := V0_pos ha hS
+  have hsqrt_pos : 0 < √S := Real.sqrt_pos.mpr hS
+  have h1z_pos : 0 < 1 - zc ^ 2 := by nlinarith
+  have hden_ne : V0 a S * (1 - zc ^ 2) ≠ 0 := mul_ne_zero hV0_pos.ne' h1z_pos.ne'
+  have hnum_zero :
+      (√S * D (√S * zc) + √S * zc * (dD * √S)) * (V0 a S * (1 - zc ^ 2)) -
+      (√S * zc * D (√S * zc)) * (V0 a S * (-(2 * zc))) = 0 :=
+    (div_eq_zero_iff.mp hzero).resolve_right (pow_ne_zero 2 hden_ne)
+  have hfac :
+      (√S * V0 a S) * (D (√S * zc) * (1 + zc ^ 2) + √S * zc * dD * (1 - zc ^ 2)) = 0 := by
+    have hrew :
+        (√S * V0 a S) * (D (√S * zc) * (1 + zc ^ 2) + √S * zc * dD * (1 - zc ^ 2)) =
+        (√S * D (√S * zc) + √S * zc * (dD * √S)) * (V0 a S * (1 - zc ^ 2)) -
+        (√S * zc * D (√S * zc)) * (V0 a S * (-(2 * zc))) := by ring
+    rw [hrew, hnum_zero]
+  have hcore : D (√S * zc) * (1 + zc ^ 2) + √S * zc * dD * (1 - zc ^ 2) = 0 :=
+    (mul_eq_zero.mp hfac).resolve_left (mul_ne_zero hsqrt_pos.ne' hV0_pos.ne')
+  change -(√S * zc * dD / D (√S * zc)) =
+    (2 * V0 a S - V0 a S * (1 - zc ^ 2)) / (V0 a S * (1 - zc ^ 2))
+  have hrhs : (2 * V0 a S - V0 a S * (1 - zc ^ 2)) / (V0 a S * (1 - zc ^ 2)) =
+      (1 + zc ^ 2) / (1 - zc ^ 2) := by
+    field_simp [hV0_pos.ne', h1z_pos.ne']; ring
+  rw [hrhs]
+  field_simp [hD_pos.ne', h1z_pos.ne']
+  linarith
+
+/-- Theorem 4.2 (`st:thm:seen`), elasticity formula at an interior local maximum of `Φ`. -/
+theorem foreseeing_elasticity_of_isLocalMax {a S zc dD : ℝ} {D : ℝ → ℝ}
+    (ha : 0 < a) (hS : 0 < S) (hzc_pos : 0 < zc) (hzc_lt : zc < 1)
+    (hD_pos : 0 < D (√S * zc))
+    (hD_deriv : HasDerivAt D dD (√S * zc))
+    (hmax : IsLocalMax (Phi a S D) zc) :
+    let Vc := V0 a S * (1 - zc ^ 2);
+    -(√S * zc * dD / D (√S * zc)) = (2 * V0 a S - Vc) / Vc := by
+  have hcalc := hasDerivAt_Phi ha hS hzc_pos hzc_lt hD_deriv
+  have hzero : _ = (0 : ℝ) := hmax.hasDerivAt_eq_zero hcalc
+  have hpeak : HasDerivAt (Phi a S D) 0 zc := hzero ▸ hcalc
+  exact foreseeing_elasticity_at_peak ha hS hzc_pos hzc_lt hD_pos hD_deriv hpeak
+
+/-- Sequential foreseeing equilibrium error under linear demand: `max (2 * k) V_c`. -/
+noncomputable def foreseeingError (a S L k : ℝ) : ℝ :=
+  max (2 * k) (VCrit a S L)
+
+/-- Sequential foreseeing equilibrium payer volume under linear demand. -/
+noncomputable def foreseeingVolume (a S D0 L k : ℝ) : ℝ :=
+  linDemand D0 L (sCeil a S (foreseeingError a S L k))
+
+/-- Theorem 4.2 (`st:thm:seen`): Exact `max (2 * k) V_c` sequential equilibrium error rule
+for linear demand, covering both branches and showing the market always stays open above
+`V_L` for `2k < V₀`. -/
+theorem foreseeing_equilibrium_rule {a S D0 L k : ℝ}
+    (ha : 0 < a) (hS : 0 < S) (hD0 : 0 < D0) (hL_pos : 0 < L) (hL_lt : L < √S)
+    (hk_lt : 2 * k < V0 a S) :
+    (VCrit a S L ≤ 2 * k →
+      foreseeingError a S L k = 2 * k ∧
+      (VL a S L < 2 * k → foreseeingError a S L k = freeEntryError a S L k)) ∧
+    (2 * k < VCrit a S L →
+      foreseeingError a S L k = VCrit a S L ∧
+      foreseeingVolume a S D0 L k = D0 * (1 - zCrit S L ^ 2) / 2 ∧
+      0 < VCrit a S L / 2 - k) ∧
+    (VL a S L < foreseeingError a S L k ∧
+      foreseeingError a S L k < V0 a S ∧
+      0 < foreseeingVolume a S D0 L k) := by
+  have hb := foreseeing_Vc_bounds_and_formula ha hS hL_pos hL_lt
+  have hVL_lt_err : VL a S L < foreseeingError a S L k :=
+    lt_of_lt_of_le hb.1 (le_max_right _ _)
+  have herr_lt_V0 : foreseeingError a S L k < V0 a S :=
+    max_lt hk_lt hb.2.1
+  have hs_lt_L : sCeil a S (foreseeingError a S L k) < L :=
+    (sCeil_lt_iff_VL_lt ha hL_pos.le herr_lt_V0.le).mpr hVL_lt_err
+  have hvol_pos : 0 < foreseeingVolume a S D0 L k :=
+    (linDemand_is_PayerDemand hD0 hL_pos).pos_of_lt _ hs_lt_L
+  refine ⟨?_, ?_, ⟨hVL_lt_err, herr_lt_V0, hvol_pos⟩⟩
+  · intro hge
+    have hmax_eq : foreseeingError a S L k = 2 * k := max_eq_left hge
+    refine ⟨hmax_eq, ?_⟩
+    intro hgt
+    rw [hmax_eq]
+    simp [freeEntryError, hgt]
+  · intro hlt
+    have hmax_eq : foreseeingError a S L k = VCrit a S L := max_eq_right hlt.le
+    refine ⟨hmax_eq, ?_, by linarith⟩
+    unfold foreseeingVolume
+    rw [hmax_eq]
+    unfold VCrit
+    rw [sCeil_of_param ha hS (zCrit_pos hS hL_pos hL_lt).le]
+    have hshare := (linear_demand_cliff_props ha hS hD0 hL_pos hL_lt).2.2
+    calc linDemand D0 L (√S * zCrit S L)
+        = D0 * (linDemand D0 L (√S * zCrit S L) / D0) := by field_simp [hD0.ne']
+      _ = D0 * ((1 - zCrit S L ^ 2) / 2) := by rw [hshare]
+      _ = D0 * (1 - zCrit S L ^ 2) / 2 := by ring
+
+/-- Theorem 4.2 (`st:thm:seen`): Invariance of sequential foreseeing error and volume
+whenever capacity rent `k` stays below `V_c / 2`. -/
+theorem foreseeing_invariant_below_Vc {a S D0 L k₁ k₂ : ℝ}
+    (hk₁ : 2 * k₁ < VCrit a S L) (hk₂ : 2 * k₂ < VCrit a S L) :
+    foreseeingError a S L k₁ = foreseeingError a S L k₂ ∧
+    foreseeingVolume a S D0 L k₁ = foreseeingVolume a S D0 L k₂ := by
+  have h1 : foreseeingError a S L k₁ = VCrit a S L := max_eq_right hk₁.le
+  have h2 : foreseeingError a S L k₂ = VCrit a S L := max_eq_right hk₂.le
+  exact ⟨by rw [h1, h2], by unfold foreseeingVolume; rw [h1, h2]⟩
 
 /-! ## Section 6: Concrete nonvacuous witness -/
 
@@ -1014,6 +1487,8 @@ end Witness
 #print axioms tax_ceiling_finite_horizon
 #print axioms tax_ceiling_long_run
 #print axioms sCeil_lt_iff_VL_lt
+#print axioms corrector_optimal_order_strict
+#print axioms corrector_optimal_order_unique
 #print axioms competitive_steady_state
 #print axioms steady_state_riccati
 #print axioms free_entry_active_unique
@@ -1021,10 +1496,21 @@ end Witness
 #print axioms free_entry_error_tendsto_from_above
 #print axioms free_entry_error_discontinuous
 #print axioms free_entry_volume_tendsto_zero
+#print axioms payer_surplus_tendsto_zero
+#print axioms free_entry_surplus_tendsto_zero
+#print axioms free_entry_zero_net_profit
+#print axioms free_entry_closed_zero_net_profit
 #print axioms fixed_capacity_cliff
+#print axioms fixed_capacity_least_root_exists
+#print axioms fixed_capacity_least_root_mono
 #print axioms linear_demand_cliff_props
+#print axioms linear_demand_root_count
 #print axioms foreseeing_Vc_bounds_and_formula
 #print axioms foreseeing_preserves_active_market
+#print axioms foreseeing_elasticity_at_peak
+#print axioms foreseeing_elasticity_of_isLocalMax
+#print axioms foreseeing_equilibrium_rule
+#print axioms foreseeing_invariant_below_Vc
 #print axioms witness_V0
 #print axioms witness_VL
 #print axioms witness_zCrit
