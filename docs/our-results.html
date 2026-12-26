@@ -40,21 +40,21 @@
     <section class="status-summary" aria-label="Verification status summary">
       <div class="status-summary-head">
         <strong>Verification status across 23 results</strong>
-        <span class="small-note">Primary bucket per result (1 + 11 + 5 + 5 + 1 = 23; 13 with Lean-checked math)</span>
+        <span class="small-note">Primary bucket per result (1 + 16 + 2 + 3 + 1 = 23; 18 with Lean-checked math)</span>
       </div>
-      <div class="status-bar" role="img" aria-label="1 Lean checked in full, 11 Lean core checked, 5 ledger verified, 5 paper proof, 1 refuted on data">
+      <div class="status-bar" role="img" aria-label="1 Lean checked in full, 16 Lean core checked, 2 ledger verified, 3 paper proof, 1 refuted on data">
         <span class="sb-seg sb-lean" style="width:4.35%" title="Lean checked in full: 1"></span>
-        <span class="sb-seg sb-lean-core" style="width:47.83%" title="Lean core checked: 11"></span>
-        <span class="sb-seg sb-ledger" style="width:21.74%" title="Ledger verified: 5"></span>
-        <span class="sb-seg sb-paper" style="width:21.74%" title="Paper proof: 5"></span>
+        <span class="sb-seg sb-lean-core" style="width:69.57%" title="Lean core checked: 16"></span>
+        <span class="sb-seg sb-ledger" style="width:8.70%" title="Ledger verified: 2"></span>
+        <span class="sb-seg sb-paper" style="width:13.04%" title="Paper proof: 3"></span>
         <span class="sb-seg sb-refuted" style="width:4.35%" title="Refuted on data: 1"></span>
       </div>
       <ul class="status-legend">
-        <li><span class="legend-dot sb-lean"></span><strong>1</strong> Lean checked in full (Result 4; Result 5 also has one arithmetic step in Lean)</li>
-        <li><span class="legend-dot sb-lean-core"></span><strong>11</strong> Lean core checked (Results 1, 2, 3, 6, 7, 9, 11, 12, 14, 15, 16; standard axioms, documented unformalized bridges)</li>
-        <li><span class="legend-dot sb-ledger"></span><strong>5</strong> Ledger verified (Results 5, 10, 13, 19 first half, 23)</li>
-        <li><span class="legend-dot sb-paper"></span><strong>5</strong> Paper proof, no ledger record yet (Results 17, 18, 20, 21, 22)</li>
-        <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; math checked in Lean 4.36 core and ledger V-03239; 1 full + 11 core + 1 Lean-core-checked-but-refuted = 13 with Lean-checked math)</li>
+        <li><span class="legend-dot sb-lean"></span><strong>1</strong> Lean checked in full (Result 4)</li>
+        <li><span class="legend-dot sb-lean-core"></span><strong>16</strong> Lean core checked (Results 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18; standard axioms, documented unformalized bridges)</li>
+        <li><span class="legend-dot sb-ledger"></span><strong>2</strong> Ledger verified (Results 19 first half, 23)</li>
+        <li><span class="legend-dot sb-paper"></span><strong>3</strong> Paper proof, no ledger record yet (Results 20, 21, 22)</li>
+        <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; math checked in Lean 4.36 core and ledger V-03239; 1 full + 16 core + 1 Lean-core-checked-but-refuted = 18 with Lean-checked math)</li>
       </ul>
     </section>
 
@@ -316,7 +316,7 @@
       <article class="result-card" id="card-13">
         <div class="result-card-top">
           <span class="result-num">Result 13</span>
-          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-ledger">Ledger verified</span></span>
         </div>
         <h3><a href="results/result-13-condition-wrong-price-stands-still.html">One condition says when a wrong price can stand still</a></h3>
         <p class="result-takeaway">In a deterministic visible-error model, a single condition tells whether believers can sustain a wrong price without drawing ever more correction.</p>
@@ -352,7 +352,7 @@
       <article class="result-card" id="card-17">
         <div class="result-card-top">
           <span class="result-num">Result 17</span>
-          <span class="result-badges"><span class="rbadge rbadge-paper">Paper proof</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-paper">Paper proof</span></span>
         </div>
         <h3><a href="results/result-17-mistake-returns-no-new-cause.html">A mistake can come back with no new cause</a></h3>
         <p class="result-takeaway">If a few believers hold out longer than what the high price built up, the same mistake can return with no new cause.</p>
@@ -381,7 +381,7 @@
       <article class="result-card" id="card-5">
         <div class="result-card-top">
           <span class="result-num">Result 5</span>
-          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span> <span class="rbadge rbadge-lean-step">Lean step</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-ledger">Ledger verified</span></span>
         </div>
         <h3><a href="results/result-5-returns-alone-cannot-certify.html">Returns alone cannot certify a price</a></h3>
         <p class="result-takeaway">For any record length and error size, a sufficiently slow fading rate keeps every test on one asset&#x27;s returns near its false-alarm rate.</p>
@@ -393,7 +393,7 @@
       <article class="result-card" id="card-10">
         <div class="result-card-top">
           <span class="result-num">Result 10</span>
-          <span class="result-badges"><span class="rbadge rbadge-ledger">Ledger verified</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-ledger">Ledger verified</span></span>
         </div>
         <h3><a href="results/result-10-ceiling-on-knowledge-earnings.html">There is a ceiling on what knowledge can earn</a></h3>
         <p class="result-takeaway">For a binary contract, there is a ceiling on what all informed traders combined can earn, regardless of their strategies.</p>
@@ -405,7 +405,7 @@
       <article class="result-card" id="card-18">
         <div class="result-card-top">
           <span class="result-num">Result 18</span>
-          <span class="result-badges"><span class="rbadge rbadge-paper">Paper proof</span></span>
+          <span class="result-badges"><span class="rbadge rbadge-lean-core">Lean 4 checked (core)</span> <span class="rbadge rbadge-paper">Paper proof</span></span>
         </div>
         <h3><a href="results/result-18-no-bet-pays-growing-error.html">No bet pays while an error grows fast enough</a></h3>
         <p class="result-takeaway">While an error grows fast enough, no short sale held against it pays, even for a trader who knows the true value.</p>
