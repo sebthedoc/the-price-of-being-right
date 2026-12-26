@@ -6,7 +6,7 @@
 
 **What we found.** In exact models of price correction, we prove how wrong a market price must stay and why correction can fail. A price kept in line by paid traders carries a mean-square error equal to twice the cost of correcting it. A price can be almost unbeatable for individual traders (ahead by 1%) and still be wrong by 7%. Cheaper correction can push the market abruptly to the worst possible price, and a visible mispricing can persist simply because it closes too slowly to pay for waiting. All 23 main results, including what is proved in Lean and what failed on market data, are on the [Results page](https://sebthedoc.github.io/the-price-of-being-right/our-results.html).
 
-**Open problems solved.** We have solved 182 published open problems in this field (144 in full and 38 in part), with Lean-checked proofs. [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
+**Open problems solved.** We have solved 183 published open problems in this field (144 in full and 39 in part), with Lean-checked proofs. [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
 
 **Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are listed on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 

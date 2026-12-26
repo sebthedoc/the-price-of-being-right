@@ -3085,5 +3085,22 @@
   "edition": "v53.44",
   "part": false,
   "main": "Main.lean"
+ },
+ {
+  "name": "demeyer-fournier-2017-risk-averse-cmmv-all-equilibria",
+  "title": "Risk-averse market with asymmetric information: CMMV dynamics for all equilibria (Q1)",
+  "question": "In the risk-averse repeated asymmetric-information trading game, do all sequences of Nash equilibria have the same CMMV price asymptotic as reduced equilibria (Q1), and does this hold for more general price-based mechanisms (Q2)?",
+  "source": "De Meyer and Fournier",
+  "place": "arXiv:1701.03341v1 (12 Jan 2017), Section 10 (Conclusion), PDF p. 33",
+  "answer": "Part only (Q1 of Q1-Q2). Yes for Q1: every admissible Nash equilibrium of G_n(mu) induces the exact same joint law of (L, orders, prices) as a reduced equilibrium, with strictly positive order probabilities proved internally, so Theorems 35 and 39 for reduced equilibria imply the same CMMV asymptotic for all equilibrium sequences. Q2 has no formal definition in print and remains open.",
+  "theorems": [
+   "DeMeyerFournierQ1.finiteNEquivalence",
+   "DeMeyerFournierQ1.step5_order_pos_prob",
+   "DeMeyerFournierQ1.q1LimitTheorem",
+   "DeMeyerFournierQ1.nonvacuous_n1"
+  ],
+  "edition": "v53.66",
+  "part": true,
+  "main": "Q1Complete.lean"
  }
 ]
