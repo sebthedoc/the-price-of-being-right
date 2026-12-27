@@ -6,6 +6,8 @@
   --accent: #1d4e89;
   --accent-soft: #eef4fa;
   --border: #dfe4ea;
+  --tab-bg: #e3eefb;
+  --tab-border: #7fa6d3;
   --warn-bg: #fdf7ec;
   --warn-border: #d9a441;
   --ok-bg: #eff7f1;
@@ -25,6 +27,8 @@
     --accent: #6da7e8;
     --accent-soft: #1d2b3b;
     --border: #2b3644;
+    --tab-bg: #21344d;
+    --tab-border: #4c739f;
     --warn-bg: #292214;
     --warn-border: #b88a32;
     --ok-bg: #16291e;
@@ -106,10 +110,6 @@ a:hover {
   font-size: 0.86rem;
 }
 
-.nav-row-quiet {
-  font-size: 0.82rem;
-}
-
 .nav a {
   color: var(--ink);
   font-weight: 500;
@@ -119,11 +119,10 @@ a:hover {
   border-radius: 999px;
 }
 
+/* the second row: the same pill and text, told apart by its tint only */
 .nav-row-quiet a {
-  color: var(--muted);
-  font-weight: 400;
-  padding: 0.1rem 0.6rem;
-  border-style: dashed;
+  background: var(--tab-bg);
+  border-color: var(--tab-border);
 }
 
 .nav a:hover {
@@ -659,10 +658,6 @@ table.adds th:nth-child(4) {
 
   .nav a {
     padding: 0.25rem 0.55rem;
-  }
-
-  .nav-row-quiet a {
-    padding: 0.2rem 0.55rem;
   }
 
   main {
