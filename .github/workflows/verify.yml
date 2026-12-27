@@ -5,8 +5,16 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Once a week everything is compiled from scratch, without any cache of earlier passes.
+    - cron: "17 3 * * 1"
   workflow_dispatch:
     inputs:
+      fresh:
+        description: "Compile all Lean from scratch, ignoring earlier passes"
+        required: false
+        default: true
+        type: boolean
       run_slow_certs:
         description: "Run tractable interval certificates (~6 to 10 min; excludes 800-tile Cert 5.25)"
         required: false
@@ -17,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-${{ github.workflow }}-${{ github.ref }}
+  group: verify-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -278,20 +286,66 @@ jobs:
       - name: Scan the Lean files of the solved open problems
         run: python3 -B verification/check_open_problems.py
 
-  # Full Lean 4 lake build with Mathlib cache.
-  # Honest runtime note: ~5 to 15 min cold on ubuntu-latest (Mathlib olean cache download
-  # plus compiling 136 project modules); ~2 to 5 min when .lake cache hits.
-  lean-build:
-    name: Lean 4 Lake Build
+  # The heavy Lean jobs are needed only when something they depend on has changed. The fingerprint covers every
+  # such input; after a run in which all Lean jobs passed it is remembered, and a later push with the same
+  # fingerprint skips them. A weekly run and a manual run with "fresh" ignore all earlier results.
+  lean-inputs:
+    name: Lean inputs changed?
     runs-on: ubuntu-latest
-    timeout-minutes: 75
-    needs: lean-scan
+    timeout-minutes: 5
+    outputs:
+      hash: ${{ steps.h.outputs.hash }}
+      fresh: ${{ steps.h.outputs.fresh }}
+      needed: ${{ steps.d.outputs.needed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Cache elan and Lean build artifacts
-        uses: actions/cache@v4
+      - name: Fingerprint of everything Lean depends on
+        id: h
+        run: |
+          set -euo pipefail
+          hash=$(git ls-files -s -- '*.lean' '*lean-toolchain' '*lake-manifest.json' '*lakefile.lean' '*lakefile.toml' \
+            proofs/open-problems-solved/problems.json verification/check_open_problems.py .github/workflows/verify.yml \
+            | sha256sum | cut -c1-64)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          echo "fresh=${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fresh) }}" >> "$GITHUB_OUTPUT"
+
+      - name: Look for an earlier green run with the same fingerprint
+        id: green
+        if: steps.h.outputs.fresh != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: _lean_green
+          key: lean-green-${{ steps.h.outputs.hash }}
+          lookup-only: true
+
+      - name: Decide
+        id: d
+        run: |
+          if [ "${{ steps.green.outputs.cache-hit }}" = "true" ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "Lean inputs are unchanged since a run in which all Lean jobs passed: Lean is not compiled again." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "Lean has to be checked (fresh: ${{ steps.h.outputs.fresh }})." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+  # Full Lean 4 lake build with Mathlib cache, and the axiom audits of the cores.
+  lean-build:
+    name: Lean 4 Lake Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: [lean-scan, lean-inputs]
+    if: needs.lean-inputs.outputs.needed == 'true'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore elan and Lean build artifacts
+        id: build-cache
+        if: needs.lean-inputs.outputs.fresh != 'true'
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
@@ -314,6 +368,15 @@ jobs:
           lake exe cache get
           lake build
 
+      - name: Keep elan and the build, also when a later step fails
+        if: always() && steps.build-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            proofs/lean/.lake/build
+          key: lean-${{ runner.os }}-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json', 'proofs/lean/lakefile.lean') }}-${{ hashFiles('proofs/lean/modules/**/*.lean', 'proofs/lean/cited/**/*.lean', 'proofs/lean/v380_cores/*.lean', 'proofs/lean/v390_cores/*.lean', 'proofs/lean/v400_cores/*.lean', 'proofs/lean/v410_cores/*.lean') }}${{ needs.lean-inputs.outputs.fresh == 'true' && format('-fresh-{0}', github.run_id) || '' }}
+
       - name: Check that all 136 modules produced an olean
         working-directory: proofs/lean
         run: |
@@ -325,9 +388,6 @@ jobs:
           done
           echo "Lean modules checked: $total"
           test "$total" -eq 136 && test "$missing" -eq 0
-
-      - name: Lean on each solved open problem, with the axioms behind its theorems
-        run: python3 -B verification/check_open_problems.py --lean
 
       - name: Axiom audit of the three v38.0 cores
         working-directory: proofs/lean
@@ -348,6 +408,101 @@ jobs:
           lake env lean v400_cores/AxiomAudit.lean | tee axioms400.ci.log
           if grep -q -E "sorryAx|ofReduceBool|trustCompiler" axioms400.ci.log; then exit 1; fi
           test "$(grep -c "^'FamaV400\." axioms400.ci.log)" -eq 77
+
+  # Lean on each solved open problem, in parts side by side. A problem that passed before with the same files,
+  # theorems, toolchain, manifest and checker is not compiled again; failures are never remembered.
+  lean-problems:
+    name: Lean on solved problems
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    needs: [lean-scan, lean-inputs]
+    if: needs.lean-inputs.outputs.needed == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore earlier passes
+        if: needs.lean-inputs.outputs.fresh != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: _lean_pass
+          key: lean-pass-${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-pass-${{ matrix.shard }}of4-
+
+      - name: How many problems have to be compiled?
+        id: plan
+        run: |
+          set -o pipefail
+          python3 -B verification/check_open_problems.py --lean --cache _lean_pass --shard ${{ matrix.shard }}/4 --pending | tee plan.txt
+          grep '^pending=' plan.txt >> "$GITHUB_OUTPUT"
+
+      - name: Install elan and Lean toolchain
+        if: steps.plan.outputs.pending != '0'
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch prebuilt Mathlib cache
+        if: steps.plan.outputs.pending != '0'
+        working-directory: proofs/lean
+        run: |
+          elan show
+          lake exe cache get
+
+      - name: Lean on each problem of this part, with the axioms behind its theorems
+        run: |
+          set -o pipefail
+          python3 -B verification/check_open_problems.py --lean --cache _lean_pass --shard ${{ matrix.shard }}/4 | tee lean.txt
+          grep -E '^Lean: [0-9]+ ' lean.txt | sed 's/^/Part ${{ matrix.shard }}\/4. /' >> "$GITHUB_STEP_SUMMARY"
+        env:
+          LEAN_JOBS: "3"
+
+      - name: Keep the passes, also when the job fails or is cancelled
+        if: always() && hashFiles('_lean_pass/*') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: _lean_pass
+          key: lean-pass-${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # One clear verdict on Lean, whether it was compiled in this run or not.
+  lean-status:
+    name: Lean status
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [lean-scan, lean-inputs, lean-build, lean-problems]
+    if: always()
+    steps:
+      - name: Verdict
+        run: |
+          echo "scan=${{ needs.lean-scan.result }} inputs=${{ needs.lean-inputs.result }} build=${{ needs.lean-build.result }} problems=${{ needs.lean-problems.result }}"
+          set -euo pipefail
+          test "${{ needs.lean-scan.result }}" = success
+          test "${{ needs.lean-inputs.result }}" = success
+          if [ "${{ needs.lean-inputs.outputs.needed }}" = true ]; then
+            test "${{ needs.lean-build.result }}" = success
+            test "${{ needs.lean-problems.result }}" = success
+            echo "Lean compiled and checked in this run." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Lean passed earlier with the same inputs; not compiled again." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo green > _lean_green
+
+      - name: Remember that Lean passed with these inputs
+        if: needs.lean-inputs.outputs.needed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: _lean_green
+          key: lean-green-${{ needs.lean-inputs.outputs.hash }}
 
   # Optional slow interval-certificate job (manual dispatch only).
   # Honest runtime note: ~6 to 10 min total:

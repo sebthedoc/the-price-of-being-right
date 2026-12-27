@@ -7,6 +7,12 @@
                                                                 fetched; without it proofs/lean/ is used. LEAN_JOBS sets how many problems are
                                                                 compiled side by side (default: up to 4)
 
+With --lean: --cache DIR remembers every problem that passed, under a fingerprint of its Lean files, the theorems asked, the toolchain,
+the Mathlib manifest, the lakefile and this script; a problem whose fingerprint is there is not compiled again. Only a pass is written
+down, never an error or a forbidden axiom. --fresh compiles everything even so (and writes the passes anew). --shard I/N takes the
+I-th of N parts (1 <= I <= N); a problem stays in the same part as others are added. --pending only prints how many problems of the
+part would have to be compiled.
+
 problems.json names the folders and, for each, the theorems that answer the question. Lean is asked for the axioms of just these
 theorems at the end of a copy of the file, so the answer does not rest on what the file prints. Allowed are propext,
 Classical.choice and Quot.sound. Whether the formal statement says what the authors asked is not checked here: a reader has to
@@ -16,6 +22,7 @@ Most answers are one file, Main.lean. A longer one is a project of several files
 "TSU/Main.lean", and all files of the folder are compiled, each after those that it imports. Two answers may share their files: the
 second then names the folder of the first in "lean_in", and its theorems are asked when the files of that folder are compiled."""
 import concurrent.futures
+import hashlib
 import json
 import os
 import pathlib
@@ -182,6 +189,68 @@ def lean(p, project):
     return bad
 
 
+def fingerprint(p, project):
+    """What the result of compiling a problem depends on."""
+    h = hashlib.sha256()
+
+    def add(label, data):
+        h.update(('%s %d\n' % (label, len(data))).encode('utf-8') + data)
+    # the pins of this repository, also when another Lean project is used to compile; that project's own are added below
+    for where in (ROOT / 'proofs/lean', project):
+        for f in ('lean-toolchain', 'lake-manifest.json', 'lakefile.lean', 'lakefile.toml'):
+            if (where / f).is_file():
+                add(f, (where / f).read_bytes())
+    add('checker', pathlib.Path(__file__).read_bytes())
+    add('problem', json.dumps([p['name'], p.get('main', 'Main.lean'), sorted(p['theorems'])]).encode('utf-8'))
+    d = HOME / p['name']
+    for f in sorted(d.rglob('*.lean')):
+        add(str(f.relative_to(d)), f.read_bytes())
+    return h.hexdigest()
+
+
+def option(name):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+
+
+def run(todo, project):
+    """Compiles the problems that have no remembered pass, and returns the faults."""
+    cache = pathlib.Path(option('--cache')).resolve() if option('--cache') else None
+    shard = option('--shard')
+    if shard:
+        i, n = (int(x) for x in shard.split('/'))
+        if not 1 <= i <= n:
+            sys.exit('--shard I/N needs 1 <= I <= N')
+        todo = [p for p in todo if int(hashlib.sha256(p['name'].encode('utf-8')).hexdigest(), 16) % n == i - 1]
+    mark = {p['name']: cache / fingerprint(p, project) for p in todo} if cache else {}
+    pending = [p for p in todo if '--fresh' in sys.argv or not cache or not mark[p['name']].is_file()]
+    print('Lean: %d problems to compile, %d reused from earlier passes' % (len(pending), len(todo) - len(pending)), flush=True)
+    if '--pending' in sys.argv:
+        print('pending=%d' % len(pending))
+        return []
+    if not pending:
+        return []
+    if not shutil.which('lake'):
+        sys.exit('lake is not installed: see https://github.com/leanprover/elan')
+    if not (project / '.lake/packages/mathlib').exists():
+        sys.exit('Mathlib is not there yet: run "lake exe cache get" in proofs/lean/')
+
+    def one(p):
+        faults = lean(p, project)
+        if cache:
+            if faults:
+                mark[p['name']].unlink(missing_ok=True)
+            else:   # written at once, so that a run that is cut off keeps what it has proved
+                cache.mkdir(parents=True, exist_ok=True)
+                mark[p['name']].write_text(p['name'] + '\n', encoding='utf-8')
+        return faults
+    # one problem at a time takes longer than a CI job may run; each has its own temporary folder, so several can go side by side
+    jobs = int(os.environ.get('LEAN_JOBS') or min(4, os.cpu_count() or 1))
+    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        bad = [f for faults in pool.map(one, pending) for f in faults]
+    print('Lean: %d compiled, %d reused' % (len(pending), len(todo) - len(pending)))
+    return bad
+
+
 def main():
     problems = json.loads((HOME / 'problems.json').read_text(encoding='utf-8'))
     names = [p['name'] for p in problems]
@@ -194,11 +263,7 @@ def main():
     print('Open problems: %d; faults: %d' % (len(problems), len(bad)))
     if '--lean' in sys.argv and not bad:
         i = sys.argv.index('--lean') + 1
-        project = pathlib.Path(sys.argv[i]).resolve() if i < len(sys.argv) else ROOT / 'proofs/lean'
-        if not shutil.which('lake'):
-            sys.exit('lake is not installed: see https://github.com/leanprover/elan')
-        if not (project / '.lake/packages/mathlib').exists():
-            sys.exit('Mathlib is not there yet: run "lake exe cache get" in proofs/lean/')
+        project = pathlib.Path(sys.argv[i]).resolve() if i < len(sys.argv) and not sys.argv[i].startswith('--') else ROOT / 'proofs/lean'
         todo = []
         for p in problems:
             if 'lean_in' in p:
@@ -206,11 +271,7 @@ def main():
                 continue
             guests = [x for q in problems if q.get('lean_in') == p['name'] for x in q['theorems'] if x not in p['theorems']]
             todo.append(dict(p, theorems=p['theorems'] + list(dict.fromkeys(guests))))
-        # one problem at a time takes longer than a CI job may run; each has its own temporary folder, so several can go side by side
-        jobs = int(os.environ.get('LEAN_JOBS') or min(4, os.cpu_count() or 1))
-        with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-            for faults in pool.map(lambda p: lean(p, project), todo):
-                bad += faults
+        bad += run(todo, project)
         print('Lean: %s' % ('faults found' if bad else 'all right'))
     for b in bad:
         print('  ' + b)
