@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5879 items, 11203 records.
+5880 items, 11204 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 192 |
+| changed | 193 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -132,6 +132,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `predictions-page/files-46-and-47-and-outcomes` | The page of predictions: the last two files, and what became of twenty-two forecasts | source-check | 2026-12-25 23:02 | claude-opus-5-6 | pass | 2 |
 | `radner-two-equilibria` | Two Radner equilibria: diff check of the publishable proof | proof-read | 2026-12-27 23:37 | claude-sonnet-5-6 | pass | 1 |
 | `ring-multicast-conj43` | Ring multicast games have POPoA arbitrarily close to 2 | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `rostek-yoon-exchange-design` | No symmetric linear equilibrium with three assets and uncontingent schedules (Rostek-Yoon Theorem 2) | lean | 2026-12-28 01:07 | unrecorded | pass | 1 |
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `skowron-seqpav-degree` | Sequential PAV has proportionality degree >= l/(4 ln 2) - 1 for all committee sizes | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |

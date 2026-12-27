@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>64</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>65</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (115)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (116)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (64)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (65)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">115 shown</span>
+  <span class="oq-count" id="oq-count">116 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -1023,6 +1023,17 @@
   <p><strong>Status:</strong> Paper proof with an interval-arithmetic certificate, checked by an independent AI reviewer; not machine-checked, not refereed. We claim no priority. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/dkt-conjecture-i/README.md">Proof and files</a>.</p>
   <p><strong>Still open:</strong> The sharp bound at general parameters, and whether Conjecture I fails for every v &gt; 0.</p>
 </article>
+<article class="oq-card" data-tier="2" data-search="t2-63 rostek yoon exchange design efficiency theorem 2 symmetric linear equilibrium uncontingent schedules counterexample lean">
+  <div class="oq-head">
+    <span class="oq-id">T2-63</span>
+    <span class="oq-badge oq-part">Counterexample: Lean-checked core</span>
+  </div>
+  <h3>Rostek and Yoon, Theorem 2: no symmetric linear equilibrium with three assets and uncontingent schedules</h3>
+  <p class="oq-src"><strong>Source:</strong> M. Rostek and J. H. Yoon, "Exchange Design and Efficiency", Econometrica 89(6), 2021, Theorem 2.</p>
+  <p><strong>Already done:</strong> Rostek and Yoon, "Exchange Design and Efficiency" (Econometrica 89(6), 2021), Theorem 2, states that a symmetric linear Bayesian Nash equilibrium exists. With uncontingent schedules this does not hold as stated for three assets. Take one asset per exchange, payoff covariance [[3,2,1],[2,2,2],[1,2,4]], equal risk aversion, and endowments with private variance σpv &gt; 0 and common variance σcv ≥ 0, independent across assets. For any number of traders from 3 to 8 there is no symmetric linear equilibrium in which demand is strictly downward-sloping in every exchange. The existence argument in the supplement has two gaps: the inequality after (S24) does not follow, because the product there is not a congruence; and the signs of the map at two corner points do not license Brouwer's theorem. The paper's main conclusions are unchanged by this example. Computer-checked (Lean 4, standard axioms): that the first-order conditions of such an equilibrium have no solution. The step from "equilibrium" to those conditions is the paper's own (Proposition 2) and was re-derived by hand, not formalised. "Strictly downward-sloping" is essential. If an exchange may be closed (zero demand by all), such profiles are equilibria; then existence is trivial and two-asset uniqueness fails wherever trade is also an equilibrium. Note 16 of the paper is ambiguous on this. "Main conclusions unchanged" means: the example contradicts none of them, and Theorem 1's equilibrium conditions agree with an independent derivation. It does not mean every later result was re-proved. Proposition 3, for general K ≥ 3, takes existence in some multi-exchange design as given; it is not refuted here and was not re-audited.</p>
+  <p><strong>Status:</strong> Counterexample; the nonexistence of a solution to the first-order conditions is Lean-checked, the step from equilibrium to those conditions is not formalised. Checked by an independent AI reviewer; not refereed. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/exchange-design/README.md">Lean file and review</a>.</p>
+  <p><strong>Still open:</strong> Asymmetric, nonlinear and closed-exchange equilibria are not covered. Proposition 3 of the paper, for general K of at least 3, takes existence as given and was not re-audited.</p>
+</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1497,7 +1508,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.111, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.112, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 
