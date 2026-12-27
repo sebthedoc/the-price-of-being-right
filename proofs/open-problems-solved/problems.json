@@ -3649,5 +3649,49 @@
     "edition": "v53.78",
     "part": false,
     "main": "Main.lean"
+  },
+  {
+    "name": "dhr-horizon-prophet",
+    "title": "Prophet inequality with a random horizon: no constant factor on decreasing hazard rate horizons",
+    "question": "Is there no constant-factor approximation by single-threshold rules when the random horizon has a decreasing hazard rate?",
+    "source": "Giambartolomei, Mallmann-Trenn and Saona",
+    "place": "arXiv:2407.11752v4, Sections 1.3 and 4.2",
+    "answer": "Yes, the printed conjecture holds: for every c > 0 there are a horizon with decreasing hazard rate and finite mean, and a value law, such that every single-threshold rule earns less than c times what the prophet earns. Our extension, which the paper does not claim: the same holds for every stopping rule, adaptive or randomised.",
+    "theorems": [
+      "DHRProphet.no_constant_single_threshold_on_DHR",
+      "DHRAll.no_constant_stopping_rule_on_DHR"
+    ],
+    "edition": "v53.83",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "hmw-tournament-conjecture-4-2",
+    "title": "Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players",
+    "question": "Is the set of win probability vectors of symmetric, honest n-player tournaments given by the convex hull A*_n, for every n?",
+    "source": "Hegarty, Martinsson and Wedin",
+    "place": "arXiv:1803.00823v1, Section 4, Conjecture 4.2",
+    "answer": "No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player.",
+    "theorems": [
+      "HonestTournament.conjecture_4_2_false",
+      "HonestTournament.best_player_below_quarter"
+    ],
+    "edition": "v53.83",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "milevsky-salisbury-tontine-uniqueness",
+    "title": "Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed",
+    "question": "Is there, up to a constant multiple, at most one vector of share prices that makes a natural tontine with several cohorts equitable?",
+    "source": "Milevsky and Salisbury",
+    "place": "arXiv:1610.09384v1, Conjecture 7",
+    "answer": "Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read.",
+    "theorems": [
+      "Tontine.conjecture7_uniqueness_false"
+    ],
+    "edition": "v53.83",
+    "part": true,
+    "main": "Main.lean"
   }
 ]

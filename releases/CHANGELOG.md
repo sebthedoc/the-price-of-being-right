@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.83, 27 December 2026, 09:28 UTC
+
+Edition v53.83 publishes three results that passed the checks. Problem 216: the conjecture of Giambartolomei, Mallmann-Trenn and Saona that single-threshold rules give no constant factor on decreasing hazard rate horizons holds; our extension to every stopping rule, which the paper does not claim, holds too. Problem 217: Conjecture 4.2 of Hegarty, Martinsson and Wedin on honest tournaments is false at four players. Problem 218 (part): the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed, for an artificial mortality law; Gompertz mortality stays open. Totals: 205 solved, 151 in full and 54 in part.
+
 ## v53.82, 27 December 2026, 09:08 UTC
 
 Edition v53.82 publishes four results that passed the checks. Problem 208: Conjecture 3.2 of Halpern, Kehne and Tucker-Foltz is false, and buyer welfare is at most 29/168 over all finite interval partitions (our own bound); earlier editions described that conjecture wrongly. Problem 214 (the monograph's OP-2.5, P6) is now whole. Problem 211: for three agents on a finite state space the equilibrium is unique, a partial result. Totals: 202 solved, 149 in full and 53 in part; 9 disagreements. The same edition brings in an approved revision of the public text: what was known before is stated, the solved problems are presented as an archive that tests the method, several claims are narrowed, and the Introduction has a new starting paragraph.

@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 202 published open problems in this field (149 in full and 53 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 202 published open problems in this field (151 in full and 54 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -200,6 +200,9 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [213. Exact peeling optimum for uncommitted buyers with no positive transfers](#problem-213-babaioff-uncommitted-npt) | Babaioff, Kleinberg and Paes Leme, 2012 | Part only. Exact height-6 peeling witness (`47/100 > 7/15`), exact closed-form transcendental limit `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`, and complete convex dual certificate `L_full` / `L_peel` (`Main.lean`, 32/32 std axioms). General Open Problem 5.1 and decidability remain open. | part | [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) |
 | [214. Monograph OP-2.5 (P6, M = 3): strict positivity in the full case](#problem-214-op25-p6-copositivity) | Monograph OP-2.5, 2026 | Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 < l3 < l2 < l1 < 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of the OP-2.5 row (general rho, k = M LMI certificate). The sharper lower bound (1/4)(1/2 - l1) Pi_I is proved in Lean only for a12 a13 a23 <= 0. | whole | [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) |
 | [215. Counterexample to learning convergence in Quint and Weretka (2022)](#problem-215-quint-weretka-2022-learning-cycle) | Quint and Weretka, 2022 | Counterexample to one of three ideas that Quint and Weretka conjectured in their 2022 working paper (GRAPE WP 64); the published version has not been checked. | whole | [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) |
+| [216. Prophet inequality with a random horizon: no constant factor on decreasing hazard rate horizons](#problem-216-dhr-horizon-prophet) | Giambartolomei, Mallmann-Trenn and Saona, 2024 (arXiv), ICALP 2025 | Yes, the printed conjecture holds: for every c > 0 there are a horizon with decreasing hazard rate and finite mean, and a value law, such that every single-threshold rule earns less than c times what the prophet earns. Our extension, which the paper does not claim: the same holds for every stopping rule, adaptive or randomised. | whole | [Main.lean](proofs/open-problems-solved/dhr-horizon-prophet/Main.lean) |
+| [217. Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players](#problem-217-hmw-tournament-conjecture-4-2) | Hegarty, Martinsson and Wedin, 2018 | No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player. | whole | [Main.lean](proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean) |
+| [218. Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed](#problem-218-milevsky-salisbury-tontine-uniqueness) | Milevsky and Salisbury, 2016 (arXiv) | Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read. | part | [Main.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -7010,3 +7013,60 @@ Answers in the negative, for four or more agents, the uniqueness question left o
 *Lean.* [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) (commit `95c8dc48b`, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors/warnings/`sorry`, standard axioms only).
 
 *Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PASS`) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
+
+### Problem 216: Prophet inequality with a random horizon: no constant factor on decreasing hazard rate horizons (Whole)
+
+**Source:** Giambartolomei, Mallmann-Trenn and Saona, arXiv:2407.11752v4, Sections 1.3 and 4.2.
+
+**Whole or part:** whole.
+
+*The question.* Is there no constant-factor approximation by single-threshold rules when the random horizon has a decreasing hazard rate?
+
+*The answer.* Yes, the printed conjecture holds: for every c > 0 there are a horizon with decreasing hazard rate and finite mean, and a value law, such that every single-threshold rule earns less than c times what the prophet earns. Our extension, which the paper does not claim: the same holds for every stopping rule, adaptive or randomised.
+
+*Credit.* The idea of separating scales is from Alijani, Banerjee, Gollapudi, Munagala and Wang (arXiv:2001.06779, App. A.1), who showed unboundedness against all policies for general horizons. Their horizon does not have a decreasing hazard rate, so it does not give this case.
+
+*Limits.* We read arXiv version 4. The ICALP 2025 proceedings text was not read for the check. The value laws in the proofs are discrete. That every randomised stopping time can be written as acceptance probabilities is argued, not formalised.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/dhr-horizon-prophet/Main.lean), [AllRules.lean](proofs/open-problems-solved/dhr-horizon-prophet/AllRules.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 217: Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players (Whole)
+
+**Source:** Hegarty, Martinsson and Wedin, arXiv:1803.00823v1, Section 4, Conjecture 4.2.
+
+**Whole or part:** whole.
+
+*The question.* Is the set of win probability vectors of symmetric, honest n-player tournaments given by the convex hull A*_n, for every n?
+
+*The answer.* No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player.
+
+*Limits.* Only n = 4 is treated, and the set A`4` is not determined. The tournament is given by a table found by computer, without a structural explanation. The source is a preprint; no journal version was found.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 218: Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed (Part)
+
+**Source:** Milevsky and Salisbury, arXiv:1610.09384v1, Conjecture 7.
+
+**Whole or part:** part.
+
+*The question.* Is there, up to a constant multiple, at most one vector of share prices that makes a natural tontine with several cohorts equitable?
+
+*The answer.* Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read.
+
+*Limits.* The survival law is engineered (a near-step mixture of four logistic laws); its hazard rate is strongly non-monotone, unlike human mortality and unlike the Gompertz examples of the paper. Uniqueness under Gompertz or an increasing hazard rate stays open. The existence part of the conjecture is not addressed. The published version (ASTIN Bulletin 46(3), 2016) was not read; its numbering or wording may differ.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
