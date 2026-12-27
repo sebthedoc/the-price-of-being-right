@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.105, 27 December 2026, 21:22 UTC
+
+Edition v53.105: A paper proof that more volatility never raises the value of selling before a deadline when the drift is unknown, for every prior, a conjecture stated by Ekstrom and Vaicenavicius (arXiv 1509.00686v1). It is not machine-checked and has no human referee; the journal version and the authors' thesis were not read, so it may be known. No priority is claimed. It is listed with the open questions and is not counted among the Lean-checked solved problems.
+
 ## v53.104, 27 December 2026, 21:11 UTC
 
 Edition v53.104: Problem 233, more: Lean now checks that for finite distributions in which every seller value above the lowest one trades beneficially with only one buyer value, the limit 1+1/e holds and cannot be improved, and that finite L-shaped distributions cannot give more. The problem stays part solved; the general gap between 1+1/e and e/(e-1) is open. No human referee; no priority is claimed.

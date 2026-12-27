@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5869 items, 11193 records.
+5870 items, 11194 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 182 |
+| changed | 183 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -204,6 +204,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: the new counts | numbers | 2026-12-25 23:57 | claude-opus-5-6 | pass | 2 |
 | `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 | `v53.6/editor/release-note` | Description of v53.6, corrected after the release | numbers | 2026-12-26 00:11 | claude-opus-5-6 | pass | 2 |
+| `volatility-selling` | Value of selling under unknown drift is non-increasing in volatility | proof-read | 2026-12-27 23:22 | claude-sonnet-5-6 | pass | 1 |
 
 ## failed
 
