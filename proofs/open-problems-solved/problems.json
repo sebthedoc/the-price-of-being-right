@@ -3940,7 +3940,10 @@
    "place": "arXiv:2308.09964v2, Theorem 5.13 and the introduction",
    "answer": "Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every ε>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-ε. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed.",
    "theorems": [
-    "BicGap.main"
+    "BicGap.main",
+    "BicShared.shared_min_upper",
+    "BicShared.shared_min_sharp",
+    "BicShared.lshape_upper"
    ],
    "edition": "v53.101",
    "part": true,

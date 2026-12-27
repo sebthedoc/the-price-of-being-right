@@ -1,6 +1,6 @@
 # A shared minimum seller and arbitrarily many uncertain buyers
 
-Status: paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. No priority is claimed. The Lean file of Problem 233 does not cover this.
+Status: Lean checks both the bound of 1+1/e for finite distributions in this class (`BicShared.shared_min_upper`) and that it cannot be improved (`BicShared.shared_min_sharp`); standard axioms only. Written by AI, checked by a second AI agent; no human referee. No priority is claimed. The Lean files are [BicShared.lean](BicShared.lean) with [BicGap.lean](BicGap.lean); the text below is the argument in words, and the Lean proof need not follow it step by step.
 
 ## Proven
 

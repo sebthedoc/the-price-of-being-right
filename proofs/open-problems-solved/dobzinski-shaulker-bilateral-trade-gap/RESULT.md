@@ -1,6 +1,6 @@
 # BIC welfare gap with correlated values: lower bound 1+ln2/2 → 1+1/e
 
-Status (27 December 2026): gap not closed. Lower bound improved from 1.3466 to 1.3679; upper bound stays e/(e−1) ≈ 1.5820. Theorem A is machine-checked in Lean 4 ([BicGap.lean](BicGap.lean)) and was checked by a second AI agent. Theorem B is a written proof, not machine-checked. Not peer reviewed; no priority claimed.
+Status (27 December 2026): gap not closed. Lower bound improved from 1.3466 to 1.3679; upper bound stays e/(e−1) ≈ 1.5820. Theorem A is machine-checked in Lean 4 ([BicGap.lean](BicGap.lean)) and was checked by a second AI agent. Theorem B is a written proof; its statement is also checked in Lean, with other mechanisms ([BicShared.lean](BicShared.lean), lshape_upper). Not peer reviewed; no priority claimed.
 
 ## The question (read from arXiv 2308.09964v2, not from the note)
 - Upper bound: buyer-offering guarantees e/(e−1) for every joint distribution.
@@ -49,7 +49,7 @@ Exact rational instances (`verify.py`, λ=1/1000, c=0.97):
 | 50 | 100 | 1.355781 |
 | 100 | 200 | 1.361734 |
 
-## Theorem B: L-shaped distributions with finite support cannot give more than 1+1/e (not machine-checked)
+## Theorem B: L-shaped distributions with finite support cannot give more than 1+1/e (statement checked in Lean with other mechanisms; this written proof is not)
 L-shape: every efficient-trade point has s=0 or b=H (s<H). Then the better of buyer-offering and a fixed
 price just below H has ratio ≤ 1+1/e, for finite support. So Theorem A is optimal for the paper's family.
 
