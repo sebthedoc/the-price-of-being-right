@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5860 items, 11177 records.
+5860 items, 11178 records.
 
 | State | Items |
 |---|---:|
-| verified | 2813 |
+| verified | 2812 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 170 |
+| changed | 171 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -29,6 +29,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ak-n3-uniqueness` | Anthropelos-Kardaras: Nash risk-sharing equilibrium is unique for three agents on a finite state space | lean | 2026-12-27 13:30 | claude-sonnet-5-6 | pass | 1 |
 | `ak-n3-uniqueness-general` | Anthropelos-Kardaras: three agents, unique Nash risk-sharing equilibrium on general probability spaces | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-v130-text-lean` | AK v1.3.0 text and Lean (equal-tolerance multiplicity) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
@@ -3160,7 +3161,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ba:num:branch` | Repaired part of ba:num:branch | proof-read | 2026-12-25 13:07 | claude-opus-5-6 | pass | 3 |
 | `ba:res:main` | Result ba:res:main: duopoly exponent and constant | proof-read | 2026-12-23 20:54 | not recorded | pass | 1 |
 | `ba:thm:bound` | information bound | proof-read | 2026-12-24 13:48 | Claude, version not recorded | pass | 2 |
-| `bartl-tangpi-plugin-rate` | Bartl and Tangpi: the rate after Proposition 2.5 cannot be N^(-1/(2q)) | lean | 2026-12-27 00:00 | unknown | pass | 1 |
 | `bd:cor:A` | Changed words: bd:cor:A | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 2 |
 | `bd:cor:frozenlaw` | Repaired part of bd:cor:frozenlaw | proof-read | 2026-12-25 12:17 | claude-opus-5-6 | pass | 2 |
 | `bd:lem:sell` | Changed words: bd:lem:sell | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 2 |

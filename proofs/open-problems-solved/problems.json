@@ -3828,10 +3828,11 @@
     "question": "Does Proposition 2.5 hold with the rate N^(-1/(2q)) instead of N^(-1/q)?",
     "source": "Bartl and Tangpi",
     "place": "arXiv:2003.10479v2, after Proposition 2.5 (Mathematics of Operations Research 48(4), 2023)",
-    "answer": "No. For every q-regular law-invariant convex risk measure and bounded F the plug-in error is at most a constant times N^(-min(1/q, 1/2)). The authors pose this as an open question. It is a modest result with a short, elementary proof.",
+    "answer": "No. With no hedging, G = {0}, and bounded F, the plug-in error of a q-regular law-invariant convex risk measure is at most a constant times N^(-min(1/q, 1/2)), and for every q > 1 some q-regular risk measure attains this exponent. The authors pose this as an open question. It is a modest result with a short, elementary proof.",
     "theorems": [
       "RiskRate.plugin_rate",
-      "RiskRate.not_half_rate"
+      "RiskRate.not_half_rate",
+      "RiskRate.rate_sharp"
     ],
     "edition": "v53.84",
     "part": false,

@@ -1154,7 +1154,7 @@ lemma integrable_bdd {X : ℝ → ℝ} (h : Bdd X) : Integrable X U := by
   exact Integrable.of_bound hm.aestronglyMeasurable B (ae_of_all _ hB)
 
 omit hρ [NeZero n] in
-example (q : ℝ) (hq : 1 < q) : IsRiskMeasure (fun X => ∫ u, X u ∂U) ∧ Regular (fun X => ∫ u, X u ∂U) q := by
+lemma expectation_regular (q : ℝ) (hq : 1 < q) : IsRiskMeasure (fun X => ∫ u, X u ∂U) ∧ Regular (fun X => ∫ u, X u ∂U) q := by
   refine ⟨⟨fun X Y hX hY h => integral_mono (integrable_bdd hX) (integrable_bdd hY) h,
     fun X c hX => ?_, fun X Y t hX hY _ _ => ?_, fun X Y hX hY h => ?_⟩, ?_⟩
   · rw [integral_add (integrable_bdd hX) (integrable_const c)]; simp
@@ -1181,9 +1181,530 @@ example (q : ℝ) (hq : 1 < q) : IsRiskMeasure (fun X => ∫ u, X u ∂U) ∧ Re
         rw [abs_of_nonneg (le_min (rpow_nonneg (abs_nonneg _) _) (Nat.cast_nonneg _))]
         exact min_le_right _ _⟩
 
+/-! ### The matching lower bound: the exponent `min (1/q) (1/2)` is attained -/
+
+section Lower
+
+omit hρ n [NeZero n]
+
+/-- average value at risk of the upper tail of mass `t` (Rockafellar--Uryasev formula) -/
+noncomputable def avar (t : ℝ) (X : ℝ → ℝ) : ℝ := ⨅ m : ℝ, m + t⁻¹ * ∫ u, max (X u - m) 0 ∂U
+
+/-- the risk measure of Proposition 2.5 of Bartl--Tangpi, written with `t = 1/x` -/
+noncomputable def rhoBT (q : ℝ) (X : ℝ → ℝ) : ℝ :=
+  ⨆ t : Set.Ioc (0:ℝ) 1, (1 - (t:ℝ) ^ (1/q)) * (∫ u, X u ∂U) + (t:ℝ) ^ (1/q) * avar t X
+
+lemma bdd_pos {X : ℝ → ℝ} (h : Bdd X) (m : ℝ) : Integrable (fun u => max (X u - m) 0) U := by
+  obtain ⟨hm, B, hB⟩ := h
+  refine integrable_bdd ⟨(hm.sub_const m).max measurable_const, B + |m|, fun u => ?_⟩
+  rw [abs_of_nonneg (le_max_right _ _)]
+  have h1 := abs_le.1 (hB u)
+  exact max_le (by linarith [neg_le_abs m]) (by linarith [abs_nonneg m, abs_nonneg (X u), hB u])
+
+lemma mean_le_term {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) {X : ℝ → ℝ} (hX : Bdd X) (m : ℝ) :
+    ∫ u, X u ∂U ≤ m + t⁻¹ * ∫ u, max (X u - m) 0 ∂U := by
+  have h1 : ∫ u, (X u - m) ∂U ≤ ∫ u, max (X u - m) 0 ∂U :=
+    integral_mono ((integrable_bdd hX).sub (integrable_const m)) (bdd_pos hX m) fun u => le_max_left _ _
+  rw [integral_sub (integrable_bdd hX) (integrable_const m)] at h1
+  have h0 : 0 ≤ ∫ u, max (X u - m) 0 ∂U := integral_nonneg fun u => le_max_right _ _
+  have h2 : ∫ u, max (X u - m) 0 ∂U ≤ t⁻¹ * ∫ u, max (X u - m) 0 ∂U :=
+    le_mul_of_one_le_left h0 ((one_le_inv₀ ht0).2 ht1)
+  simp at h1; linarith
+
+lemma avar_bddBelow {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) {X : ℝ → ℝ} (hX : Bdd X) :
+    BddBelow (Set.range fun m : ℝ => m + t⁻¹ * ∫ u, max (X u - m) 0 ∂U) :=
+  ⟨∫ u, X u ∂U, by rintro _ ⟨m, rfl⟩; exact mean_le_term ht0 ht1 hX m⟩
+
+lemma avar_le {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) {X : ℝ → ℝ} (hX : Bdd X) (m : ℝ) :
+    avar t X ≤ m + t⁻¹ * ∫ u, max (X u - m) 0 ∂U := ciInf_le (avar_bddBelow ht0 ht1 hX) m
+
+/-- the terms of `rhoBT` are bounded above by any bound of the variable -/
+lemma term_le {q t B : ℝ} (hq : 0 < q) (ht0 : 0 < t) (ht1 : t ≤ 1) {X : ℝ → ℝ} (hX : Bdd X)
+    (hB : ∀ u, X u ≤ B) : (1 - t ^ (1/q)) * (∫ u, X u ∂U) + t ^ (1/q) * avar t X ≤ B := by
+  have a0 : 0 ≤ t ^ (1/q) := rpow_nonneg ht0.le _
+  have a1 : t ^ (1/q) ≤ 1 := rpow_le_one ht0.le ht1 (by positivity)
+  have h1 : ∫ u, X u ∂U ≤ B := by
+    have := integral_mono (integrable_bdd hX) (integrable_const B) hB
+    simpa using this
+  have h2 : avar t X ≤ B := by
+    refine (avar_le ht0 ht1 hX B).trans ?_
+    have : (fun u => max (X u - B) 0) = fun _ => (0:ℝ) := by
+      funext u; exact max_eq_right (by linarith [hB u])
+    simp [this]
+  nlinarith
+
+lemma rhoBT_bddAbove {q : ℝ} (hq : 0 < q) {X : ℝ → ℝ} (hX : Bdd X) :
+    BddAbove (Set.range fun t : Set.Ioc (0:ℝ) 1 =>
+      (1 - (t:ℝ) ^ (1/q)) * (∫ u, X u ∂U) + (t:ℝ) ^ (1/q) * avar t X) := by
+  obtain ⟨_, B, hB⟩ := id hX
+  exact ⟨B, by rintro _ ⟨t, rfl⟩; exact term_le hq t.2.1 t.2.2 hX fun u => (abs_le.1 (hB u)).2⟩
+
+instance : Nonempty (Set.Ioc (0:ℝ) 1) := ⟨⟨1, by simp⟩⟩
+
+lemma le_rhoBT {q t : ℝ} (hq : 0 < q) (ht0 : 0 < t) (ht1 : t ≤ 1) {X : ℝ → ℝ} (hX : Bdd X) :
+    (1 - t ^ (1/q)) * (∫ u, X u ∂U) + t ^ (1/q) * avar t X ≤ rhoBT q X :=
+  le_ciSup (rhoBT_bddAbove hq hX) (⟨t, ht0, ht1⟩ : Set.Ioc (0:ℝ) 1)
+
+lemma bdd_add {X : ℝ → ℝ} (hX : Bdd X) (c : ℝ) : Bdd (fun u => X u + c) := by
+  obtain ⟨hm, B, hB⟩ := hX
+  exact ⟨hm.add_const c, B + |c|, fun u => (abs_add_le _ _).trans (add_le_add (hB u) le_rfl)⟩
+
+lemma bdd_comb {X Y : ℝ → ℝ} (hX : Bdd X) (hY : Bdd Y) (a b : ℝ) : Bdd (fun u => a * X u + b * Y u) := by
+  obtain ⟨hm, B, hB⟩ := hX
+  obtain ⟨hm', B', hB'⟩ := hY
+  refine ⟨(hm.const_mul a).add (hm'.const_mul b), |a| * B + |b| * B', fun u => ?_⟩
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  exact add_le_add (mul_le_mul_of_nonneg_left (hB u) (abs_nonneg _))
+    (mul_le_mul_of_nonneg_left (hB' u) (abs_nonneg _))
+
+theorem rhoBT_isRiskMeasure (q : ℝ) (hq : 0 < q) : IsRiskMeasure (rhoBT q) := by
+  refine ⟨fun X Y hX hY h => ?_, fun X c hX => ?_, fun X Y s hX hY hs0 hs1 => ?_, fun X Y hX hY h => ?_⟩
+  · refine ciSup_le fun t => le_trans ?_ (le_rhoBT hq t.2.1 t.2.2 hY)
+    have a0 : 0 ≤ (t:ℝ) ^ (1/q) := rpow_nonneg t.2.1.le _
+    have a1 : (t:ℝ) ^ (1/q) ≤ 1 := rpow_le_one t.2.1.le t.2.2 (by positivity)
+    have h1 := integral_mono (integrable_bdd hX) (integrable_bdd hY) h
+    have h2 : avar t X ≤ avar t Y := by
+      refine le_ciInf fun m => (avar_le t.2.1 t.2.2 hX m).trans ?_
+      refine add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ (inv_nonneg.2 t.2.1.le))
+      exact integral_mono (bdd_pos hX m) (bdd_pos hY m) fun u =>
+        max_le_max (sub_le_sub_right (h u) m) le_rfl
+    exact add_le_add (mul_le_mul_of_nonneg_left h1 (by linarith)) (mul_le_mul_of_nonneg_left h2 a0)
+  · have hI : ∫ u, (X u + c) ∂U = (∫ u, X u ∂U) + c := by
+      rw [integral_add (integrable_bdd hX) (integrable_const c)]; simp
+    have hA : ∀ t : Set.Ioc (0:ℝ) 1, avar t (fun u => X u + c) = avar t X + c := by
+      intro t
+      unfold avar
+      rw [← (Equiv.addRight c).iInf_comp, ciInf_add (avar_bddBelow t.2.1 t.2.2 hX)]
+      refine iInf_congr fun m => ?_
+      simp only [Equiv.coe_addRight, add_sub_add_right_eq_sub]
+      ring
+    unfold rhoBT
+    rw [ciSup_add (rhoBT_bddAbove hq hX)]
+    refine iSup_congr fun t => ?_
+    rw [hI, hA]; ring
+  · have hs1' : 0 ≤ 1 - s := by linarith
+    refine ciSup_le fun t => ?_
+    have hZ := bdd_comb hX hY s (1 - s)
+    have a0 : 0 ≤ (t:ℝ) ^ (1/q) := rpow_nonneg t.2.1.le _
+    have hI : ∫ u, (s * X u + (1 - s) * Y u) ∂U = s * (∫ u, X u ∂U) + (1 - s) * ∫ u, Y u ∂U := by
+      rw [integral_add ((integrable_bdd hX).const_mul s) ((integrable_bdd hY).const_mul (1-s)),
+        integral_const_mul, integral_const_mul]
+    have key : ∀ m k : ℝ, avar t (fun u => s * X u + (1 - s) * Y u) ≤
+        s * (m + (t:ℝ)⁻¹ * ∫ u, max (X u - m) 0 ∂U) +
+          (1 - s) * (k + (t:ℝ)⁻¹ * ∫ u, max (Y u - k) 0 ∂U) := by
+      intro m k
+      refine (avar_le t.2.1 t.2.2 hZ (s * m + (1 - s) * k)).trans ?_
+      have h1 : ∫ u, max (s * X u + (1 - s) * Y u - (s * m + (1 - s) * k)) 0 ∂U ≤
+          s * (∫ u, max (X u - m) 0 ∂U) + (1 - s) * ∫ u, max (Y u - k) 0 ∂U := by
+        rw [← integral_const_mul, ← integral_const_mul,
+          ← integral_add ((bdd_pos hX m).const_mul s) ((bdd_pos hY k).const_mul (1-s))]
+        refine integral_mono (bdd_pos hZ _)
+          (((bdd_pos hX m).const_mul s).add ((bdd_pos hY k).const_mul (1-s))) fun u => ?_
+        refine max_le ?_ (add_nonneg (mul_nonneg hs0 (le_max_right _ _))
+          (mul_nonneg hs1' (le_max_right _ _)))
+        have e1 := mul_le_mul_of_nonneg_left (le_max_left (X u - m) 0) hs0
+        have e2 := mul_le_mul_of_nonneg_left (le_max_left (Y u - k) 0) hs1'
+        linarith
+      have h2 := mul_le_mul_of_nonneg_left h1 (inv_nonneg.2 t.2.1.le)
+      linarith
+    have hav : avar t (fun u => s * X u + (1 - s) * Y u) ≤ s * avar t X + (1 - s) * avar t Y := by
+      unfold avar at key ⊢
+      rw [Real.mul_iInf_of_nonneg hs0, Real.mul_iInf_of_nonneg hs1']
+      exact le_ciInf_add_ciInf key
+    have e1 := mul_le_mul_of_nonneg_left (le_rhoBT hq t.2.1 t.2.2 hX) hs0
+    have e2 := mul_le_mul_of_nonneg_left (le_rhoBT hq t.2.1 t.2.2 hY) hs1'
+    have e3 := mul_le_mul_of_nonneg_left hav a0
+    rw [hI]
+    linarith
+  · have im : ∀ (g : ℝ → ℝ), Measurable g → ∫ u, g (X u) ∂U = ∫ u, g (Y u) ∂U := by
+      intro g hg
+      rw [← integral_map (μ := U) hX.1.aemeasurable hg.aestronglyMeasurable,
+        ← integral_map (μ := U) hY.1.aemeasurable hg.aestronglyMeasurable, h]
+    have hI : ∫ u, X u ∂U = ∫ u, Y u ∂U := im id measurable_id
+    have hA : ∀ t : ℝ, avar t X = avar t Y := fun t => by
+      unfold avar
+      refine iInf_congr fun m => ?_
+      rw [im (fun s => max (s - m) 0) ((measurable_id.sub_const m).max measurable_const)]
+    unfold rhoBT
+    simp only [hI, hA]
+
+lemma pareto_integrableOn (q : ℝ) (hq : 1 < q) : Integrable (pareto q) U ∧
+    ∀ t : ℝ, 0 < t → t ≤ 1 → ∫ u, (Set.Ici (1 - t)).indicator (pareto q) u ∂U = t ^ (1 - 1/q) / (1 - 1/q) := by
+  have hr : 1/q < 1 := by rw [div_lt_one (by linarith)]; exact hq
+  have pint : Integrable (pareto q) U := by
+    have h1 : IntervalIntegrable (fun t : ℝ => t ^ (-(1/q))) volume 0 1 :=
+      intervalIntegral.intervalIntegrable_rpow' (by linarith)
+    have h2 := (h1.comp_sub_left 1).symm
+    simp only [sub_zero, sub_self] at h2
+    rw [intervalIntegrable_iff_integrableOn_Ico_of_le zero_le_one] at h2
+    refine h2.congr ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ico] with u hu
+    rw [pareto, abs_of_pos (by linarith [hu.2])]
+  refine ⟨pint, fun t ht0 ht1 => ?_⟩
+  have hset : Set.Ici (1 - t) ∩ Set.Ico (0:ℝ) 1 = Set.Ico (1 - t) 1 := by
+    ext u; simp only [Set.mem_inter_iff, Set.mem_Ici, Set.mem_Ico]
+    constructor
+    · rintro ⟨a, _, c⟩; exact ⟨a, c⟩
+    · rintro ⟨a, c⟩; exact ⟨a, by linarith, c⟩
+  rw [integral_indicator measurableSet_Ici, U, Measure.restrict_restrict measurableSet_Ici, hset,
+    integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by linarith)]
+  have e : ∫ u in (1-t)..1, pareto q u = ∫ u in (1-t)..1, (fun s => s ^ (-(1/q))) (1 - u) := by
+    refine intervalIntegral.integral_congr fun u hu => ?_
+    rw [Set.uIcc_of_le (by linarith)] at hu
+    simp only [pareto, abs_of_nonneg (by linarith [hu.2] : (0:ℝ) ≤ 1 - u)]
+  rw [e, intervalIntegral.integral_comp_sub_left (fun s => s ^ (-(1/q))), sub_self, sub_sub_cancel,
+    integral_rpow (Or.inl (by linarith))]
+  have e1 : -(1/q) + 1 = 1 - 1/q := by ring
+  rw [e1, zero_rpow (by linarith), sub_zero]
+
+theorem rhoBT_regular (q : ℝ) (hq : 1 < q) : Regular (rhoBT q) q := by
+  have hq0 : 0 < q := by linarith
+  have hr : 1/q < 1 := by rw [div_lt_one hq0]; exact hq
+  obtain ⟨pint, ptail⟩ := pareto_integrableOn q hq
+  set I := ∫ u, pareto q u ∂U with hI
+  have I0 : 0 ≤ I := integral_nonneg fun u => rpow_nonneg (abs_nonneg _) _
+  refine ⟨I + 1 + 1 / (1 - 1/q), fun N => ciSup_le fun ⟨t, ht0, ht1⟩ => ?_⟩
+  show (1 - t ^ (1/q)) * (∫ u, min (pareto q u) N ∂U) + t ^ (1/q) * avar t (fun u => min (pareto q u) N) ≤ _
+  have hX : Bdd (fun u => min (pareto q u) N) :=
+    ⟨(Measurable.pow_const (measurable_const.sub measurable_id).norm _).min measurable_const, N,
+      fun u => by
+        show |min (pareto q u) N| ≤ N
+        unfold pareto
+        rw [abs_of_nonneg (le_min (rpow_nonneg (abs_nonneg _) _) (Nat.cast_nonneg _))]
+        exact min_le_right _ _⟩
+  have a0 : 0 ≤ t ^ (1/q) := rpow_nonneg ht0.le _
+  have a1 : t ^ (1/q) ≤ 1 := rpow_le_one ht0.le ht1 (by positivity)
+  have h1 : ∫ u, min (pareto q u) N ∂U ≤ I :=
+    integral_mono (integrable_bdd hX) pint fun u => min_le_left _ _
+  have h1' : 0 ≤ ∫ u, min (pareto q u) N ∂U :=
+    integral_nonneg fun u => le_min (rpow_nonneg (abs_nonneg _) _) (Nat.cast_nonneg _)
+  set m := t ^ (-(1/q)) with hm
+  have m0 : 0 ≤ m := rpow_nonneg ht0.le _
+  have h2 : ∫ u, max (min (pareto q u) N - m) 0 ∂U ≤ t ^ (1 - 1/q) / (1 - 1/q) := by
+    rw [← ptail t ht0 ht1]
+    refine integral_mono_ae (bdd_pos hX m) (pint.indicator measurableSet_Ici) ?_
+    filter_upwards [show ∀ᵐ u ∂U, u ∈ Set.Ico (0:ℝ) 1 from ae_restrict_mem measurableSet_Ico] with u hu
+    have p0 : 0 ≤ pareto q u := rpow_nonneg (abs_nonneg _) _
+    by_cases h : 1 - t ≤ u
+    · rw [Set.indicator_of_mem (show u ∈ Set.Ici (1-t) from h)]
+      exact max_le (by linarith [min_le_left (pareto q u) (N:ℝ)]) p0
+    · rw [Set.indicator_of_notMem (show u ∉ Set.Ici (1-t) from h)]
+      refine max_le ?_ le_rfl
+      have : pareto q u ≤ m := by
+        unfold pareto
+        rw [hm, abs_of_pos (by linarith [hu.2])]
+        exact rpow_le_rpow_of_nonpos ht0 (by linarith [not_le.1 h])
+          (neg_nonpos.2 (by positivity))
+      linarith [min_le_left (pareto q u) (N:ℝ)]
+  have h3 := (avar_le ht0 ht1 hX m).trans
+    (add_le_add le_rfl (mul_le_mul_of_nonneg_left h2 (inv_nonneg.2 ht0.le)))
+  have h4 : t ^ (1/q) * (m + t⁻¹ * (t ^ (1 - 1/q) / (1 - 1/q))) = 1 + 1 / (1 - 1/q) := by
+    have e1 : t ^ (1/q) * m = 1 := by
+      rw [hm, ← rpow_add ht0, add_neg_cancel, rpow_zero]
+    have e2 : t ^ (1/q) * (t⁻¹ * t ^ (1 - 1/q)) = 1 := by
+      rw [← rpow_neg_one t, ← rpow_add ht0, ← rpow_add ht0,
+        show 1/q + (-1 + (1 - 1/q)) = 0 by ring, rpow_zero]
+    have : t ^ (1/q) * (m + t⁻¹ * (t ^ (1 - 1/q) / (1 - 1/q)))
+        = t ^ (1/q) * m + t ^ (1/q) * (t⁻¹ * t ^ (1 - 1/q)) / (1 - 1/q) := by ring
+    rw [this, e1, e2]
+  have h5 := mul_le_mul_of_nonneg_left h3 a0
+  rw [h4] at h5
+  have h6 : (1 - t ^ (1/q)) * (∫ u, min (pareto q u) N ∂U) ≤ I :=
+    (mul_le_of_le_one_left h1' (by linarith)).trans h1
+  linarith
+
+/-- the two-point data: `F true = 1`, `F false = 0` -/
+def bit (b : Bool) : ℝ := if b then 1 else 0
+
+/-- the two-point law with mass `p` at `true` -/
+noncomputable def bern (p : ℝ) : Measure Bool :=
+  ENNReal.ofReal p • Measure.dirac true + ENNReal.ofReal (1 - p) • Measure.dirac false
+
+lemma bern_prob {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) : IsProbabilityMeasure (bern p) := by
+  refine ⟨?_⟩
+  simp only [bern, Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply, measure_univ,
+    smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_add h0 (by linarith)]; simp
+
+lemma bern_true {p : ℝ} : bern p {true} = ENNReal.ofReal p := by simp [bern]
+
+lemma bern_false {p : ℝ} : bern p {false} = ENNReal.ofReal (1 - p) := by simp [bern]
+
+lemma integral_bern_pi {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (N : ℕ) (g : (Fin N → Bool) → ℝ) :
+    ∫ x, g x ∂(Measure.pi fun _ : Fin N => bern p) = ∑ x, (∏ i, if x i then p else 1 - p) * g x := by
+  haveI := bern_prob h0 h1
+  rw [integral_fintype Integrable.of_finite]
+  refine sum_congr rfl fun x _ => ?_
+  rw [smul_eq_mul, measureReal_def, Measure.pi_singleton, ENNReal.toReal_prod]
+  congr 1
+  refine prod_congr rfl fun i _ => ?_
+  cases x i
+  · rw [bern_false, ENNReal.toReal_ofReal (by linarith)]; simp
+  · rw [bern_true, ENNReal.toReal_ofReal h0]; simp
+
+/-- the first case: `q`-regular tail, `N^(-1/q)` from the sample that misses the rare point -/
+lemma lower_tail (q : ℝ) (hq : 1 < q) (N : ℕ) (hN : 2 ≤ N) (X : ℝ → ℝ) (Y : (Fin N → Bool) → ℝ → ℝ)
+    (hX : Bdd X) (hY : ∀ x, Bdd (Y x)) (lX : U.map X = (bern (1/N)).map bit)
+    (lY : ∀ x, U.map (Y x) = (N:ENNReal)⁻¹ • ∑ i, Measure.dirac (bit (x i))) :
+    1/6 * (N:ℝ) ^ (-(1/q)) ≤
+      ∫ x, |rhoBT q X - rhoBT q (Y x)| ∂(Measure.pi fun _ : Fin N => bern (1/N)) := by
+  have hq0 : 0 < q := by linarith
+  have hNR : (2:ℝ) ≤ N := by exact_mod_cast hN
+  set p : ℝ := 1/N with hp
+  have p0 : 0 < p := by positivity
+  have p2 : p ≤ 1/2 := one_div_le_one_div_of_le (by norm_num) hNR
+  have p1 : p ≤ 1 := by linarith
+  have hρ := rhoBT_isRiskMeasure q hq0
+  -- the value of the true law is at least `p^(1/q)`
+  have hbit : Measurable bit := measurable_of_countable _
+  have mX : ∀ g : ℝ → ℝ, Measurable g → ∫ u, g (X u) ∂U = p * g 1 + (1 - p) * g 0 := by
+    intro g hg
+    haveI := bern_prob p0.le p1
+    rw [← integral_map (μ := U) hX.1.aemeasurable hg.aestronglyMeasurable, lX,
+      integral_map hbit.aemeasurable hg.aestronglyMeasurable, integral_fintype Integrable.of_finite,
+      Fintype.sum_bool, measureReal_def, measureReal_def, bern_true, bern_false,
+      ENNReal.toReal_ofReal p0.le, ENNReal.toReal_ofReal (by linarith)]
+    simp [bit]
+  have hmean : ∫ u, X u ∂U = p := by
+    have := mX id measurable_id
+    simpa using this
+  have hav : 1 ≤ avar p X := by
+    refine le_ciInf fun m => ?_
+    have := mX (fun s => max (s - m) 0) ((measurable_id.sub_const m).max measurable_const)
+    rw [this]
+    have h1 : 1 - m ≤ p⁻¹ * (p * max (1 - m) 0 + (1 - p) * max (0 - m) 0) := by
+      rw [le_inv_mul_iff₀ p0]
+      have e1 := mul_le_mul_of_nonneg_left (le_max_left (1 - m) 0) p0.le
+      have e2 := mul_nonneg (sub_nonneg.2 p1) (le_max_right (0 - m) 0)
+      linarith
+    linarith
+  have hρX : (N:ℝ) ^ (-(1/q)) ≤ rhoBT q X := by
+    have e : (N:ℝ) ^ (-(1/q)) = p ^ (1/q) := by
+      rw [hp, one_div (N:ℝ), inv_rpow (by positivity), rpow_neg (by positivity)]
+    have a0 : 0 ≤ p ^ (1/q) := rpow_nonneg p0.le _
+    have a1 : p ^ (1/q) ≤ 1 := rpow_le_one p0.le p1 (by positivity)
+    refine le_trans ?_ (le_rhoBT hq0 p0 p1 hX)
+    rw [hmean, e]
+    nlinarith [mul_le_mul_of_nonneg_left hav a0]
+  -- the sample without the rare point has value `0`
+  set x0 : Fin N → Bool := fun _ => false with hx0
+  have hb0 : Bdd (fun _ : ℝ => (0:ℝ)) := ⟨measurable_const, 0, fun _ => by simp⟩
+  have hρ0 : rhoBT q (fun _ => 0) = 0 := by
+    have hA : ∀ t : Set.Ioc (0:ℝ) 1, avar t (fun _ => (0:ℝ)) = 0 := by
+      intro t
+      refine le_antisymm ((avar_le t.2.1 t.2.2 hb0 0).trans (by simp)) ?_
+      refine le_ciInf fun m => ?_
+      have := mean_le_term t.2.1 t.2.2 hb0 m
+      simpa using this
+    simp [rhoBT, hA]
+  have hY0 : rhoBT q (Y x0) = 0 := by
+    refine (hρ.law _ _ (hY x0) hb0 ?_).trans hρ0
+    have hNne : (N:ENNReal) ≠ 0 := by simp; omega
+    rw [lY x0, Measure.map_const]
+    simp only [hx0, sum_const, card_univ, Fintype.card_fin, measure_univ, one_smul]
+    rw [← Nat.cast_smul_eq_nsmul ENNReal, smul_smul, ENNReal.inv_mul_cancel hNne (ENNReal.natCast_ne_top N), one_smul]
+    simp [bit]
+  -- its probability is at least `1/6`
+  have hprob : 1/6 ≤ (1 - p) ^ N := by
+    have hk : (0:ℝ) < (N:ℝ) - 1 := by linarith
+    have h1 : Real.exp (-(1/((N:ℝ)-1))) ≤ 1 - p := by
+      have h := add_one_le_exp (1/((N:ℝ)-1))
+      rw [exp_neg]
+      refine inv_le_of_inv_le₀ (by linarith) ?_
+      have e : (1 - p)⁻¹ = 1/((N:ℝ)-1) + 1 := by
+        have a : (N:ℝ) ≠ 0 := by positivity
+        have b : (N:ℝ) - 1 ≠ 0 := hk.ne'
+        rw [hp]; field_simp; ring
+      rw [e]; exact h
+    have h2 : Real.exp (-1) ≤ (1 - p) ^ (N - 1) := by
+      have := pow_le_pow_left₀ (Real.exp_pos _).le h1 (N-1)
+      rw [← Real.exp_nat_mul, Nat.cast_sub (by omega), Nat.cast_one] at this
+      have e : ((N:ℝ) - 1) * -(1/((N:ℝ)-1)) = -1 := by
+        have b : (N:ℝ) - 1 ≠ 0 := hk.ne'
+        field_simp
+      rwa [e] at this
+    have h3 : (1:ℝ)/3 ≤ Real.exp (-1) := by
+      rw [exp_neg, one_div]
+      exact inv_anti₀ (Real.exp_pos _) Real.exp_one_lt_three.le
+    have e : (1 - p) ^ N = (1 - p) ^ (N - 1) * (1 - p) := by
+      rw [← pow_succ]; congr 1; omega
+    rw [e]
+    nlinarith
+  rw [integral_bern_pi p0.le p1]
+  refine le_trans ?_ (single_le_sum (fun x _ => mul_nonneg
+    (prod_nonneg fun i _ => by split <;> linarith) (abs_nonneg _)) (mem_univ x0))
+  have hw : (∏ i : Fin N, if x0 i then p else 1 - p) = (1 - p) ^ N := by simp [hx0]
+  rw [hw, hY0, sub_zero]
+  exact mul_le_mul hprob (hρX.trans (le_abs_self _)) (rpow_nonneg (Nat.cast_nonneg _) _)
+    (pow_nonneg (by linarith) _)
+
+/-- the sum of `N` signs -/
+def walk {N : ℕ} (x : Fin N → Bool) : ℝ := ∑ i, if x i then (1:ℝ) else -1
+
+lemma walk_cons {N : ℕ} (b : Bool) (x : Fin N → Bool) :
+    walk (Fin.cons b x : Fin (N+1) → Bool) = (if b then (1:ℝ) else -1) + walk x := by
+  unfold walk
+  rw [Fin.sum_univ_succ]
+  simp
+
+lemma sum_cons {N : ℕ} (g : (Fin (N+1) → Bool) → ℝ) :
+    ∑ x, g x = ∑ x : Fin N → Bool, (g (Fin.cons true x) + g (Fin.cons false x)) := by
+  rw [← (Fin.consEquiv fun _ : Fin (N+1) => Bool).sum_comp, Fintype.sum_prod_type, Fintype.sum_bool,
+    sum_add_distrib]
+  rfl
+
+lemma walk_moments (N : ℕ) : (∑ x : Fin N → Bool, walk x ^ 2 = N * 2 ^ N) ∧
+    (∑ x : Fin N → Bool, walk x ^ 4 ≤ 3 * N ^ 2 * 2 ^ N) := by
+  induction N with
+  | zero => simp [walk]
+  | succ N ih =>
+    obtain ⟨h2, h4⟩ := ih
+    have c : ∑ _x : Fin N → Bool, (1:ℝ) = 2 ^ N := by simp
+    have e2 : ∑ x : Fin (N+1) → Bool, walk x ^ 2
+        = 2 * ∑ x : Fin N → Bool, walk x ^ 2 + 2 * ∑ _x : Fin N → Bool, (1:ℝ) := by
+      rw [sum_cons, mul_sum, mul_sum, ← sum_add_distrib]
+      refine sum_congr rfl fun x _ => ?_
+      rw [walk_cons, walk_cons]; simp; ring
+    have e4 : ∑ x : Fin (N+1) → Bool, walk x ^ 4
+        = 2 * ∑ x : Fin N → Bool, walk x ^ 4 + 12 * ∑ x : Fin N → Bool, walk x ^ 2
+          + 2 * ∑ _x : Fin N → Bool, (1:ℝ) := by
+      rw [sum_cons, mul_sum, mul_sum, mul_sum, ← sum_add_distrib, ← sum_add_distrib]
+      refine sum_congr rfl fun x _ => ?_
+      rw [walk_cons, walk_cons]; simp; ring
+    constructor
+    · rw [e2, h2, c]; push_cast; ring
+    · rw [e4, h2, c]
+      have p : (0:ℝ) ≤ 2 ^ N := by positivity
+      have n0 : (0:ℝ) ≤ N := Nat.cast_nonneg _
+      push_cast
+      rw [pow_succ (2:ℝ)]
+      nlinarith [mul_nonneg n0 p]
+
+/-- the second case: `N^(-1/2)` already for the expectation and a fair coin -/
+lemma lower_coin (N : ℕ) (hN : 0 < N) :
+    1/6 * (N:ℝ) ^ (-(1/2:ℝ)) ≤
+      ∑ x : Fin N → Bool, (1/2:ℝ)^N * |1/2 - (∑ i, bit (x i)) / N| := by
+  have hNR : (0:ℝ) < N := by exact_mod_cast hN
+  set s := Real.sqrt N with hs
+  have s0 : 0 < s := Real.sqrt_pos.2 hNR
+  have s2 : s ^ 2 = N := Real.sq_sqrt hNR.le
+  have e : (N:ℝ) ^ (-(1/2:ℝ)) = s⁻¹ := by
+    rw [rpow_neg hNR.le, hs, Real.sqrt_eq_rpow]
+  set b := 5/2 * s with hb
+  have b0 : 0 < b := by positivity
+  have pt : ∀ y : ℝ, 2/b * (y^2 - y^4/b^2) ≤ |y| := by
+    intro y
+    have key : ∀ z : ℝ, 0 ≤ z → 2 * (z^2 - z^4) ≤ z := by
+      intro z hz
+      have : 0 ≤ z * (1 - 2*z + 2*z^3) := by
+        refine mul_nonneg hz ?_
+        nlinarith [mul_nonneg hz (sq_nonneg (z - 3/5)), sq_nonneg (z - 1/2)]
+      nlinarith
+    have h := key (|y|/b) (div_nonneg (abs_nonneg _) b0.le)
+    have e4 : |y|^4 = y^4 := by
+      rw [show (4:ℕ) = 2*2 from rfl, pow_mul, pow_mul, sq_abs]
+    rw [div_pow, div_pow, sq_abs, e4] at h
+    have := mul_le_mul_of_nonneg_left h b0.le
+    have l : b * (2 * (y^2/b^2 - y^4/b^4)) = 2/b * (y^2 - y^4/b^2) := by
+      have := b0.ne'
+      field_simp
+    have r : b * (|y|/b) = |y| := by
+      have := b0.ne'
+      field_simp
+    rwa [l, r] at this
+  obtain ⟨h2, h4⟩ := walk_moments N
+  have S : 2/b * ((N:ℝ) * 2^N - 3 * N^2 * 2^N / b^2) ≤ ∑ x : Fin N → Bool, |walk x| := by
+    refine le_trans ?_ (sum_le_sum fun x _ => pt (walk x))
+    rw [← mul_sum, sum_sub_distrib, ← sum_div, h2]
+    refine mul_le_mul_of_nonneg_left (sub_le_sub_left ?_ _) (by positivity)
+    exact div_le_div_of_nonneg_right h4 (sq_nonneg _)
+  have val : 2/b * ((N:ℝ) * 2^N - 3 * N^2 * 2^N / b^2) = 52/125 * s * 2^N := by
+    rw [← s2, hb]
+    have := s0.ne'
+    field_simp
+    ring
+  rw [val] at S
+  have w : ∀ x : Fin N → Bool, |1/2 - (∑ i, bit (x i)) / N| = |walk x| / (2 * N) := by
+    intro x
+    have hw : walk x = 2 * (∑ i, bit (x i)) - N := by
+      have : walk x = ∑ i, (2 * bit (x i) - 1) := by
+        refine sum_congr rfl fun i _ => ?_
+        unfold bit; split <;> norm_num
+      rw [this, sum_sub_distrib, ← mul_sum]; simp
+    have : 1/2 - (∑ i, bit (x i)) / N = -(walk x / (2 * N)) := by
+      rw [hw]; have := hNR.ne'; field_simp; ring
+    rw [this, abs_neg, abs_div, abs_of_pos (by positivity : (0:ℝ) < 2 * N)]
+  simp only [w]
+  rw [← mul_sum, ← sum_div, e]
+  have p : (0:ℝ) < 2^N := by positivity
+  have h := div_le_div_of_nonneg_right S (show (0:ℝ) ≤ 2 * N by positivity)
+  have h' := mul_le_mul_of_nonneg_left h (show (0:ℝ) ≤ (1/2)^N by positivity)
+  refine le_trans ?_ h'
+  have : (1/2:ℝ)^N * (52/125 * s * 2^N / (2 * N)) = 26/125 * s⁻¹ := by
+    rw [← s2, div_pow, one_pow]
+    have := s0.ne'
+    have := p.ne'
+    field_simp
+    ring
+  rw [this]
+  exact mul_le_mul_of_nonneg_right (by norm_num) (inv_nonneg.2 s0.le)
+
+/-- **Sharpness.** For every `q > 1` there are a `q`-regular law-invariant convex risk measure and `c > 0`
+such that for every `N ≥ 2` some two-point law has expected plug-in error at least `c N^(-min(1/q,1/2))`. -/
+theorem rate_sharp (q : ℝ) (hq : 1 < q) :
+    ∃ ρ : (ℝ → ℝ) → ℝ, IsRiskMeasure ρ ∧ Regular ρ q ∧ ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N →
+      ∃ μ : Measure Bool, IsProbabilityMeasure μ ∧
+        ∀ (X : ℝ → ℝ) (Y : (Fin N → Bool) → ℝ → ℝ), Bdd X → (∀ x, Bdd (Y x)) → U.map X = μ.map bit →
+          (∀ x, U.map (Y x) = (N:ENNReal)⁻¹ • ∑ i, Measure.dirac (bit (x i))) →
+          c * (N:ℝ) ^ (-(min (1/q) (1/2))) ≤ ∫ x, |ρ X - ρ (Y x)| ∂(Measure.pi fun _ => μ) := by
+  have hq0 : 0 < q := by linarith
+  rcases lt_or_ge q 2 with h2 | h2
+  · have hm : min (1/q) (1/2:ℝ) = 1/2 :=
+      min_eq_right (one_div_lt_one_div_of_lt hq0 h2).le
+    -- for `q < 2` the exponent is `1/2`, attained by the expectation
+    refine ⟨fun X => ∫ u, X u ∂U, ?_⟩
+    have ex := expectation_regular q hq
+    refine ⟨ex.1, ex.2, 1/6, by norm_num, fun N hN => ?_⟩
+    have hb := bern_prob (p := 1/2) (by norm_num) (by norm_num)
+    refine ⟨bern (1/2), hb, fun X Y hX hY lX lY => ?_⟩
+    have hN0 : 0 < N := by omega
+    have hbit : Measurable bit := measurable_of_countable _
+    have mX : ∫ u, X u ∂U = 1/2 := by
+      have := integral_map (μ := U) hX.1.aemeasurable (f := fun t : ℝ => t) measurable_id.aestronglyMeasurable
+      rw [← this, lX, integral_map (f := fun t : ℝ => t) hbit.aemeasurable
+          measurable_id.aestronglyMeasurable, integral_fintype Integrable.of_finite,
+        Fintype.sum_bool, measureReal_def, measureReal_def, bern_true, bern_false,
+        ENNReal.toReal_ofReal (by norm_num), ENNReal.toReal_ofReal (by norm_num)]
+      simp [bit]
+    have mY : ∀ x, ∫ u, Y x u ∂U = (∑ i, bit (x i)) / N := by
+      intro x
+      have := integral_map (μ := U) (hY x).1.aemeasurable (f := fun t : ℝ => t) measurable_id.aestronglyMeasurable
+      rw [← this, lY x, integral_smul_measure,
+        integral_finsetSum_measure (fun i _ => integrable_dirac (by simp))]
+      simp [ENNReal.toReal_inv, div_eq_inv_mul]
+    rw [hm, integral_bern_pi (by norm_num) (by norm_num)]
+    refine (lower_coin N hN0).trans_eq (sum_congr rfl fun x _ => ?_)
+    have : (∏ i : Fin N, if x i then (1/2:ℝ) else 1 - 1/2) = (1/2)^N := by
+      rw [prod_congr rfl (fun i _ => show (if x i then (1/2:ℝ) else 1 - 1/2) = 1/2 by split <;> norm_num), prod_const, card_univ, Fintype.card_fin]
+    simp only [this, mX, mY]
+  · have hm : min (1/q) (1/2:ℝ) = 1/q :=
+      min_eq_left (one_div_le_one_div_of_le (by norm_num) h2)
+    refine ⟨rhoBT q, rhoBT_isRiskMeasure q hq0, rhoBT_regular q hq, 1/6, by norm_num, fun N hN => ?_⟩
+    have hNR : (2:ℝ) ≤ N := by exact_mod_cast hN
+    have hb := bern_prob (p := 1/N) (by positivity) (by rw [div_le_one (by linarith)]; linarith)
+    refine ⟨bern (1/N), hb, fun X Y hX hY lX lY => ?_⟩
+    rw [hm]
+    exact lower_tail q hq N hN X Y hX hY lX lY
+
+end Lower
+
 end RiskRate
 
 #print axioms RiskRate.plugin_rate
 #print axioms RiskRate.not_half_rate
 #print axioms RiskRate.exists_X
 #print axioms RiskRate.exists_Y
+#print axioms RiskRate.rate_sharp
+#print axioms RiskRate.rhoBT_isRiskMeasure
+#print axioms RiskRate.rhoBT_regular

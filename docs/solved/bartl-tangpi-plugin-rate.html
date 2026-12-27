@@ -155,13 +155,13 @@
 <section class="section-card"><h2>The question</h2>
 <p>Does Proposition 2.5 hold with the rate N^(-1/(2q)) instead of N^(-1/q)? (arXiv:2003.10479v2, after Proposition 2.5 (Mathematics of Operations Research 48(4), 2023).)</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>No. For every q-regular law-invariant convex risk measure and bounded F the plug-in error is at most a constant times N^(-min(1/q, 1/2)). The authors pose this as an open question. It is a modest result with a short, elementary proof.</p></section>
+<p>No. With no hedging, G = {0}, and bounded F, the plug-in error of a q-regular law-invariant convex risk measure is at most a constant times N^(-min(1/q, 1/2)), and for every q > 1 some q-regular risk measure attains this exponent. The authors pose this as an open question. It is a modest result with a short, elementary proof.</p></section>
 <section class="section-card"><h2>What Lean checks</h2>
-<p><code>RiskRate.plugin_rate</code>, the upper bound, and <code>RiskRate.not_half_rate</code>, the negative answer, with the standard axioms only.</p></section>
-<section class="section-card"><h2>On paper only</h2>
-<p>The matching lower bound, which shows that the exponent min(1/q, 1/2) is optimal, is an argument by hand and is not in Lean. The transfer from the interval [0,1) to a general atomless space is not formalised.</p></section>
+<p><code>RiskRate.plugin_rate</code>, the upper bound; <code>RiskRate.not_half_rate</code>, the negative answer; and <code>RiskRate.rate_sharp</code>, the matching lower bound for every N of at least 2, with the standard axioms only. The exponent is optimal for the class of q-regular risk measures, not for each of them.</p></section>
+<section class="section-card"><h2>Not formalised</h2>
+<p>The transfer from the interval [0,1) to a general atomless space is not formalised. Neither are the lower bound at N = 1 and for a general function F with two values, nor the regularity of the example for Pareto variables of other scales.</p></section>
 <section class="section-card"><h2>Limits</h2>
-<p>Only the case without hedging, G = {0}, is treated; the hedged functional stays unsettled. The search of citing papers was not exhaustive.</p></section>
+<p>Only G = {0} is treated. The hedged functional of Theorem 2.2 and its deviation inequality are not treated. The search for an earlier answer was not exhaustive.</p></section>
 <section class="section-card"><h2>The checks</h2>
 <p>The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.</p></section>
 <nav class="turn" aria-label="Problem navigation">

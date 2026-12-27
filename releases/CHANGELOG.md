@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.88, 27 December 2026, 14:52 UTC
+
+Edition v53.88: Problem 227, more: the rate is now settled in the case without hedging, G = {0}. For bounded F the plug-in error of a q-regular risk measure is at most a constant times N^(-min(1/q, 1/2)), and Lean now also checks that for every q > 1 some q-regular risk measure attains this exponent, which earlier editions gave as an argument on paper. The result is modest and the proof is short and elementary. The hedged functional of Theorem 2.2 is not treated.
+
 ## v53.87, 27 December 2026, 14:46 UTC
 
 Edition v53.87: Chapter 5 of the monograph now says, in Section 5.8, whether a game among a few large traders who share risk has only one equilibrium, a question that Anthropelos and Kardaras (2017) left open (Problem 211). With three traders, and with four of equal risk tolerance, there is exactly one; from four traders on there can be several, and equal tolerances do not rule this out for five to eight traders and enough states. The section says which parts Lean has checked and which rest on cited theorems or on paper. No new results.
