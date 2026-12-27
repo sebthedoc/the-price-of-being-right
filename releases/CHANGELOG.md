@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.107, 27 December 2026, 22:04 UTC
+
+Edition v53.107: A partial, computer-assisted result on selling several goods to one additive buyer: revenue can exceed 2.2007 times the better of selling separately and selling as one bundle, with a randomised mechanism, a small increase over the stated bound 2.19. Not peer reviewed; no priority is claimed. It is listed with the open questions.
+
 ## v53.106, 27 December 2026, 21:41 UTC
 
 Edition v53.106: Problem 235: a closed mixture preorder always has a mixture-preserving multi-representation, a question left open by McCarthy, Mikkola and Thomas (Lean-checked in the convex-set form). On the open questions page, three paper proofs that are not machine-checked and have no human referee: Condorcet winning sets of three candidates with at most 13 voters (a part); stability of every stationary policy and the long-run discount condition for Borel state spaces; and two Radner equilibria with exponential utilities for the same data. No priority is claimed for these three. Totals: 222 solved, 166 in full and 56 in part; 10 disagreements.

@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>60</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>61</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (111)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (112)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (60)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (61)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">111 shown</span>
+  <span class="oq-count" id="oq-count">112 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -979,6 +979,17 @@
   <p><strong>Status:</strong> Paper proof, found, written and reviewed by AI systems. Not machine-checked; no human referee. No priority is claimed. Not asserted: different initial prices, an exact number of equilibria, a positive lower bound for the volatility, multiplicity for a fixed dividend at arbitrarily short horizons, or priority over every later publication. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/radner-two-equilibria/README.md">Proof and files</a>.</p>
   <p><strong>Still open:</strong> A check by a human referee and a Lean formalisation.</p>
 </article>
+<article class="oq-card" data-tier="2" data-search="t2-59 srev brev additive buyer independent items simple mechanisms approximation ratio giannakopoulos hahn partial computer-assisted">
+  <div class="oq-head">
+    <span class="oq-id">T2-59</span>
+    <span class="oq-badge oq-part">Part: computer-assisted</span>
+  </div>
+  <h3>Selling separately or as a bundle: a randomised lower bound of 2.2007 for one additive buyer</h3>
+  <p class="oq-src"><strong>Source:</strong> Y. Giannakopoulos and J. Hahn, arXiv:2609.35711v3.</p>
+  <p><strong>Already done:</strong> For one additive buyer and independent items, there is a product distribution with finitely many items and finitely many values such that REV &gt; 2.2007 · max{SREV, BREV}. The witness is a truthful, individually rational mechanism that sells lotteries (it is randomised). The instance is obtained from a many-items limit and is astronomically large. Compared with the lower bound 2.19 stated by Giannakopoulos and Hahn (arXiv 2609.35711v3), this is a small numerical increase for randomised mechanisms; the upper bound 2.5 and the exact ratio remain open. The authors of that paper report having seen slightly better, unpublished instances, so we claim no priority.</p>
+  <p><strong>Status:</strong> Partial result, computer-assisted, not peer reviewed. Written by AI and checked by a second AI agent; not machine-checked in Lean; no human referee. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/srev-brev-randomised/README.md">Proof and files</a>.</p>
+  <p><strong>Still open:</strong> The exact ratio between the upper bound 2.5 and the known lower bounds.</p>
+</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1453,7 +1464,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.106, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.107, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

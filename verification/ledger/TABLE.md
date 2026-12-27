@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5874 items, 11198 records.
+5875 items, 11199 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 187 |
+| changed | 188 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -131,6 +131,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `skowron-seqpav-degree` | Sequential PAV has proportionality degree >= l/(4 ln 2) - 1 for all committee sizes | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `srev-brev-randomised` | REV > 2.2007 max{SREV, BREV}, randomised (partial). Gate read PROOF.md 4208364b; one attribution sentence added afterwards by the author | proof-read | 2026-12-28 00:03 | not recorded | pass | 1 |
 | `tontine-ms-conj7` | Milevsky-Salisbury Conjecture 7 (uniqueness part) is false | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `tournament-hmw-conj42` | Hegarty-Martinsson-Wedin Conjecture 4.2 (A*_n = A_n) is false at n=4 | lean | 2026-12-27 14:00 | claude-sonnet-5-6 | pass | 1 |
 | `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 19 |

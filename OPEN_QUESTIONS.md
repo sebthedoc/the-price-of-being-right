@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 60 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 61 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -500,6 +500,13 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** L. Escauriaza, D. C. Schwarz and H. Xing, Ann. Appl. Probab. 32 (2022), arXiv:2008.03500v3, Remark 3.5: "Uniqueness of equilibrium remains an important open question, which we left for future investigation."
 - **Already done:** For two agents with equal risk tolerances and a two-dimensional Brownian state, there exist terminal data satisfying Assumption 3.3 of [ESX] for which at least two Radner equilibria in the sense of Definition 2.1 have distinct stock price processes. The drift of the state is zero and its diffusion matrix is the identity. The dividend is C^3 with Gaussian decay. Both equilibria have bounded Markovian gradients and stock volatility nonzero almost everywhere with respect to time times probability. Thus Assumption 3.3 alone does not ensure uniqueness. Paper proof, found, written and reviewed by AI systems. Not machine-checked; no human referee. No priority is claimed. Not asserted: different initial prices, an exact number of equilibria, a positive lower bound for the volatility, multiplicity for a fixed dividend at arbitrarily short horizons, or priority over every later publication. [Proof and files](proofs/new-results/radner-two-equilibria/README.md)
 - **Still open:** A check by a human referee and a Lean formalisation.
+
+### T2-59. Selling separately or as a bundle: a randomised lower bound of 2.2007 for one additive buyer
+
+- **Status:** Part, computer-assisted, not peer reviewed
+- **Source:** Y. Giannakopoulos and J. Hahn, arXiv:2609.35711v3.
+- **Already done:** For one additive buyer and independent items, there is a product distribution with finitely many items and finitely many values such that REV > 2.2007 · max{SREV, BREV}. The witness is a truthful, individually rational mechanism that sells lotteries (it is randomised). The instance is obtained from a many-items limit and is astronomically large. Compared with the lower bound 2.19 stated by Giannakopoulos and Hahn (arXiv 2609.35711v3), this is a small numerical increase for randomised mechanisms; the upper bound 2.5 and the exact ratio remain open. The authors of that paper report having seen slightly better, unpublished instances, so we claim no priority. Partial result, computer-assisted, not peer reviewed. Written by AI and checked by a second AI agent; not machine-checked in Lean; no human referee. [Proof and files](proofs/new-results/srev-brev-randomised/README.md)
+- **Still open:** The exact ratio between the upper bound 2.5 and the known lower bounds.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 
