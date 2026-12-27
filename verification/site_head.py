@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What every page of docs/ shares: the menu, the links in the foot, the edition there, the favicon and the Open Graph tags.
+"""What every page of docs/ shares: the menu, the edition there, the favicon and the Open Graph tags.
 
   site_head.py            write them into every page of docs/
 
@@ -15,8 +15,6 @@ ROWS = ((('index.html', 'Overview'), ('our-results.html', 'Results'), ('solved-p
          ('open-questions.html', 'Open questions')),
         (('open-science.html', 'Open science'), ('swarm.html', 'Swarm'), ('checked.html', 'How it is checked'), ('history.html', 'Releases'),
          ('take-part.html', 'Take part'), ('about.html', 'About'), ('funding.html', 'Funding')))
-MORE = (('test-it.html', 'Empirical tests'), ('open-questions.html', 'Open questions'), ('swarm.html', 'Swarm'), ('open-science.html', 'Open science'),
-        ('history.html', 'Releases'), ('take-part.html', 'Take part'), ('funding.html', 'Funding and competing interests'))
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E"
         "%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E")
 NAV = re.compile(r'(<nav class="nav" aria-label="Main navigation">)(.*?)(\n?[ \t]*</nav>)', re.S)
@@ -50,8 +48,7 @@ def apply(name, s, edition=None):
         body = re.sub(r'\s*<a href="(?:\.\./)*funding\.html">Funding and competing interests</a>\.', '', body)
         if edition:
             body = EDITION.sub(edition, body)
-        more = '\n    <p class="footer-more">%s</p>' % ' &middot; '.join('<a href="%s%s">%s</a>' % (up, to, text) for to, text in MORE)
-        return m[1] + more + body + m[3]
+        return m[1] + body + m[3]
     s = FOOTER.sub(foot, s)
 
     title = re.search(r'<title>(.*?)</title>', s, re.S)

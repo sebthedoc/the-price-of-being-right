@@ -1210,9 +1210,3 @@ details.chapter > summary h2 {
   font-size: 1.2rem;
   margin-top: 2rem;
 }
-
-/* The less used pages, which the menu at the top no longer lists */
-.footer-more {
-  max-width: var(--maxw);
-  margin: 0 auto 0.6rem;
-}
