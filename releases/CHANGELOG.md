@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.111, 27 December 2026, 23:08 UTC
+
+Edition v53.111: Conjecture I of Daley, Kreinin and Trengove on the mean wait in the GI/GI/1 queue is false for small interarrival variance. The gap is tiny. Paper proof with an interval-arithmetic certificate, checked by an independent AI reviewer; not machine-checked, not refereed, and we claim no priority. It is listed with the open questions and is not counted among the Lean-checked solved problems.
+
 ## v53.110, 27 December 2026, 22:45 UTC
 
 Edition v53.110: Two rounds of communication suffice in a new family of bilateral trade instances: a partial result on the Efficient Communication Conjecture of Mao, Paes Leme and Wang (paper proof, independently checked by an AI agent; not machine-checked, not refereed). The conjecture remains open. It is listed with the open questions and is not counted among the Lean-checked solved problems.

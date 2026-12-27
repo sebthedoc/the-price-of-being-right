@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 63 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 64 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -521,6 +521,13 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** J. Mao, R. Paes Leme and K. Wang, arXiv:2106.02150 (ITCS 2022), §3.4.
 - **Already done:** Mao, Paes Leme and Wang (arXiv:2106.02150; ITCS 2022) conjectured that with finitely many buyer values and seller costs, finitely many rounds of their communication protocol always reach efficient trade. They proved that two rounds suffice when the buyer has two possible values. We show that two rounds suffice for any finite number of buyer values and seller costs whenever at most one seller cost lies strictly below the third-highest buyer value (for all priors). With two buyer values the condition is empty, so this contains their theorem. With three buyer values it says that at most one cost is below the lowest value. Their example that needs at least three rounds has two costs below the lowest value, so it lies outside the family. Instances with two or more costs below the third-highest value are not covered. We found no published proof of this case (searched 28 December 2026). [Proof and files](proofs/new-results/efficient-communication/README.md)
 - **Still open:** The conjecture, in particular for instances with two or more seller costs below the third-highest buyer value.
+
+### T2-62. Daley, Kreinin and Trengove Conjecture I for the mean wait in the GI/GI/1 queue is false
+
+- **Status:** Paper proof with an interval-arithmetic certificate, checked by an independent AI reviewer; not machine-checked, not refereed. We claim no priority.
+- **Source:** D. J. Daley, A. Ya. Kreinin and C. D. Trengove (1992), Conjecture I, eq. (10.9a), p. 209.
+- **Already done:** In the GI/GI/1 queue with independent i.i.d. nonnegative interarrival and service sequences, normalize the mean interarrival time to one. Write v for the interarrival variance, rho for mean service, and D\* for the supremum of the stationary mean wait over interarrival laws with these moments and deterministic service rho. At rho = (1+v)/5, for v in {1/135, 1/150, 1/1000} and for every sufficiently small positive v, the supremum over both laws with service variance sigma² strictly exceeds D\* + sigma²/[2(1-rho)] whenever sigma² >= t², where t = (1-rho)(15/16)v⁴/(1+v)⁵. This disproves Daley, Kreinin and Trengove's Conjecture I. The excess is bounded below by (5/128 - o(1))v⁸ as v tends to zero. Corollary, for each fixed integer m ≥ 3: at rho = (1+v)/m, the leading gain of D\* over F0(v) is (m/16)v^(2m-2) as v tends to zero, where F0(v) is the arrival law with mass v/(1+v) at 0 and mass 1/(1+v) at 1+v. The gap is tiny: a certified lower bound of about 8·10⁻²⁰ at v = 1/135, against a mean wait of about 0.0015. It is a disproof, not a practical effect. This is Conjecture I (equation 10.9a, the service side). It is distinct from Conjecture II (the worst arrival law for constant service), for which a disproof was announced in an unrefereed preprint (Zenodo 25017923), and from the joint two-point conjecture disproved by J. van Leeuwaarden (arXiv:2612.14595). Neither of those is our result. [Proof and files](proofs/new-results/dkt-conjecture-i/README.md)
+- **Still open:** The sharp bound at general parameters, and whether Conjecture I fails for every v > 0.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 

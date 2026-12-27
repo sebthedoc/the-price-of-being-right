@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5878 items, 11202 records.
+5879 items, 11203 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 191 |
+| changed | 192 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -45,6 +45,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `condorcet-winning-sets` | Condorcet winning sets of size 3 for at most 13 voters | proof-read | 2026-12-27 23:32 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-no-stopping-rule` | DHR horizons: no constant approximation by any stopping rule | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
+| `dkt-conjecture-i` | DKT-I counterexample at low arrival variance | proof-read | 2026-12-28 01:06 | gpt-6.3-astra | pass | 1 |
 | `dobzinski-shaulker-bilateral-trade-gap` | Shared minimum seller and L-shape bound: Lean files | lean | 2026-12-27 23:10 | claude-sonnet-5-6 | pass | 3 |
 | `doumas-conj25` | Doumas Conjecture 2.5: a_p is decreasing | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `efficient-communication` | Two rounds suffice when at most one seller cost is below the third-highest buyer value | proof-read | 2026-12-28 00:44 | claude-sonnet-5-6 | pass | 1 |
