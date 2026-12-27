@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.97, 27 December 2026, 17:50 UTC
+
+Edition v53.97: Problem 231, more: Lean now checks that the inclusion of Chen, Liu, Liu and Wang between aggregation sets holds for all marginals with decreasing densities only when the doubly stochastic matrix is a permutation, and that one strictly decreasing marginal law serves every n when max b is below max a. A total variation bound is a lower bound only. Proofs and Lean files are by AI, not refereed, and no priority is claimed.
+
 ## v53.96, 27 December 2026, 17:10 UTC
 
 Edition v53.96: Problem 211 and section 5.8 of Going Wrong: with the degree theorem as a hypothesis (not formalised), Lean now checks that some open set of beliefs has at least three equilibria, for equal tolerances in the cases named there and, with suitable tolerances, for every number of agents from four on with at least three states. The files are in companion release v1.4.0, Zenodo DOI 10.5281/zenodo.25693270. The companion no longer lists a paper proof for two states as part of its contents.
