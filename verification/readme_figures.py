@@ -183,7 +183,7 @@ def figures():
         if not datetime.timedelta(0) <= at - until <= datetime.timedelta(hours=1):
             sys.exit('work.json: "counted" is not of the same moment as the count of runs and tokens; count both again')
         before = float(re.search(r'[\d.]+(?= billion)', work['before']['tokens']).group())
-        f.update(tokens_all='%.1f billion' % (before + work['tokens'] / 1e9), count_tokens='%.0f billion' % (before + work['tokens'] / 1e9),
+        f.update(tokens_all='%.1f billion' % (before + work['tokens'] / 1e9), count_tokens='%.1f billion' % (before + work['tokens'] / 1e9),
                  count_lean=format(c['lean_lines'], ','), count_verified=format(c['ledger_verified'], ','),
                  count_time='%s at %s UTC' % (day(at.astimezone(datetime.timezone.utc).isoformat()), at.astimezone(datetime.timezone.utc).strftime('%H:%M:%S')))
         if 'agent_hours' in c:

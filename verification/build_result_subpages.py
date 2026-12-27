@@ -125,13 +125,9 @@ NAV_ITEMS = [
     ("index.html", "Overview"),
     ("our-results.html", "Results"),
     ("solved-problems.html", "Open problems solved"),
+    ("disagreements.html", "Disagreements"),
     ("chapters/index.html", "The monograph"),
-    ("open-questions.html", "Open questions"),
     ("checked.html", "How it is checked"),
-    ("swarm.html", "Swarm"),
-    ("open-science.html", "Open science"),
-    ("history.html", "Releases"),
-    ("take-part.html", "Take part"),
     ("about.html", "About"),
 ]
 

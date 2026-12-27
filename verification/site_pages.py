@@ -23,7 +23,7 @@ change and the line in chapter.tex does not, the program stops.
 A chapter whose state does not begin with "Written" gets no link to a PDF in its own folder. Only the standard library is used."""
 import hashlib, html, json, os.path, pathlib, re, sys
 
-import release_times, tex_mathml
+import release_times, site_head, tex_mathml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS, CONTENTS = ROOT / 'docs', 'monograph/README.md'
@@ -556,6 +556,7 @@ def run(pages, edition, date, write):
             if len(NAV.findall(s)) != 1:
                 sys.exit('docs/%s: the menu is not there once' % p.name)
             want[p.name] = EDITION.sub(line, NAV.sub(lambda m: menu(p.name), s))
+    want = {name: site_head.apply(name, s, line) for name, s in want.items()}
     behind = []
     now = versions(all_rows, edition)
     if not VERSIONS.exists() or VERSIONS.read_text(encoding='utf-8') != now:

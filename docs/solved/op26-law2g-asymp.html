@@ -5,6 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Problem 203: Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g) | The Price of Being Right</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 203: Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)">
+  <meta property="og:description" content="Part only (upgraded in v53.73). Lean 4.36 + Mathlib (Main_r4.lean, commit 4419c46db) adds 5 adjugate-nullspace cancellation identities, and outward-rounded interval arithmetic (results_r4.json, commit 9db347f7e) certifies 5/5 critical continuous boxes (68/68 sub-boxes incl. boundary_1e-30 1/1 unsplit).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/op26-law2g-asymp.html">
   <meta name="description" content="Part only (upgraded in v53.73). Lean 4.36 + Mathlib (Main_r4.lean, commit 4419c46db) adds 5 adjugate-nullspace cancellation identities, and outward-rounded interval arithmetic (results_r4.json, commit 9db347f7e) certifies 5/5 critical continuous boxes (68/68 sub-boxes incl. boundary_1e-30 1/1 unsplit).">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -227,15 +232,8 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
         <a class="active" href="../solved-problems.html">Open problems solved</a>
         <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
-        <a href="../test-it.html">Empirical tests</a>
-        <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
-        <a href="../swarm.html">Swarm</a>
-        <a href="../open-science.html">Open science</a>
-        <a href="../history.html">Releases</a>
-        <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
-        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -320,7 +318,8 @@ def poly5 (c0 c1 c2 c3 c4 c5 x : ℝ) : ℝ :=
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.73, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p class="footer-more"><a href="../test-it.html">Empirical tests</a> &middot; <a href="../open-questions.html">Open questions</a> &middot; <a href="../swarm.html">Swarm</a> &middot; <a href="../open-science.html">Open science</a> &middot; <a href="../history.html">Releases</a> &middot; <a href="../take-part.html">Take part</a> &middot; <a href="../funding.html">Funding and competing interests</a></p>
+    <p>Sebastian Sonntag, Tampere University. Edition v53.81, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>
