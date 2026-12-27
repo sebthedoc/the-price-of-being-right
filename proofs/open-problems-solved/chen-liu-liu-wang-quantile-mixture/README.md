@@ -36,7 +36,7 @@ The methods are elementary. For the conjecture: a mixture of two uniform laws an
 
 ## Note and archive
 
-A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.0.0 (it does not contain the classification), archived at [doi:10.5281/zenodo.25693128](https://doi.org/10.5281/zenodo.25693128).
+A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.1.0, which contains the classification, archived at [doi:10.5281/zenodo.25694356](https://doi.org/10.5281/zenodo.25694356).
 
 ## Files
 

@@ -7328,7 +7328,7 @@ Answers the uniqueness question left open by Anthropelos and Kardaras (2017): no
 
 *Limits.* The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
 
-*Note and archive.* A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.0.0, archived at [doi:10.5281/zenodo.25693128](https://doi.org/10.5281/zenodo.25693128).
+*Note and archive.* A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.1.0, which contains the classification, archived at [doi:10.5281/zenodo.25694356](https://doi.org/10.5281/zenodo.25694356).
 
 *Lean.* [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean); the classification is in [Classification.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Classification.lean), [Universal.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Universal.lean) and [Distance.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Distance.lean); standard axioms only. For n = 2 and all entries of Lambda equal to 1/2 the conclusion of the paper's Proposition 2 fails; for uniform marginals and other matrices Lambda the authors' question remains open, and the classification does not answer it. Proofs and Lean files are by AI; no human referee has examined them.
 
