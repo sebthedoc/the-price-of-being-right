@@ -1239,7 +1239,7 @@ lemma ty_col (ε : ℝ) (t : Fin 4) : ∑ w, ty k r ε t w = 4 * (1 - dd k r) :=
   rw [Fin.sum_univ_four]
   fin_cases t <;> simp [ty, PP] <;> ring
 
-lemma market (hk : 2 ≤ k) (ε : ℝ) (w : Fin 4) : ∑ i, CC k r ε i w = 0 := by
+lemma market (_hk : 2 ≤ k) (ε : ℝ) (w : Fin 4) : ∑ i, CC k r ε i w = 0 := by
   have h : ∑ t, (ty k r ε t w - (1 - dd k r)) = 0 := by
     rw [Finset.sum_sub_distrib, ty_row]; simp; ring
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
@@ -1536,7 +1536,7 @@ noncomputable def ev : Ag k r → ℝ :=
     (fun a => if a.2 = i0 k hk then ![0, l1 k r, l2 k r, l2 k r] a.1 else TT k r / 4)
     (fun p => if (p : ℕ) = 0 then sig k r else b0 k r)
 
-lemma sum_vt (s : Fin 4) (hs : True) : ∑ t, Vt s t = 0 := by
+lemma sum_vt (s : Fin 4) (_hs : True) : ∑ t, Vt s t = 0 := by
   rw [Fin.sum_univ_four]
   fin_cases s <;> simp [Vt]
 
@@ -1582,7 +1582,7 @@ lemma Jv (j i : Ag k r) (hj : j ≠ ref k r hk) :
             MM k r 2 3 = MM k r 0 1 ∧ MM k r 3 0 = MM k r 0 2 ∧ MM k r 3 1 = MM k r 0 2 ∧
             MM k r 3 2 = MM k r 0 1 ∧ MM k r 3 3 = MM k r 0 0 := by
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-            (unfold MM; congr 2; simp only [Fin.sum_univ_four]; simp [gt, bt] <;> ring)
+            (unfold MM; congr 2; simp only [Fin.sum_univ_four]; first | (simp [gt, bt]; done) | (simp [gt, bt]; ring))
         obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13⟩ := e1
         fin_cases s
         · exact absurd rfl hs
@@ -1591,7 +1591,7 @@ lemma Jv (j i : Ag k r) (hj : j ≠ ref k r hk) :
       · simp only [J_ps k r hk, Sum.elim_inr, mul_zero]
         rw [sum_type k (fun c => -hh k r * Vt s c), ← Finset.mul_sum, sum_vt s trivial]
         ring
-    · simp only [vv, ev, Sum.elim_inl, if_neg hm, sum_single]
+    · simp only [vv, ev, Sum.elim_inl, ite_eq_right hm, sum_single]
       rcases i with ⟨t, n⟩ | p
       · rw [J_ss k r hk, J_ss k r hk]
         simp only [Pi.sub_apply, Pi.single_apply]
@@ -1600,13 +1600,13 @@ lemma Jv (j i : Ag k r) (hj : j ≠ ref k r hk) :
           fun a b => hm (Prod.mk.inj (Sum.inl.inj (a.symm.trans b))).2
         by_cases h1 : (Sum.inl (t, n) : Ag k r) = Sum.inl (s, m)
         · have h2 := hex h1
-          rw [if_pos h1, if_neg h2, if_pos h1, if_neg h2]; ring
+          rw [ite_eq_left h1, ite_eq_right h2, ite_eq_left h1, ite_eq_right h2]; ring
         · by_cases h2 : (Sum.inl (t, n) : Ag k r) = Sum.inl (s, i0 k hk)
-          · rw [if_neg h1, if_pos h2, if_neg h1, if_pos h2]; ring
-          · rw [if_neg h1, if_neg h2, if_neg h1, if_neg h2]; ring
+          · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_right h1, ite_eq_left h2]; ring
+          · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h1, ite_eq_right h2]; ring
       · rw [J_ps k r hk, J_ps k r hk]; simp
   · by_cases hp : (p : ℕ) = 0
-    · simp only [vv, ev, Sum.elim_inr, dif_pos hp, if_pos hp]
+    · simp only [vv, ev, Sum.elim_inr, dite_eq_left hp, ite_eq_left hp]
       have hr0 : 0 < r := by have := p.isLt; omega
       rw [Fintype.sum_sum_type]
       simp only [Sum.elim_inl, Sum.elim_inr]
@@ -1637,7 +1637,7 @@ lemma Jv (j i : Ag k r) (hj : j ≠ ref k r hk) :
         field_simp
         rw [hSS]
         linear_combination (-(TT k r * b0 k r)) * hdn
-    · simp only [vv, ev, Sum.elim_inr, dif_neg hp, if_neg hp, sum_single]
+    · simp only [vv, ev, Sum.elim_inr, dite_eq_right hp, ite_eq_right hp, sum_single]
       rcases i with ⟨t, n⟩ | p'
       · rw [J_sp k r hk, J_sp k r hk]; simp
       · rw [J_pp k r hk, J_pp k r hk]
@@ -1645,10 +1645,10 @@ lemma Jv (j i : Ag k r) (hj : j ≠ ref k r hk) :
         have hp0 : p ≠ (⟨0, by have := p.isLt; omega⟩ : Fin r) := by simpa [Fin.ext_iff] using hp
         by_cases h1 : p' = p
         · have h2 : p' ≠ (⟨0, by have := p.isLt; omega⟩ : Fin r) := h1 ▸ hp0
-          rw [if_pos h1, if_neg h2, if_pos h1, if_neg h2]; ring
+          rw [ite_eq_left h1, ite_eq_right h2, ite_eq_left h1, ite_eq_right h2]; ring
         · by_cases h2 : p' = (⟨0, by have := p.isLt; omega⟩ : Fin r)
-          · rw [if_neg h1, if_pos h2, if_neg h1, if_pos h2]; ring
-          · rw [if_neg h1, if_neg h2, if_neg h1, if_neg h2]; ring
+          · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_right h1, ite_eq_left h2]; ring
+          · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h1, ite_eq_right h2]; ring
 
 lemma indep (y : Ag k r → ℝ) (hyref : y (ref k r hk) = 0)
     (hrow : ∀ i, i ≠ ref k r hk → ∑ j, vv k r hk j i * y j = 0) : ∀ j, y j = 0 := by
@@ -1703,7 +1703,7 @@ lemma indep (y : Ag k r → ℝ) (hyref : y (ref k r hk) = 0)
         intro q
         by_cases hq : (q : ℕ) = 0
         · have : q = ⟨0, hr0⟩ := by simpa [Fin.ext_iff] using hq
-          simp [vv, hq, this]; ring
+          simp [vv, this]; ring
         · have : q ≠ ⟨0, hr0⟩ := by simpa [Fin.ext_iff] using hq
           simp [vv, hq, this, Finset.sum_sub_distrib, Pi.single_apply]
       simp only [← Finset.sum_mul, hcol, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
@@ -1743,7 +1743,7 @@ lemma indep (y : Ag k r → ℝ) (hyref : y (ref k r hk) = 0)
         · subst hst
           simp [vv, hm, Pi.single_apply, sub_mul, ite_mul]
         · have hts : t ≠ s := Ne.symm hst
-          simp [vv, hm, hst, hts, Pi.single_apply]
+          simp [vv, hm, hst, hts]
     have h3 : ∀ F : Fin k → ℝ, ∑ s : Fin 4, ∑ m, (if s = t then F m else 0) = ∑ m, F m := by
       intro F
       rw [Finset.sum_comm]; simp
@@ -1755,13 +1755,13 @@ lemma indep (y : Ag k r → ℝ) (hyref : y (ref k r hk) = 0)
     rw [h3, h4]
     congr 1
     by_cases hn0 : n = i0 k hk
-    · rw [if_pos hn0, ← Finset.sum_neg_distrib]
+    · rw [ite_eq_left hn0, ← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl (fun m _ => ?_)
       by_cases hm : m = i0 k hk
-      · rw [if_pos hm, if_pos hm]; try simp
+      · rw [ite_eq_left hm, ite_eq_left hm]; simp
       · have h5 : n ≠ m := by rw [hn0]; exact Ne.symm hm
-        rw [if_neg hm, if_neg hm, if_neg h5, if_pos hn0, zero_sub]
-    · rw [if_neg hn0]
+        rw [ite_eq_right hm, ite_eq_right hm, ite_eq_right h5, ite_eq_left hn0, zero_sub]
+    · rw [ite_eq_right hn0]
       rw [Finset.sum_eq_single n (fun m _ hm => by
         have : n ≠ m := Ne.symm hm
         simp [this, hn0]) (by simp)]
@@ -1771,12 +1771,12 @@ lemma indep (y : Ag k r → ℝ) (hyref : y (ref k r hk) = 0)
     have h := hrows t n (by
       simp only [ref, ne_eq, Sum.inl.injEq, Prod.mk.injEq, not_and]
       intro _; exact hn)
-    rw [if_neg hn] at h
+    rw [ite_eq_right hn] at h
     linarith
   have hat : ∀ t : Fin 4, t ≠ 0 → a t = 0 := by
     intro t ht
     have h := hrows t (i0 k hk) (by simp [ref, ht])
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     have e : ∀ m : Fin k, (if m = i0 k hk then (0 : ℝ) else y (Sum.inl (t, m)))
         = -a t - (if m = i0 k hk then -a t else 0) := by
       intro m

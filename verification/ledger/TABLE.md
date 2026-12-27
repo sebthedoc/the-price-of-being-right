@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5865 items, 11184 records.
+5865 items, 11185 records.
 
 | State | Items |
 |---|---:|
@@ -24,7 +24,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
-| `ak-4agent-disproof` | Equal risk tolerances: det J_r<0 witnesses for n>=7 (4 states) and n>=5 (5 states) | lean | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
+| `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |
 | `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-equal-tolerance-multiplicity` | AK CARA game: equal tolerances do not force uniqueness for n=5..8; (4,3) multiplicity with max delta 0.5045688 | source-check | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-n3-uniqueness` | Anthropelos-Kardaras: Nash risk-sharing equilibrium is unique for three agents on a finite state space | lean | 2026-12-27 13:30 | claude-sonnet-5-6 | pass | 1 |

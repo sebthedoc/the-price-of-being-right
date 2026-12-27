@@ -166,7 +166,7 @@ A table asks of Palm, Chinese A shares, the warrants, Royal Dutch and Shell, and
 
 Traders who share risk may report other beliefs than their own, and so move the price. Anthropelos and Kardaras (2017) left open whether such a game has only one equilibrium with three traders or more. With three it has exactly one; with four of equal risk tolerance too. For every number from four on there are tolerances and beliefs with several, and equal tolerances do not rule this out for five or more traders and enough states. Not every part is checked by machine to the end; the section says which.
 
-- *Where.* Section 5.8. The Lean files are in the [companion repository](https://github.com/sebthedoc/risk-sharing-nonuniqueness), version 1.3.0 ([doi:10.5281/zenodo.25686140](https://doi.org/10.5281/zenodo.25686140)). The later cases with equal tolerances are not in that version; their Lean file is [AKEqualAll.lean](../../proofs/open-problems-solved/ak-4agent-disproof/AKEqualAll.lean). That some open set of beliefs has at least three equilibria is proved [on paper only](../../proofs/open-problems-solved/ak-4agent-disproof/THREE_EQUILIBRIA.md).
+- *Where.* Section 5.8. The Lean files are in the [companion repository](https://github.com/sebthedoc/risk-sharing-nonuniqueness), version 1.4.0 ([doi:10.5281/zenodo.25693270](https://doi.org/10.5281/zenodo.25693270)). Lean checks that some open set of beliefs has at least three equilibria with the degree theorem as a hypothesis, which is not formalised.
 
 ## What the evidence says
 
@@ -209,7 +209,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.92, 27 December 2026. Section 5.8 now says that with equal risk tolerances, in the cases where there can be two equilibria by the examples that Lean checked, an open set of beliefs has at least three. This is proved on paper only, not checked by machine.
+Edition v53.96, 27 December 2026. Section 5.8: at least three equilibria in strategic risk sharing is now checked by Lean with the degree theorem as a hypothesis, and the cited files are version 1.4.0.
 
 ## Background texts
 
