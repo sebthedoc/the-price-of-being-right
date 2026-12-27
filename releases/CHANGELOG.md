@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.93, 27 December 2026, 15:40 UTC
+
+Edition v53.93: Problem 229, a second Lean proof: the equivalence of the two pooling properties for S-distortion risk measures, now checked for every class of loss sequences between finite mixtures of independent identical ones and exchangeable ones. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; the result is modest. Problem 211: a correction of two references. The manuscript that proves some of the steps on paper is not part of the v1.3.0 release and is not yet public.
+
 ## v53.92, 27 December 2026, 15:34 UTC
 
 Edition v53.92: Problem 211 and Section 5.8 of the monograph: with equal risk tolerances, for seven or more agents and at least four states, or five or more and at least five, a non-empty open set of beliefs has at least three equilibria. This is a proof on paper and is not machine-checked. It is not shown for the beliefs of the Lean examples, and it rests on the cited degree theorem, Sard's theorem and the equivalence of the equations with Nash equilibrium. The argument is published with the Lean files.

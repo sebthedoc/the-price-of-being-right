@@ -11,8 +11,8 @@ The statement does not say that the beliefs for which Lean checks a negative det
 ## What it rests on
 
 - A witness checked by Lean: an equilibrium with det J_r < 0 ([`AKEqualAll.lean`](AKEqualAll.lean)).
-- J is the derivative of the map F below (proved on paper in the companion paper of release v1.3.0 of [risk-sharing-nonuniqueness](https://github.com/sebthedoc/risk-sharing-nonuniqueness)).
-- The degree theorem of that paper: if all equilibria of a game are regular, the signs of det J_r over them add up to +1. It uses classical degree theory, cited and not formalised.
+- J is the derivative of the map F below (proved on paper in the companion manuscript, which is not part of the v1.3.0 release and is not yet public).
+- The degree theorem of that manuscript: if all equilibria of a game are regular, the signs of det J_r over them add up to +1. It uses classical degree theory, cited and not formalised.
 - Sard's theorem.
 - That the equations below describe Nash equilibrium: a theorem of Anthropelos and Kardaras (2017), cited and not formalised.
 

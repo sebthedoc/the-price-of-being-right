@@ -7,10 +7,10 @@
   <title>Problem 229: Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 229: Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures">
-  <meta property="og:description" content="Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity.">
+  <meta property="og:description" content="Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; what is added is the discontinuous case with two or more scenarios. It is a modest result.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/guo-wang-xia-yang-risk-consistency-pooling.html">
-  <meta name="description" content="Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity.">
+  <meta name="description" content="Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; what is added is the discontinuous case with two or more scenarios. It is a modest result.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -155,11 +155,12 @@
 <section class="section-card"><h2>The question</h2>
 <p>Are the pooling properties [S-PE] and [S-PM] equivalent for S-distortion risk measures? (arXiv:2506.13435v2, after Theorem 5.)</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity.</p></section>
+<p>Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; what is added is the discontinuous case with two or more scenarios. It is a modest result.</p></section>
 <section class="section-card"><h2>What Lean checks</h2>
-<p><code>Pooling.spm_iff_spe</code> and <code>Pooling.spm_iff_good</code>, the characterisation, with the standard axioms only.</p></section>
+<p><code>Pooling.spm_iff_spe</code> and <code>Pooling.spm_iff_good</code>, the characterisation, with the standard axioms only.</p>
+<p><code>SDist.spe_iff_spm_iff_cond</code>, in a second file written and checked separately, gives the same equivalence and characterisation for every class of loss sequences that contains the finite mixtures of independent identical ones and consists of exchangeable ones; <code>SDist.gEx_spe</code> gives a discontinuous example that has the property. Standard axioms only. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/SDist.lean"><code>SDist.lean</code></a></p></section>
 <section class="section-card"><h2>Limits</h2>
-<p>Lean states the conditionally independent sequences in de Finetti form; the passage from the sequences of the paper to that form is not formalised. Losses are taken in [0,1]; the extension to losses in (-&infin;, 1] is not formalised. The list of citing papers that was searched is probably incomplete.</p></section>
+<p>That the conditionally independent sequences of the paper form such a class, and that exchangeable laws can be realised on the probability space of the paper, are standard steps that are not formalised. For the first file: Lean states the conditionally independent sequences in de Finetti form; the passage from the sequences of the paper to that form is not formalised. Losses are taken in [0,1]; the extension to losses in (-&infin;, 1] is not formalised. The list of citing papers that was searched is probably incomplete.</p></section>
 <section class="section-card"><h2>The checks</h2>
 <p>The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.</p></section>
 <nav class="turn" aria-label="Problem navigation">

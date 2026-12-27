@@ -3859,10 +3859,11 @@
     "question": "Are the pooling properties [S-PE] and [S-PM] equivalent for S-distortion risk measures?",
     "source": "Guo, Wang, Xia and Yang",
     "place": "arXiv:2506.13435v2, after Theorem 5",
-    "answer": "Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity.",
+    "answer": "Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; what is added is the discontinuous case with two or more scenarios. It is a modest result.",
     "theorems": [
       "Pooling.spm_iff_spe",
-      "Pooling.spm_iff_good"
+      "Pooling.spm_iff_good",
+      "SDist.spe_iff_spm_iff_cond"
     ],
     "edition": "v53.84",
     "part": false,

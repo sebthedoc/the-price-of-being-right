@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5864 items, 11182 records.
+5864 items, 11183 records.
 
 | State | Items |
 |---|---:|
-| verified | 2811 |
+| verified | 2810 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 176 |
+| changed | 177 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -112,6 +112,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `page:monograph/what-keeps-right/README.md` | The page of Chapter 4 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
 | `page:monograph/who-pays/README.md` | The page of Chapter 10 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:verification/predictions/README.md` | The page on the predictions written before looking | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 9 |
+| `pooling-s-distortion` | Guo-Wang-Xia-Yang: [S-PE] iff [S-PM] for S-distortion risk measures, without continuity | lean | 2026-12-27 17:38 | claude-sonnet-5-6 | pass | 2 |
 | `predictions-page/files-16-and-17` | The page of predictions: the words on the sixteenth and seventeenth file, and two half sentences | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `predictions-page/files-18-to-21` | The page of predictions: the words on the eighteenth to the twenty-first file | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 4 |
 | `predictions-page/files-22-to-27` | The page of predictions: the words on the twenty-second to the twenty-seventh file | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
@@ -4669,7 +4670,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `page:releases/HOW_TO_RELEASE.md` | How to release an edition | proof-read | 2026-12-25 19:48 | claude-opus-5-6 | pass | 2 |
 | `pc:prop:rise` | Noise and news if capacity is scarce | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `pc:prop:riseN` | Few rivals and a rising rent | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
-| `pooling-s-distortion` | Guo, Wang, Xia, Yang: [S-PE] iff [S-PM] for S-distortion risk measures | lean | 2026-12-27 00:00 | unknown | pass | 1 |
 | `pp:lem:pay` | Price path: repair read | proof-read | 2026-12-24 22:16 | claude-opus-5-6 | pass | 2 |
 | `pp:prop:two` | Price path: two-state proposition | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
 | `pp:thm:fact` | Price path: one-fact theorem | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
