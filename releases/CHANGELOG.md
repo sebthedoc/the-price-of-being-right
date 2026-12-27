@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.95, 27 December 2026, 17:01 UTC
+
+Edition v53.95: Problem 231: a short note and the Lean proof are now also published as a repository of their own, with release v1.0.0 and the Zenodo DOI 10.5281/zenodo.25693128. The statement and its limits are unchanged, and no priority is claimed.
+
 ## v53.94, 27 December 2026, 15:52 UTC
 
 Edition v53.94: Problem 230, more: among symmetric proper scoring rules with a fixed learning rate, the best constant of deterministic weighted majority with truthful experts is 1/(1 - m/2), about 3.19, approached as the learning rate tends to zero and with many experts. Lean checks the lower bound for every such rule and a rule that reaches it in the limit. Asymmetric rules, time-varying learning rates and randomised algorithms are open, so the question of the paper is answered only in part.

@@ -24,6 +24,10 @@ The other forms (i) and (ii) and the main statement, each of which implies (iii)
 
 The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
 
+## Note and archive
+
+A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.0.0, archived at [doi:10.5281/zenodo.25693128](https://doi.org/10.5281/zenodo.25693128).
+
 ## Files
 
 - [`QuantileMixture.lean`](QuantileMixture.lean)

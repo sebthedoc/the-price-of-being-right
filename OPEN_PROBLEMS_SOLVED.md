@@ -7328,6 +7328,8 @@ Answers the uniqueness question left open by Anthropelos and Kardaras (2017): no
 
 *Limits.* The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
 
+*Note and archive.* A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.0.0, archived at [doi:10.5281/zenodo.25693128](https://doi.org/10.5281/zenodo.25693128).
+
 *Lean.* [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean); standard axioms only.
 
 *Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
