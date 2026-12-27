@@ -1,0 +1,16 @@
+pareto iterations 39 residual 3.9e-11 growth 0.45026 predicted 0.45026 monotone True
+  y=0.5 h=2.9063 simulated 2.9064 +- 0.0012
+  y=1.0 h=3.4464 simulated 3.4475 +- 0.0020
+  y=3.0 h=8.1966 simulated 8.2064 +- 0.0188
+  y=5.0 h=20.2140 simulated 20.3871 +- 0.1895
+student iterations 399 residual 8.2e-10 growth 0.45026 predicted 0.45026 monotone True
+  y=0.5 h=1.0693 simulated 1.0688 +- 0.0004
+  y=1.0 h=1.4120 simulated 1.4116 +- 0.0006
+  y=3.0 h=4.1291 simulated 4.1235 +- 0.0038
+  y=5.0 h=10.6589 simulated 10.6296 +- 0.0334
+delta 0.0002: ln rho 8.5174, ln bound 8.4575, contradiction True, step 3 ok True
+delta 0.0001: ln rho 9.2104, ln bound 8.4562, contradiction True, step 3 ok True
+delta 1e-05: ln rho 11.5129, ln bound 8.4548, contradiction True, step 3 ok True
+delta 1e-07: ln rho 16.1181, ln bound 8.4546, contradiction True, step 3 ok True
+delta 0.00021: ln rho 8.4686, ln bound 8.4576, contradiction True, step 3 ok True
+delta 0.0003: ln rho 8.1120, ln bound 8.4588, contradiction False, step 3 ok True

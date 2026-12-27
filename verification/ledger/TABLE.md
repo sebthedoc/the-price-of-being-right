@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5875 items, 11199 records.
+5876 items, 11200 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 188 |
+| changed | 189 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -100,6 +100,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
+| `order-book-equilibrium` | Disproof of the Çetin-Waelbroeck conjecture on fat-tailed limit order books | proof-read | 2026-12-28 00:16 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:docs/open-science.html` | The page on open science, long version: the parts on our own process | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |

@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 61 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 62 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -507,6 +507,13 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** Y. Giannakopoulos and J. Hahn, arXiv:2609.35711v3.
 - **Already done:** For one additive buyer and independent items, there is a product distribution with finitely many items and finitely many values such that REV > 2.2007 · max{SREV, BREV}. The witness is a truthful, individually rational mechanism that sells lotteries (it is randomised). The instance is obtained from a many-items limit and is astronomically large. Compared with the lower bound 2.19 stated by Giannakopoulos and Hahn (arXiv 2609.35711v3), this is a small numerical increase for randomised mechanisms; the upper bound 2.5 and the exact ratio remain open. The authors of that paper report having seen slightly better, unpublished instances, so we claim no priority. Partial result, computer-assisted, not peer reviewed. Written by AI and checked by a second AI agent; not machine-checked in Lean; no human referee. [Proof and files](proofs/new-results/srev-brev-randomised/README.md)
 - **Still open:** The exact ratio between the upper bound 2.5 and the known lower bounds.
+
+### T2-60. A disproof of the Çetin-Waelbroeck conjecture on competition among insiders in fat-tailed limit order books
+
+- **Status:** Paper proof, independently checked by an AI agent; not machine-checked, not refereed.
+- **Source:** U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).
+- **Already done:** Çetin and Waelbroeck (Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31)) conjectured that in their one-period limit order book an equilibrium with unbounded values can exist only if the number N of insiders exceeds the limit of the derivative of E[V | V > x] (published version; the arXiv version has "at least"), unless that limit equals 1. For Pareto and Student values with tail index alpha the limit is alpha/(alpha - 1) > 1, so the conjecture rules out a single insider. This is false: with one insider an equilibrium exists for Pareto values on [1, infinity) with any alpha > 1, and for symmetric atomless values with tails of order v^(-alpha), alpha > 1, which includes Student t. In the other direction, for Pareto values with 1 < alpha <= 1.0002 no equilibrium exists for any number N >= 2 of insiders; this constant is not sharp. Open: for two or more insiders, which tail indices admit an equilibrium. The later SSRN revision of the source paper was not read. [Proof and files](proofs/new-results/order-book-equilibrium/README.md)
+- **Still open:** For two or more insiders, which tail indices admit an equilibrium.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 
