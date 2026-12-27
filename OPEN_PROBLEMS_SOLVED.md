@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 202 published open problems in this field (162 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 218 published open problems in this field (163 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -215,6 +215,7 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [228. Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false](#problem-228-spos-two-machines-conjecture-3) | Chen, Giessler, Mamageishvili, Mihalák and Penna, 2020 | No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ. | whole | [Main.lean](proofs/open-problems-solved/spos-two-machines-conjecture-3/Main.lean) |
 | [229. Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures](#problem-229-guo-wang-xia-yang-risk-consistency-pooling) | Guo, Wang, Xia and Yang, 2026 | Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. | whole | [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean) |
 | [230. Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2](#problem-230-roughgarden-schrijvers-spherical-weighted-majority) | Roughgarden and Schrijvers, 2017 | It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. | whole | [SelfishExperts.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/SelfishExperts.lean) |
+| [231. Risk aggregation: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures is false](#problem-231-chen-liu-liu-wang-quantile-mixture) | Chen, Liu, Liu and Wang | Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority. | whole | [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -7306,3 +7307,24 @@ Answers the uniqueness question left open by Anthropelos and Kardaras (2017): no
 
 ---
 
+### Problem 231: Risk aggregation: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures is false (Whole)
+
+**Source:** Chen, Liu, Liu and Wang, arXiv:2007.12338v2, Conjecture 1 (Mathematical Finance 32, 421-451; the journal text was not read).
+
+**Whole or part:** whole.
+
+*The question.* Take a law F with a decreasing density and positive weights lambda_1, ..., lambda_n that add to one, and let F^a be the law of aX when X has law F. Is every law of a sum with marginals F^(n lambda_1), ..., F^(n lambda_n) also the law of a sum with all n marginals equal to F? This is form (iii), the weakest form of the conjecture.
+
+*The answer.* Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority.
+
+*What Lean checks.* `QuantileMixture.conjecture_iii_false`: for every n of at least 2 and all positive weights that are not all equal, form (iii) fails for a mixture F of two uniform laws. `QuantileMixture.not_subset` states the condition on F, and `QuantileMixture.F_eq_withDensity` and `QuantileMixture.density_antitone` show that F has a decreasing density. Standard axioms only.
+
+*Not formalised.* The other forms (i) and (ii) and the main statement, each of which implies (iii), are therefore false too; that step is an argument by hand. So are the versions for increasing and for strictly decreasing densities, and an example with uniform laws for n = 2. None of these is in Lean. The paper speaks of random variables on an atomless space and Lean of couplings; that the two give the same laws is standard and not formalised.
+
+*Limits.* The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
+
+*Lean.* [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---

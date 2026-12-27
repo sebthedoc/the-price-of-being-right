@@ -3882,5 +3882,22 @@
     "edition": "v53.85",
     "part": false,
     "main": "SelfishExperts.lean"
+  },
+  {
+   "name": "chen-liu-liu-wang-quantile-mixture",
+   "title": "Risk aggregation: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures is false",
+   "question": "Take a law F with a decreasing density and positive weights lambda_1, ..., lambda_n that add to one, and let F^a be the law of aX when X has law F. Is every law of a sum with marginals F^(n lambda_1), ..., F^(n lambda_n) also the law of a sum with all n marginals equal to F? This is form (iii), the weakest form of the conjecture.",
+   "source": "Chen, Liu, Liu and Wang",
+   "place": "arXiv:2007.12338v2, Conjecture 1 (Mathematical Finance 32, 421-451; the journal text was not read)",
+   "answer": "Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority.",
+   "theorems": [
+    "QuantileMixture.conjecture_iii_false",
+    "QuantileMixture.not_subset",
+    "QuantileMixture.F_eq_withDensity",
+    "QuantileMixture.density_antitone"
+   ],
+   "edition": "v53.89",
+   "part": false,
+   "main": "QuantileMixture.lean"
   }
 ]

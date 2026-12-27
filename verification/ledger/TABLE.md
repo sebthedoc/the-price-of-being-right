@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5860 items, 11178 records.
+5861 items, 11179 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 171 |
+| changed | 172 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -39,6 +39,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/seeing-wrong` | Chapter 3 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
 | `chapter:monograph/what-helps` | Chapter 12, Remedies, in v52.0 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
+| `chen-liu-liu-wang-quantile-mixture` | Chen-Liu-Liu-Wang Conjecture 1 (quantile mixtures and aggregation sets) is false | lean | 2026-12-27 17:10 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-no-stopping-rule` | DHR horizons: no constant approximation by any stopping rule | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `doumas-conj25` | Doumas Conjecture 2.5: a_p is decreasing | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |

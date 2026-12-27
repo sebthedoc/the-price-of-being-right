@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.89, 27 December 2026, 15:11 UTC
+
+Edition v53.89: Problem 231: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures and the sets of laws of sums is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority. The method is elementary, and the consequences beyond the Lean statement are arguments by hand. Totals: 218 solved, 163 in full and 55 in part; 10 disagreements.
+
 ## v53.88, 27 December 2026, 14:52 UTC
 
 Edition v53.88: Problem 227, more: the rate is now settled in the case without hedging, G = {0}. For bounded F the plug-in error of a q-regular risk measure is at most a constant times N^(-min(1/q, 1/2)), and Lean now also checks that for every q > 1 some q-regular risk measure attains this exponent, which earlier editions gave as an argument on paper. The result is modest and the proof is short and elementary. The hedged functional of Theorem 2.2 is not treated.
