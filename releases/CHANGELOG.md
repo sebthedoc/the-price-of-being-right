@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.94, 27 December 2026, 15:52 UTC
+
+Edition v53.94: Problem 230, more: among symmetric proper scoring rules with a fixed learning rate, the best constant of deterministic weighted majority with truthful experts is 1/(1 - m/2), about 3.19, approached as the learning rate tends to zero and with many experts. Lean checks the lower bound for every such rule and a rule that reaches it in the limit. Asymmetric rules, time-varying learning rates and randomised algorithms are open, so the question of the paper is answered only in part.
+
 ## v53.93, 27 December 2026, 15:40 UTC
 
 Edition v53.93: Problem 229, a second Lean proof: the equivalence of the two pooling properties for S-distortion risk measures, now checked for every class of loss sequences between finite mixtures of independent identical ones and exchangeable ones. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; the result is modest. Problem 211: a correction of two references. The manuscript that proves some of the steps on paper is not part of the v1.3.0 release and is not yet public.
