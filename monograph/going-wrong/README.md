@@ -164,9 +164,9 @@ A table asks of Palm, Chinese A shares, the warrants, Royal Dutch and Shell, and
 
 ### More than one equilibrium among a few large traders
 
-Traders who share risk may report other beliefs than their own, and so move the price. Anthropelos and Kardaras (2017) left open whether such a game has only one equilibrium with three traders or more. With three it has exactly one; with four of equal risk tolerance too. For every number from four on there are tolerances and beliefs with several, and equal tolerances do not rule this out for five to eight traders and enough states. Not every part is checked by machine to the end; the section says which.
+Traders who share risk may report other beliefs than their own, and so move the price. Anthropelos and Kardaras (2017) left open whether such a game has only one equilibrium with three traders or more. With three it has exactly one; with four of equal risk tolerance too. For every number from four on there are tolerances and beliefs with several, and equal tolerances do not rule this out for five or more traders and enough states. Not every part is checked by machine to the end; the section says which.
 
-- *Where.* Section 5.8. The Lean files are in the [companion repository](https://github.com/sebthedoc/risk-sharing-nonuniqueness), version 1.3.0 ([doi:10.5281/zenodo.25686140](https://doi.org/10.5281/zenodo.25686140)).
+- *Where.* Section 5.8. The Lean files are in the [companion repository](https://github.com/sebthedoc/risk-sharing-nonuniqueness), version 1.3.0 ([doi:10.5281/zenodo.25686140](https://doi.org/10.5281/zenodo.25686140)). The later cases with equal tolerances are not in that version; their Lean file is [AKEqualAll.lean](../../proofs/open-problems-solved/ak-4agent-disproof/AKEqualAll.lean).
 
 ## What the evidence says
 
@@ -209,7 +209,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.87, 27 December 2026. Section 5.8 now says whether a game among a few large traders who share risk has only one equilibrium, a question that Anthropelos and Kardaras left open: with three traders, and with four of equal risk tolerance, it has exactly one; from four on there can be several. The section says which parts are checked by machine. The result is in the solved open problems since an earlier edition; it was not in the text of the chapter.
+Edition v53.91, 27 December 2026. Section 5.8 now says that equal risk tolerances do not rule out a second equilibrium with seven or more traders and four states, or five or more traders and five states. Before, nine or more traders were open. Still open are three states with five or more traders, and four states with five or six.
 
 ## Background texts
 

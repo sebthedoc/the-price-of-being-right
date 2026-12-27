@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5862 items, 11180 records.
+5863 items, 11181 records.
 
 | State | Items |
 |---|---:|
-| verified | 2812 |
+| verified | 2811 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 173 |
+| changed | 175 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -24,6 +24,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
+| `ak-4agent-disproof` | Equal risk tolerances: det J_r<0 witnesses for n>=7 (4 states) and n>=5 (5 states) | lean | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
 | `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-equal-tolerance-multiplicity` | AK CARA game: equal tolerances do not force uniqueness for n=5..8; (4,3) multiplicity with max delta 0.5045688 | source-check | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-n3-uniqueness` | Anthropelos-Kardaras: Nash risk-sharing equilibrium is unique for three agents on a finite state space | lean | 2026-12-27 13:30 | claude-sonnet-5-6 | pass | 1 |
@@ -90,6 +91,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
@@ -4441,7 +4443,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mm:thm:alloc` | Optimal precision split: one step of part (3) | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 4 |
 | `mm:thm:exact` | Changed words: mm:thm:exact | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 3 |
 | `mm:thm:uniform` | Two marks: uniform bounds | proof-read | 2026-12-25 12:11 | claude-opus-5-6 | pass | 3 |
-| `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `monograph/chapter-4/numbers` | Chapter 4: the numbers of Sections 4.3.10 and 4.3.13 | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 8 |
 | `monograph/chapter-4/text` | Chapter 4, What keeps prices right: the sentences that are new against the older texts | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 8 |
 | `monograph/new-results#earn-1.48` | 'earn 1.48 per unit of time' | proof-read | 2026-12-25 20:56 | claude-opus-5-6 | pass | 2 |

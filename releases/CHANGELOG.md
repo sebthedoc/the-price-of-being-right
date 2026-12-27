@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.91, 27 December 2026, 15:21 UTC
+
+Edition v53.91: Problem 211, more: with equal risk tolerances there can be more than one equilibrium for seven or more agents with at least four states, and for five or more agents with at least five states; nine or more agents were open before. Lean checks an equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem, and the description of equilibrium by equations is a theorem of Anthropelos and Kardaras; both are cited and not formalised. The new Lean file goes beyond release v1.3.0 of the companion repository. Section 5.8 of the monograph is brought up to date.
+
 ## v53.90, 27 December 2026, 15:16 UTC
 
 Edition v53.90: Problem 232: a conjecture of Nutz and Zhang on reward design in risk-taking contests (Remark 3.13(b)) is false as stated. At target rank 2 with four or more players, one prize can do better than two. The conjectured lower bound does hold for target ranks of 3 and more, and for rank 2 with three players. The equilibrium and the formula for the objective are taken from the paper. A modest to fair result. Totals: 219 solved, 164 in full and 55 in part; 10 disagreements.
