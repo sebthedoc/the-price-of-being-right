@@ -3964,5 +3964,20 @@
    "edition": "v53.103",
    "part": false,
    "main": "LearnerRatio.lean"
+  },
+  {
+   "name": "mccarthy-mikkola-thomas-mixture-preorder",
+   "title": "Is a closed mixture preorder always multi-representable?",
+   "question": "The authors study preferences on a mixture space that need not be complete. With the weak topology, a representation by a set of mixture-preserving functions (MR) implies that the graph of the preference is closed (Cl). They write: \"For us, it is an open question whether Cl and MR are equivalent.\"",
+   "source": "McCarthy, Mikkola and Thomas",
+   "place": "arXiv:2102.06898; J. Math. Econ. 97, 102538",
+   "answer": "Every closed mixture preorder has a mixture-preserving multi-representation: for mixture spaces with the weak topology, Cl is equivalent to MR, in any dimension. This answers the question left open by McCarthy, Mikkola and Thomas (arXiv:2102.06898; J. Math. Econ. 97, 102538).",
+   "theorems": [
+    "closed_mixture_preorder_multi_representable",
+    "multi_representable_closed"
+   ],
+   "edition": "v53.106",
+   "part": false,
+   "main": "Mixture.lean"
   }
 ]

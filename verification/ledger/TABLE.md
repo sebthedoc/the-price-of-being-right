@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5870 items, 11194 records.
+5874 items, 11198 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 183 |
+| changed | 187 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -42,6 +42,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/what-helps` | Chapter 12, Remedies, in v52.0 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `chen-liu-liu-wang-quantile-mixture` | Quantile mixtures: inclusion holds on M_D iff Lambda is a permutation; universal marginal | lean | 2026-12-27 19:49 | claude-sonnet-5-6 | pass | 2 |
+| `condorcet-winning-sets` | Condorcet winning sets of size 3 for at most 13 voters | proof-read | 2026-12-27 23:32 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-no-stopping-rule` | DHR horizons: no constant approximation by any stopping rule | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `dobzinski-shaulker-bilateral-trade-gap` | Shared minimum seller and L-shape bound: Lean files | lean | 2026-12-27 23:10 | claude-sonnet-5-6 | pass | 3 |
@@ -96,6 +97,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
+| `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
@@ -116,6 +118,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `page:monograph/what-keeps-right/README.md` | The page of Chapter 4 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
 | `page:monograph/who-pays/README.md` | The page of Chapter 10 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:verification/predictions/README.md` | The page on the predictions written before looking | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 9 |
+| `policy-stability-discounting` | Policy-wise stability and long-run discounting, Borel state spaces | proof-read | 2026-12-27 23:33 | claude-sonnet-5-6 | pass | 1 |
 | `pooling-s-distortion` | Guo-Wang-Xia-Yang: [S-PE] iff [S-PM] for S-distortion risk measures, without continuity | lean | 2026-12-27 17:38 | claude-sonnet-5-6 | pass | 2 |
 | `predictions-page/files-16-and-17` | The page of predictions: the words on the sixteenth and seventeenth file, and two half sentences | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `predictions-page/files-18-to-21` | The page of predictions: the words on the eighteenth to the twenty-first file | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 4 |
@@ -123,6 +126,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `predictions-page/files-28-to-41` | The page of predictions: the words on the twenty-eighth to the forty-first file | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-42-to-45-and-house` | The page of predictions: the forty-second to the forty-fifth file, and a count of our own on British trusts | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-46-and-47-and-outcomes` | The page of predictions: the last two files, and what became of twenty-two forecasts | source-check | 2026-12-25 23:02 | claude-opus-5-6 | pass | 2 |
+| `radner-two-equilibria` | Two Radner equilibria: diff check of the publishable proof | proof-read | 2026-12-27 23:37 | claude-sonnet-5-6 | pass | 1 |
 | `ring-multicast-conj43` | Ring multicast games have POPoA arbitrarily close to 2 | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |

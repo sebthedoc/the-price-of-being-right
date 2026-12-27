@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 57 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 60 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -479,6 +479,27 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** Ekstrom and Vaicenavicius, arXiv 1509.00686v1, Section 5.1, call it an "intuitive conjecture" that the value V should be decreasing in the volatility, and prove it under a condition that fails for normal priors.
 - **Already done:** Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift X is unknown, independent of W, with any distribution, and the price is all that the seller sees. The best expected price that can be got by selling before a time T never rises when sigma rises. The proof writes the noisier price as the calmer one times an independent martingale and shows that, after a change of measure, the extra noise is only a random draw by the seller, which cannot help. Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. The question is stated in the 2015 arXiv version; we could not read the 2016 journal version or the authors' Uppsala thesis, and the argument is short, so it may be known. We found no earlier proof. No priority is claimed. [Theorem and proof](proofs/new-results/volatility-selling/README.md)
 - **Still open:** A check by a human referee, a Lean formalisation, and a comparison with the journal version and the thesis that were not read.
+
+### T2-56. Condorcet winning sets of three candidates: at most 13 voters
+
+- **Status:** Part: paper proof, not machine-checked
+- **Source:** SIGecom Exchanges 24(1), Conjecture 3.3; the best general bound we know is five (Song, Nguyen and Lin, arXiv:2506.22133).
+- **Already done:** A part: with at most 13 voters, and any number of candidates, three candidates always suffice: there is a set of at most three such that no other candidate is ranked above all of them by half or more of the voters. So a counterexample needs at least 14 voters. With at most five voters two candidates suffice, which cannot be raised to six voters, by an example of Geist. Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. The proof combines Scarf's lemma with an elementary count and may be known to specialists. We found no earlier statement for up to 13 voters. No priority is claimed. (For up to five voters the bound of three already follows from Elkind, Lang and Saffidine.) [Proof and files](proofs/new-results/condorcet-winning-sets/README.md)
+- **Still open:** Whether three candidates always suffice.
+
+### T2-57. For state spaces that are Borel subsets of a Polish space, stability of every stationary policy is equivalent to the long-run discount condition
+
+- **Status:** Paper proof, not machine-checked
+- **Source:** Peng, Stachurski and Yeh, arXiv:2612.38181v1, Appendix B.
+- **Already done:** For the linear decision processes of Theorem 4.1(a) of Peng, Stachurski and Yeh (arXiv:2612.38181v1), with the additional assumption that the state space X is a Borel subset of a Polish space, there is a stationary Borel policy sigma with rho(K_sigma) = rho(D). Hence rho(K_sigma) < 1 for every stationary policy sigma if and only if the long-run discount condition rho(D) < 1 holds. This answers, for such state spaces, the question left open in Appendix B of that paper. General separable metric state spaces are not covered. Special cases were known: finite models (Proposition 5.1 of the paper); a uniform version for substochastic kernels (Pliska 1978, as reported by James and Collins); countable state spaces with discount factors at most one (James and Collins, J. Appl. Prob. 43, 2006); and, under stronger compactness assumptions, results from nonlinear Perron-Frobenius theory and risk-sensitive control. The proof has not been refereed or formalised. The same equivalence holds under Theorem 4.1(b) with finite A, G Borel and X a Borel subset of a Polish space, with no Feller condition. Written by AI; one step replaced and checked by further AI sessions; no human referee. Significance is modest. [Proof and files](proofs/new-results/policy-stability-discounting/README.md)
+- **Still open:** General separable metric state spaces, and a check by a human referee.
+
+### T2-58. Two Radner equilibria with exponential utilities for the same data
+
+- **Status:** Paper proof, not machine-checked
+- **Source:** L. Escauriaza, D. C. Schwarz and H. Xing, Ann. Appl. Probab. 32 (2022), arXiv:2008.03500v3, Remark 3.5: "Uniqueness of equilibrium remains an important open question, which we left for future investigation."
+- **Already done:** For two agents with equal risk tolerances and a two-dimensional Brownian state, there exist terminal data satisfying Assumption 3.3 of [ESX] for which at least two Radner equilibria in the sense of Definition 2.1 have distinct stock price processes. The drift of the state is zero and its diffusion matrix is the identity. The dividend is C^3 with Gaussian decay. Both equilibria have bounded Markovian gradients and stock volatility nonzero almost everywhere with respect to time times probability. Thus Assumption 3.3 alone does not ensure uniqueness. Paper proof, found, written and reviewed by AI systems. Not machine-checked; no human referee. No priority is claimed. Not asserted: different initial prices, an exact number of equilibria, a positive lower bound for the volatility, multiplicity for a fixed dividend at arbitrarily short horizons, or priority over every later publication. [Proof and files](proofs/new-results/radner-two-equilibria/README.md)
+- **Still open:** A check by a human referee and a Lean formalisation.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 

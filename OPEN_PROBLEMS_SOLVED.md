@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 221 published open problems in this field (165 in full and 56 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 222 published open problems in this field (166 in full and 56 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -219,6 +219,7 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [232. Risk-taking contests: the lower bound conjectured by Nutz and Zhang on the optimal number of prizes is false as stated](#problem-232-nutz-zhang-contest-cutoff) | Nutz and Zhang | False as stated: at target rank k = 2 with four or more players, when the drift is close enough to the largest that the model allows, one prize does better than two, so k <= j fails. The lower bound k <= j does hold for every k >= 3, and for k = 2 with three players. The result is modest to fair and rests on the equilibrium and the objective as the paper gives them (Proposition 2.3 and Lemma 3.9(ii)). | whole | [Main.lean](proofs/open-problems-solved/nutz-zhang-contest-cutoff/Main.lean) |
 | [233. Bilateral trade with correlated values: a stronger limit for deterministic mechanisms](#problem-233-dobzinski-shaulker-bilateral-trade-gap) | Dobzinski and Shaulker | Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every ε>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-ε. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed. | part | [BicGap.lean](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/BicGap.lean) |
 | [234. Learning by word of mouth: the 4/3 bound conjectured by Jackson, Malladi and McAdams](#problem-234-jackson-malladi-mcadams-learner-ratio) | Jackson, Malladi and McAdams | Yes, the conjecture is true. In the single-chain setting of Proposition 2 of Jackson, Malladi and McAdams (arXiv:2608.18283; also Proposition 4 of arXiv:1812.03354), for every chain length t >= 1 the Bayesian learner's probability of a correct guess is at most 4/3 times that of the best of the three limited learners (survival, content, naive). The constant 4/3 is the best possible at every t (a supremum, approached as the prior tends to 1/2 from above). We are not aware of an earlier proof. | whole | [LearnerRatio.lean](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/LearnerRatio.lean) |
+| [235. Is a closed mixture preorder always multi-representable?](#problem-235-mccarthy-mikkola-thomas-mixture-preorder) | McCarthy, Mikkola and Thomas | Every closed mixture preorder has a mixture-preserving multi-representation: for mixture spaces with the weak topology, Cl is equivalent to MR, in any dimension. This answers the question left open by McCarthy, Mikkola and Thomas (arXiv:2102.06898; J. Math. Econ. 97, 102538). | whole | [Mixture.lean](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/Mixture.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -7403,5 +7404,27 @@ Answers the uniqueness question left open by Anthropelos and Kardaras (2017): no
 *Lean.* [LearnerRatio.lean](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/LearnerRatio.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/README.md).
 
 *Verification.* The proof and the Lean file were made by AI and read by a second AI agent. No human referee has examined the work. The search for an earlier proof was limited: journal versions behind paywalls and citing papers were not checked systematically. The authors have not been contacted.
+
+---
+
+### Problem 235: Is a closed mixture preorder always multi-representable? (Whole)
+
+**Source:** McCarthy, Mikkola and Thomas, arXiv:2102.06898; J. Math. Econ. 97, 102538.
+
+**Whole or part:** whole.
+
+*The question.* The authors study preferences on a mixture space that need not be complete. With the weak topology, a representation by a set of mixture-preserving functions (MR) implies that the graph of the preference is closed (Cl). They write: "For us, it is an open question whether Cl and MR are equivalent."
+
+*The answer.* Every closed mixture preorder has a mixture-preserving multi-representation: for mixture spaces with the weak topology, Cl is equivalent to MR, in any dimension. This answers the question left open by McCarthy, Mikkola and Thomas (arXiv:2102.06898; J. Math. Econ. 97, 102538).
+
+*What Lean checks.* The convex-set form of the statement, with the weak topology given by linear functionals, is verified in Lean 4 / Mathlib using only the standard axioms; the reduction from abstract mixture spaces (Hausner's embedding and affine extension) is standard and not formalised.
+
+*Not formalised.* The reduction from abstract mixture spaces to convex sets (Hausner's embedding and affine extension) is standard and not formalised.
+
+*Limits.* Nothing is claimed about weaker continuity conditions than a closed graph. The publisher's version of the article was not read.
+
+*Lean.* [Mixture.lean](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/Mixture.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/README.md).
+
+*Verification.* The proof is short and elementary. We have found no earlier solution, but the literature search was not exhaustive. The proof and the Lean file were made by AI and checked by a second AI agent; no human referee has examined the work.
 
 ---
