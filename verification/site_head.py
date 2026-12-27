@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What every page of docs/ shares: the short menu, the links in the foot, the edition there, the favicon and the Open Graph tags.
+"""What every page of docs/ shares: the menu, the links in the foot, the edition there, the favicon and the Open Graph tags.
 
   site_head.py            write them into every page of docs/
 
@@ -9,8 +9,12 @@ import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 SITE = 'https://sebthedoc.github.io/the-price-of-being-right/'
-CORE = (('index.html', 'Overview'), ('our-results.html', 'Results'), ('solved-problems.html', 'Open problems solved'),
-        ('disagreements.html', 'Disagreements'), ('chapters/index.html', 'The monograph'), ('checked.html', 'How it is checked'), ('about.html', 'About'))
+# the menu: two rows, every page listed; the first is what was found, the second is about the project
+ROWS = ((('index.html', 'Overview'), ('our-results.html', 'Results'), ('solved-problems.html', 'Open problems solved'),
+         ('disagreements.html', 'Disagreements'), ('chapters/index.html', 'The monograph'), ('test-it.html', 'Empirical tests'),
+         ('open-questions.html', 'Open questions')),
+        (('open-science.html', 'Open science'), ('swarm.html', 'Swarm'), ('checked.html', 'How it is checked'), ('history.html', 'Releases'),
+         ('take-part.html', 'Take part'), ('about.html', 'About'), ('funding.html', 'Funding')))
 MORE = (('test-it.html', 'Empirical tests'), ('open-questions.html', 'Open questions'), ('swarm.html', 'Swarm'), ('open-science.html', 'Open science'),
         ('history.html', 'Releases'), ('take-part.html', 'Take part'), ('funding.html', 'Funding and competing interests'))
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E"
@@ -20,18 +24,25 @@ FOOTER = re.compile(r'(<footer class="site-footer">)(.*?)(</footer>)', re.S)
 EDITION = re.compile(r'Edition v\d+\.\d+, \d+ [A-Z][a-z]+ \d{4}\.')
 
 
+def menu_rows(here, up=''):
+    """What stands inside the menu of a page: here is the item to mark, up the way back to docs/."""
+    return ''.join('\n        <div class="nav-row%s">%s\n        </div>' % (' nav-row-quiet' if n else '', ''.join(
+        '\n          <a %shref="%s%s">%s</a>' % ('class="active" aria-current="page" ' if to == here else '', up, to, text) for to, text in row))
+        for n, row in enumerate(ROWS))
+
+
 def apply(name, s, edition=None):
     """The page docs/NAME with what every page shares. edition: the line "Edition vX.Y, D Month YYYY." for its foot."""
     up = '../' * name.count('/')
 
     def nav(m):
-        active = re.search(r'class="active" href="(?:\.\./)*([^"]+)"', m[2])
+        active = re.search(r'class="active"(?: aria-current="page")? href="(?:\.\./)*([^"]+)"', m[2])
         here = active[1] if active else name
         if name.startswith('chapters/'):
             here = 'chapters/index.html'
         elif name.startswith('results/'):
             here = 'our-results.html'
-        return m[1] + ''.join('\n        <a %shref="%s%s">%s</a>' % ('class="active" ' if to == here else '', up, to, text) for to, text in CORE) + m[3]
+        return m[1] + menu_rows(here, up) + m[3]
     s = NAV.sub(nav, s)
 
     def foot(m):

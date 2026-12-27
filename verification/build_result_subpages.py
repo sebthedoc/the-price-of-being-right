@@ -19,6 +19,8 @@ import pathlib
 import re
 from typing import Dict, List, Tuple
 
+import site_head
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE_HTML = ROOT / "verification" / "our_results_source.html"
 OUT_OVERVIEW = ROOT / "docs" / "our-results.html"
@@ -121,16 +123,6 @@ WORDS_LEDGER_IDS: Dict[int, List[str]] = {
     23: ["wn:thm:same_law", "wn:thm:cap"],
 }
 
-NAV_ITEMS = [
-    ("index.html", "Overview"),
-    ("our-results.html", "Results"),
-    ("solved-problems.html", "Open problems solved"),
-    ("disagreements.html", "Disagreements"),
-    ("chapters/index.html", "The monograph"),
-    ("checked.html", "How it is checked"),
-    ("about.html", "About"),
-]
-
 CHAPTER_TITLES: Dict[int, str] = {
     3: "Seeing a wrong price",
     4: "What keeps prices right",
@@ -157,11 +149,7 @@ def load_solved_counts_by_chapter() -> Dict[int, int]:
 
 
 def render_nav(prefix: str = "") -> str:
-    lines = []
-    for href, label in NAV_ITEMS:
-        cls = ' class="active"' if href == "our-results.html" else ""
-        lines.append(f'        <a{cls} href="{prefix}{href}">{label}</a>')
-    return "\n".join(lines)
+    return site_head.menu_rows("our-results.html", prefix).lstrip("\n")
 
 
 def classify_result(num: int, table_status: str, proof_html: str) -> Tuple[str, List[Tuple[str, str]]]:

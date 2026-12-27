@@ -94,41 +94,49 @@ a:hover {
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.92rem;
+  flex-direction: column;
+  gap: 0.4rem;
   flex-basis: 100%;
 }
 
-.repo {
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.3rem;
+  font-size: 0.86rem;
 }
 
-.repo:hover {
-  color: var(--surface);
-  background: var(--accent);
-  text-decoration: none;
+.nav-row-quiet {
+  font-size: 0.82rem;
 }
 
 .nav a {
-  color: var(--muted);
+  color: var(--ink);
   font-weight: 500;
-  padding-bottom: 2px;
-  border-bottom: 2px solid transparent;
+  line-height: 1.4;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.nav-row-quiet a {
+  color: var(--muted);
+  font-weight: 400;
+  padding: 0.1rem 0.6rem;
+  border-style: dashed;
 }
 
 .nav a:hover {
-  color: var(--ink);
+  color: var(--accent);
+  border-color: var(--accent);
   text-decoration: none;
 }
 
-.nav a.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.nav a.active,
+.nav a.active:hover {
+  color: var(--surface);
+  background: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 main {
@@ -650,7 +658,11 @@ table.adds th:nth-child(4) {
   }
 
   .nav a {
-    padding: 0.25rem 0;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .nav-row-quiet a {
+    padding: 0.2rem 0.55rem;
   }
 
   main {
