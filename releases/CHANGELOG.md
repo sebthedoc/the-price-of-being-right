@@ -2,6 +2,162 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.81, 26 December 2026, 19:43 UTC
+
+Edition v53.81 runs a site-wide consistency sweep across `README.md`, all top-level `docs/*.html` pages, and `docs/chapters/index.html`: brings every page footer and current-state header to `v53.81` (leaving historical release logs untouched), updates the [Open questions](../docs/open-questions.html) generation marker and removes a stray adverb, and confirms live totals (204 entries = 202 solved: 147 whole, 55 part; plus 2 earlier), #211 companion repo links, zero em dashes, and zero escaped attribute quotes.
+
+## v53.80, 26 December 2026, 19:39 UTC
+
+Edition v53.80 reorganizes `README.md`, [Overview](../docs/index.html), [Results](../docs/our-results.html), and [Open problems solved](../docs/solved-problems.html) into three scientific significance tiers (**Flagship Breakthroughs**, **Major Partial Results & Sharp Bounds**, and **Full Archive**) preceded by a concise *Why these results matter* introduction, keeping all anchors, row IDs, and totals unchanged (204 entries = 202 solved: 147 whole, 55 part; plus 2 earlier). Links #211 to the standalone public companion repo [risk-sharing-nonuniqueness](https://github.com/sebthedoc/risk-sharing-nonuniqueness) (release `v1.0.0`), notes that the prose `|Ω| = 2` uniqueness proof is not yet formalized in Lean, and flags #214's full-regime extensions as awaiting final independent Statement Check (still counted as Part).
+
+## v53.79, 26 December 2026, 17:26 UTC
+
+Edition v53.79 upgrades [Problem 211](../docs/solved/ak-4agent-disproof.html) (Anthropelos and Kardaras 2017, *Finance and Stochastics* 21(3):815-865, Sec. 3.4) from **Part** to **Whole** (202 solved: **147 whole, 55 part**, plus 2 earlier). The self-contained Lean 4.36.0 proof `AKDisproofFull.lean` (2,805 lines, standard axioms only, zero numerical gap) proves the existence of three pairwise distinct Nash risk-sharing equilibria for a 4-agent, 3-state CARA game satisfying every printed equation of Propositions 3.5-3.6, completely disproving universal uniqueness for three or more agents while keeping companion `Main.lean` (`det(J_r) < 0`). The narrower sub-case `n = 3, |Ω| ≥ 3` remains open.
+
+## v53.78, 26 December 2026, 17:15:03 UTC
+
+Edition v53.78 adds three newly gate-cleared open-problem results (bringing totals to 202 solved: 146 full, 56 partial, plus 2 answered earlier) and one major companion Lean upgrade. Problem 213 (Babaioff, Kleinberg and Paes Leme, EC 2012, Open Problem 5.1 / Example 5.3) determines the exact closed-form peeling optimum for uncommitted buyers with no positive transfers and proves the corresponding convex dual certificate, while leaving the general characterization and algorithmic decidability open. Problem 214 (Monograph OP-2.5, P6) unconditionally closes the entire strict interior positive-product correlation regime across all eight sign patterns in Lean, leaving the negative-product regime open. Problem 215 (Quint and Weretka 2022 draft, Conjecture 1) refutes the convergence conjecture for learning price impact with non-quadratic utility via an explicit three-trader attracting two-period cycle. Problem 202 (Cespa and Vives 2012) adds a companion nested intermediate-value proof showing two distinct positive linear equilibria strictly inside Footnote 23's simulation box, including one with reversed ordering of the price-information ratios and lower price responsiveness than implied by expectations.
+
+## v53.77, 26 December 2026, 17:11:30 UTC
+
+Edition v53.77 adds two new partial solved open problems cleared by both independent gates with no earlier answer found (bringing totals to 199 solved: 145 full, 54 partial, plus 2 answered earlier) and two companion Lean upgrades. Problem 211 (Anthropelos and Kardaras 2017, Section 3.4) disproves uniqueness of Nash risk-sharing equilibrium for four CARA agents across three states, with an exact rational certificate of negative restricted Jacobian determinant and three distinct strictly interior equilibria verified to 100 digits (the three-agent case remains open). Problem 212 (Frongillo 2025, Section 6.2) formalizes the discrete and finite-horizon algebraic core of game-theoretic minimax duality, including full-support two-point atom laws, finite kernel pasting, and superhedging-gap counterexamples. Problem 208 adds companion SharpKL.lean proving the unconditional two-sided surplus bound U <= 533/2646 < 3/14 for all finite partitions of [0, 1] (closing 30.84% of the gap to 29/168), and Problem 206 adds companion LowerTW.lean with exact n = 2, n = 3 closed forms and rational recurrence certificates for n = 4, 5, 10. A third wave-219 candidate (Back, Cocquemas, Ekren and Lioui 2021, non-truncated lognormal model) was already published in full as Problem 152 (whole, v53.36), so it was intentionally neither double-counted nor overwritten.
+
+## v53.76, 26 December 2026, 16:57:33 UTC
+
+Edition v53.76 adds three new partial solved open problems, each cleared by both independent gates with no earlier answer found (bringing totals to 197 solved: 145 full, 52 partial, plus 2 answered earlier). Problem 208 (Halpern, Kehne and Tucker-Foltz 2022, Conjecture 3.2) proves the complete unrestricted one-sided k x 1 buyer-signaling surplus ceiling (approaching 29/168 strictly from below along the uniquely optimal dyadic Zeno partition) and includes the unconditional unrestricted 2 x 2 bound of 11/64, while the full two-sided k x l theorem remains open. Problem 209 (Anderson and Holmberg 2023/2024, Section 2.4) maps a structural split in affiliated-signals uniform-price multi-unit auctions: diagonal uniqueness survives for two bidders and any finite number of discrete signals, while for three bidders a strictly affiliated prior with weakly increasing values v = (1, 1, 3, 5) produces a continuum of distinct symmetric equilibria at r = 1/4, and strictly increasing values admit no strictly increasing symmetric pure equilibrium whenever r differs from 1/2. Problem 210 (Luo and Wolitzky 2026, Section 5) verifies the core real-valued Bayesian and incentive-compatibility inequalities for correlation-free pure play with N = 2 and three signals, arbitrary-N unanimity cascades, and the N = 3 non-unanimity deviation obstruction (noting a minor d = 2 versus d = 3 delay-exponent slip that leaves the existential threshold and witness unaffected).
+
+## v53.75, 26 December 2026, 16:44:08 UTC
+
+Edition v53.75 upgrades three already-live solved open problems with newly gate-cleared Lean 4.36 + Mathlib formalizations (totals unchanged at 194 solved: 145 whole, 49 partial, plus 2 answered earlier). Problem 198 (Oki and Sato 2026, Problem 6.2 with convex hull) moves its entire continuous R x R disproof into Lean using connectedness on the open triangle and Mathlib's convexHull_pair, removing the remaining on-paper bridge while leaving non-polyhedral convex potentials open. Problem 197 (Lukkarinen and Pakkanen 2016, Open Question 2.14) adds a companion formalization proving deterministic Gronwall bounded-variation sufficiency and a sharp sequence-level c = 1 turnover phase transition. Problem 207 (Sasaki 2026, pp. 58-59) upgrades to Round 3, certifying 5x5 and 6x6 strictly dominated supermodular Prisoner's Dilemma witnesses with gaps exceeding 1/2 and 2/3 over their full continuous simplices plus a general bilinear lower bound, alongside an exact Python-verified N = 10 witness with gap about 0.7829.
+
+## v53.74, 26 December 2026, 16:40:58 UTC
+
+Edition v53.74 adds two new partial open-problem results, each cleared by both independent gates with no earlier answer found. Problem 206 (Tang and Wang 2026, Section 6) verifies an exact rational certificate for the asymptotic 2-level recurrence (vCert = 3292309/2000000, yielding conditional upper bound rho* <= 2000000/3292309 < 10000/16461) across all integers m >= 2 and real t >= 0 in Lean 4.36 + Mathlib, closing 99.25% of the gap to the exact 2-level recurrence supremum; the analytic global adversary reduction for general n remains open. Problem 207 (So Sasaki 2026, pp. 58-59) publishes the gate-verified Round-2 formalization of exact zero-noise, private-seed 3x3 and pure-integer 4x4 strictly dominated supermodular Prisoner's Dilemma self-confirming similarity equilibrium witnesses with continuous simplex strict global-maximiser certificates over all of Delta_3 and Delta_4, plus a 4x4 stepping-stone witness beating the 2-action PD threshold (2/5 < 25/56); positive noise, finite-T overlap bounds, shared seeds, general M >= 3 bounds, learning foundations, and history-dependent play remain open.
+
+## v53.73, 26 December 2026, 16:33:17 UTC
+
+Edition v53.73 adds two new partial open-problem results, each cleared by both independent gates with no earlier answer found, and upgrades three previously published partial results. Problem 204 (Cvitanic, Prelec, Radas, and Sikic 2026) constructs an explicit smooth strictly incentive-compatible truth serum for binary types and every number of players n = N + 1 >= 3 with a genuinely N-way matching bonus in Lean 4.36 + Mathlib (full iff characterization and m >= 3 remain open). Problem 205 (Zachariadis and Yang 2026, OA.5.4) formalizes the finite two-good LP-relaxation parallelogram swap, pointwise four-gap domination, and discrete Hellinger/TV/Le Cam shift inequalities (continuous measure theory, Step 3 constant C_s, and rough interior densities remain open). Upgrades strengthen Problem 200 to continuous-R singular L^1 Gronwall uniqueness with an s^(-1/2) drift specialization, Problem 201 with upper-side structural bounds for lastPrice/reset0 and parametric unbounded-gap families backed by 67,200 simulated paths, and Problem 203 to Round-4 adjugate-nullspace cancellation identities with all 5/5 critical continuous boxes certified (68/68 sub-boxes including boundary_1e-30 unsplit).
+
+## v53.72, 26 December 2026, 16:16:28 UTC
+
+Edition v53.72 adds two new partial open-problem results, each clearing both independent verification gates with no earlier answer found. Problem 202 (Cespa and Vives 2012) formalizes general pole-free period-2 and boundary-sign lemmas plus an exact-rational Poincare-Miranda edge-sign certificate in Lean 4.36 + Mathlib for an interior parameter tuple with negative a_1, negative alpha_P1, reversed rho_1 < 0 < 1 < rho_2, and all ten second-order conditions strictly positive (with both detM and h1_11 formula bugs fixed and re-confirmed; global N=3 existence, 2D Poincare-Miranda, and the eq. A.46 derivation remain outside Lean). Problem 203 (Monograph OP-2.6, Law 2g) upgrades the Lean 4.36 + Mathlib proof to R and Q for exact delta = epsilon^(1/4) rescaling invariance and asymptotic positivity under an assumed remainder bound |rho_k| <= delta, paired with outward-rounded overlapping interval certification of the local minimum near epsilon = 5.6e-7 (256/256 pass); continuous positivity on boundary_1e-30, the continuous remainder bound on (0, 1e-30], and all 119 gaps remain open.
+
+## v53.71, 26 December 2026, 16:07:35 UTC
+
+Edition v53.71 adds three new partial open-problem results, each clearing both independent verification gates with no earlier answer found. Problem 199 (Barzykin, Bergault, and Gueant 2023) upgrades the barrier, stationary zero-impact ODE, and terminal-corner regularity failures to continuous-R Lean 4.36 + Mathlib while keeping the full finite-horizon PDE with market impact and jumps numerical. Problem 200 (Karatzas and Kardaras 2007, Remark 3.17) rules out zero-cushion instant arbitrage on paper for 1D quasi-left-continuous semimartingales with uniform two-sided jump-support lower bounds and checks the discrete algebraic core in pure Lean 4.36. Problem 201 (Lakner, Reed, and Simatos 2017, Section 6) formalizes the discrete/combinatorial core for empty-book rules bounded by the past infimum in pure Lean 4.36, leaving the continuous-time weak-convergence bridge on paper and five alternative conventions numerical.
+
+## v53.70, 26 December 2026, 15:44:39 UTC
+
+Edition v53.70. Oki and Sato (2026, arXiv:2604.10563v3, Problem 6.2) asked whether ascending auctions with general buyer-specific payment frictions admit a polyhedral convex potential function and positive direction map. Problem 198 gives a negative answer even with the convex hull included in condition (i), via a two-good, three-buyer market with linear non-separable payments and a 2-row Farkas contradiction (finite/rational market properties and Farkas algebra checked in pure Lean 4.36; real-analysis bridge proved on paper).
+
+## v53.69, 26 December 2026, 15:40:38 UTC
+
+Edition v53.69. Lukkarinen and Pakkanen (2016, Open Question 2.14) asked which conditions on a positive, continuous non-semimartingale exclude finite-variation arbitrage without borrowing or short selling. Problem 197 (Part) gives a Lean 4.36-verified continuous-time counterexample showing that zero quadratic variation and finite p-variation for every p > 1 do not suffice, while a full characterization for general non-deterministic processes remains open.
+
+## v53.68, 26 December 2026, 15:27:53 UTC
+
+Edition v53.68. The disagreements page is redesigned into a scannable, searchable index table with 8 standalone subpages under `docs/disagreements/`, preserving every citation, theorem statement, counterexample witness, caveat, and verification link verbatim.
+
+## v53.67, 26 December 2026, 15:01:00 UTC
+
+Edition v53.67. The open-questions list is synced with v53.66 and v53.65: De Meyer and Fournier (2017) item T2-02 now marks Q1 as solved and verified in Lean 4.36 (Problem 196, Part) with only Q2 still open, and goal T1-3 now records that all 23 main results have Lean 4.36-checked math.
+
+## v53.66, 26 December 2026, 14:56:00 UTC
+
+Edition v53.66. De Meyer and Fournier (2017) asked whether every sequence of equilibria in their risk-averse asymmetric-information trading game converges to the same continuous martingale of maximal variation (Q1), and whether the same dynamic holds for more general price-based mechanisms (Q2). Q1 is now answered yes in Lean 4.36 (all 15 axiom checks depend only on standard Lean axioms, and an independent search found no earlier answer), while Q2 remains open because it has no formal definition in print.
+
+## v53.65, 26 December 2026, 14:53:50 UTC
+
+Edition v53.65. Upgraded all 22 Lean 4.36 core theorem formalizations in Wave 3: six theorems (Results 6, 7, 17, 18, 21, and 23) now hold pure `PASS` verdicts, and the remaining 16 were strengthened with tighter uniqueness, boundary, ODE, and Gaussian bridge proofs. Across all 22 core files (together with Result 4 checked in full), 851 `#print axioms` checks depend only on standard Lean axioms, with zero errors, warnings, or gaps, while Result 8 remains flagged as refuted on market data.
+
+## v53.64, 26 December 2026, 14:50:08 UTC
+
+Edition v53.64. Rewrote this release history into a plain-English research changelog so readers can see at a glance what was proved in Lean, which published claims were challenged, which open problems were solved, and what empirical tests found in each edition. Raw file counts, line counts, and checksums now live in the linked GitHub release notes, while every earlier edition and UTC timestamp remains intact.
+
+## v53.63, 26 December 2026, 14:47:41 UTC
+
+Edition v53.63. Published Wave 2 of our pre-registered public-data empirical tests: Binance perpetual-to-spot funding pass-through (Test 3A), daily FRED macro and credit regimes (Test 3B), and 5-minute Binance-Coinbase spot gaps (Test 4), backed by a 10,000-panel Monte Carlo power suite and moving-block bootstrap stress tests. Confirmed predictions include funding pass-through, wider stress-regime credit spreads, and the fact that apparent spot-gap profits disappear with a one-bar lag. Across five independent datasets, fixed-amount closing is now refuted five times out of five in favor of proportional closing.
+
+## v53.62, 26 December 2026, 14:45:57 UTC
+
+Edition v53.62. Published three new disagreements with Lean-checked counterexamples: Yan, Yang, Zhang, and Zhou (2025, *Kyle Meets Friedman*, Proposition 6), Lauzier, Lin, and Wang (2025/2026, *Risk sharing, measuring variability, and distortion riskmetrics*, Theorems 4(ii) and 3), and Kadan and Manela (2026, *The Value of Information: A Puzzle*, eqs. 23 and 24). This brings the public disagreements register to eight entries, covering all five ready wave-217 audit items while leaving all 23 main results unchanged.
+
+## v53.61, 26 December 2026, 14:34:08 UTC
+
+Edition v53.61. Completed Lean 4.36 coverage of all 23 main results by adding core formalizations for Results 19 through 23: minimum wait for proof, two harmless causes combining to keep a price wrong, smaller mistakes lasting longer, the cheapest way to pay correctors, and orders moving a price when nobody knows. Every core-Lean page notes which continuous-time or stochastic steps remain outside Lean. Result 8 remains flagged as refuted on data even though its mathematical core is machine-checked.
+
+## v53.60, 26 December 2026, 14:30:27 UTC
+
+Edition v53.60. Published Lean 4.36 core formalizations for Results 5, 10, 13, 17, and 18 (why returns alone cannot certify a price, the ceiling on knowledge earnings, when a wrong price stands still, recurring mistakes without new causes, and why no bet pays on a fast-growing error). This brought Lean-checked coverage to 18 of the 23 main results, with unformalized bridges documented on each theorem page.
+
+## v53.59, 26 December 2026, 14:25:34 UTC
+
+Edition v53.59. Published Lean 4.36 core formalizations for Results 15 and 16 (how correctors live on wrong prices, and how an error can end simply because traders expect it to end), finishing the first formalization batch and reaching 13 of 23 main results with Lean-checked math. Audit checks also confirmed that a formula flagged in plain-text extraction on Result 16 was already correct in the live page.
+
+## v53.58, 26 December 2026, 14:23:53 UTC
+
+Edition v53.58. Published Lean 4.36 core formalizations for Results 8 and 11 (more money leading to slower halving, and why nearly free trading still allows price jumps), reaching 11 of 23 main results with Lean-checked math. Result 8 keeps its prominent refuted-on-data status because its empirical closing-speed prediction failed both closed-end fund evidence and our hourly crypto spot test.
+
+## v53.57, 26 December 2026, 14:22:12 UTC
+
+Edition v53.57. Published Wave 1 of our pre-registered public-data empirical tests: hourly cross-exchange crypto spot gaps (20 pairs across Binance, Coinbase, and Kraken) and 5,005 resolved binary prediction markets (Kalshi and Polymarket). Crypto data refuted fixed-amount closing (proportional closing fit instead) and showed that same-bar arbitrage profits vanish with a one-hour lag, while prediction markets gave mixed results on strict calibration clauses. Also added the Lean 4.36 core formalization for Result 12 (more frequent trading can leave a price less right).
+
+## v53.56, 26 December 2026, 14:18:36 UTC
+
+Edition v53.56. Published disagreement #5 with a Lean-checked counterexample: Moallemi, Robinson, and Zhu (2026, *Uniform-Loss Automated Market Making for Prediction Markets*, Theorem 10 and Proof B.6). Also added the Lean 4.36 core formalization for Result 7 (cost and risk, rather than mistake size, can set the error), bringing Lean coverage to 8 of 23 main results.
+
+## v53.55, 26 December 2026, 14:16:25 UTC
+
+Edition v53.55. Published disagreement #4 with a Lean-checked counterexample: Ostrizek and Sartori (July 2026, *The Noise is in the Mind: Existence of Trading Equilibria with Transparent Prices*, Theorem 1). Also added Lean 4.36 core formalizations for Results 2, 6, and 9 (hard-to-beat yet wrong prices, gaps too slow to correct, and why timing of corrector pay matters), reaching 7 of 23 main results.
+
+## v53.54, 26 December 2026, 14:14:25 UTC
+
+Edition v53.54. Started systematic Lean 4.36 core formalization of the main monograph theorems by publishing Results 1, 3, and 14 (mean-square error settling at twice correction cost, abrupt breakdown to the worst price, and more correction keeping a price wrong). Introduced distinct badges separating core-Lean proofs from Result 4's full Lean proof and explicitly listing unformalized bridges.
+
+## v53.53, 26 December 2026, 13:55:20 UTC
+
+Edition v53.53. Clarified on the Swarm architecture page that only the coordination layer runs on one host machine, while research and Lean verification workers can spread across multiple connected or community-lent machines limited mainly by CPU and memory.
+
+## v53.52, 26 December 2026, 13:53:27 UTC
+
+Edition v53.52. Upgraded all 23 standalone theorem pages with full proofs, formatted formulas, and inline diagrams so readers can inspect each argument directly on the site. Placed the key Result 1 and Result 3 diagrams inside their overview cards on the Results page and tightened the Swarm team diagram.
+
+## v53.51, 26 December 2026, 13:43:49 UTC
+
+Edition v53.51. Added a top-level architecture diagram and brief overview to the Swarm page showing how the coordinator, human-attention inbox, watcher, research leads, and parallel worker teams fit together, keeping all earlier diagrams and prose intact.
+
+## v53.50, 26 December 2026, 13:42:10 UTC
+
+Edition v53.50. Rewrote the Swarm page into a readable engineering essay explaining how the autonomous research swarm is built and run, consolidating fragmented notes into six clear sections while keeping all real metrics, diagrams, and incident logs.
+
+## v53.49, 26 December 2026, 13:37:47 UTC
+
+Edition v53.49. Expanded the Call for Empirical Tests into a guide covering nine market and dataset families so outside researchers have concrete ways to try to refute the theory. Added technical architecture diagrams to the Swarm documentation.
+
+## v53.48, 26 December 2026, 13:35:19 UTC
+
+Edition v53.48. Rebuilt the Open Questions page into a searchable master list of 105 verified open problems, partial proofs, and empirical or formalization tasks organized across four priority tiers. Streamlined the Take Part page to focus on how researchers and compute donors can contribute.
+
+## v53.47, 26 December 2026, 13:30:59 UTC
+
+Edition v53.47. Published the Funding and Competing Interests page, enriched all 23 standalone theorem subpages with deeper context, and unified the top navigation bar across the site so Disagreements, Empirical tests, and Funding are reachable from every page.
+
+## v53.46, 26 December 2026, 13:25:14 UTC
+
+Edition v53.46. Launched the Call for Empirical Tests inviting researchers with market data to test and try to refute the theory's prepared predictions, openly stating which predictions had already failed (including closing speed). Linked it from the overview, Results, and Take Part pages.
+
+## v53.45, 26 December 2026, 13:14:29 UTC
+
+Edition v53.45. Redesigned the Results page into a scannable overview grouped into four themes with a verification status bar and key diagrams. Gave each of the 23 main results its own standalone subpage preserving full formulas, proof links, verification records, and caveats.
+
+## v53.44, 26 December 2026, 13:01:26 UTC
+
+Edition v53.44. Added one more solved open problem (Dindo and Massari, 2020, problem 195) and linked 182 of 184 solved-problem subpages directly to their corresponding monograph chapters. Tightened the Open problems solved summary and fixed table column spacing.
+
+## v53.43, 26 December 2026, 12:39:43 UTC
+
+Edition v53.43. Added eight new Lean-checked solved open problems (187 to 194, including one partial result) and incorporated the three v53.42 entries (184 to 186), giving each problem its own subpage. Launched the Disagreements with published statements page with the first three Lean-checked counterexamples and separated the full solved-problems list from the main Results page.
+
 ## v53.42, 26 December 2026
 
 Edition v53.42 settles three more questions that other researchers left open in print. It also gives a fuller answer to one that is already in the collection. Lean has checked the statement of each answer.

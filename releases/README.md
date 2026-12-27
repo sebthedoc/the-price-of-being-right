@@ -4,6 +4,45 @@ One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.m
 
 | Edition | Note | DOI of the edition |
 |---|---|---|
+| `v53.81` | [note](RELEASE_NOTES_v53.81.md) | not archived: no GitHub release, so no DOI |
+| `v53.80` | [note](RELEASE_NOTES_v53.80.md) | not archived: no GitHub release, so no DOI |
+| `v53.79` | [note](RELEASE_NOTES_v53.79.md) | not archived: no GitHub release, so no DOI |
+| `v53.78` | [note](RELEASE_NOTES_v53.78.md) | not archived: no GitHub release, so no DOI |
+| `v53.77` | [note](RELEASE_NOTES_v53.77.md) | not archived: no GitHub release, so no DOI |
+| `v53.76` | [note](RELEASE_NOTES_v53.76.md) | not archived: no GitHub release, so no DOI |
+| `v53.75` | [note](RELEASE_NOTES_v53.75.md) | not archived: no GitHub release, so no DOI |
+| `v53.74` | [note](RELEASE_NOTES_v53.74.md) | not archived: no GitHub release, so no DOI |
+| `v53.73` | [note](RELEASE_NOTES_v53.73.md) | not archived: no GitHub release, so no DOI |
+| `v53.72` | [note](RELEASE_NOTES_v53.72.md) | not archived: no GitHub release, so no DOI |
+| `v53.71` | [note](RELEASE_NOTES_v53.71.md) | not archived: no GitHub release, so no DOI |
+| `v53.70` | [note](RELEASE_NOTES_v53.70.md) | not archived: no GitHub release, so no DOI |
+| `v53.69` | [note](RELEASE_NOTES_v53.69.md) | not archived: no GitHub release, so no DOI |
+| `v53.68` | [note](RELEASE_NOTES_v53.68.md) | not archived: no GitHub release, so no DOI |
+| `v53.67` | [note](RELEASE_NOTES_v53.67.md) | not archived: no GitHub release, so no DOI |
+| `v53.66` | [note](RELEASE_NOTES_v53.66.md) | not archived: no GitHub release, so no DOI |
+| `v53.65` | [note](RELEASE_NOTES_v53.65.md) | not archived: no GitHub release, so no DOI |
+| `v53.64` | [note](RELEASE_NOTES_v53.64.md) | not archived: no GitHub release, so no DOI |
+| `v53.63` | [note](RELEASE_NOTES_v53.63.md) | not archived: no GitHub release, so no DOI |
+| `v53.62` | [note](RELEASE_NOTES_v53.62.md) | not archived: no GitHub release, so no DOI |
+| `v53.61` | [note](RELEASE_NOTES_v53.61.md) | not archived: no GitHub release, so no DOI |
+| `v53.60` | [note](RELEASE_NOTES_v53.60.md) | not archived: no GitHub release, so no DOI |
+| `v53.59` | [note](RELEASE_NOTES_v53.59.md) | not archived: no GitHub release, so no DOI |
+| `v53.58` | [note](RELEASE_NOTES_v53.58.md) | not archived: no GitHub release, so no DOI |
+| `v53.57` | [note](RELEASE_NOTES_v53.57.md) | not archived: no GitHub release, so no DOI |
+| `v53.56` | [note](RELEASE_NOTES_v53.56.md) | not archived: no GitHub release, so no DOI |
+| `v53.55` | [note](RELEASE_NOTES_v53.55.md) | not archived: no GitHub release, so no DOI |
+| `v53.54` | [note](RELEASE_NOTES_v53.54.md) | not archived: no GitHub release, so no DOI |
+| `v53.53` | [note](RELEASE_NOTES_v53.53.md) | not archived: no GitHub release, so no DOI |
+| `v53.52` | [note](RELEASE_NOTES_v53.52.md) | not archived: no GitHub release, so no DOI |
+| `v53.51` | [note](RELEASE_NOTES_v53.51.md) | not archived: no GitHub release, so no DOI |
+| `v53.50` | [note](RELEASE_NOTES_v53.50.md) | not archived: no GitHub release, so no DOI |
+| `v53.49` | [note](RELEASE_NOTES_v53.49.md) | not archived: no GitHub release, so no DOI |
+| `v53.48` | [note](RELEASE_NOTES_v53.48.md) | not archived: no GitHub release, so no DOI |
+| `v53.47` | [note](RELEASE_NOTES_v53.47.md) | not archived: no GitHub release, so no DOI |
+| `v53.46` | [note](RELEASE_NOTES_v53.46.md) | not archived: no GitHub release, so no DOI |
+| `v53.45` | [note](RELEASE_NOTES_v53.45.md) | not archived: no GitHub release, so no DOI |
+| `v53.44` | [note](RELEASE_NOTES_v53.44.md) | not archived: no GitHub release, so no DOI |
+| `v53.43` | [note](RELEASE_NOTES_v53.43.md) | not archived: no GitHub release, so no DOI |
 | `v53.42` | [note](RELEASE_NOTES_v53.42.md) | comes with the release |
 | `v53.41` | [note](RELEASE_NOTES_v53.41.md) | comes with the release |
 | `v53.40` | [note](RELEASE_NOTES_v53.40.md) | [`10.5281/zenodo.25652428`](https://doi.org/10.5281/zenodo.25652428) |

@@ -57,6 +57,13 @@ for file, (to, _, _, place) in OWN.items():
     if place and (ROOT / file).exists():
         at = [x for x, _ in MENU].index(place[1]) + 1
         MENU = MENU[:at] + ((to, place[0]),) + MENU[at:]
+# Pages of OWN that are now designed by hand and can no longer be made from their source. The program does not write their
+# text; verification/hand_pages.json keeps the fingerprint of each source, and the check fails when a source has changed
+# since somebody last brought the page up to date (readme_figures.py --pin records that).
+HAND = {'our-results.html': 'RESULTS.md', 'solved-problems.html': 'OPEN_PROBLEMS_SOLVED.md', 'swarm.html': 'HOW_THE_SWARM_WORKS.md',
+        'take-part.html': 'CONTRIBUTING.md'}
+PINS = ROOT / 'verification/hand_pages.json'
+INTRO = ROOT / 'verification/chapters_index_intro.html'
 MATH = re.compile(r'(?<![\w$\\])\$(?![\s$])([^$\n]+?)(?<!\s)\$(?![\w$])')   # as GitHub finds a formula in a line
 DISPLAY = re.compile(r'^\$\$\n([^$]+?)\n\$\$$', re.M)                       # and one that stands by itself: $$, the formula, $$, each on a line of its own
 FENCE = re.compile(r'^```\w*\n(.*?)\n```$', re.M | re.S)
@@ -70,7 +77,7 @@ def rows():
     is that of the contents page, and may go on with "Ours: ..."; it is given here in full."""
     r = []
     for number, title, folder, tells, adds, settled, state in ROW.findall(read(CONTENTS)):
-        line = re.search(r'^How settled is the answer\? (.+)$', read('monograph/%s/README.md' % folder), re.M)
+        line = re.search('^%s: (.+)$' % SETTLED, read('monograph/%s/README.md' % folder), re.M)
         if not line or line[1] != settled and not line[1].startswith(settled + ' Ours: '):
             sys.exit('monograph/%s/README.md: how settled the answer is, is not said as in %s' % (folder, CONTENTS))
         if not re.match(r'\*(%s)\.\* [A-Z]' % '|'.join(SCALE), settled):
@@ -85,7 +92,7 @@ def rows():
 def scale():
     """What the words of SCALE mean: the sentence and the list under the table of contents, whose home is the contents page."""
     b = blocks(CONTENTS)
-    at = [i for i, x in enumerate(b) if x.startswith('How settled the answer is says ')]
+    at = [i for i, x in enumerate(b) if x.startswith(SETTLED + ' says ')]
     if len(at) != 1 or tuple(re.findall(r'^- \*(.+?):\* .+\.$', b[at[0] + 1], re.M)) != SCALE or b[at[0] + 1].count('\n') != len(SCALE) - 1:
         sys.exit('%s: under the table stands the sentence "How settled the answer is says ..." and a list of these words: %s' % (CONTENTS, ', '.join(SCALE)))
     return b[at[0]], b[at[0] + 1]
@@ -336,7 +343,7 @@ def chapter(i, all_rows, pages, edition):
     number, title, folder, tells, settled, state = row
     base, pdf = 'monograph/' + folder, pdf_of(row, pages)
     b = blocks(base + '/README.md')
-    if b[0] != '# %s. %s' % (number, title) or b[2] != 'How settled is the answer? ' + settled or b[3] != 'Text: ' + state:
+    if b[0] != '# %s. %s' % (number, title) or b[2] != SETTLED + ': ' + settled or b[3] != 'Text: ' + state:
         sys.exit('%s/README.md: it does not begin with the title, the question, how settled the answer is and the state of the text, as they stand in %s' % (base, CONTENTS))
     full = '## The short answer' in b
     if full:
@@ -386,6 +393,8 @@ def contents(all_rows, pages, edition):
             out.append(show(x, 'monograph').replace('<p>', '<p id="settled">', 1))
         else:
             out.append(show(x, 'monograph'))
+    if INTRO.exists():   # paragraphs that only the page has, after its heading
+        out.insert(1, INTRO.read_text(encoding='utf-8').rstrip('\n'))
     return page('index.html', 'The monograph', 'What drives market prices towards the right value, and why they can still stay wrong for a long time: one text in fourteen chapters.', '\n'.join(out), edition)
 
 
@@ -397,7 +406,7 @@ def contents_rows(all_rows, pages):
         text = '<a href="%sblob/main/%s">PDF</a>, %d pages' % (GITHUB, pdf, pages[pdf]['pages']) if pdf else html.escape(short(r[5]), quote=False)
         adds = '' if ADDS[r[2]] == 'In preparation.' else '<span class="phone-label">What we add: </span>' + inline(ADDS[r[2]], 'monograph')
         out.append('<tr><td class="num">%s</td><td><a href="%s.html">%s</a><span class="text-state">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            r[0], r[2], html.escape(r[1], quote=False), text, html.escape(r[3], quote=False), adds or 'In preparation.', '<span class="phone-label">How settled in research: </span>' + linked(r[4].split(' Ours: ')[0], 'monograph', '')))
+            r[0], r[2], html.escape(r[1], quote=False), text, html.escape(r[3], quote=False), adds or 'In preparation.', '<span class="phone-label">%s: </span>' % SETTLED + linked(r[4].split(' Ours: ')[0], 'monograph', '')))
     return '\n' + '\n'.join(out) + '\n'
 
 
@@ -524,28 +533,58 @@ def new_form(b, base, number):
 FOLDERS = {r[2] for r in rows()}
 
 
+def brief(text):
+    """A paragraph of the change log as HTML: `code`, **strong**, *emphasis*, links to pages of docs/ (../docs/PAGE) and to the web."""
+    kept = []
+
+    def keep(s):
+        kept.append(s)
+        return '\0%d\0' % (len(kept) - 1)
+    text = re.sub(r'`([^`]+)`', lambda m: keep('<code>%s</code>' % html.escape(m[1], quote=False)), text)
+    text = html.escape(text, quote=False)
+    text = re.sub(r'\]\((?:\.\./docs/|(?=https?:))([^)\s]+)\)', lambda m: '](' + keep(m[1]) + ')', text)
+    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'(?<!\w)\*([^*\n]+)\*(?!\w)', r'<em>\1</em>', text)
+    text = re.sub(r'\[([^\[\]]+)\]\((\0\d+\0)\)', r'<a href="\2">\1</a>', text)
+    text = re.sub(r'\[([^\[\]]+)\]\([^)\s]*\)', r'\1', text)   # any other link: its words only
+    while '\0' in text:
+        text = re.sub(r'\0(\d+)\0', lambda m: kept[int(m[1])], text)
+    return text
+
+
 def latest(n=3):
-    """The newest editions for the front page: the time of the release and the first sentence of each in the change log."""
+    """The newest editions for the front page: the time of the release and the first paragraph of each in the change log."""
     log, times, out = read('releases/CHANGELOG.md'), release_times.stored(), []
     for part in re.split(r'^## (?=v\d)', log, flags=re.M)[1:n + 1]:
         head, _, rest = part.partition('\n')
         version, _, date = head.partition(', ')
-        first = re.match(r'(Edition .+?\.)(?= |$)', rest.strip().split('\n')[0])
-        if not first or not date:
-            sys.exit('releases/CHANGELOG.md: %s has no date, or does not begin with a sentence "Edition ..."' % version)
+        first = rest.strip().split('\n')[0]
+        if not first.startswith('Edition ') or not date:
+            sys.exit('releases/CHANGELOG.md: %s has no date, or does not begin with a paragraph "Edition ..."' % version)
         time = release_times.words(times[version]) if version in times else date
-        out.append('<li><span class="time">%s</span> %s</li>' % (time, inline(re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', first[1]), 'releases')))
+        out.append('<li><span class="time">%s</span> %s</li>' % (time, brief(first)))
     return '\n' + '\n'.join(out) + '\n'
 
 
-def run(pages, edition, date, write):
+def pins(write):
+    """Compare the sources of the pages written by hand with what was recorded, or record them. Returns what was behind."""
+    now = {page: hashlib.sha256(read(source).encode()).hexdigest() for page, source in HAND.items()}
+    if write:
+        PINS.write_text(json.dumps(now, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    was = json.loads(PINS.read_text(encoding='utf-8')) if PINS.exists() else {}
+    return ['docs/%s is written by hand and %s has changed: bring the page up to date, then readme_figures.py --pin' % (page, HAND[page])
+            for page in HAND if was.get(page) != now[page]]
+
+
+def run(pages, edition, date, write, pin=False):
     """Compare the site with the repository, or write it. Returns what was behind."""
     if '$' in read(CONTENTS):
         sys.exit(CONTENTS + ': formulas belong on the pages of the chapters')
     all_rows, line = rows(), 'Edition %s, %s.' % (edition, date)
     want = {'chapters/index.html': contents(all_rows, pages, line)}
-    want['take-part.html'] = take_part(line)
-    want.update({OWN[x][0]: own_page(x, line) for x in OWN if (ROOT / x).exists()})
+    if 'take-part.html' not in HAND:
+        want['take-part.html'] = take_part(line)
+    want.update({OWN[x][0]: own_page(x, line) for x in OWN if (ROOT / x).exists() and OWN[x][0] not in HAND})
     for i, r in enumerate(all_rows):
         want['chapters/%s.html' % r[2]] = chapter(i, all_rows, pages, line)
     heads = {path: new for path, _, new in release_times.headings()}
@@ -557,7 +596,7 @@ def run(pages, edition, date, write):
                 sys.exit('docs/%s: the menu is not there once' % p.name)
             want[p.name] = EDITION.sub(line, NAV.sub(lambda m: menu(p.name), s))
     want = {name: site_head.apply(name, s, line) for name, s in want.items()}
-    behind = []
+    behind = pins(pin)
     now = versions(all_rows, edition)
     if not VERSIONS.exists() or VERSIONS.read_text(encoding='utf-8') != now:
         behind.append('verification/chapter_versions.json is behind the chapters')

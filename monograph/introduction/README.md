@@ -180,7 +180,7 @@ The text is [introduction.pdf](introduction.pdf). Its source is `chapter.tex` wi
 
 ## What changed last
 
-Edition v53.10, 26 December 2026. One sentence is changed in what we add. It said that we have no case about people who buy because the price has risen, and called this the largest hole in our theory. We now have theorems on when an error that lives on such people can last, and none of the numbers that decide has been measured by us.
+Edition v53.81, 26 December 2026. The chapter now opens with the unifying thesis of the project and with three ways in which the textbook guarantee of right prices fails.
 
 ## Background texts
 

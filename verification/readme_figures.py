@@ -3,6 +3,7 @@
 
   readme_figures.py --check   fail if a figure or a page is out of date (the default)
   readme_figures.py --write   write the figures into the pages
+  readme_figures.py --pin     record that the pages written by hand (site_pages.HAND) agree with their sources as they are now
   readme_figures.py --pages   first count the pages of the PDFs with pdfinfo and write pages.json, then as --write
 
 The list of chapters in README.md and on the first page of the site, and the text the site recommends to begin with, come from
@@ -67,9 +68,9 @@ def count_pages():
 
 def lean():
     """Files, lines and declarations of the modules in the seven libraries of proofs/lean/: the files that `lake build`
-    compiles and scan_lean.py reads. Comments and blank lines count; lakefile.lean and the three lists of axioms do not."""
+    compiles and scan_lean.py reads (core-results/ is in none of them). Comments and blank lines count; lakefile.lean and the three lists of axioms do not."""
     files = [p for p in (ROOT / 'proofs/lean').rglob('*.lean')
-             if '.lake' not in p.parts and p.name not in ('lakefile.lean', 'AxiomAudit.lean')]
+             if not {'.lake', 'core-results'} & set(p.parts) and p.name not in ('lakefile.lean', 'AxiomAudit.lean')]
     text = [p.read_bytes() for p in files]
     return len(files), sum(b.count(b'\n') for b in text), \
         sum(len(re.findall(rb'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*(?:theorem|lemma)\s', b, re.M)) for b in text)
@@ -222,7 +223,7 @@ def main(a):
         if ('--write' in a or '--pages' in a) and new != s:
             (ROOT / page).write_text(new, encoding='utf-8')
     write = '--write' in a or '--pages' in a
-    out += site_pages.run(json.loads((HERE / 'pages.json').read_text(encoding='utf-8')), f['edition'], f['date'], write)
+    out += site_pages.run(json.loads((HERE / 'pages.json').read_text(encoding='utf-8')), f['edition'], f['date'], write, '--pin' in a)
     print('\n'.join(out + ['%d figures on %d pages, %d %s' % (seen, len(PAGES), len(out), 'written' if '--write' in a or '--pages' in a else 'out of date')]))
     return 1 if out and '--write' not in a and '--pages' not in a else 0
 

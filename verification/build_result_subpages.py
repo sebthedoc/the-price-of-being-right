@@ -744,4 +744,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # The result pages and docs/our-results.html have been edited by hand since this program last wrote them; a run would
+    # undo those edits. It writes only when asked to.
+    import sys
+    if '--overwrite-hand-edits' not in sys.argv:
+        sys.exit('Nothing written: the pages this program makes are now edited by hand. To overwrite them: --overwrite-hand-edits')
     main()
