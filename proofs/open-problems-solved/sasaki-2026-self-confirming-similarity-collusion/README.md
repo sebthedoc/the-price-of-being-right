@@ -27,4 +27,4 @@ Separately from `Main.lean`, the Round-3 exact-rational Python sweep (`sasaki_r3
 - Zero noise (`tau = 0`) and private seeds (`a_0 = b_0 = c_0 = 0`) only; positive noise (`tau > 0`), finite-`T` sample-overlap bounds, and shared seeds are not formalized.
 - Explicit `M in {3, 4, 5, 6}` Lean witnesses (plus `N = 10` Python witness) and `bilinear_alpha_gt_one_minus_ratio`, not a general `M >= 3` excess-cooperation bound or logit-response curve characterization.
 - Learning foundation and history-dependent play within a match remain open (Sasaki 2026, pp. 58-59).
-- Header comment inside `Main.lean` mentions Lean `4.37.1` (from M5); the M4 gate audit verified clean compilation on Lean `4.36.0` + Mathlib.
+- Header comment inside `Main.lean` mentions Lean `4.37.1` (from a second machine); the independent check verified clean compilation on Lean `4.36.0` + Mathlib.

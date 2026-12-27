@@ -4,7 +4,7 @@ Lean 4.36 + Mathlib formalizations accompanying the **negative answer** to Secti
 
 - **Status:** Whole (negative answer). Even with the convex hull in (i), no polyhedral convex function `L : R_+^M -> R_+` and positive direction map `d : R_+^M -> R_{++}^M` exist, even without assuming continuity of `d`, non-negativity of `L`, or condition (ii).
 - **Files:**
-  - `Main_r2.lean` (**Round 2, upgraded continuous `R x R` Mathlib disproof**, commit `808a3aca4`, 895 lines, 41,014 bytes, Lean 4.36.0 + Mathlib, exit 0, 0 errors, 0 warnings, zero `sorry`, `admit`, `native_decide`, or custom axioms). Header comment cites Lean 4.37.1 (from M5); M4 gate audit verified clean compilation on Lean 4.36.0.
+  - `Main_r2.lean` (**Round 2, upgraded continuous `R x R` Mathlib disproof**, commit `808a3aca4`, 895 lines, 41,014 bytes, Lean 4.36.0 + Mathlib, exit 0, 0 errors, 0 warnings, zero `sorry`, `admit`, `native_decide`, or custom axioms). Header comment cites Lean 4.37.1 (from a second machine); the independent check verified clean compilation on Lean 4.36.0.
   - `Main.lean` (Round 1, 423 lines, pure Lean 4.36, zero Mathlib, retained for reference: verifies finite/rational market properties and cleared-denominator 2-row Farkas algebra).
 - **Axioms (`Main_r2.lean`):**
   - `non_separable_det`, `non_separable`, `eq_at_10_10`: no axioms.

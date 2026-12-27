@@ -37,33 +37,31 @@
 
     <section class="status-summary" id="why-these-results-matter" aria-label="Why these results matter">
       <h2 style="margin-top:0; border:none; padding-bottom:0.2rem;">Why these results matter</h2>
-      <p>Proofs for idealized infinite, symmetric or frictionless models need not carry over to finite real markets. The argument, and three ways in which the textbook guarantee fails, are set out on the <a href="index.html#showcase">overview page</a>.</p>
-      <p>Alongside the 23 core monograph theorems below, this project publishes refutations and complete proofs of published open problems, machine-checked in Lean 4.36.0 with zero <code>sorry</code>, zero <code>native_decide</code>, and standard axioms only. Every open-problem entry passes two independent gates: a statement audit against the source paper and a prior-answer search across citing and related literature. To separate headline breakthroughs from narrower supporting results, our open-problem collection is organized into three significance tiers below (totals unchanged: 204 entries = 202 solved, 147 whole, 55 part, plus 2 earlier).</p>
+      <p>The question behind this project is when a conclusion proved for an idealised market still holds for a finite, asymmetric or costly one. The results below are theorems about models; see the <a href="index.html#showcase">overview page</a> for what was known before.</p>
+      <h3>An archive of solved problems</h3>
+      <p>Alongside the monograph, the agents work on open questions from the literature in economics, finance and neighbouring fields. This archive is a test of the method. Most entries do not bear on the question why prices stay wrong, and they are not offered as support for it. Each entry states the source, what was proved, what was left out and what Lean checked. Both checks (statement and prior answer) were made by AI. Every entry passes two AI checks in separate sessions: that the statement matches the source, and a search for an earlier answer.</p>
       <div class="callout" id="tier-flagship" style="margin:0.85rem 0;">
-        <h3 style="margin-top:0;">1. Flagship Breakthroughs</h3>
-        <p>Complete proofs or refutations of published open problems (and core monograph problems), machine-checked in Lean 4 without numerical gaps and cleared by both independent gates.</p>
+        <h3 style="margin-top:0;">Questions about prices and their correction</h3>
         <ul>
-          <li><a href="solved/ak-4agent-disproof.html">#211 Anthropelos &amp; Kardaras (2017, Whole)</a>: Nash risk-sharing uniqueness is false with four agents and three states.</li>
-          <li><a href="solved/oki-sato-frictions-potential.html">#198 Oki &amp; Sato (2026, Problem 6.2, Whole)</a>: no polyhedral convex potential and positive direction map need exist.</li>
-          <li><a href="solved/quint-weretka-2022-learning-cycle.html">#215 Quint &amp; Weretka (2022, Whole)</a>: a three-trader attracting two-period learning cycle refutes Conjecture 1.</li>
+          <li><a href="solved/ak-4agent-disproof.html">#211 Anthropelos &amp; Kardaras (2017)</a> (whole): Answers in the negative, for four or more agents, the uniqueness question left open by Anthropelos and Kardaras (2017): a constructed 4-agent, 3-state example with very unequal risk tolerances and beliefs has three equilibria. Two agents: unique. Three agents: open.</li>
+          <li><a href="solved/cespa-vives-2012-three-period-rho-inequalities.html">#202 Cespa &amp; Vives (2012)</a> (part)</li>
         </ul>
-        <p class="small-note" style="margin-bottom:0;">Details and proof files are on the <a href="index.html#tier-flagship">overview page</a>. <strong>Awaiting final verification (counted as Part):</strong> <a href="solved/op25-p6-copositivity.html">#214 Monograph OP-2.5 (P6, M = 3)</a>.</p>
       </div>
       <div class="claim-card" id="tier-major-partial" style="margin:0.85rem 0;">
-        <h3 style="margin-top:0;">2. Major Partial Results &amp; Sharp Bounds</h3>
-        <p>Substantial partial resolutions, sharp new bounds, or structural characterizations closing a major share of an open problem. Comparable to material for solid peer-reviewed journal or conference papers, especially when grouped by theme.</p>
-        <p style="margin-bottom:0;"><a href="solved/disclosure-full-k1.html">#208 Halpern, Kehne &amp; Tucker-Foltz (29/168; verified bound <code>533/2646</code>, <code>13/72</code> awaiting final verification)</a>, <a href="solved/cespa-vives-2012-three-period-rho-inequalities.html">#202 Cespa &amp; Vives (2012)</a>, <a href="solved/cvitanic-gen-n.html">#204 Cvitani&cacute; et al.</a>, <a href="solved/tang-wang-tight.html">#206 Tang &amp; Wang</a>, <a href="solved/sasaki-2026-self-confirming-similarity-collusion.html">#207 Sasaki (2026)</a>, <a href="solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html">#197 LP2016</a>, <a href="solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity.html">#199 BBG 2023</a>, <a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html">#200 Karatzas-Kardaras 2007</a>, <a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html">#201 LRS 2017</a>, <a href="solved/op26-law2g-asymp.html">#203 OP-2.6 Law 2g</a>, <a href="solved/zy-gap-iii.html">#205 Zachariadis &amp; Yang 2026</a>, <a href="solved/affiliated-3x3.html">#209 Affiliated 3&times;3</a>, <a href="solved/luo-wolitzky-full.html">#210 Luo-Wolitzky</a>, <a href="solved/frongillo-gt-full.html">#212 Frongillo GT</a>, and <a href="solved/babaioff-uncommitted-npt.html">#213 Babaioff EC 2012</a>.</p>
+        <h3 style="margin-top:0;">Other questions about markets and information</h3>
+        <p style="margin-bottom:0;"><a href="solved/lukkarinen-pakkanen-2016-no-short-arbitrage.html">#197 LP2016</a> (part), <a href="solved/karatzas-kardaras-2007-instant-arbitrage-jumps.html">#200 Karatzas-Kardaras 2007</a> (part), <a href="solved/lakner-reed-simatos-2017-free-lob-brownian-limit.html">#201 LRS 2017</a> (part).</p>
       </div>
       <div class="claim-card" id="tier-archive" style="margin:0.85rem 0 0;">
-        <h3 style="margin-top:0;">3. Full Archive</h3>
-        <p style="margin-bottom:0;">Narrower special cases, supporting lemmas, verified counterexamples, and earlier whole/part solutions that complete the collection. Individually they are generally not standalone journal articles, but together they form a broad machine-checked research archive. <a href="solved-problems.html#archive">Browse all 204 entries.</a></p>
+        <h3 style="margin-top:0;">Other problems</h3>
+        <p><a href="solved/oki-sato-frictions-potential.html">#198 Oki &amp; Sato</a> (whole); in part: <a href="solved/disclosure-full-k1.html">#208 Halpern, Kehne &amp; Tucker-Foltz</a>, <a href="solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity.html">#199 BBG 2023</a>, <a href="solved/op26-law2g-asymp.html">#203 OP-2.6 Law 2g</a>, <a href="solved/cvitanic-gen-n.html">#204 Cvitani&cacute; et al.</a>, <a href="solved/zy-gap-iii.html">#205 Zachariadis &amp; Yang 2026</a>, <a href="solved/tang-wang-tight.html">#206 Tang &amp; Wang</a>, <a href="solved/sasaki-2026-self-confirming-similarity-collusion.html">#207 Sasaki (2026)</a>, <a href="solved/affiliated-3x3.html">#209 Affiliated 3&times;3</a>, <a href="solved/luo-wolitzky-full.html">#210 Luo-Wolitzky</a>, <a href="solved/frongillo-gt-full.html">#212 Frongillo GT</a>, <a href="solved/babaioff-uncommitted-npt.html">#213 Babaioff EC 2012</a>.</p>
+        <p class="small-note" style="margin-bottom:0;"><strong>Awaiting final verification (counted as Part):</strong> <a href="solved/op25-p6-copositivity.html">#214 Monograph OP-2.5 (P6, M = 3)</a>. <a href="solved-problems.html#archive">Browse all 204 entries.</a></p>
       </div>
     </section>
 
     <section class="status-summary" aria-label="Verification status summary">
       <div class="status-summary-head">
         <strong>Verification status across 23 results</strong>
-        <span class="small-note">Primary bucket per result (1 + 21 + 0 + 0 + 1 = 23; 23/23 with Lean 4.36-checked math)</span>
+        <span class="small-note">One result is checked in Lean in full (Result 4). For the other 22, selected core steps are checked; continuous-time arguments are proved on paper only. One prediction (Result 8) was refuted on data.</span>
       </div>
       <div class="status-bar" role="img" aria-label="1 Lean checked in full, 21 Lean core checked, 0 ledger verified, 0 paper proof, 1 refuted on data">
         <span class="sb-seg sb-lean" style="width:4.35%" title="Lean checked in full: 1"></span>
@@ -77,7 +75,7 @@
         <li><span class="legend-dot sb-lean-core"></span><strong>21</strong> Lean core checked (Results 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23; standard axioms, documented unformalized bridges)</li>
         <li><span class="legend-dot sb-ledger"></span><strong>0</strong> Ledger verified (no longer a primary bucket; secondary ledger provenance retained on individual cards and pages)</li>
         <li><span class="legend-dot sb-paper"></span><strong>0</strong> Paper proof (no longer a primary bucket; secondary paper-proof provenance retained on individual cards and pages)</li>
-        <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; math checked in Lean 4.36 core and ledger V-03239; 1 full + 21 core + 1 Lean-core-checked-but-refuted = 23/23 with Lean 4.36-checked math)</li>
+        <li><span class="legend-dot sb-refuted"></span><strong>1</strong> Prediction refuted on data (Result 8; core steps checked in Lean 4, ledger V-03239)</li>
       </ul>
     </section>
 
@@ -537,7 +535,7 @@
 
     <section class="results-links">
       <h2>Open problems solved</h2>
-      <p>We have solved 202 published open problems in this field (147 in full and 55 in part), with Lean-checked proofs. <a href="solved-problems.html">Browse the full list, including the original statements, theorems, and Lean files.</a></p>
+      <p>We report answers to 202 open questions from economics, finance and neighbouring fields (147 in full, 55 in part), with Lean-checked proofs. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. <a href="solved-problems.html">Browse the full list, including the original statements, theorems, and Lean files.</a></p>
       <p>See also <a href="disagreements.html">Disagreements with published statements</a> for cases where a result here contradicts a published theorem or stated claim.</p>
     </section>
   </main>

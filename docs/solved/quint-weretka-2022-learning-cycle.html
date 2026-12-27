@@ -7,10 +7,10 @@
   <title>Problem 215: Counterexample to learning convergence in Quint and Weretka (2022) | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)">
-  <meta property="og:description" content="Whole. Explicit 3-trader counterexample in Lean 4.36 + Mathlib refuting Conjecture 1 (Idea 1) of Quint and Weretka (2022 draft, Sec. 3.2, p. 10) with an attracting 2-period price-impact learning cycle.">
+  <meta property="og:description" content="Whole. Explicit 3-trader counterexample in Lean 4.36 + Mathlib against Idea 1, one of three ideas conjectured by Quint and Weretka (2022 working paper, Sec. 3.2, p. 10) with an attracting 2-period price-impact learning cycle.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/quint-weretka-2022-learning-cycle.html">
-  <meta name="description" content="Whole. Explicit 3-trader counterexample in Lean 4.36 + Mathlib refuting Conjecture 1 (Idea 1) of Quint and Weretka (2022 draft, Sec. 3.2, p. 10) with an attracting 2-period price-impact learning cycle.">
+  <meta name="description" content="Whole. Explicit 3-trader counterexample in Lean 4.36 + Mathlib against Idea 1, one of three ideas conjectured by Quint and Weretka (2022 working paper, Sec. 3.2, p. 10) with an attracting 2-period price-impact learning cycle.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
@@ -58,6 +58,7 @@
 <p>Daniel Quint and Marek Weretka, <em>Slope-Takers in Anonymous Markets</em>, January 31, 2022 draft (GRAPE WP 64), Section 3.2 ("Learning with Random Endowments"), p. 10, Idea 1 (published as <em>American Economic Journal: Microeconomics</em> 15(4), 306-318, 2023, DOI <code>10.1257/mic.20220078</code>; paywalled version not opened):</p>
 <blockquote class="exact-quote">With non-quadratic utility and stochastic endowments, the learning model considered above converges to a steady state.</blockquote></section>
 <section class="section-card"><h2>The answer</h2>
+<p>Counterexample to one of three ideas that Quint and Weretka conjectured in their 2022 working paper (GRAPE WP 64); the published version has not been checked.</p>
 <p><strong>Whole (refutes Idea 1 as printed in the January 31, 2022 draft).</strong> With <code>I = 3</code> traders (two identical sellers with mean endowment <code>4</code> and one buyer with mean endowment <code>1</code>) and globally <code>C<sup>2</sup></code>, strictly concave utilities with nonnegative third derivative (strictly increasing on <code>(0, 9.1]</code>), small independent random endowments leave every realized holding inside constant-curvature regions. The true residual-supply slope is therefore independent of endowments and equals the exact IV regression ratio, and beliefs enter a strictly attracting two-period cycle:</p>
 <div class="formula-block"><code>A = (3, 3, 6) &lt;-&gt; B = (3, 3, 2)   at prices p = 16 and p = 22, holdings (2, 2, 5) and (1, 1, 7)</code></div>
 <p>In the <code>l<sub>&infin;</sub></code> norm of log-beliefs, each period contracts distance to the cycle by at least <code>4/5</code> inside explicit boxes <code>N<sub>A</sub></code> and <code>N<sub>B</sub></code>, proving non-convergence from an open set of initial beliefs.</p></section>
@@ -78,9 +79,9 @@
 <details class="lean-preview"><summary>Preview Lean code (first 25 lines) (1,522 lines total)</summary><pre><code>import Mathlib
 
 /-!
-# Counterexample to Conjecture 1 of Quint and Weretka (2022)
+# Counterexample to Idea 1 of Quint and Weretka (2022 working paper)
 
-Formalization of the 3-trader counterexample to Conjecture 1 (&quot;Idea 1&quot;) of
+Formalization of the 3-trader counterexample to &quot;Idea 1&quot; of
 Quint and Weretka (2022), Slope-Takers in Anonymous Markets (Jan 2022 draft /
 GRAPE WP 64, Sec. 3.2, p. 10).
 -/

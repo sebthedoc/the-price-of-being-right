@@ -37,10 +37,8 @@ As a border-case remark on Theorem 6 of `arXiv:2604.07751v1`: for fixed $\theta 
   - The algebraic counterexample to the (65)→(66) step ($x = (2, -1, -1)$, $y = (1.8, 0, -1.8)$, $\beta = 1$) was checked by hand.
 
 ### (d) Lean file & verification paths
-- Lean proof & counterexample: `wave216-open-problem/night/regular-networks-coordination/Main.lean` (SHA-256: `433676a73b4f5b2948119f8bd249a2e95dc3c771b2f8e8cd191697ced7828a9c`)
-- Statement check: `wave216-open-problem/night/regular-networks-coordination/STATEMENT_CHECK.md`
-- Second search: `wave216-open-problem/night/regular-networks-coordination/SECOND_SEARCH.md`
-- Register card: `wave216-open-problem/register/regular-networks-coordination.md`
+- Lean proof & counterexample: [`proofs/open-problems-solved/regular-networks-coordination/Main.lean`](proofs/open-problems-solved/regular-networks-coordination/Main.lean) (SHA-256: `433676a73b4f5b2948119f8bd249a2e95dc3c771b2f8e8cd191697ced7828a9c`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If a published version (including the IEEE CDC 2024 proceedings) or a later revision modifies Theorem 3 of `arXiv:2403.15683v1` (for example by restricting the range of $(\theta, \beta)$ or adding a condition on the graph family), or if any discrepancy is found in our matching of the potential or stationary distribution, please let us know with the exact reference so this entry can be updated.
@@ -77,11 +75,8 @@ In the proof of `arXiv:2208.08911v4`, step (3.8) (and (3.9) with it, p. 14) appl
   - Numerical illustration on two grids (`check_hz.py` / `check_hz.out`).
 
 ### (d) Lean file & verification paths
-- Lean proof (Tsuzuki / Champagnat–Villemonais): `wave216-open-problem/night/tsuzuki-forward-value/Main.lean` (SHA-256: `5a31ecf7e1a609f6111998bca795a1d3605c156928c0eeaa881d65ed63cc6f99`)
-- Direct He & Zhang check (paper): `wave216-open-problem/night/tsuzuki-forward-value/HE_ZHANG_CHECK.md`
-- Statement check (covers both `Main.lean` and `HE_ZHANG_CHECK.md`): `wave216-open-problem/night/tsuzuki-forward-value/STATEMENT_CHECK.md`
-- Second search: `wave216-open-problem/night/tsuzuki-forward-value/SECOND_SEARCH.md`
-- Register card: `wave216-open-problem/register/tsuzuki-forward-value-infinity-finite.md`
+- Lean proof (Tsuzuki / Champagnat–Villemonais): [`proofs/open-problems-solved/tsuzuki-forward-value-infinity-finite/Main.lean`](proofs/open-problems-solved/tsuzuki-forward-value-infinity-finite/Main.lean) (SHA-256: `5a31ecf7e1a609f6111998bca795a1d3605c156928c0eeaa881d65ed63cc6f99`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 Because the direct smooth exit-boundary contradiction with `arXiv:2208.08911v4` is currently checked on paper rather than in Lean, and because `arXiv:2208.08911v4` is a preprint that may receive later revisions, we welcome any correction to the construction, boundary classification, or reading of Theorem 1.1 and equation (3.8).
@@ -119,10 +114,8 @@ The same market admits a concrete open arbitrage at $T = 3$ under $\lambda = \fr
   - Exact rational stress test on discrete trees (`attack_search.py`).
 
 ### (d) Lean file & verification paths
-- Lean proof & counterexample: `wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/Main.lean` (SHA-256: `7656df64d83f49a91ad989d6fa1d928439b4b39649650295e5bc3e69b881d4fc`)
-- Paper proof & audits: `wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/PROOF.md`, `STATEMENT_CHECK.md`, `ATTACK.md`
-- Verification record (JSON): `wave216-open-problem/night/bayraktar-yu-2018-erratum-sclms-nlabp/verification.json`
-- Register card: `wave216-open-problem/register/bayraktar-yu-2018-erratum-sclms-nlabp.md`
+- Lean proof & counterexample: [`proofs/open-problems-solved/bayraktar-yu-2018-erratum-sclms-nlabp/Main.lean`](proofs/open-problems-solved/bayraktar-yu-2018-erratum-sclms-nlabp/Main.lean) (SHA-256: `7656df64d83f49a91ad989d6fa1d928439b4b39649650295e5bc3e69b881d4fc`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If the published *Mathematical Finance* (2018) text contains an additional hypothesis on the market, stopping times, or predictable strategies not present in `arXiv:1312.3917v6` or quoted in `arXiv:1312.3917v7`, or if a subsequent erratum or paper addresses `(1) ⇒ (2)`, please share the exact wording and reference so we can update this entry.
@@ -160,7 +153,7 @@ The proof of Proposition 1 (p. 29) silently divides by $D(\beta)$ when rewriting
 
 ### (d) Lean file & verification paths
 - Lean proof & counterexamples: `proofs/disagreements/ostrizek-2026-existence-transparent-prices/Main.lean` (SHA-256: `2e7913ce078558cf08d422ba669526d922e8640056439a7cf74043f5d442f62a`)
-- Internal audit trail (in research repo): `wave217-theorem-audit/audits/ostrizek-2026-existence-transparent-prices/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verification.json`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If a revised draft of *The Noise is in the Mind* adds a non-vanishing condition $D(\beta) \neq 0$ (or a restriction on $\Sigma_{12}$), or if any convention in Section 2 or Definition 2 excludes either `linearWitness` or `nonlinearWitness`, please share the exact wording and version so we can update this entry.
@@ -199,7 +192,7 @@ In **Proof B.6** (pp. 31-32), the argument silently introduces an integration-by
 
 ### (d) Lean file & verification paths
 - Lean proof & counterexample: `proofs/disagreements/moallemi-robinson-zhu-2026-uniform-loss/Main_thm10.lean` (SHA-256: `bc114db265093795e8b48adcb8f87fba540d587851fc19ef4470907f3aacd605`)
-- Internal audit trail (in research repo): `wave217-theorem-audit/audits/moallemi-robinson-zhu-2026-uniform-loss/` (`THM10_CHECK.md`, `STATEMENT_CHECK_THM10.md`, `SECOND_SEARCH_THM10.md`, `verification_thm10.json`, commit `1d809f241`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If a later revision of *Uniform-Loss Automated Market Making for Prediction Markets* adds a Sobolev or principal-solution boundary condition to Theorem 10, or if any convention in Assumption 3, Definition 9, or Section 3 excludes `V(p) = (p(1-p))^(1/4)`, please share the exact wording and version so we can update this entry.
@@ -236,7 +229,7 @@ Three related failures occur in Proposition 6 whenever disclosure noise is posit
 
 ### (d) Lean file & verification paths
 - Lean proof & counterexamples: `proofs/disagreements/kyle-meets-friedman-2025/Main.lean` (SHA-256: `c268241d306ca4b3f7fc29ef70ad0fc9e68a1c17067d0faa15b6b23367711556`)
-- Internal audit trail (in research repo): `wave217-theorem-audit/audits/kyle-meets-friedman-2025/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verification.json`, commit `03b44755a`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If a later revision of *Kyle Meets Friedman: Informed Trading When Anticipating Future Information* corrects condition (52), swaps $\rho$ and $1/\rho$ in (53), or revises the zero-commitment-value claim in Proposition 6(ii), or if any convention in Sections 2.1 or 3.4 excludes our $N = 2$ witnesses, please share the exact wording and version so we can update this entry.
@@ -271,7 +264,7 @@ Two concrete finite-support examples show that Theorem 4(ii) and the forward dir
 
 ### (d) Lean file & verification paths
 - Lean proof & counterexamples: `proofs/disagreements/lauzier-lin-wang-2025-risk-sharing/Main.lean` (SHA-256: `0139bc5d2cced3db38d7aba56dc819328afe2c47192612736a12dc8a8f8e6f69`)
-- Internal audit trail (in research repo): `wave217-theorem-audit/audits/lauzier-lin-wang-2025-risk-sharing/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verification.json`, latest commit `b47318ea6`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If the published *Mathematical Finance* (2026) PDF or a subsequent erratum adds a symmetry condition to $\mathcal{H}^{\mathrm{C}}$ in Theorem 4(ii), adds a continuity or top-atom exclusion condition to Theorem 3, or resolves either statement differently, please share the exact wording and version so we can update this entry.
@@ -309,7 +302,7 @@ Without a martingale assumption on the SDF $M_t$ (nowhere assumed in the 71-page
 
 ### (d) Lean file & verification paths
 - Lean proof & counterexamples: `proofs/disagreements/kadan-manela-2026-value-info/Main.lean` (SHA-256: `fc94d60526bbcc709f65ceb33422641f17b9ffa95af86351fde10662df063398`)
-- Internal audit trail (in research repo): `wave217-theorem-audit/audits/kadan-manela-2026-value-info/` (`AUDIT.md`, `STATEMENT_CHECK.md`, `SECOND_SEARCH.md`, `verify.py`, `verification.json`, ready commit `0d4782cbe`, latest search commit `628303270`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
 
 ### (e) Open invitation for correction
 If a later revision of *The Value of Information: A Puzzle* adds a martingale condition on the SDF $M_t$ (or derives equation (24) directly from equation (22) under that condition), please share the exact wording and version so we can update this entry.

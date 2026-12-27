@@ -180,7 +180,7 @@ The text is [introduction.pdf](introduction.pdf). Its source is `chapter.tex` wi
 
 ## What changed last
 
-Edition v53.81, 26 December 2026. The chapter now opens with the unifying thesis of the project and with three ways in which the textbook guarantee of right prices fails.
+Edition v53.81, 26 December 2026. The chapter now opens with the step of argument that the project questions, and with what is already known about it.
 
 ## Background texts
 
