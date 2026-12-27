@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 62 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 63 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -514,6 +514,13 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).
 - **Already done:** Çetin and Waelbroeck (Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31)) conjectured that in their one-period limit order book an equilibrium with unbounded values can exist only if the number N of insiders exceeds the limit of the derivative of E[V | V > x] (published version; the arXiv version has "at least"), unless that limit equals 1. For Pareto and Student values with tail index alpha the limit is alpha/(alpha - 1) > 1, so the conjecture rules out a single insider. This is false: with one insider an equilibrium exists for Pareto values on [1, infinity) with any alpha > 1, and for symmetric atomless values with tails of order v^(-alpha), alpha > 1, which includes Student t. In the other direction, for Pareto values with 1 < alpha <= 1.0002 no equilibrium exists for any number N >= 2 of insiders; this constant is not sharp. Open: for two or more insiders, which tail indices admit an equilibrium. The later SSRN revision of the source paper was not read. [Proof and files](proofs/new-results/order-book-equilibrium/README.md)
 - **Still open:** For two or more insiders, which tail indices admit an equilibrium.
+
+### T2-61. Two rounds of communication suffice in a new family of bilateral trade instances
+
+- **Status:** Partial result; paper proof, independently checked by an AI agent; not machine-checked, not refereed. The conjecture remains open.
+- **Source:** J. Mao, R. Paes Leme and K. Wang, arXiv:2106.02150 (ITCS 2022), §3.4.
+- **Already done:** Mao, Paes Leme and Wang (arXiv:2106.02150; ITCS 2022) conjectured that with finitely many buyer values and seller costs, finitely many rounds of their communication protocol always reach efficient trade. They proved that two rounds suffice when the buyer has two possible values. We show that two rounds suffice for any finite number of buyer values and seller costs whenever at most one seller cost lies strictly below the third-highest buyer value (for all priors). With two buyer values the condition is empty, so this contains their theorem. With three buyer values it says that at most one cost is below the lowest value. Their example that needs at least three rounds has two costs below the lowest value, so it lies outside the family. Instances with two or more costs below the third-highest value are not covered. We found no published proof of this case (searched 28 December 2026). [Proof and files](proofs/new-results/efficient-communication/README.md)
+- **Still open:** The conjecture, in particular for instances with two or more seller costs below the third-highest buyer value.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 
