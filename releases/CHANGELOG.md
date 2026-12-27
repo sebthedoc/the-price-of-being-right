@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.86, 27 December 2026, 12:12 UTC
+
+Edition v53.86: Problem 211, more: equal risk tolerances do not force uniqueness. With five to eight agents and enough states (five agents and at least six states, six and at least five, seven or eight and at least four) there are beliefs with at least two equilibria. Lean checks an equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem cited in the paper and is not formalised. Nine or more agents and the smaller cases are open. The companion repository is cited at release v1.3.0.
+
 ## v53.85, 27 December 2026, 11:46 UTC
 
 Edition v53.85 publishes one result that passed the checks. Problem 230: for truthful experts under the spherical scoring rule the constant of deterministic weighted majority is exactly 2 + sqrt 2, as Roughgarden and Schrijvers bounded it from above; it is tight only as the number of experts grows, with a learning rate fixed over the horizon. Totals: 217 solved, 162 in full and 55 in part; 10 disagreements.

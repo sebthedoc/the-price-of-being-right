@@ -26,10 +26,12 @@
 
 ## Where the equilibrium is unique (Edition v53.84)
 
-For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space; equal tolerances with five or more agents are open.
+For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space. Equal risk tolerances do not force uniqueness in general: with equal tolerances there are beliefs with at least two equilibria for five agents and at least six states, six agents and at least five, and seven or eight agents and at least four. Nine or more agents (with at least three states) and the smaller cases are open. For these cases Lean checks an exact equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem cited in the paper and is not formalised.
 
 Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results.
 
 - [`AKN3General.lean`](AKN3General.lean): three agents, any probability space.
 - [`AKEqualFour.lean`](AKEqualFour.lean): four agents with equal risk tolerances, any probability space.
 - [`AKN3Uniqueness.lean`](AKN3Uniqueness.lean): the earlier result for three agents on a finite state space.
+- [`AKEqualMulti.lean`](AKEqualMulti.lean): five to eight agents with equal risk tolerances (and a four-agent, three-state game with all tolerances below 0.5046): an equilibrium with a negative Jacobian determinant. The step to a second equilibrium is not formalised.
+- [`AKAllN4.lean`](AKAllN4.lean): the construction for four or more agents from the companion repository, which `AKEqualMulti.lean` imports.

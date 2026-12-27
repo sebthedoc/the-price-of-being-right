@@ -3541,7 +3541,7 @@
     "question": "In Anthropelos and Kardaras (2017, Finance and Stochastics 21(3):815-865, arXiv:1412.4208v3, Sec. 3.4, p. 27), is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?",
     "source": "Anthropelos and Kardaras",
     "place": "Finance and Stochastics 21(3):815-865 (2017), DOI 10.1007/s00780-017-0323-9, arXiv:1412.4208v3, Sec. 3.4, p. 27",
-    "answer": "No in general; yes for three agents. For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space; equal tolerances with five or more agents are open. Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results.",
+    "answer": "No in general; yes for three agents. For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space. Equal risk tolerances do not force uniqueness in general: with equal tolerances there are beliefs with at least two equilibria for five agents and at least six states, six agents and at least five, and seven or eight agents and at least four. Nine or more agents (with at least three states) and the smaller cases are open. For these cases Lean checks an exact equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem cited in the paper and is not formalised. Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results.",
     "theorems": [
       "AKDisproofFull.log_ratio_lower",
       "AKDisproofFull.log_ratio_upper",
@@ -3560,7 +3560,9 @@
       "AKN3Gen.akn3_nash_existsUnique_general",
       "AKGate.paper_existsUnique",
       "AKPD.akn4_equal_existsUnique",
-      "AKGate.paper_form"
+      "AKGate.paper_form",
+      "AKEqualMulti.low_max_tolerance_negative_det",
+      "AKEqualMulti.equal_tolerance_negative_det"
     ],
     "edition": "v53.79",
     "part": false,
