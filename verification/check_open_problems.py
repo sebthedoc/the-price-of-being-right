@@ -4,7 +4,8 @@
   python3 -B verification/check_open_problems.py                quick: the files are there, no forbidden word outside comments
   python3 -B verification/check_open_problems.py --lean [DIR]   also runs Lean on each Main.lean and reads the axioms behind the
                                                                 named theorems. DIR is a Lean project with Mathlib already
-                                                                fetched; without it proofs/lean/ is used
+                                                                fetched; without it proofs/lean/ is used. LEAN_JOBS sets how many problems are
+                                                                compiled side by side (default: up to 4)
 
 problems.json names the folders and, for each, the theorems that answer the question. Lean is asked for the axioms of just these
 theorems at the end of a copy of the file, so the answer does not rest on what the file prints. Allowed are propext,
@@ -198,12 +199,18 @@ def main():
             sys.exit('lake is not installed: see https://github.com/leanprover/elan')
         if not (project / '.lake/packages/mathlib').exists():
             sys.exit('Mathlib is not there yet: run "lake exe cache get" in proofs/lean/')
+        todo = []
         for p in problems:
             if 'lean_in' in p:
                 print('  %s: its theorems are asked with the files of %s' % (p['name'], p['lean_in']))
                 continue
             guests = [x for q in problems if q.get('lean_in') == p['name'] for x in q['theorems'] if x not in p['theorems']]
-            bad += lean(dict(p, theorems=p['theorems'] + list(dict.fromkeys(guests))), project)
+            todo.append(dict(p, theorems=p['theorems'] + list(dict.fromkeys(guests))))
+        # one problem at a time takes longer than a CI job may run; each has its own temporary folder, so several can go side by side
+        jobs = int(os.environ.get('LEAN_JOBS') or min(4, os.cpu_count() or 1))
+        with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+            for faults in pool.map(lambda p: lean(p, project), todo):
+                bad += faults
         print('Lean: %s' % ('faults found' if bad else 'all right'))
     for b in bad:
         print('  ' + b)

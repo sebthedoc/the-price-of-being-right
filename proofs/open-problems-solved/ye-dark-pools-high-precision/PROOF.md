@@ -138,4 +138,4 @@ and identically $\gamma_d - \underline{\gamma}_d = (\gamma_d - \underline{\gamma
 
 - This proof settles the full small-$\sigma_e$ existence, uniqueness, $o(\varepsilon)$ remainder, and strict monotonicity for the concrete deterministic-$Z$ instance $G(d) = d/2$ on $[0, 2]$, $\rho = 10$ (and analogously for any deterministic-$Z$, $G(1) < 1$ case with $D + (1 - d_0^*) M \ne 0$).
 - The full **continuous-$Z^\pm$** case (including rigorous error bounds on the expectations $\bar{R}, \underline{R}$) and the **boundary case $\bar{d} = 1$ ($G(1) = 1$)** remain open here.
-- Lean formalization status: see [WALL.md](WALL.md).
+- Lean formalization status: see WALL.md.
