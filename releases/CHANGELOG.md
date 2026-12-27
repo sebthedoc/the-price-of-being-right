@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.109, 27 December 2026, 22:38 UTC
+
+Edition v53.109: Problem 236: a Pareto optimal allocation of signed Choquet riskmetrics need not minimise any weighted sum of them, which answers no to a question of Lauzier, Lin and Wang, by a two-agent counterexample with contrived distortion functions (Lean-checked). We found no published answer (searched 28 December 2026). Totals: 223 solved, 167 in full and 56 in part; 10 disagreements.
+
 ## v53.108, 27 December 2026, 22:17 UTC
 
 Edition v53.108: A paper proof that a conjecture of Çetin and Waelbroeck on competition among insiders in fat-tailed limit order books is false: one insider can have an equilibrium where the conjecture says none exists. Not machine-checked and not refereed. It is listed with the open questions and is not counted among the Lean-checked solved problems.
