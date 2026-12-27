@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.87, 27 December 2026, 14:46 UTC
+
+Edition v53.87: Chapter 5 of the monograph now says, in Section 5.8, whether a game among a few large traders who share risk has only one equilibrium, a question that Anthropelos and Kardaras (2017) left open (Problem 211). With three traders, and with four of equal risk tolerance, there is exactly one; from four traders on there can be several, and equal tolerances do not rule this out for five to eight traders and enough states. The section says which parts Lean has checked and which rest on cited theorems or on paper. No new results.
+
 ## v53.86, 27 December 2026, 12:12 UTC
 
 Edition v53.86: Problem 211, more: equal risk tolerances do not force uniqueness. With five to eight agents and enough states (five agents and at least six states, six and at least five, seven or eight and at least four) there are beliefs with at least two equilibria. Lean checks an equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem cited in the paper and is not formalised. Nine or more agents and the smaller cases are open. The companion repository is cited at release v1.3.0.

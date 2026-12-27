@@ -162,6 +162,12 @@ With 34 forecasters and $\rho=0.5$, the lower bound for the interest rate at thr
 
 A table asks of Palm, Chinese A shares, the warrants, Royal Dutch and Shell, and Shanghai in 2015 whether people were alike, whether the price taught them, whether they bought to sell on, whether few shares were for sale, and whether the value was hard to check. Most cells are open or thin, and famous cases cannot show which cause is usual. This is Section 5.9.1.
 
+### More than one equilibrium among a few large traders
+
+Traders who share risk may report other beliefs than their own, and so move the price. Anthropelos and Kardaras (2017) left open whether such a game has only one equilibrium with three traders or more. With three it has exactly one; with four of equal risk tolerance too. For every number from four on there are tolerances and beliefs with several, and equal tolerances do not rule this out for five to eight traders and enough states. Not every part is checked by machine to the end; the section says which.
+
+- *Where.* Section 5.8. The Lean files are in the [companion repository](https://github.com/sebthedoc/risk-sharing-nonuniqueness), version 1.3.0 ([doi:10.5281/zenodo.25686140](https://doi.org/10.5281/zenodo.25686140)).
+
 ## What the evidence says
 
 None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. In one laboratory prices were further off than the people who made them. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.
@@ -194,7 +200,7 @@ Studies so far: speaks against 7, mixed 8, cannot tell 28, in line with it 6. A 
 | 5.5 No shared mistake needed | Buying in order to sell, few shares for sale, and orders that move a price. |
 | 5.6 Stories | How a choice passes from one person to another, what lies between that and a price, and when following others is reasonable. |
 | 5.7 Borrowed money | How lending can lift a price, what has been seen, and what speaks against credit as the cause. |
-| 5.8 Pushed on purpose | Buying, praising and selling, misstated accounts, and how much of it is seen. |
+| 5.8 Pushed on purpose | Buying, praising and selling, misstated accounts, how much of it is seen, and whether a game among a few large traders has only one equilibrium. |
 | 5.9 Side by side | Five conditions against five cases, which sharp rises ended badly, and whether the cause of a boom can be read from its shape. |
 | 5.10 What the evidence says about our results | Published studies held against four results of the chapter: none was put to a full test and the signs are mixed. Letting doubters sell short did not lower prices in two good tests, and the border for people who follow the price has not been tested. |
 | 5.11 What is open | Three questions, and what the chapter comes to. |
@@ -203,7 +209,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.13, 26 December 2026. New is Section 5.9.3, with a background text. It asks which shapes a wrong price can have in time. In a model with invented numbers some shapes cannot be, and the one that is mostly told (years up, weeks down, a long low) is possible but rare, unless nearly all believers leave at the same time. Published studies do not show it as the usual shape.
+Edition v53.87, 27 December 2026. Section 5.8 now says whether a game among a few large traders who share risk has only one equilibrium, a question that Anthropelos and Kardaras left open: with three traders, and with four of equal risk tolerance, it has exactly one; from four on there can be several. The section says which parts are checked by machine. The result is in the solved open problems since an earlier edition; it was not in the text of the chapter.
 
 ## Background texts
 
