@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 202 published open problems in this field (161 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 202 published open problems in this field (162 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -214,6 +214,7 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [227. Plug-in estimation of risk measures: the rate of Proposition 2.5 of Bartl and Tangpi cannot be improved to N^(-1/(2q))](#problem-227-bartl-tangpi-plugin-rate) | Bartl and Tangpi, 2023 | No. For every q-regular law-invariant convex risk measure and bounded F the plug-in error is at most a constant times N^(-min(1/q, 1/2)). The authors pose this as an open question. It is a modest result with a short, elementary proof. | whole | [Main.lean](proofs/open-problems-solved/bartl-tangpi-plugin-rate/Main.lean) |
 | [228. Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false](#problem-228-spos-two-machines-conjecture-3) | Chen, Giessler, Mamageishvili, Mihalák and Penna, 2020 | No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ. | whole | [Main.lean](proofs/open-problems-solved/spos-two-machines-conjecture-3/Main.lean) |
 | [229. Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures](#problem-229-guo-wang-xia-yang-risk-consistency-pooling) | Guo, Wang, Xia and Yang, 2026 | Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. | whole | [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean) |
+| [230. Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2](#problem-230-roughgarden-schrijvers-spherical-weighted-majority) | Roughgarden and Schrijvers, 2017 | It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. | whole | [SelfishExperts.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/SelfishExperts.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -7280,6 +7281,24 @@ Answers the uniqueness question left open by Anthropelos and Kardaras (2017): no
 *Limits.* Lean states the conditionally independent sequences in de Finetti form; the passage from the sequences of the paper to that form is not formalised. Losses are taken in [0,1]; the extension to losses in (-∞, 1] is not formalised. The list of citing papers that was searched is probably incomplete.
 
 *Lean.* [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 230: Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2 (Whole)
+
+**Source:** Roughgarden and Schrijvers, arXiv:1702.03615, Theorem 12, Lemma 20 and Section 7.
+
+**Whole or part:** whole.
+
+*The question.* What is the best constant of deterministic weighted majority when experts report truthfully under the spherical rule? The paper proves at most 2 + √2 and at least 2 + 1/5, and leaves the gap open in Section 7.
+
+*The answer.* It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon.
+
+*Limits.* Tight only as the number of experts grows: it is a supremum over the number of experts, not the constant for each number. The Lean statement keeps the learning rate fixed over the horizon. Randomised algorithms are not covered. The search for earlier work was not exhaustive.
+
+*Lean.* [SelfishExperts.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/SelfishExperts.lean); standard axioms only.
 
 *Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
 

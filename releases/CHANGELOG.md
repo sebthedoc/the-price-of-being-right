@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.85, 27 December 2026, 11:46 UTC
+
+Edition v53.85 publishes one result that passed the checks. Problem 230: for truthful experts under the spherical scoring rule the constant of deterministic weighted majority is exactly 2 + sqrt 2, as Roughgarden and Schrijvers bounded it from above; it is tight only as the number of experts grows, with a learning rate fixed over the horizon. Totals: 217 solved, 162 in full and 55 in part; 10 disagreements.
+
 ## v53.84, 27 December 2026, 11:21 UTC
 
 Edition v53.84 publishes eleven results that passed the checks. Problems 219 and 220: the allocation that Brooks and Du asked for exists for every number of bidders, and a monotonicity conjecture of their 2020 working paper is false. Problem 221: under the quadratic core payment rule a price can rise faster than the bid. Problem 222: a sequence of Doumas is decreasing. Problems 223 and 224: Janson's Conjecture 7.19 is true and alpha(n) is not o(n). Problem 225: a price of anarchy on rings comes arbitrarily close to 2. Problem 226 (part): sequential proportional approval voting keeps a linear proportionality degree, up to a constant factor. Problem 227: a convergence rate of Bartl and Tangpi cannot be improved as asked. Problem 228: Conjecture 3 of the arXiv version 4 of a paper on sequential machine scheduling is false; the journal version was not read. Problem 229: two pooling properties of rating criteria are equivalent for S-distortion risk measures. Problem 211: the equilibrium is unique for three agents on any probability space, and for four agents with equal risk tolerances; with four or more it can fail to be for some risk tolerances and beliefs. Disagreement 10: a numerical non-existence statement in an appendix of Fardeau (2024) is false. Totals: 216 solved, 161 in full and 55 in part; 10 disagreements.

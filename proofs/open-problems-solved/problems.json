@@ -3863,5 +3863,21 @@
     "edition": "v53.84",
     "part": false,
     "main": "Main.lean"
+  },
+  {
+    "name": "roughgarden-schrijvers-spherical-weighted-majority",
+    "title": "Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2",
+    "question": "What is the best constant of deterministic weighted majority when experts report truthfully under the spherical rule? The paper proves at most 2 + √2 and at least 2 + 1/5, and leaves the gap open in Section 7.",
+    "source": "Roughgarden and Schrijvers",
+    "place": "arXiv:1702.03615, Theorem 12, Lemma 20 and Section 7",
+    "answer": "It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon.",
+    "theorems": [
+      "SelfishExperts.spherical_lower",
+      "SelfishExperts.spherical_upper",
+      "SelfishExperts.better_rule"
+    ],
+    "edition": "v53.85",
+    "part": false,
+    "main": "SelfishExperts.lean"
   }
 ]
