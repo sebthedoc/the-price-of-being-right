@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5863 items, 11181 records.
+5864 items, 11182 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 175 |
+| changed | 176 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -29,6 +29,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ak-equal-tolerance-multiplicity` | AK CARA game: equal tolerances do not force uniqueness for n=5..8; (4,3) multiplicity with max delta 0.5045688 | source-check | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-n3-uniqueness` | Anthropelos-Kardaras: Nash risk-sharing equilibrium is unique for three agents on a finite state space | lean | 2026-12-27 13:30 | claude-sonnet-5-6 | pass | 1 |
 | `ak-n3-uniqueness-general` | Anthropelos-Kardaras: three agents, unique Nash risk-sharing equilibrium on general probability spaces | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `ak-three-equilibria` | At least three equilibria on a nonempty open set of beliefs (Sard argument) | proof-read | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
 | `ak-v130-text-lean` | AK v1.3.0 text and Lean (equal-tolerance multiplicity) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |

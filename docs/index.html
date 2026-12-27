@@ -62,7 +62,7 @@
 <p>Start with the <a href="open-questions.html">open questions</a>, and <a href="take-part.html">take part</a> in the way that suits you: in the discussions, with an issue or a pull request, by e-mail, with a ready task for your own agents, or by offering computing time. Contributions that are used are credited by name if the contributor wishes.</p>
 <p>The work is written and checked by AI. No human referee has examined it so far, so please read it critically.</p>
 
-<p class="hero-meta"><strong>Author:</strong> Sebastian Sonntag, Tampere University &middot; <strong>Edition:</strong> <!--n:edition-->v53.91<!--/n-->, <!--n:date-->27 December 2026<!--/n-->. The DOI
+<p class="hero-meta"><strong>Author:</strong> Sebastian Sonntag, Tampere University &middot; <strong>Edition:</strong> <!--n:edition-->v53.92<!--/n-->, <!--n:date-->27 December 2026<!--/n-->. The DOI
 <a href="https://doi.org/10.5281/zenodo.25565264">10.5281/zenodo.25565264</a> leads to the latest archived edition; the DOI of each edition is in the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/README.md">release notes</a>.</p>
 <p class="actions" id="how-wrong"><a class="action main" href="chapters/index.html">Read the monograph</a> <a class="action" href="take-part.html">Take part</a> <a class="action" href="open-questions.html">Open questions</a> <a class="action" href="https://arxiv.org/abs/2612.40434">Manuscript on arXiv</a></p>
 <p id="arxiv">The first complete version of the theory is on arXiv: <a href="https://arxiv.org/abs/2612.40434">arXiv:2612.40434</a> (edition v40.1, 769 pages). The work here on GitHub moves faster than arXiv can check new versions, so the newest text, corrections too, is always here. We aim to update the manuscript on arXiv from time to time.</p>
@@ -125,9 +125,9 @@
 <p>All of this is worked out in <a href="chapters/index.html">one text in fourteen chapters</a> that follow the life of a wrong price: what a right price is, what keeps prices right, how they go wrong, why they are not corrected, how large the error gets, how long it lasts, and what helps. The list of chapters reports the consensus in existing literature for each question.</p>
 <h2 id="latest">Latest changes</h2>
 <ul class="latest"><!--n:latest-->
+<li><span class="time">27 December 2026, 15:34 UTC</span> Edition v53.92: Problem 211 and Section 5.8 of the monograph: with equal risk tolerances, for seven or more agents and at least four states, or five or more and at least five, a non-empty open set of beliefs has at least three equilibria. This is a proof on paper and is not machine-checked. It is not shown for the beliefs of the Lean examples, and it rests on the cited degree theorem, Sard's theorem and the equivalence of the equations with Nash equilibrium. The argument is published with the Lean files.</li>
 <li><span class="time">27 December 2026, 15:21 UTC</span> Edition v53.91: Problem 211, more: with equal risk tolerances there can be more than one equilibrium for seven or more agents with at least four states, and for five or more agents with at least five states; nine or more agents were open before. Lean checks an equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem, and the description of equilibrium by equations is a theorem of Anthropelos and Kardaras; both are cited and not formalised. The new Lean file goes beyond release v1.3.0 of the companion repository. Section 5.8 of the monograph is brought up to date.</li>
 <li><span class="time">27 December 2026, 15:16 UTC</span> Edition v53.90: Problem 232: a conjecture of Nutz and Zhang on reward design in risk-taking contests (Remark 3.13(b)) is false as stated. At target rank 2 with four or more players, one prize can do better than two. The conjectured lower bound does hold for target ranks of 3 and more, and for rank 2 with three players. The equilibrium and the formula for the objective are taken from the paper. A modest to fair result. Totals: 219 solved, 164 in full and 55 in part; 10 disagreements.</li>
-<li><span class="time">27 December 2026, 15:11 UTC</span> Edition v53.89: Problem 231: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures and the sets of laws of sums is false, already in its weakest form (iii), for every n &gt;= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority. The method is elementary, and the consequences beyond the Lean statement are arguments by hand. Totals: 218 solved, 163 in full and 55 in part; 10 disagreements.</li>
 <!--/n--></ul>
 <p><a href="history.html">All changes</a>, corrections too.</p>
 
@@ -144,7 +144,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition <!--n:edition-->v53.91<!--/n-->, <!--n:date-->27 December 2026<!--/n-->. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition <!--n:edition-->v53.92<!--/n-->, <!--n:date-->27 December 2026<!--/n-->. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

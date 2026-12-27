@@ -45,7 +45,7 @@
 <p class="breadcrumb"><a href="index.html">The monograph</a>, Chapter 5 of 14</p>
 <h1>5. How prices go wrong</h1>
 <p class="lead">Where do errors in prices come from?</p>
-<p class="small-note version">Version of 27 December 2026 (edition v53.91). This chapter is work in progress and is updated as the work goes on. <a href="#what-changed-last">What changed last</a></p>
+<p class="small-note version">Version of 27 December 2026 (edition v53.92). This chapter is work in progress and is updated as the work goes on. <a href="#what-changed-last">What changed last</a></p>
 <h2>The question</h2>
 <p>A put warrant is the right to sell a share at a fixed price before a fixed day. If the share costs far more than that price and the day is near, the right is worth next to nothing. Between 2005 and 2008 eighteen Chinese firms had such warrants in the market. Seventeen of the warrants became almost certain to expire worthless, for some weeks or months each. In those periods they were still traded, at 0.95 yuan on average (<a href="https://doi.org/10.1257/aer.101.6.2723">Xiong and Yu, 2011</a>). At the end of May 2007 the tax on trading shares was raised, and warrants paid no such tax. When the market opened, their price rose by 58 per cent on average in one day (Pearson, Yang and Zhang; we read a draft of August 2016). The tax said nothing about what any warrant was worth.</p>
 <p>A price is wrong, relative to some information, by its distance from what that information leads one to expect of the later payments, discounted for time and for risk. Here anybody could see the error, so we call it <em>visible</em>. An error is <em>hidden</em> if only some people can see it. The chapter asks how a price comes to leave its value, and what can be told beforehand: which way it goes, and how far.</p>
@@ -135,7 +135,7 @@
 <h3>More than one equilibrium among a few large traders</h3>
 <p>Traders who share risk may report other beliefs than their own, and so move the price. Anthropelos and Kardaras (2017) left open whether such a game has only one equilibrium with three traders or more. With three it has exactly one; with four of equal risk tolerance too. For every number from four on there are tolerances and beliefs with several, and equal tolerances do not rule this out for five or more traders and enough states. Not every part is checked by machine to the end; the section says which.</p>
 <ul>
-<li><em>Where.</em> Section 5.8. The Lean files are in the <a href="https://github.com/sebthedoc/risk-sharing-nonuniqueness">companion repository</a>, version 1.3.0 (<a href="https://doi.org/10.5281/zenodo.25686140">doi:10.5281/zenodo.25686140</a>). The later cases with equal tolerances are not in that version; their Lean file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ak-4agent-disproof/AKEqualAll.lean">AKEqualAll.lean</a>.</li>
+<li><em>Where.</em> Section 5.8. The Lean files are in the <a href="https://github.com/sebthedoc/risk-sharing-nonuniqueness">companion repository</a>, version 1.3.0 (<a href="https://doi.org/10.5281/zenodo.25686140">doi:10.5281/zenodo.25686140</a>). The later cases with equal tolerances are not in that version; their Lean file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ak-4agent-disproof/AKEqualAll.lean">AKEqualAll.lean</a>. That some open set of beliefs has at least three equilibria is proved <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ak-4agent-disproof/THREE_EQUILIBRIA.md">on paper only</a>.</li>
 </ul>
 <h2>What the evidence says</h2>
 <p>None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. In one laboratory prices were further off than the people who made them. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.</p>
@@ -176,7 +176,7 @@
 </table></div>
 <p>The text is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/going-wrong/how-prices-go-wrong.pdf">how-prices-go-wrong.pdf</a>. Its source is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/going-wrong/chapter.tex"><code>chapter.tex</code></a> with the parts in <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/going-wrong/sections"><code>sections/</code></a>, and its literature is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/going-wrong/sources.bib"><code>sources.bib</code></a>.</p>
 <h2 id="what-changed-last">What changed last</h2>
-<p>Edition v53.91, 27 December 2026. Section 5.8 now says that equal risk tolerances do not rule out a second equilibrium with seven or more traders and four states, or five or more traders and five states. Before, nine or more traders were open. Still open are three states with five or more traders, and four states with five or six.</p>
+<p>Edition v53.92, 27 December 2026. Section 5.8 now says that with equal risk tolerances, in the cases where there can be two equilibria by the examples that Lean checked, an open set of beliefs has at least three. This is proved on paper only, not checked by machine.</p>
 <h2>Background texts</h2>
 <p>The proofs and further detail stand in these older texts.</p>
 <div class="table-wrap"><table class="stack">
@@ -203,7 +203,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.91, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.92, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

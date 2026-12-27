@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.92, 27 December 2026, 15:34 UTC
+
+Edition v53.92: Problem 211 and Section 5.8 of the monograph: with equal risk tolerances, for seven or more agents and at least four states, or five or more and at least five, a non-empty open set of beliefs has at least three equilibria. This is a proof on paper and is not machine-checked. It is not shown for the beliefs of the Lean examples, and it rests on the cited degree theorem, Sard's theorem and the equivalence of the equations with Nash equilibrium. The argument is published with the Lean files.
+
 ## v53.91, 27 December 2026, 15:21 UTC
 
 Edition v53.91: Problem 211, more: with equal risk tolerances there can be more than one equilibrium for seven or more agents with at least four states, and for five or more agents with at least five states; nine or more agents were open before. Lean checks an equilibrium with a negative Jacobian determinant; the step to a second equilibrium uses the degree theorem, and the description of equilibrium by equations is a theorem of Anthropelos and Kardaras; both are cited and not formalised. The new Lean file goes beyond release v1.3.0 of the companion repository. Section 5.8 of the monograph is brought up to date.
