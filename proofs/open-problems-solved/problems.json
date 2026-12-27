@@ -3931,5 +3931,19 @@
    "edition": "v53.90",
    "part": false,
    "main": "Main.lean"
+  },
+  {
+   "name": "dobzinski-shaulker-bilateral-trade-gap",
+   "title": "Bilateral trade with correlated values: a stronger limit for deterministic mechanisms",
+   "question": "A seller and a buyer have values for one good that are drawn from a joint distribution. The authors show that some mechanism that is Bayesian incentive compatible and individually rational always gets at least a fraction 1-1/e of the best expected welfare, and that on some distributions no deterministic one does better than a ratio approaching 1+ln2/2. They leave open how to close the gap between these two bounds.",
+   "source": "Dobzinski and Shaulker",
+   "place": "arXiv:2308.09964v2, Theorem 5.13 and the introduction",
+   "answer": "Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every ε>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-ε. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed.",
+   "theorems": [
+    "BicGap.main"
+   ],
+   "edition": "v53.101",
+   "part": true,
+   "main": "BicGap.lean"
   }
 ]
