@@ -20,7 +20,7 @@ Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (i
 
 The classification is `classification_decreasing`, with versions for strictly decreasing and for increasing densities. The densities in the counterexamples live on a bounded interval. The aggregation set is defined through couplings.
 
-One strictly decreasing marginal law serves every n (`universal_witness`): with marginals that are this law scaled by positive numbers a_1, ..., a_n and by b_1, ..., b_n with the same sum, the inclusion fails whenever max b < max a. The cases where b is majorised by a and max b = max a are open.
+One strictly decreasing marginal law serves every n (`universal_witness`): with marginals that are this law scaled by positive numbers a_1, ..., a_n and by b_1, ..., b_n with the same sum, the inclusion fails whenever max b < max a. The cases with b majorised by a and max b = max a, b not a permutation of a, are not decided.
 
 `tv_lower` gives, for a family of two-level laws, a lower bound on the total variation distance from one sum to every sum with equal marginals. It is a lower bound only.
 
