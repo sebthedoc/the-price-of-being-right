@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.113, 27 December 2026, 23:54 UTC
+
+Edition v53.113: Correction to open question T2-56 (Condorcet winning sets): whether three candidates always suffice is no longer open. A manuscript of 23 November 2026 (hexagon:2611.00898v1, not checked by us) constructs an election in which they do not. Our bound for at most 13 voters is unchanged.
+
 ## v53.112, 27 December 2026, 23:10 UTC
 
 Edition v53.112: A three-asset counterexample to the existence statement of Theorem 2 in Rostek and Yoon, "Exchange Design and Efficiency" (Econometrica 2021): with uncontingent schedules there is no symmetric linear equilibrium with strictly downward-sloping demand in every exchange for 3 to 8 traders. That the first-order conditions have no solution is Lean-checked; the step from equilibrium to those conditions is not formalised. The paper's main conclusions are unchanged by this example. It is listed with the open questions and is not counted among the solved problems.

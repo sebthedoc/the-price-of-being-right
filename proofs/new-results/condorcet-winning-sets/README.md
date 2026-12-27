@@ -8,6 +8,10 @@ A part: with at most 13 voters, and any number of candidates, three candidates a
 
 Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. The proof combines Scarf's lemma with an elementary count and may be known to specialists. We found no earlier statement for up to 13 voters. No priority is claimed. (For up to five voters the bound of three already follows from Elkind, Lang and Saffidine.)
 
+## Update, 28 December 2026
+
+Whether three candidates always suffice is no longer open: "Elections with Condorcet Dimension 4" (hexagon:2611.00898v1, 23 November 2026, https://hexagonmath.org/abs/2611.00898v1) constructs an election in which they do not (AI-generated manuscript with a claimed Lean formalisation; not checked by us). The best known upper bound is five. A further record states that three suffice with at most eleven candidates (hexagon:2611.01002v1, not checked by us); with our bound, a counterexample needs at least 12 candidates and at least 14 voters. Still open: the smallest number of voters for which three candidates fail, and whether four always suffice.
+
 ## Theorem and proof
 
 An election has n voters with strict rankings of m candidates. A set W of candidates is a Condorcet winning set if no candidate outside W is ranked above all of W by n/2 or more voters.
