@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 54 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 55 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -457,6 +457,14 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** M. Babaioff, R. Kleinberg, and R. Paes Leme, EC 2012, 92-109, Open Problem 5.1, p. 18.
 - **Already done:** **Part solved in v53.78 as [Problem 213 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/babaioff-uncommitted-npt.html):** exact rational height-6 peeling witness (`47/100 > 7/15`), exact closed-form transcendental limit `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`, and complete convex dual certificate `L_full` / `L_peel` in Lean 4.36 + Mathlib (`Main.lean`, 32/32 std axioms).
 - **Still open:** Characterize revenue-maximizing no-positive-transfer protocols for general contexts `(u, mu)`, decide whether target revenue `R` is algorithmically decidable, and rule out arbitrary randomized early-exit / partial-information leaves inside `T_1` on Example 5.3.
+
+### T2-53. Schied and Zhang: uniqueness of the CARA Nash equilibrium in the Schied and Zhang liquidation game
+
+- **Status:** Paper proof, not machine-checked
+- **Source:** A. Schied and T. Zhang, arXiv:1312.7360v5, before Corollary 2.3.
+- **Already done:** Schied and Zhang (arXiv 1312.7360v5, before Corollary 2.3) wrote: "It is an open question, however, whether there may be more than one Nash equilibrium for CARA utility maximization." We give a proof that there is no other: in their continuous-time model with a finite horizon and open-loop adapted strategies, for any number of agents and any risk aversions alpha_i >= 0 (they may differ), every CARA Nash equilibrium equals the deterministic equilibrium of their Theorem 2.2. W is assumed to be a Brownian motion of the filtration of the strategies. Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. Some non-stochastic steps are checked in Lean 4 as separate statements with the stochastic facts as hypotheses. The Lean file contains no game, equilibrium or Brownian motion. Its version of the bounded-rates step is a one-path analogue. It does not verify the theorem. [Proof and files](proofs/new-results/liquidation-uniqueness/README.md)
+- **Priority:** The authors stated the question as open (arXiv v5, 2015). We found no published solution in a search on 27 December 2026; the journal text was not compared and most citing works were not read in full. We claim no priority.
+- **Still open:** Not covered: closed-loop equilibria, random drift or other price processes, infinite horizon, lambda = 0, and the analogous question of Luo and Schied for transient price impact. A check by a human referee is open too.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 

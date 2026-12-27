@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>54</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>55</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (105)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (106)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (54)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (55)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">105 shown</span>
+  <span class="oq-count" id="oq-count">106 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -912,6 +912,18 @@
   <p><strong>Already done:</strong> <strong>Part solved in v53.78 as <a href="solved/babaioff-uncommitted-npt.html">Problem 213 (Part)</a>:</strong> exact rational height-6 peeling witness (<code>47/100 &gt; 7/15</code>), exact closed-form transcendental limit <code>R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) &approx; 0.4826981285</code>, and complete convex dual certificate <code>L_full</code> / <code>L_peel</code> in Lean 4.36 + Mathlib (32/32 std axioms).</p>
   <p><strong>Still open:</strong> Characterize revenue-maximizing no-positive-transfer protocols for general contexts <code>(u, &mu;)</code>, decide whether target revenue <code>R</code> is algorithmically decidable, and rule out arbitrary randomized early-exit / partial-information leaves inside <code>T_1</code> on Example 5.3.</p>
 </article>
+<article class="oq-card" data-tier="2" data-search="t2-53 schied and zhang liquidation game: uniqueness of the cara nash equilibrium paper proof answered on paper, not machine-checked, no human referee">
+  <div class="oq-head">
+    <span class="oq-id">T2-53</span>
+    <span class="oq-badge oq-part">Paper proof</span>
+  </div>
+  <h3>Schied and Zhang: uniqueness of the CARA Nash equilibrium in the Schied and Zhang liquidation game</h3>
+  <p class="oq-src"><strong>Source:</strong> A. Schied and T. Zhang, arXiv:1312.7360v5, before Corollary 2.3.</p>
+  <p><strong>Already done:</strong> Schied and Zhang (arXiv 1312.7360v5, before Corollary 2.3) wrote: "It is an open question, however, whether there may be more than one Nash equilibrium for CARA utility maximization." We give a proof that there is no other: in their continuous-time model with a finite horizon and open-loop adapted strategies, for any number of agents and any risk aversions alpha_i &gt;= 0 (they may differ), every CARA Nash equilibrium equals the deterministic equilibrium of their Theorem 2.2. W is assumed to be a Brownian motion of the filtration of the strategies.</p>
+  <p><strong>Status:</strong> Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. Some non-stochastic steps are checked in Lean 4 as separate statements with the stochastic facts as hypotheses. The Lean file contains no game, equilibrium or Brownian motion. Its version of the bounded-rates step is a one-path analogue. It does not verify the theorem. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/liquidation-uniqueness/README.md">Proof and files</a>.</p>
+  <p><strong>Priority:</strong> The authors stated the question as open (arXiv v5, 2015). We found no published solution in a search on 27 December 2026; the journal text was not compared and most citing works were not read in full. We claim no priority.</p>
+  <p><strong>Still open:</strong> Not covered: closed-loop equilibria, random drift or other price processes, infinite horizon, lambda = 0, and the analogous question of Luo and Schied for transient price impact. A check by a human referee is open too.</p>
+</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1386,7 +1398,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.99, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.100, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

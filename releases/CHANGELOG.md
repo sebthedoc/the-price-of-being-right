@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.100, 27 December 2026, 19:27 UTC
+
+Edition v53.100: A paper proof that the CARA Nash equilibrium in the liquidation game of Schied and Zhang is unique, a question the authors stated as open. It is not machine-checked and has no human referee; only separate non-stochastic steps are in Lean. No published solution was found and no priority is claimed. It is listed with the open questions and is not counted among the Lean-checked solved problems.
+
 ## v53.99, 27 December 2026, 18:05 UTC
 
 Edition v53.99: Problem 231: the repository of the note and the Lean proofs now has release v1.1.0, which contains the classification, archived at doi:10.5281/zenodo.25694356. No priority is claimed.
