@@ -59,7 +59,7 @@ Every entry passes two AI checks in separate sessions: that the statement matche
 
 **Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are listed on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 
-**Call for empirical tests.** Because no core theorem has yet passed a decisive test on market data, researchers with market data are warmly invited to test and try to refute the prepared predictions on [Call for Empirical Tests](https://sebthedoc.github.io/the-price-of-being-right/test-it.html) (or in [`EMPIRICAL_TESTS.md`](EMPIRICAL_TESTS.md)).
+**Empirical evidence and data sharing.** No core theorem has yet passed a decisive test on market data. See our [published empirical evidence map](https://sebthedoc.github.io/the-price-of-being-right/empirical.html) for an honest alignment overview across peer-reviewed studies and our own pre-registered tests. If you have access to usable public or licensed market data, please share a pointer on [Call for Empirical Research](https://sebthedoc.github.io/the-price-of-being-right/test-it.html) (or in [`EMPIRICAL_TESTS.md`](EMPIRICAL_TESTS.md)): we run the pre-registered, reproducible tests AI-assisted.
 
 ## Why do prices stay wrong?
 

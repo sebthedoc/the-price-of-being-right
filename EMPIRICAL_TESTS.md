@@ -1,8 +1,8 @@
 # Call for Empirical Research
 
-Currently, this project concentrates on theory and Lean-checked proofs. No core theorem has yet passed a decisive test on market data, which is why empirical researchers and partners with access to market data are actively invited to join, test these predictions, measure real-world magnitudes, and try to refute the theory.
+Realistically, external researchers have their own agendas and are unlikely to run empirical tests for an AI-made theory project on their own. What genuinely moves this project forward is access to good data: if you have market data or can point to a usable public or licensed dataset, please share it. **We run the pre-registered, reproducible tests AI-assisted** and publish both confirmations and refutations openly.
 
-Several predictions written down in this repository have already failed or could not be distinguished from simpler rules, and those outcomes are recorded openly below. A clean refutation is as useful to the project as a confirmation. We publish both outcomes openly and enter completed checks into the public verification ledger.
+No core theorem has yet passed a decisive test on market data, and several predictions written down in this repository have already failed or could not be distinguished from simpler rules. Browse the [published empirical evidence map](https://sebthedoc.github.io/the-price-of-being-right/empirical.html) for an honest alignment check across peer-reviewed studies alongside our own pre-registered public-data tests.
 
 Web version: [https://sebthedoc.github.io/the-price-of-being-right/test-it.html](https://sebthedoc.github.io/the-price-of-being-right/test-it.html)
 
@@ -75,9 +75,9 @@ Researchers with proprietary or granular market data can directly test the open 
 
 The [Empirical Diagnostics](https://sebthedoc.github.io/the-price-of-being-right/empirical.html) page also retains older descriptive summaries of Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those older diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage.
 
-## How to collaborate and submit results
+## How to share a dataset or suggest a test
 
-You need no permission to begin. Both confirmations and refutations are published openly, and refutations are especially valuable. If you want to test a prediction, propose a market dataset, or share a preliminary measurement, choose whichever channel suits you best (matching [`CONTRIBUTING.md`](CONTRIBUTING.md)):
+You do not need to run an empirical study yourself. If you can share a dataset, point to a usable public or licensed source, or flag a published empirical paper that tests (or refutes) a theorem, use whichever channel suits you best (matching [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
 - **GitHub Discussions:** Share a proposed test design, dataset pointer, or preliminary result in [Ideas](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/ideas), ask clarifying questions in [Q&A](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/q-a), or post anything else in [General](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/general).
 - **GitHub Issue or Pull Request:** Open an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues) naming the theorem or prediction file, dataset, sample period, and result (positive, negative, or inconclusive), or send a [pull request](https://github.com/sebthedoc/the-price-of-being-right/pulls) with your analysis script and summary. Do not commit proprietary raw data or PDFs.
