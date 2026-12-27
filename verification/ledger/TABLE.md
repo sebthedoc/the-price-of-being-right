@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5842 items, 11158 records.
+5856 items, 11173 records.
 
 | State | Items |
 |---|---:|
-| verified | 2809 |
+| verified | 2812 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 156 |
+| changed | 167 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -23,7 +23,12 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
+| `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
+| `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-n3-uniqueness` | Anthropelos-Kardaras: Nash risk-sharing equilibrium is unique for three agents on a finite state space | lean | 2026-12-27 13:30 | claude-sonnet-5-6 | pass | 1 |
+| `ak-n3-uniqueness-general` | Anthropelos-Kardaras: three agents, unique Nash risk-sharing equilibrium on general probability spaces | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
+| `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
 | `chapter:monograph/introduction` | Chapter 1, Introduction, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `chapter:monograph/markets` | Chapter 13, the comparison: second reading | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
@@ -33,6 +38,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-no-stopping-rule` | DHR horizons: no constant approximation by any stopping rule | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
+| `doumas-conj25` | Doumas Conjecture 2.5: a_p is decreasing | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F2` | Gaps between the offers as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
@@ -76,7 +82,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/what-keeps-right/4.A` | What a crowd can learn from the price (Section 4.3.3), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/what-keeps-right/4.B` | Free entry leaves an error of twice the capacity cost (Section 4.3.6), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/what-keeps-right/4.E` | An error that everybody sees pays by its speed (Section 4.3.13), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
+| `fardeau-g71` | Fardeau (JET 2024) appendix G.7.1 non-existence result is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
+| `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:docs/open-science.html` | The page on open science, long version: the parts on our own process | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
@@ -101,6 +110,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `predictions-page/files-28-to-41` | The page of predictions: the words on the twenty-eighth to the forty-first file | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-42-to-45-and-house` | The page of predictions: the forty-second to the forty-fifth file, and a count of our own on British trusts | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-46-and-47-and-outcomes` | The page of predictions: the last two files, and what became of twenty-two forecasts | source-check | 2026-12-25 23:02 | claude-opus-5-6 | pass | 2 |
+| `ring-multicast-conj43` | Ring multicast games have POPoA arbitrarily close to 2 | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `skowron-seqpav-degree` | Sequential PAV has proportionality degree >= l/(4 ln 2) - 1 for all committee sizes | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `tontine-ms-conj7` | Milevsky-Salisbury Conjecture 7 (uniqueness part) is false | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `tournament-hmw-conj42` | Hegarty-Martinsson-Wedin Conjecture 4.2 (A*_n = A_n) is false at n=4 | lean | 2026-12-27 14:00 | claude-sonnet-5-6 | pass | 1 |
 | `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 19 |
@@ -3146,6 +3157,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ba:num:branch` | Repaired part of ba:num:branch | proof-read | 2026-12-25 13:07 | claude-opus-5-6 | pass | 3 |
 | `ba:res:main` | Result ba:res:main: duopoly exponent and constant | proof-read | 2026-12-23 20:54 | not recorded | pass | 1 |
 | `ba:thm:bound` | information bound | proof-read | 2026-12-24 13:48 | Claude, version not recorded | pass | 2 |
+| `bartl-tangpi-plugin-rate` | Bartl and Tangpi: the rate after Proposition 2.5 cannot be N^(-1/(2q)) | lean | 2026-12-27 00:00 | unknown | pass | 1 |
 | `bd:cor:A` | Changed words: bd:cor:A | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 2 |
 | `bd:cor:frozenlaw` | Repaired part of bd:cor:frozenlaw | proof-read | 2026-12-25 12:17 | claude-opus-5-6 | pass | 2 |
 | `bd:lem:sell` | Changed words: bd:lem:sell | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 2 |
@@ -4649,6 +4661,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `page:releases/HOW_TO_RELEASE.md` | How to release an edition | proof-read | 2026-12-25 19:48 | claude-opus-5-6 | pass | 2 |
 | `pc:prop:rise` | Noise and news if capacity is scarce | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `pc:prop:riseN` | Few rivals and a rising rent | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
+| `pooling-s-distortion` | Guo, Wang, Xia, Yang: [S-PE] iff [S-PM] for S-distortion risk measures | lean | 2026-12-27 00:00 | unknown | pass | 1 |
 | `pp:lem:pay` | Price path: repair read | proof-read | 2026-12-24 22:16 | claude-opus-5-6 | pass | 2 |
 | `pp:prop:two` | Price path: two-state proposition | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
 | `pp:thm:fact` | Price path: one-fact theorem | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
@@ -5250,6 +5263,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `source:audit/entry-stage-existence-remark` | Remark: pure entry equilibrium exists when Psi non-increasing | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `source:cho2003-risk` | Comparison with Cho 2003 in the risk text | proof-read | 2026-12-25 21:13 | claude-opus-5-6 | pass | 3 |
 | `source:credit-multiple-equilibria-information` | source:credit-multiple-equilibria-information: changed sentences read once (v42.0) | source-check | 2026-12-25 20:16 | claude-opus-5-6 | pass | 6 |
+| `spos-two-machines-conjecture-3` | Conjecture 3 of arXiv 1611.04159v4 (SPoS = 1 on two unrelated machines) is false | lean | 2026-12-27 00:00 | unknown | pass | 1 |
 | `sq:lem:grid` | Density quote: grid lemma | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 1 |
 | `sq:prop:disc` | Density quote: discrete proposition | source-check | 2026-12-25 19:17 | claude-opus-5-6 | pass | 3 |
 | `sq:thm:prices` | Price of revenue and of effort | proof-read | 2026-12-25 20:56 | claude-opus-5-6 | pass | 3 |

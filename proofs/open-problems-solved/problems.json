@@ -3537,11 +3537,11 @@
   },
   {
     "name": "ak-4agent-disproof",
-    "title": "Disproof of Nash risk-sharing uniqueness for n >= 3 (via n = 4, |Omega| = 3)",
+    "title": "Nash risk-sharing equilibrium: unique for three agents, not always unique for four or more",
     "question": "In Anthropelos and Kardaras (2017, Finance and Stochastics 21(3):815-865, arXiv:1412.4208v3, Sec. 3.4, p. 27), is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?",
     "source": "Anthropelos and Kardaras",
     "place": "Finance and Stochastics 21(3):815-865 (2017), DOI 10.1007/s00780-017-0323-9, arXiv:1412.4208v3, Sec. 3.4, p. 27",
-    "answer": "No (whole disproof of the universal n >= 3 uniqueness question, upgraded from part to whole in v53.79). AKDisproofFull.lean (commit 6adaa5125, 2,805 lines, 197,699 bytes, SHA-256 60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, 0 errors, 0 warnings, 0 forbidden tokens, STATEMENT_CHECK = YES | SCOPE: whole, SECOND_SEARCH = YES with 18/18 S2 and 23/23 OpenCitations citing works screened, 10/10 checked theorems strictly [propext, Classical.choice, Quot.sound]) gives a completely self-contained, zero-numerical-gap proof of three pairwise distinct Nash risk-sharing equilibria (z2 0 < 0 = z1 0 < z3 0) satisfying every printed condition of Propositions 3.5-3.6 for an explicit exact-rational, Z_2-symmetric 4-agent, 3-state CARA game with delta = (1/100, 1/100, 97/100, 1/100). All Real.log bounds are proved from first principles using the arctanh series remainder inequality, and the equilibria are bracketed on disjoint rational intervals [21/25, 43/50], {16501/16998}, and [3327/1000, 8319/2500] via intermediate_value_Icc' with zero reliance on degree theory or external scripts. Companion Main.lean (from AKUniq.lean, commit bbbc37296, 133 lines, 13/13 std axioms) certifies the exact rational equilibrium at z^(1) = 0 and negative restricted Jacobian determinant det(J_r) ~ -14.730849398077888 < 0. Notes: Theorem 3.2 equates Definition 3.1 Nash equilibria with Propositions 3.5-3.6; the Arrow-Debreu zero-budget condition E^{Q*}[C*_i] = 0 holds up to the trivial constant translation z -> z + E^{Q*}[C*] inside Delta_4 (with a pure strictly positive heterogeneous-beliefs realization on 3 states, ratios down to 4.13e-120); and for three agents see the next sentence. Part, on a finite state space: for three agents the Nash equilibrium exists (already known) and is unique (our result). Theorem 3.2 of the paper, which turns equilibria into equations, is cited and not formalised. General probability spaces stay open. (AKN3Uniqueness.lean)",
+    "answer": "No in general; yes for three agents. For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space; equal tolerances with five or more agents are open. Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results.",
     "theorems": [
       "AKDisproofFull.log_ratio_lower",
       "AKDisproofFull.log_ratio_upper",
@@ -3556,7 +3556,11 @@
       "AKUniq.det_Jr_exact",
       "AKUniq.det_Jr_neg",
       "AKUniq.ak_4agent_3state_counterexample_jac_neg",
-      "AKN3Uniq.akn3_nash_existsUnique"
+      "AKN3Uniq.akn3_nash_existsUnique",
+      "AKN3Gen.akn3_nash_existsUnique_general",
+      "AKGate.paper_existsUnique",
+      "AKPD.akn4_equal_existsUnique",
+      "AKGate.paper_form"
     ],
     "edition": "v53.79",
     "part": false,
@@ -3692,6 +3696,172 @@
     ],
     "edition": "v53.83",
     "part": true,
+    "main": "Main.lean"
+  },
+  {
+    "name": "brooks-du-allocation-every-n",
+    "title": "Informationally robust auctions: the allocation that Brooks and Du asked for exists for every number of bidders",
+    "question": "Is there an allocation for which the weighted sum of the smallest upward gradients behaves like 1/N for every number N of bidders?",
+    "source": "Brooks and Du",
+    "place": "Econometrica 92(5), 2024, pages 1426 to 1427",
+    "answer": "Yes. For every number of bidders there is an explicit feasible allocation whose sum tends to 1/N as the grid parameter k grows. The article had simulations for three bidders. The further step to transfers, which the authors describe as straightforward, is not formalised.",
+    "theorems": [
+      "BrooksDu.brooks_du"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "brooks-du-monotonicity-conjecture",
+    "title": "A monotonicity conjecture of the 2020 working paper of Brooks and Du is false",
+    "question": "Does a monotone solution always exist for the two programs of the working paper, for all k?",
+    "source": "Brooks and Du",
+    "place": "working paper \"A Strong Minimax Theorem for Informationally-Robust Auction Design\", 12 October 2020, Section 5.4",
+    "answer": "No. With two bidders and k = 2 neither program has a monotone optimal solution. The conjecture is stated in the 2020 working paper only: the published article (Econometrica 92(5), 2024) does not state it.",
+    "theorems": [
+      "BrooksDu.monotonicity_conjecture_false"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "abhishek-hajek-quadratic-core",
+    "title": "Core-selecting auctions: under the quadratic payment rule a winner's price can rise faster than the bid",
+    "question": "Does the price paid by a winning buyer under the quadratic core payment rule increase no faster than the buyer's bid?",
+    "source": "Abhishek and Hajek",
+    "place": "arXiv:1209.2131v1",
+    "answer": "No. There is a family of auctions in which the price rises k/2 times as fast as the bid; the smallest case has a ratio of 3/2, with 10 winners and 12 losing buyers. The statement is about the quadratic rule with Vickrey reference prices only.",
+    "theorems": [
+      "QuadraticCore.conjecture_false",
+      "QuadraticCore.price_rises_k_half_times_bid",
+      "QuadraticCore.quadratic_price"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "doumas-conjecture-2-5",
+    "title": "Collecting processes: the sequence of Conjecture 2.5 of Doumas is decreasing",
+    "question": "Is the sequence a_p of Conjecture 2.5 decreasing in p?",
+    "source": "Doumas",
+    "place": "arXiv:2202.03713v1, Conjecture 2.5 (Statistics and Probability Letters 185, 2022)",
+    "answer": "Yes, strictly. This is a modest result, and only the monotonicity is new: arXiv:2603.11129 proves that a_p is positive by the same variance identity and calls the monotonicity open.",
+    "theorems": [
+      "CollectingConj.a_strictAnti"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "janson-conjecture-7-19",
+    "title": "Sequential proportional approval voting: Janson's Conjecture 7.19 on two thresholds is true",
+    "question": "Do the two proportionality thresholds of sequential proportional approval voting for justified representation and for identical ballots both equal l/(l + alpha(S+1-l))?",
+    "source": "Janson",
+    "place": "arXiv:1810.06377v1, pages 38 to 39, Conjecture 7.19 and Problem 7.20",
+    "answer": "Yes, for all l and S with 1 ≤ l ≤ S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered.",
+    "theorems": [
+      "Janson719.conjecture_7_19",
+      "Janson719.conjecture_7_19_real",
+      "Janson719.alpha_eq_real"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "janson-problem-7-16",
+    "title": "Sequential proportional approval voting: alpha(n) is not o(n), against Janson's conjecture",
+    "question": "Is alpha(n) = o(n), as conjectured?",
+    "source": "Janson",
+    "place": "arXiv:1810.06377v1, page 38, Problem 7.16",
+    "answer": "No: alpha(n) is at least n/12 for every n, so it is of exact order n. The exact constant is open.",
+    "theorems": [
+      "Janson716.problem_7_16",
+      "Janson716.alpha_ge",
+      "Janson716.alpha_ge_real"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "ring-multicast-popoa-two",
+    "title": "Network design on a ring: the potential-optimal price of anarchy comes arbitrarily close to 2",
+    "question": "Are there multicast games on a ring whose potential-optimal price of anarchy is arbitrarily close to 2?",
+    "source": "Mamageishvili and Mihalák; Mamageishvili, Mihalák and Montemezzani",
+    "place": "arXiv:1507.04222, Conjecture 4.3; International Journal of Game Theory 47 (2018), Conjecture 5.3",
+    "answer": "Yes. This is a small result: it proves a statement that the authors had supported numerically.",
+    "theorems": [
+      "Ring.conjecture_true"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "skowron-seqpav-proportionality-degree",
+    "title": "Sequential proportional approval voting keeps a linear proportionality degree for all committee sizes",
+    "question": "Can the proportionality degree of sequential proportional approval voting be bounded accurately for all committee sizes k?",
+    "source": "Skowron",
+    "place": "arXiv:1810.08799v2, page 14",
+    "answer": "In part: answered up to a constant factor. For all 1 ≤ l ≤ k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l ≤ 2.",
+    "theorems": [
+      "SkowronSeqPAV.guarantee",
+      "SkowronSeqPAV.degree_ge",
+      "SkowronSeqPAV.degree_ge_num",
+      "SkowronSeqPAV.delta_le",
+      "SkowronSeqPAV.alpha_ge"
+    ],
+    "edition": "v53.84",
+    "part": true,
+    "main": "Main.lean"
+  },
+  {
+    "name": "bartl-tangpi-plugin-rate",
+    "title": "Plug-in estimation of risk measures: the rate of Proposition 2.5 of Bartl and Tangpi cannot be improved to N^(-1/(2q))",
+    "question": "Does Proposition 2.5 hold with the rate N^(-1/(2q)) instead of N^(-1/q)?",
+    "source": "Bartl and Tangpi",
+    "place": "arXiv:2003.10479v2, after Proposition 2.5 (Mathematics of Operations Research 48(4), 2023)",
+    "answer": "No. For every q-regular law-invariant convex risk measure and bounded F the plug-in error is at most a constant times N^(-min(1/q, 1/2)). The authors pose this as an open question. It is a modest result with a short, elementary proof.",
+    "theorems": [
+      "RiskRate.plugin_rate",
+      "RiskRate.not_half_rate"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "spos-two-machines-conjecture-3",
+    "title": "Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false",
+    "question": "For two unrelated machines, is the sequential price of stability equal to 1, that is, is there always a fixed order of the jobs that leads to an optimal schedule?",
+    "source": "Chen, Giessler, Mamageishvili, Mihalák and Penna",
+    "place": "arXiv:1611.04159v4, Section 5, Conjecture 3",
+    "answer": "No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ.",
+    "theorems": [
+      "Spos.conjecture_false"
+    ],
+    "edition": "v53.84",
+    "part": false,
+    "main": "Main.lean"
+  },
+  {
+    "name": "guo-wang-xia-yang-risk-consistency-pooling",
+    "title": "Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures",
+    "question": "Are the pooling properties [S-PE] and [S-PM] equivalent for S-distortion risk measures?",
+    "source": "Guo, Wang, Xia and Yang",
+    "place": "arXiv:2506.13435v2, after Theorem 5",
+    "answer": "Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity.",
+    "theorems": [
+      "Pooling.spm_iff_spe",
+      "Pooling.spm_iff_good"
+    ],
+    "edition": "v53.84",
+    "part": false,
     "main": "Main.lean"
   }
 ]

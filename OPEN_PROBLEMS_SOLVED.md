@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 202 published open problems in this field (151 in full and 54 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 202 published open problems in this field (161 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -203,6 +203,17 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [216. Prophet inequality with a random horizon: no constant factor on decreasing hazard rate horizons](#problem-216-dhr-horizon-prophet) | Giambartolomei, Mallmann-Trenn and Saona, 2024 (arXiv), ICALP 2025 | Yes, the printed conjecture holds: for every c > 0 there are a horizon with decreasing hazard rate and finite mean, and a value law, such that every single-threshold rule earns less than c times what the prophet earns. Our extension, which the paper does not claim: the same holds for every stopping rule, adaptive or randomised. | whole | [Main.lean](proofs/open-problems-solved/dhr-horizon-prophet/Main.lean) |
 | [217. Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players](#problem-217-hmw-tournament-conjecture-4-2) | Hegarty, Martinsson and Wedin, 2018 | No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player. | whole | [Main.lean](proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean) |
 | [218. Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed](#problem-218-milevsky-salisbury-tontine-uniqueness) | Milevsky and Salisbury, 2016 (arXiv) | Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read. | part | [Main.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean) |
+| [219. Informationally robust auctions: the allocation that Brooks and Du asked for exists for every number of bidders](#problem-219-brooks-du-allocation-every-n) | Brooks and Du, 2024 | Yes. For every number of bidders there is an explicit feasible allocation whose sum tends to 1/N as the grid parameter k grows. The article had simulations for three bidders. The further step to transfers, which the authors describe as straightforward, is not formalised. | whole | [Main.lean](proofs/open-problems-solved/brooks-du-allocation-every-n/Main.lean) |
+| [220. A monotonicity conjecture of the 2020 working paper of Brooks and Du is false](#problem-220-brooks-du-monotonicity-conjecture) | Brooks and Du, 2020 | No. With two bidders and k = 2 neither program has a monotone optimal solution. The conjecture is stated in the 2020 working paper only: the published article (Econometrica 92(5), 2024) does not state it. | whole | [Main.lean](proofs/open-problems-solved/brooks-du-monotonicity-conjecture/Main.lean) |
+| [221. Core-selecting auctions: under the quadratic payment rule a winner's price can rise faster than the bid](#problem-221-abhishek-hajek-quadratic-core) | Abhishek and Hajek, 2012 | No. There is a family of auctions in which the price rises k/2 times as fast as the bid; the smallest case has a ratio of 3/2, with 10 winners and 12 losing buyers. The statement is about the quadratic rule with Vickrey reference prices only. | whole | [Main.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Main.lean) |
+| [222. Collecting processes: the sequence of Conjecture 2.5 of Doumas is decreasing](#problem-222-doumas-conjecture-2-5) | Doumas, 2022 | Yes, strictly. This is a modest result, and only the monotonicity is new: arXiv:2603.11129 proves that a_p is positive by the same variance identity and calls the monotonicity open. | whole | [Main.lean](proofs/open-problems-solved/doumas-conjecture-2-5/Main.lean) |
+| [223. Sequential proportional approval voting: Janson's Conjecture 7.19 on two thresholds is true](#problem-223-janson-conjecture-7-19) | Janson, 2018 | Yes, for all l and S with 1 ≤ l ≤ S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered. | whole | [Main.lean](proofs/open-problems-solved/janson-conjecture-7-19/Main.lean) |
+| [224. Sequential proportional approval voting: alpha(n) is not o(n), against Janson's conjecture](#problem-224-janson-problem-7-16) | Janson, 2018 | No: alpha(n) is at least n/12 for every n, so it is of exact order n. The exact constant is open. | whole | [Main.lean](proofs/open-problems-solved/janson-problem-7-16/Main.lean) |
+| [225. Network design on a ring: the potential-optimal price of anarchy comes arbitrarily close to 2](#problem-225-ring-multicast-popoa-two) | Mamageishvili and Mihalák; Mamageishvili, Mihalák and Montemezzani, 2018 | Yes. This is a small result: it proves a statement that the authors had supported numerically. | whole | [Main.lean](proofs/open-problems-solved/ring-multicast-popoa-two/Main.lean) |
+| [226. Sequential proportional approval voting keeps a linear proportionality degree for all committee sizes](#problem-226-skowron-seqpav-proportionality-degree) | Skowron, 2018 | In part: answered up to a constant factor. For all 1 ≤ l ≤ k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l ≤ 2. | part | [Main.lean](proofs/open-problems-solved/skowron-seqpav-proportionality-degree/Main.lean) |
+| [227. Plug-in estimation of risk measures: the rate of Proposition 2.5 of Bartl and Tangpi cannot be improved to N^(-1/(2q))](#problem-227-bartl-tangpi-plugin-rate) | Bartl and Tangpi, 2023 | No. For every q-regular law-invariant convex risk measure and bounded F the plug-in error is at most a constant times N^(-min(1/q, 1/2)). The authors pose this as an open question. It is a modest result with a short, elementary proof. | whole | [Main.lean](proofs/open-problems-solved/bartl-tangpi-plugin-rate/Main.lean) |
+| [228. Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false](#problem-228-spos-two-machines-conjecture-3) | Chen, Giessler, Mamageishvili, Mihalák and Penna, 2020 | No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ. | whole | [Main.lean](proofs/open-problems-solved/spos-two-machines-conjecture-3/Main.lean) |
+| [229. Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures](#problem-229-guo-wang-xia-yang-risk-consistency-pooling) | Guo, Wang, Xia and Yang, 2026 | Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. | whole | [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -6932,7 +6943,7 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 ---
 
-### Problem 211: Disproof of Nash risk-sharing uniqueness for `n >= 3` (via `n = 4, |Omega| = 3`) (Whole)
+### Problem 211: Nash risk-sharing equilibrium: unique for three agents, not always unique for four or more (Whole)
 
 **Source:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3`, Section 3.4, p. 27.
 
@@ -6940,11 +6951,11 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 *The question.* Is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?
 
-Answers in the negative, for four or more agents, the uniqueness question left open by Anthropelos and Kardaras (2017): a constructed 4-agent, 3-state example with very unequal risk tolerances and beliefs has three equilibria. Two agents: unique. Three agents on a finite state space: unique (a partial result); general probability spaces: open.
+Answers the uniqueness question left open by Anthropelos and Kardaras (2017): not for every four or more agents. A constructed 4-agent, 3-state example with some very unequal risk tolerances and beliefs has three equilibria. Two and three agents: unique, on any probability space. Four agents with equal risk tolerances: unique.
 
 *The answer.* No (whole disproof of the uniqueness question for this class, upgraded from part to whole in `v53.79`). `AKDisproofFull.lean` gives a completely self-contained, zero-numerical-gap Lean 4.36.0 proof (`ak_4agent_3state_nonuniqueness`) of three pairwise distinct Nash risk-sharing equilibria (`z2 0 < 0 = z1 0 < z3 0`) satisfying every printed equation of Propositions 3.5-3.6 for an explicit exact-rational, `Z_2`-symmetric 4-agent, 3-state CARA game with `delta = (1/100, 1/100, 97/100, 1/100)`. All `Real.log` bounds are proved from first principles using the elementary `arctanh` series remainder inequality, and the three equilibria are separated on disjoint rational intervals `[21/25, 43/50]`, `{16501/16998}`, and `[3327/1000, 8319/2500]` via `intermediate_value_Icc'`, with zero reliance on degree theory, Poincare-Hopf, or external scripts. Companion `Main.lean` certifies the exact rational equilibrium at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)` and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Theorem 3.2 equates Definition 3.1 Nash equilibria with Propositions 3.5-3.6; the Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z -> z + E^{Q*}[C*]` inside `Delta_4` (admitting a pure strictly positive heterogeneous-beliefs realization on 3 states, ratios down to `4.13e-120`); and the narrower refined sub-case `n = 3, |Omega| >= 3` remains open.
 
-*Three agents, finite state space (part).* Part, on a finite state space: for three agents the Nash equilibrium exists (already known) and is unique (our result). Theorem 3.2 of the paper, which turns equilibria into equations, is cited and not formalised. General probability spaces stay open. Lean: [AKN3Uniqueness.lean](proofs/open-problems-solved/ak-4agent-disproof/AKN3Uniqueness.lean).
+*Where the equilibrium is unique.* For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space; equal tolerances with five or more agents are open. Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results. Lean: [AKN3General.lean](proofs/open-problems-solved/ak-4agent-disproof/AKN3General.lean), [AKEqualFour.lean](proofs/open-problems-solved/ak-4agent-disproof/AKEqualFour.lean).
 
 *Lean.* [AKDisproofFull.lean](proofs/open-problems-solved/ak-4agent-disproof/AKDisproofFull.lean) (commit `6adaa5125`, 2,805 lines, 197,699 bytes, SHA-256 `60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee`, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, zero errors/warnings/forbidden tokens, 10/10 checked theorems strictly `[propext, Classical.choice, Quot.sound]`). Companion: [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 13/13 declarations strictly standard axioms).
 
@@ -7065,6 +7076,210 @@ Answers in the negative, for four or more agents, the uniqueness question left o
 *Limits.* The survival law is engineered (a near-step mixture of four logistic laws); its hazard rate is strongly non-monotone, unlike human mortality and unlike the Gompertz examples of the paper. Uniqueness under Gompertz or an increasing hazard rate stays open. The existence part of the conjecture is not addressed. The published version (ASTIN Bulletin 46(3), 2016) was not read; its numbering or wording may differ.
 
 *Lean.* [Main.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 219: Informationally robust auctions: the allocation that Brooks and Du asked for exists for every number of bidders (Whole)
+
+**Source:** Brooks and Du, Econometrica 92(5), 2024, pages 1426 to 1427.
+
+**Whole or part:** whole.
+
+*The question.* Is there an allocation for which the weighted sum of the smallest upward gradients behaves like 1/N for every number N of bidders?
+
+*The answer.* Yes. For every number of bidders there is an explicit feasible allocation whose sum tends to 1/N as the grid parameter k grows. The article had simulations for three bidders. The further step to transfers, which the authors describe as straightforward, is not formalised.
+
+*Limits.* The extension to transfers is the authors' own step and is not formalised. The result adds no economic conclusion beyond what the authors said would follow. The search of citing papers screened titles only.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/brooks-du-allocation-every-n/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 220: A monotonicity conjecture of the 2020 working paper of Brooks and Du is false (Whole)
+
+**Source:** Brooks and Du, working paper "A Strong Minimax Theorem for Informationally-Robust Auction Design", 12 October 2020, Section 5.4.
+
+**Whole or part:** whole.
+
+*The question.* Does a monotone solution always exist for the two programs of the working paper, for all k?
+
+*The answer.* No. With two bidders and k = 2 neither program has a monotone optimal solution. The conjecture is stated in the 2020 working paper only: the published article (Econometrica 92(5), 2024) does not state it.
+
+*Limits.* The proof covers two bidders and k = 2. A version for all large k is not disproved. The conjecture is in the working paper, not a claim of the published article. The search of citing papers screened titles only.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/brooks-du-monotonicity-conjecture/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 221: Core-selecting auctions: under the quadratic payment rule a winner's price can rise faster than the bid (Whole)
+
+**Source:** Abhishek and Hajek, arXiv:1209.2131v1.
+
+**Whole or part:** whole.
+
+*The question.* Does the price paid by a winning buyer under the quadratic core payment rule increase no faster than the buyer's bid?
+
+*The answer.* No. There is a family of auctions in which the price rises k/2 times as fast as the bid; the smallest case has a ratio of 3/2, with 10 winners and 12 losing buyers. The statement is about the quadratic rule with Vickrey reference prices only.
+
+*Limits.* Not refuted: the minimum-revenue core variant, the paper's theorem for star networks and its lower bound. The instance is constructed, not an auction seen in practice. The 2012 conference version and a 2015 thesis of Yu Su were not read, so novelty is not certain.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Main.lean), [Second.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Second.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 222: Collecting processes: the sequence of Conjecture 2.5 of Doumas is decreasing (Whole)
+
+**Source:** Doumas, arXiv:2202.03713v1, Conjecture 2.5 (Statistics and Probability Letters 185, 2022).
+
+**Whole or part:** whole.
+
+*The question.* Is the sequence a_p of Conjecture 2.5 decreasing in p?
+
+*The answer.* Yes, strictly. This is a modest result, and only the monotonicity is new: arXiv:2603.11129 proves that a_p is positive by the same variance identity and calls the monotonicity open.
+
+*Credit.* A. V. Doumas, `arXiv:2603.11129`, proves positivity by the identity that writes a_p as a variance.
+
+*Limits.* The published journal version was not read.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/doumas-conjecture-2-5/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 223: Sequential proportional approval voting: Janson's Conjecture 7.19 on two thresholds is true (Whole)
+
+**Source:** Janson, arXiv:1810.06377v1, pages 38 to 39, Conjecture 7.19 and Problem 7.20.
+
+**Whole or part:** whole.
+
+*The question.* Do the two proportionality thresholds of sequential proportional approval voting for justified representation and for identical ballots both equal l/(l + alpha(S+1-l))?
+
+*The answer.* Yes, for all l and S with 1 ≤ l ≤ S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered.
+
+*Limits.* The papers citing the source were only partly checked. The order of alpha(n) is treated in `Problem 224`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/janson-conjecture-7-19/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 224: Sequential proportional approval voting: alpha(n) is not o(n), against Janson's conjecture (Whole)
+
+**Source:** Janson, arXiv:1810.06377v1, page 38, Problem 7.16.
+
+**Whole or part:** whole.
+
+*The question.* Is alpha(n) = o(n), as conjectured?
+
+*The answer.* No: alpha(n) is at least n/12 for every n, so it is of exact order n. The exact constant is open.
+
+*A better constant.* The proof for `Problem 226` gives alpha(n) ≥ n/(4 ln 2).
+
+*Limits.* The papers citing the source were only partly read. No human expert has reviewed the result.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/janson-problem-7-16/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 225: Network design on a ring: the potential-optimal price of anarchy comes arbitrarily close to 2 (Whole)
+
+**Source:** Mamageishvili and Mihalák; Mamageishvili, Mihalák and Montemezzani, arXiv:1507.04222, Conjecture 4.3; International Journal of Game Theory 47 (2018), Conjecture 5.3.
+
+**Whole or part:** whole.
+
+*The question.* Are there multicast games on a ring whose potential-optimal price of anarchy is arbitrarily close to 2?
+
+*The answer.* Yes. This is a small result: it proves a statement that the authors had supported numerically.
+
+*Limits.* The construction is not the authors' own, so the limit of their construction stays unproved. The work of Kawase and Makino on general graphs was not read.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/ring-multicast-popoa-two/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 226: Sequential proportional approval voting keeps a linear proportionality degree for all committee sizes (Part)
+
+**Source:** Skowron, arXiv:1810.08799v2, page 14.
+
+**Whole or part:** part.
+
+*The question.* Can the proportionality degree of sequential proportional approval voting be bounded accurately for all committee sizes k?
+
+*The answer.* In part: answered up to a constant factor. For all 1 ≤ l ≤ k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l ≤ 2.
+
+*Limits.* Only the arXiv version 2 was read. The papers citing the source were mostly not read. No human has reviewed the result.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/skowron-seqpav-proportionality-degree/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 227: Plug-in estimation of risk measures: the rate of Proposition 2.5 of Bartl and Tangpi cannot be improved to N^(-1/(2q)) (Whole)
+
+**Source:** Bartl and Tangpi, arXiv:2003.10479v2, after Proposition 2.5 (Mathematics of Operations Research 48(4), 2023).
+
+**Whole or part:** whole.
+
+*The question.* Does Proposition 2.5 hold with the rate N^(-1/(2q)) instead of N^(-1/q)?
+
+*The answer.* No. For every q-regular law-invariant convex risk measure and bounded F the plug-in error is at most a constant times N^(-min(1/q, 1/2)). The authors pose this as an open question. It is a modest result with a short, elementary proof.
+
+*On paper only.* The matching lower bound, which shows that the exponent min(1/q, 1/2) is optimal, is an argument by hand and is not in Lean. The transfer from the interval [0,1) to a general atomless space is not formalised.
+
+*Limits.* Only the case without hedging, G = {0}, is treated; the hedged functional stays unsettled. The search of citing papers was not exhaustive.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/bartl-tangpi-plugin-rate/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 228: Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false (Whole)
+
+**Source:** Chen, Giessler, Mamageishvili, Mihalák and Penna, arXiv:1611.04159v4, Section 5, Conjecture 3.
+
+**Whole or part:** whole.
+
+*The question.* For two unrelated machines, is the sequential price of stability equal to 1, that is, is there always a fixed order of the jobs that leads to an optimal schedule?
+
+*The answer.* No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ.
+
+*Limits.* The journal version (Journal of Scheduling 27(4), 2024) was not read. It is known to differ from arXiv version 4: its indexed abstract no longer mentions the linear upper bounds of the part that holds the conjecture. Whether the conjecture is still there, or what became of it, we do not know. Identical and related machines, adaptive orders and the size of the price of stability are not covered.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/spos-two-machines-conjecture-3/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 229: Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures (Whole)
+
+**Source:** Guo, Wang, Xia and Yang, arXiv:2506.13435v2, after Theorem 5.
+
+**Whole or part:** whole.
+
+*The question.* Are the pooling properties [S-PE] and [S-PM] equivalent for S-distortion risk measures?
+
+*The answer.* Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity.
+
+*Limits.* Lean states the conditionally independent sequences in de Finetti form; the passage from the sequences of the paper to that form is not formalised. Losses are taken in [0,1]; the extension to losses in (-∞, 1] is not formalised. The list of citing papers that was searched is probably incomplete.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean); standard axioms only.
 
 *Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
 

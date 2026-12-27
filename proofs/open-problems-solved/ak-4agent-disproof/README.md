@@ -1,4 +1,4 @@
-# Problem 211 (Whole): Anthropelos and Kardaras (2017), full Lean 4.36.0 disproof of Nash risk-sharing uniqueness
+# Problem 211: Nash risk-sharing equilibrium: unique for three agents, not always unique for four or more
 
 - **Paper:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3` (8 Jul 2016), Section 3.4, p. 27 (Propositions 3.5-3.6).
 - **Status:** Whole (upgraded from `part` to `whole` in Edition `v53.79`; cleared both independent gates in `wave219-gates/ak-4agent-disproof/`: `STATEMENT_CHECK = YES | SCOPE: whole` on `AKDisproofFull.lean`, `SECOND_SEARCH = YES`).
@@ -22,10 +22,14 @@
 
 - Theorem 3.2 of Anthropelos and Kardaras (2017) is cited to equate Definition 3.1 Nash equilibria with the printed Propositions 3.5-3.6 equations encoded in `IsNashEq`.
 - The Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z ↦ z + E^{Q*}[C*]` inside `Δ_4` (leaving all equations and distinctness unchanged), and the game admits a pure strictly positive heterogeneous-beliefs realization on 3 states (extreme ratios down to `4.13e-120`, strictly positive mathematically).
-- The claim of uniqueness for all `n >= 3` is disproved by the four-agent game.
+- Uniqueness for all `n >= 3` fails: the four-agent game is a counterexample for particular risk tolerances and beliefs, not for all of them.
 
-## Three agents on a finite state space (Part)
+## Where the equilibrium is unique (Edition v53.84)
 
-Part, on a finite state space: for three agents the Nash equilibrium exists (already known) and is unique (our result). Theorem 3.2 of the paper, which turns equilibria into equations, is cited and not formalised. General probability spaces stay open.
+For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space; equal tolerances with five or more agents are open.
 
-[`AKN3Uniqueness.lean`](AKN3Uniqueness.lean): `AKN3Uniq.akn3_nash_existsUnique` (standard axioms only).
+Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results.
+
+- [`AKN3General.lean`](AKN3General.lean): three agents, any probability space.
+- [`AKEqualFour.lean`](AKEqualFour.lean): four agents with equal risk tolerances, any probability space.
+- [`AKN3Uniqueness.lean`](AKN3Uniqueness.lean): the earlier result for three agents on a finite state space.

@@ -331,6 +331,27 @@ If a later version of the paper restates the conjecture, or if our welfare formu
 
 ---
 
+## 10. Fixed margins: an equilibrium that an appendix says does not exist (`fardeau-2024-fixed-margin-nonexistence`)
+
+### (a) Published statement
+- V. Fardeau, "Arbitrage with financial constraints and market power", Journal of Economic Theory 217 (2024), 10.1016/j.jet.2024.105825, online appendix G.7.1. The appendix states as a result, analytical and numerical, that with equal fixed margins (m0 = m1 = m) there is no equilibrium in which the arbitrageur is unconstrained at time 0 and constrained at time 1.
+
+### (b) Our result
+The printed result is false. With a sigma^2 = 1/2, s = m = 1 and initial wealth V0 between 1/2 and 0.59 such an equilibrium exists.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** FixedMargin.exists_u0c1 and FixedMargin.printed_result_false, with the standard axioms only.
+- **Stays on paper:** The model is transcribed from the appendix; the main text of the article was not read. The size of the region where the equilibrium exists and its coexistence with other equilibria are not addressed. The claim is a numerical one about an extension in an online appendix, not a theorem of the article: a modest disagreement.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/fardeau-2024-fixed-margin-nonexistence/Fixed.lean`](proofs/disagreements/fardeau-2024-fixed-margin-nonexistence/Fixed.lean) (SHA-256: `93b8ed49b4d59620c27b29e0332824bf825f0d46a3771c1779a17c5aae64e0fa`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
+
+### (e) Open invitation for correction
+If our reading of the appendix does not match the model intended there, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
