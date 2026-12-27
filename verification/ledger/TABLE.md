@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5867 items, 11189 records.
+5867 items, 11190 records.
 
 | State | Items |
 |---|---:|
@@ -44,7 +44,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chen-liu-liu-wang-quantile-mixture` | Quantile mixtures: inclusion holds on M_D iff Lambda is a permutation; universal marginal | lean | 2026-12-27 19:49 | claude-sonnet-5-6 | pass | 2 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-no-stopping-rule` | DHR horizons: no constant approximation by any stopping rule | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
-| `dobzinski-shaulker-bilateral-trade-gap` | Bilateral trade, correlated values: deterministic BIC welfare limit raised to 1+1/e (Theorem A in Lean); release publisher rebuilt the file on M4 | lean | 2026-12-27 20:13 | claude-sonnet-5-6 | pass | 1 |
+| `dobzinski-shaulker-bilateral-trade-gap` | Shared minimum seller: ratio at most 1+1/e (correction applied by the author in equivalent wording; read by the release publisher) | proof-read | 2026-12-27 22:24 | claude-sonnet-5-6 | pass | 2 |
 | `doumas-conj25` | Doumas Conjecture 2.5: a_p is decreasing | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
