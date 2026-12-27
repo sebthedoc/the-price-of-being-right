@@ -3899,5 +3899,22 @@
    "edition": "v53.89",
    "part": false,
    "main": "QuantileMixture.lean"
+  },
+  {
+   "name": "nutz-zhang-contest-cutoff",
+   "title": "Risk-taking contests: the lower bound conjectured by Nutz and Zhang on the optimal number of prizes is false as stated",
+   "question": "A designer splits a reward into equal prizes for the best j of n players and wants the performance at the target rank k to be high. With positive drift, does the optimal cut-off j satisfy k <= j <= k*, where k* is the bound that the authors define? They conjecture that it does.",
+   "source": "Nutz and Zhang",
+   "place": "arXiv:2102.03417v2, Remark 3.13(b) (SIAM Journal on Financial Mathematics 13(1), 129-146)",
+   "answer": "False as stated: at target rank k = 2 with four or more players, when the drift is close enough to the largest that the model allows, one prize does better than two, so k <= j fails. The lower bound k <= j does hold for every k >= 3, and for k = 2 with three players. The result is modest to fair and rests on the equilibrium and the objective as the paper gives them (Proposition 2.3 and Lemma 3.9(ii)).",
+   "theorems": [
+    "Contest.counterexample",
+    "Contest.lower_bound",
+    "Contest.three_players",
+    "Contest.winner_takes_all_optimal"
+   ],
+   "edition": "v53.90",
+   "part": false,
+   "main": "Main.lean"
   }
 ]

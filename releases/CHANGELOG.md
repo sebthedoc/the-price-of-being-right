@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.90, 27 December 2026, 15:16 UTC
+
+Edition v53.90: Problem 232: a conjecture of Nutz and Zhang on reward design in risk-taking contests (Remark 3.13(b)) is false as stated. At target rank 2 with four or more players, one prize can do better than two. The conjectured lower bound does hold for target ranks of 3 and more, and for rank 2 with three players. The equilibrium and the formula for the objective are taken from the paper. A modest to fair result. Totals: 219 solved, 164 in full and 55 in part; 10 disagreements.
+
 ## v53.89, 27 December 2026, 15:11 UTC
 
 Edition v53.89: Problem 231: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures and the sets of laws of sums is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority. The method is elementary, and the consequences beyond the Lean statement are arguments by hand. Totals: 218 solved, 163 in full and 55 in part; 10 disagreements.

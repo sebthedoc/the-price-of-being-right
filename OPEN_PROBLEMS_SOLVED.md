@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 218 published open problems in this field (163 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 219 published open problems in this field (164 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -216,6 +216,7 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [229. Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures](#problem-229-guo-wang-xia-yang-risk-consistency-pooling) | Guo, Wang, Xia and Yang, 2026 | Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. | whole | [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean) |
 | [230. Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2](#problem-230-roughgarden-schrijvers-spherical-weighted-majority) | Roughgarden and Schrijvers, 2017 | It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. | whole | [SelfishExperts.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/SelfishExperts.lean) |
 | [231. Risk aggregation: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures is false](#problem-231-chen-liu-liu-wang-quantile-mixture) | Chen, Liu, Liu and Wang | Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). A refutation was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026); that record has since been removed and we have not seen its content, so we claim no priority. | whole | [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean) |
+| [232. Risk-taking contests: the lower bound conjectured by Nutz and Zhang on the optimal number of prizes is false as stated](#problem-232-nutz-zhang-contest-cutoff) | Nutz and Zhang | False as stated: at target rank k = 2 with four or more players, when the drift is close enough to the largest that the model allows, one prize does better than two, so k <= j fails. The lower bound k <= j does hold for every k >= 3, and for k = 2 with three players. The result is modest to fair and rests on the equilibrium and the objective as the paper gives them (Proposition 2.3 and Lemma 3.9(ii)). | whole | [Main.lean](proofs/open-problems-solved/nutz-zhang-contest-cutoff/Main.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
@@ -7324,6 +7325,28 @@ Answers the uniqueness question left open by Anthropelos and Kardaras (2017): no
 *Limits.* The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
 
 *Lean.* [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+---
+
+### Problem 232: Risk-taking contests: the lower bound conjectured by Nutz and Zhang on the optimal number of prizes is false as stated (Whole)
+
+**Source:** Nutz and Zhang, arXiv:2102.03417v2, Remark 3.13(b) (SIAM Journal on Financial Mathematics 13(1), 129-146).
+
+**Whole or part:** whole.
+
+*The question.* A designer splits a reward into equal prizes for the best j of n players and wants the performance at the target rank k to be high. With positive drift, does the optimal cut-off j satisfy k <= j <= k*, where k* is the bound that the authors define? They conjecture that it does.
+
+*The answer.* False as stated: at target rank k = 2 with four or more players, when the drift is close enough to the largest that the model allows, one prize does better than two, so k <= j fails. The lower bound k <= j does hold for every k >= 3, and for k = 2 with three players. The result is modest to fair and rests on the equilibrium and the objective as the paper gives them (Proposition 2.3 and Lemma 3.9(ii)).
+
+*What Lean checks.* `Contest.counterexample`: for every n of at least 4 and k = 2, one prize beats two when the drift is close enough to its upper limit. `Contest.lower_bound`: for every k >= 3 below n, each cut-off below k is strictly worse than the cut-off at k. `Contest.three_players`: the case k = 2, n = 3. `Contest.winner_takes_all_optimal`: in one game with n = 4, k = 2, x0 = sigma = 1 and drift 7/50, winner-takes-all beats every other normalised reward. Standard axioms only.
+
+*Not formalised.* Taken from the paper: existence, uniqueness and form of the equilibrium (Proposition 2.3), and the formula for the expected performance (Lemma 3.9(ii)), which is the objective in Lean. Their Proposition 3.12 (j <= k*) is used only to say that winner-takes-all is the optimum for five or more players, not for the refutation. That every normalised monotone reward with last prize zero is a mixture of cut-offs is elementary and not formalised.
+
+*Limits.* Nothing is claimed about where the drift starts to make one prize better than two: it is not proved that two prizes win below any particular value. The remark that both inequalities may be strict is not otherwise treated. The search for an earlier answer was not exhaustive.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/nutz-zhang-contest-cutoff/Main.lean); standard axioms only.
 
 *Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
 
