@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 55 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 56 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -465,6 +465,13 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Already done:** Schied and Zhang (arXiv 1312.7360v5, before Corollary 2.3) wrote: "It is an open question, however, whether there may be more than one Nash equilibrium for CARA utility maximization." We give a proof that there is no other: in their continuous-time model with a finite horizon and open-loop adapted strategies, for any number of agents and any risk aversions alpha_i >= 0 (they may differ), every CARA Nash equilibrium equals the deterministic equilibrium of their Theorem 2.2. W is assumed to be a Brownian motion of the filtration of the strategies. Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. Some non-stochastic steps are checked in Lean 4 as separate statements with the stochastic facts as hypotheses. The Lean file contains no game, equilibrium or Brownian motion. Its version of the bounded-rates step is a one-path analogue. It does not verify the theorem. [Proof and files](proofs/new-results/liquidation-uniqueness/README.md)
 - **Priority:** The authors stated the question as open (arXiv v5, 2015). We found no published solution in a search on 27 December 2026; the journal text was not compared and most citing works were not read in full. We claim no priority.
 - **Still open:** Not covered: closed-loop equilibria, random drift or other price processes, infinite horizon, lambda = 0, and the analogous question of Luo and Schied for transient price impact. A check by a human referee is open too.
+
+### T2-54. Dynamic item prices for markets with gross-substitutes buyers
+
+- **Status:** Open; a part has a paper proof, not machine-checked
+- **Source:** V. Cohen-Addad, A. Eden, M. Feldman and A. Fiat, arXiv:1511.05646; repeated by B. Berger, A. Eden and M. Feldman, arXiv:2002.06863.
+- **Already done:** A part: take any number of buyers, where each buyer values a set of goods at a positive constant times its rank in a paving matroid of rank at least two, and suppose that the buyers can be given pairwise disjoint bases at the same time. Then dynamic item prices reach the optimal welfare, whatever the arrival order and however ties are broken. For two buyers this is already covered by a December 2026 preprint of D. Ireland, which needs less; we found no earlier proof for three or more. The general question remains open. Paper proof written by one AI session and read by a second AI session, with computer tests on small cases. Not machine-checked; no human referee. No priority is claimed. [Proof and files](proofs/new-results/gs-paving-pricing/README.md)
+- **Still open:** Whether every market with gross-substitutes buyers has optimal dynamic item prices.
 
 ## Tier 3: Specific open problems from literature (checked pool)
 

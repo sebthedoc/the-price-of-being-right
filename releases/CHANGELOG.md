@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.103, 27 December 2026, 21:00 UTC
+
+Edition v53.103: Problem 234: the conjecture of Jackson, Malladi and McAdams that a Bayesian learner in a chain of word of mouth is right at most 4/3 times as often as the best of three limited learners is true, and 4/3 is the best constant (Lean-checked). Also on the open questions page, as a paper proof that is not machine-checked: a part of the question whether markets with gross-substitutes buyers have optimal dynamic item prices. That question stays open. Totals: 221 solved, 165 in full and 56 in part; 10 disagreements.
+
 ## v53.102, 27 December 2026, 20:24 UTC
 
 Edition v53.102: Problem 233, more: for distributions in which every seller value above the lowest one trades beneficially with only one buyer value, the limit 1+1/e is exact. A paper proof, not machine-checked, with no human referee; no priority is claimed. The general gap between 1+1/e and e/(e-1) stays open.

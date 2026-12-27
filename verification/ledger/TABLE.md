@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5867 items, 11190 records.
+5869 items, 11192 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 180 |
+| changed | 182 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -90,7 +90,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/what-keeps-right/4.B` | Free entry leaves an error of twice the capacity cost (Section 4.3.6), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/what-keeps-right/4.E` | An error that everybody sees pays by its speed (Section 4.3.13), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `fardeau-g71` | Fardeau (JET 2024) appendix G.7.1 non-existence result is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `gs-paving-pricing` | Dynamic item prices for paving rank buyers with disjoint bases | proof-read | 2026-12-27 22:58 | claude-sonnet-5-6 | pass | 1 |
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
+| `jackson-malladi-mcadams-learner-ratio` | The 4/3 conjecture of Jackson, Malladi and McAdams (single chain) | proof-read | 2026-12-27 22:59 | not recorded | pass | 1 |
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
