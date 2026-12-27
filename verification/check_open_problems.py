@@ -23,6 +23,7 @@ Most answers are one file, Main.lean. A longer one is a project of several files
 second then names the folder of the first in "lean_in", and its theorems are asked when the files of that folder are compiled."""
 import concurrent.futures
 import hashlib
+import inspect
 import json
 import os
 import pathlib
@@ -37,6 +38,8 @@ HOME = ROOT / 'proofs/open-problems-solved'
 FORBIDDEN = re.compile(r'\b(sorry|sorryAx|admit|axiom|native_decide|ofReduceBool|trustCompiler|skipKernelTC|implemented_by|extern'
                        r'|unsafe|opaque)\b')
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+TIMEOUT = 45 * 60   # seconds for one Lean call
+HEAVY = 150_000   # bytes of Lean above which a problem is compiled alone
 
 
 def strip_comments(src):
@@ -121,6 +124,19 @@ def in_order(d, main):
     return done
 
 
+def compile_(args, **kw):
+    """One Lean call with a time limit: a proof that does not finish fails its own problem, not the whole job."""
+    try:
+        return subprocess.run(['lake', 'env', 'lean'] + args, capture_output=True, text=True, timeout=TIMEOUT, **kw)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(args, 124, '', 'no answer within %d minutes' % (TIMEOUT // 60))
+
+
+def heavy(p):
+    """A problem whose Lean sources are large needs many gigabytes of memory, so it is compiled with nothing beside it."""
+    return sum(f.stat().st_size for f in (HOME / p['name']).rglob('*.lean')) > HEAVY
+
+
 def lean(p, project):
     d, main = HOME / p['name'], p.get('main', 'Main.lean')
     ask = '\nset_option pp.fullNames true' + ''.join('\n#print axioms %s' % x for x in p['theorems']) + '\n'   # full names also where the file opens a namespace
@@ -142,9 +158,9 @@ def lean(p, project):
             def one(f):
                 o = (t / f).with_suffix('.olean')
                 o.parent.mkdir(parents=True, exist_ok=True)
-                return f, subprocess.run(['lake', 'env', 'lean', '-R', str(d), '-o', str(o), str(d / f)], cwd=project, env=env, capture_output=True, text=True)
+                return f, compile_(['-R', str(d), '-o', str(o), str(d / f)], cwd=project, env=env)
             for k in range(1, max(step.values()) + 1):
-                with concurrent.futures.ThreadPoolExecutor(2) as pool:
+                with concurrent.futures.ThreadPoolExecutor(1 if heavy(p) else 2) as pool:
                     for f, r in pool.map(one, [f for f in files if step[f] == k]):
                         out += r.stdout + r.stderr
                         if r.returncode:
@@ -157,7 +173,7 @@ def lean(p, project):
                     continue
                 asked.update(here)
                 last.write_text('import %s\n\nset_option pp.fullNames true' % '.'.join(q if q.isidentifier() else '«%s»' % q for q in f[:-5].split('/')) + ''.join('\n#print axioms %s' % x for x in here) + '\n', encoding='utf-8')
-                r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
+                r = compile_([str(last)], cwd=project, env=env)
                 answer += r.stdout + r.stderr
                 if r.returncode:
                     return ['%s: Lean stops with an error at the theorems of %s\n%s' % (p['name'], f, (r.stdout + r.stderr)[-3000:])]
@@ -165,7 +181,7 @@ def lean(p, project):
             if missing:
                 return ['%s: no file proves %s' % (p['name'], ', '.join(missing))]
         if single:
-            r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
+            r = compile_([str(last)], cwd=project, env=env)
             answer = r.stdout + r.stderr
     out, bad = out + answer, []
     if r.returncode:
@@ -200,7 +216,8 @@ def fingerprint(p, project):
         for f in ('lean-toolchain', 'lake-manifest.json', 'lakefile.lean', 'lakefile.toml'):
             if (where / f).is_file():
                 add(f, (where / f).read_bytes())
-    add('checker', pathlib.Path(__file__).read_bytes())
+    add('verdict', ''.join([inspect.getsource(f) for f in (compile_, lean, imports, declared, in_order, strip_comments)]
+                           + [repr(sorted(ALLOWED)), FORBIDDEN.pattern]).encode('utf-8'))
     add('problem', json.dumps([p['name'], p.get('main', 'Main.lean'), sorted(p['theorems'])]).encode('utf-8'))
     d = HOME / p['name']
     for f in sorted(d.rglob('*.lean')):
@@ -234,19 +251,27 @@ def run(todo, project):
     if not (project / '.lake/packages/mathlib').exists():
         sys.exit('Mathlib is not there yet: run "lake exe cache get" in proofs/lean/')
 
+    keep = option('--on-pass')
+
     def one(p):
         faults = lean(p, project)
         if cache:
             if faults:
                 mark[p['name']].unlink(missing_ok=True)
-            else:   # written at once, so that a run that is cut off keeps what it has proved
+                print('  %s: FAILED' % p['name'], flush=True)
+            else:   # written and handed on at once, so that a run that is cut off keeps what it has proved
                 cache.mkdir(parents=True, exist_ok=True)
                 mark[p['name']].write_text(p['name'] + '\n', encoding='utf-8')
+                if keep and subprocess.run([keep, str(mark[p['name']])]).returncode:
+                    print('  %s: passed, but the pass could not be stored; it will be compiled again next time' % p['name'], flush=True)
         return faults
-    # one problem at a time takes longer than a CI job may run; each has its own temporary folder, so several can go side by side
+    # one problem at a time takes longer than a CI job may run; each has its own temporary folder, so small ones go side by side
     jobs = int(os.environ.get('LEAN_JOBS') or min(4, os.cpu_count() or 1))
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        bad = [f for faults in pool.map(one, pending) for f in faults]
+        bad = [f for faults in pool.map(one, [p for p in pending if not heavy(p)]) for f in faults]
+    for p in pending:
+        if heavy(p):
+            bad += one(p)
     print('Lean: %d compiled, %d reused' % (len(pending), len(todo) - len(pending)))
     return bad
 
