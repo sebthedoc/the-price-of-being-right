@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.82, 27 December 2026, 09:08 UTC
+
+Edition v53.82 publishes four results that passed the checks. Problem 208: Conjecture 3.2 of Halpern, Kehne and Tucker-Foltz is false, and buyer welfare is at most 29/168 over all finite interval partitions (our own bound); earlier editions described that conjecture wrongly. Problem 214 (the monograph's OP-2.5, P6) is now whole. Problem 211: for three agents on a finite state space the equilibrium is unique, a partial result. Totals: 202 solved, 149 in full and 53 in part; 9 disagreements. The same edition brings in an approved revision of the public text: what was known before is stated, the solved problems are presented as an archive that tests the method, several claims are narrowed, and the Introduction has a new starting paragraph.
+
 ## v53.81, 26 December 2026, 19:43 UTC
 
 Edition v53.81 runs a site-wide consistency sweep across `README.md`, all top-level `docs/*.html` pages, and `docs/chapters/index.html`: brings every page footer and current-state header to `v53.81` (leaving historical release logs untouched), updates the [Open questions](../docs/open-questions.html) generation marker and removes a stray adverb, and confirms live totals (204 entries = 202 solved: 147 whole, 55 part; plus 2 earlier), #211 companion repo links, zero em dashes, and zero escaped attribute quotes.

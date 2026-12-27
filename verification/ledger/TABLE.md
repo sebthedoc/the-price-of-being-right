@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5833 items, 11149 records.
+5838 items, 11154 records.
 
 | State | Items |
 |---|---:|
-| verified | 2807 |
-| passed, not tied to the public text | 1816 |
+| verified | 2809 |
+| passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 150 |
+| changed | 152 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -22,6 +22,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
+| `ak-n3-uniqueness` | Anthropelos-Kardaras: Nash risk-sharing equilibrium is unique for three agents on a finite state space | lean | 2026-12-27 13:30 | claude-sonnet-5-6 | pass | 1 |
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
 | `chapter:monograph/introduction` | Chapter 1, Introduction, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `chapter:monograph/markets` | Chapter 13, the comparison: second reading | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
@@ -1062,6 +1064,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `208` | Supersedes the reading of the 29/168 FAIL record: numbering | source-check | 2026-12-27 11:30 | claude-sonnet-5-6 | pass | 1 |
 | `R1a/B10` | R1a-r2: the zero-profit transfer identity | proof-read | 2026-12-20 10:23 | not recorded | pass | 1 |
 | `R1a/B3` | R1a: the Cournot factor | proof-read | 2026-12-20 10:23 | not recorded | pass | 1 |
 | `R1a/B4` | R1a: counterexample numbers N1, N2 | numbers | 2026-12-20 10:23 | not recorded | pass | 1 |
@@ -3648,6 +3651,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `dh:thm:limit` | Theorem dh:thm:limit: convergence of the curve | proof-read | 2026-12-24 13:48 | not recorded | pass | 1 |
 | `dh:thm:long` | Theorem dh:thm:long: long-run behaviour | proof-read | 2026-12-24 13:48 | not recorded | pass | 1 |
 | `dh:thm:unique` | Theorem dh:thm:unique: uniqueness of the path | proof-read | 2026-12-24 13:48 | not recorded | pass | 1 |
+| `disclosure-29-168-all-kl` | HKT model: welfare <= 29/168 for all finite k x l interval partitions | lean | 2026-12-27 12:20 | claude-sonnet-5-6 | pass | 1 |
 | `dispersed/dp:cor:pay` | Dispersed knowledge: pay corollary | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `dl:lem:bit` | Delay lemma on one bit | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
 | `dl:prop:causal` | Delay: what the later record can save | proof-read | 2026-12-25 11:58 | claude-opus-5-6 | pass | 2 |
@@ -4015,6 +4019,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ha:thm:cutlarge` | Changed words: ha:thm:cutlarge | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 4 |
 | `ha:thm:fr` | Theorem ha:thm:fr | proof-read | 2026-12-24 13:48 | not recorded | pass | 2 |
 | `ha:thm:unif` | Theorem ha:thm:unif: first-order law for a secret audit date | own-derivation | 2026-12-24 16:17 | not recorded | pass | 3 |
+| `halpern-conj32-refutation` | HKT arXiv v2 Conjecture 3.2 (IJCAI Conjecture 3.1) is false | source-check | 2026-12-27 11:30 | claude-sonnet-5-6 | pass | 1 |
 | `he:cor:cheap` | Corollary he:cor:cheap: cheap information in the Poisson pool | proof-read | 2026-12-23 20:52 | not recorded | pass | 1 |
 | `he:cor:third` | Corollary he:cor:third: the constant one third under hidden entry | proof-read | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
 | `he:lem:M` | Lemma he:lem:M: flow identity and ceiling | proof-read | 2026-12-24 16:08 | not recorded | pass | 2 |

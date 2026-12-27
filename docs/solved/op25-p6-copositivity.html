@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 214: Strict interior tau &gt; 0 copositivity for Monograph OP-2.5 (P6, M = 3) | The Price of Being Right</title>
+  <title>Problem 214: Monograph OP-2.5 (P6, M = 3): strict positivity in the full case</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 214: Strict interior tau &gt; 0 copositivity for Monograph OP-2.5 (P6, M = 3)">
-  <meta property="og:description" content="Part only. Unconditionally closes the entire strict interior tau &gt; 0 copositivity core across all 8 sign patterns of (d1, d2, d3) for Monograph OP-2.5 (P6, M = 3, rank-2 and rank-3) in Lean 4.36 + Mathlib. The tau &lt; 0 regime remains open.">
+  <meta property="og:title" content="Problem 214: Monograph OP-2.5 (P6, M = 3): strict positivity in the full case">
+  <meta property="og:description" content="Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 &lt; l3 &lt; l2 &lt; l1 &lt; 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of th">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/op25-p6-copositivity.html">
-  <meta name="description" content="Part only. Unconditionally closes the entire strict interior tau &gt; 0 copositivity core across all 8 sign patterns of (d1, d2, d3) for Monograph OP-2.5 (P6, M = 3, rank-2 and rank-3) in Lean 4.36 + Mathlib. The tau &lt; 0 regime remains open.">
+  <meta name="description" content="Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 &lt; l3 &lt; l2 &lt; l1 &lt; 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of th">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
@@ -51,36 +51,17 @@
   </header>
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 214</p>
-<h1>Problem 214: Strict interior &tau; &gt; 0 copositivity for Monograph OP-2.5 (P6, M = 3)</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Monograph OP-2.5, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/op25-p6-copositivity/Main.lean">View Lean proof</a></p>
-<div class="chapter-box"><strong>Related to <a href="../chapters/how-large.html">Chapter 7: The size of the error</a>.</strong> Closes the entire strict interior positive-product correlation regime (&tau; &gt; 0) of the three-asset reduced P6 copositivity problem.</div>
+<h1>Problem 214: Monograph OP-2.5 (P6, M = 3): strict positivity in the full case</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Monograph OP-2.5, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/op25-p6-copositivity/Main.lean">View Lean proof</a></p>
+<div class="chapter-box"><strong>Related to <a href="../chapters/how-large.html">Chapter 7: The size of the error</a>.</strong> A problem of the monograph itself.</div>
 <section class="section-card"><h2>The open problem</h2>
-<p>Monograph open problem <code>OP-2.5</code> (<code>P6</code>, <code>M = 3</code>): show copositivity of the reduced 3 &times; 3 symmetric quadratic form <code>symQuad3</code> arising from three-asset price-efficiency and information-aggregation bounds for strictly ordered eigenvalues <code>0 &lt; &lambda;<sub>3</sub> &lt; &lambda;<sub>2</sub> &lt; &lambda;<sub>1</sub> &lt; 1/2</code> and valid correlation matrices (rank 2 and rank 3).</p></section>
+<p>For F<sub>ij</sub> = a<sub>ij</sub>/(&lambda;<sub>i</sub>+&lambda;<sub>j</sub>), c = &Lambda;F &minus; F&Lambda; and p(&lambda;) = (1/2+&lambda;)<sup>2</sup>(1/2&minus;&lambda;): is &Pi;<sub>P</sub> = &minus;2 tr(F P F c a) positive for every 3 &times; 3 positive semidefinite a with a<sub>12</sub>a<sub>13</sub>a<sub>23</sub> &ne; 0 and 0 &lt; &lambda;<sub>3</sub> &lt; &lambda;<sub>2</sub> &lt; &lambda;<sub>1</sub> &lt; 1/2?</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p><strong>Part only (all of &tau; &gt; 0 unconditionally closed; &tau; &lt; 0 remains open).</strong> In Lean 4.36 + Mathlib, <code>Main.lean</code> unconditionally proves <code>tau_pos_copositive</code>: for every strictly ordered spectrum <code>0 &lt; &lambda;<sub>3</sub> &lt; &lambda;<sub>2</sub> &lt; &lambda;<sub>1</sub> &lt; 1/2</code>, every positive correlation triple <code>(r<sub>12</sub>, r<sub>13</sub>, r<sub>23</sub>) &isin; (0, 1]<sup>3</sup></code> with <code>det(&rho;) &ge; 0</code> (covering both rank-2 and rank-3 correlation matrices), and every <code>v &isin; R<sub>&ge;0</sub><sup>3</sup></code>, the reduced quadratic form <code>symQuad3</code> (with the positive <code>A<sub>ij</sub></code> terms dropped) is nonnegative across all eight sign patterns of <code>(d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub>)</code>. Exact cubic-in-<code>u</code> simplex decompositions close the previously open <code>(1, 1, 0)</code> and <code>(0, 1, 1)</code> Schur-minor branches.</p></section>
-<section class="section-card"><h2>What it means for prices and markets</h2>
-<p>For three correlated assets in the positive-product correlation regime, the reduced quadratic form governing cross-asset information aggregation never turns negative on the positive orthant, even on the rank-2 correlation boundary where signals are linearly dependent.</p></section>
-<section class="section-card"><h2>The exact theorem</h2>
-<p>In namespace <code>OP25.P6M3</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>theorem tau_pos_copositive : 0 &lt; l3 -&gt; l3 &lt; l2 -&gt; l2 &lt; l1 -&gt; l1 &lt; 1/2 -&gt; r12,r13,r23 in (0,1] -&gt; detCorr &gt;= 0 -&gt; v1,v2,v3 &gt;= 0 -&gt; 0 &lt;= symQuad3 m11 m22 m33 d1 d2 d3 v1 v2 v3</code></div><p>Supporting milestones include <code>limitN_quad_nonneg</code>, <code>not_d1_neg_and_d3_neg</code>, <code>d1_sq_le_4m22m33</code>, <code>d2_sq_le_4m11m33</code>, <code>d3_sq_le_4m11m22</code>, <code>c1_neg_and_c3_neg_of_t2_neg</code>, <code>schur_110_unconditional</code>, and <code>schur_011_unconditional</code>.</p></section>
-<section class="section-card"><h2>What it does not say</h2>
-<ul>
-<li>The <code>&tau; &lt; 0</code> regime (<code>&Pi;<sub>&Lambda;</sub> &ge; 0</code> and the excess bound) remains open beyond the proved <code>piLambda_c1_num_pos</code>, <code>piLambda_c3_num_pos</code>, and <code>limitN_quad_nonneg</code> lemmas.</li>
-<li>The matrix-trace-to-<code>symQuad3</code> bridge (checked in exact Python <code>Fraction</code> arithmetic), sign-flip symmetry for two-negative <code>&tau; &gt; 0</code> triples, and degenerate boundary cases (<code>&lambda;<sub>i</sub> = &lambda;<sub>j</sub></code>, <code>&lambda;<sub>3</sub> = 0</code>, <code>&lambda;<sub>1</sub> = 1/2</code>, <code>&tau; = 0</code>) are not yet formalized inside <code>tau_pos_copositive</code>.</li>
-</ul></section>
-<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p><code>Main.lean</code> (from <code>Main_r5.lean</code>, commit <code>01cf1047b</code>, 3,029 lines, 186,202 bytes, Lean 4.36 + Mathlib, exit 0, zero errors, zero warnings, zero <code>sorry</code>, 45/45 audited main theorems and lemmas strictly <code>[propext, Classical.choice, Quot.sound]</code>).</p>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/op25-p6-copositivity/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/op25-p6-copositivity/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (header summary) (3,029 lines total)</summary><pre><code>namespace OP25.P6M3
--- Closes all 8 sign patterns of (d1, d2, d3) for tau &gt; 0,
--- 0 &lt; l3 &lt; l2 &lt; l1 &lt; 1/2, r_ij in (0, 1], detCorr &gt;= 0 (rank-2 &amp; rank-3).
--- Exact cubic-in-u simplex decompositions close schur_110_unconditional
--- and schur_011_unconditional; master theorem: tau_pos_copositive.</code></pre></details></section>
-<section class="section-card"><h2>What was known before</h2>
-<p>Earlier rounds closed the single-negative and two-positive branches but left the <code>(1, 1, 0)</code> and <code>(0, 1, 1)</code> Schur-minor cases open for <code>c<sub>1</sub>, t<sub>2</sub>, c<sub>3</sub> &lt; 0</code>.</p></section>
-<section class="section-card"><h2>How we searched</h2>
-<p>Independent second prior-answer search on 26 December 2026 across arXiv, Crossref, OpenCitations, Zenodo, DataCite (including all 15 frequent depositors), and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
-<section class="section-card"><h2>The proof</h2>
-<p>Independent AI statement check (<code>STATEMENT_CHECK.md</code>, verdict: <code>PARTIAL | SCOPE: part</code>) compiled <code>Main_r5.lean</code> in Lean 4.36, audited 45/45 axioms, and verified a concrete rank-2 boundary witness at <code>detCorr(0.9, 0.9, 0.62) = 0</code>. No independent human referee has examined it.</p></section>
+<p>Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 &lt; l3 &lt; l2 &lt; l1 &lt; 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of the OP-2.5 row (general rho, k = M LMI certificate). The sharper lower bound (1/4)(1/2 - l1) Pi_I is proved in Lean only for a12 a13 a23 &lt;= 0.</p></section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p><code>OP25.Gate.conjecture_P6_strict</code> states the strict inequality as above; <code>OP25.Final.op25_P6_M3_WHOLE_matrix_nonneg</code> gives nonnegativity for every positive semidefinite a, and <code>OP25.Final.op25_P6_M3_WHOLE_matrix_tau_nonpos</code> the sharper bound when a<sub>12</sub>a<sub>13</sub>a<sub>23</sub> &le; 0. Standard axioms only.</p></section>
+<section class="section-card"><h2>The checks</h2>
+<p>The statement check was made by an AI that did not write the main proof; it added the short corollary that makes the inequality strict, which Lean checks and no second reader has read. A search for an earlier answer by AI found none. No human referee has examined the work.</p></section>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
 <a href="babaioff-uncommitted-npt.html"><span>Previous</span>Problem 213: BKL (EC 2012) Example 5.3 exact peeling optimum (Part)</a>
@@ -89,7 +70,7 @@
   </main>
   <footer class="site-footer">
     <p class="footer-more"><a href="../test-it.html">Empirical tests</a> &middot; <a href="../open-questions.html">Open questions</a> &middot; <a href="../swarm.html">Swarm</a> &middot; <a href="../open-science.html">Open science</a> &middot; <a href="../history.html">Releases</a> &middot; <a href="../take-part.html">Take part</a> &middot; <a href="../funding.html">Funding and competing interests</a></p>
-    <p>Sebastian Sonntag, Tampere University. Edition v53.81, 26 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+    <p>Sebastian Sonntag, Tampere University. Edition v53.82, 27 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

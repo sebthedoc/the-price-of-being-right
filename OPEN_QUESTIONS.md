@@ -369,10 +369,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-40. Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure
 
-- **Status:** Partial | **Chapter:** Ch. 12, 13
+- **Status:** Solved | **Chapter:** Ch. 12, 13
 - **Source:** D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.
-- **Already done:** Checked open; surplus 11/64 verified for the proposed asymmetric partition. **Part solved in v53.76 and upgraded in v53.77 as [Problem 208 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** Lean 4.36 + Mathlib (`Main.lean`, 14/14 std axioms) proves the full unrestricted `k x 1` theorem `<= 29/168 - 1/(168 * 8^(m-1))` iff dyadic Zeno (3-cell attains `265/1536 > 11/64`), companion `FullK2.lean` (14/14 std axioms) proves unrestricted `2 x 2 <= 11/64`, and companion `SharpKL.lean` (27/27 std axioms, `STATEMENT_CHECK = YES | part`) proves unconditional `U(P, Q) <= 533/2646 < 3/14` for all finite partitions `P, Q` of `[0, 1]`.
-- **Still open:** Complete Lean proof of unrestricted `k x 2 < 29/168`, general two-sided `k x l` optimality, and formalizing Myerson's auction theorem from mechanism-design primitives.
+- **Already done:** **Solved in v53.82 as [Problem 208](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** Conjecture 3.2 is false, and over all finite interval partitions the welfare is at most 29/168 (our own bound, the supremum).
+- **Still open:** The symmetric conjecture with value 1/6, and formalizing the equilibrium and auction steps.
 
 ### T2-41. Frongillo (2025): infinite-time game-theoretic minimax duality
 

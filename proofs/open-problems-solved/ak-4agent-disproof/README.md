@@ -18,8 +18,14 @@
 - [`Main.lean`](Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 5,100 bytes, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings, 0 `sorry`, 13/13 declarations strictly `[propext, Classical.choice, Quot.sound]`):
   Certifies the exact rational equilibrium `(delta, q, C)` at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)`, zero Jacobian column sums, and exact negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`.
 
-## Notes on hypotheses and remaining sub-case
+## Notes on hypotheses
 
 - Theorem 3.2 of Anthropelos and Kardaras (2017) is cited to equate Definition 3.1 Nash equilibria with the printed Propositions 3.5-3.6 equations encoded in `IsNashEq`.
 - The Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z ↦ z + E^{Q*}[C*]` inside `Δ_4` (leaving all equations and distinctness unchanged), and the game admits a pure strictly positive heterogeneous-beliefs realization on 3 states (extreme ratios down to `4.13e-120`, strictly positive mathematically).
-- The universal uniqueness question for "three or more agents" (`n >= 3`) is completely disproved in Lean 4.36.0. The narrower refined sub-case `n = 3, |Omega| >= 3` remains open (while `|Omega| = 2` for all `n >= 2` is separately proved unique).
+- The claim of uniqueness for all `n >= 3` is disproved by the four-agent game.
+
+## Three agents on a finite state space (Part)
+
+Part, on a finite state space: for three agents the Nash equilibrium exists (already known) and is unique (our result). Theorem 3.2 of the paper, which turns equilibria into equations, is cited and not formalised. General probability spaces stay open.
+
+[`AKN3Uniqueness.lean`](AKN3Uniqueness.lean): `AKN3Uniq.akn3_nash_existsUnique` (standard axioms only).

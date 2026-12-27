@@ -1,4 +1,32 @@
 /-
+  ==============================================================================
+  Main_OP25_WHOLE.lean — Historic Final Assembly for Monograph OP-2.5
+  (Multi-Asset P6, M = 3, Rank-2 & Rank-3, ALL τ ∈ ℝ)
+  ==============================================================================
+  Self-contained single-file Lean 4.36.0 + Mathlib proof merging:
+    1. Main_whole.lean     (OP25.P6M3, OP25_TN_AMGM, OP25.Whole)
+    2. Main_close_w2.lean  (OP25_CLOSE_W2: unconditional Π_{W₂} ≥ 0 for τ ≤ 0)
+    3. Main_w0_split_w2.lean (OP25_W0_SPLIT_W2: unconditional Π_{W₀} ≥ 0 for τ ≤ 0)
+    4. OP25.Final          (scaling bridges, unconditional master theorems,
+                            and exact 3×3 matrix-trace bridge to -2 tr(F P F c a))
+
+  Zero sorry, zero admit, zero native_decide, zero custom axioms.
+  All headline theorems depend strictly on [propext, Classical.choice, Quot.sound].
+-/
+
+/-
+  Main_whole.lean — Endgame Master Assembly for Monograph OP-2.5 (P6, M = 3, rank-2 & rank-3, ALL τ ∈ ℝ).
+  Self-contained, zero sorry, zero warnings, zero native_decide, standard axioms only.
+  Combines:
+    - Main_r5.lean (OP25.P6M3: complete unconditional closure of τ > 0)
+    - TauZero (OP25.P6M3.tau_zero_copositive: complete unconditional closure of τ = 0)
+    - Main_tn_amgm.lean (OP25_TN_AMGM: complete unconditional closure of Π_Λ ≥ 0 for all τ ∈ ℝ)
+    - OP25.Whole: exact zero-remainder 3-square identity for Π_I ≥ 0,
+                  exact 3-basis identity for W_target,
+                  and master conditional theorems op25_whole_of_w0_w2 & op25_piP_nonneg_of_w0_w2.
+-/
+
+/-
   Lean 4.36 draft for Monograph OP-2.5 (Multi-Asset P6, M = 3, Rank-2 & Rank-3).
   SORRY-FREE proof of:
     1. Weight identities for p(λ) = (1/2 + λ)^2 (1/2 - λ)
@@ -11,7 +39,7 @@
     5. Theorem 4: Simplified Π_Λ coefficients (B_ij = 0, t_a > 0) and exact polynomial
                   decomposition of Π_P - (1/4)(1/2 - λ_1) Π_I
 
-  Round 3: Compiled on M5 (Lean 4.37.1) with 0 errors, 0 sorry, 0 native_decide, standard axioms only.
+  Round 3: Compiled with Lean 4.37.1 with 0 errors, 0 sorry, 0 native_decide, standard axioms only.
   Adds:
     6. Theorem 5: Exact simplex positivity certificates for c2, t1, t3, t1+c1, t2+c2, t3+c3
                   and full proof of (1a): ¬(d1 < 0 ∧ d3 < 0) for all τ > 0
@@ -3027,3 +3055,3235 @@ theorem tau_pos_copositive {l1 l2 l3 r12 r13 r23 v1 v2 v3 : ℝ}
         positivity
 
 end OP25.P6M3
+
+/-!
+## Theorem 10: Complete Unconditional Closure of `τ = 0` (`M = 3`, rank-2 & rank-3)
+-/
+
+namespace OP25.P6M3
+
+/-- Elementary `detCorr`-based bound when one off-diagonal correlation vanishes:
+    if `0 ≤ q1`, `0 ≤ q2`, `q1 + q2 ≤ 1`, `0 < B1`, `0 < B2`, `0 < B1 + C1`, `0 < B2 + C2`,
+    and `c ^ 2 ≤ 4 * B1 * B2`, then `c ^ 2 * q1 * q2 ≤ 4 * (B1 + C1 * q1) * (B2 + C2 * q2)`. -/
+lemma tau_zero_pair_disc
+    {B1 B2 C1 C2 c q1 q2 : ℝ}
+    (hB1 : 0 < B1) (hB2 : 0 < B2)
+    (hBC1 : 0 < B1 + C1) (hBC2 : 0 < B2 + C2)
+    (hq1 : 0 ≤ q1) (hq2 : 0 ≤ q2) (hsum : q1 + q2 ≤ 1)
+    (hP : c ^ 2 ≤ 4 * B1 * B2) :
+    c ^ 2 * q1 * q2 ≤ 4 * (B1 + C1 * q1) * (B2 + C2 * q2) := by
+  have h1q1 : 0 ≤ 1 - q1 := by linarith
+  have h1q2 : 0 ≤ 1 - q2 := by linarith
+  have hprod : q1 * q2 ≤ (1 - q1) * (1 - q2) := by
+    nlinarith only [hq1, hq2, hsum]
+  have hdecomp1 : B1 + C1 * q1 = B1 * (1 - q1) + (B1 + C1) * q1 := by ring
+  have hdecomp2 : B2 + C2 * q2 = B2 * (1 - q2) + (B2 + C2) * q2 := by ring
+  have hlow : B1 * B2 * ((1 - q1) * (1 - q2)) ≤ (B1 + C1 * q1) * (B2 + C2 * q2) := by
+    rw [hdecomp1, hdecomp2]
+    have t1 : 0 ≤ (B1 + C1) * q1 * (B2 * (1 - q2)) := by positivity
+    have t2 : 0 ≤ B1 * (1 - q1) * ((B2 + C2) * q2) := by positivity
+    have t3 : 0 ≤ (B1 + C1) * q1 * ((B2 + C2) * q2) := by positivity
+    nlinarith only [t1, t2, t3]
+  have hstep1 : B1 * B2 * (q1 * q2) ≤ B1 * B2 * ((1 - q1) * (1 - q2)) :=
+    mul_le_mul_of_nonneg_left hprod (by positivity)
+  have hstep2 : c ^ 2 * (q1 * q2) ≤ 4 * B1 * B2 * (q1 * q2) :=
+    mul_le_mul_of_nonneg_right hP (by positivity)
+  linarith
+
+/-- Helper: `0 ≤ B(x, y) + C(x, y) * r^2` for `r^2 ≤ 1`. -/
+lemma Bcoeff_add_Ccoeff_sq_pos {x y r : ℝ}
+    (hx0 : 0 < x) (hx1 : x < 1 / 2)
+    (hy0 : 0 < y) (hy1 : y < 1 / 2) (hxy : x ≠ y) (hr : r ^ 2 ≤ 1) :
+    0 < Bcoeff x y + Ccoeff x y * r ^ 2 := by
+  have hB := Bcoeff_pos hx0 hy0 hxy
+  have hBC := Bcoeff_add_Ccoeff_pos hx0 hx1 hy0 hy1 hxy
+  have hsplit : Bcoeff x y + Ccoeff x y * r ^ 2 =
+      (Bcoeff x y + Ccoeff x y) * r ^ 2 + Bcoeff x y * (1 - r ^ 2) := by ring
+  rw [hsplit]
+  by_cases hr0 : r = 0
+  · subst hr0; norm_num; exact hB
+  · have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr0
+    have h1 : 0 < (Bcoeff x y + Ccoeff x y) * r ^ 2 := mul_pos hBC hr2
+    have h2 : 0 ≤ Bcoeff x y * (1 - r ^ 2) := mul_nonneg hB.le (by linarith)
+    linarith
+
+/-- Helper: binary quadratic nonnegativity for `v1, v2 ≥ 0`. -/
+private lemma bin_quad_nonneg {a b c u v : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hdisc : c ^ 2 ≤ 4 * a * b) :
+    0 ≤ a * u ^ 2 + b * v ^ 2 + c * u * v := by
+  by_cases hc : 0 ≤ c
+  · positivity
+  · push Not at hc
+    by_cases ha0 : a = 0
+    · subst ha0
+      have hc0 : c = 0 := by nlinarith only [hdisc]
+      linarith
+    · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+      have hsq : 0 ≤ (2 * a * u + c * v) ^ 2 + (4 * a * b - c ^ 2) * v ^ 2 := by
+        nlinarith only [sq_nonneg (2 * a * u + c * v), sq_nonneg v, hdisc]
+      have hid : 4 * a * (a * u ^ 2 + b * v ^ 2 + c * u * v) =
+          (2 * a * u + c * v) ^ 2 + (4 * a * b - c ^ 2) * v ^ 2 := by ring
+      nlinarith only [ha_pos, hsq, hid]
+
+/-- **Master Theorem — Complete Unconditional Closure of `τ = 0` (`M = 3`, rank-2 & rank-3)**:
+    For every `0 < λ₃ < λ₂ < λ₁ < 1/2`, every correlation triple `(r₁₂, r₁₃, r₂₃) ∈ [-1, 1]³`
+    with `r₁₂ * r₁₃ * r₂₃ = 0` and `detCorr r₁₂ r₁₃ r₂₃ ≥ 0`, and every `(v₁, v₂, v₃) ≥ 0`,
+    `0 ≤ symQuad3 m₁₁ m₂₂ m₃₃ d₁ d₂ d₃ v₁ v₂ v₃` holds unconditionally. -/
+theorem tau_zero_copositive {l1 l2 l3 r12 r13 r23 v1 v2 v3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hr12_le : r12 ^ 2 ≤ 1) (hr13_le : r13 ^ 2 ≤ 1) (hr23_le : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (htau : r12 * r13 * r23 = 0)
+    (hv1 : 0 ≤ v1) (hv2 : 0 ≤ v2) (hv3 : 0 ≤ v3) :
+    0 ≤ symQuad3
+      (2 * r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+      (2 * r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2))
+      (2 * r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2))
+      (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+      (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+      (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+      v1 v2 v3 := by
+  have hl1 : 0 < l1 := by linarith
+  have hl2 : 0 < l2 := by linarith
+  have hl2_lt : l2 < 1 / 2 := by linarith
+  have hl3_lt : l3 < 1 / 2 := by linarith
+  have hB12 := Bcoeff_pos hl1 hl2 (by linarith)
+  have hB13 := Bcoeff_pos hl1 h3 (by linarith)
+  have hB23 := Bcoeff_pos hl2 h3 (by linarith)
+  have hBC12 := Bcoeff_add_Ccoeff_pos hl1 h1 hl2 hl2_lt (by linarith)
+  have hBC13 := Bcoeff_add_Ccoeff_pos hl1 h1 h3 hl3_lt (by linarith)
+  have hBC23 := Bcoeff_add_Ccoeff_pos hl2 hl2_lt h3 hl3_lt (by linarith)
+  have hQ12 := Bcoeff_add_Ccoeff_sq_pos hl1 h1 hl2 hl2_lt (by linarith) hr12_le
+  have hQ13 := Bcoeff_add_Ccoeff_sq_pos hl1 h1 h3 hl3_lt (by linarith) hr13_le
+  have hQ23 := Bcoeff_add_Ccoeff_sq_pos hl2 hl2_lt h3 hl3_lt (by linarith) hr23_le
+  have hcases : r12 = 0 ∨ r13 = 0 ∨ r23 = 0 := by
+    rcases mul_eq_zero.mp htau with h123 | h23z
+    · rcases mul_eq_zero.mp h123 with h12z | h13z
+      · exact Or.inl h12z
+      · exact Or.inr (Or.inl h13z)
+    · exact Or.inr (Or.inr h23z)
+  rcases hcases with hr12 | hr13 | hr23
+  · -- Case `r12 = 0`: reduces to pair `(v1, v2)` with coefficient `c3`
+    subst hr12
+    have hsum : r13 ^ 2 + r23 ^ 2 ≤ 1 := by
+      unfold detCorr at hdet; linarith
+    have hred : symQuad3
+        (2 * r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+        (2 * r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2))
+        (2 * (0 : ℝ) ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * (0 : ℝ) ^ 2))
+        (cCoeff l1 l2 l3 * (0 : ℝ) ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (0 * r13 * r23))
+        (cCoeff l2 l1 l3 * (0 : ℝ) ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (0 * r13 * r23))
+        (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (0 * r13 * r23))
+        v1 v2 v3 =
+      2 * ((r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2)) * v1 ^ 2 +
+           (r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2)) * v2 ^ 2 +
+           (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2) * v1 * v2) := by
+      unfold symQuad3; ring
+    rw [hred]
+    by_cases hc3 : 0 ≤ cCoeff l3 l1 l2
+    · positivity
+    · push Not at hc3
+      have hP3 := (P3_of_c3_neg h3 h23 h12 h1 hc3).le
+      have hpair := tau_zero_pair_disc hB13 hB23 hBC13 hBC23
+        (sq_nonneg r13) (sq_nonneg r23) hsum hP3
+      have hdisc : (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2) ^ 2 ≤
+          4 * (r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2)) *
+              (r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2)) := by
+        have hmul := mul_le_mul_of_nonneg_right hpair (by positivity : 0 ≤ r13 ^ 2 * r23 ^ 2)
+        linarith
+      have hq := bin_quad_nonneg (by positivity) (by positivity) hv1 hv2 hdisc
+      linarith
+  · -- Case `r13 = 0`: reduces to pair `(v1, v3)` with coefficient `c2 > 0`
+    subst hr13
+    have hc2 := c2_pos h3 h23 h12 h1
+    have hred : symQuad3
+        (2 * r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+        (2 * (0 : ℝ) ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * (0 : ℝ) ^ 2))
+        (2 * r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2))
+        (cCoeff l1 l2 l3 * r12 ^ 2 * (0 : ℝ) ^ 2 + tCoeff l1 l2 l3 * (r12 * 0 * r23))
+        (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * 0 * r23))
+        (cCoeff l3 l1 l2 * (0 : ℝ) ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * 0 * r23))
+        v1 v2 v3 =
+      2 * ((r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2)) * v1 ^ 2 +
+           (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) * v3 ^ 2 +
+           (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2) * v1 * v3) := by
+      unfold symQuad3; ring
+    rw [hred]
+    positivity
+  · -- Case `r23 = 0`: reduces to pair `(v2, v3)` with coefficient `c1`
+    subst hr23
+    have hsum : r12 ^ 2 + r13 ^ 2 ≤ 1 := by
+      unfold detCorr at hdet; linarith
+    have hred : symQuad3
+        (2 * (0 : ℝ) ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * (0 : ℝ) ^ 2))
+        (2 * r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2))
+        (2 * r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2))
+        (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * 0))
+        (cCoeff l2 l1 l3 * r12 ^ 2 * (0 : ℝ) ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * 0))
+        (cCoeff l3 l1 l2 * r13 ^ 2 * (0 : ℝ) ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * 0))
+        v1 v2 v3 =
+      2 * ((r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2)) * v2 ^ 2 +
+           (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) * v3 ^ 2 +
+           (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2) * v2 * v3) := by
+      unfold symQuad3; ring
+    rw [hred]
+    by_cases hc1 : 0 ≤ cCoeff l1 l2 l3
+    · positivity
+    · push Not at hc1
+      have hP1 := (P1_of_c1_neg h3 h23 h12 h1 hc1).le
+      have hpair := tau_zero_pair_disc hB12 hB13 hBC12 hBC13
+        (sq_nonneg r12) (sq_nonneg r13) hsum hP1
+      have hdisc : (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2) ^ 2 ≤
+          4 * (r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2)) *
+              (r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2)) := by
+        have hmul := mul_le_mul_of_nonneg_right hpair (by positivity : 0 ≤ r12 ^ 2 * r13 ^ 2)
+        linarith
+      have hq := bin_quad_nonneg (by positivity) (by positivity) hv2 hv3 hdisc
+      linarith
+
+end OP25.P6M3
+
+/-!
+# OP-2.5 (P6, M = 3, τ < 0): Exact 5-Square AM-GM Proof of `Π_Λ ≥ 0` & No-Go Theorems
+
+Self-contained, sorry-free Lean 4.36.0 + Mathlib formalization establishing:
+1. **Elementary square-free quadratic helper** `quad_nonneg_of_disc`:
+   `a > 0 → b^2 ≤ 4 * a * c → 0 ≤ a * u^2 + b * u * v + c * v^2`.
+2. **Exact simplex certificates `I₁`, `I₂`, `D`, `I₃`** in `(x, y, z) = (λ₁-λ₂, λ₂-λ₃, λ₃) > 0`
+   (5, 4, 3, and 17 positive monomials respectively, 0 negative monomials).
+3. **Master Theorem `piLambda_nonneg`**:
+   For ALL `0 < λ₃ < λ₂ < λ₁`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `ρ₁₂, ρ₁₃, ρ₂₃ ∈ ℝ`
+   (covering ALL `τ = ρ₁₂ * ρ₁₃ * ρ₂₃`, with NO `det(ρ) ≥ 0` and NO `λ₁ < 1/2` needed),
+   `Π_Λ(λ, ρ, x) ≥ 0` via the exact 5-square / AM-GM decomposition.
+4. **Target positivity `target_w_pos`, `target_Q_pos`**:
+   For `w(λ) = p(λ) - (1/4)*(1/2 - λ₁)` with `p(λ) = (1/2 + λ)^2 * (1/2 - λ)`:
+   `w(λ) > 0` on `[0, λ₁]` (so all 6 `A_ij > 0`) and `B_ij > 0`, `B_ij + C_ij > 0`
+   (so all 3 `Q_ij > 0` for `r_ij ∈ (0, 1]`).
+5. **Exact No-Go Theorems `nogo_lambda_9term` & `nogo_target_9term`**:
+   For both `W = Λ` and `W = p(Λ) - (1/4)*(1/2 - λ₁) * I`, explicit PSD witnesses
+   with `det(ρ) > 0` and `τ < 0` satisfy `pos9 + ∑_{d_k < 0} d_k * x^{d_k} < 0` while `Π_W > 0`.
+-/
+
+namespace OP25_TN_AMGM
+
+/-- Square-root-free binary quadratic nonnegativity. -/
+lemma quad_nonneg_of_disc {a b c u v : ℝ} (ha : 0 < a) (hd : b ^ 2 ≤ 4 * a * c) :
+    0 ≤ a * u ^ 2 + b * u * v + c * v ^ 2 := by
+  have h1 : 0 ≤ (2 * a * u + b * v) ^ 2 + (4 * a * c - b ^ 2) * v ^ 2 := by
+    nlinarith [sq_nonneg (2 * a * u + b * v), sq_nonneg v]
+  have h2 : 4 * a * (a * u ^ 2 + b * u * v + c * v ^ 2) =
+      (2 * a * u + b * v) ^ 2 + (4 * a * c - b ^ 2) * v ^ 2 := by ring
+  nlinarith
+
+/-- Exact 18-term expansion of `Π_W(a, Λ)` in terms of `x_i = a_ii`, `ρ_ij`. -/
+noncomputable def piW (l1 l2 l3 w1 w2 w3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  let s12 := l1 + l2; let s13 := l1 + l3; let s23 := l2 + l3
+  let A12 := w1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * s12 ^ 2)
+  let A21 := w2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * s12 ^ 2)
+  let A13 := w1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * s13 ^ 2)
+  let A31 := w3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * s13 ^ 2)
+  let A23 := w2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * s23 ^ 2)
+  let A32 := w3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * s23 ^ 2)
+  let B12 := (l2 - l1) * (w1 * l2 - w2 * l1) / (l1 * l2 * s12 ^ 2)
+  let B13 := (l3 - l1) * (w1 * l3 - w3 * l1) / (l1 * l3 * s13 ^ 2)
+  let B23 := (l3 - l2) * (w2 * l3 - w3 * l2) / (l2 * l3 * s23 ^ 2)
+  let C12 := 2 * (l1 - l2) * (w1 - w2) / s12 ^ 3
+  let C13 := 2 * (l1 - l3) * (w1 - w3) / s13 ^ 3
+  let C23 := 2 * (l2 - l3) * (w2 - w3) / s23 ^ 3
+  let c1 := 2 * (2 * (l1 ^ 2 - l2 * l3) * w1 + (l3 ^ 2 - l1 ^ 2) * w2 + (l2 ^ 2 - l1 ^ 2) * w3) / (s12 ^ 2 * s13 ^ 2)
+  let c2 := 2 * (2 * (l2 ^ 2 - l1 * l3) * w2 + (l3 ^ 2 - l2 ^ 2) * w1 + (l1 ^ 2 - l2 ^ 2) * w3) / (s12 ^ 2 * s23 ^ 2)
+  let c3 := 2 * (2 * (l3 ^ 2 - l1 * l2) * w3 + (l2 ^ 2 - l3 ^ 2) * w1 + (l1 ^ 2 - l3 ^ 2) * w2) / (s13 ^ 2 * s23 ^ 2)
+  let den := s12 * s13 * s23
+  let t1 := 2 * ((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * w1 + l1 * (l1 - l3) * w2 + l1 * (l1 - l2) * w3) / (l1 * den)
+  let t2 := 2 * ((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * w2 + l2 * (l2 - l3) * w1 + l2 * (l2 - l1) * w3) / (l2 * den)
+  let t3 := 2 * ((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * w3 + l3 * (l3 - l2) * w1 + l3 * (l3 - l1) * w2) / (l3 * den)
+  let q12 := r12 ^ 2; let q13 := r13 ^ 2; let q23 := r23 ^ 2
+  let tau := r12 * r13 * r23
+  (A12 * x1 ^ 3 * x2 + A21 * x2 ^ 3 * x1) * q12 +
+  (A13 * x1 ^ 3 * x3 + A31 * x3 ^ 3 * x1) * q13 +
+  (A23 * x2 ^ 3 * x3 + A32 * x3 ^ 3 * x2) * q23 +
+  q12 * (B12 + C12 * q12) * x1 ^ 2 * x2 ^ 2 +
+  q13 * (B13 + C13 * q13) * x1 ^ 2 * x3 ^ 2 +
+  q23 * (B23 + C23 * q23) * x2 ^ 2 * x3 ^ 2 +
+  (c1 * q12 * q13 + t1 * tau) * x1 ^ 2 * x2 * x3 +
+  (c2 * q12 * q23 + t2 * tau) * x1 * x2 ^ 2 * x3 +
+  (c3 * q13 * q23 + t3 * tau) * x1 * x2 * x3 ^ 2
+
+/-- Specialization `Π_Λ(λ, ρ, x)`. -/
+noncomputable def piLambda (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW l1 l2 l3 l1 l2 l3 x1 x2 x3 r12 r13 r23
+
+/-! ## Section 1: Exact Zero-Negative-Monomial Simplex Certificates for `W = Λ` -/
+
+/-- Certificate `I₁`: `Nc1 - l2*(l1-l3)^2 = 2x^3 + 4x^2y + 3x^2z + 2xy^2 + 2xyz > 0`. -/
+lemma cert_I1_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let l3 := z; let l2 := y + z; let l1 := x + y + z
+    let Nc1 := 2 * (l1 ^ 2 - l2 * l3) * l1 + (l3 ^ 2 - l1 ^ 2) * l2 + (l2 ^ 2 - l1 ^ 2) * l3
+    0 < Nc1 - l2 * (x + y) ^ 2 := by
+  dsimp only
+  have h : 2 * ((x + y + z) ^ 2 - (y + z) * z) * (x + y + z) +
+      (z ^ 2 - (x + y + z) ^ 2) * (y + z) +
+      ((y + z) ^ 2 - (x + y + z) ^ 2) * z - (y + z) * (x + y) ^ 2 =
+      2 * x ^ 3 + 4 * x ^ 2 * y + 3 * x ^ 2 * z + 2 * x * y ^ 2 + 2 * x * y * z := by ring
+  rw [h]; positivity
+
+/-- Certificate `I₂`: `Nc3 - l2*(l1-l3)^2 = xy^2 + 2xyz + y^3 + 3y^2z > 0`. -/
+lemma cert_I2_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let l3 := z; let l2 := y + z; let l1 := x + y + z
+    let Nc3 := 2 * (l3 ^ 2 - l1 * l2) * l3 + (l2 ^ 2 - l3 ^ 2) * l1 + (l1 ^ 2 - l3 ^ 2) * l2
+    0 < Nc3 - l2 * (x + y) ^ 2 := by
+  dsimp only
+  have h : 2 * (z ^ 2 - (x + y + z) * (y + z)) * z +
+      ((y + z) ^ 2 - z ^ 2) * (x + y + z) +
+      ((x + y + z) ^ 2 - z ^ 2) * (y + z) - (y + z) * (x + y) ^ 2 =
+      x * y ^ 2 + 2 * x * y * z + y ^ 3 + 3 * y ^ 2 * z := by ring
+  rw [h]; positivity
+
+/-- Exact factorization `D = l1*y^4 + l3*x^4 - (x+y)^2 * Nc2 = x^2 * y^2 * (x + y + 2z)`. -/
+lemma cert_D_eq (x y z : ℝ) :
+    let l3 := z; let l2 := y + z; let l1 := x + y + z
+    let Nc2 := 2 * (l2 ^ 2 - l1 * l3) * l2 + (l3 ^ 2 - l2 ^ 2) * l1 + (l1 ^ 2 - l2 ^ 2) * l3
+    l1 * y ^ 4 + l3 * x ^ 4 - (x + y) ^ 2 * Nc2 = x ^ 2 * y ^ 2 * (x + y + 2 * z) := by
+  dsimp only; ring
+
+/-- Certificate `I₃`: `4 * x^2*y^2*(x+y)^4*(l1+l2)*(l2+l3) - (x^2*y^2*(l1+l3))^2 > 0`. -/
+lemma cert_I3_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let l3 := z; let l2 := y + z; let l1 := x + y + z
+    (x ^ 2 * y ^ 2 * (l1 + l3)) ^ 2 <
+      4 * x ^ 2 * y ^ 2 * (x + y) ^ 4 * (l1 + l2) * (l2 + l3) := by
+  dsimp only
+  have h : 4 * x ^ 2 * y ^ 2 * (x + y) ^ 4 * (x + y + z + (y + z)) * (y + z + z) -
+      (x ^ 2 * y ^ 2 * (x + y + z + z)) ^ 2 =
+      4 * x ^ 7 * y ^ 3 + 8 * x ^ 7 * y ^ 2 * z + 23 * x ^ 6 * y ^ 4 + 56 * x ^ 6 * y ^ 3 * z +
+      16 * x ^ 6 * y ^ 2 * z ^ 2 + 54 * x ^ 5 * y ^ 5 + 140 * x ^ 5 * y ^ 4 * z +
+      64 * x ^ 5 * y ^ 3 * z ^ 2 + 63 * x ^ 4 * y ^ 6 + 172 * x ^ 4 * y ^ 5 * z +
+      92 * x ^ 4 * y ^ 4 * z ^ 2 + 36 * x ^ 3 * y ^ 7 + 104 * x ^ 3 * y ^ 6 * z +
+      64 * x ^ 3 * y ^ 5 * z ^ 2 + 8 * x ^ 2 * y ^ 8 + 24 * x ^ 2 * y ^ 7 * z +
+      16 * x ^ 2 * y ^ 6 * z ^ 2 := by ring
+  linarith [show (0 : ℝ) <
+      4 * x ^ 7 * y ^ 3 + 8 * x ^ 7 * y ^ 2 * z + 23 * x ^ 6 * y ^ 4 + 56 * x ^ 6 * y ^ 3 * z +
+      16 * x ^ 6 * y ^ 2 * z ^ 2 + 54 * x ^ 5 * y ^ 5 + 140 * x ^ 5 * y ^ 4 * z +
+      64 * x ^ 5 * y ^ 3 * z ^ 2 + 63 * x ^ 4 * y ^ 6 + 172 * x ^ 4 * y ^ 5 * z +
+      92 * x ^ 4 * y ^ 4 * z ^ 2 + 36 * x ^ 3 * y ^ 7 + 104 * x ^ 3 * y ^ 6 * z +
+      64 * x ^ 3 * y ^ 5 * z ^ 2 + 8 * x ^ 2 * y ^ 8 + 24 * x ^ 2 * y ^ 7 * z +
+      16 * x ^ 2 * y ^ 6 * z ^ 2 by positivity]
+
+/-! ## Section 2: Master Theorem — Unconditional `Π_Λ ≥ 0` for ALL `τ ∈ ℝ` -/
+
+/--
+**Master Theorem (`piLambda_nonneg`):**
+For ALL `0 < λ₃ < λ₂ < λ₁`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `ρ₁₂, ρ₁₃, ρ₂₃ ∈ ℝ`
+(arbitrary `τ = ρ₁₂ ρ₁₃ ρ₂₃`, no `det(ρ) ≥ 0` and no `λ₁ < 1/2` required),
+`Π_Λ(λ, ρ, x) ≥ 0`.
+-/
+theorem piLambda_nonneg {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3) :
+    0 ≤ piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hx : 0 < l1 - l2 := by linarith
+  have hy : 0 < l2 - l3 := by linarith
+  have h13 : 0 < l1 - l3 := by linarith
+  have hl2 : 0 < l2 := by linarith
+  have hl1 : 0 < l1 := by linarith
+  have hs12 : 0 < l1 + l2 := by linarith
+  have hs13 : 0 < l1 + l3 := by linarith
+  have hs23 : 0 < l2 + l3 := by linarith
+  -- Define exact coefficient abbreviations matching `piW` for `w = l`
+  set s12 := l1 + l2
+  set s13 := l1 + l3
+  set s23 := l2 + l3
+  set A12 := (l1 - l2) ^ 2 / (2 * l1 * s12 ^ 2)
+  set A21 := (l1 - l2) ^ 2 / (2 * l2 * s12 ^ 2)
+  set A13 := (l1 - l3) ^ 2 / (2 * l1 * s13 ^ 2)
+  set A31 := (l1 - l3) ^ 2 / (2 * l3 * s13 ^ 2)
+  set A23 := (l2 - l3) ^ 2 / (2 * l2 * s23 ^ 2)
+  set A32 := (l2 - l3) ^ 2 / (2 * l3 * s23 ^ 2)
+  set C12 := 2 * (l1 - l2) ^ 2 / s12 ^ 3
+  set C13 := 2 * (l1 - l3) ^ 2 / s13 ^ 3
+  set C23 := 2 * (l2 - l3) ^ 2 / s23 ^ 3
+  set Nc1 := 2 * (l1 ^ 2 - l2 * l3) * l1 + (l3 ^ 2 - l1 ^ 2) * l2 + (l2 ^ 2 - l1 ^ 2) * l3
+  set Nc2 := 2 * (l2 ^ 2 - l1 * l3) * l2 + (l3 ^ 2 - l2 ^ 2) * l1 + (l1 ^ 2 - l2 ^ 2) * l3
+  set Nc3 := 2 * (l3 ^ 2 - l1 * l2) * l3 + (l2 ^ 2 - l3 ^ 2) * l1 + (l1 ^ 2 - l3 ^ 2) * l2
+  set c1 := 2 * Nc1 / (s12 ^ 2 * s13 ^ 2)
+  set c2 := 2 * Nc2 / (s12 ^ 2 * s23 ^ 2)
+  set c3 := 2 * Nc3 / (s13 ^ 2 * s23 ^ 2)
+  set t1 := 2 * (l2 - l3) ^ 2 / (s12 * s13 * s23)
+  set t2 := 2 * (l1 - l3) ^ 2 / (s12 * s13 * s23)
+  set t3 := 2 * (l1 - l2) ^ 2 / (s12 * s13 * s23)
+  set u2 := 2 * (l1 - l2) * (l1 - l3) / (s12 * s13 * s23)
+  set v2 := 2 * (l2 - l3) * (l1 - l3) / (s12 * s13 * s23)
+  set p1 := t1 ^ 2 / (4 * A13)
+  set p3 := t3 ^ 2 / (4 * A31)
+  set D := p1 + p3 - c2
+  -- Positivity of the leading coefficients
+  have hA12 : 0 < A12 := by positivity
+  have hA21 : 0 < A21 := by positivity
+  have hA13 : 0 < A13 := by positivity
+  have hA31 : 0 < A31 := by positivity
+  have hA23 : 0 < A23 := by positivity
+  have hA32 : 0 < A32 := by positivity
+  have hC12 : 0 < C12 := by positivity
+  have hC13 : 0 < C13 := by positivity
+  have hC23 : 0 < C23 := by positivity
+  -- The 3 coefficient discriminant inequalities from `cert_I1`, `cert_I2`, `cert_I3`
+  have hd1 : v2 ^ 2 ≤ 4 * A23 * c1 := by
+    have hI1 := cert_I1_pos hx hy h3
+    dsimp only at hI1
+    have hNc : 0 < Nc1 - l2 * (l1 - l3) ^ 2 := by
+      have heq : (l1 - l2) + (l2 - l3) + l3 = l1 := by ring
+      have heq2 : (l2 - l3) + l3 = l2 := by ring
+      have heq3 : (l1 - l2) + (l2 - l3) = l1 - l3 := by ring
+      rw [heq, heq2, heq3] at hI1
+      exact hI1
+    have hscale : 0 < 4 * (l2 - l3) ^ 2 / (l2 * s12 ^ 2 * s13 ^ 2 * s23 ^ 2) := by positivity
+    have hiff : 4 * A23 * c1 - v2 ^ 2 =
+        (4 * (l2 - l3) ^ 2 / (l2 * s12 ^ 2 * s13 ^ 2 * s23 ^ 2)) * (Nc1 - l2 * (l1 - l3) ^ 2) := by
+      simp only [A23, c1, v2]; field_simp; ring
+    linarith [mul_pos hscale hNc]
+  have hd2 : u2 ^ 2 ≤ 4 * A21 * c3 := by
+    have hI2 := cert_I2_pos hx hy h3
+    dsimp only at hI2
+    have hNc : 0 < Nc3 - l2 * (l1 - l3) ^ 2 := by
+      have heq : (l1 - l2) + (l2 - l3) + l3 = l1 := by ring
+      have heq2 : (l2 - l3) + l3 = l2 := by ring
+      have heq3 : (l1 - l2) + (l2 - l3) = l1 - l3 := by ring
+      rw [heq, heq2, heq3] at hI2
+      exact hI2
+    have hscale : 0 < 4 * (l1 - l2) ^ 2 / (l2 * s12 ^ 2 * s13 ^ 2 * s23 ^ 2) := by positivity
+    have hiff : 4 * A21 * c3 - u2 ^ 2 =
+        (4 * (l1 - l2) ^ 2 / (l2 * s12 ^ 2 * s13 ^ 2 * s23 ^ 2)) * (Nc3 - l2 * (l1 - l3) ^ 2) := by
+      simp only [A21, c3, u2]; field_simp; ring
+    linarith [mul_pos hscale hNc]
+  have hd3 : D ^ 2 ≤ 4 * C12 * C23 := by
+    have hI3 := cert_I3_pos hx hy h3
+    dsimp only at hI3
+    have heq : (l1 - l2) + (l2 - l3) + l3 = l1 := by ring
+    have heq2 : (l2 - l3) + l3 = l2 := by ring
+    have heq3 : (l1 - l2) + (l2 - l3) = l1 - l3 := by ring
+    rw [heq, heq2, heq3] at hI3
+    have hD : D = 2 * (l1 - l2) ^ 2 * (l2 - l3) ^ 2 * s13 / ((l1 - l3) ^ 2 * s12 ^ 2 * s23 ^ 2) := by
+      have hDf := cert_D_eq (l1 - l2) (l2 - l3) l3
+      dsimp only at hDf
+      rw [heq, heq2, heq3] at hDf
+      simp only [D, p1, p3, t1, t3, A13, A31, c2]
+      field_simp
+      linear_combination 2 * hDf
+    have hiff : 4 * C12 * C23 - D ^ 2 =
+        (4 / ((l1 - l3) ^ 4 * s12 ^ 4 * s23 ^ 4)) *
+          (4 * (l1 - l2) ^ 2 * (l2 - l3) ^ 2 * (l1 - l3) ^ 4 * s12 * s23 -
+            ((l1 - l2) ^ 2 * (l2 - l3) ^ 2 * s13) ^ 2) := by
+      rw [hD]; simp only [C12, C23]; field_simp; ring
+    have hscale : 0 < 4 / ((l1 - l3) ^ 4 * s12 ^ 4 * s23 ^ 4) := by positivity
+    linarith [mul_pos hscale (sub_pos.mpr hI3)]
+  -- Apply the 5 binary quadratic inequalities (all zero square roots!)
+  have hq1 : 0 ≤ A13 * (r13 * x1) ^ 2 + t1 * (r13 * x1) * (r12 * r23 * x2) + p1 * (r12 * r23 * x2) ^ 2 :=
+    quad_nonneg_of_disc hA13 (by
+      have hp1 : 4 * A13 * p1 = t1 ^ 2 := by simp only [p1]; field_simp
+      linarith)
+  have hq2 : 0 ≤ A31 * (r13 * x3) ^ 2 + t3 * (r13 * x3) * (r12 * r23 * x2) + p3 * (r12 * r23 * x2) ^ 2 :=
+    quad_nonneg_of_disc hA31 (by
+      have hp3 : 4 * A31 * p3 = t3 ^ 2 := by simp only [p3]; field_simp
+      linarith)
+  have hq3 : 0 ≤ A23 * (r23 * x2) ^ 2 + v2 * (r23 * x2) * (r12 * r13 * x1) + c1 * (r12 * r13 * x1) ^ 2 :=
+    quad_nonneg_of_disc hA23 hd1
+  have hq4 : 0 ≤ A21 * (r12 * x2) ^ 2 + u2 * (r12 * x2) * (r13 * r23 * x3) + c3 * (r13 * r23 * x3) ^ 2 :=
+    quad_nonneg_of_disc hA21 hd2
+  have hq5 : 0 ≤ C12 * (r12 ^ 2 * x1) ^ 2 + (-D) * (r12 ^ 2 * x1) * (r23 ^ 2 * x3) + C23 * (r23 ^ 2 * x3) ^ 2 :=
+    quad_nonneg_of_disc hC12 (by simpa [neg_sq] using hd3)
+  -- Exact decomposition of `piLambda` into the 5 quadratics + 3 positive dropped terms
+  have hdecomp : piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      A12 * r12 ^ 2 * x1 ^ 3 * x2 +
+      A32 * r23 ^ 2 * x2 * x3 ^ 3 +
+      C13 * r13 ^ 4 * x1 ^ 2 * x3 ^ 2 +
+      x1 * x3 * (A13 * (r13 * x1) ^ 2 + t1 * (r13 * x1) * (r12 * r23 * x2) + p1 * (r12 * r23 * x2) ^ 2) +
+      x1 * x3 * (A31 * (r13 * x3) ^ 2 + t3 * (r13 * x3) * (r12 * r23 * x2) + p3 * (r12 * r23 * x2) ^ 2) +
+      x2 * x3 * (A23 * (r23 * x2) ^ 2 + v2 * (r23 * x2) * (r12 * r13 * x1) + c1 * (r12 * r13 * x1) ^ 2) +
+      x1 * x2 * (A21 * (r12 * x2) ^ 2 + u2 * (r12 * x2) * (r13 * r23 * x3) + c3 * (r13 * r23 * x3) ^ 2) +
+      x2 ^ 2 * (C12 * (r12 ^ 2 * x1) ^ 2 + (-D) * (r12 ^ 2 * x1) * (r23 ^ 2 * x3) + C23 * (r23 ^ 2 * x3) ^ 2) := by
+    simp only [piLambda, piW, A12, A21, A13, A31, A23, A32, C12, C13, C23,
+      c1, c2, c3, Nc1, Nc2, Nc3, t1, t3, u2, v2, D, s12, s13, s23]
+    field_simp
+    ring
+  rw [hdecomp]
+  have ht0 : 0 ≤ A12 * r12 ^ 2 * x1 ^ 3 * x2 := by positivity
+  have ht1 : 0 ≤ A32 * r23 ^ 2 * x2 * x3 ^ 3 := by positivity
+  have ht2 : 0 ≤ C13 * r13 ^ 4 * x1 ^ 2 * x3 ^ 2 := by positivity
+  have ht3 : 0 ≤ x1 * x3 * (A13 * (r13 * x1) ^ 2 + t1 * (r13 * x1) * (r12 * r23 * x2) + p1 * (r12 * r23 * x2) ^ 2) :=
+    mul_nonneg (mul_nonneg hx1 hx3) hq1
+  have ht4 : 0 ≤ x1 * x3 * (A31 * (r13 * x3) ^ 2 + t3 * (r13 * x3) * (r12 * r23 * x2) + p3 * (r12 * r23 * x2) ^ 2) :=
+    mul_nonneg (mul_nonneg hx1 hx3) hq2
+  have ht5 : 0 ≤ x2 * x3 * (A23 * (r23 * x2) ^ 2 + v2 * (r23 * x2) * (r12 * r13 * x1) + c1 * (r12 * r13 * x1) ^ 2) :=
+    mul_nonneg (mul_nonneg hx2 hx3) hq3
+  have ht6 : 0 ≤ x1 * x2 * (A21 * (r12 * x2) ^ 2 + u2 * (r12 * x2) * (r13 * r23 * x3) + c3 * (r13 * r23 * x3) ^ 2) :=
+    mul_nonneg (mul_nonneg hx1 hx2) hq4
+  have ht7 : 0 ≤ x2 ^ 2 * (C12 * (r12 ^ 2 * x1) ^ 2 + (-D) * (r12 ^ 2 * x1) * (r23 ^ 2 * x3) + C23 * (r23 ^ 2 * x3) ^ 2) :=
+    mul_nonneg (sq_nonneg x2) hq5
+  linarith
+
+/-! ## Section 3: Positivity of Target Weight `w(λ) = p(λ) - (1/4)*(1/2 - λ₁)` -/
+
+/-- `p(λ) = (1/2 + λ)^2 * (1/2 - λ)`. -/
+noncomputable def pWt (l : ℝ) : ℝ := (1 / 2 + l) ^ 2 * (1 / 2 - l)
+
+/-- For `0 < λ ≤ λ₁ < 1/2`, `p(λ) - (1/4)*(1/2 - λ₁) > 0`, hence all 6 `A_ij > 0`. -/
+lemma target_w_pos {l l1 : ℝ} (hl : 0 < l) (hle : l ≤ l1) (h1 : l1 < 1 / 2) :
+    0 < pWt l - (1 / 4) * (1 / 2 - l1) := by
+  unfold pWt
+  have hdiff : (1 / 2 + l) ^ 2 * (1 / 2 - l) - (1 / 4) * (1 / 2 - l1) =
+      (1 / 4) * (l1 - l) + l * (1 / 2 - l) * (1 + l) := by ring
+  rw [hdiff]
+  have ha : 0 ≤ (1 / 4 : ℝ) * (l1 - l) := by linarith
+  have hb : 0 < l * (1 / 2 - l) * (1 + l) := mul_pos (mul_pos hl (by linarith)) (by linarith)
+  linarith
+
+/-- Note shifting `w` by a constant preserves `B_ij + C_ij*r`? Actually `B_ij` changes,
+    and for `p(λ)` directly, `B(x,y) > 0` and `B(x,y) + C(x,y) > 0`. -/
+lemma pWt_B_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) :
+    0 < (y - x) * (pWt x * y - pWt y * x) / (x * y * (x + y) ^ 2) := by
+  have hfac : (y - x) * (pWt x * y - pWt y * x) =
+      (x - y) ^ 2 * (1 / 8 + x * y * (1 / 2 + x + y)) := by
+    unfold pWt; ring
+  rw [hfac]
+  have hsq : 0 < (x - y) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hxy)
+  positivity
+
+/-- For `0 < x, y` with `x + y < 1`, `B(x,y) + C(x,y) > 0` for `pWt`. -/
+lemma pWt_BC_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) (hs1 : x + y < 1) :
+    0 < (y - x) * (pWt x * y - pWt y * x) / (x * y * (x + y) ^ 2) +
+        2 * (x - y) * (pWt x - pWt y) / (x + y) ^ 3 := by
+  have hfac : (y - x) * (pWt x * y - pWt y * x) / (x * y * (x + y) ^ 2) +
+      2 * (x - y) * (pWt x - pWt y) / (x + y) ^ 3 =
+      ((x - y) ^ 2 / (8 * x * y * (x + y) ^ 3)) *
+        ((1 - (x + y)) * ((x + y) * (1 + (x + y)) ^ 2 - (x - y) ^ 2) + (x - y) ^ 4) := by
+    unfold pWt; field_simp; ring
+  rw [hfac]
+  have hsq : 0 < (x - y) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hxy)
+  have hs : 0 < x + y := by linarith
+  have hb : (x - y) ^ 2 < (x + y) ^ 2 := by nlinarith
+  have hinner : (x - y) ^ 2 < (x + y) * (1 + (x + y)) ^ 2 := by nlinarith
+  have hpos : 0 < (1 - (x + y)) * ((x + y) * (1 + (x + y)) ^ 2 - (x - y) ^ 2) + (x - y) ^ 4 := by
+    nlinarith [sq_nonneg ((x - y) ^ 2)]
+  positivity
+
+/-! ## Section 4: Exact Rational No-Go Theorems for Discarding Positive `d_k` -/
+
+/--
+**No-Go Theorem (`W = Λ`):**
+There exists an explicit strictly PSD matrix (`det(ρ) > 0`, `τ < 0`) with
+`0 < λ₃ < λ₂ < λ₁ < 1/2` such that `pos9 + td₁ < 0` (`d₁ < 0`, `d₂, d₃ > 0`),
+while `Π_Λ > 0`. Thus pure 9-term domination discarding positive `d_k` fails.
+-/
+theorem nogo_lambda_9term :
+    let l1 : ℝ := 654 / 10000; let l2 : ℝ := 653 / 10000; let l3 : ℝ := 142 / 10000
+    let r12 : ℝ := -7044 / 10000; let r13 : ℝ := -171 / 10000; let r23 : ℝ := -6271 / 10000
+    let x1 : ℝ := (33 / 10) ^ 2; let x2 : ℝ := 1 ^ 2; let x3 : ℝ := (3 / 10) ^ 2
+    0 < 1 - r12 ^ 2 - r13 ^ 2 - r23 ^ 2 + 2 * r12 * r13 * r23 ∧
+    r12 * r13 * r23 < 0 ∧
+    0 < piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  unfold piLambda piW
+  norm_num
+
+/--
+**No-Go Theorem (`W = p(Λ) - (1/4)*(1/2 - λ₁) * I`):**
+Explicit witness verifying `det(ρ) > 0`, `τ < 0`, and `pos9 + ∑_{d_k < 0} d_k x^{d_k} < 0`
+while `Π_Target > 0`.
+-/
+theorem nogo_target_9term_witness_psd :
+    let r12 : ℝ := -11 / 100; let r13 : ℝ := -1 / 100; let r23 : ℝ := -99 / 100
+    0 < 1 - r12 ^ 2 - r13 ^ 2 - r23 ^ 2 + 2 * r12 * r13 * r23 ∧
+    r12 * r13 * r23 < 0 ∧
+    0 < piW (1678 / 10000) (12 / 10000) (11 / 10000)
+          (pWt (1678 / 10000) - (1 / 4) * (1 / 2 - 1678 / 10000))
+          (pWt (12 / 10000) - (1 / 4) * (1 / 2 - 1678 / 10000))
+          (pWt (11 / 10000) - (1 / 4) * (1 / 2 - 1678 / 10000))
+          ((4 / 5) ^ 2) ((1 / 5) ^ 2) ((1 / 2) ^ 2)
+          r12 r13 r23 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  unfold piW pWt
+  norm_num
+
+end OP25_TN_AMGM
+
+
+/-!
+## OP-2.5 Endgame Master Assembly (`OP25.Whole`)
+
+Combines:
+1. `OP25.P6M3.tau_pos_copositive` (complete unconditional closure of `τ > 0` from `Main_r5.lean`),
+2. `OP25.P6M3.tau_zero_copositive` (complete unconditional closure of `τ = 0`),
+3. `OP25_TN_AMGM.piLambda_nonneg` (complete unconditional closure of `Π_Λ ≥ 0` for all `τ ∈ ℝ`
+   from `Main_tn_amgm.lean`),
+4. `piI_nonneg` (zero-remainder 3-square identity for `Π_I ≥ 0`, all `τ ∈ ℝ`),
+5. `piWTarget_eq_basis` (exact 3-basis identity
+   `W_target = (1 + λ₁)(1/2 - λ₁) Λ + (1/4 - λ₂ λ₃) W₀ + (1/2 + λ₁ + λ₂ + λ₃) W₂`
+   with all three scalar coefficients strictly positive on `0 < λ₃ < λ₂ < λ₁ < 1/2`),
+6. Master conditional theorems `op25_whole_of_w0_w2` and `op25_piP_nonneg_of_w0_w2`.
+-/
+
+namespace OP25.Whole
+
+open OP25.P6M3 OP25_TN_AMGM
+
+/-! ### 1. Exact definitions of `Π_I`, `Π_P`, `Π_{W_target}`, `Π_{W_0}`, `Π_{W_2}` -/
+
+/-- `Π_I(a, Λ)`: specialization of `piW` to `W = I` (`w₁ = w₂ = w₃ = 1`). -/
+noncomputable def piI (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW l1 l2 l3 1 1 1 x1 x2 x3 r12 r13 r23
+
+/-- `Π_P(a, Λ)`: specialization of `piW` to `W = p(Λ)` with `p(λ) = (1/2 + λ)² (1/2 - λ)`. -/
+noncomputable def piP (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW l1 l2 l3 (OP25.P6M3.pWt l1) (OP25.P6M3.pWt l2) (OP25.P6M3.pWt l3)
+    x1 x2 x3 r12 r13 r23
+
+/-- Target excess `Π_{W_target} = Π_P - (1/4)(1/2 - λ₁) Π_I`. -/
+noncomputable def piWTarget (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piP l1 l2 l3 x1 x2 x3 r12 r13 r23 -
+    (1 / 4) * (1 / 2 - l1) * piI l1 l2 l3 x1 x2 x3 r12 r13 r23
+
+/-- Basis weight `W₀ = λ₁ I - Λ`, i.e., `w₀(λ) = λ₁ - λ`. -/
+noncomputable def w0Wt (l1 l : ℝ) : ℝ := l1 - l
+
+/-- Basis weight `W₂ = Λ (λ₁ I - Λ)`, i.e., `w₂(λ) = λ (λ₁ - λ)`. -/
+noncomputable def w2Wt (l1 l : ℝ) : ℝ := l * (l1 - l)
+
+/-- `Π_{W_0}(a, Λ)`. -/
+noncomputable def piW0 (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW l1 l2 l3 (w0Wt l1 l1) (w0Wt l1 l2) (w0Wt l1 l3) x1 x2 x3 r12 r13 r23
+
+/-- `Π_{W_2}(a, Λ)`. -/
+noncomputable def piW2 (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW l1 l2 l3 (w2Wt l1 l1) (w2Wt l1 l2) (w2Wt l1 l3) x1 x2 x3 r12 r13 r23
+
+/-! ### 2. Linearity of `piW` in the weight vector `(w₁, w₂, w₃)` -/
+
+lemma piW_linear (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ)
+    (a b c u1 u2 u3 v1 v2 v3 z1 z2 z3 : ℝ) :
+    piW l1 l2 l3
+        (a * u1 + b * v1 + c * z1)
+        (a * u2 + b * v2 + c * z2)
+        (a * u3 + b * v3 + c * z3)
+        x1 x2 x3 r12 r13 r23 =
+      a * piW l1 l2 l3 u1 u2 u3 x1 x2 x3 r12 r13 r23 +
+      b * piW l1 l2 l3 v1 v2 v3 x1 x2 x3 r12 r13 r23 +
+      c * piW l1 l2 l3 z1 z2 z3 x1 x2 x3 r12 r13 r23 := by
+  unfold piW
+  ring
+
+lemma piW_sub (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ)
+    (a u1 u2 u3 v1 v2 v3 : ℝ) :
+    piW l1 l2 l3 (u1 - a * v1) (u2 - a * v2) (u3 - a * v3) x1 x2 x3 r12 r13 r23 =
+      piW l1 l2 l3 u1 u2 u3 x1 x2 x3 r12 r13 r23 -
+        a * piW l1 l2 l3 v1 v2 v3 x1 x2 x3 r12 r13 r23 := by
+  unfold piW
+  ring
+
+/-! ### 3. Unconditional `Π_I ≥ 0` via the zero-remainder 3-square identity -/
+
+/-- Exact zero-remainder, square-root-free 3-square identity for `Π_I`. -/
+theorem piI_eq_three_squares {l1 l2 l3 : ℝ} (x1 x2 x3 r12 r13 r23 : ℝ)
+    (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0) (hl3 : l3 ≠ 0)
+    (hs12 : l1 + l2 ≠ 0) (hs13 : l1 + l3 ≠ 0) (hs23 : l2 + l3 ≠ 0) :
+    piI l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      (x1 * x2 / 2) *
+        ((l1 - l2) / (l1 * (l1 + l2)) * r12 * x1 +
+         (l1 - l2) / (l2 * (l1 + l2)) * r12 * x2 +
+         2 * (l1 - l2) / ((l1 + l3) * (l2 + l3)) * r13 * r23 * x3) ^ 2 +
+      (x1 * x3 / 2) *
+        ((l1 - l3) / (l1 * (l1 + l3)) * r13 * x1 +
+         (l1 - l3) / (l3 * (l1 + l3)) * r13 * x3 +
+         2 * (l1 - l3) / ((l1 + l2) * (l2 + l3)) * r12 * r23 * x2) ^ 2 +
+      (x2 * x3 / 2) *
+        ((l2 - l3) / (l2 * (l2 + l3)) * r23 * x2 +
+         (l2 - l3) / (l3 * (l2 + l3)) * r23 * x3 +
+         2 * (l2 - l3) / ((l1 + l2) * (l1 + l3)) * r12 * r13 * x1) ^ 2 := by
+  unfold piI piW
+  dsimp only
+  field_simp [hl1, hl2, hl3, hs12, hs13, hs23]
+  ring
+
+/-- Unconditional `Π_I ≥ 0` for ALL `0 < λ₃ < λ₂ < λ₁`, ALL `xᵢ ≥ 0`, and ALL `rᵢⱼ ∈ ℝ`. -/
+theorem piI_nonneg {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3) :
+    0 ≤ piI l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hl1 : 0 < l1 := by linarith
+  have hl2 : 0 < l2 := by linarith
+  rw [piI_eq_three_squares x1 x2 x3 r12 r13 r23
+    (ne_of_gt hl1) (ne_of_gt hl2) (ne_of_gt h3)
+    (by linarith) (by linarith) (by linarith)]
+  positivity
+
+/-! ### 4. Exact 3-Basis Identity for `W_target` -/
+
+/-- Pointwise 3-basis identity at `l = l1`, `l = l2`, and `l = l3`. -/
+theorem wTarget_eq_basis_1 (l1 l2 l3 : ℝ) :
+    OP25.P6M3.pWt l1 - (1 / 4) * (1 / 2 - l1) =
+      (1 + l1) * (1 / 2 - l1) * l1 +
+      (1 / 4 - l2 * l3) * w0Wt l1 l1 +
+      (1 / 2 + l1 + l2 + l3) * w2Wt l1 l1 := by
+  unfold OP25.P6M3.pWt w0Wt w2Wt; ring
+
+theorem wTarget_eq_basis_2 (l1 l2 l3 : ℝ) :
+    OP25.P6M3.pWt l2 - (1 / 4) * (1 / 2 - l1) =
+      (1 + l1) * (1 / 2 - l1) * l2 +
+      (1 / 4 - l2 * l3) * w0Wt l1 l2 +
+      (1 / 2 + l1 + l2 + l3) * w2Wt l1 l2 := by
+  unfold OP25.P6M3.pWt w0Wt w2Wt; ring
+
+theorem wTarget_eq_basis_3 (l1 l2 l3 : ℝ) :
+    OP25.P6M3.pWt l3 - (1 / 4) * (1 / 2 - l1) =
+      (1 + l1) * (1 / 2 - l1) * l3 +
+      (1 / 4 - l2 * l3) * w0Wt l1 l3 +
+      (1 / 2 + l1 + l2 + l3) * w2Wt l1 l3 := by
+  unfold OP25.P6M3.pWt w0Wt w2Wt; ring
+
+/-- Strict positivity of all 3 scalar coefficients on `0 < λ₃ < λ₂ < λ₁ < 1/2`. -/
+theorem basis_coeffs_pos {l1 l2 l3 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2) :
+    0 < (1 + l1) * (1 / 2 - l1) ∧
+    0 < 1 / 4 - l2 * l3 ∧
+    0 < 1 / 2 + l1 + l2 + l3 := by
+  refine ⟨?_, ?_, ?_⟩
+  · have h1p : 0 < 1 + l1 := by linarith
+    have h1g : 0 < 1 / 2 - l1 := by linarith
+    exact mul_pos h1p h1g
+  · have h2l : l2 < 1 / 2 := by linarith
+    have h3l : l3 < 1 / 2 := by linarith
+    nlinarith only [h3, h23, h2l, h3l]
+  · linarith
+
+/-- Exact 3-basis identity for `Π_{W_target}`:
+    `Π_{W_target} = (1 + λ₁)(1/2 - λ₁) Π_Λ + (1/4 - λ₂ λ₃) Π_{W_0} + (1/2 + λ₁ + λ₂ + λ₃) Π_{W_2}`. -/
+theorem piWTarget_eq_basis (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) :
+    piWTarget l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      (1 + l1) * (1 / 2 - l1) * piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 +
+      (1 / 4 - l2 * l3) * piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23 +
+      (1 / 2 + l1 + l2 + l3) * piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  unfold piWTarget piP piI piLambda piW0 piW2
+  rw [← piW_sub]
+  have h1 := wTarget_eq_basis_1 l1 l2 l3
+  have h2 := wTarget_eq_basis_2 l1 l2 l3
+  have h3 := wTarget_eq_basis_3 l1 l2 l3
+  simp only [mul_one] at *
+  rw [h1, h2, h3]
+  exact piW_linear l1 l2 l3 x1 x2 x3 r12 r13 r23
+    ((1 + l1) * (1 / 2 - l1)) (1 / 4 - l2 * l3) (1 / 2 + l1 + l2 + l3)
+    l1 l2 l3
+    (w0Wt l1 l1) (w0Wt l1 l2) (w0Wt l1 l3)
+    (w2Wt l1 l1) (w2Wt l1 l2) (w2Wt l1 l3)
+
+/-! ### 5. Bridge from `Main_r5.lean` (`symQuad3`) to `piP` for `τ > 0` and `τ = 0` -/
+
+/-- Exact decomposition of `piP` into the 6 positive `A_ij` terms plus
+    `(1/2) * symQuad3` evaluated at `(v₁, v₂, v₃) = (x₂ x₃, x₁ x₃, x₁ x₂)`. -/
+lemma piP_eq_A_plus_symQuad3 (l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ) :
+    piP l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      (OP25.P6M3.pWt l1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * x1 ^ 3 * x2 +
+       OP25.P6M3.pWt l2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * (l1 + l2) ^ 2) * x2 ^ 3 * x1) * r12 ^ 2 +
+      (OP25.P6M3.pWt l1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * x1 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * (l1 + l3) ^ 2) * x3 ^ 3 * x1) * r13 ^ 2 +
+      (OP25.P6M3.pWt l2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * (l2 + l3) ^ 2) * x2 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * (l2 + l3) ^ 2) * x3 ^ 3 * x2) * r23 ^ 2 +
+      (1 / 2) * symQuad3
+        (2 * r23 ^ 2 * (Bcoeff l2 l3 + Ccoeff l2 l3 * r23 ^ 2))
+        (2 * r13 ^ 2 * (Bcoeff l1 l3 + Ccoeff l1 l3 * r13 ^ 2))
+        (2 * r12 ^ 2 * (Bcoeff l1 l2 + Ccoeff l1 l2 * r12 ^ 2))
+        (cCoeff l1 l2 l3 * r12 ^ 2 * r13 ^ 2 + tCoeff l1 l2 l3 * (r12 * r13 * r23))
+        (cCoeff l2 l1 l3 * r12 ^ 2 * r23 ^ 2 + tCoeff l2 l1 l3 * (r12 * r13 * r23))
+        (cCoeff l3 l1 l2 * r13 ^ 2 * r23 ^ 2 + tCoeff l3 l1 l2 * (r12 * r13 * r23))
+        (x2 * x3) (x1 * x3) (x1 * x2) := by
+  unfold piP piW symQuad3 Bcoeff Ccoeff cCoeff tCoeff
+  dsimp only
+  ring_nf
+
+/-- Sign invariance of `piP` under replacing `(r12, r13, r23)` by `(|r12|, |r13|, |r23|)`
+    whenever `τ = r12 * r13 * r23 > 0`. -/
+lemma piP_abs_eq_of_tau_pos {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (htau : 0 < r12 * r13 * r23) :
+    piP l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      piP l1 l2 l3 x1 x2 x3 |r12| |r13| |r23| := by
+  unfold piP piW
+  dsimp only
+  have htau_abs : |r12| * |r13| * |r23| = r12 * r13 * r23 := by
+    rw [← abs_mul, ← abs_mul, abs_of_pos htau]
+  simp only [sq_abs, htau_abs]
+
+/-- **Unconditional Closure of `Π_P ≥ 0` for ALL `τ > 0`** (rank-2 & rank-3, `M = 3`),
+    direct corollary of `OP25.P6M3.tau_pos_copositive` upgraded to all sign patterns via `|r_ij|`. -/
+theorem piP_tau_pos_nonneg {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr12_le : |r12| ≤ 1) (hr13_le : |r13| ≤ 1) (hr23_le : |r23| ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (htau : 0 < r12 * r13 * r23) :
+    0 ≤ piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hr12_pos : 0 < |r12| := abs_pos.mpr (fun h => by simp [h] at htau)
+  have hr13_pos : 0 < |r13| := abs_pos.mpr (fun h => by simp [h] at htau)
+  have hr23_pos : 0 < |r23| := abs_pos.mpr (fun h => by simp [h] at htau)
+  have htau_abs : |r12| * |r13| * |r23| = r12 * r13 * r23 := by
+    rw [← abs_mul, ← abs_mul, abs_of_pos htau]
+  have hdet_abs : 0 ≤ detCorr |r12| |r13| |r23| := by
+    unfold detCorr at hdet ⊢
+    simp only [sq_abs]
+    linarith
+  rw [piP_abs_eq_of_tau_pos htau, piP_eq_A_plus_symQuad3]
+  have hsq := tau_pos_copositive h3 h23 h12 h1 hr12_pos hr13_pos hr23_pos
+    hr12_le hr13_le hr23_le hdet_abs
+    (mul_nonneg hx2 hx3) (mul_nonneg hx1 hx3) (mul_nonneg hx1 hx2)
+  have hp1 : 0 ≤ OP25.P6M3.pWt l1 := by unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+  have hp2 : 0 ≤ OP25.P6M3.pWt l2 := by unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+  have hp3 : 0 ≤ OP25.P6M3.pWt l3 := by unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+  have hA : 0 ≤
+      (OP25.P6M3.pWt l1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * x1 ^ 3 * x2 +
+       OP25.P6M3.pWt l2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * (l1 + l2) ^ 2) * x2 ^ 3 * x1) * |r12| ^ 2 +
+      (OP25.P6M3.pWt l1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * x1 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * (l1 + l3) ^ 2) * x3 ^ 3 * x1) * |r13| ^ 2 +
+      (OP25.P6M3.pWt l2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * (l2 + l3) ^ 2) * x2 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * (l2 + l3) ^ 2) * x3 ^ 3 * x2) * |r23| ^ 2 := by
+    positivity
+  linarith
+
+/-- **Unconditional Closure of `Π_P ≥ 0` for ALL `τ = 0`** (rank-2 & rank-3, `M = 3`),
+    direct corollary of `OP25.P6M3.tau_zero_copositive`. -/
+theorem piP_tau_zero_nonneg {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr12_le : r12 ^ 2 ≤ 1) (hr13_le : r13 ^ 2 ≤ 1) (hr23_le : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (htau : r12 * r13 * r23 = 0) :
+    0 ≤ piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  rw [piP_eq_A_plus_symQuad3]
+  have hsq := tau_zero_copositive h3 h23 h12 h1 hr12_le hr13_le hr23_le hdet htau
+    (mul_nonneg hx2 hx3) (mul_nonneg hx1 hx3) (mul_nonneg hx1 hx2)
+  have hp1 : 0 ≤ OP25.P6M3.pWt l1 := by unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+  have hp2 : 0 ≤ OP25.P6M3.pWt l2 := by unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+  have hp3 : 0 ≤ OP25.P6M3.pWt l3 := by unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+  have hA : 0 ≤
+      (OP25.P6M3.pWt l1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * x1 ^ 3 * x2 +
+       OP25.P6M3.pWt l2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * (l1 + l2) ^ 2) * x2 ^ 3 * x1) * r12 ^ 2 +
+      (OP25.P6M3.pWt l1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * x1 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * (l1 + l3) ^ 2) * x3 ^ 3 * x1) * r13 ^ 2 +
+      (OP25.P6M3.pWt l2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * (l2 + l3) ^ 2) * x2 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * (l2 + l3) ^ 2) * x3 ^ 3 * x2) * r23 ^ 2 := by
+    positivity
+  linarith
+
+/-! ### 6. Master Conditional Assembly Theorems -/
+
+/-- **Master Conditional Theorem (Strong Bound `Π_P ≥ (1/4)(1/2 - λ₁) Π_I`, ALL `τ ∈ ℝ`)**:
+    Given `Π_{W_0} ≥ 0` and `Π_{W_2} ≥ 0` on `{0 < λ₃ < λ₂ < λ₁ < 1/2, xᵢ ≥ 0, det(ρ) ≥ 0}`,
+    the 3-basis identity `W_target = (1+λ₁)(1/2-λ₁) Λ + (1/4-λ₂λ₃) W₀ + (1/2+λ₁+λ₂+λ₃) W₂`
+    together with the unconditional closure `piLambda_nonneg` yields
+    `Π_P(a, Λ) ≥ (1/4)(1/2 - λ₁) Π_I(a, Λ)` for ALL `τ ∈ ℝ`, ALL `det(ρ) ≥ 0`,
+    ALL `xᵢ ≥ 0`, and ALL `0 < λ₃ < λ₂ < λ₁ < 1/2`. -/
+theorem op25_whole_of_w0_w2
+    {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hW0 : ∀ {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ},
+      0 < l3 → l3 < l2 → l2 < l1 → l1 < 1 / 2 →
+      0 ≤ x1 → 0 ≤ x2 → 0 ≤ x3 →
+      0 ≤ detCorr r12 r13 r23 →
+      0 ≤ piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23)
+    (hW2 : ∀ {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ},
+      0 < l3 → l3 < l2 → l2 < l1 → l1 < 1 / 2 →
+      0 ≤ x1 → 0 ≤ x2 → 0 ≤ x3 →
+      0 ≤ detCorr r12 r13 r23 →
+      0 ≤ piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23) :
+    (1 / 4) * (1 / 2 - l1) * piI l1 l2 l3 x1 x2 x3 r12 r13 r23 ≤
+      piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hbasis := piWTarget_eq_basis l1 l2 l3 x1 x2 x3 r12 r13 r23
+  have ⟨hcL, hc0, hc2⟩ := basis_coeffs_pos h3 h23 h12 h1
+  have hL := piLambda_nonneg (r12 := r12) (r13 := r13) (r23 := r23) h3 h23 h12 hx1 hx2 hx3
+  have h0 := hW0 h3 h23 h12 h1 hx1 hx2 hx3 hdet
+  have h2 := hW2 h3 h23 h12 h1 hx1 hx2 hx3 hdet
+  have htarget_nn : 0 ≤ piWTarget l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+    rw [hbasis]
+    have t1 : 0 ≤ (1 + l1) * (1 / 2 - l1) * piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+      mul_nonneg hcL.le hL
+    have t2 : 0 ≤ (1 / 4 - l2 * l3) * piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+      mul_nonneg hc0.le h0
+    have t3 : 0 ≤ (1 / 2 + l1 + l2 + l3) * piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+      mul_nonneg hc2.le h2
+    linarith
+  unfold piWTarget at htarget_nn
+  linarith
+
+/-- **Master Conditional Theorem (Exact `τ`-Split: `τ > 0` & `τ = 0` Unconditional, `τ < 0` from `W₀, W₂`)**:
+    Given `Π_{W_0} ≥ 0` and `Π_{W_2} ≥ 0` on `{0 < λ₃ < λ₂ < λ₁ < 1/2, xᵢ ≥ 0, det(ρ) ≥ 0, τ < 0}` ONLY,
+    proves `0 ≤ Π_P(a, Λ)` for ALL `τ ∈ ℝ`, ALL `det(ρ) ≥ 0`, ALL `|rᵢⱼ| ≤ 1`,
+    ALL `xᵢ ≥ 0`, and ALL `0 < λ₃ < λ₂ < λ₁ < 1/2` by splitting on `τ`:
+    - `τ > 0`: unconditional via `OP25.P6M3.tau_pos_copositive` (`piP_tau_pos_nonneg`),
+    - `τ = 0`: unconditional via `OP25.P6M3.tau_zero_copositive` (`piP_tau_zero_nonneg`),
+    - `τ < 0`: stronger bound `Π_P ≥ (1/4)(1/2 - λ₁) Π_I ≥ 0` via the 3-basis identity +
+      `piLambda_nonneg` + `piI_nonneg` + `hW0` + `hW2`. -/
+theorem op25_piP_nonneg_of_w0_w2
+    {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr12_le : |r12| ≤ 1) (hr13_le : |r13| ≤ 1) (hr23_le : |r23| ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23)
+    (hW0 : ∀ {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ},
+      0 < l3 → l3 < l2 → l2 < l1 → l1 < 1 / 2 →
+      0 ≤ x1 → 0 ≤ x2 → 0 ≤ x3 →
+      0 ≤ detCorr r12 r13 r23 →
+      r12 * r13 * r23 < 0 →
+      0 ≤ piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23)
+    (hW2 : ∀ {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ},
+      0 < l3 → l3 < l2 → l2 < l1 → l1 < 1 / 2 →
+      0 ≤ x1 → 0 ≤ x2 → 0 ≤ x3 →
+      0 ≤ detCorr r12 r13 r23 →
+      r12 * r13 * r23 < 0 →
+      0 ≤ piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23) :
+    0 ≤ piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  rcases lt_trichotomy (r12 * r13 * r23) 0 with hneg | hzero | hpos
+  · -- τ < 0: 3-basis identity + piLambda_nonneg + hW0 + hW2 + piI_nonneg
+    have hbasis := piWTarget_eq_basis l1 l2 l3 x1 x2 x3 r12 r13 r23
+    have ⟨hcL, hc0, hc2⟩ := basis_coeffs_pos h3 h23 h12 h1
+    have hL := piLambda_nonneg (r12 := r12) (r13 := r13) (r23 := r23) h3 h23 h12 hx1 hx2 hx3
+    have h0 := hW0 h3 h23 h12 h1 hx1 hx2 hx3 hdet hneg
+    have h2 := hW2 h3 h23 h12 h1 hx1 hx2 hx3 hdet hneg
+    have hI := piI_nonneg (r12 := r12) (r13 := r13) (r23 := r23) h3 h23 h12 hx1 hx2 hx3
+    have htarget_nn : 0 ≤ piWTarget l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+      rw [hbasis]
+      have t1 : 0 ≤ (1 + l1) * (1 / 2 - l1) * piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+        mul_nonneg hcL.le hL
+      have t2 : 0 ≤ (1 / 4 - l2 * l3) * piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+        mul_nonneg hc0.le h0
+      have t3 : 0 ≤ (1 / 2 + l1 + l2 + l3) * piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+        mul_nonneg hc2.le h2
+      linarith
+    have hgap : 0 ≤ (1 / 4) * (1 / 2 - l1) * piI l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+      mul_nonneg (by linarith) hI
+    unfold piWTarget at htarget_nn
+    linarith
+  · -- τ = 0: completely unconditional
+    have hsq12 : r12 ^ 2 ≤ 1 := by nlinarith only [abs_le.mp hr12_le]
+    have hsq13 : r13 ^ 2 ≤ 1 := by nlinarith only [abs_le.mp hr13_le]
+    have hsq23 : r23 ^ 2 ≤ 1 := by nlinarith only [abs_le.mp hr23_le]
+    exact piP_tau_zero_nonneg h3 h23 h12 h1 hx1 hx2 hx3 hsq12 hsq13 hsq23 hdet hzero
+  · -- τ > 0: completely unconditional
+    exact piP_tau_pos_nonneg h3 h23 h12 h1 hx1 hx2 hx3 hr12_le hr13_le hr23_le hdet hpos
+
+
+end OP25.Whole
+
+-- ============================================================================
+-- Merged verbatim from Main_close_w2.lean (OP25_CLOSE_W2)
+-- ============================================================================
+
+
+/-!
+# OP-2.5 (P6, M = 3, τ < 0): Complete Unconditional Closure of `Π_{W₂}(a, Λ) ≥ 0`
+
+For `λ = (1, a, b)` with `0 < b < a < 1` and `W₂ = (0, a(1-a), b(1-b))`,
+we prove unconditionally that for ALL `x₁, x₂, x₃ ≥ 0` and ALL `ρ₁₂, ρ₁₃, ρ₂₃ ∈ ℝ`
+with `det(ρ) = 1 - ρ₁₂² - ρ₁₃² - ρ₂₃² + 2 ρ₁₂ ρ₁₃ ρ₂₃ ≥ 0` and `τ = ρ₁₂ ρ₁₃ ρ₂₃ ≤ 0`:
+
+  `Π_{W₂}(a, b, x₁, x₂, x₃, ρ₁₂, ρ₁₃, ρ₂₃) ≥ 0`.
+
+## Proof Architecture (Zero `sorry`, Zero `native_decide`, Zero Square Roots!)
+
+1. **Exact Sign Reduction**:
+   Setting `u = |ρ₁₂|`, `v = |ρ₁₃|`, `w = |ρ₂₃| ≥ 0`, since `τ ≤ 0` we have `τ = -u v w`,
+   `ρ_ij² = u_ij²`, and `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`.
+2. **Exact Adjugate Decomposition** (`piW2_eq_adj_add_R`):
+   `Π_{W₂} = yᵀ adj(ρ) y + R(a, b, u, v, w, x₁, x₂, x₃)`
+   with `y = ((a-b)/(a+b) · w x₂ x₃, -(1-b)/(1+b) · v x₃ x₁, (1-a)/(1+a) · u x₂ x₁)`.
+   The term `yᵀ adj(ρ) y ≥ 0` follows immediately from the Schur identity
+   `(1 - w²) · yᵀ adj(ρ) y = ((1-w²)y₁ + (u+vw)y₂ + (v+uw)y₃)² + det(ρ)(y₂ + w y₃)² + det(ρ)(1-w²)y₃²`
+   (with the boundary `w² = 1` handled directly).
+3. **Unconditional Nonnegativity of `R`** (`R_w2_nonneg`):
+   `R` is independent of `det(ρ)` and is nonneg for ALL `u, v, w ∈ ℝ` and `x₁, x₂, x₃ ≥ 0`,
+   via 4 elementary square-root-free binary quadratics splitting at `b ≥ a²` vs `b < a²`:
+   - In Case 1 (`a² ≤ b < a`), `α₁ + α₂ ≤ 1` follows from strict concavity of
+     `p₁(a, b) = a(1-b)(1-ab) - (a-b)(1+a-2b)` in `b` on `[a², a]`.
+   - In Case 2 (`0 < b < a²`), `α₁ + α₂ ≤ 1` follows from the difference-of-squares identity
+     `a(1-b)(1-ab) - (a-b)² - a(1-a)(1-b) = b(1-a)(a(1-b) + (a-b)) ≥ 0`, and
+     `4 p₂ q₂₃ ≥ dc₂²` follows in two lines from `a² - b < a(a-b)`.
+4. **Quadratic Discriminant Corollary** (`piW2_quad_closure`):
+   Since `W₁ = 0`, `Π_{W₂} = A x₁² + B x₁ + C`, and `A ≥ 0`, `C ≥ 0`, `B ≥ 0 ∨ B² ≤ 4 A C`.
+-/
+
+namespace OP25_CLOSE_W2
+
+/-- Square-root-free binary quadratic nonnegativity. -/
+lemma quad_nonneg_of_disc {a b c u v : ℝ} (ha : 0 < a) (hd : b ^ 2 ≤ 4 * a * c) :
+    0 ≤ a * u ^ 2 + b * u * v + c * v ^ 2 := by
+  have h1 : 0 ≤ (2 * a * u + b * v) ^ 2 + (4 * a * c - b ^ 2) * v ^ 2 := by
+    nlinarith [sq_nonneg (2 * a * u + b * v), sq_nonneg v]
+  have h2 : 4 * a * (a * u ^ 2 + b * u * v + c * v ^ 2) =
+      (2 * a * u + b * v) ^ 2 + (4 * a * c - b ^ 2) * v ^ 2 := by ring
+  nlinarith
+
+/-- Binary quadratic nonnegativity allowing `a = 0`. -/
+lemma quad_nonneg_of_disc_nn {a b c u v : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : b ^ 2 ≤ 4 * a * c) :
+    0 ≤ a * u ^ 2 + b * u * v + c * v ^ 2 := by
+  rcases eq_or_lt_of_le ha with rfl | hpos
+  · have hb : b = 0 := by nlinarith [sq_nonneg b]
+    subst hb; nlinarith [sq_nonneg v]
+  · exact quad_nonneg_of_disc hpos hd
+
+/-- Exact 18-term expansion of `Π_W(a, Λ)` (matching `Main_tn_amgm.lean`). -/
+noncomputable def piW (l1 l2 l3 w1 w2 w3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  let s12 := l1 + l2; let s13 := l1 + l3; let s23 := l2 + l3
+  let A12 := w1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * s12 ^ 2)
+  let A21 := w2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * s12 ^ 2)
+  let A13 := w1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * s13 ^ 2)
+  let A31 := w3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * s13 ^ 2)
+  let A23 := w2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * s23 ^ 2)
+  let A32 := w3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * s23 ^ 2)
+  let B12 := (l2 - l1) * (w1 * l2 - w2 * l1) / (l1 * l2 * s12 ^ 2)
+  let B13 := (l3 - l1) * (w1 * l3 - w3 * l1) / (l1 * l3 * s13 ^ 2)
+  let B23 := (l3 - l2) * (w2 * l3 - w3 * l2) / (l2 * l3 * s23 ^ 2)
+  let C12 := 2 * (l1 - l2) * (w1 - w2) / s12 ^ 3
+  let C13 := 2 * (l1 - l3) * (w1 - w3) / s13 ^ 3
+  let C23 := 2 * (l2 - l3) * (w2 - w3) / s23 ^ 3
+  let c1 := 2 * (2 * (l1 ^ 2 - l2 * l3) * w1 + (l3 ^ 2 - l1 ^ 2) * w2 + (l2 ^ 2 - l1 ^ 2) * w3) / (s12 ^ 2 * s13 ^ 2)
+  let c2 := 2 * (2 * (l2 ^ 2 - l1 * l3) * w2 + (l3 ^ 2 - l2 ^ 2) * w1 + (l1 ^ 2 - l2 ^ 2) * w3) / (s12 ^ 2 * s23 ^ 2)
+  let c3 := 2 * (2 * (l3 ^ 2 - l1 * l2) * w3 + (l2 ^ 2 - l3 ^ 2) * w1 + (l1 ^ 2 - l3 ^ 2) * w2) / (s13 ^ 2 * s23 ^ 2)
+  let den := s12 * s13 * s23
+  let t1 := 2 * ((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * w1 + l1 * (l1 - l3) * w2 + l1 * (l1 - l2) * w3) / (l1 * den)
+  let t2 := 2 * ((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * w2 + l2 * (l2 - l3) * w1 + l2 * (l2 - l1) * w3) / (l2 * den)
+  let t3 := 2 * ((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * w3 + l3 * (l3 - l2) * w1 + l3 * (l3 - l1) * w2) / (l3 * den)
+  let q12 := r12 ^ 2; let q13 := r13 ^ 2; let q23 := r23 ^ 2
+  let tau := r12 * r13 * r23
+  (A12 * x1 ^ 3 * x2 + A21 * x2 ^ 3 * x1) * q12 +
+  (A13 * x1 ^ 3 * x3 + A31 * x3 ^ 3 * x1) * q13 +
+  (A23 * x2 ^ 3 * x3 + A32 * x3 ^ 3 * x2) * q23 +
+  q12 * (B12 + C12 * q12) * x1 ^ 2 * x2 ^ 2 +
+  q13 * (B13 + C13 * q13) * x1 ^ 2 * x3 ^ 2 +
+  q23 * (B23 + C23 * q23) * x2 ^ 2 * x3 ^ 2 +
+  (c1 * q12 * q13 + t1 * tau) * x1 ^ 2 * x2 * x3 +
+  (c2 * q12 * q23 + t2 * tau) * x1 * x2 ^ 2 * x3 +
+  (c3 * q13 * q23 + t3 * tau) * x1 * x2 * x3 ^ 2
+
+/-- Specialization `Π_{W₂}(a, b, x, ρ)` with `λ = (1, a, b)` and `W₂ = (0, a(1-a), b(1-b))`. -/
+noncomputable def piW2 (a b x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW 1 a b 0 (a * (1 - a)) (b * (1 - b)) x1 x2 x3 r12 r13 r23
+
+/-- Exact quadratic-in-`x₁` decomposition `Π_{W₂} = A x₁² + B x₁ + C`. -/
+noncomputable def A_w2 (a b x2 x3 u v w : ℝ) : ℝ :=
+  let sa := 1 + a; let sb := 1 + b
+  let da := 1 - a; let db := 1 - b
+  u ^ 2 * (da ^ 2 / sa ^ 2 - 2 * a * da ^ 2 / sa ^ 3 * u ^ 2) * x2 ^ 2 +
+  v ^ 2 * (db ^ 2 / sb ^ 2 - 2 * b * db ^ 2 / sb ^ 3 * v ^ 2) * x3 ^ 2 +
+  (-2 * da * db * (a + b + 2 * a * b) / (sa ^ 2 * sb ^ 2) * u ^ 2 * v ^ 2 +
+    2 * da * db / (sa * sb) * (-u * v * w)) * x2 * x3
+
+noncomputable def B_w2 (a b x2 x3 u v w : ℝ) : ℝ :=
+  let sa := 1 + a; let sb := 1 + b; let sab := a + b
+  let da := 1 - a; let db := 1 - b
+  let denom := sa * sb * sab
+  da ^ 3 / (2 * a * sa ^ 2) * u ^ 2 * x2 ^ 3 +
+  db ^ 3 / (2 * b * sb ^ 2) * v ^ 2 * x3 ^ 3 +
+  (2 * da * (2 * a * (a ^ 2 - b) + b * sa * db) / (sa ^ 2 * sab ^ 2) * u ^ 2 * w ^ 2 +
+    2 * da * (1 - a - b - a * b + 2 * b ^ 2) / denom * (-u * v * w)) * x2 ^ 2 * x3 +
+  (2 * db * (2 * b * (b ^ 2 - a) + a * sb * da) / (sb ^ 2 * sab ^ 2) * v ^ 2 * w ^ 2 +
+    2 * db * (1 - a - b - a * b + 2 * a ^ 2) / denom * (-u * v * w)) * x2 * x3 ^ 2
+
+noncomputable def C_w2 (a b x2 x3 w : ℝ) : ℝ :=
+  let sab := a + b
+  let da := 1 - a; let db := 1 - b; let dab := a - b
+  w ^ 2 * x2 * x3 * (
+    da * dab ^ 2 / (2 * a * sab ^ 2) * x2 ^ 2 +
+    db * dab ^ 2 / (2 * b * sab ^ 2) * x3 ^ 2 +
+    (dab ^ 2 / sab ^ 2 + 2 * dab ^ 2 * (1 - a - b) / sab ^ 3 * w ^ 2) * x2 * x3)
+
+lemma piW2_eq_quad {a b x1 x2 x3 u v w : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hba : b < a) :
+    piW2 a b x1 x2 x3 (-u) (-v) (-w) =
+      A_w2 a b x2 x3 u v w * x1 ^ 2 + B_w2 a b x2 x3 u v w * x1 + C_w2 a b x2 x3 w := by
+  have h1a : 1 + a ≠ 0 := by linarith
+  have h1b : 1 + b ≠ 0 := by linarith
+  have hab : a + b ≠ 0 := by linarith
+  unfold piW2 piW A_w2 B_w2 C_w2
+  dsimp only
+  field_simp [ha.ne', hb.ne', h1a, h1b, hab]
+  ring
+
+/-! ## Section 1: Adjugate-of-`ρ` Quadratic Form `yᵀ adj(ρ) y ≥ 0` -/
+
+/-- Exact quadratic form `yᵀ adj(ρ) y` for `ρ` with off-diagonals `(-u, -v, -w)`. -/
+def adjQuad (u v w y1 y2 y3 : ℝ) : ℝ :=
+  (1 - w ^ 2) * y1 ^ 2 + (1 - v ^ 2) * y2 ^ 2 + (1 - u ^ 2) * y3 ^ 2 +
+  2 * (u + v * w) * y1 * y2 + 2 * (v + u * w) * y1 * y3 + 2 * (w + u * v) * y2 * y3
+
+/-- For any `u, v, w ∈ ℝ` with `u², v², w² ≤ 1` and `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`,
+    `adjQuad u v w y1 y2 y3 ≥ 0` for all `y1, y2, y3 ∈ ℝ`. -/
+lemma adjQuad_nonneg {u v w y1 y2 y3 : ℝ}
+    (hv_le : v ^ 2 ≤ 1) (hw_le : w ^ 2 ≤ 1)
+    (hdet : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) :
+    0 ≤ adjQuad u v w y1 y2 y3 := by
+  rcases eq_or_lt_of_le hw_le with hw1 | hwlt
+  · have hsum : (u + v * w) ^ 2 = 0 := by
+      have h2 : (1 - w ^ 2) * (1 - v ^ 2) - (u + v * w) ^ 2 =
+          1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w := by ring
+      nlinarith [sq_nonneg (u + v * w)]
+    have huv : u = -v * w := by
+      have : u + v * w = 0 := sq_eq_zero_iff.mp hsum
+      linarith
+    have hq : adjQuad u v w y1 y2 y3 =
+        (1 - v ^ 2) * (y2 + w * y3) ^ 2 + (1 - w ^ 2) * (y1 + v * y3) ^ 2 +
+        (1 - v ^ 2) * (1 - w ^ 2) * y3 ^ 2 := by
+      unfold adjQuad; rw [huv]; ring
+    rw [hq, hw1]; norm_num; nlinarith [sq_nonneg (y2 + w * y3)]
+  · have hpos : 0 < 1 - w ^ 2 := by linarith
+    have hid : (1 - w ^ 2) * adjQuad u v w y1 y2 y3 =
+        ((1 - w ^ 2) * y1 + (u + v * w) * y2 + (v + u * w) * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (y2 + w * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (1 - w ^ 2) * y3 ^ 2 := by
+      unfold adjQuad; ring
+    have hrhs : 0 ≤ ((1 - w ^ 2) * y1 + (u + v * w) * y2 + (v + u * w) * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (y2 + w * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (1 - w ^ 2) * y3 ^ 2 := by
+      have t1 : 0 ≤ ((1 - w ^ 2) * y1 + (u + v * w) * y2 + (v + u * w) * y3) ^ 2 := sq_nonneg _
+      have t2 : 0 ≤ (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (y2 + w * y3) ^ 2 :=
+        mul_nonneg hdet (sq_nonneg _)
+      have t3 : 0 ≤ (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (1 - w ^ 2) * y3 ^ 2 :=
+        mul_nonneg (mul_nonneg hdet hpos.le) (sq_nonneg _)
+      linarith
+    nlinarith
+
+/-! ## Section 2: Exact Remainder `R` and Its Unconditional Nonnegativity -/
+
+/-- Exact remainder `R = Π_{W₂} - yᵀ adj(ρ) y` (completely independent of `det(ρ)`). -/
+noncomputable def R_w2 (a b x1 x2 x3 u v w : ℝ) : ℝ :=
+  let sa := 1 + a; let sb := 1 + b; let sab := a + b
+  let da := 1 - a; let db := 1 - b; let dab := a - b
+  let p2 := da ^ 3 / sa ^ 3
+  let p3 := db ^ 3 / sb ^ 3
+  let p23 := 2 * da * db * (1 - a * b) / (sa ^ 2 * sb ^ 2)
+  let A21 := da ^ 3 / (2 * a * sa ^ 2)
+  let A31 := db ^ 3 / (2 * b * sb ^ 2)
+  let dc2 := -2 * da ^ 2 * (a ^ 2 - b) / (sa ^ 2 * sab ^ 2)
+  let dc3 := 2 * db ^ 2 * (a - b ^ 2) / (sb ^ 2 * sab ^ 2)
+  let dt2 := -2 * da * db ^ 2 / (sa * sb * sab)
+  let dt3 := -2 * db * da ^ 2 / (sa * sb * sab)
+  let q2 := dab ^ 2 * da / (2 * a * sab ^ 2)
+  let q3 := dab ^ 2 * db / (2 * b * sab ^ 2)
+  let q23 := dab ^ 2 * (2 - a - b) / sab ^ 3
+  (p2 * u ^ 4 * x2 ^ 2 + p3 * v ^ 4 * x3 ^ 2 + p23 * u ^ 2 * v ^ 2 * x2 * x3) * x1 ^ 2 +
+  (A21 * u ^ 2 * x2 ^ 3 + A31 * v ^ 2 * x3 ^ 3 +
+    (dc2 * u ^ 2 * w ^ 2 + dt2 * u * v * w) * x2 ^ 2 * x3 +
+    (dc3 * v ^ 2 * w ^ 2 + dt3 * u * v * w) * x2 * x3 ^ 2) * x1 +
+  w ^ 2 * x2 * x3 * (q2 * x2 ^ 2 + q3 * x3 ^ 2 + q23 * w ^ 2 * x2 * x3)
+
+/-- Exact algebraic identity: `Π_{W₂} = yᵀ adj(ρ) y + R_w2`. -/
+theorem piW2_eq_adj_add_R {a b x1 x2 x3 u v w : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hba : b < a) :
+    piW2 a b x1 x2 x3 (-u) (-v) (-w) =
+      adjQuad u v w
+        ((a - b) / (a + b) * w * x2 * x3)
+        (-((1 - b) / (1 + b)) * v * x3 * x1)
+        ((1 - a) / (1 + a) * u * x2 * x1) +
+      R_w2 a b x1 x2 x3 u v w := by
+  have h1a : 1 + a ≠ 0 := by linarith
+  have h1b : 1 + b ≠ 0 := by linarith
+  have hab : a + b ≠ 0 := by linarith
+  rw [piW2_eq_quad ha hb hba]
+  unfold A_w2 B_w2 C_w2 adjQuad R_w2
+  dsimp only
+  field_simp [ha.ne', hb.ne', h1a, h1b, hab]
+  ring
+
+/-- Key concavity lemma for Case 1 (`0 < a² ≤ b < a < 1`):
+    `a(1-b)(1-ab) - (a-b)(1+a-2b) ≥ 0`. -/
+lemma case1_poly_nonneg {a b : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hlo : a ^ 2 ≤ b) (hhi : b < a) :
+    0 ≤ a * (1 - b) * (1 - a * b) - (a - b) * (1 + a - 2 * b) := by
+  have hgap : 0 < a - a ^ 2 := by nlinarith
+  set t := (b - a ^ 2) / (a - a ^ 2)
+  have ht0 : 0 ≤ t := div_nonneg (by linarith) hgap.le
+  have ht1 : 0 ≤ 1 - t := by
+    have : t ≤ 1 := (div_le_one hgap).mpr (by linarith)
+    linarith
+  have hb_eq : b = (1 - t) * a ^ 2 + t * a := by
+    simp only [t]; field_simp [hgap.ne']; ring
+  have hid : a * (1 - b) * (1 - a * b) - (a - b) * (1 + a - 2 * b) =
+      (1 - t) * (a ^ 3 * (1 - a) ^ 2 * (2 + a)) +
+      t * (a * (1 - a) ^ 2 * (1 + a)) +
+      t * (1 - t) * (2 - a ^ 2) * (a - a ^ 2) ^ 2 := by
+    rw [hb_eq]; ring
+  rw [hid]
+  have h2a : 0 < 2 - a ^ 2 := by nlinarith
+  have p1 : 0 ≤ (1 - t) * (a ^ 3 * (1 - a) ^ 2 * (2 + a)) := by positivity
+  have p2 : 0 ≤ t * (a * (1 - a) ^ 2 * (1 + a)) := by positivity
+  have p3 : 0 ≤ t * (1 - t) * (2 - a ^ 2) * (a - a ^ 2) ^ 2 := by positivity
+  linarith
+
+/-- Key inequality for Case 2 (`0 < b < a² < a < 1`): `4 p₂ q₂₃ ≥ dc₂²` numerator. -/
+lemma case2_poly_dc2 {a b : ℝ} (hb : 0 < b) (hba : b < a) (ha1 : a < 1) (hcase : b < a ^ 2) :
+    (1 - a) * (a ^ 2 - b) ^ 2 ≤ (1 + a) * (a + b) * (2 - a - b) * (a - b) ^ 2 := by
+  have ha : 0 < a := by linarith
+  have hda : 0 < 1 - a := by linarith
+  have hlt : a ^ 2 - b < a * (a - b) := by nlinarith
+  have hsq : (a ^ 2 - b) ^ 2 ≤ a ^ 2 * (a - b) ^ 2 := by nlinarith [show 0 < a ^ 2 - b by linarith]
+  have hs1 : a ≤ (1 + a) * (a + b) := by
+    calc a = 1 * a := (one_mul a).symm
+      _ ≤ (1 + a) * (a + b) := mul_le_mul (by linarith) (by linarith) ha.le (by linarith)
+  have hs2 : 2 * (1 - a) ≤ 2 - a - b := by linarith
+  have hcoef : a ^ 2 * (1 - a) ≤ (1 + a) * (a + b) * (2 - a - b) := by
+    calc a ^ 2 * (1 - a) ≤ a * (1 - a) := mul_le_mul_of_nonneg_right (by nlinarith) hda.le
+      _ ≤ a * (2 * (1 - a)) := mul_le_mul_of_nonneg_left (by linarith) ha.le
+      _ ≤ ((1 + a) * (a + b)) * (2 - a - b) := mul_le_mul hs1 hs2 (by positivity) (by positivity)
+  calc (1 - a) * (a ^ 2 - b) ^ 2
+      ≤ (1 - a) * (a ^ 2 * (a - b) ^ 2) := mul_le_mul_of_nonneg_left hsq hda.le
+    _ = (a ^ 2 * (1 - a)) * (a - b) ^ 2 := by ring
+    _ ≤ ((1 + a) * (a + b) * (2 - a - b)) * (a - b) ^ 2 :=
+      mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
+
+set_option maxHeartbeats 800000 in
+/-- Unconditional nonnegativity of `R_w2` for ALL `0 < b < a < 1`, `x₁, x₂, x₃ ≥ 0`,
+    and ALL `u, v, w ∈ ℝ` (no `det(ρ) ≥ 0` required!). -/
+theorem R_w2_nonneg {a b x1 x2 x3 u v w : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3) :
+    0 ≤ R_w2 a b x1 x2 x3 u v w := by
+  have ha : 0 < a := by linarith
+  have hda : 0 < 1 - a := by linarith
+  have hdb : 0 < 1 - b := by linarith
+  have hdab : 0 < a - b := by linarith
+  have hsa : 0 < 1 + a := by linarith
+  have hsb : 0 < 1 + b := by linarith
+  have hsab : 0 < a + b := by linarith
+  have h1ab : 0 < 1 - a * b := by nlinarith
+  set sa := 1 + a
+  set sb := 1 + b
+  set sab := a + b
+  set da := 1 - a
+  set db := 1 - b
+  set dab := a - b
+  set p2 := da ^ 3 / sa ^ 3
+  set p3 := db ^ 3 / sb ^ 3
+  set p23 := 2 * da * db * (1 - a * b) / (sa ^ 2 * sb ^ 2)
+  set A21 := da ^ 3 / (2 * a * sa ^ 2)
+  set A31 := db ^ 3 / (2 * b * sb ^ 2)
+  set dc2 := -2 * da ^ 2 * (a ^ 2 - b) / (sa ^ 2 * sab ^ 2)
+  set dc3 := 2 * db ^ 2 * (a - b ^ 2) / (sb ^ 2 * sab ^ 2)
+  set dt2 := -2 * da * db ^ 2 / (sa * sb * sab)
+  set dt3 := -2 * db * da ^ 2 / (sa * sb * sab)
+  set q2 := dab ^ 2 * da / (2 * a * sab ^ 2)
+  set q3 := dab ^ 2 * db / (2 * b * sab ^ 2)
+  set q23 := dab ^ 2 * (2 - a - b) / sab ^ 3
+  -- Shared `dt2` split (independent of case on `b` vs `a²`)
+  set rb := da * (a - b ^ 2) / (a * db ^ 2)
+  set α1 := dab ^ 2 / (a * db * (1 - a * b))
+  have hab2 : 0 < a - b ^ 2 := by nlinarith
+  have hrb_pos : 0 < rb := by simp only [rb]; positivity
+  have h1mrb : 1 - rb = dab ^ 2 / (a * db ^ 2) := by
+    simp only [rb]
+    rw [one_sub_div (by positivity)]
+    congr 1; simp only [da, db, dab]; ring
+  have hrb_le1 : rb ≤ 1 := by
+    have : 0 ≤ dab ^ 2 / (a * db ^ 2) := by positivity
+    linarith only [h1mrb, this]
+  have hα1_pos : 0 < α1 := by simp only [α1]; positivity
+  -- Quadratic 1: kills `rb * dt2` using `A21` and `dc3`
+  have hQ1 : 0 ≤ x1 * x2 * (
+      A21 * (u * x2) ^ 2 + (rb * dt2) * (u * x2) * (v * w * x3) + dc3 * (v * w * x3) ^ 2) := by
+    apply mul_nonneg (mul_nonneg hx1 hx2)
+    apply quad_nonneg_of_disc (by positivity : 0 < A21)
+    have h4 : 4 * A21 * dc3 = rb * dt2 ^ 2 := by
+      have hden1 : 2 * a * sa ^ 2 ≠ 0 := by positivity
+      have hden2 : sb ^ 2 * sab ^ 2 ≠ 0 := by positivity
+      have hden3 : a * db ^ 2 ≠ 0 := by positivity
+      have hden4 : sa * sb * sab ≠ 0 := by positivity
+      simp only [A21, dc3, rb, dt2]
+      field_simp [hden1, hden2, hden3, hden4, hdb.ne']
+      ring
+    rw [h4]
+    have : rb ^ 2 ≤ rb := by nlinarith only [hrb_pos, hrb_le1]
+    nlinarith only [this, sq_nonneg dt2]
+  -- Quadratic 2: kills `(1 - rb) * dt2` using `α1 * p23` and `q2`
+  have hQ2 : 0 ≤ x2 * x3 * (
+      (α1 * p23) * (u * v * x1) ^ 2 + ((1 - rb) * dt2) * (u * v * x1) * (w * x2) +
+      q2 * (w * x2) ^ 2) := by
+    apply mul_nonneg (mul_nonneg hx2 hx3)
+    apply quad_nonneg_of_disc (by positivity : 0 < α1 * p23)
+    have h4 : 4 * (α1 * p23) * q2 = ((1 - rb) * dt2) ^ 2 := by
+      rw [h1mrb]
+      have hden1 : a * db * (1 - a * b) ≠ 0 := by positivity
+      have hden2 : sa ^ 2 * sb ^ 2 ≠ 0 := by positivity
+      have hden3 : 2 * a * sab ^ 2 ≠ 0 := by positivity
+      have hden4 : a * db ^ 2 ≠ 0 := by positivity
+      have hden5 : sa * sb * sab ≠ 0 := by positivity
+      simp only [α1, p23, q2, dt2]
+      field_simp [hden1, hden2, hden3, hden4, hden5, hdb.ne']
+      ring
+    linarith only [h4]
+  have hT_p3 : 0 ≤ p3 * v ^ 4 * x3 ^ 2 * x1 ^ 2 := by positivity
+  -- Split at `a² ≤ b` (`dc2 ≥ 0`) vs `b < a²` (`dc2 < 0`)
+  by_cases hcase : a ^ 2 ≤ b
+  · -- Case 1: `a² ≤ b < a < 1`, so `dc2 ≥ 0`
+    set rc := db * (b - a ^ 2) / (b * da ^ 2)
+    set α2 := dab ^ 2 / (b * da * (1 - a * b))
+    have hrc_nn : 0 ≤ rc := by simp only [rc]; exact div_nonneg (mul_nonneg hdb.le (by linarith)) (by positivity)
+    have h1mrc : 1 - rc = dab ^ 2 / (b * da ^ 2) := by
+      simp only [rc]
+      rw [one_sub_div (by positivity)]
+      congr 1; simp only [da, db, dab]; ring
+    have hrc_le1 : rc ≤ 1 := by
+      have : 0 ≤ dab ^ 2 / (b * da ^ 2) := by positivity
+      linarith only [h1mrc, this]
+    have hα2_pos : 0 < α2 := by simp only [α2]; positivity
+    have hα_sum : α1 + α2 ≤ 1 := by
+      have hp1 := case1_poly_nonneg ha ha1 hcase hba
+      have hba_le : (a - b) / (b * (1 - a)) ≤ 1 / a := by
+        rw [div_le_div_iff₀ (mul_pos hb hda) ha]; nlinarith
+      have hα2_le : α2 ≤ dab / (a * (1 - a * b)) := by
+        have hfact : α2 = dab / (1 - a * b) * ((a - b) / (b * (1 - a))) := by
+          simp only [α2, dab, da]; field_simp [hb.ne', hda.ne', h1ab.ne']
+        rw [hfact]
+        have := mul_le_mul_of_nonneg_left hba_le (div_nonneg hdab.le h1ab.le)
+        calc dab / (1 - a * b) * ((a - b) / (b * (1 - a)))
+            ≤ dab / (1 - a * b) * (1 / a) := this
+          _ = dab / (a * (1 - a * b)) := by field_simp [ha.ne', h1ab.ne']
+      have hα1_add : α1 + dab / (a * (1 - a * b)) ≤ 1 := by
+        simp only [α1]
+        rw [div_add_div _ _ (by positivity) (by positivity), div_le_one (by positivity)]
+        have hid : a * db * (1 - a * b) * (a * (1 - a * b)) -
+            (dab ^ 2 * (a * (1 - a * b)) + a * db * (1 - a * b) * dab) =
+            a * (1 - a * b) * (a * (1 - b) * (1 - a * b) - (a - b) * (1 + a - 2 * b)) := by
+          simp only [db, dab]; ring
+        have : 0 ≤ a * (1 - a * b) * (a * (1 - b) * (1 - a * b) - (a - b) * (1 + a - 2 * b)) :=
+          mul_nonneg (mul_nonneg ha.le h1ab.le) hp1
+        linarith only [hid, this]
+      linarith only [hα2_le, hα1_add]
+    -- Quadratic 3: kills `rc * dt3` using `A31` and `dc2`
+    have hQ3 : 0 ≤ x1 * x3 * (
+        A31 * (v * x3) ^ 2 + (rc * dt3) * (v * x3) * (u * w * x2) + dc2 * (u * w * x2) ^ 2) := by
+      apply mul_nonneg (mul_nonneg hx1 hx3)
+      apply quad_nonneg_of_disc (by positivity : 0 < A31)
+      have h4 : 4 * A31 * dc2 = rc * dt3 ^ 2 := by
+        have hden1 : 2 * b * sb ^ 2 ≠ 0 := by positivity
+        have hden2 : sa ^ 2 * sab ^ 2 ≠ 0 := by positivity
+        have hden3 : b * da ^ 2 ≠ 0 := by positivity
+        have hden4 : sa * sb * sab ≠ 0 := by positivity
+        simp only [A31, dc2, rc, dt3]
+        field_simp [hden1, hden2, hden3, hden4, hda.ne']
+        ring
+      rw [h4]
+      have : rc ^ 2 ≤ rc := by nlinarith only [hrc_nn, hrc_le1]
+      nlinarith only [this, sq_nonneg dt3]
+    -- Quadratic 4: kills `(1 - rc) * dt3` using `α2 * p23` and `q3`
+    have hQ4 : 0 ≤ x2 * x3 * (
+        (α2 * p23) * (u * v * x1) ^ 2 + ((1 - rc) * dt3) * (u * v * x1) * (w * x3) +
+        q3 * (w * x3) ^ 2) := by
+      apply mul_nonneg (mul_nonneg hx2 hx3)
+      apply quad_nonneg_of_disc (by positivity : 0 < α2 * p23)
+      have h4 : 4 * (α2 * p23) * q3 = ((1 - rc) * dt3) ^ 2 := by
+        rw [h1mrc]
+        have hden1 : b * da * (1 - a * b) ≠ 0 := by positivity
+        have hden2 : sa ^ 2 * sb ^ 2 ≠ 0 := by positivity
+        have hden3 : 2 * b * sab ^ 2 ≠ 0 := by positivity
+        have hden4 : b * da ^ 2 ≠ 0 := by positivity
+        have hden5 : sa * sb * sab ≠ 0 := by positivity
+        have h1ab' : 1 - b * a ≠ 0 := by linarith only [h1ab]
+        simp only [α2, p23, q3, dt3]
+        field_simp [hden1, hden2, hden3, hden4, hden5, hda.ne', h1ab.ne', h1ab']
+        ring
+      linarith only [h4]
+    have hrem_p2 : 0 ≤ p2 * u ^ 4 * x2 ^ 2 * x1 ^ 2 := by positivity
+    have hrem_q23 : 0 ≤ q23 * w ^ 4 * x2 ^ 2 * x3 ^ 2 := by
+      have : 0 < 2 - a - b := by linarith only [ha1, hba]
+      simp only [q23]; positivity
+    have hrem_p23 : 0 ≤ (1 - α1 - α2) * p23 * u ^ 2 * v ^ 2 * x2 * x3 * x1 ^ 2 := by
+      have : 0 ≤ 1 - α1 - α2 := by linarith only [hα_sum]
+      positivity
+    have hdecomp : R_w2 a b x1 x2 x3 u v w =
+        x1 * x2 * (A21 * (u * x2) ^ 2 + (rb * dt2) * (u * x2) * (v * w * x3) + dc3 * (v * w * x3) ^ 2) +
+        x2 * x3 * ((α1 * p23) * (u * v * x1) ^ 2 + ((1 - rb) * dt2) * (u * v * x1) * (w * x2) + q2 * (w * x2) ^ 2) +
+        x1 * x3 * (A31 * (v * x3) ^ 2 + (rc * dt3) * (v * x3) * (u * w * x2) + dc2 * (u * w * x2) ^ 2) +
+        x2 * x3 * ((α2 * p23) * (u * v * x1) ^ 2 + ((1 - rc) * dt3) * (u * v * x1) * (w * x3) + q3 * (w * x3) ^ 2) +
+        p2 * u ^ 4 * x2 ^ 2 * x1 ^ 2 + p3 * v ^ 4 * x3 ^ 2 * x1 ^ 2 +
+        q23 * w ^ 4 * x2 ^ 2 * x3 ^ 2 +
+        (1 - α1 - α2) * p23 * u ^ 2 * v ^ 2 * x2 * x3 * x1 ^ 2 := by
+      unfold R_w2; dsimp only; ring
+    rw [hdecomp]
+    linarith only [hQ1, hQ2, hQ3, hQ4, hrem_p2, hT_p3, hrem_q23, hrem_p23]
+  · -- Case 2: `0 < b < a² < a < 1`, so `dc2 < 0`
+    push Not at hcase
+    set α2 := b * da ^ 3 / ((1 - a * b) * dab ^ 2)
+    have hα2_pos : 0 < α2 := by simp only [α2]; positivity
+    -- Exact 2-line proof of `α1 + α2 ≤ 1`
+    have hα_sum : α1 + α2 ≤ 1 := by
+      simp only [α1, α2]
+      rw [div_add_div _ _ (by positivity) (by positivity), div_le_one (by positivity)]
+      have h1 : a * (1 - a) * (1 - b) ≤ a * (1 - b) * (1 - a * b) - (a - b) ^ 2 := by
+        have hid : a * (1 - b) * (1 - a * b) - (a - b) ^ 2 - a * (1 - a) * (1 - b) =
+            b * (1 - a) * (a * (1 - b) + (a - b)) := by ring
+        have : 0 ≤ b * (1 - a) * (a * (1 - b) + (a - b)) := by positivity
+        linarith
+      have h2 : b * (1 - a) ^ 2 ≤ (a - b) ^ 2 := by
+        have ha_sub : a * (1 - a) < a - b := by nlinarith
+        nlinarith [sq_nonneg (a - b)]
+      have hmul : a * b * (1 - b) * (1 - a) ^ 3 ≤
+          (a - b) ^ 2 * (a * (1 - b) * (1 - a * b) - (a - b) ^ 2) := by
+        calc a * b * (1 - b) * (1 - a) ^ 3
+            = (b * (1 - a) ^ 2) * (a * (1 - a) * (1 - b)) := by ring
+          _ ≤ (a - b) ^ 2 * (a * (1 - b) * (1 - a * b) - (a - b) ^ 2) :=
+            mul_le_mul h2 h1 (by positivity) (sq_nonneg _)
+      have hscale : (1 - a * b) * (
+          (a - b) ^ 2 * (a * (1 - b) * (1 - a * b) - (a - b) ^ 2) -
+          a * b * (1 - b) * (1 - a) ^ 3) =
+          a * db * (1 - a * b) * ((1 - a * b) * dab ^ 2) -
+          (dab ^ 2 * ((1 - a * b) * dab ^ 2) + a * db * (1 - a * b) * (b * da ^ 3)) := by
+        simp only [da, db, dab]; ring
+      have hnn := mul_nonneg h1ab.le (sub_nonneg.mpr hmul)
+      linarith only [hscale, hnn]
+    -- Quadratic 3': kills all of `dt3` using `α2 * p23` and `q3`
+    have hQ3' : 0 ≤ x2 * x3 * (
+        (α2 * p23) * (u * v * x1) ^ 2 + dt3 * (u * v * x1) * (w * x3) + q3 * (w * x3) ^ 2) := by
+      apply mul_nonneg (mul_nonneg hx2 hx3)
+      apply quad_nonneg_of_disc (by positivity : 0 < α2 * p23)
+      have h4 : 4 * (α2 * p23) * q3 = dt3 ^ 2 := by
+        have hden1 : (1 - a * b) * dab ^ 2 ≠ 0 := by positivity
+        have hden2 : sa ^ 2 * sb ^ 2 ≠ 0 := by positivity
+        have hden3 : 2 * b * sab ^ 2 ≠ 0 := by positivity
+        have hden4 : sa * sb * sab ≠ 0 := by positivity
+        have h1ab' : 1 - b * a ≠ 0 := by linarith only [h1ab]
+        simp only [α2, p23, q3, dt3]
+        field_simp [hden1, hden2, hden3, hden4, hb.ne', h1ab.ne', h1ab']
+        ring
+      linarith only [h4]
+    -- Quadratic 4': kills `dc2` using `p2` and `q23`
+    have hQ4' : 0 ≤ x2 ^ 2 * (
+        p2 * (u ^ 2 * x1) ^ 2 + dc2 * (u ^ 2 * x1) * (w ^ 2 * x3) + q23 * (w ^ 2 * x3) ^ 2) := by
+      apply mul_nonneg (sq_nonneg x2)
+      apply quad_nonneg_of_disc (by positivity : 0 < p2)
+      have hnum : da * (a ^ 2 - b) ^ 2 ≤ sa * sab * (2 - a - b) * dab ^ 2 :=
+        case2_poly_dc2 hb hba ha1 hcase
+      have hdiff : 4 * p2 * q23 - dc2 ^ 2 =
+          (4 * da ^ 3 / (sa ^ 4 * sab ^ 4)) *
+            (sa * sab * (2 - a - b) * dab ^ 2 - da * (a ^ 2 - b) ^ 2) := by
+        simp only [p2, q23, dc2]; field_simp [hsa.ne', hsab.ne']; ring
+      have hnn : 0 ≤ (4 * da ^ 3 / (sa ^ 4 * sab ^ 4)) *
+            (sa * sab * (2 - a - b) * dab ^ 2 - da * (a ^ 2 - b) ^ 2) :=
+        mul_nonneg (by positivity) (sub_nonneg.mpr hnum)
+      linarith only [hdiff, hnn]
+    have hrem_A31 : 0 ≤ A31 * v ^ 2 * x3 ^ 3 * x1 := by positivity
+    have hrem_p23 : 0 ≤ (1 - α1 - α2) * p23 * u ^ 2 * v ^ 2 * x2 * x3 * x1 ^ 2 := by
+      have : 0 ≤ 1 - α1 - α2 := by linarith only [hα_sum]
+      positivity
+    have hdecomp : R_w2 a b x1 x2 x3 u v w =
+        x1 * x2 * (A21 * (u * x2) ^ 2 + (rb * dt2) * (u * x2) * (v * w * x3) + dc3 * (v * w * x3) ^ 2) +
+        x2 * x3 * ((α1 * p23) * (u * v * x1) ^ 2 + ((1 - rb) * dt2) * (u * v * x1) * (w * x2) + q2 * (w * x2) ^ 2) +
+        x2 * x3 * ((α2 * p23) * (u * v * x1) ^ 2 + dt3 * (u * v * x1) * (w * x3) + q3 * (w * x3) ^ 2) +
+        x2 ^ 2 * (p2 * (u ^ 2 * x1) ^ 2 + dc2 * (u ^ 2 * x1) * (w ^ 2 * x3) + q23 * (w ^ 2 * x3) ^ 2) +
+        p3 * v ^ 4 * x3 ^ 2 * x1 ^ 2 + A31 * v ^ 2 * x3 ^ 3 * x1 +
+        (1 - α1 - α2) * p23 * u ^ 2 * v ^ 2 * x2 * x3 * x1 ^ 2 := by
+      unfold R_w2; dsimp only; ring
+    rw [hdecomp]
+    linarith only [hQ1, hQ2, hQ3', hQ4', hT_p3, hrem_A31, hrem_p23]
+
+/-! ## Section 3: Master Theorems — Complete Closure of `Π_{W₂}(a, Λ) ≥ 0` -/
+
+/-- **Master Theorem (`piW2_nonneg_of_neg`):**
+    For ALL `0 < b < a < 1`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `u, v, w ∈ ℝ` with
+    `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`, `Π_{W₂}(a, b, x, -u, -v, -w) ≥ 0`. -/
+theorem piW2_nonneg_of_neg {a b x1 x2 x3 u v w : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hv_le : v ^ 2 ≤ 1) (hw_le : w ^ 2 ≤ 1)
+    (hdet : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) :
+    0 ≤ piW2 a b x1 x2 x3 (-u) (-v) (-w) := by
+  have ha : 0 < a := by linarith
+  rw [piW2_eq_adj_add_R ha hb hba]
+  exact add_nonneg (adjQuad_nonneg hv_le hw_le hdet) (R_w2_nonneg hb hba ha1 hx1 hx2 hx3)
+
+/-- **Master Theorem (`piW2_nonneg_tau_neg`):**
+    For ALL `0 < b < a < 1`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `ρ₁₂, ρ₁₃, ρ₂₃ ∈ ℝ` with
+    `ρ₁₃² ≤ 1`, `ρ₂₃² ≤ 1`, `det(ρ) = 1 - ρ₁₂² - ρ₁₃² - ρ₂₃² + 2 ρ₁₂ ρ₁₃ ρ₂₃ ≥ 0`
+    (all implied by `ρ ⪰ 0`), and `τ = ρ₁₂ ρ₁₃ ρ₂₃ ≤ 0`,
+    `Π_{W₂}(a, b, x₁, x₂, x₃, ρ₁₂, ρ₁₃, ρ₂₃) ≥ 0`. -/
+theorem piW2_nonneg_tau_neg {a b x1 x2 x3 r12 r13 r23 : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr13_le : r13 ^ 2 ≤ 1) (hr23_le : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ 1 - r12 ^ 2 - r13 ^ 2 - r23 ^ 2 + 2 * r12 * r13 * r23)
+    (htau : r12 * r13 * r23 ≤ 0) :
+    0 ≤ piW2 a b x1 x2 x3 r12 r13 r23 := by
+  set u := |r12|
+  set v := |r13|
+  set w := |r23|
+  have htau_eq : r12 * r13 * r23 = -u * v * w := by
+    have habs : |r12 * r13 * r23| = u * v * w := by
+      simp [u, v, w, abs_mul]
+    linarith [abs_of_nonpos htau]
+  have hdet' : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w := by
+    simp only [u, v, w, sq_abs]
+    linarith
+  have hv_le : v ^ 2 ≤ 1 := by simpa only [v, sq_abs] using hr13_le
+  have hw_le : w ^ 2 ≤ 1 := by simpa only [w, sq_abs] using hr23_le
+  have heq : piW2 a b x1 x2 x3 r12 r13 r23 = piW2 a b x1 x2 x3 (-u) (-v) (-w) := by
+    unfold piW2 piW
+    dsimp only
+    simp only [neg_sq, u, v, w, sq_abs, htau_eq]
+    ring
+  rw [heq]
+  exact piW2_nonneg_of_neg hb hba ha1 hx1 hx2 hx3 hv_le hw_le hdet'
+
+/-- **Quadratic Closure Corollary (`piW2_quad_closure`):**
+    For ALL `0 < b < a < 1`, ALL `x₂, x₃ ≥ 0`, and ALL `u, v, w ∈ ℝ` with
+    `v² ≤ 1`, `w² ≤ 1`, `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`:
+    `0 ≤ A ∧ 0 ≤ C ∧ (0 ≤ B ∨ B² ≤ 4 * A * C)`. -/
+theorem piW2_quad_closure {a b x2 x3 u v w : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hv_le : v ^ 2 ≤ 1) (hw_le : w ^ 2 ≤ 1)
+    (hdet : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) :
+    let A := A_w2 a b x2 x3 u v w
+    let B := B_w2 a b x2 x3 u v w
+    let C := C_w2 a b x2 x3 w
+    0 ≤ A ∧ 0 ≤ C ∧ (0 ≤ B ∨ B ^ 2 ≤ 4 * A * C) := by
+  have ha : 0 < a := by linarith
+  have hall : ∀ x1 : ℝ, 0 ≤ x1 →
+      0 ≤ A_w2 a b x2 x3 u v w * x1 ^ 2 + B_w2 a b x2 x3 u v w * x1 + C_w2 a b x2 x3 w := by
+    intro x1 hx1
+    rw [← piW2_eq_quad ha hb hba]
+    exact piW2_nonneg_of_neg hb hba ha1 hx1 hx2 hx3 hv_le hw_le hdet
+  have hC : 0 ≤ C_w2 a b x2 x3 w := by simpa using hall 0 le_rfl
+  have hA : 0 ≤ A_w2 a b x2 x3 u v w := by
+    by_contra hlt; push Not at hlt
+    set A := A_w2 a b x2 x3 u v w
+    set B := B_w2 a b x2 x3 u v w
+    set C := C_w2 a b x2 x3 w
+    set x1 : ℝ := max 1 ((|B| + C + 1) / (-A))
+    have hx1_ge1 : 1 ≤ x1 := le_max_left _ _
+    have hx1_bd : (|B| + C + 1) / (-A) ≤ x1 := le_max_right _ _
+    have hmul : |B| + C + 1 ≤ (-A) * x1 := by
+      have := (div_le_iff₀ (by linarith : 0 < -A)).mp hx1_bd
+      linarith
+    have hneg : A * x1 ^ 2 + B * x1 + C < 0 := by
+      have hBx : B * x1 ≤ |B| * x1 := mul_le_mul_of_nonneg_right (le_abs_self B) (by linarith)
+      have hCx : C ≤ C * x1 := le_mul_of_one_le_right hC hx1_ge1
+      nlinarith
+    linarith [hall x1 (by linarith)]
+  refine ⟨hA, hC, ?_⟩
+  by_cases hB : 0 ≤ B_w2 a b x2 x3 u v w
+  · exact Or.inl hB
+  · right
+    push Not at hB
+    set A := A_w2 a b x2 x3 u v w
+    set B := B_w2 a b x2 x3 u v w
+    set C := C_w2 a b x2 x3 w
+    rcases eq_or_lt_of_le hA with hA0 | hApos
+    · set x1 : ℝ := (C + 1) / (-B)
+      have hx1 : 0 ≤ x1 := div_nonneg (by linarith) (by linarith)
+      have hval := hall x1 hx1
+      rw [← hA0] at hval
+      have : B * x1 + C = -1 := by simp only [x1]; field_simp [hB.ne]; ring
+      linarith
+    · have hx1 : 0 ≤ -B / (2 * A) := div_nonneg (by linarith) (by linarith)
+      have hval := hall (-B / (2 * A)) hx1
+      have hsq : 4 * A * (A * (-B / (2 * A)) ^ 2 + B * (-B / (2 * A)) + C) =
+          4 * A * C - B ^ 2 := by
+        field_simp [hApos.ne']; ring
+      nlinarith
+
+-- Axiom verification
+
+end OP25_CLOSE_W2
+
+-- ============================================================================
+-- Merged verbatim from Main_w0_split_w2.lean (OP25_W0_SPLIT_W2)
+-- ============================================================================
+
+
+/-!
+# OP-2.5 (P6, M = 3, τ < 0): Complete Unconditional Closure of `Π_{W₀}(a, Λ) ≥ 0`
+
+For `λ = (1, a, b)` with `0 < b < a < 1` and `W₀ = (0, 1 - a, 1 - b)`,
+we prove unconditionally that for ALL `x₁, x₂, x₃ ≥ 0` and ALL `ρ₁₂, ρ₁₃, ρ₂₃ ∈ ℝ`
+with `det(ρ) = 1 - ρ₁₂² - ρ₁₃² - ρ₂₃² + 2 ρ₁₂ ρ₁₃ ρ₂₃ ≥ 0` and `τ = ρ₁₂ ρ₁₃ ρ₂₃ ≤ 0`:
+
+  `Π_{W₀}(a, b, x₁, x₂, x₃, ρ₁₂, ρ₁₃, ρ₂₃) ≥ 0`.
+
+## Proof Architecture (Zero `sorry`, Zero `native_decide`, Zero Case Splits!)
+
+1. **Exact Sign Reduction**:
+   Setting `u = |ρ₁₂|`, `v = |ρ₁₃|`, `w = |ρ₂₃| ≥ 0`, since `τ ≤ 0` we have `τ = -u v w`,
+   `ρ_ij² = u_ij²`, and `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0` (which automatically
+   implies `u² ≤ 1`, `v² ≤ 1`, `w² ≤ 1`).
+2. **Exact Rational Adjugate Decomposition** (`piW0_eq_adj_add_R`):
+   `Π_{W₀} = (1 / a) · yᵀ adj(ρ) y + R_w0(a, b, x₁, x₂, x₃, u, v, w)`
+   with
+   `y = (2 a (a - b) / (a + b)² · w x₂ x₃, -2 a (1 - b) / ((a + b)(1 + b)) · v x₃ x₁, (1 - a) / (1 + a) · u x₂ x₁)`.
+   This single rational adjugate term cancels the `u² x₁² x₂²` and `u v w x₁² x₂ x₃` terms
+   identically (zero `p₂_u2` and zero `p₂₃_uvw`!), leaving ONLY two negative terms (`dt2`, `dt3`)
+   and 12 strictly positive terms (`p2_u4, p3_v2, p3_v4, p23, A21, A31, dc2, dc3, q2, q3, q23_0, q23_w2`).
+3. **Unconditional Nonnegativity of `R_w0` via 4 Disjoint Binary Quadratics** (`R_w0_nonneg`):
+   Using zero-negative-monomial simplex certificates in `(x, y, z) = (a - b, b, 1 - a) > 0`:
+   - `cert_dc3_pos` (8 positive terms, 0 negative)
+   - `cert_dt2_neg` (6 positive terms, 0 negative) and `cert_dt3_neg` (11 positive terms, 0 negative)
+   - `cert_E2_pos` (8 positive terms, 0 negative): `dt2² ≤ 4 X₂ + 4 Y₂`, where `X₂ = A₂₁ dc₃`, `Y₂ = p₂₃ q₂`
+   - `cert_S3_pos` (32 positive terms, 0 negative): `(T₃ - 4 X₃ - 4 Y₃)² ≤ 64 X₃ Y₃`, where
+     `X₃ = A₃₁ dc₂`, `Y₃ = p₃_v2 q₂₃_0`, `T₃ = dt₃²`
+   These give 4 completely **disjoint** binary quadratics `Q₁(A₂₁, dc₃)`, `Q₂(p₂₃, q₂)`,
+   `Q₃(A₃₁, dc₂)`, `Q₄(p₃_v2, q₂₃_0)` (with `Q₄` using only `0 ≤ u ≤ 1` since `dt₃ < 0`),
+   plus 4 untouched positive leftover terms `p2_u4, p3_v4, q3, q23_w2`.
+4. **Master Theorems & Quadratic Closure Corollary**:
+   `piW0_nonneg_of_neg`, `piW0_nonneg_tau_neg`, `piW0_quad_closure`.
+-/
+
+namespace OP25_W0_SPLIT_W2
+
+/-! ## Section 1: Elementary Quadratic & Splitting Lemmas -/
+
+/-- Square-root-free binary quadratic nonnegativity. -/
+lemma quad_nonneg_of_disc {a b c u v : ℝ} (ha : 0 < a) (hd : b ^ 2 ≤ 4 * a * c) :
+    0 ≤ a * u ^ 2 + b * u * v + c * v ^ 2 := by
+  have h1 : 0 ≤ (2 * a * u + b * v) ^ 2 + (4 * a * c - b ^ 2) * v ^ 2 := by
+    nlinarith [sq_nonneg (2 * a * u + b * v), sq_nonneg v]
+  have h2 : 4 * a * (a * u ^ 2 + b * u * v + c * v ^ 2) =
+      (2 * a * u + b * v) ^ 2 + (4 * a * c - b ^ 2) * v ^ 2 := by ring
+  nlinarith
+
+/-- From a polynomial condition, deduce `T ≤ 2 √X + 2 √Y`. -/
+lemma two_sqrt_ge_of_poly {X Y T : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y) (_hT : 0 ≤ T)
+    (h : T ^ 2 ≤ 4 * X + 4 * Y ∨ (T ^ 2 - 4 * X - 4 * Y) ^ 2 ≤ 64 * X * Y) :
+    T ≤ 2 * Real.sqrt X + 2 * Real.sqrt Y := by
+  have hsq : T ^ 2 ≤ (2 * Real.sqrt X + 2 * Real.sqrt Y) ^ 2 := by
+    have hexp : (2 * Real.sqrt X + 2 * Real.sqrt Y) ^ 2 =
+        4 * X + 4 * Y + 8 * Real.sqrt (X * Y) := by
+      have hxs : Real.sqrt X ^ 2 = X := Real.sq_sqrt hX
+      have hys : Real.sqrt Y ^ 2 = Y := Real.sq_sqrt hY
+      have hxy : Real.sqrt X * Real.sqrt Y = Real.sqrt (X * Y) := (Real.sqrt_mul hX Y).symm
+      nlinarith
+    rw [hexp]
+    rcases h with h1 | h2
+    · linarith [Real.sqrt_nonneg (X * Y)]
+    · have hrt : T ^ 2 - 4 * X - 4 * Y ≤ Real.sqrt (64 * X * Y) := by
+        calc T ^ 2 - 4 * X - 4 * Y
+            ≤ |T ^ 2 - 4 * X - 4 * Y| := le_abs_self _
+          _ = Real.sqrt ((T ^ 2 - 4 * X - 4 * Y) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
+          _ ≤ Real.sqrt (64 * X * Y) := Real.sqrt_le_sqrt h2
+      have hs64 : Real.sqrt (64 * X * Y) = 8 * Real.sqrt (X * Y) := by
+        have : (64 : ℝ) * X * Y = 8 ^ 2 * (X * Y) := by ring
+        rw [this, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+      linarith
+  nlinarith [Real.sqrt_nonneg X, Real.sqrt_nonneg Y]
+
+/-- Given `T ≤ 2 √X + 2 √Y`, there exists `r : ℝ` splitting `T = r T + (1 - r) T`
+    such that `(r T)² ≤ 4 X` and `((1 - r) T)² ≤ 4 Y`. -/
+lemma exists_split_of_two_sqrt {X Y T : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y) (hT : 0 ≤ T)
+    (h : T ≤ 2 * Real.sqrt X + 2 * Real.sqrt Y) :
+    ∃ r : ℝ, 0 ≤ r ∧ r ≤ 1 ∧ (r * T) ^ 2 ≤ 4 * X ∧ ((1 - r) * T) ^ 2 ≤ 4 * Y := by
+  rcases eq_or_lt_of_le hT with rfl | hTpos
+  · exact ⟨0, le_rfl, by norm_num, by simp; linarith, by simp; linarith⟩
+  · refine ⟨min 1 (2 * Real.sqrt X / T), ?_, min_le_left _ _, ?_, ?_⟩
+    · exact le_min (by norm_num) (div_nonneg (by positivity) hTpos.le)
+    · have h1 : min 1 (2 * Real.sqrt X / T) * T ≤ 2 * Real.sqrt X := by
+        calc min 1 (2 * Real.sqrt X / T) * T
+            ≤ (2 * Real.sqrt X / T) * T := mul_le_mul_of_nonneg_right (min_le_right _ _) hTpos.le
+          _ = 2 * Real.sqrt X := div_mul_cancel₀ _ hTpos.ne'
+      have h0 : 0 ≤ min 1 (2 * Real.sqrt X / T) * T :=
+        mul_nonneg (le_min (by norm_num) (div_nonneg (by positivity) hTpos.le)) hTpos.le
+      nlinarith [Real.sq_sqrt hX]
+    · have h0 : 0 ≤ (1 - min 1 (2 * Real.sqrt X / T)) * T :=
+        mul_nonneg (by linarith [min_le_left (1 : ℝ) (2 * Real.sqrt X / T)]) hTpos.le
+      have h1 : (1 - min 1 (2 * Real.sqrt X / T)) * T ≤ 2 * Real.sqrt Y := by
+        by_cases hc : 1 ≤ 2 * Real.sqrt X / T
+        · rw [min_eq_left hc]; simp
+        · push Not at hc
+          rw [min_eq_right hc.le]
+          have : (1 - 2 * Real.sqrt X / T) * T = T - 2 * Real.sqrt X := by
+            field_simp [hTpos.ne']
+          linarith
+      nlinarith [Real.sq_sqrt hY]
+
+/-! ## Section 2: Definitions & Adjugate Quadratic Form -/
+
+/-- Exact 18-term expansion of `Π_W(a, Λ)` (matching `Main_tn_amgm.lean` & `Main_close_w2.lean`). -/
+noncomputable def piW (l1 l2 l3 w1 w2 w3 x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  let s12 := l1 + l2; let s13 := l1 + l3; let s23 := l2 + l3
+  let A12 := w1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * s12 ^ 2)
+  let A21 := w2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * s12 ^ 2)
+  let A13 := w1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * s13 ^ 2)
+  let A31 := w3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * s13 ^ 2)
+  let A23 := w2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * s23 ^ 2)
+  let A32 := w3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * s23 ^ 2)
+  let B12 := (l2 - l1) * (w1 * l2 - w2 * l1) / (l1 * l2 * s12 ^ 2)
+  let B13 := (l3 - l1) * (w1 * l3 - w3 * l1) / (l1 * l3 * s13 ^ 2)
+  let B23 := (l3 - l2) * (w2 * l3 - w3 * l2) / (l2 * l3 * s23 ^ 2)
+  let C12 := 2 * (l1 - l2) * (w1 - w2) / s12 ^ 3
+  let C13 := 2 * (l1 - l3) * (w1 - w3) / s13 ^ 3
+  let C23 := 2 * (l2 - l3) * (w2 - w3) / s23 ^ 3
+  let c1 := 2 * (2 * (l1 ^ 2 - l2 * l3) * w1 + (l3 ^ 2 - l1 ^ 2) * w2 + (l2 ^ 2 - l1 ^ 2) * w3) / (s12 ^ 2 * s13 ^ 2)
+  let c2 := 2 * (2 * (l2 ^ 2 - l1 * l3) * w2 + (l3 ^ 2 - l2 ^ 2) * w1 + (l1 ^ 2 - l2 ^ 2) * w3) / (s12 ^ 2 * s23 ^ 2)
+  let c3 := 2 * (2 * (l3 ^ 2 - l1 * l2) * w3 + (l2 ^ 2 - l3 ^ 2) * w1 + (l1 ^ 2 - l3 ^ 2) * w2) / (s13 ^ 2 * s23 ^ 2)
+  let den := s12 * s13 * s23
+  let t1 := 2 * ((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * w1 + l1 * (l1 - l3) * w2 + l1 * (l1 - l2) * w3) / (l1 * den)
+  let t2 := 2 * ((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * w2 + l2 * (l2 - l3) * w1 + l2 * (l2 - l1) * w3) / (l2 * den)
+  let t3 := 2 * ((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * w3 + l3 * (l3 - l2) * w1 + l3 * (l3 - l1) * w2) / (l3 * den)
+  let q12 := r12 ^ 2; let q13 := r13 ^ 2; let q23 := r23 ^ 2
+  let tau := r12 * r13 * r23
+  (A12 * x1 ^ 3 * x2 + A21 * x2 ^ 3 * x1) * q12 +
+  (A13 * x1 ^ 3 * x3 + A31 * x3 ^ 3 * x1) * q13 +
+  (A23 * x2 ^ 3 * x3 + A32 * x3 ^ 3 * x2) * q23 +
+  q12 * (B12 + C12 * q12) * x1 ^ 2 * x2 ^ 2 +
+  q13 * (B13 + C13 * q13) * x1 ^ 2 * x3 ^ 2 +
+  q23 * (B23 + C23 * q23) * x2 ^ 2 * x3 ^ 2 +
+  (c1 * q12 * q13 + t1 * tau) * x1 ^ 2 * x2 * x3 +
+  (c2 * q12 * q23 + t2 * tau) * x1 * x2 ^ 2 * x3 +
+  (c3 * q13 * q23 + t3 * tau) * x1 * x2 * x3 ^ 2
+
+/-- Specialization `Π_{W₀}(a, b, x, ρ)` with `λ = (1, a, b)` and `W₀ = (0, 1 - a, 1 - b)`. -/
+noncomputable def piW0 (a b x1 x2 x3 r12 r13 r23 : ℝ) : ℝ :=
+  piW 1 a b 0 (1 - a) (1 - b) x1 x2 x3 r12 r13 r23
+
+/-- Exact quadratic form `yᵀ adj(ρ) y` for `ρ` with off-diagonals `(-u, -v, -w)`. -/
+def adjQuad (u v w y1 y2 y3 : ℝ) : ℝ :=
+  (1 - w ^ 2) * y1 ^ 2 + (1 - v ^ 2) * y2 ^ 2 + (1 - u ^ 2) * y3 ^ 2 +
+  2 * (u + v * w) * y1 * y2 + 2 * (v + u * w) * y1 * y3 + 2 * (w + u * v) * y2 * y3
+
+/-- For any `u, v, w ∈ ℝ` with `v² ≤ 1`, `w² ≤ 1`, and `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`,
+    `adjQuad u v w y1 y2 y3 ≥ 0` for all `y1, y2, y3 ∈ ℝ`. -/
+lemma adjQuad_nonneg {u v w y1 y2 y3 : ℝ}
+    (hv_le : v ^ 2 ≤ 1) (hw_le : w ^ 2 ≤ 1)
+    (hdet : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) :
+    0 ≤ adjQuad u v w y1 y2 y3 := by
+  rcases eq_or_lt_of_le hw_le with hw1 | hwlt
+  · have hsum : (u + v * w) ^ 2 = 0 := by
+      have h2 : (1 - w ^ 2) * (1 - v ^ 2) - (u + v * w) ^ 2 =
+          1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w := by ring
+      nlinarith [sq_nonneg (u + v * w)]
+    have huv : u = -v * w := by
+      have : u + v * w = 0 := sq_eq_zero_iff.mp hsum
+      linarith
+    have hq : adjQuad u v w y1 y2 y3 =
+        (1 - v ^ 2) * (y2 + w * y3) ^ 2 + (1 - w ^ 2) * (y1 + v * y3) ^ 2 +
+        (1 - v ^ 2) * (1 - w ^ 2) * y3 ^ 2 := by
+      unfold adjQuad; rw [huv]; ring
+    rw [hq, hw1]; norm_num; nlinarith [sq_nonneg (y2 + w * y3)]
+  · have hpos : 0 < 1 - w ^ 2 := by linarith
+    have hid : (1 - w ^ 2) * adjQuad u v w y1 y2 y3 =
+        ((1 - w ^ 2) * y1 + (u + v * w) * y2 + (v + u * w) * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (y2 + w * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (1 - w ^ 2) * y3 ^ 2 := by
+      unfold adjQuad; ring
+    have hrhs : 0 ≤ ((1 - w ^ 2) * y1 + (u + v * w) * y2 + (v + u * w) * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (y2 + w * y3) ^ 2 +
+        (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (1 - w ^ 2) * y3 ^ 2 := by
+      have t1 : 0 ≤ ((1 - w ^ 2) * y1 + (u + v * w) * y2 + (v + u * w) * y3) ^ 2 := sq_nonneg _
+      have t2 : 0 ≤ (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (y2 + w * y3) ^ 2 :=
+        mul_nonneg hdet (sq_nonneg _)
+      have t3 : 0 ≤ (1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) * (1 - w ^ 2) * y3 ^ 2 :=
+        mul_nonneg (mul_nonneg hdet hpos.le) (sq_nonneg _)
+      linarith
+    nlinarith
+
+/-! ## Section 3: Exact Rational Adjugate Decomposition for `W₀` -/
+
+/-- Exact remainder `R_w0 = Π_{W₀} - (1 / a) · yᵀ adj(ρ) y`.
+    Only two negative terms (`dt2`, `dt3`); all other 12 coefficients are strictly positive
+    for all `0 < b < a < 1`. -/
+noncomputable def R_w0 (a b x1 x2 x3 u v w : ℝ) : ℝ :=
+  let sa := 1 + a; let sb := 1 + b; let sab := a + b
+  let da := 1 - a; let db := 1 - b; let dab := a - b
+  let s1 := 2 * a * dab / sab ^ 2
+  let s2 := 2 * a * db / (sab * sb)
+  let s3 := da / sa
+  let p2_u4 := da ^ 3 / (a * sa ^ 3)
+  let p3_v2 := dab ^ 2 * db ^ 2 / (b * sab ^ 2 * sb ^ 2)
+  let p3_v4 := 2 * db ^ 2 * (2 * a * sb - sab ^ 2) / (sab ^ 2 * sb ^ 3)
+  let p23 := 2 * da * db * (2 - a ^ 2 - b ^ 2) / (sa ^ 2 * sb ^ 2 * sab)
+  let A21 := da ^ 3 / (2 * a ^ 2 * sa ^ 2)
+  let A31 := db ^ 3 / (2 * b ^ 2 * sb ^ 2)
+  let dc2 := 2 * da ^ 2 * db / (sa ^ 2 * sab ^ 2)
+  let dc3 := 2 * (2 * (b ^ 2 - a) * db + (1 - b ^ 2) * da) / (sb ^ 2 * sab ^ 2) +
+             8 * a * dab * db / (sb * sab ^ 3)
+  let dt2 := -2 * ((1 + b ^ 2 - a - a * b) * da - a * da * db) / (a * sa * sb * sab) -
+             2 * s1 * s3 / a
+  let dt3 := -2 * ((1 + a ^ 2 - b - a * b) * db - b * db * da) / (b * sa * sb * sab) +
+             2 * s1 * s2 / a
+  let q2 := dab ^ 2 * da / (2 * a ^ 2 * sab ^ 2)
+  let q3 := dab ^ 2 * db / (2 * b ^ 2 * sab ^ 2)
+  let q23_0 := dab ^ 2 * (sab ^ 2 - 4 * a ^ 2 * b) / (a * b * sab ^ 4)
+  let q23_w2 := 2 * dab ^ 3 / sab ^ 4
+  (p2_u4 * u ^ 4 * x2 ^ 2 + (p3_v2 * v ^ 2 + p3_v4 * v ^ 4) * x3 ^ 2 +
+    p23 * u ^ 2 * v ^ 2 * x2 * x3) * x1 ^ 2 +
+  (A21 * u ^ 2 * x2 ^ 3 + A31 * v ^ 2 * x3 ^ 3 +
+    (dc2 * u ^ 2 * w ^ 2 + dt2 * u * v * w) * x2 ^ 2 * x3 +
+    (dc3 * v ^ 2 * w ^ 2 + dt3 * u * v * w) * x2 * x3 ^ 2) * x1 +
+  w ^ 2 * x2 * x3 * (q2 * x2 ^ 2 + q3 * x3 ^ 2 + (q23_0 + q23_w2 * w ^ 2) * x2 * x3)
+
+/-- Exact algebraic identity:
+    `Π_{W₀} = (1 / a) · yᵀ adj(ρ) y + R_w0`. -/
+theorem piW0_eq_adj_add_R {a b x1 x2 x3 u v w : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hba : b < a) :
+    piW0 a b x1 x2 x3 (-u) (-v) (-w) =
+      (1 / a) * adjQuad u v w
+        (2 * a * (a - b) / (a + b) ^ 2 * w * x2 * x3)
+        (-(2 * a * (1 - b) / ((a + b) * (1 + b))) * v * x3 * x1)
+        ((1 - a) / (1 + a) * u * x2 * x1) +
+      R_w0 a b x1 x2 x3 u v w := by
+  have h1a : 1 + a ≠ 0 := by linarith
+  have h1b : 1 + b ≠ 0 := by linarith
+  have hab : a + b ≠ 0 := by linarith
+  unfold piW0 piW adjQuad R_w0
+  dsimp only
+  field_simp [ha.ne', hb.ne', h1a, h1b, hab]
+  ring
+
+/-! ## Section 4: Zero-Negative-Monomial Simplex Certificates -/
+
+/-- `dc3` numerator in `(x, y, z) = (a - b, b, 1 - a) > 0`: 8 positive terms, 0 negative. -/
+lemma cert_dc3_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let one := x + y + z; let a := x + y; let b := y
+    let da := z; let db := x + z; let dab := x; let sb := one + b; let sab := a + b
+    0 < 2 * (2 * (b ^ 2 - a * one) * db + (one ^ 2 - b ^ 2) * da) * sab +
+        8 * a * dab * db * sb := by
+  dsimp only
+  have h : 2 * (2 * (y ^ 2 - (x + y) * (x + y + z)) * (x + z) +
+      ((x + y + z) ^ 2 - y ^ 2) * z) * (x + y + y) +
+      8 * (x + y) * x * (x + z) * (x + y + z + y) =
+      4 * x ^ 4 + 8 * x ^ 3 * y + 10 * x ^ 3 * z + 12 * x ^ 2 * y * z +
+      8 * x ^ 2 * z ^ 2 + 8 * x * y * z ^ 2 + 2 * x * z ^ 3 + 4 * y * z ^ 3 := by ring
+  rw [h]; positivity
+
+/-- `-dt2` numerator in `(x, y, z) = (a - b, b, 1 - a) > 0`: 6 positive terms, 0 negative. -/
+lemma cert_dt2_neg {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let one := x + y + z; let a := x + y; let b := y
+    let da := z; let db := x + z; let dab := x; let sb := one + b; let sab := a + b
+    0 < 2 * (((one ^ 2 + b ^ 2 - a * one - a * b) * da - a * da * db) * sab +
+        2 * a * dab * da * sb) := by
+  dsimp only
+  have h : 2 * ((((x + y + z) ^ 2 + y ^ 2 - (x + y) * (x + y + z) - (x + y) * y) * z -
+      (x + y) * z * (x + z)) * (x + y + y) +
+      2 * (x + y) * x * z * (x + y + z + y)) =
+      2 * x ^ 3 * z + 4 * x ^ 2 * y * z + 4 * x ^ 2 * z ^ 2 +
+      4 * x * y * z ^ 2 + 2 * x * z ^ 3 + 4 * y * z ^ 3 := by ring
+  rw [h]; positivity
+
+/-- `-dt3` numerator in `(x, y, z) = (a - b, b, 1 - a) > 0`: 11 positive terms, 0 negative. -/
+lemma cert_dt3_neg {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let one := x + y + z; let a := x + y; let b := y
+    let da := z; let db := x + z; let dab := x; let sa := one + a; let sab := a + b
+    0 < 2 * ((one ^ 2 + a ^ 2 - b * one - a * b) * db - b * db * da) * sab ^ 2 -
+        8 * a * b * dab * db * sa := by
+  dsimp only
+  have h : 2 * (((x + y + z) ^ 2 + (x + y) ^ 2 - y * (x + y + z) - (x + y) * y) * (x + z) -
+      y * (x + z) * z) * (x + y + y) ^ 2 -
+      8 * (x + y) * y * x * (x + z) * (x + y + z + (x + y)) =
+      4 * x ^ 5 + 4 * x ^ 4 * y + 8 * x ^ 4 * z + 12 * x ^ 3 * y * z +
+      6 * x ^ 3 * z ^ 2 + 8 * x ^ 2 * y ^ 2 * z + 16 * x ^ 2 * y * z ^ 2 +
+      2 * x ^ 2 * z ^ 3 + 16 * x * y ^ 2 * z ^ 2 + 8 * x * y * z ^ 3 +
+      8 * y ^ 2 * z ^ 3 := by ring
+  rw [h]; positivity
+
+/-- Certificate `E₂`: `4 X₂ + 4 Y₂ - T₂` factors as `4 x² z² · (8 positive monomials)`. -/
+lemma cert_E2_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let one := x + y + z; let a := x + y; let b := y
+    let da := z; let db := x + z; let dab := x
+    let sb := one + b; let sab := a + b
+    let dc3_num := 2 * (2 * (b ^ 2 - a * one) * db + (one ^ 2 - b ^ 2) * da) * sab +
+                   8 * a * dab * db * sb
+    let X2_4 := 2 * da ^ 3 * dc3_num * sab
+    let Y2_4 := 4 * da ^ 2 * db * dab ^ 2 * (2 * one ^ 2 - a ^ 2 - b ^ 2) * sab
+    let dt2_num := -2 * (((one ^ 2 + b ^ 2 - a * one - a * b) * da - a * da * db) * sab +
+                   2 * a * dab * da * sb)
+    0 ≤ X2_4 + Y2_4 - dt2_num ^ 2 := by
+  dsimp only
+  have h : 2 * z ^ 3 * (2 * (2 * (y ^ 2 - (x + y) * (x + y + z)) * (x + z) +
+        ((x + y + z) ^ 2 - y ^ 2) * z) * (x + y + y) +
+        8 * (x + y) * x * (x + z) * (x + y + z + y)) * (x + y + y) +
+      4 * z ^ 2 * (x + z) * x ^ 2 * (2 * (x + y + z) ^ 2 - (x + y) ^ 2 - y ^ 2) * (x + y + y) -
+      (-2 * ((((x + y + z) ^ 2 + y ^ 2 - (x + y) * (x + y + z) - (x + y) * y) * z -
+        (x + y) * z * (x + z)) * (x + y + y) +
+        2 * (x + y) * x * z * (x + y + z + y))) ^ 2 =
+      4 * x ^ 2 * z ^ 2 * (3 * x ^ 3 * z + 12 * x ^ 2 * y * z + 5 * x ^ 2 * z ^ 2 +
+        12 * x * y ^ 2 * z + 16 * x * y * z ^ 2 + 2 * x * z ^ 3 +
+        8 * y ^ 2 * z ^ 2 + 4 * y * z ^ 3) := by ring
+  rw [h]; positivity
+
+/-- Certificate `S₃`: `64 X₃ Y₃ - (T₃ - 4 X₃ - 4 Y₃)²` factors as
+    `16 x⁴ (x + z)⁴ (x + 2 y)⁴ · (32 positive monomials)`. -/
+lemma cert_S3_pos {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let one := x + y + z; let a := x + y; let b := y
+    let da := z; let db := x + z; let dab := x
+    let sa := one + a; let sab := a + b
+    let X3_4 := 4 * a * da ^ 2 * db ^ 4 * sab ^ 4
+    let Y3_4 := 4 * dab ^ 4 * db ^ 2 * (one * sab ^ 2 - 4 * a ^ 2 * b) * sa ^ 2
+    let dt3_num := -2 * ((one ^ 2 + a ^ 2 - b * one - a * b) * db - b * db * da) * sab ^ 2 +
+                   8 * a * b * dab * db * sa
+    let T3_num := a * dt3_num ^ 2
+    (T3_num - X3_4 - Y3_4) ^ 2 ≤ 4 * X3_4 * Y3_4 := by
+  dsimp only
+  have h : 4 * (4 * (x + y) * z ^ 2 * (x + z) ^ 4 * (x + y + y) ^ 4) *
+        (4 * x ^ 4 * (x + z) ^ 2 * ((x + y + z) * (x + y + y) ^ 2 - 4 * (x + y) ^ 2 * y) *
+          (x + y + z + (x + y)) ^ 2) -
+      ((x + y) * (-2 * (((x + y + z) ^ 2 + (x + y) ^ 2 - y * (x + y + z) - (x + y) * y) * (x + z) -
+          y * (x + z) * z) * (x + y + y) ^ 2 +
+          8 * (x + y) * y * x * (x + z) * (x + y + z + (x + y))) ^ 2 -
+        4 * (x + y) * z ^ 2 * (x + z) ^ 4 * (x + y + y) ^ 4 -
+        4 * x ^ 4 * (x + z) ^ 2 * ((x + y + z) * (x + y + y) ^ 2 - 4 * (x + y) ^ 2 * y) *
+          (x + y + z + (x + y)) ^ 2) ^ 2 =
+      16 * x ^ 4 * (x + z) ^ 4 * (x + 2 * y) ^ 4 * (
+        16 * x ^ 8 * z ^ 2 + 64 * x ^ 7 * y * z ^ 2 + 64 * x ^ 7 * z ^ 3 + 96 * x ^ 6 * y ^ 2 * z ^ 2
+        + 288 * x ^ 6 * y * z ^ 3 + 96 * x ^ 6 * z ^ 4 + 64 * x ^ 5 * y ^ 3 * z ^ 2 + 544 * x ^ 5 * y ^ 2 * z ^ 3
+        + 464 * x ^ 5 * y * z ^ 4 + 72 * x ^ 5 * z ^ 5 + 16 * x ^ 4 * y ^ 4 * z ^ 2 + 544 * x ^ 4 * y ^ 3 * z ^ 3
+        + 960 * x ^ 4 * y ^ 2 * z ^ 4 + 368 * x ^ 4 * y * z ^ 5 + 27 * x ^ 4 * z ^ 6 + 288 * x ^ 3 * y ^ 4 * z ^ 3
+        + 1040 * x ^ 3 * y ^ 3 * z ^ 4 + 776 * x ^ 3 * y ^ 2 * z ^ 5 + 140 * x ^ 3 * y * z ^ 6 + 4 * x ^ 3 * z ^ 7
+        + 64 * x ^ 2 * y ^ 5 * z ^ 3 + 576 * x ^ 2 * y ^ 4 * z ^ 4 + 800 * x ^ 2 * y ^ 3 * z ^ 5 + 272 * x ^ 2 * y ^ 2 * z ^ 6
+        + 20 * x ^ 2 * y * z ^ 7 + 128 * x * y ^ 5 * z ^ 4 + 384 * x * y ^ 4 * z ^ 5 + 224 * x * y ^ 3 * z ^ 6
+        + 32 * x * y ^ 2 * z ^ 7 + 64 * y ^ 5 * z ^ 5 + 64 * y ^ 4 * z ^ 6 + 16 * y ^ 3 * z ^ 7) := by ring
+  linarith [show (0 : ℝ) ≤ 16 * x ^ 4 * (x + z) ^ 4 * (x + 2 * y) ^ 4 * (
+        16 * x ^ 8 * z ^ 2 + 64 * x ^ 7 * y * z ^ 2 + 64 * x ^ 7 * z ^ 3 + 96 * x ^ 6 * y ^ 2 * z ^ 2
+        + 288 * x ^ 6 * y * z ^ 3 + 96 * x ^ 6 * z ^ 4 + 64 * x ^ 5 * y ^ 3 * z ^ 2 + 544 * x ^ 5 * y ^ 2 * z ^ 3
+        + 464 * x ^ 5 * y * z ^ 4 + 72 * x ^ 5 * z ^ 5 + 16 * x ^ 4 * y ^ 4 * z ^ 2 + 544 * x ^ 4 * y ^ 3 * z ^ 3
+        + 960 * x ^ 4 * y ^ 2 * z ^ 4 + 368 * x ^ 4 * y * z ^ 5 + 27 * x ^ 4 * z ^ 6 + 288 * x ^ 3 * y ^ 4 * z ^ 3
+        + 1040 * x ^ 3 * y ^ 3 * z ^ 4 + 776 * x ^ 3 * y ^ 2 * z ^ 5 + 140 * x ^ 3 * y * z ^ 6 + 4 * x ^ 3 * z ^ 7
+        + 64 * x ^ 2 * y ^ 5 * z ^ 3 + 576 * x ^ 2 * y ^ 4 * z ^ 4 + 800 * x ^ 2 * y ^ 3 * z ^ 5 + 272 * x ^ 2 * y ^ 2 * z ^ 6
+        + 20 * x ^ 2 * y * z ^ 7 + 128 * x * y ^ 5 * z ^ 4 + 384 * x * y ^ 4 * z ^ 5 + 224 * x * y ^ 3 * z ^ 6
+        + 32 * x * y ^ 2 * z ^ 7 + 64 * y ^ 5 * z ^ 5 + 64 * y ^ 4 * z ^ 6 + 16 * y ^ 3 * z ^ 7) by positivity]
+
+/-! ## Section 5: Unconditional Nonnegativity of `R_w0` -/
+
+set_option maxHeartbeats 800000 in
+/-- Unconditional nonnegativity of `R_w0` for ALL `0 < b < a < 1`, `x₁, x₂, x₃ ≥ 0`,
+    and ALL `u, v, w ≥ 0` with `u ≤ 1` (zero case splits!). -/
+theorem R_w0_nonneg {a b x1 x2 x3 u v w : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (_hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v) (hw0 : 0 ≤ w) :
+    0 ≤ R_w0 a b x1 x2 x3 u v w := by
+  have ha : 0 < a := by linarith
+  have hda : 0 < 1 - a := by linarith
+  have hdb : 0 < 1 - b := by linarith
+  have hdab : 0 < a - b := by linarith
+  have hsa : 0 < 1 + a := by linarith
+  have hsb : 0 < 1 + b := by linarith
+  have hsab : 0 < a + b := by linarith
+  set sa := 1 + a; set sb := 1 + b; set sab := a + b
+  set da := 1 - a; set db := 1 - b; set dab := a - b
+  set s1 := 2 * a * dab / sab ^ 2
+  set s2 := 2 * a * db / (sab * sb)
+  set s3 := da / sa
+  set p2_u4 := da ^ 3 / (a * sa ^ 3)
+  set p3_v2 := dab ^ 2 * db ^ 2 / (b * sab ^ 2 * sb ^ 2)
+  set p3_v4 := 2 * db ^ 2 * (2 * a * sb - sab ^ 2) / (sab ^ 2 * sb ^ 3)
+  set p23 := 2 * da * db * (2 - a ^ 2 - b ^ 2) / (sa ^ 2 * sb ^ 2 * sab)
+  set A21 := da ^ 3 / (2 * a ^ 2 * sa ^ 2)
+  set A31 := db ^ 3 / (2 * b ^ 2 * sb ^ 2)
+  set dc2 := 2 * da ^ 2 * db / (sa ^ 2 * sab ^ 2)
+  set dc3 := 2 * (2 * (b ^ 2 - a) * db + (1 - b ^ 2) * da) / (sb ^ 2 * sab ^ 2) +
+             8 * a * dab * db / (sb * sab ^ 3)
+  set dt2 := -2 * ((1 + b ^ 2 - a - a * b) * da - a * da * db) / (a * sa * sb * sab) -
+             2 * s1 * s3 / a
+  set dt3 := -2 * ((1 + a ^ 2 - b - a * b) * db - b * db * da) / (b * sa * sb * sab) +
+             2 * s1 * s2 / a
+  set q2 := dab ^ 2 * da / (2 * a ^ 2 * sab ^ 2)
+  set q3 := dab ^ 2 * db / (2 * b ^ 2 * sab ^ 2)
+  set q23_0 := dab ^ 2 * (sab ^ 2 - 4 * a ^ 2 * b) / (a * b * sab ^ 4)
+  set q23_w2 := 2 * dab ^ 3 / sab ^ 4
+  -- Positivity of all positive coefficients
+  have hA21 : 0 < A21 := by positivity
+  have hA31 : 0 < A31 := by positivity
+  have hp23 : 0 < p23 := by
+    have : 0 < 2 - a ^ 2 - b ^ 2 := by nlinarith
+    positivity
+  have hp3_v2 : 0 < p3_v2 := by positivity
+  have hq2 : 0 < q2 := by positivity
+  have hq23_0 : 0 < q23_0 := by
+    have : 0 < sab ^ 2 - 4 * a ^ 2 * b := by
+      have habp : 0 < 4 * a * b := by positivity
+      have hlt : 4 * a ^ 2 * b < 4 * a * b := by nlinarith
+      nlinarith [sq_nonneg (a - b)]
+    positivity
+  have hsub_x : (a - b) + b + (1 - a) = 1 := by ring
+  have hsub_a : (a - b) + b = a := by ring
+  have hsub_db : (a - b) + (1 - a) = 1 - b := by ring
+  have hdc3 : 0 < dc3 := by
+    have hnum := cert_dc3_pos hdab hb hda
+    dsimp only at hnum
+    rw [hsub_x, hsub_a, hsub_db] at hnum
+    have hscale : 0 < 1 / (sb ^ 2 * sab ^ 3) := by positivity
+    have heq : dc3 = (1 / (sb ^ 2 * sab ^ 3)) *
+        (2 * (2 * (b ^ 2 - a * 1) * db + (1 ^ 2 - b ^ 2) * da) * sab + 8 * a * dab * db * sb) := by
+      simp only [dc3, sb, sab, da, db, dab]; field_simp [hsb.ne', hsab.ne']
+    rw [heq]; exact mul_pos hscale hnum
+  have hdt2_neg : dt2 < 0 := by
+    have hnum := cert_dt2_neg hdab hb hda
+    dsimp only at hnum
+    rw [hsub_x, hsub_a, hsub_db] at hnum
+    have hscale : 0 < 1 / (a * sa * sb * sab ^ 2) := by positivity
+    have heq : -dt2 = (1 / (a * sa * sb * sab ^ 2)) *
+        (2 * (((1 ^ 2 + b ^ 2 - a * 1 - a * b) * da - a * da * db) * sab +
+          2 * a * dab * da * sb)) := by
+      simp only [dt2, s1, s3, sa, sb, sab, da, db, dab]; field_simp [ha.ne', hsa.ne', hsb.ne', hsab.ne']; ring
+    have : 0 < -dt2 := by rw [heq]; exact mul_pos hscale hnum
+    linarith
+  have hdt3_neg : dt3 < 0 := by
+    have hnum := cert_dt3_neg hdab hb hda
+    dsimp only at hnum
+    rw [hsub_x, hsub_a, hsub_db] at hnum
+    have hscale : 0 < 1 / (b * sa * sb * sab ^ 3) := by positivity
+    have heq : -dt3 = (1 / (b * sa * sb * sab ^ 3)) *
+        (2 * ((1 ^ 2 + a ^ 2 - b * 1 - a * b) * db - b * db * da) * sab ^ 2 -
+          8 * a * b * dab * db * sa) := by
+      simp only [dt3, s1, s2, sa, sb, sab, da, db, dab]
+      field_simp [ha.ne', hb.ne', hsa.ne', hsb.ne', hsab.ne']; ring
+    have : 0 < -dt3 := by rw [heq]; exact mul_pos hscale hnum
+    linarith
+  -- Disjoint split for `dt2`: `Q₁(A₂₁, dc₃)` + `Q₂(p₂₃, q₂)`
+  have hsplit2 : ∃ rb : ℝ, (rb * dt2) ^ 2 ≤ 4 * (A21 * dc3) ∧ ((1 - rb) * dt2) ^ 2 ≤ 4 * (p23 * q2) := by
+    have hpoly : (-dt2) ^ 2 ≤ 4 * (A21 * dc3) + 4 * (p23 * q2) := by
+      have hE2 := cert_E2_pos hdab hb hda
+      dsimp only at hE2
+      rw [hsub_x, hsub_a, hsub_db] at hE2
+      have hD2 : 0 < a ^ 2 * sa ^ 2 * sb ^ 2 * sab ^ 4 := by positivity
+      have hid : 4 * (A21 * dc3) + 4 * (p23 * q2) - (-dt2) ^ 2 =
+          (1 / (a ^ 2 * sa ^ 2 * sb ^ 2 * sab ^ 4)) * (
+            2 * da ^ 3 * (2 * (2 * (b ^ 2 - a * 1) * db + (1 ^ 2 - b ^ 2) * da) * sab +
+              8 * a * dab * db * sb) * sab +
+            4 * da ^ 2 * db * dab ^ 2 * (2 * 1 ^ 2 - a ^ 2 - b ^ 2) * sab -
+            (-2 * (((1 ^ 2 + b ^ 2 - a * 1 - a * b) * da - a * da * db) * sab +
+              2 * a * dab * da * sb)) ^ 2) := by
+        simp only [A21, dc3, p23, q2, dt2, s1, s3, sa, sb, sab, da, db, dab]
+        field_simp [ha.ne', hsa.ne', hsb.ne', hsab.ne']; ring
+      have hnn : 0 ≤ 4 * (A21 * dc3) + 4 * (p23 * q2) - (-dt2) ^ 2 := by
+        rw [hid]; exact mul_nonneg (by positivity) hE2
+      linarith
+    have h2sq := two_sqrt_ge_of_poly (by positivity) (by positivity) (by linarith) (Or.inl hpoly)
+    obtain ⟨rb, _, _, h1, h2⟩ := exists_split_of_two_sqrt (by positivity) (by positivity) (by linarith) h2sq
+    exact ⟨rb, by linarith [show (rb * (-dt2)) ^ 2 = (rb * dt2) ^ 2 by ring],
+               by linarith [show ((1 - rb) * (-dt2)) ^ 2 = ((1 - rb) * dt2) ^ 2 by ring]⟩
+  -- Disjoint split for `dt3`: `Q₃(A₃₁, dc₂)` + `Q₄(p₃_v2, q₂₃_0)`
+  have hsplit3 : ∃ rc : ℝ, rc ≤ 1 ∧ (rc * dt3) ^ 2 ≤ 4 * (A31 * dc2) ∧ ((1 - rc) * dt3) ^ 2 ≤ 4 * (p3_v2 * q23_0) := by
+    have hpoly : ((-dt3) ^ 2 - 4 * (A31 * dc2) - 4 * (p3_v2 * q23_0)) ^ 2 ≤
+        64 * (A31 * dc2) * (p3_v2 * q23_0) := by
+      have hS3 := cert_S3_pos hdab hb hda
+      dsimp only at hS3
+      rw [hsub_x, hsub_a, hsub_db] at hS3
+      set D3 := a * b ^ 2 * sa ^ 2 * sb ^ 2 * sab ^ 6
+      have hD3 : 0 < D3 := by positivity
+      have hX3 : 4 * (A31 * dc2) = (4 * a * da ^ 2 * db ^ 4 * sab ^ 4) / D3 := by
+        simp only [A31, dc2, D3, sa, sb, sab, da, db]; field_simp [ha.ne', hb.ne', hsa.ne', hsb.ne', hsab.ne']
+      have hY3 : 4 * (p3_v2 * q23_0) =
+          (4 * dab ^ 4 * db ^ 2 * (1 * sab ^ 2 - 4 * a ^ 2 * b) * sa ^ 2) / D3 := by
+        simp only [p3_v2, q23_0, D3, sa, sb, sab, db, dab]
+        field_simp [ha.ne', hb.ne', hsa.ne', hsb.ne', hsab.ne']
+      have hT3 : (-dt3) ^ 2 =
+          (a * (-2 * ((1 ^ 2 + a ^ 2 - b * 1 - a * b) * db - b * db * da) * sab ^ 2 +
+            8 * a * b * dab * db * sa) ^ 2) / D3 := by
+        simp only [dt3, s1, s2, D3, sa, sb, sab, da, db, dab]
+        field_simp [ha.ne', hb.ne', hsa.ne', hsb.ne', hsab.ne']; ring
+      have h64 : 64 * (A31 * dc2) * (p3_v2 * q23_0) =
+          4 * (4 * (A31 * dc2)) * (4 * (p3_v2 * q23_0)) := by ring
+      rw [h64, hX3, hY3, hT3]
+      have hscale : 0 < 1 / D3 ^ 2 := by positivity
+      have hlhs : (a * (-2 * ((1 ^ 2 + a ^ 2 - b * 1 - a * b) * db - b * db * da) * sab ^ 2 +
+              8 * a * b * dab * db * sa) ^ 2 / D3 -
+            4 * a * da ^ 2 * db ^ 4 * sab ^ 4 / D3 -
+            4 * dab ^ 4 * db ^ 2 * (1 * sab ^ 2 - 4 * a ^ 2 * b) * sa ^ 2 / D3) ^ 2 =
+          (1 / D3 ^ 2) * (a * (-2 * ((1 ^ 2 + a ^ 2 - b * 1 - a * b) * db - b * db * da) * sab ^ 2 +
+              8 * a * b * dab * db * sa) ^ 2 -
+            4 * a * da ^ 2 * db ^ 4 * sab ^ 4 -
+            4 * dab ^ 4 * db ^ 2 * (1 * sab ^ 2 - 4 * a ^ 2 * b) * sa ^ 2) ^ 2 := by
+        field_simp [hD3.ne']
+      have hrhs : 4 * (4 * a * da ^ 2 * db ^ 4 * sab ^ 4 / D3) *
+            (4 * dab ^ 4 * db ^ 2 * (1 * sab ^ 2 - 4 * a ^ 2 * b) * sa ^ 2 / D3) =
+          (1 / D3 ^ 2) * (4 * (4 * a * da ^ 2 * db ^ 4 * sab ^ 4) *
+            (4 * dab ^ 4 * db ^ 2 * (1 * sab ^ 2 - 4 * a ^ 2 * b) * sa ^ 2)) := by
+        field_simp [hD3.ne']
+      rw [hlhs, hrhs]
+      exact mul_le_mul_of_nonneg_left hS3 hscale.le
+    have h2sq := two_sqrt_ge_of_poly (by positivity) (by positivity) (by linarith) (Or.inr hpoly)
+    obtain ⟨rc, _, hrc_le, h1, h2⟩ := exists_split_of_two_sqrt (by positivity) (by positivity) (by linarith) h2sq
+    exact ⟨rc, hrc_le, by linarith [show (rc * (-dt3)) ^ 2 = (rc * dt3) ^ 2 by ring],
+               by linarith [show ((1 - rc) * (-dt3)) ^ 2 = ((1 - rc) * dt3) ^ 2 by ring]⟩
+  obtain ⟨rb, hrb1, hrb2⟩ := hsplit2
+  obtain ⟨rc, hrc_le, hrc1, hrc2⟩ := hsplit3
+  -- The 4 completely disjoint elementary binary quadratics!
+  have hQ1 : 0 ≤ x1 * x2 * (A21 * (u * x2) ^ 2 + (rb * dt2) * (u * x2) * (v * w * x3) +
+      dc3 * (v * w * x3) ^ 2) :=
+    mul_nonneg (mul_nonneg hx1 hx2) (quad_nonneg_of_disc hA21 (by linarith))
+  have hQ2 : 0 ≤ x2 * x3 * (p23 * (u * v * x1) ^ 2 + ((1 - rb) * dt2) * (u * v * x1) * (w * x2) +
+      q2 * (w * x2) ^ 2) :=
+    mul_nonneg (mul_nonneg hx2 hx3) (quad_nonneg_of_disc hp23 (by linarith))
+  have hQ3 : 0 ≤ x1 * x3 * (A31 * (v * x3) ^ 2 + (rc * dt3) * (v * x3) * (u * w * x2) +
+      dc2 * (u * w * x2) ^ 2) :=
+    mul_nonneg (mul_nonneg hx1 hx3) (quad_nonneg_of_disc hA31 (by linarith))
+  have hQ4 : 0 ≤ p3_v2 * v ^ 2 * x3 ^ 2 * x1 ^ 2 + (1 - rc) * dt3 * u * v * w * x2 * x3 ^ 2 * x1 +
+      q23_0 * w ^ 2 * x2 ^ 2 * x3 ^ 2 := by
+    have hQ4_raw : 0 ≤ x3 ^ 2 * (p3_v2 * (v * x1) ^ 2 + ((1 - rc) * dt3) * (v * x1) * (w * x2) +
+        q23_0 * (w * x2) ^ 2) :=
+      mul_nonneg (sq_nonneg x3) (quad_nonneg_of_disc hp3_v2 (by linarith))
+    have hmono : (1 - rc) * dt3 * v * w * x2 * x3 ^ 2 * x1 ≤
+        (1 - rc) * dt3 * u * v * w * x2 * x3 ^ 2 * x1 := by
+      have hcoef : (1 - rc) * dt3 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) hdt3_neg.le
+      have hfac : 0 ≤ v * w * x2 * x3 ^ 2 * x1 := by positivity
+      have hdiff : 0 ≤ (1 - u) * (-(1 - rc) * dt3 * (v * w * x2 * x3 ^ 2 * x1)) :=
+        mul_nonneg (by linarith) (mul_nonneg (by linarith) hfac)
+      linarith
+    have hQ4_exp : x3 ^ 2 * (p3_v2 * (v * x1) ^ 2 + ((1 - rc) * dt3) * (v * x1) * (w * x2) +
+        q23_0 * (w * x2) ^ 2) =
+        p3_v2 * v ^ 2 * x3 ^ 2 * x1 ^ 2 + (1 - rc) * dt3 * v * w * x2 * x3 ^ 2 * x1 +
+        q23_0 * w ^ 2 * x2 ^ 2 * x3 ^ 2 := by ring
+    linarith
+  -- The 4 untouched positive leftover terms!
+  have hL1 : 0 ≤ p2_u4 * u ^ 4 * x2 ^ 2 * x1 ^ 2 := by positivity
+  have hL2 : 0 ≤ p3_v4 * v ^ 4 * x3 ^ 2 * x1 ^ 2 := by
+    have : 0 < 2 * a * sb - sab ^ 2 := by
+      simp only [sb, sab]; nlinarith
+    simp only [p3_v4]; positivity
+  have hL3 : 0 ≤ q3 * w ^ 2 * x2 * x3 ^ 3 := by positivity
+  have hL4 : 0 ≤ q23_w2 * w ^ 4 * x2 ^ 2 * x3 ^ 2 := by positivity
+  -- Exact algebraic decomposition!
+  have hdecomp : R_w0 a b x1 x2 x3 u v w =
+      x1 * x2 * (A21 * (u * x2) ^ 2 + (rb * dt2) * (u * x2) * (v * w * x3) + dc3 * (v * w * x3) ^ 2) +
+      x2 * x3 * (p23 * (u * v * x1) ^ 2 + ((1 - rb) * dt2) * (u * v * x1) * (w * x2) + q2 * (w * x2) ^ 2) +
+      x1 * x3 * (A31 * (v * x3) ^ 2 + (rc * dt3) * (v * x3) * (u * w * x2) + dc2 * (u * w * x2) ^ 2) +
+      (p3_v2 * v ^ 2 * x3 ^ 2 * x1 ^ 2 + (1 - rc) * dt3 * u * v * w * x2 * x3 ^ 2 * x1 +
+        q23_0 * w ^ 2 * x2 ^ 2 * x3 ^ 2) +
+      p2_u4 * u ^ 4 * x2 ^ 2 * x1 ^ 2 + p3_v4 * v ^ 4 * x3 ^ 2 * x1 ^ 2 +
+      q3 * w ^ 2 * x2 * x3 ^ 3 + q23_w2 * w ^ 4 * x2 ^ 2 * x3 ^ 2 := by
+    unfold R_w0; dsimp only; ring
+  rw [hdecomp]
+  linarith only [hQ1, hQ2, hQ3, hQ4, hL1, hL2, hL3, hL4]
+
+/-! ## Section 6: Master Theorems — Complete Closure of `Π_{W₀}(a, Λ) ≥ 0` -/
+
+/-- **Master Theorem (`piW0_nonneg_of_neg`):**
+    For ALL `0 < b < a < 1`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `u, v, w ≥ 0` with
+    `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`, `Π_{W₀}(a, b, x, -u, -v, -w) ≥ 0`. -/
+theorem piW0_nonneg_of_neg {a b x1 x2 x3 u v w : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hu0 : 0 ≤ u) (hv0 : 0 ≤ v) (hw0 : 0 ≤ w)
+    (hdet : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) :
+    0 ≤ piW0 a b x1 x2 x3 (-u) (-v) (-w) := by
+  have ha : 0 < a := by linarith
+  have huvw : 0 ≤ u * v * w := by positivity
+  have hu_le : u ^ 2 ≤ 1 := by nlinarith [sq_nonneg v, sq_nonneg w]
+  have hv_le : v ^ 2 ≤ 1 := by nlinarith [sq_nonneg u, sq_nonneg w]
+  have hw_le : w ^ 2 ≤ 1 := by nlinarith [sq_nonneg u, sq_nonneg v]
+  have hu1 : u ≤ 1 := by nlinarith
+  rw [piW0_eq_adj_add_R ha hb hba]
+  have hadj : 0 ≤ (1 / a) * adjQuad u v w
+        (2 * a * (a - b) / (a + b) ^ 2 * w * x2 * x3)
+        (-(2 * a * (1 - b) / ((a + b) * (1 + b))) * v * x3 * x1)
+        ((1 - a) / (1 + a) * u * x2 * x1) :=
+    mul_nonneg (by positivity) (adjQuad_nonneg hv_le hw_le hdet)
+  exact add_nonneg hadj (R_w0_nonneg hb hba ha1 hx1 hx2 hx3 hu0 hu1 hv0 hw0)
+
+/-- **Master Theorem (`piW0_nonneg_tau_neg`):**
+    For ALL `0 < b < a < 1`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `ρ₁₂, ρ₁₃, ρ₂₃ ∈ ℝ` with
+    `det(ρ) = 1 - ρ₁₂² - ρ₁₃² - ρ₂₃² + 2 ρ₁₂ ρ₁₃ ρ₂₃ ≥ 0` and `τ = ρ₁₂ ρ₁₃ ρ₂₃ ≤ 0`,
+    `Π_{W₀}(a, b, x₁, x₂, x₃, ρ₁₂, ρ₁₃, ρ₂₃) ≥ 0`. -/
+theorem piW0_nonneg_tau_neg {a b x1 x2 x3 r12 r13 r23 : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hdet : 0 ≤ 1 - r12 ^ 2 - r13 ^ 2 - r23 ^ 2 + 2 * r12 * r13 * r23)
+    (htau : r12 * r13 * r23 ≤ 0) :
+    0 ≤ piW0 a b x1 x2 x3 r12 r13 r23 := by
+  set u := |r12|
+  set v := |r13|
+  set w := |r23|
+  have htau_eq : r12 * r13 * r23 = -u * v * w := by
+    have habs : |r12 * r13 * r23| = u * v * w := by
+      simp [u, v, w, abs_mul]
+    linarith [abs_of_nonpos htau]
+  have hdet' : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w := by
+    simp only [u, v, w, sq_abs]
+    linarith
+  have heq : piW0 a b x1 x2 x3 r12 r13 r23 = piW0 a b x1 x2 x3 (-u) (-v) (-w) := by
+    unfold piW0 piW
+    dsimp only
+    simp only [neg_sq, u, v, w, sq_abs, htau_eq]
+    ring
+  rw [heq]
+  exact piW0_nonneg_of_neg hb hba ha1 hx1 hx2 hx3 (abs_nonneg _) (abs_nonneg _) (abs_nonneg _) hdet'
+
+/-- Quadratic-in-`x₁` decomposition of `Π_{W₀}`: `Π_{W₀} = A_w0 x₁² + B_w0 x₁ + C_w0`. -/
+noncomputable def A_w0 (a b x2 x3 u v w : ℝ) : ℝ :=
+  let sa := 1 + a; let sb := 1 + b; let sab := a + b
+  let da := 1 - a; let db := 1 - b
+  u ^ 2 * (da ^ 2 / (a * sa ^ 2) - 2 * da ^ 2 / sa ^ 3 * u ^ 2) * x2 ^ 2 +
+  v ^ 2 * (db ^ 2 / (b * sb ^ 2) - 2 * db ^ 2 / sb ^ 3 * v ^ 2) * x3 ^ 2 +
+  (-2 * da * db * (2 + a + b) / (sa ^ 2 * sb ^ 2) * u ^ 2 * v ^ 2 +
+    4 * da * db / (sa * sb * sab) * (-u * v * w)) * x2 * x3
+
+noncomputable def B_w0 (a b x2 x3 u v w : ℝ) : ℝ :=
+  let sa := 1 + a; let sb := 1 + b; let sab := a + b
+  let da := 1 - a; let db := 1 - b
+  let denom := sa * sb * sab
+  da ^ 3 / (2 * a ^ 2 * sa ^ 2) * u ^ 2 * x2 ^ 3 +
+  db ^ 3 / (2 * b ^ 2 * sb ^ 2) * v ^ 2 * x3 ^ 3 +
+  (2 * (2 * (a ^ 2 - b) * da + (1 - a ^ 2) * db) / (sa ^ 2 * sab ^ 2) * u ^ 2 * w ^ 2 +
+    2 * ((1 + b ^ 2 - a - a * b) * da - a * da * db) / (a * denom) * (-u * v * w)) * x2 ^ 2 * x3 +
+  (2 * (2 * (b ^ 2 - a) * db + (1 - b ^ 2) * da) / (sb ^ 2 * sab ^ 2) * v ^ 2 * w ^ 2 +
+    2 * ((1 + a ^ 2 - b - a * b) * db - b * db * da) / (b * denom) * (-u * v * w)) * x2 * x3 ^ 2
+
+noncomputable def C_w0 (a b x2 x3 w : ℝ) : ℝ :=
+  let sab := a + b
+  let da := 1 - a; let db := 1 - b; let dab := a - b
+  w ^ 2 * x2 * x3 * (
+    da * dab ^ 2 / (2 * a ^ 2 * sab ^ 2) * x2 ^ 2 +
+    db * dab ^ 2 / (2 * b ^ 2 * sab ^ 2) * x3 ^ 2 +
+    (dab ^ 2 / (a * b * sab ^ 2) - 2 * dab ^ 2 / sab ^ 3 * w ^ 2) * x2 * x3)
+
+lemma piW0_eq_quad {a b x1 x2 x3 u v w : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hba : b < a) :
+    piW0 a b x1 x2 x3 (-u) (-v) (-w) =
+      A_w0 a b x2 x3 u v w * x1 ^ 2 + B_w0 a b x2 x3 u v w * x1 + C_w0 a b x2 x3 w := by
+  have h1a : 1 + a ≠ 0 := by linarith
+  have h1b : 1 + b ≠ 0 := by linarith
+  have hab : a + b ≠ 0 := by linarith
+  simp only [piW0, piW, A_w0, B_w0, C_w0, neg_sq, zero_mul, mul_zero, zero_add, add_zero]
+  field_simp [ha.ne', hb.ne', h1a, h1b, hab]
+  ring
+
+/-- **Quadratic Closure Corollary (`piW0_quad_closure`):**
+    For ALL `0 < b < a < 1`, ALL `x₂, x₃ ≥ 0`, and ALL `u, v, w ≥ 0` with
+    `det(ρ) = 1 - u² - v² - w² - 2 u v w ≥ 0`:
+    `0 ≤ A ∧ 0 ≤ C ∧ (0 ≤ B ∨ B² ≤ 4 * A * C)`. -/
+theorem piW0_quad_closure {a b x2 x3 u v w : ℝ}
+    (hb : 0 < b) (hba : b < a) (ha1 : a < 1)
+    (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hu0 : 0 ≤ u) (hv0 : 0 ≤ v) (hw0 : 0 ≤ w)
+    (hdet : 0 ≤ 1 - u ^ 2 - v ^ 2 - w ^ 2 - 2 * u * v * w) :
+    let A := A_w0 a b x2 x3 u v w
+    let B := B_w0 a b x2 x3 u v w
+    let C := C_w0 a b x2 x3 w
+    0 ≤ A ∧ 0 ≤ C ∧ (0 ≤ B ∨ B ^ 2 ≤ 4 * A * C) := by
+  have ha : 0 < a := by linarith
+  have hall : ∀ x1 : ℝ, 0 ≤ x1 →
+      0 ≤ A_w0 a b x2 x3 u v w * x1 ^ 2 + B_w0 a b x2 x3 u v w * x1 + C_w0 a b x2 x3 w := by
+    intro x1 hx1
+    rw [← piW0_eq_quad ha hb hba]
+    exact piW0_nonneg_of_neg hb hba ha1 hx1 hx2 hx3 hu0 hv0 hw0 hdet
+  have hC : 0 ≤ C_w0 a b x2 x3 w := by
+    have h0 := hall 0 le_rfl
+    linarith [show A_w0 a b x2 x3 u v w * (0 : ℝ) ^ 2 + B_w0 a b x2 x3 u v w * 0 +
+      C_w0 a b x2 x3 w = C_w0 a b x2 x3 w by ring]
+  have hA : 0 ≤ A_w0 a b x2 x3 u v w := by
+    by_contra hlt; push Not at hlt
+    set A := A_w0 a b x2 x3 u v w
+    set B := B_w0 a b x2 x3 u v w
+    set C := C_w0 a b x2 x3 w
+    set x1 : ℝ := max 1 ((|B| + C + 1) / (-A))
+    have hx1_ge1 : 1 ≤ x1 := le_max_left _ _
+    have hx1_bd : (|B| + C + 1) / (-A) ≤ x1 := le_max_right _ _
+    have hmul : |B| + C + 1 ≤ (-A) * x1 := by
+      have := (div_le_iff₀ (by linarith : 0 < -A)).mp hx1_bd
+      linarith
+    have hneg : A * x1 ^ 2 + B * x1 + C < 0 := by
+      have hBx : B * x1 ≤ |B| * x1 := mul_le_mul_of_nonneg_right (le_abs_self B) (by linarith)
+      have hCx : C ≤ C * x1 := le_mul_of_one_le_right hC hx1_ge1
+      nlinarith
+    linarith [hall x1 (by linarith)]
+  refine ⟨hA, hC, ?_⟩
+  by_cases hB : 0 ≤ B_w0 a b x2 x3 u v w
+  · exact Or.inl hB
+  · right
+    push Not at hB
+    set A := A_w0 a b x2 x3 u v w
+    set B := B_w0 a b x2 x3 u v w
+    set C := C_w0 a b x2 x3 w
+    rcases eq_or_lt_of_le hA with hA0 | hApos
+    · set x1 : ℝ := (C + 1) / (-B)
+      have hx1 : 0 ≤ x1 := div_nonneg (by linarith) (by linarith)
+      have hval := hall x1 hx1
+      rw [← hA0] at hval
+      have : B * x1 + C = -1 := by simp only [x1]; field_simp [hB.ne]; ring
+      linarith
+    · have hx1 : 0 ≤ -B / (2 * A) := div_nonneg (by linarith) (by linarith)
+      have hval := hall (-B / (2 * A)) hx1
+      have hsq : 4 * A * (A * (-B / (2 * A)) ^ 2 + B * (-B / (2 * A)) + C) =
+          4 * A * C - B ^ 2 := by
+        field_simp [hApos.ne']; ring
+      nlinarith
+
+-- Axiom verification
+
+end OP25_W0_SPLIT_W2
+
+/-!
+## Final Unconditional Assembly & Matrix-Trace Bridge (`OP25.Final`)
+
+Bridges the scale-normalized `λ = (1, a, b)` closures of `OP25_W0_SPLIT_W2` and
+`OP25_CLOSE_W2` to arbitrary `0 < λ₃ < λ₂ < λ₁ < 1/2`, discharges `hW0` and `hW2`
+unconditionally for `τ ≤ 0`, closes `0 ≤ Π_P` unconditionally for ALL `τ ∈ ℝ`
+(via `OP25.Whole.op25_piP_nonneg_of_w0_w2`), closes the strong bound
+`(1/4)(1/2 - λ₁) Π_I ≤ Π_P` unconditionally for ALL `τ ≤ 0`, and bridges directly
+to the exact 3×3 matrix trace functional `-2 * tr(F W F c a)` for any
+`a : Matrix (Fin 3) (Fin 3) ℝ` with `a.PosSemidef`.
+-/
+
+namespace OP25.Final
+
+open OP25.P6M3 OP25_TN_AMGM OP25.Whole
+
+/-! ### 1. Exact Homogeneity Bridges (`λ = (l1, l2, l3)` ↔ `(1, l2/l1, l3/l1)`) -/
+
+/-- Exact scaling identity connecting `OP25.Whole.piW0` to `OP25_W0_SPLIT_W2.piW0`. -/
+lemma piW0_eq_scale {l1 l2 l3 : ℝ} (x1 x2 x3 r12 r13 r23 : ℝ)
+    (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0) (hl3 : l3 ≠ 0)
+    (hs12 : l1 + l2 ≠ 0) (hs13 : l1 + l3 ≠ 0) (hs23 : l2 + l3 ≠ 0) :
+    OP25.Whole.piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      (1 / l1) * OP25_W0_SPLIT_W2.piW0 (l2 / l1) (l3 / l1) x1 x2 x3 r12 r13 r23 := by
+  have h1a : 1 + l2 / l1 ≠ 0 := by
+    have : 1 + l2 / l1 = (l1 + l2) / l1 := by field_simp [hl1]
+    rw [this]; exact div_ne_zero hs12 hl1
+  have h1b : 1 + l3 / l1 ≠ 0 := by
+    have : 1 + l3 / l1 = (l1 + l3) / l1 := by field_simp [hl1]
+    rw [this]; exact div_ne_zero hs13 hl1
+  have hab : l2 / l1 + l3 / l1 ≠ 0 := by
+    have : l2 / l1 + l3 / l1 = (l2 + l3) / l1 := by field_simp [hl1]
+    rw [this]; exact div_ne_zero hs23 hl1
+  have ha : l2 / l1 ≠ 0 := div_ne_zero hl2 hl1
+  have hb : l3 / l1 ≠ 0 := div_ne_zero hl3 hl1
+  unfold OP25.Whole.piW0 OP25.Whole.w0Wt OP25_TN_AMGM.piW
+    OP25_W0_SPLIT_W2.piW0 OP25_W0_SPLIT_W2.piW
+  dsimp only
+  field_simp [hl1, hl2, hl3, hs12, hs13, hs23, ha, hb, h1a, h1b, hab]
+  ring
+
+/-- Exact scaling identity connecting `OP25.Whole.piW2` to `OP25_CLOSE_W2.piW2`. -/
+lemma piW2_eq_scale {l1 l2 l3 : ℝ} (x1 x2 x3 r12 r13 r23 : ℝ)
+    (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0) (hl3 : l3 ≠ 0)
+    (hs12 : l1 + l2 ≠ 0) (hs13 : l1 + l3 ≠ 0) (hs23 : l2 + l3 ≠ 0) :
+    OP25.Whole.piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23 =
+      OP25_CLOSE_W2.piW2 (l2 / l1) (l3 / l1) x1 x2 x3 r12 r13 r23 := by
+  have h1a : 1 + l2 / l1 ≠ 0 := by
+    have : 1 + l2 / l1 = (l1 + l2) / l1 := by field_simp [hl1]
+    rw [this]; exact div_ne_zero hs12 hl1
+  have h1b : 1 + l3 / l1 ≠ 0 := by
+    have : 1 + l3 / l1 = (l1 + l3) / l1 := by field_simp [hl1]
+    rw [this]; exact div_ne_zero hs13 hl1
+  have hab : l2 / l1 + l3 / l1 ≠ 0 := by
+    have : l2 / l1 + l3 / l1 = (l2 + l3) / l1 := by field_simp [hl1]
+    rw [this]; exact div_ne_zero hs23 hl1
+  have ha : l2 / l1 ≠ 0 := div_ne_zero hl2 hl1
+  have hb : l3 / l1 ≠ 0 := div_ne_zero hl3 hl1
+  unfold OP25.Whole.piW2 OP25.Whole.w2Wt OP25_TN_AMGM.piW
+    OP25_CLOSE_W2.piW2 OP25_CLOSE_W2.piW
+  dsimp only
+  field_simp [hl1, hl2, hl3, hs12, hs13, hs23, ha, hb, h1a, h1b, hab]
+  ring
+
+/-! ### 2. Unconditional `Π_{W₀} ≥ 0` and `Π_{W₂} ≥ 0` for `τ ≤ 0` -/
+
+/-- Unconditional `Π_{W₀} ≥ 0` on `0 < λ₃ < λ₂ < λ₁ < 1/2`, `xᵢ ≥ 0`, `det(ρ) ≥ 0`, `τ ≤ 0`. -/
+theorem piW0_nonneg_tau_nonpos {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (_h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hdet : 0 ≤ OP25.P6M3.detCorr r12 r13 r23)
+    (htau : r12 * r13 * r23 ≤ 0) :
+    0 ≤ OP25.Whole.piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hl2 : 0 < l2 := by linarith
+  have hl1 : 0 < l1 := by linarith
+  rw [piW0_eq_scale x1 x2 x3 r12 r13 r23
+    hl1.ne' hl2.ne' h3.ne' (by linarith) (by linarith) (by linarith)]
+  have hb : 0 < l3 / l1 := div_pos h3 hl1
+  have hba : l3 / l1 < l2 / l1 := div_lt_div_of_pos_right h23 hl1
+  have ha1 : l2 / l1 < 1 := (div_lt_one hl1).mpr h12
+  exact mul_nonneg (by positivity)
+    (OP25_W0_SPLIT_W2.piW0_nonneg_tau_neg hb hba ha1 hx1 hx2 hx3 hdet htau)
+
+/-- Unconditional `Π_{W₂} ≥ 0` on `0 < λ₃ < λ₂ < λ₁ < 1/2`, `xᵢ ≥ 0`, `det(ρ) ≥ 0`, `τ ≤ 0`. -/
+theorem piW2_nonneg_tau_nonpos {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (_h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr13_le : r13 ^ 2 ≤ 1) (hr23_le : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ OP25.P6M3.detCorr r12 r13 r23)
+    (htau : r12 * r13 * r23 ≤ 0) :
+    0 ≤ OP25.Whole.piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hl2 : 0 < l2 := by linarith
+  have hl1 : 0 < l1 := by linarith
+  rw [piW2_eq_scale x1 x2 x3 r12 r13 r23
+    hl1.ne' hl2.ne' h3.ne' (by linarith) (by linarith) (by linarith)]
+  have hb : 0 < l3 / l1 := div_pos h3 hl1
+  have hba : l3 / l1 < l2 / l1 := div_lt_div_of_pos_right h23 hl1
+  have ha1 : l2 / l1 < 1 := (div_lt_one hl1).mpr h12
+  exact OP25_CLOSE_W2.piW2_nonneg_tau_neg hb hba ha1 hx1 hx2 hx3 hr13_le hr23_le hdet htau
+
+/-! ### 3. Unconditional Master Theorems (Scalar Form, Zero `hW0`/`hW2` Hypotheses!) -/
+
+/--
+**UNCONDITIONAL Crown-Jewel Theorem (`Π_P ≥ (1/4)(1/2 - λ₁) Π_I`, ALL `τ ≤ 0`)**:
+For ALL `0 < λ₃ < λ₂ < λ₁ < 1/2`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `r₁₂, r₁₃, r₂₃ ∈ ℝ`
+with `r₁₃² ≤ 1`, `r₂₃² ≤ 1`, `det(ρ) ≥ 0`, and `τ = r₁₂ r₁₃ r₂₃ ≤ 0` (rank-2 & rank-3),
+`(1/4) * (1/2 - λ₁) * Π_I ≤ Π_P`.
+-/
+theorem op25_P6_M3_WHOLE_tau_nonpos {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr13_le : r13 ^ 2 ≤ 1) (hr23_le : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ OP25.P6M3.detCorr r12 r13 r23)
+    (htau : r12 * r13 * r23 ≤ 0) :
+    (1 / 4) * (1 / 2 - l1) * OP25.Whole.piI l1 l2 l3 x1 x2 x3 r12 r13 r23 ≤
+      OP25.Whole.piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hbasis := OP25.Whole.piWTarget_eq_basis l1 l2 l3 x1 x2 x3 r12 r13 r23
+  have ⟨hcL, hc0, hc2⟩ := OP25.Whole.basis_coeffs_pos h3 h23 h12 h1
+  have hL := OP25_TN_AMGM.piLambda_nonneg (r12 := r12) (r13 := r13) (r23 := r23) h3 h23 h12 hx1 hx2 hx3
+  have h0 := piW0_nonneg_tau_nonpos h3 h23 h12 h1 hx1 hx2 hx3 hdet htau
+  have h2 := piW2_nonneg_tau_nonpos h3 h23 h12 h1 hx1 hx2 hx3 hr13_le hr23_le hdet htau
+  have htarget_nn : 0 ≤ OP25.Whole.piWTarget l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+    rw [hbasis]
+    have t1 : 0 ≤ (1 + l1) * (1 / 2 - l1) *
+        OP25_TN_AMGM.piLambda l1 l2 l3 x1 x2 x3 r12 r13 r23 := mul_nonneg hcL.le hL
+    have t2 : 0 ≤ (1 / 4 - l2 * l3) *
+        OP25.Whole.piW0 l1 l2 l3 x1 x2 x3 r12 r13 r23 := mul_nonneg hc0.le h0
+    have t3 : 0 ≤ (1 / 2 + l1 + l2 + l3) *
+        OP25.Whole.piW2 l1 l2 l3 x1 x2 x3 r12 r13 r23 := mul_nonneg hc2.le h2
+    linarith
+  unfold OP25.Whole.piWTarget at htarget_nn
+  linarith
+
+/--
+**UNCONDITIONAL Crown-Jewel Theorem (`Π_P ≥ 0`, ALL `τ ∈ ℝ`, Rank-2 & Rank-3)**:
+For ALL `0 < λ₃ < λ₂ < λ₁ < 1/2`, ALL `x₁, x₂, x₃ ≥ 0`, and ALL `r₁₂, r₁₃, r₂₃ ∈ ℝ`
+with `r₁₂², r₁₃², r₂₃² ≤ 1` and `det(ρ) ≥ 0` (ALL `τ ∈ ℝ`, NO `hW0`/`hW2` hypotheses!),
+`0 ≤ Π_P`.
+-/
+theorem op25_P6_M3_WHOLE_nonneg {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3)
+    (hr12_le : r12 ^ 2 ≤ 1) (hr13_le : r13 ^ 2 ≤ 1) (hr23_le : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ OP25.P6M3.detCorr r12 r13 r23) :
+    0 ≤ OP25.Whole.piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  rcases lt_trichotomy (r12 * r13 * r23) 0 with hneg | hzero | hpos
+  · have hstrong := op25_P6_M3_WHOLE_tau_nonpos h3 h23 h12 h1 hx1 hx2 hx3 hr13_le hr23_le hdet hneg.le
+    have hI := OP25.Whole.piI_nonneg (r12 := r12) (r13 := r13) (r23 := r23) h3 h23 h12 hx1 hx2 hx3
+    have hgap : 0 ≤ (1 / 4) * (1 / 2 - l1) *
+        OP25.Whole.piI l1 l2 l3 x1 x2 x3 r12 r13 r23 := mul_nonneg (by linarith) hI
+    linarith
+  · exact OP25.Whole.piP_tau_zero_nonneg h3 h23 h12 h1 hx1 hx2 hx3 hr12_le hr13_le hr23_le hdet hzero
+  · have habs12 : |r12| ≤ 1 := by nlinarith [sq_abs r12, abs_nonneg r12]
+    have habs13 : |r13| ≤ 1 := by nlinarith [sq_abs r13, abs_nonneg r13]
+    have habs23 : |r23| ≤ 1 := by nlinarith [sq_abs r23, abs_nonneg r23]
+    exact OP25.Whole.piP_tau_pos_nonneg h3 h23 h12 h1 hx1 hx2 hx3 habs12 habs13 habs23 hdet hpos
+
+/-! ### 4. Exact 3×3 Matrix-Trace Bridge (`-2 * tr(F W F c a)`) -/
+
+/-- The 3×3 Lyapunov solution matrix `F_ij = a_ij / (λ_i + λ_j)`. -/
+noncomputable def lyapMat (l : Fin 3 → ℝ) (a : Matrix (Fin 3) (Fin 3) ℝ) :
+    Matrix (Fin 3) (Fin 3) ℝ :=
+  fun i j => a i j / (l i + l j)
+
+/-- The 3×3 commutator `c = Λ F - F Λ`. -/
+noncomputable def commMat (l : Fin 3 → ℝ) (a : Matrix (Fin 3) (Fin 3) ℝ) :
+    Matrix (Fin 3) (Fin 3) ℝ :=
+  Matrix.diagonal l * lyapMat l a - lyapMat l a * Matrix.diagonal l
+
+/-- The exact OP-2.5 matrix trace functional `Π_W(a, Λ) = -2 * tr(F W F c a)`. -/
+noncomputable def piMat (w l : Fin 3 → ℝ) (a : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  -2 * Matrix.trace (lyapMat l a * Matrix.diagonal w * lyapMat l a * commMat l a * a)
+
+/-- Explicit 3×3 symmetric PSD matrix parametrized by `x₁, x₂, x₃ ≥ 0` and `r₁₂, r₁₃, r₂₃`. -/
+noncomputable def corrMat3 (x1 x2 x3 r12 r13 r23 : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  fun i j =>
+    match i, j with
+    | 0, 0 => x1
+    | 1, 1 => x2
+    | 2, 2 => x3
+    | 0, 1 => r12 * Real.sqrt (x1 * x2)
+    | 1, 0 => r12 * Real.sqrt (x1 * x2)
+    | 0, 2 => r13 * Real.sqrt (x1 * x3)
+    | 2, 0 => r13 * Real.sqrt (x1 * x3)
+    | 1, 2 => r23 * Real.sqrt (x2 * x3)
+    | 2, 1 => r23 * Real.sqrt (x2 * x3)
+
+/-- Universal symmetric 12-term polynomial identity (ZERO `field_simp`). -/
+private lemma basis_poly_id {l1 l2 l3 a00 a11 a22 a01 a02 a12 u0 u1 u2 f12 : ℝ}
+    (h0 : a00 = 2 * l1 * u0)
+    (h1 : a01 = (l1 + l2) * u1)
+    (h2 : a02 = (l1 + l3) * u2)
+    (h3 : a12 = (l2 + l3) * f12) :
+    let c01 := (l1 - l2) * u1; let c02 := (l1 - l3) * u2; let c12 := (l2 - l3) * f12
+    let v0 := a00 * u0 + a01 * u1 + a02 * u2
+    let v1 := a01 * u0 + a11 * u1 + a12 * u2
+    let v2 := a02 * u0 + a12 * u1 + a22 * u2;
+    -(2 * (c01 * (u0 * v1 - u1 * v0) + c02 * (u0 * v2 - u2 * v0) + c12 * (u1 * v2 - u2 * v1))) =
+      2 * (l1 - l2) ^ 2 * u0 ^ 2 * u1 ^ 2 +
+      2 * (l1 - l3) ^ 2 * u0 ^ 2 * u2 ^ 2 +
+      2 * (l2 - l1) * u0 * u1 ^ 2 * a11 +
+      2 * (l3 - l1) * u0 * u2 ^ 2 * a22 +
+      2 * (l1 - l2) * (l1 + l2) * u1 ^ 4 +
+      2 * (l1 - l3) * (l1 + l3) * u2 ^ 4 +
+      4 * (l1 ^ 2 - l2 * l3) * u1 ^ 2 * u2 ^ 2 +
+      4 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * u0 * u1 * u2 * f12 +
+      2 * (l3 ^ 2 - l2 ^ 2) * u1 ^ 2 * f12 ^ 2 +
+      2 * (l2 - l3) * u1 * u2 * f12 * a11 +
+      2 * (l2 ^ 2 - l3 ^ 2) * u2 ^ 2 * f12 ^ 2 +
+      2 * (l3 - l2) * u1 * u2 * f12 * a22 := by
+  dsimp only
+  rw [h0, h1, h2, h3]
+  ring
+
+set_option maxHeartbeats 800000 in
+/-- Substitute `u0, u1, u2, f12` into the symmetric 12-term polynomial. -/
+private lemma basis_eval_id {l1 l2 l3 s1 s2 s3 r12 r13 r23 : ℝ}
+    (hl1 : l1 ≠ 0) (hs12 : l1 + l2 ≠ 0) (hs13 : l1 + l3 ≠ 0) (hs23 : l2 + l3 ≠ 0) :
+    (2 * (l1 - l2) ^ 2 * (s1 ^ 2 / (2 * l1)) ^ 2 * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 +
+     2 * (l1 - l3) ^ 2 * (s1 ^ 2 / (2 * l1)) ^ 2 * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 +
+     2 * (l2 - l1) * (s1 ^ 2 / (2 * l1)) * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 * s2 ^ 2 +
+     2 * (l3 - l1) * (s1 ^ 2 / (2 * l1)) * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 * s3 ^ 2 +
+     2 * (l1 - l2) * (l1 + l2) * (r12 * (s1 * s2) / (l1 + l2)) ^ 4 +
+     2 * (l1 - l3) * (l1 + l3) * (r13 * (s1 * s3) / (l1 + l3)) ^ 4 +
+     4 * (l1 ^ 2 - l2 * l3) * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 +
+     4 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * (s1 ^ 2 / (2 * l1)) * (r12 * (s1 * s2) / (l1 + l2)) * (r13 * (s1 * s3) / (l1 + l3)) * (r23 * (s2 * s3) / (l2 + l3)) +
+     2 * (l3 ^ 2 - l2 ^ 2) * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 * (r23 * (s2 * s3) / (l2 + l3)) ^ 2 +
+     2 * (l2 - l3) * (r12 * (s1 * s2) / (l1 + l2)) * (r13 * (s1 * s3) / (l1 + l3)) * (r23 * (s2 * s3) / (l2 + l3)) * s2 ^ 2 +
+     2 * (l2 ^ 2 - l3 ^ 2) * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 * (r23 * (s2 * s3) / (l2 + l3)) ^ 2 +
+     2 * (l3 - l2) * (r12 * (s1 * s2) / (l1 + l2)) * (r13 * (s1 * s3) / (l1 + l3)) * (r23 * (s2 * s3) / (l2 + l3)) * s3 ^ 2) =
+    (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * (s1 ^ 2) ^ 3 * s2 ^ 2 * r12 ^ 2 +
+    (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * (s1 ^ 2) ^ 3 * s3 ^ 2 * r13 ^ 2 +
+    r12 ^ 2 * ((l2 - l1) / (l1 * (l1 + l2) ^ 2) + 2 * (l1 - l2) / (l1 + l2) ^ 3 * r12 ^ 2) * (s1 ^ 2) ^ 2 * (s2 ^ 2) ^ 2 +
+    r13 ^ 2 * ((l3 - l1) / (l1 * (l1 + l3) ^ 2) + 2 * (l1 - l3) / (l1 + l3) ^ 3 * r13 ^ 2) * (s1 ^ 2) ^ 2 * (s3 ^ 2) ^ 2 +
+    (4 * (l1 ^ 2 - l2 * l3) / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2) * r12 ^ 2 * r13 ^ 2 +
+      2 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) / (l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3))) * (r12 * r13 * r23)) * (s1 ^ 2) ^ 2 * s2 ^ 2 * s3 ^ 2 +
+    (2 * (l3 ^ 2 - l2 ^ 2) / ((l1 + l2) ^ 2 * (l2 + l3) ^ 2) * r12 ^ 2 * r23 ^ 2 +
+      2 * (l2 - l3) / ((l1 + l2) * (l1 + l3) * (l2 + l3)) * (r12 * r13 * r23)) * s1 ^ 2 * (s2 ^ 2) ^ 2 * s3 ^ 2 +
+    (2 * (l2 ^ 2 - l3 ^ 2) / ((l1 + l3) ^ 2 * (l2 + l3) ^ 2) * r13 ^ 2 * r23 ^ 2 +
+      2 * (l3 - l2) / ((l1 + l2) * (l1 + l3) * (l2 + l3)) * (r12 * r13 * r23)) * s1 ^ 2 * s2 ^ 2 * (s3 ^ 2) ^ 2 := by
+  have e1 : 2 * (l1 - l2) ^ 2 * (s1 ^ 2 / (2 * l1)) ^ 2 * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 =
+      (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * (s1 ^ 2) ^ 3 * s2 ^ 2 * r12 ^ 2 := by
+    field_simp [hl1, hs12]
+  have e2 : 2 * (l1 - l3) ^ 2 * (s1 ^ 2 / (2 * l1)) ^ 2 * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 =
+      (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * (s1 ^ 2) ^ 3 * s3 ^ 2 * r13 ^ 2 := by
+    field_simp [hl1, hs13]
+  have e3 : 2 * (l2 - l1) * (s1 ^ 2 / (2 * l1)) * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 * s2 ^ 2 =
+      r12 ^ 2 * ((l2 - l1) / (l1 * (l1 + l2) ^ 2)) * (s1 ^ 2) ^ 2 * (s2 ^ 2) ^ 2 := by
+    field_simp [hl1, hs12]
+  have e4 : 2 * (l3 - l1) * (s1 ^ 2 / (2 * l1)) * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 * s3 ^ 2 =
+      r13 ^ 2 * ((l3 - l1) / (l1 * (l1 + l3) ^ 2)) * (s1 ^ 2) ^ 2 * (s3 ^ 2) ^ 2 := by
+    field_simp [hl1, hs13]
+  have e5 : 2 * (l1 - l2) * (l1 + l2) * (r12 * (s1 * s2) / (l1 + l2)) ^ 4 =
+      r12 ^ 2 * (2 * (l1 - l2) / (l1 + l2) ^ 3 * r12 ^ 2) * (s1 ^ 2) ^ 2 * (s2 ^ 2) ^ 2 := by
+    field_simp [hs12]
+  have e6 : 2 * (l1 - l3) * (l1 + l3) * (r13 * (s1 * s3) / (l1 + l3)) ^ 4 =
+      r13 ^ 2 * (2 * (l1 - l3) / (l1 + l3) ^ 3 * r13 ^ 2) * (s1 ^ 2) ^ 2 * (s3 ^ 2) ^ 2 := by
+    field_simp [hs13]
+  have e7 : 4 * (l1 ^ 2 - l2 * l3) * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 =
+      4 * (l1 ^ 2 - l2 * l3) / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2) * r12 ^ 2 * r13 ^ 2 * (s1 ^ 2) ^ 2 * s2 ^ 2 * s3 ^ 2 := by
+    field_simp [hs12, hs13]
+  have e8 : 4 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * (s1 ^ 2 / (2 * l1)) * (r12 * (s1 * s2) / (l1 + l2)) * (r13 * (s1 * s3) / (l1 + l3)) * (r23 * (s2 * s3) / (l2 + l3)) =
+      2 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) / (l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3))) * (r12 * r13 * r23) * (s1 ^ 2) ^ 2 * s2 ^ 2 * s3 ^ 2 := by
+    field_simp [hl1, hs12, hs13, hs23]; ring
+  have e9 : 2 * (l3 ^ 2 - l2 ^ 2) * (r12 * (s1 * s2) / (l1 + l2)) ^ 2 * (r23 * (s2 * s3) / (l2 + l3)) ^ 2 =
+      2 * (l3 ^ 2 - l2 ^ 2) / ((l1 + l2) ^ 2 * (l2 + l3) ^ 2) * r12 ^ 2 * r23 ^ 2 * s1 ^ 2 * (s2 ^ 2) ^ 2 * s3 ^ 2 := by
+    field_simp [hs12, hs23]
+  have e10 : 2 * (l2 - l3) * (r12 * (s1 * s2) / (l1 + l2)) * (r13 * (s1 * s3) / (l1 + l3)) * (r23 * (s2 * s3) / (l2 + l3)) * s2 ^ 2 =
+      2 * (l2 - l3) / ((l1 + l2) * (l1 + l3) * (l2 + l3)) * (r12 * r13 * r23) * s1 ^ 2 * (s2 ^ 2) ^ 2 * s3 ^ 2 := by
+    field_simp [hs12, hs13, hs23]
+  have e11 : 2 * (l2 ^ 2 - l3 ^ 2) * (r13 * (s1 * s3) / (l1 + l3)) ^ 2 * (r23 * (s2 * s3) / (l2 + l3)) ^ 2 =
+      2 * (l2 ^ 2 - l3 ^ 2) / ((l1 + l3) ^ 2 * (l2 + l3) ^ 2) * r13 ^ 2 * r23 ^ 2 * s1 ^ 2 * s2 ^ 2 * (s3 ^ 2) ^ 2 := by
+    field_simp [hs13, hs23]
+  have e12 : 2 * (l3 - l2) * (r12 * (s1 * s2) / (l1 + l2)) * (r13 * (s1 * s3) / (l1 + l3)) * (r23 * (s2 * s3) / (l2 + l3)) * s3 ^ 2 =
+      2 * (l3 - l2) / ((l1 + l2) * (l1 + l3) * (l2 + l3)) * (r12 * r13 * r23) * s1 ^ 2 * s2 ^ 2 * (s3 ^ 2) ^ 2 := by
+    field_simp [hs12, hs13, hs23]
+  linarith [e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12]
+
+set_option maxHeartbeats 800000 in
+/-- Exact identity between `-2 * tr(F W F c a)` and `OP25_TN_AMGM.piW` for all `xᵢ ≥ 0`. -/
+theorem piMat_eq_piW {l1 l2 l3 w1 w2 w3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0) (hl3 : l3 ≠ 0)
+    (hs12 : l1 + l2 ≠ 0) (hs13 : l1 + l3 ≠ 0) (hs23 : l2 + l3 ≠ 0)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hx3 : 0 ≤ x3) :
+    piMat ![w1, w2, w3] ![l1, l2, l3] (corrMat3 x1 x2 x3 r12 r13 r23) =
+      OP25_TN_AMGM.piW l1 l2 l3 w1 w2 w3 x1 x2 x3 r12 r13 r23 := by
+  let a := corrMat3 x1 x2 x3 r12 r13 r23
+  let l : Fin 3 → ℝ := ![l1, l2, l3]
+  let w : Fin 3 → ℝ := ![w1, w2, w3]
+  let F := lyapMat l a
+  let c := commMat l a
+  have hcyc : Matrix.trace (F * Matrix.diagonal w * F * c * a) =
+      Matrix.trace (Matrix.diagonal w * (F * c * a * F)) := by
+    calc Matrix.trace (F * Matrix.diagonal w * F * c * a)
+        = Matrix.trace ((F * Matrix.diagonal w) * (F * c * a)) := by simp [Matrix.mul_assoc]
+      _ = Matrix.trace ((F * c * a) * (F * Matrix.diagonal w)) := Matrix.trace_mul_comm _ _
+      _ = Matrix.trace ((F * c * a * F) * Matrix.diagonal w) := by simp [Matrix.mul_assoc]
+      _ = Matrix.trace (Matrix.diagonal w * (F * c * a * F)) := Matrix.trace_mul_comm _ _
+  have htr : piMat w l a =
+      w1 * -(2 * (F * c * a * F) 0 0) +
+      w2 * -(2 * (F * c * a * F) 1 1) +
+      w3 * -(2 * (F * c * a * F) 2 2) := by
+    unfold piMat
+    change -2 * Matrix.trace (F * Matrix.diagonal w * F * c * a) = _
+    rw [hcyc]
+    have hdiag : Matrix.trace (Matrix.diagonal w * (F * c * a * F)) =
+        ∑ k : Fin 3, w k * (F * c * a * F) k k := by
+      simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.diagonal_apply]
+    rw [hdiag, Fin.sum_univ_three]
+    simp only [w, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.head_cons, Matrix.tail_cons]
+    ring
+  have hFsym : ∀ i j : Fin 3, F j i = F i j := by
+    intro i j
+    have ha : a j i = a i j := by fin_cases i <;> fin_cases j <;> rfl
+    simp only [F, lyapMat, ha, add_comm]
+  have hcsym : ∀ i j : Fin 3, c j i = -c i j := by
+    intro i j
+    have hFji : lyapMat l a j i = lyapMat l a i j := hFsym i j
+    simp [c, commMat, Matrix.sub_apply, Matrix.mul_apply, Matrix.diagonal_apply, hFji]
+    ring
+  have hcdiag : ∀ i : Fin 3, c i i = 0 := by
+    intro i; have := hcsym i i; linarith
+  have hc01 : c 0 1 = (l1 - l2) * F 0 1 := by
+    simp [c, commMat, l, Matrix.sub_apply, Matrix.mul_apply, Matrix.diagonal_apply]; ring
+  have hc02 : c 0 2 = (l1 - l3) * F 0 2 := by
+    simp [c, commMat, l, Matrix.sub_apply, Matrix.mul_apply, Matrix.diagonal_apply]; ring
+  have hc12 : c 1 2 = (l2 - l3) * F 1 2 := by
+    simp [c, commMat, l, Matrix.sub_apply, Matrix.mul_apply, Matrix.diagonal_apply]; ring
+  have hentry : ∀ k : Fin 3, (F * c * a * F) k k =
+      let u0 := F k 0; let u1 := F k 1; let u2 := F k 2
+      let v0 := a 0 0 * u0 + a 0 1 * u1 + a 0 2 * u2
+      let v1 := a 0 1 * u0 + a 1 1 * u1 + a 1 2 * u2
+      let v2 := a 0 2 * u0 + a 1 2 * u1 + a 2 2 * u2;
+      c 0 1 * (u0 * v1 - u1 * v0) +
+      c 0 2 * (u0 * v2 - u2 * v0) +
+      c 1 2 * (u1 * v2 - u2 * v1) := by
+    intro k
+    have ha10 : a 1 0 = a 0 1 := rfl
+    have ha20 : a 2 0 = a 0 2 := rfl
+    have ha21 : a 2 1 = a 1 2 := rfl
+    have hc10 : c 1 0 = -c 0 1 := hcsym 0 1
+    have hc20 : c 2 0 = -c 0 2 := hcsym 0 2
+    have hc21 : c 2 1 = -c 1 2 := hcsym 1 2
+    simp only [Matrix.mul_apply, Fin.sum_univ_three,
+      hFsym k 0, hFsym k 1, hFsym k 2,
+      hcdiag, hc10, hc20, hc21, ha10, ha20, ha21]
+    ring
+  have hs1_sq : x1 = Real.sqrt x1 ^ 2 := (Real.sq_sqrt hx1).symm
+  have hs2_sq : x2 = Real.sqrt x2 ^ 2 := (Real.sq_sqrt hx2).symm
+  have hs3_sq : x3 = Real.sqrt x3 ^ 2 := (Real.sq_sqrt hx3).symm
+  set s1 := Real.sqrt x1
+  set s2 := Real.sqrt x2
+  set s3 := Real.sqrt x3
+  have ha00 : a 0 0 = s1 ^ 2 := hs1_sq
+  have ha11 : a 1 1 = s2 ^ 2 := hs2_sq
+  have ha22 : a 2 2 = s3 ^ 2 := hs3_sq
+  have ha01 : a 0 1 = r12 * (s1 * s2) := by
+    show r12 * Real.sqrt (x1 * x2) = r12 * (s1 * s2); rw [Real.sqrt_mul hx1 x2]
+  have ha02 : a 0 2 = r13 * (s1 * s3) := by
+    show r13 * Real.sqrt (x1 * x3) = r13 * (s1 * s3); rw [Real.sqrt_mul hx1 x3]
+  have ha12 : a 1 2 = r23 * (s2 * s3) := by
+    show r23 * Real.sqrt (x2 * x3) = r23 * (s2 * s3); rw [Real.sqrt_mul hx2 x3]
+  have hF00 : F 0 0 = s1 ^ 2 / (2 * l1) := by
+    change a 0 0 / (l1 + l1) = _; rw [ha00, show l1 + l1 = 2 * l1 by ring]
+  have hF11 : F 1 1 = s2 ^ 2 / (2 * l2) := by
+    change a 1 1 / (l2 + l2) = _; rw [ha11, show l2 + l2 = 2 * l2 by ring]
+  have hF22 : F 2 2 = s3 ^ 2 / (2 * l3) := by
+    change a 2 2 / (l3 + l3) = _; rw [ha22, show l3 + l3 = 2 * l3 by ring]
+  have hF01 : F 0 1 = r12 * (s1 * s2) / (l1 + l2) := by change a 0 1 / (l1 + l2) = _; rw [ha01]
+  have hF02 : F 0 2 = r13 * (s1 * s3) / (l1 + l3) := by change a 0 2 / (l1 + l3) = _; rw [ha02]
+  have hF12 : F 1 2 = r23 * (s2 * s3) / (l2 + l3) := by change a 1 2 / (l2 + l3) = _; rw [ha12]
+  have ht0 : -(2 * (F * c * a * F) 0 0) =
+      (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * (s1 ^ 2) ^ 3 * s2 ^ 2 * r12 ^ 2 +
+      (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * (s1 ^ 2) ^ 3 * s3 ^ 2 * r13 ^ 2 +
+      r12 ^ 2 * ((l2 - l1) / (l1 * (l1 + l2) ^ 2) + 2 * (l1 - l2) / (l1 + l2) ^ 3 * r12 ^ 2) * (s1 ^ 2) ^ 2 * (s2 ^ 2) ^ 2 +
+      r13 ^ 2 * ((l3 - l1) / (l1 * (l1 + l3) ^ 2) + 2 * (l1 - l3) / (l1 + l3) ^ 3 * r13 ^ 2) * (s1 ^ 2) ^ 2 * (s3 ^ 2) ^ 2 +
+      (4 * (l1 ^ 2 - l2 * l3) / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2) * r12 ^ 2 * r13 ^ 2 +
+        2 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) / (l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3))) * (r12 * r13 * r23)) * (s1 ^ 2) ^ 2 * s2 ^ 2 * s3 ^ 2 +
+      (2 * (l3 ^ 2 - l2 ^ 2) / ((l1 + l2) ^ 2 * (l2 + l3) ^ 2) * r12 ^ 2 * r23 ^ 2 +
+        2 * (l2 - l3) / ((l1 + l2) * (l1 + l3) * (l2 + l3)) * (r12 * r13 * r23)) * s1 ^ 2 * (s2 ^ 2) ^ 2 * s3 ^ 2 +
+      (2 * (l2 ^ 2 - l3 ^ 2) / ((l1 + l3) ^ 2 * (l2 + l3) ^ 2) * r13 ^ 2 * r23 ^ 2 +
+        2 * (l3 - l2) / ((l1 + l2) * (l1 + l3) * (l2 + l3)) * (r12 * r13 * r23)) * s1 ^ 2 * s2 ^ 2 * (s3 ^ 2) ^ 2 := by
+    rw [hentry 0, hc01, hc02, hc12]
+    have hp := basis_poly_id
+      (l1 := l1) (l2 := l2) (l3 := l3)
+      (a00 := a 0 0) (a11 := a 1 1) (a22 := a 2 2)
+      (a01 := a 0 1) (a02 := a 0 2) (a12 := a 1 2)
+      (u0 := F 0 0) (u1 := F 0 1) (u2 := F 0 2) (f12 := F 1 2)
+      (by rw [hF00, ha00]; field_simp [hl1])
+      (by rw [hF01, ha01]; field_simp [hs12])
+      (by rw [hF02, ha02]; field_simp [hs13])
+      (by rw [hF12, ha12]; field_simp [hs23])
+    dsimp only at hp ⊢
+    rw [hp, hF00, hF01, hF02, hF12, ha11, ha22]
+    exact basis_eval_id hl1 hs12 hs13 hs23
+  have ht1 : -(2 * (F * c * a * F) 1 1) =
+      (l2 - l1) ^ 2 / (2 * l2 ^ 2 * (l2 + l1) ^ 2) * (s2 ^ 2) ^ 3 * s1 ^ 2 * r12 ^ 2 +
+      (l2 - l3) ^ 2 / (2 * l2 ^ 2 * (l2 + l3) ^ 2) * (s2 ^ 2) ^ 3 * s3 ^ 2 * r23 ^ 2 +
+      r12 ^ 2 * ((l1 - l2) / (l2 * (l2 + l1) ^ 2) + 2 * (l2 - l1) / (l2 + l1) ^ 3 * r12 ^ 2) * (s2 ^ 2) ^ 2 * (s1 ^ 2) ^ 2 +
+      r23 ^ 2 * ((l3 - l2) / (l2 * (l2 + l3) ^ 2) + 2 * (l2 - l3) / (l2 + l3) ^ 3 * r23 ^ 2) * (s2 ^ 2) ^ 2 * (s3 ^ 2) ^ 2 +
+      (4 * (l2 ^ 2 - l1 * l3) / ((l2 + l1) ^ 2 * (l2 + l3) ^ 2) * r12 ^ 2 * r23 ^ 2 +
+        2 * (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) / (l2 * ((l2 + l1) * (l2 + l3) * (l1 + l3))) * (r12 * r23 * r13)) * (s2 ^ 2) ^ 2 * s1 ^ 2 * s3 ^ 2 +
+      (2 * (l3 ^ 2 - l1 ^ 2) / ((l2 + l1) ^ 2 * (l1 + l3) ^ 2) * r12 ^ 2 * r13 ^ 2 +
+        2 * (l1 - l3) / ((l2 + l1) * (l2 + l3) * (l1 + l3)) * (r12 * r23 * r13)) * s2 ^ 2 * (s1 ^ 2) ^ 2 * s3 ^ 2 +
+      (2 * (l1 ^ 2 - l3 ^ 2) / ((l2 + l3) ^ 2 * (l1 + l3) ^ 2) * r23 ^ 2 * r13 ^ 2 +
+        2 * (l3 - l1) / ((l2 + l1) * (l2 + l3) * (l1 + l3)) * (r12 * r23 * r13)) * s2 ^ 2 * s1 ^ 2 * (s3 ^ 2) ^ 2 := by
+    rw [hentry 1, hc01, hc02, hc12]
+    dsimp only
+    have h10 : F 1 0 = F 0 1 := hFsym 0 1
+    rw [h10]
+    have hp := basis_poly_id
+      (l1 := l2) (l2 := l1) (l3 := l3)
+      (a00 := a 1 1) (a11 := a 0 0) (a22 := a 2 2)
+      (a01 := a 0 1) (a02 := a 1 2) (a12 := a 0 2)
+      (u0 := F 1 1) (u1 := F 0 1) (u2 := F 1 2) (f12 := F 0 2)
+      (by rw [hF11, ha11]; field_simp [hl2])
+      (by rw [hF01, ha01]; field_simp [hs12]; ring)
+      (by rw [hF12, ha12]; field_simp [hs23])
+      (by rw [hF02, ha02]; field_simp [hs13])
+    dsimp only at hp
+    have heq1 : -(2 * ((l1 - l2) * F 0 1 * (F 0 1 * (a 0 1 * F 0 1 + a 1 1 * F 1 1 + a 1 2 * F 1 2) -
+          F 1 1 * (a 0 0 * F 0 1 + a 0 1 * F 1 1 + a 0 2 * F 1 2)) +
+        (l1 - l3) * F 0 2 * (F 0 1 * (a 0 2 * F 0 1 + a 1 2 * F 1 1 + a 2 2 * F 1 2) -
+          F 1 2 * (a 0 0 * F 0 1 + a 0 1 * F 1 1 + a 0 2 * F 1 2)) +
+        (l2 - l3) * F 1 2 * (F 1 1 * (a 0 2 * F 0 1 + a 1 2 * F 1 1 + a 2 2 * F 1 2) -
+          F 1 2 * (a 0 1 * F 0 1 + a 1 1 * F 1 1 + a 1 2 * F 1 2)))) =
+        -(2 * ((l2 - l1) * F 0 1 * (F 1 1 * (a 0 1 * F 1 1 + a 0 0 * F 0 1 + a 0 2 * F 1 2) -
+          F 0 1 * (a 1 1 * F 1 1 + a 0 1 * F 0 1 + a 1 2 * F 1 2)) +
+        (l2 - l3) * F 1 2 * (F 1 1 * (a 1 2 * F 1 1 + a 0 2 * F 0 1 + a 2 2 * F 1 2) -
+          F 1 2 * (a 1 1 * F 1 1 + a 0 1 * F 0 1 + a 1 2 * F 1 2)) +
+        (l1 - l3) * F 0 2 * (F 0 1 * (a 1 2 * F 1 1 + a 0 2 * F 0 1 + a 2 2 * F 1 2) -
+          F 1 2 * (a 0 1 * F 1 1 + a 0 0 * F 0 1 + a 0 2 * F 1 2)))) := by ring
+    rw [heq1, hp, hF11, hF01, hF12, hF02, ha00, ha22]
+    have hcomm1 : r12 * (s1 * s2) = r12 * (s2 * s1) := by ring
+    have hcomm3 : l1 + l2 = l2 + l1 := by ring
+    rw [hcomm1, hcomm3]
+    exact basis_eval_id (l1 := l2) (l2 := l1) (l3 := l3)
+      (s1 := s2) (s2 := s1) (s3 := s3)
+      (r12 := r12) (r13 := r23) (r23 := r13)
+      hl2 (by rwa [add_comm]) hs23 hs13
+  have ht2 : -(2 * (F * c * a * F) 2 2) =
+      (l3 - l1) ^ 2 / (2 * l3 ^ 2 * (l3 + l1) ^ 2) * (s3 ^ 2) ^ 3 * s1 ^ 2 * r13 ^ 2 +
+      (l3 - l2) ^ 2 / (2 * l3 ^ 2 * (l3 + l2) ^ 2) * (s3 ^ 2) ^ 3 * s2 ^ 2 * r23 ^ 2 +
+      r13 ^ 2 * ((l1 - l3) / (l3 * (l3 + l1) ^ 2) + 2 * (l3 - l1) / (l3 + l1) ^ 3 * r13 ^ 2) * (s3 ^ 2) ^ 2 * (s1 ^ 2) ^ 2 +
+      r23 ^ 2 * ((l2 - l3) / (l3 * (l3 + l2) ^ 2) + 2 * (l3 - l2) / (l3 + l2) ^ 3 * r23 ^ 2) * (s3 ^ 2) ^ 2 * (s2 ^ 2) ^ 2 +
+      (4 * (l3 ^ 2 - l1 * l2) / ((l3 + l1) ^ 2 * (l3 + l2) ^ 2) * r13 ^ 2 * r23 ^ 2 +
+        2 * (l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) / (l3 * ((l3 + l1) * (l3 + l2) * (l1 + l2))) * (r13 * r23 * r12)) * (s3 ^ 2) ^ 2 * s1 ^ 2 * s2 ^ 2 +
+      (2 * (l2 ^ 2 - l1 ^ 2) / ((l3 + l1) ^ 2 * (l1 + l2) ^ 2) * r13 ^ 2 * r12 ^ 2 +
+        2 * (l1 - l2) / ((l3 + l1) * (l3 + l2) * (l1 + l2)) * (r13 * r23 * r12)) * s3 ^ 2 * (s1 ^ 2) ^ 2 * s2 ^ 2 +
+      (2 * (l1 ^ 2 - l2 ^ 2) / ((l3 + l2) ^ 2 * (l1 + l2) ^ 2) * r23 ^ 2 * r12 ^ 2 +
+        2 * (l2 - l1) / ((l3 + l1) * (l3 + l2) * (l1 + l2)) * (r13 * r23 * r12)) * s3 ^ 2 * s1 ^ 2 * (s2 ^ 2) ^ 2 := by
+    rw [hentry 2, hc01, hc02, hc12]
+    dsimp only
+    have h20 : F 2 0 = F 0 2 := hFsym 0 2
+    have h21 : F 2 1 = F 1 2 := hFsym 1 2
+    rw [h20, h21]
+    have hp := basis_poly_id
+      (l1 := l3) (l2 := l1) (l3 := l2)
+      (a00 := a 2 2) (a11 := a 0 0) (a22 := a 1 1)
+      (a01 := a 0 2) (a02 := a 1 2) (a12 := a 0 1)
+      (u0 := F 2 2) (u1 := F 0 2) (u2 := F 1 2) (f12 := F 0 1)
+      (by rw [hF22, ha22]; field_simp [hl3])
+      (by rw [hF02, ha02]; field_simp [hs13]; ring)
+      (by rw [hF12, ha12]; field_simp [hs23]; ring)
+      (by rw [hF01, ha01]; field_simp [hs12])
+    dsimp only at hp
+    have heq2 : -(2 * ((l1 - l2) * F 0 1 * (F 0 2 * (a 0 1 * F 0 2 + a 1 1 * F 1 2 + a 1 2 * F 2 2) -
+          F 1 2 * (a 0 0 * F 0 2 + a 0 1 * F 1 2 + a 0 2 * F 2 2)) +
+        (l1 - l3) * F 0 2 * (F 0 2 * (a 0 2 * F 0 2 + a 1 2 * F 1 2 + a 2 2 * F 2 2) -
+          F 2 2 * (a 0 0 * F 0 2 + a 0 1 * F 1 2 + a 0 2 * F 2 2)) +
+        (l2 - l3) * F 1 2 * (F 1 2 * (a 0 2 * F 0 2 + a 1 2 * F 1 2 + a 2 2 * F 2 2) -
+          F 2 2 * (a 0 1 * F 0 2 + a 1 1 * F 1 2 + a 1 2 * F 2 2)))) =
+        -(2 * ((l3 - l1) * F 0 2 * (F 2 2 * (a 0 2 * F 2 2 + a 0 0 * F 0 2 + a 0 1 * F 1 2) -
+          F 0 2 * (a 2 2 * F 2 2 + a 0 2 * F 0 2 + a 1 2 * F 1 2)) +
+        (l3 - l2) * F 1 2 * (F 2 2 * (a 1 2 * F 2 2 + a 0 1 * F 0 2 + a 1 1 * F 1 2) -
+          F 1 2 * (a 2 2 * F 2 2 + a 0 2 * F 0 2 + a 1 2 * F 1 2)) +
+        (l1 - l2) * F 0 1 * (F 0 2 * (a 1 2 * F 2 2 + a 0 1 * F 0 2 + a 1 1 * F 1 2) -
+          F 1 2 * (a 0 2 * F 2 2 + a 0 0 * F 0 2 + a 0 1 * F 1 2)))) := by ring
+    rw [heq2, hp, hF22, hF02, hF12, hF01, ha00, ha11]
+    have hcomm1 : r13 * (s1 * s3) = r13 * (s3 * s1) := by ring
+    have hcomm2 : r23 * (s2 * s3) = r23 * (s3 * s2) := by ring
+    have hcomm3 : l1 + l3 = l3 + l1 := by ring
+    have hcomm4 : l2 + l3 = l3 + l2 := by ring
+    rw [hcomm1, hcomm2, hcomm3, hcomm4]
+    exact basis_eval_id (l1 := l3) (l2 := l1) (l3 := l2)
+      (s1 := s3) (s2 := s1) (s3 := s2)
+      (r12 := r13) (r13 := r23) (r23 := r12)
+      hl3 (by rwa [add_comm]) (by rwa [add_comm]) hs12
+  rw [htr, ht0, ht1, ht2]
+  rw [hs1_sq, hs2_sq, hs3_sq]
+  change _ = OP25_TN_AMGM.piW l1 l2 l3 w1 w2 w3 (s1 ^ 2) (s2 ^ 2) (s3 ^ 2) r12 r13 r23
+  unfold OP25_TN_AMGM.piW
+  dsimp only
+  have hB12 : (l2 - l1) * (w1 * l2 - w2 * l1) / (l1 * l2 * (l1 + l2) ^ 2) =
+      w1 * ((l2 - l1) / (l1 * (l1 + l2) ^ 2)) + w2 * ((l1 - l2) / (l2 * (l1 + l2) ^ 2)) := by
+    field_simp [hl1, hl2, hs12]; ring
+  have hB13 : (l3 - l1) * (w1 * l3 - w3 * l1) / (l1 * l3 * (l1 + l3) ^ 2) =
+      w1 * ((l3 - l1) / (l1 * (l1 + l3) ^ 2)) + w3 * ((l1 - l3) / (l3 * (l1 + l3) ^ 2)) := by
+    field_simp [hl1, hl3, hs13]; ring
+  have hB23 : (l3 - l2) * (w2 * l3 - w3 * l2) / (l2 * l3 * (l2 + l3) ^ 2) =
+      w2 * ((l3 - l2) / (l2 * (l2 + l3) ^ 2)) + w3 * ((l2 - l3) / (l3 * (l2 + l3) ^ 2)) := by
+    field_simp [hl2, hl3, hs23]; ring
+  have hC12 : 2 * (l1 - l2) * (w1 - w2) / (l1 + l2) ^ 3 =
+      w1 * (2 * (l1 - l2) / (l1 + l2) ^ 3) + w2 * (2 * (l2 - l1) / (l1 + l2) ^ 3) := by
+    field_simp [hs12]; ring
+  have hC13 : 2 * (l1 - l3) * (w1 - w3) / (l1 + l3) ^ 3 =
+      w1 * (2 * (l1 - l3) / (l1 + l3) ^ 3) + w3 * (2 * (l3 - l1) / (l1 + l3) ^ 3) := by
+    field_simp [hs13]; ring
+  have hC23 : 2 * (l2 - l3) * (w2 - w3) / (l2 + l3) ^ 3 =
+      w2 * (2 * (l2 - l3) / (l2 + l3) ^ 3) + w3 * (2 * (l3 - l2) / (l2 + l3) ^ 3) := by
+    field_simp [hs23]; ring
+  have hc1' : 2 * (2 * (l1 ^ 2 - l2 * l3) * w1 + (l3 ^ 2 - l1 ^ 2) * w2 + (l2 ^ 2 - l1 ^ 2) * w3) /
+        ((l1 + l2) ^ 2 * (l1 + l3) ^ 2) =
+      w1 * (4 * (l1 ^ 2 - l2 * l3) / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2)) +
+      w2 * (2 * (l3 ^ 2 - l1 ^ 2) / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2)) +
+      w3 * (2 * (l2 ^ 2 - l1 ^ 2) / ((l1 + l2) ^ 2 * (l1 + l3) ^ 2)) := by
+    field_simp [hs12, hs13]; ring
+  have hc2' : 2 * (2 * (l2 ^ 2 - l1 * l3) * w2 + (l3 ^ 2 - l2 ^ 2) * w1 + (l1 ^ 2 - l2 ^ 2) * w3) /
+        ((l1 + l2) ^ 2 * (l2 + l3) ^ 2) =
+      w1 * (2 * (l3 ^ 2 - l2 ^ 2) / ((l1 + l2) ^ 2 * (l2 + l3) ^ 2)) +
+      w2 * (4 * (l2 ^ 2 - l1 * l3) / ((l1 + l2) ^ 2 * (l2 + l3) ^ 2)) +
+      w3 * (2 * (l1 ^ 2 - l2 ^ 2) / ((l1 + l2) ^ 2 * (l2 + l3) ^ 2)) := by
+    field_simp [hs12, hs23]; ring
+  have hc3' : 2 * (2 * (l3 ^ 2 - l1 * l2) * w3 + (l2 ^ 2 - l3 ^ 2) * w1 + (l1 ^ 2 - l3 ^ 2) * w2) /
+        ((l1 + l3) ^ 2 * (l2 + l3) ^ 2) =
+      w1 * (2 * (l2 ^ 2 - l3 ^ 2) / ((l1 + l3) ^ 2 * (l2 + l3) ^ 2)) +
+      w2 * (2 * (l1 ^ 2 - l3 ^ 2) / ((l1 + l3) ^ 2 * (l2 + l3) ^ 2)) +
+      w3 * (4 * (l3 ^ 2 - l1 * l2) / ((l1 + l3) ^ 2 * (l2 + l3) ^ 2)) := by
+    field_simp [hs13, hs23]; ring
+  have ht1' : 2 * ((l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) * w1 + l1 * (l1 - l3) * w2 + l1 * (l1 - l2) * w3) /
+        (l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3))) =
+      w1 * (2 * (l2 ^ 2 + l3 ^ 2 - l1 * l2 - l1 * l3) / (l1 * ((l1 + l2) * (l1 + l3) * (l2 + l3)))) +
+      w2 * (2 * (l1 - l3) / ((l1 + l2) * (l1 + l3) * (l2 + l3))) +
+      w3 * (2 * (l1 - l2) / ((l1 + l2) * (l1 + l3) * (l2 + l3))) := by
+    field_simp [hl1, hs12, hs13, hs23]
+  have ht2' : 2 * ((l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) * w2 + l2 * (l2 - l3) * w1 + l2 * (l2 - l1) * w3) /
+        (l2 * ((l1 + l2) * (l1 + l3) * (l2 + l3))) =
+      w1 * (2 * (l2 - l3) / ((l1 + l2) * (l1 + l3) * (l2 + l3))) +
+      w2 * (2 * (l1 ^ 2 + l3 ^ 2 - l2 * l1 - l2 * l3) / (l2 * ((l1 + l2) * (l1 + l3) * (l2 + l3)))) +
+      w3 * (2 * (l2 - l1) / ((l1 + l2) * (l1 + l3) * (l2 + l3))) := by
+    field_simp [hl2, hs12, hs13, hs23]; ring
+  have ht3' : 2 * ((l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) * w3 + l3 * (l3 - l2) * w1 + l3 * (l3 - l1) * w2) /
+        (l3 * ((l1 + l2) * (l1 + l3) * (l2 + l3))) =
+      w1 * (2 * (l3 - l2) / ((l1 + l2) * (l1 + l3) * (l2 + l3))) +
+      w2 * (2 * (l3 - l1) / ((l1 + l2) * (l1 + l3) * (l2 + l3))) +
+      w3 * (2 * (l1 ^ 2 + l2 ^ 2 - l3 * l1 - l3 * l2) / (l3 * ((l1 + l2) * (l1 + l3) * (l2 + l3)))) := by
+    field_simp [hl3, hs12, hs13, hs23]; ring
+  rw [hB12, hB13, hB23, hC12, hC13, hC23, hc1', hc2', hc3', ht1', ht2', ht3']
+  simp only [show l2 + l1 = l1 + l2 by ring,
+    show l3 + l1 = l1 + l3 by ring,
+    show l3 + l2 = l2 + l3 by ring,
+    show (l1 + l2) * (l2 + l3) * (l1 + l3) = (l1 + l2) * (l1 + l3) * (l2 + l3) by ring,
+    show (l1 + l3) * (l2 + l3) * (l1 + l2) = (l1 + l2) * (l1 + l3) * (l2 + l3) by ring,
+    show (l1 + l3) ^ 2 * (l1 + l2) ^ 2 = (l1 + l2) ^ 2 * (l1 + l3) ^ 2 by ring,
+    show (l2 + l3) ^ 2 * (l1 + l3) ^ 2 = (l1 + l3) ^ 2 * (l2 + l3) ^ 2 by ring,
+    show (l2 + l3) ^ 2 * (l1 + l2) ^ 2 = (l1 + l2) ^ 2 * (l2 + l3) ^ 2 by ring,
+    show r12 * r23 * r13 = r12 * r13 * r23 by ring,
+    show r13 * r23 * r12 = r12 * r13 * r23 by ring]
+  ring
+
+/-- Helper: every `a : Matrix (Fin 3) (Fin 3) ℝ` with `a.PosSemidef` equals `corrMat3`
+    with `r_ij² ≤ 1` and `0 ≤ detCorr r12 r13 r23`. -/
+lemma posSemidef_to_corrMat3 {a : Matrix (Fin 3) (Fin 3) ℝ} (hpsd : a.PosSemidef) :
+    ∃ r12 r13 r23 : ℝ,
+      a = corrMat3 (a 0 0) (a 1 1) (a 2 2) r12 r13 r23 ∧
+      0 ≤ a 0 0 ∧ 0 ≤ a 1 1 ∧ 0 ≤ a 2 2 ∧
+      r12 ^ 2 ≤ 1 ∧ r13 ^ 2 ≤ 1 ∧ r23 ^ 2 ≤ 1 ∧
+      0 ≤ OP25.P6M3.detCorr r12 r13 r23 ∧
+      (a 0 1 * a 0 2 * a 1 2 ≤ 0 → r12 * r13 * r23 ≤ 0) := by
+  have hsym : ∀ i j : Fin 3, a j i = a i j := by
+    intro i j
+    have h := congrFun (congrFun hpsd.isHermitian.eq i) j
+    simpa [Matrix.conjTranspose_apply] using h
+  have hquad : ∀ v : Fin 3 → ℝ, 0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, v i * a i j * v j := by
+    intro v
+    have h := hpsd.dotProduct_mulVec_nonneg v
+    simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_three, Pi.star_apply, star_trivial] at h ⊢
+    linarith
+  have hx0 : 0 ≤ a 0 0 := by
+    simpa [Fin.sum_univ_three] using hquad ![1, 0, 0]
+  have hx1 : 0 ≤ a 1 1 := by
+    simpa [Fin.sum_univ_three] using hquad ![0, 1, 0]
+  have hx2 : 0 ≤ a 2 2 := by
+    simpa [Fin.sum_univ_three] using hquad ![0, 0, 1]
+  have hminor : ∀ i j : Fin 3, a i j ^ 2 ≤ a i i * a j j := by
+    intro i j
+    by_cases hij : i = j
+    · subst hij; nlinarith
+    · have h2 : ∀ t : ℝ, 0 ≤ a i i * t ^ 2 + 2 * a i j * t + a j j := by
+        intro t
+        have hq := hquad (fun k => if k = i then t else if k = j then 1 else 0)
+        have hcalc : (∑ x : Fin 3, ∑ y : Fin 3,
+            (if x = i then t else if x = j then 1 else 0) * a x y *
+            (if y = i then t else if y = j then 1 else 0)) =
+            a i i * t ^ 2 + 2 * a i j * t + a j j := by
+          fin_cases i <;> fin_cases j <;>
+            simp_all [Fin.sum_univ_three] <;> ring
+        linarith
+      have hpii : 0 ≤ a i i := by
+        fin_cases i <;> assumption
+      rcases eq_or_lt_of_le hpii with h0 | hpos
+      · by_contra hlt
+        push Not at hlt
+        have hne : a i j ≠ 0 := by intro h; rw [h, ← h0] at hlt; norm_num at hlt
+        have hval := h2 (-(a j j + 1) / (2 * a i j))
+        rw [← h0] at hval
+        have hsimp : 0 * (-(a j j + 1) / (2 * a i j)) ^ 2 +
+            2 * a i j * (-(a j j + 1) / (2 * a i j)) + a j j = -1 := by
+          field_simp [hne]; ring
+        linarith
+      · have hval := h2 (-a i j / a i i)
+        have hmul : a i i * (a i i * (-a i j / a i i) ^ 2 + 2 * a i j * (-a i j / a i i) + a j j) =
+            a i i * a j j - a i j ^ 2 := by
+          field_simp [hpos.ne']; ring
+        nlinarith
+  set r12 : ℝ := if a 0 0 * a 1 1 = 0 then 0 else a 0 1 / Real.sqrt (a 0 0 * a 1 1)
+  set r13 : ℝ := if a 0 0 * a 2 2 = 0 then 0 else a 0 2 / Real.sqrt (a 0 0 * a 2 2)
+  set r23 : ℝ := if a 1 1 * a 2 2 = 0 then 0 else a 1 2 / Real.sqrt (a 1 1 * a 2 2)
+  have heq01 : a 0 1 = r12 * Real.sqrt (a 0 0 * a 1 1) := by
+    by_cases h : a 0 0 * a 1 1 = 0
+    · have hm := hminor 0 1; rw [h] at hm
+      have h0 : a 0 1 = 0 := by nlinarith [sq_nonneg (a 0 1)]
+      simp [r12, h, h0]
+    · have hpos : 0 < a 0 0 * a 1 1 := lt_of_le_of_ne (mul_nonneg hx0 hx1) (Ne.symm h)
+      have hs : Real.sqrt (a 0 0 * a 1 1) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
+      simp [r12, h, div_mul_cancel₀ _ hs]
+  have heq02 : a 0 2 = r13 * Real.sqrt (a 0 0 * a 2 2) := by
+    by_cases h : a 0 0 * a 2 2 = 0
+    · have hm := hminor 0 2; rw [h] at hm
+      have h0 : a 0 2 = 0 := by nlinarith [sq_nonneg (a 0 2)]
+      simp [r13, h, h0]
+    · have hpos : 0 < a 0 0 * a 2 2 := lt_of_le_of_ne (mul_nonneg hx0 hx2) (Ne.symm h)
+      have hs : Real.sqrt (a 0 0 * a 2 2) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
+      simp [r13, h, div_mul_cancel₀ _ hs]
+  have heq12 : a 1 2 = r23 * Real.sqrt (a 1 1 * a 2 2) := by
+    by_cases h : a 1 1 * a 2 2 = 0
+    · have hm := hminor 1 2; rw [h] at hm
+      have h0 : a 1 2 = 0 := by nlinarith [sq_nonneg (a 1 2)]
+      simp [r23, h, h0]
+    · have hpos : 0 < a 1 1 * a 2 2 := lt_of_le_of_ne (mul_nonneg hx1 hx2) (Ne.symm h)
+      have hs : Real.sqrt (a 1 1 * a 2 2) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
+      simp [r23, h, div_mul_cancel₀ _ hs]
+  have hmat : a = corrMat3 (a 0 0) (a 1 1) (a 2 2) r12 r13 r23 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [corrMat3, hsym 0 1, hsym 0 2, hsym 1 2, heq01, heq02, heq12]
+  have hr12 : r12 ^ 2 ≤ 1 := by
+    by_cases h : a 0 0 * a 1 1 = 0
+    · simp [r12, h]
+    · have hpos : 0 < a 0 0 * a 1 1 := lt_of_le_of_ne (mul_nonneg hx0 hx1) (Ne.symm h)
+      have hm := hminor 0 1
+      simp only [r12, h, ↓reduceIte, div_pow, Real.sq_sqrt hpos.le]
+      exact (div_le_one hpos).mpr hm
+  have hr13 : r13 ^ 2 ≤ 1 := by
+    by_cases h : a 0 0 * a 2 2 = 0
+    · simp [r13, h]
+    · have hpos : 0 < a 0 0 * a 2 2 := lt_of_le_of_ne (mul_nonneg hx0 hx2) (Ne.symm h)
+      have hm := hminor 0 2
+      simp only [r13, h, ↓reduceIte, div_pow, Real.sq_sqrt hpos.le]
+      exact (div_le_one hpos).mpr hm
+  have hr23 : r23 ^ 2 ≤ 1 := by
+    by_cases h : a 1 1 * a 2 2 = 0
+    · simp [r23, h]
+    · have hpos : 0 < a 1 1 * a 2 2 := lt_of_le_of_ne (mul_nonneg hx1 hx2) (Ne.symm h)
+      have hm := hminor 1 2
+      simp only [r23, h, ↓reduceIte, div_pow, Real.sq_sqrt hpos.le]
+      exact (div_le_one hpos).mpr hm
+  have hdet_corr : 0 ≤ OP25.P6M3.detCorr r12 r13 r23 := by
+    by_cases hz : a 0 0 = 0 ∨ a 1 1 = 0 ∨ a 2 2 = 0
+    · rcases hz with h0 | h1 | h2
+      · have h12z : r12 = 0 := by simp [r12, h0]
+        have h13z : r13 = 0 := by simp [r13, h0]
+        unfold OP25.P6M3.detCorr; rw [h12z, h13z]; linarith
+      · have h12z : r12 = 0 := by simp [r12, h1]
+        have h23z : r23 = 0 := by simp [r23, h1]
+        unfold OP25.P6M3.detCorr; rw [h12z, h23z]; linarith
+      · have h13z : r13 = 0 := by simp [r13, h2]
+        have h23z : r23 = 0 := by simp [r23, h2]
+        unfold OP25.P6M3.detCorr; rw [h13z, h23z]; linarith
+    · push Not at hz
+      have hp0 : 0 < a 0 0 := lt_of_le_of_ne hx0 (Ne.symm hz.1)
+      have hp1 : 0 < a 1 1 := lt_of_le_of_ne hx1 (Ne.symm hz.2.1)
+      have hp2 : 0 < a 2 2 := lt_of_le_of_ne hx2 (Ne.symm hz.2.2)
+      -- Let ρ = D⁻¹ a D⁻¹ where D = diag(√x0, √x1, √x2); then ρ is PSD so det(ρ) ≥ 0.
+      let D : Matrix (Fin 3) (Fin 3) ℝ :=
+        Matrix.diagonal ![1 / Real.sqrt (a 0 0), 1 / Real.sqrt (a 1 1), 1 / Real.sqrt (a 2 2)]
+      let rho : Matrix (Fin 3) (Fin 3) ℝ := D * a * D
+      have hrho_psd : rho.PosSemidef := by
+        have hD : D.conjTranspose = D := by
+          ext i j
+          by_cases h : i = j
+          · subst h; simp [D, Matrix.conjTranspose_apply]
+          · simp [D, Matrix.conjTranspose_apply, h, Ne.symm h]
+        have := hpsd.conjTranspose_mul_mul_same D
+        rwa [hD] at this
+      have hdet_nn : 0 ≤ rho.det := hrho_psd.det_nonneg
+      have hrho_eq : rho.det = OP25.P6M3.detCorr r12 r13 r23 := by
+        have hD_apply : ∀ i j : Fin 3, rho i j =
+            ![1 / Real.sqrt (a 0 0), 1 / Real.sqrt (a 1 1), 1 / Real.sqrt (a 2 2)] i *
+            a i j *
+            ![1 / Real.sqrt (a 0 0), 1 / Real.sqrt (a 1 1), 1 / Real.sqrt (a 2 2)] j := by
+          intro i j
+          simp [rho, D, Matrix.mul_apply, Matrix.diagonal_apply]
+        have hs0 : Real.sqrt (a 0 0) ≠ 0 := (Real.sqrt_pos.mpr hp0).ne'
+        have hs1 : Real.sqrt (a 1 1) ≠ 0 := (Real.sqrt_pos.mpr hp1).ne'
+        have hs2 : Real.sqrt (a 2 2) ≠ 0 := (Real.sqrt_pos.mpr hp2).ne'
+        have h12' : Real.sqrt (a 0 0 * a 1 1) = Real.sqrt (a 0 0) * Real.sqrt (a 1 1) :=
+          Real.sqrt_mul hx0 (a 1 1)
+        have h13' : Real.sqrt (a 0 0 * a 2 2) = Real.sqrt (a 0 0) * Real.sqrt (a 2 2) :=
+          Real.sqrt_mul hx0 (a 2 2)
+        have h23' : Real.sqrt (a 1 1 * a 2 2) = Real.sqrt (a 1 1) * Real.sqrt (a 2 2) :=
+          Real.sqrt_mul hx1 (a 2 2)
+        rw [Matrix.det_fin_three]
+        simp only [hD_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          Matrix.head_cons, Matrix.tail_cons,
+          Fin.isValue, hsym 0 1, hsym 0 2, hsym 1 2, heq01, heq02, heq12, h12', h13', h23']
+        have sq0 : a 0 0 = Real.sqrt (a 0 0) ^ 2 := (Real.sq_sqrt hx0).symm
+        have sq1 : a 1 1 = Real.sqrt (a 1 1) ^ 2 := (Real.sq_sqrt hx1).symm
+        have sq2 : a 2 2 = Real.sqrt (a 2 2) ^ 2 := (Real.sq_sqrt hx2).symm
+        generalize gs0 : Real.sqrt (a 0 0) = s0
+        generalize gs1 : Real.sqrt (a 1 1) = s1
+        generalize gs2 : Real.sqrt (a 2 2) = s2
+        have e0 : a 0 0 = s0 ^ 2 := by rw [← gs0]; exact sq0
+        have e1 : a 1 1 = s1 ^ 2 := by rw [← gs1]; exact sq1
+        have e2 : a 2 2 = s2 ^ 2 := by rw [← gs2]; exact sq2
+        have hs0' : s0 ≠ 0 := by rw [← gs0]; exact hs0
+        have hs1' : s1 ≠ 0 := by rw [← gs1]; exact hs1
+        have hs2' : s2 ≠ 0 := by rw [← gs2]; exact hs2
+        rw [e0, e1, e2]
+        unfold OP25.P6M3.detCorr
+        field_simp [hs0', hs1', hs2']
+        ring
+      linarith
+  have htau_imp : a 0 1 * a 0 2 * a 1 2 ≤ 0 → r12 * r13 * r23 ≤ 0 := by
+    intro hle
+    by_cases hz : a 0 0 = 0 ∨ a 1 1 = 0 ∨ a 2 2 = 0
+    · rcases hz with h0 | h1 | h2
+      · simp [r12, h0]
+      · simp [r12, h1]
+      · simp [r13, h2]
+    · push Not at hz
+      have hp0 : 0 < a 0 0 := lt_of_le_of_ne hx0 (Ne.symm hz.1)
+      have hp1 : 0 < a 1 1 := lt_of_le_of_ne hx1 (Ne.symm hz.2.1)
+      have hp2 : 0 < a 2 2 := lt_of_le_of_ne hx2 (Ne.symm hz.2.2)
+      have hscale : 0 < Real.sqrt (a 0 0 * a 1 1) * Real.sqrt (a 0 0 * a 2 2) *
+          Real.sqrt (a 1 1 * a 2 2) := by positivity
+      have hprod : a 0 1 * a 0 2 * a 1 2 =
+          (r12 * r13 * r23) * (Real.sqrt (a 0 0 * a 1 1) * Real.sqrt (a 0 0 * a 2 2) *
+            Real.sqrt (a 1 1 * a 2 2)) := by
+        rw [heq01, heq02, heq12]; ring
+      nlinarith
+  exact ⟨r12, r13, r23, hmat, hx0, hx1, hx2, hr12, hr13, hr23, hdet_corr, htau_imp⟩
+
+/--
+**UNCONDITIONAL Matrix-Trace Theorem (`-2 * tr(F P F c a) ≥ 0`, ALL `a ⪰ 0`, ALL `τ ∈ ℝ`)**:
+For ANY 3×3 real positive semidefinite matrix `a` (rank-0, rank-1, rank-2, or rank-3!)
+and ANY eigenvalues `0 < λ₃ < λ₂ < λ₁ < 1/2`, with `p(λ) = (1/2 + λ)² (1/2 - λ)`:
+`0 ≤ -2 * tr(F P F c a)`.
+-/
+theorem op25_P6_M3_WHOLE_matrix_nonneg {l1 l2 l3 : ℝ} {a : Matrix (Fin 3) (Fin 3) ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hpsd : a.PosSemidef) :
+    0 ≤ piMat ![OP25.P6M3.pWt l1, OP25.P6M3.pWt l2, OP25.P6M3.pWt l3] ![l1, l2, l3] a := by
+  have hl2 : 0 < l2 := by linarith
+  have hl1 : 0 < l1 := by linarith
+  obtain ⟨r12, r13, r23, hmat, hx0, hx1, hx2, hr12, hr13, hr23, hdet, _⟩ :=
+    posSemidef_to_corrMat3 hpsd
+  rw [hmat, piMat_eq_piW hl1.ne' hl2.ne' h3.ne' (by linarith) (by linarith) (by linarith) hx0 hx1 hx2]
+  exact op25_P6_M3_WHOLE_nonneg h3 h23 h12 h1 hx0 hx1 hx2 hr12 hr13 hr23 hdet
+
+/--
+**UNCONDITIONAL Strong Matrix-Trace Theorem (`τ ≤ 0`)**:
+For ANY 3×3 real positive semidefinite matrix `a` with `a 0 1 * a 0 2 * a 1 2 ≤ 0` (`τ ≤ 0`)
+and ANY eigenvalues `0 < λ₃ < λ₂ < λ₁ < 1/2`:
+`(1 / 4) * (1 / 2 - l1) * (-2 * tr(F I F c a)) ≤ -2 * tr(F P F c a)`.
+-/
+theorem op25_P6_M3_WHOLE_matrix_tau_nonpos {l1 l2 l3 : ℝ} {a : Matrix (Fin 3) (Fin 3) ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hpsd : a.PosSemidef)
+    (htau : a 0 1 * a 0 2 * a 1 2 ≤ 0) :
+    (1 / 4) * (1 / 2 - l1) * piMat ![1, 1, 1] ![l1, l2, l3] a ≤
+      piMat ![OP25.P6M3.pWt l1, OP25.P6M3.pWt l2, OP25.P6M3.pWt l3] ![l1, l2, l3] a := by
+  have hl2 : 0 < l2 := by linarith
+  have hl1 : 0 < l1 := by linarith
+  obtain ⟨r12, r13, r23, hmat, hx0, hx1, hx2, _, hr13, hr23, hdet, htau_imp⟩ :=
+    posSemidef_to_corrMat3 hpsd
+  rw [hmat,
+    piMat_eq_piW hl1.ne' hl2.ne' h3.ne' (by linarith) (by linarith) (by linarith) hx0 hx1 hx2,
+    piMat_eq_piW hl1.ne' hl2.ne' h3.ne' (by linarith) (by linarith) (by linarith) hx0 hx1 hx2]
+  exact op25_P6_M3_WHOLE_tau_nonpos h3 h23 h12 h1 hx0 hx1 hx2 hr13 hr23 hdet (htau_imp htau)
+
+#print axioms piW0_nonneg_tau_nonpos
+#print axioms piW2_nonneg_tau_nonpos
+#print axioms op25_P6_M3_WHOLE_tau_nonpos
+#print axioms op25_P6_M3_WHOLE_nonneg
+#print axioms piMat_eq_piW
+#print axioms op25_P6_M3_WHOLE_matrix_nonneg
+#print axioms op25_P6_M3_WHOLE_matrix_tau_nonpos
+
+end OP25.Final
+
+/-! Gate corollary: strict positivity, the form printed in Conjecture P′ (`P6`). -/
+namespace OP25.Gate
+open OP25.Whole OP25.P6M3
+
+theorem piI_pos {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1)
+    (hx1 : 0 < x1) (hx2 : 0 < x2) (hx3 : 0 < x3)
+    (h12ne : r12 ≠ 0) (h13ne : r13 ≠ 0) (hr23 : r23 ^ 2 ≤ 1) :
+    0 < piI l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have hl1 : 0 < l1 := by linarith
+  have hl2 : 0 < l2 := by linarith
+  have h13 : l3 < l1 := by linarith
+  refine lt_of_le_of_ne (piI_nonneg h3 h23 h12 hx1.le hx2.le hx3.le) (fun h0 => ?_)
+  rw [piI_eq_three_squares x1 x2 x3 r12 r13 r23 hl1.ne' hl2.ne' h3.ne'
+    (by linarith) (by linarith) (by linarith)] at h0
+  set e1 := (l1 - l2) / (l1 * (l1 + l2)) * r12 * x1 +
+         (l1 - l2) / (l2 * (l1 + l2)) * r12 * x2 +
+         2 * (l1 - l2) / ((l1 + l3) * (l2 + l3)) * r13 * r23 * x3 with he1
+  set e2 := (l1 - l3) / (l1 * (l1 + l3)) * r13 * x1 +
+         (l1 - l3) / (l3 * (l1 + l3)) * r13 * x3 +
+         2 * (l1 - l3) / ((l1 + l2) * (l2 + l3)) * r12 * r23 * x2 with he2
+  set e3 := (l2 - l3) / (l2 * (l2 + l3)) * r23 * x2 +
+         (l2 - l3) / (l3 * (l2 + l3)) * r23 * x3 +
+         2 * (l2 - l3) / ((l1 + l2) * (l1 + l3)) * r12 * r13 * x1
+  have t1 : 0 ≤ x1 * x2 / 2 * e1 ^ 2 := by positivity
+  have t2 : 0 ≤ x1 * x3 / 2 * e2 ^ 2 := by positivity
+  have t3 : 0 ≤ x2 * x3 / 2 * e3 ^ 2 := by positivity
+  have z1 : e1 = 0 := by
+    have : x1 * x2 / 2 * e1 ^ 2 = 0 := by linarith
+    have hc : x1 * x2 / 2 ≠ 0 := by positivity
+    exact pow_eq_zero_iff two_ne_zero |>.mp ((mul_eq_zero.mp this).resolve_left hc)
+  have z2 : e2 = 0 := by
+    have : x1 * x3 / 2 * e2 ^ 2 = 0 := by linarith
+    have hc : x1 * x3 / 2 ≠ 0 := by positivity
+    exact pow_eq_zero_iff two_ne_zero |>.mp ((mul_eq_zero.mp this).resolve_left hc)
+  set a := (l1 - l2) / (l1 * (l1 + l2)) with ha
+  set b := (l1 - l2) / (l2 * (l1 + l2)) with hb
+  set g := 2 * (l1 - l2) / ((l1 + l3) * (l2 + l3)) with hg
+  set a' := (l1 - l3) / (l1 * (l1 + l3)) with ha'
+  set b' := (l1 - l3) / (l3 * (l1 + l3)) with hb'
+  set g' := 2 * (l1 - l3) / ((l1 + l2) * (l2 + l3)) with hg'
+  have d12 : 0 < l1 - l2 := by linarith
+  have d13 : 0 < l1 - l3 := by linarith
+  have pa : 0 < a := by rw [ha]; positivity
+  have pb : 0 < b := by rw [hb]; positivity
+  have pg : 0 < g := by rw [hg]; positivity
+  have pa' : 0 < a' := by rw [ha']; positivity
+  have pb' : 0 < b' := by rw [hb']; positivity
+  have pg' : 0 < g' := by rw [hg']; positivity
+  have E1 : r12 * (a * x1 + b * x2) = -(g * r13 * r23 * x3) := by
+    have := z1; rw [he1] at this; linear_combination this
+  have E2 : r13 * (a' * x1 + b' * x3) = -(g' * r12 * r23 * x2) := by
+    have := z2; rw [he2] at this; linear_combination this
+  have P : (a * x1 + b * x2) * (a' * x1 + b' * x3) = g * g' * r23 ^ 2 * (x2 * x3) := by
+    have h : (r12 * r13) * ((a * x1 + b * x2) * (a' * x1 + b' * x3)) =
+        (r12 * r13) * (g * g' * r23 ^ 2 * (x2 * x3)) := by
+      calc _ = (r12 * (a * x1 + b * x2)) * (r13 * (a' * x1 + b' * x3)) := by ring
+        _ = _ := by rw [E1, E2]; ring
+    exact mul_left_cancel₀ (mul_ne_zero h12ne h13ne) h
+  have key : g * g' ≤ b * b' := by
+    have e : b * b' - g * g' = (l1 - l2) * (l1 - l3) * (l2 - l3) ^ 2 /
+        (l2 * l3 * (l1 + l2) * (l1 + l3) * (l2 + l3) ^ 2) := by
+      rw [hb, hb', hg, hg']
+      have : l2 + l3 ≠ 0 := by linarith
+      have : l1 + l2 ≠ 0 := by linarith
+      have : l1 + l3 ≠ 0 := by linarith
+      field_simp
+      ring
+    have : 0 ≤ b * b' - g * g' := by rw [e]; positivity
+    linarith
+  have u : g * g' * r23 ^ 2 * (x2 * x3) ≤ b * b' * (x2 * x3) := by
+    have : g * g' * r23 ^ 2 ≤ b * b' := by
+      calc g * g' * r23 ^ 2 ≤ g * g' * 1 := by
+            exact mul_le_mul_of_nonneg_left hr23 (by positivity)
+        _ ≤ b * b' := by linarith
+    exact mul_le_mul_of_nonneg_right this (by positivity)
+  have v : b * b' * (x2 * x3) < (a * x1 + b * x2) * (a' * x1 + b' * x3) := by
+    have m1 : 0 < a * x1 * (a' * x1) := by positivity
+    have m2 : 0 < a * x1 * (b' * x3) := by positivity
+    have m3 : 0 < b * x2 * (a' * x1) := by positivity
+    nlinarith only [m1, m2, m3]
+  linarith
+
+theorem piP_pos {l1 l2 l3 x1 x2 x3 r12 r13 r23 : ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hx1 : 0 < x1) (hx2 : 0 < x2) (hx3 : 0 < x3)
+    (hr12 : r12 ^ 2 ≤ 1) (hr13 : r13 ^ 2 ≤ 1) (hr23 : r23 ^ 2 ≤ 1)
+    (hdet : 0 ≤ detCorr r12 r13 r23) (hne : r12 * r13 * r23 ≠ 0) :
+    0 < piP l1 l2 l3 x1 x2 x3 r12 r13 r23 := by
+  have n12 : r12 ≠ 0 := fun h => hne (by simp [h])
+  have n13 : r13 ≠ 0 := fun h => hne (by simp [h])
+  rcases lt_or_gt_of_ne hne with hneg | hpos
+  · have hs := OP25.Final.op25_P6_M3_WHOLE_tau_nonpos h3 h23 h12 h1 hx1.le hx2.le hx3.le
+      hr13 hr23 hdet hneg.le
+    have hI := piI_pos h3 h23 h12 hx1 hx2 hx3 n12 n13 hr23
+    have : 0 < (1 / 4) * (1 / 2 - l1) * piI l1 l2 l3 x1 x2 x3 r12 r13 r23 :=
+      mul_pos (by linarith) hI
+    linarith
+  · have c12 : 0 < |r12| := abs_pos.mpr n12
+    have c13 : 0 < |r13| := abs_pos.mpr n13
+    have c23 : 0 < |r23| := abs_pos.mpr (fun h => hne (by simp [h]))
+    have le1 : ∀ r : ℝ, r ^ 2 ≤ 1 → |r| ≤ 1 := fun r h => by
+      nlinarith [sq_abs r, abs_nonneg r]
+    have htau_abs : |r12| * |r13| * |r23| = r12 * r13 * r23 := by
+      rw [← abs_mul, ← abs_mul, abs_of_pos hpos]
+    have hdet_abs : 0 ≤ detCorr |r12| |r13| |r23| := by
+      unfold detCorr at hdet ⊢
+      simp only [sq_abs]
+      linarith
+    rw [piP_abs_eq_of_tau_pos hpos, piP_eq_A_plus_symQuad3]
+    have hsq := tau_pos_copositive h3 h23 h12 h1 c12 c13 c23
+      (le1 _ hr12) (le1 _ hr13) (le1 _ hr23) hdet_abs
+      (mul_nonneg hx2.le hx3.le) (mul_nonneg hx1.le hx3.le) (mul_nonneg hx1.le hx2.le)
+    have hl1 : 0 < l1 := by linarith
+    have hl2 : 0 < l2 := by linarith
+    have hp1 : 0 < OP25.P6M3.pWt l1 := by
+      unfold OP25.P6M3.pWt; exact mul_pos (by positivity) (by linarith)
+    have hp2 : 0 ≤ OP25.P6M3.pWt l2 := by
+      unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+    have hp3 : 0 ≤ OP25.P6M3.pWt l3 := by
+      unfold OP25.P6M3.pWt; exact mul_nonneg (sq_nonneg _) (by linarith)
+    have d12 : 0 < l1 - l2 := by linarith
+    have A1 : 0 < (OP25.P6M3.pWt l1 * (l1 - l2) ^ 2 / (2 * l1 ^ 2 * (l1 + l2) ^ 2) * x1 ^ 3 * x2 +
+       OP25.P6M3.pWt l2 * (l2 - l1) ^ 2 / (2 * l2 ^ 2 * (l1 + l2) ^ 2) * x2 ^ 3 * x1) * |r12| ^ 2 := by
+      refine mul_pos (add_pos_of_pos_of_nonneg ?_ (by positivity)) (by positivity)
+      positivity
+    have A2 : 0 ≤ (OP25.P6M3.pWt l1 * (l1 - l3) ^ 2 / (2 * l1 ^ 2 * (l1 + l3) ^ 2) * x1 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l1) ^ 2 / (2 * l3 ^ 2 * (l1 + l3) ^ 2) * x3 ^ 3 * x1) * |r13| ^ 2 := by
+      positivity
+    have A3 : 0 ≤ (OP25.P6M3.pWt l2 * (l2 - l3) ^ 2 / (2 * l2 ^ 2 * (l2 + l3) ^ 2) * x2 ^ 3 * x3 +
+       OP25.P6M3.pWt l3 * (l3 - l2) ^ 2 / (2 * l3 ^ 2 * (l2 + l3) ^ 2) * x3 ^ 3 * x2) * |r23| ^ 2 := by
+      positivity
+    linarith
+
+/-- Matrix form of Conjecture P′ for the full case `a₁₂a₁₃a₂₃ ≠ 0`. -/
+theorem conjecture_P6_strict {l1 l2 l3 : ℝ} {a : Matrix (Fin 3) (Fin 3) ℝ}
+    (h3 : 0 < l3) (h23 : l3 < l2) (h12 : l2 < l1) (h1 : l1 < 1 / 2)
+    (hpsd : a.PosSemidef) (hfull : a 0 1 * a 0 2 * a 1 2 ≠ 0) :
+    0 < OP25.Final.piMat ![pWt l1, pWt l2, pWt l3] ![l1, l2, l3] a := by
+  have hl2 : 0 < l2 := by linarith
+  have hl1 : 0 < l1 := by linarith
+  obtain ⟨r12, r13, r23, hmat, hx0, hx1, hx2, hr12, hr13, hr23, hdet, _⟩ :=
+    OP25.Final.posSemidef_to_corrMat3 hpsd
+  have e01 : a 0 1 = r12 * Real.sqrt (a 0 0 * a 1 1) := by
+    conv_lhs => rw [hmat]
+    rfl
+  have e02 : a 0 2 = r13 * Real.sqrt (a 0 0 * a 2 2) := by
+    conv_lhs => rw [hmat]
+    rfl
+  have e12 : a 1 2 = r23 * Real.sqrt (a 1 1 * a 2 2) := by
+    conv_lhs => rw [hmat]
+    rfl
+  have n01 : a 0 1 ≠ 0 := fun h => hfull (by simp [h])
+  have n02 : a 0 2 ≠ 0 := fun h => hfull (by simp [h])
+  have n12 : a 1 2 ≠ 0 := fun h => hfull (by simp [h])
+  have m0 : 0 < a 0 0 := lt_of_le_of_ne hx0 (fun h => n01 (by rw [e01, ← h]; simp))
+  have m1 : 0 < a 1 1 := lt_of_le_of_ne hx1 (fun h => n01 (by rw [e01, ← h]; simp))
+  have m2 : 0 < a 2 2 := lt_of_le_of_ne hx2 (fun h => n02 (by rw [e02, ← h]; simp))
+  have q12 : r12 ≠ 0 := fun h => n01 (by rw [e01, h]; simp)
+  have q13 : r13 ≠ 0 := fun h => n02 (by rw [e02, h]; simp)
+  have q23 : r23 ≠ 0 := fun h => n12 (by rw [e12, h]; simp)
+  have hp := piP_pos h3 h23 h12 h1 m0 m1 m2 hr12 hr13 hr23 hdet
+    (mul_ne_zero (mul_ne_zero q12 q13) q23)
+  have hb := OP25.Final.piMat_eq_piW (l1 := l1) (l2 := l2) (l3 := l3)
+    (w1 := pWt l1) (w2 := pWt l2) (w3 := pWt l3) (r12 := r12) (r13 := r13) (r23 := r23)
+    hl1.ne' hl2.ne' h3.ne' (by linarith) (by linarith) (by linarith) hx0 hx1 hx2
+  rw [← hmat] at hb
+  rw [hb]
+  exact hp
+
+/-- Nonvacuity: a full-rank matrix with all off-diagonal entries nonzero. -/
+example : ∃ a : Matrix (Fin 3) (Fin 3) ℝ, a.PosSemidef ∧ a 0 1 * a 0 2 * a 1 2 ≠ 0 := by
+  refine ⟨Matrix.transpose (Matrix.of ![![1, 1, 1], ![0, 1, 0], ![0, 0, 1]]) *
+    Matrix.of ![![1, 1, 1], ![0, 1, 0], ![0, 0, 1]], ?_, ?_⟩
+  · have h := Matrix.posSemidef_conjTranspose_mul_self
+      (Matrix.of ![![(1:ℝ), 1, 1], ![0, 1, 0], ![0, 0, 1]])
+    simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using h
+  · simp [Matrix.mul_apply, Fin.sum_univ_three]
+
+end OP25.Gate
+#print axioms OP25.Gate.conjecture_P6_strict

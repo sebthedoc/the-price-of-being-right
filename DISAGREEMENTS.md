@@ -4,7 +4,7 @@ This page records cases where a result from *The Price of Being Right* (checked 
 
 For each disagreement we give giving the exact source, version, and statement checked, what our formal proof covers versus what remains on paper, and links to the verification files. No authors have been contacted. If you spot an error in our formalization, an unstated convention in the source, or a newer version or correction that resolves the disagreement, please open an issue or send a correction — we will update this page promptly.
 
-> **Scope note:** This page lists only contradictions with **stated theorems or claims** (plus the withdrawn direction of Bayraktar and Yu, 2018). Answers to questions that authors explicitly marked as open conjectures or unresolved (for example, `medrano-vives-existence`, `rosu-2009-price-overshooting`, `banerjee-et-al-2023-redundant-information-uniqueness`, `abmf-degroot-prob-matching`, and `zhou-etal-prepayment-alpha-zero`) appear on the main results page rather than here.
+> **Scope note:** This page lists contradictions with **stated theorems or claims** (plus the withdrawn direction of Bayraktar and Yu, 2018), and one disproved conjecture (item 9), labelled as such. Answers to questions that authors explicitly marked as open conjectures or unresolved (for example, `medrano-vives-existence`, `rosu-2009-price-overshooting`, `banerjee-et-al-2023-redundant-information-uniqueness`, `abmf-degroot-prob-matching`, and `zhou-etal-prepayment-alpha-zero`) appear on the main results page rather than here.
 
 ---
 
@@ -306,6 +306,28 @@ Without a martingale assumption on the SDF $M_t$ (nowhere assumed in the 71-page
 
 ### (e) Open invitation for correction
 If a later revision of *The Value of Information: A Puzzle* adds a martingale condition on the SDF $M_t$ (or derives equation (24) directly from equation (22) under that condition), please share the exact wording and version so we can update this entry.
+
+---
+
+## 9. Best disclosure by two buyers: a disproved conjecture (`disclosure-full-k1`)
+
+### (a) Published statement
+- Halpern, Kehne and Tucker-Foltz (2022), arXiv:2106.13882v2, Section 3.2, Conjecture 3.2, p. 8 (Conjecture 3.1 in IJCAI-22):
+  > "P_A = {[0,1/2],[1/2,1]} and P_B = {[0,1]} maximizes expected buyer welfare for the class of partitional equilibria" (Conjecture 3.2, stated as a conjecture, not as a theorem)
+
+### (b) Our result
+The conjecture is false. P_A = {[0,1/4],[1/4,1/2],[1/2,1]} with P_B = {[0,1]} gives welfare 265/1536, more than 11/64.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** `HKTRefutation.conjecture32_false` checks the welfare comparison with the standard axioms only.
+- **Stays on paper:** That the profiles are equilibria is the argument of the paper and is not in Lean.
+
+### (d) Lean file & verification paths
+- Lean counterexample: [`proofs/open-problems-solved/disclosure-full-k1/Refutation.lean`](proofs/open-problems-solved/disclosure-full-k1/Refutation.lean) (SHA-256: `0edcf52a506f11694179c4be48ea5f502e35f9caa435369e779cb465a5588b47`)
+- The statement check, the search for an earlier answer and the other audit records were made by AI and are kept in the research repository, which is not public.
+
+### (e) Open invitation for correction
+If a later version of the paper restates the conjecture, or if our welfare formula does not match it, please tell us with the exact reference.
 
 ---
 

@@ -68,7 +68,7 @@
       IsNashEq z1 &and; IsNashEq z2 &and; IsNashEq z3</code></div><p>Key supporting theorems (all strictly <code>[propext, Classical.choice, Quot.sound]</code>): <code>log_ratio_lower</code>, <code>log_ratio_upper</code>, <code>isNashEq_z1</code>, <code>exists_continuous_root_antitone</code>, <code>exists_continuous_root_mono</code>, <code>isNashEq_of_z2_root</code>, <code>exists_nashEq_on_bracket'</code>, <code>exists_nashEq_z2</code>, and <code>exists_nashEq_z3</code>.</p><p>In companion namespace <code>AKUniq</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>det_Jr_neg : Jr.det &lt; 0   (det(J_r) &approx; -14.730849398077888068)</code></div></section>
 <section class="section-card"><h2>What it does not say</h2>
 <ul>
-<li>The narrower refined sub-case <code>n = 3, |&Omega;| &ge; 3</code> remains open (only finite numerical evidence exists so far), even though the universal uniqueness question for "three or more agents" (<code>n &ge; 3</code>) is completely disproved.</li>
+<li>For three agents see the section below; on general probability spaces the question stays open.</li>
 <li>Theorem 3.2 of Anthropelos and Kardaras (2017) is cited to equate Definition 3.1 Nash equilibria with the printed Propositions 3.5-3.6 equations encoded in <code>IsNashEq</code>.</li>
 <li>The Arrow-Debreu zero-budget condition <code>E<sup>Q*</sup>[C*<sub>i</sub>] = 0</code> holds after the trivial constant translation <code>z &mapsto; z + E<sup>Q*</sup>[C*]</code> inside <code>&Delta;<sub>4</sub></code>, leaving all equilibrium equations and distinctness unchanged. In the pure heterogeneous-beliefs realization on <code>|&Omega;| = 3</code>, all probabilities are strictly positive mathematically, though belief ratios reach <code>4.13 &times; 10<sup>-120</sup></code>.</li>
 </ul></section>
@@ -100,6 +100,9 @@ theorem ak_4agent_3state_nonuniqueness :
 <p>Independent second prior-answer search performed on 26 December 2026 across arXiv (<code>1412.4208</code> remains at v3), Crossref, OpenCitations (23/23 citing DOIs screened), Semantic Scholar (18/18 citing papers screened), OpenAlex (<code>is_retracted: False</code>, <code>child_works_count: 0</code>), Zenodo (positive control passed), DataCite (topic queries and all 15 frequent depositors), and GitHub <code>lefttosolve2/open-math-agents</code>. Verdict: <strong>no prior answer found (YES)</strong>.</p></section>
 <section class="section-card"><h2>The proof</h2>
 <p>Independent AI statement audit re-checked <code>AKDisproofFull.lean</code> (commit <code>6adaa5125</code>) in Lean 4.36.0 via <code>lean_slot.sh</code> (exit 0 in 2m8s, 0 errors, 0 warnings, 0 forbidden tokens, 10/10 checked theorems strictly <code>[propext, Classical.choice, Quot.sound]</code>) and audited every hypothesis of <code>IsNashEq</code> and <code>ak_4agent_3state_nonuniqueness</code> against Anthropelos and Kardaras (2017, Sec. 3.4, Prop. 3.5-3.6) (<code>STATEMENT_CHECK.md</code>, Scoped Upgrade Re-Check, verdict: <strong><code>YES | SCOPE: whole</code></strong>). Earlier companion audit of <code>Main.lean</code> (<code>AKUniq.lean</code>) verified <code>det(J_r) &lt; 0</code> and all three equilibria to 100 digits. No independent human referee has examined it.</p></section>
+<section class="section-card"><h2>Three agents on a finite state space <span class="badge badge-part">part</span></h2>
+<p>Part, on a finite state space: for three agents the Nash equilibrium exists (already known) and is unique (our result). Theorem 3.2 of the paper, which turns equilibria into equations, is cited and not formalised. General probability spaces stay open.</p>
+<p>Lean: <code>AKN3Uniq.akn3_nash_existsUnique</code> in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ak-4agent-disproof/AKN3Uniqueness.lean"><code>AKN3Uniqueness.lean</code></a>, standard axioms only. No earlier proof was found by AI search; no human referee has examined it.</p></section>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
 <a href="luo-wolitzky-full.html"><span>Previous</span>Problem 210: Luo and Wolitzky (2026) correlation-free pure PBE (Part)</a>
@@ -108,7 +111,7 @@ theorem ak_4agent_3state_nonuniqueness :
   </main>
   <footer class="site-footer">
     <p class="footer-more"><a href="../test-it.html">Empirical tests</a> &middot; <a href="../open-questions.html">Open questions</a> &middot; <a href="../swarm.html">Swarm</a> &middot; <a href="../open-science.html">Open science</a> &middot; <a href="../history.html">Releases</a> &middot; <a href="../take-part.html">Take part</a> &middot; <a href="../funding.html">Funding and competing interests</a></p>
-    <p>Sebastian Sonntag, Tampere University. Edition v53.81, 26 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+    <p>Sebastian Sonntag, Tampere University. Edition v53.82, 27 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

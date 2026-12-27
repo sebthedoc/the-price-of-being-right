@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved 202 published open problems in this field (147 in full and 55 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved 202 published open problems in this field (149 in full and 53 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -198,7 +198,7 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [201. Free one-sided limit order book Brownian limit conjecture](#problem-201-free-one-sided-limit-order-book-brownian-limit-conjecture) | Lakner, Reed and Simatos, 2017 | Part only (upgraded in v53.73): pure Lean 4.37.1 (`Main_r2.lean`) adds upper-side structural bounds for `lastPrice`/`reset0` and parametric unbounded-gap families; 67,200 simulated paths (`N = 160k..200k`); continuous-time weak convergence stays on paper. | part | [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) |
 | [202. Three-period dynamic trading inequalities and equilibrium counterexamples](#problem-202-cespa-vives-2012-three-period-rho-inequalities) | Cespa and Vives, 2012 | Part only (upgraded in v53.78). Companion `Main_ivt.lean` (5/5 std axioms) proves via exact-rational nested `intermediate_value_Icc` over `R` two distinct positive linear equilibria inside Footnote 23's exact simulation box `(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`, one with `rho_1 < rho_2` and `alpha_{P1} < alpha_{E1}` and a second with `rho_1' > rho_2' > 1` and all `lambda_n' > 0`; original `Main.lean` certifies interior Poincare-Miranda edge signs at `(beta=4/5, tau^2=1/100)`. Global `N = 3` existence remains open; `rho_2 >= 1` is not refuted. | part | [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean), [Main_ivt.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main_ivt.lean) |
 | [213. Exact peeling optimum for uncommitted buyers with no positive transfers](#problem-213-babaioff-uncommitted-npt) | Babaioff, Kleinberg and Paes Leme, 2012 | Part only. Exact height-6 peeling witness (`47/100 > 7/15`), exact closed-form transcendental limit `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`, and complete convex dual certificate `L_full` / `L_peel` (`Main.lean`, 32/32 std axioms). General Open Problem 5.1 and decidability remain open. | part | [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) |
-| [214. Strict interior tau > 0 copositivity for Monograph OP-2.5 (P6, M = 3)](#problem-214-op25-p6-copositivity) | Monograph OP-2.5, 2026 | Part only. Unconditionally proves `tau_pos_copositive` closing all of `tau > 0` across all 8 sign patterns of `(d1, d2, d3)` for rank-2 and rank-3 correlation matrices (`Main.lean`, from `Main_r5.lean`, 45/45 std axioms). `tau < 0` remains open. | part | [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) |
+| [214. Monograph OP-2.5 (P6, M = 3): strict positivity in the full case](#problem-214-op25-p6-copositivity) | Monograph OP-2.5, 2026 | Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 < l3 < l2 < l1 < 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of the OP-2.5 row (general rho, k = M LMI certificate). The sharper lower bound (1/4)(1/2 - l1) Pi_I is proved in Lean only for a12 a13 a23 <= 0. | whole | [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) |
 | [215. Counterexample to learning convergence in Quint and Weretka (2022)](#problem-215-quint-weretka-2022-learning-cycle) | Quint and Weretka, 2022 | Counterexample to one of three ideas that Quint and Weretka conjectured in their 2022 working paper (GRAPE WP 64); the published version has not been checked. | whole | [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) |
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
@@ -6833,19 +6833,19 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 ---
 
-### Problem 208: Unrestricted `k x 1` and `2 x 2` buyer-signaling surplus bounds (`29/168` iff dyadic Zeno) (Part)
+### Problem 208: Halpern, Kehne and Tucker-Foltz: Conjecture 3.2 on the best disclosure is false; buyer surplus is at most 29/168 (Whole)
 
-**Source:** Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, *Can Buyers Reveal for a Better Deal?*, `arXiv:2106.13882v2` (IJCAI 2022, DOI `10.24963/ijcai.2022/45`), Section 3.2, Conjecture 3.2 (p. 8).
+**Source:** Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, *Can Buyers Reveal for a Better Deal?*, `arXiv:2106.13882v2`, Section 3.2, Conjecture 3.2 (p. 8); Conjecture 3.1 in IJCAI-22.
 
-**Whole or part:** part.
+**Whole or part:** whole (disproof).
 
-*The question.* Determine the maximum total buyer surplus across asymmetric interval-disclosure partitions for two independent uniform `U[0, 1]` buyers under Myerson's optimal auction (approaching `29/168` along the dyadic Zeno partition, beating the 2-cell optimum `11/64`).
+*The question.* Does the two-interval disclosure by one buyer and none by the other maximize expected buyer welfare over partitional equilibria?
 
-*The answer.* Part only. `Main.lean` proves the complete unrestricted one-sided `k x 1` theorem under the Myerson expected-surplus integral formula: for every `m >= 1` and every finite interval partition `P_A` of `[0, 1]` (no halving-dominated restriction, degenerate zero-width cells allowed) paired with `P_B = {[0, 1]}`, `U(P_A, {[0, 1]}) <= 29/168 - 1/(168 * 8^(m-1)) < 29/168`, with equality if and only if `P_A` is the dyadic Zeno partition `x_i = 2^(-(m-i))`. In particular, the 3-cell dyadic partition attains `265/1536 = 11/64 + 1/1536 > 11/64`. Companion `FullK2.lean` completely and unconditionally proves the unrestricted `2 x 2` theorem `U({[0, x], [x, 1]}, {[0, y], [y, 1]}) <= 11/64` (`u22_le`, `u22_eq_iff`), with equality iff `(x, y) in {(1/2, 0), (1/2, 1), (0, 1/2), (1, 1/2)}`. Caveats: `Main.lean` fixes `P_B = {[0, 1]}`, quantifies over finite partitions only, and takes the Myerson integral formula as its definition; in `FullK2.lean`, unconditional `k x 2 < 29/168` is only partially formalized (missing Lemmas 1, 2 non-halving and `y > 1/2`, 3a `y > 1/2`, and 3b), and its header comment mentions three theorem names not matching actual unconditional declarations.
+*The answer.* No. P_A = {[0,1/4],[1/4,1/2],[1/2,1]} with P_B = {[0,1]} gives expected buyer welfare 265/1536 = 11/64 + 1/1536, more than the 11/64 of the conjectured profile. Beyond the conjecture, and as our own result that the paper does not state: over all pairs of finite interval partitions the welfare is at most 29/168, and 29/168 is the supremum. That these interval profiles are equilibria is the argument of the paper and is not in Lean. The symmetric conjecture (IJCAI Conjecture 3.2, arXiv 3.3, value 1/6) is not addressed. Editions before v53.82 wrongly described Conjecture 3.2 as the bound 29/168 and called it open.
 
-*Lean.* [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean) (from `FullK1.lean`, commit `8d8d72415`, 525 lines, 23,368 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 14/14 main declarations strictly `[propext, Classical.choice, Quot.sound]`), companion [FullK2.lean](proofs/open-problems-solved/disclosure-full-k1/FullK2.lean) (commit `b67c125e6`, 1,227 lines, 55,777 bytes, 14/14 main declarations strictly standard axioms), and companion [SharpKL.lean](proofs/open-problems-solved/disclosure-full-k1/SharpKL.lean) (added in `v53.77`, commit `4faba7aeb`, 1,107 lines, 55,749 bytes, `STATEMENT_CHECK = YES | part`, 27/27 declarations strictly standard axioms; proves unconditional `U(P, Q) <= 533/2646 < 3/14` for all finite partitions `P, Q` of `[0, 1]`, closing 30.84% of the gap to `29/168`, plus symmetric 2-cell and 3-cell halving theorems).
+*Lean.* [Refutation.lean](proofs/open-problems-solved/disclosure-full-k1/Refutation.lean), [Complete29_168.lean](proofs/open-problems-solved/disclosure-full-k1/Complete29_168.lean), [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean); standard axioms only.
 
-*Verification.* Independent statement checks (`STATEMENT_CHECK.md`: `YES | SCOPE: part` for `FullK1.lean`, `PARTIAL | SCOPE: part` for `FullK2.lean`) and independent second prior-answer searches (`SECOND_SEARCH.md`: `YES` for both). No independent human referee has examined it.
+*Verification.* Statement check and search for an earlier answer by AI. No human referee has examined it.
 
 ---
 
@@ -6897,19 +6897,19 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 ---
 
-### Problem 214: Strict interior `tau > 0` copositivity for Monograph OP-2.5 (`P6`, `M = 3`) (Part)
+### Problem 214: Monograph OP-2.5 (P6, M = 3): strict positivity in the full case (Whole)
 
-**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`, rank-2 and rank-3 correlation matrices).
+**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`).
 
-**Whole or part:** part.
+**Whole or part:** whole for the `P6` statement.
 
-*The question.* Prove copositivity of the reduced 3x3 symmetric quadratic form `symQuad3` for strictly ordered eigenvalues `0 < lambda_3 < lambda_2 < lambda_1 < 1/2` and rank-2 or rank-3 correlation matrices.
+*The question.* Is the trace form of conjecture `P6` strictly positive in the full case?
 
-*The answer.* Part only (`tau > 0` unconditionally closed; `tau < 0` remains open). `Main.lean` proves `tau_pos_copositive` across all 8 sign patterns of `(d1, d2, d3)` for `0 < l3 < l2 < l1 < 1/2`, `(r12, r13, r23) in (0, 1]^3`, `detCorr >= 0`, and `v_i >= 0`, closing the `(1, 1, 0)` and `(0, 1, 1)` Schur-minor branches via exact cubic-in-`u` decompositions. The `tau < 0` case (`Pi_Lambda >= 0` and excess bound) remains open.
+*The answer.* Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 < l3 < l2 < l1 < 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of the OP-2.5 row (general rho, k = M LMI certificate). The sharper lower bound (1/4)(1/2 - l1) Pi_I is proved in Lean only for a12 a13 a23 <= 0.
 
-*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) (from `Main_r5.lean`, commit `01cf1047b`, 3,029 lines, 186,202 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 45/45 audited theorems strictly `[propext, Classical.choice, Quot.sound]`).
+*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean): `OP25.Gate.conjecture_P6_strict`; standard axioms only.
 
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+*Verification.* Statement check and search for an earlier answer by AI. No human referee has examined it.
 
 ---
 
@@ -6937,9 +6937,11 @@ Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, th
 
 *The question.* Is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?
 
-Answers in the negative, for four or more agents, the uniqueness question left open by Anthropelos and Kardaras (2017): a constructed 4-agent, 3-state example with very unequal risk tolerances and beliefs has three equilibria. Two agents: unique. Three agents: open.
+Answers in the negative, for four or more agents, the uniqueness question left open by Anthropelos and Kardaras (2017): a constructed 4-agent, 3-state example with very unequal risk tolerances and beliefs has three equilibria. Two agents: unique. Three agents on a finite state space: unique (a partial result); general probability spaces: open.
 
 *The answer.* No (whole disproof of the uniqueness question for this class, upgraded from part to whole in `v53.79`). `AKDisproofFull.lean` gives a completely self-contained, zero-numerical-gap Lean 4.36.0 proof (`ak_4agent_3state_nonuniqueness`) of three pairwise distinct Nash risk-sharing equilibria (`z2 0 < 0 = z1 0 < z3 0`) satisfying every printed equation of Propositions 3.5-3.6 for an explicit exact-rational, `Z_2`-symmetric 4-agent, 3-state CARA game with `delta = (1/100, 1/100, 97/100, 1/100)`. All `Real.log` bounds are proved from first principles using the elementary `arctanh` series remainder inequality, and the three equilibria are separated on disjoint rational intervals `[21/25, 43/50]`, `{16501/16998}`, and `[3327/1000, 8319/2500]` via `intermediate_value_Icc'`, with zero reliance on degree theory, Poincare-Hopf, or external scripts. Companion `Main.lean` certifies the exact rational equilibrium at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)` and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Theorem 3.2 equates Definition 3.1 Nash equilibria with Propositions 3.5-3.6; the Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z -> z + E^{Q*}[C*]` inside `Delta_4` (admitting a pure strictly positive heterogeneous-beliefs realization on 3 states, ratios down to `4.13e-120`); and the narrower refined sub-case `n = 3, |Omega| >= 3` remains open.
+
+*Three agents, finite state space (part).* Part, on a finite state space: for three agents the Nash equilibrium exists (already known) and is unique (our result). Theorem 3.2 of the paper, which turns equilibria into equations, is cited and not formalised. General probability spaces stay open. Lean: [AKN3Uniqueness.lean](proofs/open-problems-solved/ak-4agent-disproof/AKN3Uniqueness.lean).
 
 *Lean.* [AKDisproofFull.lean](proofs/open-problems-solved/ak-4agent-disproof/AKDisproofFull.lean) (commit `6adaa5125`, 2,805 lines, 197,699 bytes, SHA-256 `60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee`, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, zero errors/warnings/forbidden tokens, 10/10 checked theorems strictly `[propext, Classical.choice, Quot.sound]`). Companion: [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 13/13 declarations strictly standard axioms).
 

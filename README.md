@@ -6,7 +6,7 @@
 
 **What we found.** In stylised models of price correction we prove how large an error remains and how correction can fail. If many small traders pay in advance for the means to correct a price, its mean-square error is twice the unit cost of those means. A price can be almost unbeatable for individual traders (ahead by 1%) and still be wrong by 7%. Cheaper correction can push the market abruptly to the worst possible price, and a visible mispricing can persist simply because it closes too slowly to pay for waiting. All 23 main results, including what is proved in Lean and what failed on market data, are on the [Results page](https://sebthedoc.github.io/the-price-of-being-right/our-results.html).
 
-**Open problems solved.** We report answers to 202 open questions from economics, finance and neighbouring fields (147 in full, 55 in part), with Lean-checked proofs. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. Two further entries had earlier answers and are not counted (204 entries in all). [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
+**Open problems solved.** We report answers to 202 open questions from economics, finance and neighbouring fields (149 in full, 53 in part), with Lean-checked proofs. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. Two further entries had earlier answers and are not counted (204 entries in all). [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
 
 ### Why these results matter
 
@@ -18,7 +18,7 @@ Examples, each a theorem about a model and not a finding about a real market:
 
 - If many small traders must pay in advance for the means to correct a price, the mean-square error equals twice the unit cost, as long as correction is worth hiring at all ([Result 1](https://sebthedoc.github.io/the-price-of-being-right/results/result-1-error-settles-at-twice-cost.html)). That noise does not change how informative the price is was already shown by Grossman and Stiglitz in their setting; the result adds an exact level for this contract and news of any kind.
 - If the traders who lose to correctors stop trading below a certain loss, cheaper correction can end in a jump to the uncorrected error ([Result 3](https://sebthedoc.github.io/the-price-of-being-right/results/result-3-better-correction-worst-price.html)). Breakdowns of this kind are known (Mendelson and Tunca, 2004); the result gives a condition and the size of the jump with continuing news.
-- In a strategic risk-sharing game, uniqueness of equilibrium, left open by Anthropelos and Kardaras (2017), fails for four or more agents in constructed examples with very unequal risk tolerances and beliefs ([#211](https://sebthedoc.github.io/the-price-of-being-right/solved/ak-4agent-disproof.html)). With two agents it is unique; three is open.
+- In a strategic risk-sharing game, uniqueness of equilibrium, left open by Anthropelos and Kardaras (2017), fails for four or more agents in constructed examples with very unequal risk tolerances and beliefs ([#211](https://sebthedoc.github.io/the-price-of-being-right/solved/ak-4agent-disproof.html)). With two agents it is unique, and with three on a finite state space too (a partial result).
 
 No result has passed a test on market data, and no human referee has examined the work.
 
@@ -30,7 +30,7 @@ Every entry passes two AI checks in separate sessions: that the statement matche
 
 #### Questions about prices and their correction
 
-- **#211 Anthropelos & Kardaras (2017, *Finance and Stochastics*)** (whole): Answers in the negative, for four or more agents, the uniqueness question left open by Anthropelos and Kardaras (2017): a constructed 4-agent, 3-state example with very unequal risk tolerances and beliefs has three equilibria. Two agents: unique. Three agents: open. See the [problem page](https://sebthedoc.github.io/the-price-of-being-right/solved/ak-4agent-disproof.html) and the standalone public companion repository [**risk-sharing-nonuniqueness** (release `v1.0.1`)](https://github.com/sebthedoc/risk-sharing-nonuniqueness) (Zenodo DOI: [`10.5281/zenodo.25667410`](https://doi.org/10.5281/zenodo.25667410); preprint submitted to arXiv `[q-fin.MF]`), which also contains the lifted all `n >= 4, |Omega| >= 3` result (`AKAllN4.lean`), symmetric `n = 3` Jacobian positivity `det(J_r) > 0` (`AKN3Sym.lean`), corner theorem (`AKN3Corner.lean`, with a sharp `1/2` asymptotic lower bound in the paper), and a prose proof of `|Omega| = 2` uniqueness across all `n >= 2` (note: that prose theorem is not yet formalized in Lean).
+- **#211 Anthropelos & Kardaras (2017, *Finance and Stochastics*)** (whole): Answers in the negative, for four or more agents, the uniqueness question left open by Anthropelos and Kardaras (2017): a constructed 4-agent, 3-state example with very unequal risk tolerances and beliefs has three equilibria. Two agents: unique. Three agents on a finite state space: unique (a partial result); general probability spaces: open. See the [problem page](https://sebthedoc.github.io/the-price-of-being-right/solved/ak-4agent-disproof.html) and the standalone public companion repository [**risk-sharing-nonuniqueness** (release `v1.0.1`)](https://github.com/sebthedoc/risk-sharing-nonuniqueness) (Zenodo DOI: [`10.5281/zenodo.25667410`](https://doi.org/10.5281/zenodo.25667410); preprint submitted to arXiv `[q-fin.MF]`), which also contains the lifted all `n >= 4, |Omega| >= 3` result (`AKAllN4.lean`), symmetric `n = 3` Jacobian positivity `det(J_r) > 0` (`AKN3Sym.lean`), corner theorem (`AKN3Corner.lean`, with a sharp `1/2` asymptotic lower bound in the paper), and a prose proof of `|Omega| = 2` uniqueness across all `n >= 2` (note: that prose theorem is not yet formalized in Lean).
 - [**#202 Cespa & Vives (2012)**](https://sebthedoc.github.io/the-price-of-being-right/solved/cespa-vives-2012-three-period-rho-inequalities.html) (part)
 
 #### Other questions about markets and information
@@ -42,7 +42,8 @@ Every entry passes two AI checks in separate sessions: that the statement matche
 #### Other problems
 
 - **#198 Oki & Sato (2026, Problem 6.2)** (whole): Complete continuous `R^2` disproof showing no polyhedral convex potential and positive direction map exist for ascending auctions with payment frictions, even with the convex hull included in condition (i) (`Main_r2.lean`, Lean 4.36.0 + Mathlib). [Read #198.](https://sebthedoc.github.io/the-price-of-being-right/solved/oki-sato-frictions-potential.html)
-- [**#208 Halpern, Kehne & Tucker-Foltz (2022)**](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html) (part): Unrestricted `k x 1 <= 29/168` iff dyadic Zeno, unrestricted `2 x 2 <= 11/64`, and live gated two-sided bound `U <= 533/2646 < 3/14` (an improved `13/72` bound awaits final gate record).
+- [**#208 Halpern, Kehne & Tucker-Foltz (2022)**](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html) (whole): Conjecture 3.2 is false; over all finite interval partitions the buyers' welfare is at most 29/168 (our own bound, not a conjecture of the paper).
+- [**#214 Monograph OP-2.5 (P6, M = 3)**](https://sebthedoc.github.io/the-price-of-being-right/solved/op25-p6-copositivity.html) (whole)
 - [**#199 Barzykin, Bergault & Guéant (2023)**](https://sebthedoc.github.io/the-price-of-being-right/solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity.html) (part)
 - [**#203 Monograph OP-2.6 (Law 2g)**](https://sebthedoc.github.io/the-price-of-being-right/solved/op26-law2g-asymp.html) (part)
 - [**#204 Cvitanić et al. (2026)**](https://sebthedoc.github.io/the-price-of-being-right/solved/cvitanic-gen-n.html) (part)
@@ -54,9 +55,7 @@ Every entry passes two AI checks in separate sessions: that the statement matche
 - [**#212 Frongillo (2025)**](https://sebthedoc.github.io/the-price-of-being-right/solved/frongillo-gt-full.html) (part)
 - [**#213 Babaioff, Kleinberg & Paes Leme (2012)**](https://sebthedoc.github.io/the-price-of-being-right/solved/babaioff-uncommitted-npt.html) (part)
 
-> **Awaiting final verification (not counted as Whole yet):** **#214 Monograph OP-2.5 (P6, M = 3)** is currently published and counted as **Part** (unconditional `tau > 0` copositivity verified). Full-regime extensions `Main_OP25_WHOLE.lean` (6,107 lines) and `Main_strong_tau_pos.lean` (1,557 lines) compile cleanly with standard axioms and await final independent statement verification before any status upgrade. [Read #214.](https://sebthedoc.github.io/the-price-of-being-right/solved/op25-p6-copositivity.html)
-
-**Disagreements with published claims.** Separately, we document **8 cases** in which published theoretical statements fail as stated or require corrected hypotheses, each accompanied by explicit counterexamples or proofs showing where the claim reverses ([browse all 8 disagreements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html)). The authors have not been contacted and have not confirmed these.
+**Disagreements with published claims.** Separately, we document **9 cases** in which published statements fail as stated or require corrected hypotheses (one is a conjecture), each accompanied by explicit counterexamples or proofs showing where the claim reverses ([browse all 9 disagreements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html)). The authors have not been contacted and have not confirmed these.
 
 **Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are listed on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 
@@ -135,7 +134,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.81<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.82<!--/n-->, <!--n:date-->27 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 
