@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.150, 28 December 2026, 07:32 UTC
+
+Edition v53.150: A second pre-registered test was withdrawn because of the data source's terms of use. Its figures are removed from the current pages. The other pre-registered tests and the older diagnostics are unchanged, and no verdict changes. Theorem and problem counts unchanged.
+
 ## v53.149, 28 December 2026, 07:29 UTC
 
 Edition v53.149: Result 2 now says how far its error can go: with uncorrelated parts of equal size, no price resting on public information can be wrong by more than a limit of square-root form when no kind of trader can gain by hiring more, and a simple market reaches it. The rate is known from Collina and others; the exact constant and the market are ours. The vector-language theorems are checked in Lean. Counts unchanged.
