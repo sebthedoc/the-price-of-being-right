@@ -1173,7 +1173,7 @@
     "question": "When do two like-minded traders move a price as far as one trader with both budgets?",
     "source": "Devanur, Dudík, Huang and Pennock",
     "place": "arXiv 1510.02045, version 1, 2015, Section 5, page 8 of the file",
-    "answer": "Yes for the quadratic market maker and, along price paths as in the authors' definition, for log-partition cost functions, with any finite set of outcomes. For other market makers it is shown only along price paths that stay strictly inside the set of average payoffs; the rest stays open.",
+    "answer": "Yes for the quadratic market maker and, along price paths as in the authors' definition, for log-partition cost functions, with any finite set of outcomes. For other market makers it is shown along price paths that stay strictly inside the set of average payoffs and, if the conjugate cost is differentiable, along paths that reach its edge when the payoffs span at most a plane; the rest stays open.",
     "theorems": [
     "DDHP.quadratic_acute_angles_necessary"
    ],

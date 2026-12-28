@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.137, 28 December 2026, 04:58 UTC
+
+Edition v53.137: Problem 88 (stays part): for market makers whose conjugate cost is differentiable, budgets adding up now implies the angle condition also along price paths that reach the edge of the set of average payoffs, when the payoffs span at most a plane (checked in Lean). The table row of problem 88 is repaired. Counts unchanged: 230 solved, 177 in full and 53 in part.
+
 ## v53.136, 28 December 2026, 04:44 UTC
 
 Edition v53.136: Consistency repair of the list of solved problems, with no change to any claim or label: the table in OPEN_PROBLEMS_SOLVED.md now has all 232 rows, two malformed rows are fixed, duplicate entries are removed, entries stand under the heading that matches their status, and the web page's row counter is corrected. Counts unchanged: 230 solved, 177 in full and 53 in part.

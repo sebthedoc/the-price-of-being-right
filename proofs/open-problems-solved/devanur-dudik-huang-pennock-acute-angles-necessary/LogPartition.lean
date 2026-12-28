@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Budget additivity needs acute angles at the prices inside the outcome hull
+# When budget additivity needs acute angles
 
 Devanur, Dudik, Huang, Pennock, "Budget Constraints in Prediction Markets", arXiv 1510.02045v1
 ("the article"). Page numbers are pages of that file.
@@ -23,7 +23,10 @@ Contents:
   `LogPartition.lmsr` and `lmsr_acuteAngles_of_additive` are the case of one paper per outcome.
 * `Square.printed_condition_not_necessary`: a market on the square with additive budgets that
   fails Definition 5.1 as printed. No hypotheses.
-Theorem 2 of the paper proof (arcs in the boundary of `M`) is not formalised.
+* `Market.acuteAnglesM_of_additive`: if `C*` is differentiable on `ri dom C*`, then for a face
+  whose outcomes span at most a line the property also holds along arcs that touch the edge of `M`.
+* `Market.acuteAnglesM_of_additive_plane`: hence for every face when `M` is at most a plane.
+Not settled here: arcs touching the edge of `M` for faces of affine dimension two or more.
 -/
 
 open Set Filter Topology
@@ -2395,3 +2398,937 @@ end BudgetAdditivity
 #print axioms BudgetAdditivity.Square.printed_condition_not_necessary
 #print axioms BudgetAdditivity.LogPartition.acuteAngles_of_additive
 #print axioms BudgetAdditivity.LogPartition.lmsr_acuteAngles_of_additive
+
+/-! ## Price paths that touch the edge of the outcome hull
+
+For a face whose outcomes span at most a line, the acute angle property is necessary along every
+arc of a perpendicular that stays in `M`, its relative boundary included, when `C*` is
+differentiable on `ri dom C*`. The arc is pushed into `ri M` by moving the belief towards the
+middle of `M` and the start state along the face, Theorem 1 is applied there, and limits are
+taken. -/
+
+namespace BudgetAdditivity
+
+namespace Market
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable (K : Market E)
+
+/-- States with the same price in `ri dom C*` differ by a trivial direction, that is, `C*` is
+differentiable there. -/
+def UniquePriceState : Prop :=
+  ∀ s t, K.p s = K.p t → K.p s ∈ intrinsicInterior ℝ (domC K.C) → s - t ∈ K.Lᗮ
+
+/-- `u` is a state reached from `q` across `V X` whose price lies in the parallel through `z`. -/
+def Sol (X : Finset E) (q z u : E) : Prop := u - q ∈ (V X)ᗮ ∧ K.p u - z ∈ V X
+
+/-- The parallel through `z` meets `ri dom C*`. -/
+def Good (X : Finset E) (z : E) : Prop := ∃ ν ∈ intrinsicInterior ℝ (domC K.C), ν - z ∈ V X
+
+/-- Two states, one on each parallel, whose difference is in the witness cone. -/
+def Rel (X : Finset E) (q z₁ z₂ : E) : Prop :=
+  ∃ u v, K.Sol X q z₁ u ∧ K.Sol X q z₂ v ∧ v - u ∈ K.Cone X
+
+lemma sol_exists {X : Finset E} (hX : X ⊆ K.Ω) {q z : E} (h : K.Good X z) :
+    ∃ u, K.Sol X q z u := by
+  obtain ⟨ν, hν, hνz⟩ := h
+  have hslice : InSlice X ν 1 ν := by
+    unfold InSlice
+    rw [one_smul, sub_self]
+    exact zero_mem _
+  obtain ⟨s, -, hsν, hs, -⟩ := K.exists_state_slice hX (q := q) hslice hν
+  refine ⟨s, hs, ?_⟩
+  have := Submodule.add_mem _ hsν hνz
+  rwa [sub_add_sub_cancel] at this
+
+lemma mono_p (s t : E) : 0 ≤ ⟪K.p s - K.p t, s - t⟫ := by
+  have h1 := K.grad_le s t
+  have h2 := K.grad_le t s
+  rw [inner_sub_right] at h1 h2
+  rw [inner_sub_left, inner_sub_right, inner_sub_right]
+  linarith
+
+lemma sol_price {X : Finset E} {q z u u' : E} (h : K.Sol X q z u) (h' : K.Sol X q z u') :
+    K.p u = K.p u' := by
+  have hv : K.p u - K.p u' ∈ V X := by
+    have := Submodule.sub_mem _ h.2 h'.2
+    rwa [sub_sub_sub_cancel_right] at this
+  have hw : u - u' ∈ (V X)ᗮ := by
+    have := Submodule.sub_mem _ h.1 h'.1
+    rwa [sub_sub_sub_cancel_right] at this
+  have h0 := Submodule.inner_right_of_mem_orthogonal hv hw
+  refine K.eq_p_of_subgrad fun t => ?_
+  have h1 := K.grad_le u' u
+  have h2 := K.grad_le u t
+  have e : t - u' = (t - u) + (u - u') := by abel
+  rw [inner_sub_left] at h0
+  rw [e, inner_add_right]
+  linarith
+
+lemma sol_limit {X : Finset E} (hX : X ⊆ K.Ω) {q z : E} (hz : K.Good X z) {qs zs us : ℕ → E}
+    (hq : Tendsto qs atTop (𝓝 q)) (hzs : Tendsto zs atTop (𝓝 z))
+    (h : ∀ n, K.Sol X (qs n) (zs n) (us n)) :
+    ∃ u, K.Sol X q z u ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (fun n => qs (φ n) + K.L.starProjection (us (φ n) - qs (φ n))) atTop (𝓝 u) := by
+  have hVL : V X ≤ K.L := (K.V_le_VM hX).trans K.VM_le_L
+  obtain ⟨ν, hν, hνz⟩ := hz
+  have hνd : ν ∈ domC K.C := intrinsicInterior_subset hν
+  set ws : ℕ → E := fun n => K.L.starProjection (us n - qs n) with hws
+  set ts : ℕ → E := fun n => qs n + ws n with hts
+  have hsol : ∀ n, K.Sol X (qs n) (zs n) (ts n) ∧ K.p (ts n) = K.p (us n) := by
+    intro n
+    have ho : ws n - (us n - qs n) ∈ K.Lᗮ := by
+      have := Submodule.neg_mem _
+        (Submodule.sub_starProjection_mem_orthogonal (K := K.L) (us n - qs n))
+      rwa [neg_sub] at this
+    have et : ts n = us n + (ws n - (us n - qs n)) := by simp only [hts]; abel
+    have hp : K.p (ts n) = K.p (us n) := by rw [et, K.p_add_orth ho]
+    refine ⟨⟨?_, by rw [hp]; exact (h n).2⟩, hp⟩
+    have e : ts n - qs n = (us n - qs n) + (ws n - (us n - qs n)) := by
+      simp only [hts]; abel
+    rw [e]
+    exact Submodule.add_mem _ (h n).1 (Submodule.orthogonal_le hVL ho)
+  obtain ⟨r, hr, A, hco⟩ := K.coercive hν 0
+  set as : ℕ → E := fun n => K.L.starProjection (qs n) with has
+  set bs : ℕ → E := fun n => qs n - as n with hbs
+  set B : ℕ → ℝ := fun n =>
+    (K.C (qs n) - A - ⟪as n, ν + (zs n - z)⟫ - ⟪bs n, ν⟫) / r with hB
+  have hbound : ∀ᶠ n in atTop, ‖as n + ws n‖ ≤ B n := by
+    have hnear : ∀ᶠ n in atTop, ‖zs n - z‖ ≤ r := by
+      have := (tendsto_iff_norm_sub_tendsto_zero.1 hzs).eventually_le_const hr
+      exact this
+    filter_upwards [hnear] with n hn
+    have hb : bs n ∈ K.Lᗮ := Submodule.sub_starProjection_mem_orthogonal _
+    have hwL : ws n ∈ K.L := Submodule.starProjection_apply_mem _ _
+    have haL : as n ∈ K.L := Submodule.starProjection_apply_mem _ _
+    have h1 := hco (as n + ws n) (Submodule.add_mem _ haL hwL) (ν + (zs n - z))
+      (by rwa [add_sub_cancel_left])
+    rw [zero_add] at h1
+    have h2 : K.C (ts n) = K.C (as n + ws n) + ⟪bs n, ν⟫ := by
+      have e : ts n = (as n + ws n) + bs n := by simp only [hts, hbs]; abel
+      rw [e, K.C_add_orth hb hνd]
+    have h3 := K.grad_le (ts n) (qs n)
+    have e3 : qs n - ts n = -ws n := by simp only [hts]; abel
+    rw [e3, inner_neg_right] at h3
+    have h4 : ⟪K.p (ts n) - (ν + (zs n - z)), ws n⟫ = 0 := by
+      have hv : K.p (ts n) - (ν + (zs n - z)) ∈ V X := by
+        have := Submodule.sub_mem _ (hsol n).1.2 hνz
+        have e : K.p (ts n) - (ν + (zs n - z)) = K.p (ts n) - zs n - (ν - z) := by abel
+        rwa [e]
+      have hw : ws n ∈ (V X)ᗮ := by
+        have := (hsol n).1.1
+        simpa only [hts, add_sub_cancel_left] using this
+      exact Submodule.inner_right_of_mem_orthogonal hv hw
+    rw [inner_sub_left, real_inner_comm (ws n) (ν + (zs n - z))] at h4
+    rw [inner_add_left (𝕜 := ℝ) (as n) (ws n)] at h1
+    simp only [hB]
+    rw [le_div_iff₀ hr]
+    linarith
+  have hat : Tendsto as atTop (𝓝 (K.L.starProjection q)) :=
+    (K.L.starProjection.continuous.tendsto q).comp hq
+  have hbt : Tendsto bs atTop (𝓝 (q - K.L.starProjection q)) := hq.sub hat
+  have hνt : Tendsto (fun n => ν + (zs n - z)) atTop (𝓝 (ν + (z - z))) :=
+    tendsto_const_nhds.add (hzs.sub_const z)
+  have hBt := ((((K.continuous_C.tendsto q).comp hq).sub_const A |>.sub (hat.inner hνt)).sub
+    (hbt.inner (tendsto_const_nhds (x := ν)))).div_const r
+  obtain ⟨M, hM⟩ := hBt.bddAbove_range
+  have hbdd : ∀ᶠ n in atTop, as n + ws n ∈ Metric.closedBall (0 : E) M := by
+    filter_upwards [hbound] with n hn
+    rw [mem_closedBall_zero_iff]
+    exact hn.trans (hM ⟨n, rfl⟩)
+  obtain ⟨lim, -, φ, hφ, hlim⟩ :=
+    (isCompact_closedBall (0 : E) M).tendsto_subseq' hbdd.frequently
+  have htl : Tendsto (fun n => ts (φ n)) atTop (𝓝 (lim + (q - K.L.starProjection q))) := by
+    refine (hlim.add (hbt.comp hφ.tendsto_atTop)).congr fun n => ?_
+    simp only [Function.comp_apply, hts, hbs]
+    abel
+  refine ⟨_, ⟨?_, ?_⟩, φ, hφ, htl⟩
+  · exact (V X).isClosed_orthogonal.mem_of_tendsto (htl.sub (hq.comp hφ.tendsto_atTop))
+      (Eventually.of_forall fun n => (hsol (φ n)).1.1)
+  · exact (Submodule.closed_of_finiteDimensional (V X)).mem_of_tendsto
+      (((K.continuous_p.tendsto _).comp htl).sub (hzs.comp hφ.tendsto_atTop))
+      (Eventually.of_forall fun n => (hsol (φ n)).1.2)
+
+lemma rel_closed {X : Finset E} (hX : X ⊆ K.Ω) {q z₁ z₂ : E} (h1 : K.Good X z₁)
+    (h2 : K.Good X z₂) {qs as bs : ℕ → E} (hq : Tendsto qs atTop (𝓝 q))
+    (ha : Tendsto as atTop (𝓝 z₁)) (hb : Tendsto bs atTop (𝓝 z₂))
+    (h : ∀ᶠ n in atTop, K.Rel X (qs n) (as n) (bs n)) : K.Rel X q z₁ z₂ := by
+  obtain ⟨N, hN⟩ := eventually_atTop.1 h
+  have hsh := tendsto_add_atTop_nat N
+  choose us vs hu hv hc using fun n => hN (n + N) (Nat.le_add_left _ _)
+  obtain ⟨u, hus, φ, hφ, hut⟩ := K.sol_limit hX h1 (hq.comp hsh) (ha.comp hsh) hu
+  obtain ⟨v, hvs, ψ, hψ, hvt⟩ := K.sol_limit hX h2 ((hq.comp hsh).comp hφ.tendsto_atTop)
+    ((hb.comp hsh).comp hφ.tendsto_atTop) (fun n => hv (φ n))
+  refine ⟨u, v, hus, hvs, ?_⟩
+  refine (K.isClosed_cone X).mem_of_tendsto (hvt.sub (hut.comp hψ.tendsto_atTop))
+    (Eventually.of_forall fun n => ?_)
+  set i := φ (ψ n)
+  simp only [Function.comp_apply]
+  set Q := qs (i + N) with hQ
+  have ho : ∀ y : E, K.L.starProjection y - y ∈ K.Lᗮ := fun y => by
+    have := Submodule.neg_mem _ (Submodule.sub_starProjection_mem_orthogonal (K := K.L) y)
+    rwa [neg_sub] at this
+  have e : Q + K.L.starProjection (vs i - Q) - (Q + K.L.starProjection (us i - Q))
+      = (vs i - us i) + ((K.L.starProjection (vs i - Q) - (vs i - Q))
+        - (K.L.starProjection (us i - Q) - (us i - Q))) := by abel
+  rw [e]
+  exact K.cone_add_orth hX (hc i) (Submodule.sub_mem _ (ho _) (ho _))
+
+/-- The price on the parallel through `z`, from the state `q`. -/
+noncomputable def price (X : Finset E) (q z : E) : E :=
+  open Classical in if h : ∃ u, K.Sol X q z u then K.p h.choose else 0
+
+lemma price_eq {X : Finset E} {q z u : E} (h : K.Sol X q z u) : K.price X q z = K.p u := by
+  have he : ∃ u, K.Sol X q z u := ⟨u, h⟩
+  unfold price
+  rw [dif_pos he]
+  exact K.sol_price he.choose_spec h
+
+lemma price_continuousAt {X : Finset E} (hX : X ⊆ K.Ω) {Y : Type*} [TopologicalSpace Y]
+    [FirstCountableTopology Y] {f g : Y → E} {y : Y} (hf : ContinuousAt f y)
+    (hg : ContinuousAt g y) (hgood : K.Good X (g y))
+    (hex : ∀ᶠ y' in 𝓝 y, ∃ u, K.Sol X (f y') (g y') u) :
+    ContinuousAt (fun y' => K.price X (f y') (g y')) y := by
+  refine tendsto_nhds_iff_seq_tendsto.2 fun ys hys => ?_
+  refine tendsto_of_subseq_tendsto fun ns hns => ?_
+  have hy := hys.comp hns
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hy.eventually hex)
+  have hsh := tendsto_add_atTop_nat N
+  choose us hus using fun n => hN (n + N) (Nat.le_add_left _ _)
+  obtain ⟨u, hu, φ, hφ, hut⟩ :=
+    K.sol_limit hX hgood (hf.tendsto.comp (hy.comp hsh)) (hg.tendsto.comp (hy.comp hsh)) hus
+  refine ⟨fun n => φ n + N, ?_⟩
+  show Tendsto _ atTop (𝓝 (K.price X (f y) (g y)))
+  rw [K.price_eq hu]
+  refine ((K.continuous_p.tendsto _).comp hut).congr fun n => ?_
+  simp only [Function.comp_apply]
+  refine Eq.trans ?_ (K.price_eq (hus (φ n))).symm
+  have ho : K.L.starProjection (us (φ n) - f (ys (ns (φ n + N))))
+      - (us (φ n) - f (ys (ns (φ n + N)))) ∈ K.Lᗮ := by
+    have := Submodule.neg_mem _ (Submodule.sub_starProjection_mem_orthogonal (K := K.L)
+      (us (φ n) - f (ys (ns (φ n + N)))))
+    rwa [neg_sub] at this
+  rw [← K.p_add_orth ho (us (φ n))]
+  congr 1
+  abel
+
+/-- The acute angle property for the face `X` along every arc of a perpendicular that stays in
+`M`, its relative boundary included. -/
+def AcuteAnglesM (X : Finset E) : Prop :=
+  ∀ μ ∈ K.M, μ ∉ affineSpan ℝ (X : Set E) → ∀ q, ∀ a b : ℝ, a ≤ b → ∀ ν : ℝ → E,
+    (∀ l ∈ Icc a b, K.IsProj X μ q l (ν l) ∧ ν l ∈ K.M ∧
+      ν l ∈ intrinsicInterior ℝ (domC K.C)) → K.p q = ν a →
+      ∃ q', K.p q' = ν b ∧ q' - q ∈ K.Cone X
+
+theorem acuteAnglesM_of_additiveRI (hadd : K.AdditiveRI) (huniq : K.UniquePriceState)
+    {X : Finset E} (hX : K.IsFace X) (hXne : X.Nonempty)
+    (hdim : Module.finrank ℝ (V X) ≤ 1) : K.AcuteAnglesM X := by
+  intro μ hμM hμX q a b hab ν harc hstart
+  rcases hab.eq_or_lt with rfl | hab'
+  · refine ⟨q, hstart, ?_⟩
+    rw [sub_self]
+    intro x _ ω _
+    simp
+  have hXΩ : X ⊆ K.Ω := hX.1
+  obtain ⟨-, m, c, hmX, hmO⟩ := id hX
+  have hx0X : x0 X ∈ convexHull ℝ (X : Set E) :=
+    Finset.centroid_mem_convexHull (R := ℝ) X hXne
+  have hx0M : x0 X ∈ K.M := convexHull_mono (by exact_mod_cast hXΩ) hx0X
+  have hmle : ∀ ω ∈ K.Ω, c ≤ ⟪m, ω⟫ := by
+    intro ω hω
+    by_cases h : ω ∈ X
+    · exact (hmX ω h).ge
+    · exact (hmO ω hω h).le
+  have hmM : ∀ z ∈ K.M, c ≤ ⟪m, z⟫ := fun z hz =>
+    convexHull_min (show (K.Ω : Set E) ⊆ {z | c ≤ ⟪m, z⟫} from fun ω hω => hmle ω hω)
+      (convex_halfSpace_ge (innerₛₗ ℝ m).isLinear c) hz
+  have hmx0 : ⟪m, x0 X⟫ = c :=
+    convexHull_min (show (X : Set E) ⊆ {z | ⟪m, z⟫ = c} from fun x hx => hmX x hx)
+      (convex_hyperplane (innerₛₗ ℝ m).isLinear c) hx0X
+  have hx0A : x0 X ∈ affineSpan ℝ (X : Set E) := convexHull_subset_affineSpan _ hx0X
+  have hmV : ∀ v ∈ V X, ⟪m, v⟫ = 0 := by
+    intro v hv
+    unfold V vectorSpan at hv
+    induction hv using Submodule.span_induction with
+    | mem z hz =>
+      obtain ⟨a, ha, b, hb, rfl⟩ := Set.mem_vsub.1 hz
+      rw [vsub_eq_sub, inner_sub_right, hmX a ha, hmX b hb, sub_self]
+    | zero => simp
+    | add a b _ _ ha hb => rw [inner_add_right, ha, hb, add_zero]
+    | smul t a _ ha => rw [inner_smul_right, ha, mul_zero]
+  -- the belief is strictly above the face
+  have hmμ : c < ⟪m, μ⟫ := by
+    refine lt_of_le_of_ne (hmM μ hμM) fun h => hμX ?_
+    have hμA : μ ∈ convexHull ℝ (K.Ω : Set E) := hμM
+    rw [Finset.convexHull_eq] at hμA
+    obtain ⟨wt, hw0, hw1, hwμ⟩ := hμA
+    rw [Finset.centerMass_eq_of_sum_1 _ _ hw1] at hwμ
+    have hsum : ∑ ω ∈ K.Ω, wt ω * (⟪m, ω⟫ - c) = 0 := by
+      have : ⟪m, μ⟫ = ∑ ω ∈ K.Ω, wt ω * ⟪m, ω⟫ := by
+        rw [← hwμ, inner_sum]
+        simp [inner_smul_right]
+      simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hw1, ← this, ← h]
+      ring
+    have hzero := (Finset.sum_eq_zero_iff_of_nonneg fun ω hω =>
+      mul_nonneg (hw0 ω hω) (sub_nonneg.2 (hmle ω hω))).1 hsum
+    have hsupp : ∀ ω ∈ K.Ω, wt ω ≠ 0 → ω ∈ X := by
+      intro ω hω hne
+      by_contra hn
+      rcases mul_eq_zero.1 (hzero ω hω) with h0 | h0
+      · exact hne h0
+      · exact absurd (hmO ω hω hn) (by linarith)
+    have hsumX : ∑ ω ∈ X, wt ω = 1 := by
+      rw [← hw1]
+      exact Finset.sum_subset hXΩ fun ω hω hn => not_not.1 fun hne => hn (hsupp ω hω hne)
+    have hμX' : ∑ ω ∈ X, wt ω • ω = μ := by
+      rw [← hwμ]
+      refine Finset.sum_subset hXΩ fun ω hω hn => ?_
+      rw [show wt ω = 0 from not_not.1 fun hne => hn (hsupp ω hω hne), zero_smul]
+    have : μ ∈ convexHull ℝ (X : Set E) := by
+      rw [Finset.convexHull_eq]
+      exact ⟨wt, fun ω hω => hw0 ω (hXΩ hω), hsumX, by
+        rw [Finset.centerMass_eq_of_sum_1 _ _ hsumX]; exact hμX'⟩
+    exact convexHull_subset_affineSpan _ this
+  -- the arc only goes away from the face
+  have hlevel : ∀ l ∈ Icc a b, ⟪m, ν l⟫ = c + l * (⟪m, μ⟫ - c) := by
+    intro l hl
+    have h := hmV _ (harc l hl).1.1
+    rw [inner_sub_right, inner_sub_right, inner_smul_right, inner_sub_right, hmx0] at h
+    linarith
+  have hnonneg : ∀ l ∈ Icc a b, 0 ≤ l := by
+    intro l hl
+    have h1 := hmM _ (harc l hl).2.1
+    rw [hlevel l hl] at h1
+    exact nonneg_of_mul_nonneg_left (by linarith) (by linarith : 0 < ⟪m, μ⟫ - c)
+  have ha0 : 0 ≤ a := hnonneg a (left_mem_Icc.2 hab)
+  have hb0 : 0 < b := lt_of_le_of_lt ha0 hab'
+  -- reparametrise so that the belief is the last price of the arc
+  set μ' := ν b with hμ'
+  have hμ'M : μ' ∈ K.M := (harc b (right_mem_Icc.2 hab)).2.1
+  have hmμ' : c < ⟪m, μ'⟫ := by
+    rw [hμ', hlevel b (right_mem_Icc.2 hab)]
+    nlinarith [mul_pos hb0 (sub_pos.2 hmμ)]
+  set α := a / b with hα
+  have hα0 : 0 ≤ α := div_nonneg ha0 hb0.le
+  have hα1 : α < 1 := (div_lt_one hb0).2 hab'
+  set N : ℝ → E := fun r => ν (r * b) with hN
+  have hrb : ∀ r ∈ Icc α 1, r * b ∈ Icc a b := by
+    intro r hr
+    refine ⟨?_, ?_⟩
+    · have := mul_le_mul_of_nonneg_right hr.1 hb0.le
+      rwa [hα, div_mul_cancel₀ _ hb0.ne'] at this
+    · have := mul_le_mul_of_nonneg_right hr.2 hb0.le
+      rwa [one_mul] at this
+  have hNα : N α = ν a := by
+    simp only [hN, hα]
+    rw [div_mul_cancel₀ _ hb0.ne']
+  have hN1 : N 1 = μ' := by simp only [hN, one_mul, hμ']
+  have hμ'slice : μ' - x0 X - b • (μ - x0 X) ∈ V X := (harc b (right_mem_Icc.2 hab)).1.1
+  set z : ℝ → E := fun r => x0 X + r • (μ' - x0 X) with hz
+  have hNz : ∀ r ∈ Icc α 1, N r - z r ∈ V X := by
+    intro r hr
+    have h1 : N r - x0 X - (r * b) • (μ - x0 X) ∈ V X := (harc _ (hrb r hr)).1.1
+    have h2 := Submodule.sub_mem _ h1 (Submodule.smul_mem _ r hμ'slice)
+    have e : N r - z r = (N r - x0 X - (r * b) • (μ - x0 X))
+        - r • (μ' - x0 X - b • (μ - x0 X)) := by
+      simp only [hz]
+      module
+    rwa [e]
+  have hNri : ∀ r ∈ Icc α 1, N r ∈ intrinsicInterior ℝ (domC K.C) :=
+    fun r hr => (harc _ (hrb r hr)).2.2
+  have hNM : ∀ r ∈ Icc α 1, N r ∈ K.M := fun r hr => (harc _ (hrb r hr)).2.1
+  have hgood : ∀ r ∈ Icc α 1, K.Good X (z r) := fun r hr => ⟨N r, hNri r hr, hNz r hr⟩
+  have hsol : ∀ r ∈ Icc α 1, ∀ u, K.Sol X q (z r) u → K.p u = N r := by
+    intro r hr u hu
+    obtain ⟨s, hs, hsq, -⟩ := K.exists_state hXΩ (harc _ (hrb r hr)).1 (harc _ (hrb r hr)).2.2
+    have hs' : K.Sol X q (z r) s := ⟨hsq, by rw [hs]; exact hNz r hr⟩
+    exact (K.sol_price hu hs').trans hs
+  have htrans : ∀ r ∈ Icc α 1, ∀ z₁ z₂, K.Rel X q z₁ (z r) → K.Rel X q (z r) z₂ →
+      K.Rel X q z₁ z₂ := by
+    rintro r hr z₁ z₂ ⟨u, v, hu, hv, huv⟩ ⟨u', v', hu', hv', huv'⟩
+    refine ⟨u, v', hu, hv', ?_⟩
+    have ho : u' - v ∈ K.Lᗮ :=
+      huniq u' v ((hsol r hr u' hu').trans (hsol r hr v hv).symm)
+        (by rw [hsol r hr u' hu']; exact hNri r hr)
+    have e : v' - u = (v' - u') + (v - u) + (u' - v) := by abel
+    rw [e]
+    exact K.cone_add_orth hXΩ (K.cone_add huv' huv) ho
+  -- a point in the middle of `M`
+  have hMne : K.M.Nonempty := ⟨x0 X, hx0M⟩
+  obtain ⟨w, hw⟩ := hMne.intrinsicInterior (convex_convexHull ℝ _)
+  have hwri : w ∈ K.riM := hw
+  have hwM : w ∈ K.M := intrinsicInterior_subset hw
+  have hMc : Convex ℝ K.M := convex_convexHull ℝ _
+  set mu : ℝ → E := fun d => μ' + d • (w - μ') with hmu
+  set zd : ℝ → ℝ → E := fun d r => x0 X + r • (mu d - x0 X) with hzd
+  have hzd0 : ∀ r, zd 0 r = z r := fun r => by simp [hzd, hmu, hz]
+  -- the point of `ri M` next to the arc
+  set A : ℝ → ℝ → E := fun d r => (1 - d) • N r + d • ((1 - r) • x0 X + r • w) with hA
+  have hAri : ∀ d ∈ Ioo (0:ℝ) 1, ∀ r ∈ Ioo α 1, A d r ∈ K.riM := by
+    intro d hd r hr
+    have hr0 : 0 < r := lt_of_le_of_lt hα0 hr.1
+    have hy : (1 - r) • x0 X + r • w ∈ K.riM :=
+      hMc.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior hw
+        (subset_intrinsicClosure hx0M)
+        ⟨r, 1 - r, hr0, by linarith [hr.2], by ring, by rw [add_comm]⟩
+    have hNr : N r ∈ K.M := hNM r (Ioo_subset_Icc_self hr)
+    exact hMc.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior hy
+      (subset_intrinsicClosure hNr)
+      ⟨d, 1 - d, hd.1, by linarith [hd.2], by ring, by rw [add_comm]⟩
+  have hAz : ∀ d r, r ∈ Icc α 1 → A d r - zd d r = (1 - d) • (N r - z r) := by
+    intro d r _
+    simp only [hA, hzd, hmu, hz]
+    module
+  have hzdgood : ∀ d ∈ Ico (0:ℝ) 1, ∀ r ∈ Ioo α 1, K.Good X (zd d r) := by
+    intro d hd r hr
+    have hr' := Ioo_subset_Icc_self hr
+    rcases hd.1.eq_or_lt with h | h
+    · rw [← h, hzd0]
+      exact hgood r hr'
+    · refine ⟨A d r, K.riM_ri_domC (hAri d ⟨h, hd.2⟩ r hr), ?_⟩
+      rw [hAz d r hr']
+      exact Submodule.smul_mem _ _ (hNz r hr')
+  -- Theorem 1 on the pushed arc
+  have hpush : ∀ d ∈ Ioo (0:ℝ) 1, ∀ s l l', α < l → l ≤ l' → l' < 1 →
+      (∀ r ∈ Icc l l', K.price X s (zd d r) ∈ K.riM) → K.Rel X s (zd d l) (zd d l') := by
+    intro d hd s l l' hl hll hl' hri
+    have hI : ∀ r ∈ Icc l l', r ∈ Ioo α 1 := fun r hr =>
+      ⟨lt_of_lt_of_le hl hr.1, lt_of_le_of_lt hr.2 hl'⟩
+    have hex : ∀ r ∈ Icc l l', ∃ u, K.Sol X s (zd d r) u := fun r hr =>
+      K.sol_exists hXΩ (hzdgood d ⟨hd.1.le, hd.2⟩ r (hI r hr))
+    obtain ⟨u, hu⟩ := hex l (left_mem_Icc.2 hll)
+    have hmuM : mu d ∈ K.M := hMc.add_smul_sub_mem hμ'M hwM ⟨hd.1.le, hd.2.le⟩
+    have hmuX : mu d ∉ affineSpan ℝ (X : Set E) := by
+      intro h
+      have hv : mu d - x0 X ∈ V X := by
+        have := AffineSubspace.vsub_mem_direction h hx0A
+        rwa [direction_affineSpan] at this
+      have h1 := hmV _ hv
+      have h2 : c ≤ ⟪m, w⟫ := hmM w hwM
+      simp only [hmu] at h1
+      rw [inner_sub_right, inner_add_right, inner_smul_right, inner_sub_right, hmx0] at h1
+      nlinarith [hd.1, hd.2, hmμ']
+    have hstart' : K.p u = K.price X s (zd d l) := (K.price_eq hu).symm
+    obtain ⟨v, hv, hcone⟩ := K.acuteAnglesRI_of_additiveRI hadd hX hXne (mu d) hmuM hmuX u l l'
+      hll (fun r => K.price X s (zd d r)) (fun r hr => by
+        obtain ⟨ur, hur⟩ := hex r hr
+        refine ⟨?_, hri r hr⟩
+        have horth : ur - u ∈ (V X)ᗮ := by
+          have := Submodule.sub_mem _ hur.1 hu.1
+          rwa [sub_sub_sub_cancel_right] at this
+        rw [K.price_eq hur]
+        exact K.isProj_of_state horth (by unfold InSlice; rw [sub_sub]; exact hur.2)) hstart'
+    refine ⟨u, v, hu, ⟨?_, ?_⟩, hcone⟩
+    · have := Submodule.add_mem _ (K.cone_orth hXΩ hcone) hu.1
+      rwa [sub_add_sub_cancel] at this
+    · obtain ⟨ur, hur⟩ := hex l' (right_mem_Icc.2 hll)
+      rw [hv, K.price_eq hur]
+      exact hur.2
+  -- continuity of prices in the parameters
+  have hcont : ∀ (f : ℝ → E), Continuous f → ∀ (g : ℝ × ℝ → ℝ), Continuous g →
+      ∀ (k : ℝ × ℝ → ℝ), Continuous k → ∀ y : ℝ × ℝ, k y ∈ Ioo α 1 → |g y| < 1 →
+      (∀ y' : ℝ × ℝ, |g y'| < 1 → k y' ∈ Ioo α 1 → K.Good X (zd |g y'| (k y'))) →
+      ContinuousAt (fun y' => K.price X (f y'.1) (zd |g y'| (k y'))) y := by
+    intro f hf g hg k hk y hky hgy hg'
+    refine K.price_continuousAt hXΩ (hf.comp continuous_fst).continuousAt ?_
+      (hg' y hgy hky) ?_
+    · refine Continuous.continuousAt ?_
+      simp only [hzd, hmu]
+      fun_prop
+    · filter_upwards [hg.abs.continuousAt.eventually_lt_const hgy,
+        hk.continuousAt.eventually (isOpen_Ioo.mem_nhds hky)] with y' h1 h2
+      exact K.sol_exists hXΩ (hg' y' h1 h2)
+  have hzdgood' : ∀ d r : ℝ, |d| < 1 → r ∈ Ioo α 1 → K.Good X (zd |d| r) :=
+    fun d r hd hr => hzdgood |d| ⟨abs_nonneg _, hd⟩ r hr
+  -- the coordinate along the face
+  obtain ⟨e, heV, hspan⟩ : ∃ e ∈ V X, ∀ v ∈ V X, ∃ t : ℝ, v = t • e := by
+    obtain ⟨e, he⟩ := finrank_le_one_iff.1 hdim
+    refine ⟨e, e.2, fun v hv => ?_⟩
+    obtain ⟨t, ht⟩ := he ⟨v, hv⟩
+    exact ⟨t, by simpa using (congrArg Subtype.val ht).symm⟩
+  -- every compact piece of the open arc
+  have hmain : ∀ α' β', α < α' → α' ≤ β' → β' < 1 → K.Rel X q (z α') (z β') := by
+    intro α' β' hα' hαβ hβ'
+    have hIoo : ∀ r ∈ Icc α' β', r ∈ Ioo α 1 := fun r hr =>
+      ⟨lt_of_lt_of_le hα' hr.1, lt_of_le_of_lt hr.2 hβ'⟩
+    rcases eq_or_ne e 0 with he0 | he0
+    · -- the face is a single point: push the belief only
+      have hbot : ∀ v ∈ V X, v = 0 := by
+        intro v hv
+        obtain ⟨t, rfl⟩ := hspan v hv
+        rw [he0, smul_zero]
+      set d : ℕ → ℝ := fun n => 1 / ((n:ℝ) + 2) with hd
+      have hdI : ∀ n, d n ∈ Ioo (0:ℝ) 1 := fun n => by
+        have : (0:ℝ) ≤ n := n.cast_nonneg
+        refine ⟨by positivity, ?_⟩
+        simp only [hd]
+        rw [div_lt_one (by positivity)]
+        linarith
+      have hdt : Tendsto d atTop (𝓝 0) := by
+        have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
+        refine this.congr fun n => ?_
+        simp only [Function.comp_apply, hd]
+        push_cast
+        ring
+      have hzt : ∀ r, Tendsto (fun n => zd (d n) r) atTop (𝓝 (z r)) := by
+        intro r
+        rw [← hzd0]
+        have hc : Continuous fun t => zd t r := by
+          simp only [hzd, hmu]; fun_prop
+        exact (hc.tendsto 0).comp hdt
+      refine K.rel_closed hXΩ (hgood _ (Ioo_subset_Icc_self (hIoo α' (left_mem_Icc.2 hαβ))))
+        (hgood _ (Ioo_subset_Icc_self (hIoo β' (right_mem_Icc.2 hαβ))))
+        (tendsto_const_nhds (x := q)) (hzt α') (hzt β') (Eventually.of_forall fun n => ?_)
+      refine hpush (d n) (hdI n) q α' β' hα' hαβ hβ' fun r hr => ?_
+      obtain ⟨u, hu⟩ := K.sol_exists hXΩ (q := q)
+        (hzdgood (d n) ⟨(hdI n).1.le, (hdI n).2⟩ r (hIoo r hr))
+      have h1 : K.p u - zd (d n) r = 0 := hbot _ hu.2
+      have h2 : A (d n) r - zd (d n) r = 0 := by
+        refine hbot _ ?_
+        rw [hAz _ _ (Ioo_subset_Icc_self (hIoo r hr))]
+        exact Submodule.smul_mem _ _ (hNz r (Ioo_subset_Icc_self (hIoo r hr)))
+      rw [K.price_eq hu, sub_eq_zero.1 h1, ← sub_eq_zero.1 h2]
+      exact hAri (d n) (hdI n) r (hIoo r hr)
+    have hee : 0 < ⟪e, e⟫ := real_inner_self_pos.2 he0
+    set co : E → ℝ := fun v => ⟪v, e⟫ / ⟪e, e⟫ with hco
+    have hcoc : Continuous co := (continuous_id.inner continuous_const).div_const _
+    have hcoe : ∀ v ∈ V X, v = co v • e := by
+      intro v hv
+      obtain ⟨t, rfl⟩ := hspan v hv
+      simp only [hco]
+      rw [real_inner_smul_left, mul_div_assoc, div_self hee.ne', mul_one]
+    set tN : ℝ → ℝ := fun r => co (N r - z r) with htN
+    have hNe : ∀ r ∈ Icc α 1, N r = z r + tN r • e := by
+      intro r hr
+      rw [htN]
+      simp only
+      rw [← hcoe _ (hNz r hr), add_sub_cancel]
+    -- `N` is continuous on the open arc
+    have htNc : ContinuousOn tN (Ioo α 1) := by
+      have hNc : ∀ r ∈ Ioo α 1, ContinuousAt N r := by
+        intro r hr
+        have h := hcont (fun _ => q) continuous_const (fun _ => 0) continuous_const
+          (fun y => y.2) continuous_snd (0, r) hr (by simp)
+          (fun y' _ hy' => hzdgood' 0 y'.2 (by simp) hy')
+        have h' := h.comp (f := fun r' : ℝ => ((0:ℝ), r'))
+          (continuous_const.prodMk continuous_id).continuousAt
+        refine h'.congr ?_
+        filter_upwards [isOpen_Ioo.mem_nhds hr] with r' hr'
+        obtain ⟨u, hu⟩ := K.sol_exists hXΩ (q := q) (hgood r' (Ioo_subset_Icc_self hr'))
+        simp only [Function.comp_apply, abs_zero, hzd0]
+        rw [K.price_eq hu, hsol r' (Ioo_subset_Icc_self hr') u hu]
+      intro r hr
+      refine (hcoc.continuousAt.comp ((hNc r hr).sub ?_)).continuousWithinAt
+      refine Continuous.continuousAt ?_
+      simp only [hz]; fun_prop
+    -- one piece, with a fixed direction of push
+    have hpiece : ∀ σ : ℝ, ∀ x ∈ X, σ ≠ 0 → ∀ l l', α < l → l ≤ l' → l' < 1 →
+        (∀ r ∈ Icc l l', σ * tN r < σ * ((1 - r) * co (x - x0 X))) →
+        K.Rel X q (z l) (z l') := by
+      intro σ x hx hσ l l' hl hll hl' hcond
+      set T := co (x - x0 X) with hT
+      have hxV : x - x0 X ∈ V X := by
+        have := AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ (X : Set E) hx) hx0A
+        rwa [direction_affineSpan] at this
+      have hxe : x - x0 X = T • e := hcoe _ hxV
+      have hI : ∀ r ∈ Icc l l', r ∈ Ioo α 1 := fun r hr =>
+        ⟨lt_of_lt_of_le hl hr.1, lt_of_le_of_lt hr.2 hl'⟩
+      set qk : ℝ → E := fun k => q + (k * σ) • e with hqk
+      have hqkc : Continuous qk := by simp only [hqk]; fun_prop
+      set tk : ℝ → ℝ → ℝ → ℝ := fun k d r => co (K.price X (qk k) (zd |d| r) - zd |d| r)
+        with htk
+      have hsolk : ∀ k d r, |d| < 1 → r ∈ Ioo α 1 → ∃ u, K.Sol X (qk k) (zd |d| r) u ∧
+          K.p u = zd |d| r + tk k d r • e := by
+        intro k d r hd hr
+        obtain ⟨u, hu⟩ := K.sol_exists hXΩ (q := qk k) (hzdgood' d r hd hr)
+        refine ⟨u, hu, ?_⟩
+        simp only [htk]
+        rw [K.price_eq hu, ← hcoe _ hu.2, add_sub_cancel]
+      -- the push moves the price strictly in the direction `σ`
+      have hstrict : ∀ k > 0, ∀ r ∈ Ioo α 1, σ * tN r < σ * tk k 0 r := by
+        intro k hk r hr
+        have hr' := Ioo_subset_Icc_self hr
+        obtain ⟨u', hu', hpu'⟩ := hsolk k 0 r (by simp) hr
+        rw [abs_zero, hzd0] at hu' hpu'
+        obtain ⟨u, hu⟩ := K.sol_exists hXΩ (q := q) (hgood r hr')
+        have hpu := hsol r hr' u hu
+        have hdp : K.p u' - K.p u = (tk k 0 r - tN r) • e := by
+          rw [hpu', hpu, hNe r hr']; module
+        have hrest : (u' - qk k) - (u - q) ∈ (V X)ᗮ := Submodule.sub_mem _ hu'.1 hu.1
+        have hdu : u' - u = (k * σ) • e + ((u' - qk k) - (u - q)) := by
+          simp only [hqk]; abel
+        have hmono := K.mono_p u' u
+        have h0 : ⟪e, (u' - qk k) - (u - q)⟫ = 0 :=
+          Submodule.inner_right_of_mem_orthogonal heV hrest
+        rw [hdp, hdu, real_inner_smul_left, inner_add_right, real_inner_smul_right, h0,
+          add_zero] at hmono
+        have hsign : 0 ≤ (σ * (tk k 0 r - tN r)) := by
+          have h1 : 0 ≤ (σ * (tk k 0 r - tN r)) * (k * ⟪e, e⟫) := by
+            refine hmono.trans_eq ?_; ring
+          exact nonneg_of_mul_nonneg_left h1 (mul_pos hk hee)
+        have hne : tk k 0 r ≠ tN r := by
+          intro h
+          have hpp : K.p u' = K.p u := by
+            rw [hpu', hpu, hNe r hr', h]
+          have ho : u' - u ∈ K.Lᗮ :=
+            huniq u' u hpp (by rw [hpp, hpu]; exact hNri r hr')
+          have hVo : u' - u ∈ (V X)ᗮ :=
+            Submodule.orthogonal_le ((K.V_le_VM hXΩ).trans K.VM_le_L) ho
+          have h2 : (k * σ) • e ∈ (V X)ᗮ := by
+            have := Submodule.sub_mem _ hVo hrest
+            rwa [hdu, add_sub_cancel_right] at this
+          have h3 := Submodule.inner_right_of_mem_orthogonal heV h2
+          rw [real_inner_smul_right] at h3
+          exact mul_ne_zero (mul_ne_zero hk.ne' hσ) hee.ne' h3
+        have : σ * (tk k 0 r - tN r) ≠ 0 := mul_ne_zero hσ (sub_ne_zero.2 hne)
+        have := lt_of_le_of_ne hsign this.symm
+        rw [mul_sub] at this
+        linarith
+      -- continuity of the coordinate
+      have htkc : ∀ (g k : ℝ × ℝ → ℝ), Continuous g → Continuous k → ∀ (f : ℝ → ℝ),
+          Continuous f → ∀ y : ℝ × ℝ, |g y| < 1 → k y ∈ Ioo α 1 →
+          ContinuousAt (fun y' => tk (f y'.1) (g y') (k y')) y := by
+        intro g k hg hk f hf y hgy hky
+        have h := hcont (fun t => qk (f t)) (hqkc.comp hf) g hg k hk y hky hgy
+          (fun y' h1 h2 => hzdgood' _ _ h1 h2)
+        refine hcoc.continuousAt.comp (h.sub (Continuous.continuousAt ?_))
+        simp only [hzd, hmu]; fun_prop
+      have htk0 : ∀ r ∈ Ioo α 1, tk 0 0 r = tN r := by
+        intro r hr
+        have hr' := Ioo_subset_Icc_self hr
+        obtain ⟨u, hu, hpu⟩ := hsolk 0 0 r (by simp) hr
+        have hq0 : qk 0 = q := by simp [hqk]
+        rw [abs_zero, hzd0, hq0] at hu
+        rw [abs_zero, hzd0, hsol r hr' u hu, hNe r hr'] at hpu
+        exact (smul_left_injective ℝ he0 (add_left_cancel hpu)).symm
+      -- small pushes keep the price before the end of the face
+      have hsmall : ∀ᶠ k in 𝓝 (0:ℝ), ∀ r ∈ Icc l l',
+          σ * tk k 0 r < σ * ((1 - r) * T) := by
+        refine isCompact_Icc.eventually_forall_of_forall_eventually fun r hr => ?_
+        have h1 := htkc (fun _ => 0) (fun y => y.2) continuous_const continuous_snd
+          (fun t => t) continuous_id (0, r) (by simp) (hI r hr)
+        have h2 : ContinuousAt (fun y : ℝ × ℝ => σ * ((1 - y.2) * T)) (0, r) :=
+          Continuous.continuousAt (by fun_prop)
+        refine (continuousAt_const.mul h1).eventually_lt h2 ?_
+        show σ * tk 0 0 r < σ * ((1 - r) * T)
+        rw [htk0 r (hI r hr)]
+        exact hcond r hr
+      have hpushed : ∀ k > 0, (∀ r ∈ Icc l l', σ * tk k 0 r < σ * ((1 - r) * T)) →
+          K.Rel X (qk k) (z l) (z l') := by
+        intro k hk hks
+        have hd : ∀ᶠ d in 𝓝 (0:ℝ), ∀ r ∈ Icc l l', |d| < 1 ∧
+            σ * ((1 - |d|) * tN r) < σ * tk k d r ∧ σ * tk k d r < σ * ((1 - r) * T) := by
+          refine isCompact_Icc.eventually_forall_of_forall_eventually fun r hr => ?_
+          have h1 := htkc (fun y => y.1) (fun y => y.2) continuous_fst continuous_snd
+            (fun _ => k) continuous_const (0, r) (by simp) (hI r hr)
+          have h2 : ContinuousAt (fun y : ℝ × ℝ => σ * ((1 - |y.1|) * tN y.2)) (0, r) := by
+            have h5 : Continuous fun y : ℝ × ℝ => 1 - |y.1| :=
+              continuous_const.sub continuous_fst.abs
+            have h6 : ContinuousAt (fun y : ℝ × ℝ => tN y.2) (0, r) :=
+              ContinuousAt.comp (g := tN) (f := Prod.snd) (x := ((0:ℝ), r))
+                (htNc.continuousAt (isOpen_Ioo.mem_nhds (hI r hr))) continuousAt_snd
+            exact continuousAt_const.mul (h5.continuousAt.mul h6)
+          have h3 : ContinuousAt (fun y : ℝ × ℝ => σ * ((1 - y.2) * T)) (0, r) :=
+            Continuous.continuousAt (by fun_prop)
+          have h4 : ∀ᶠ y : ℝ × ℝ in 𝓝 (0, r), |y.1| < 1 :=
+            (continuous_fst.abs.continuousAt).eventually_lt_const (by simp)
+          refine h4.and ((h2.eventually_lt (continuousAt_const.mul h1) ?_).and
+            ((continuousAt_const.mul h1).eventually_lt h3 ?_))
+          · show σ * ((1 - |(0:ℝ)|) * tN r) < σ * tk k 0 r
+            rw [abs_zero, sub_zero, one_mul]
+            exact hstrict k hk r (hI r hr)
+          · exact hks r hr
+        set d : ℕ → ℝ := fun n => 1 / ((n:ℝ) + 2) with hdn
+        have hdI : ∀ n, d n ∈ Ioo (0:ℝ) 1 := fun n => by
+          have : (0:ℝ) ≤ n := n.cast_nonneg
+          refine ⟨by positivity, ?_⟩
+          simp only [hdn]
+          rw [div_lt_one (by positivity)]
+          linarith
+        have hdt : Tendsto d atTop (𝓝 0) := by
+          have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp
+            (tendsto_add_atTop_nat 1)
+          refine this.congr fun n => ?_
+          simp only [Function.comp_apply, hdn]
+          push_cast
+          ring
+        have hzt : ∀ r, Tendsto (fun n => zd (d n) r) atTop (𝓝 (z r)) := by
+          intro r
+          rw [← hzd0]
+          have hc : Continuous fun t => zd t r := by
+            simp only [hzd, hmu]; fun_prop
+          exact (hc.tendsto 0).comp hdt
+        refine K.rel_closed hXΩ
+          (hgood _ (Ioo_subset_Icc_self (hI l (left_mem_Icc.2 hll))))
+          (hgood _ (Ioo_subset_Icc_self (hI l' (right_mem_Icc.2 hll))))
+          (tendsto_const_nhds (x := qk k)) (hzt l) (hzt l') ?_
+        filter_upwards [hdt.eventually hd] with n hn
+        refine hpush (d n) (hdI n) (qk k) l l' hl hll hl' fun r hr => ?_
+        have hr' := Ioo_subset_Icc_self (hI r hr)
+        obtain ⟨h1, h2, h3⟩ := hn r hr
+        have habs : |d n| = d n := abs_of_pos (hdI n).1
+        obtain ⟨u, hu, hpu⟩ := hsolk k (d n) r h1 (hI r hr)
+        rw [habs] at hu hpu h2
+        rw [K.price_eq hu, hpu]
+        set τ := tk k (d n) r
+        set t0 := (1 - d n) * tN r with ht0
+        set t1 := (1 - r) * T with ht1
+        have hAe : A (d n) r = zd (d n) r + t0 • e := by
+          have h := hAz (d n) r hr'
+          rw [hNe r hr', add_sub_cancel_left, smul_smul, ← ht0] at h
+          rw [← h, add_sub_cancel]
+        have hBM : (1 - r) • x + r • mu (d n) ∈ K.M := by
+          have hr0 : 0 ≤ r := le_trans hα0 hr'.1
+          refine hMc (subset_convexHull ℝ _ (hXΩ hx))
+            (hMc.add_smul_sub_mem hμ'M hwM ⟨(hdI n).1.le, (hdI n).2.le⟩)
+            (by linarith [hr'.2]) hr0 (by ring)
+        have hBe : (1 - r) • x + r • mu (d n) = zd (d n) r + t1 • e := by
+          have : (1 - r) • x + r • mu (d n) = zd (d n) r + (1 - r) • (x - x0 X) := by
+            simp only [hzd]; module
+          rw [this, hxe, smul_smul]
+        have hden : σ * (t1 - t0) > 0 := by rw [mul_sub]; linarith
+        have hne : t1 - t0 ≠ 0 := by
+          intro h
+          rw [h, mul_zero] at hden
+          exact lt_irrefl _ hden
+        set θ := (τ - t0) / (t1 - t0) with hθ
+        have hθe : θ = (σ * (τ - t0)) / (σ * (t1 - t0)) := by
+          rw [mul_div_mul_left _ _ hσ]
+        have hθ0 : 0 < θ := by
+          rw [hθe]
+          exact div_pos (by rw [mul_sub]; linarith) hden
+        have hθ1 : θ < 1 := by
+          rw [hθe, div_lt_one hden, mul_sub, mul_sub]
+          linarith
+        have hθm : θ * (t1 - t0) = τ - t0 := div_mul_cancel₀ _ hne
+        refine hMc.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior
+          (hAri (d n) (hdI n) r (hI r hr)) (subset_intrinsicClosure hBM)
+          ⟨1 - θ, θ, by linarith, hθ0, by ring, ?_⟩
+        rw [hAe, hBe]
+        have : τ = (1 - θ) * t0 + θ * t1 := by linear_combination -hθm
+        rw [this]
+        module
+      -- let the push go to zero
+      set k : ℕ → ℝ := fun n => 1 / ((n:ℝ) + 1) with hkn
+      have hkt : Tendsto k atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+      have hqt : Tendsto (fun n => qk (k n)) atTop (𝓝 q) := by
+        have h0 : qk 0 = q := by simp [hqk]
+        have := (hqkc.tendsto 0).comp hkt
+        rwa [h0] at this
+      refine K.rel_closed hXΩ
+        (hgood _ (Ioo_subset_Icc_self (hI l (left_mem_Icc.2 hll))))
+        (hgood _ (Ioo_subset_Icc_self (hI l' (right_mem_Icc.2 hll))))
+        hqt tendsto_const_nhds tendsto_const_nhds ?_
+      filter_upwards [hkt.eventually hsmall] with n hn
+      exact hpushed (k n) (by positivity) hn
+    -- the face has points on both sides of its centroid
+    have hxV : ∀ x ∈ X, x - x0 X ∈ V X := by
+      intro x hx
+      have := AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ (X : Set E) hx) hx0A
+      rwa [direction_affineSpan] at this
+    have hsum0 : ∑ x ∈ X, co (x - x0 X) = 0 := by
+      have h1 : ∑ x ∈ X, (x - x0 X) = 0 := by
+        have hc : (X.card : ℝ) ≠ 0 := by
+          exact_mod_cast (Finset.card_pos.2 hXne).ne'
+        have hw1 : ∑ _x ∈ X, (X.card : ℝ)⁻¹ = 1 := by
+          rw [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ hc]
+        have h2 : x0 X = (X.card : ℝ)⁻¹ • ∑ x ∈ X, x := by
+          unfold x0
+          rw [Finset.centroid_def, Finset.affineCombination_eq_linear_combination _ _ _
+            (by simpa [Finset.centroidWeights] using hw1)]
+          simp [Finset.centroidWeights, Finset.smul_sum]
+        rw [Finset.sum_sub_distrib, Finset.sum_const, h2, ← Nat.cast_smul_eq_nsmul ℝ,
+          smul_smul, mul_inv_cancel₀ hc, one_smul, sub_self]
+      simp only [hco]
+      rw [← Finset.sum_div, ← sum_inner, h1, inner_zero_left, zero_div]
+    have hnz : ∃ x ∈ X, co (x - x0 X) ≠ 0 := by
+      by_contra h
+      push Not at h
+      have hall : ∀ x ∈ X, x = x0 X := by
+        intro x hx
+        have := hcoe _ (hxV x hx)
+        rw [h x hx, zero_smul] at this
+        exact sub_eq_zero.1 this
+      have : V X = ⊥ := by
+        unfold V
+        rw [vectorSpan_eq_bot_iff_subsingleton]
+        intro a ha b hb
+        rw [hall a ha, hall b hb]
+      rw [this, Submodule.mem_bot] at heV
+      exact he0 heV
+    obtain ⟨xp, hxp, hTp⟩ : ∃ x ∈ X, 0 < co (x - x0 X) := by
+      by_contra h
+      push Not at h
+      obtain ⟨y, hy, hne⟩ := hnz
+      exact hne ((Finset.sum_eq_zero_iff_of_nonpos h).1 hsum0 y hy)
+    obtain ⟨xm, hxm, hTm⟩ : ∃ x ∈ X, co (x - x0 X) < 0 := by
+      by_contra h
+      push Not at h
+      obtain ⟨y, hy, hne⟩ := hnz
+      exact hne ((Finset.sum_eq_zero_iff_of_nonneg h).1 hsum0 y hy)
+    -- cut the arc into pieces
+    set Up : Bool → Set ℝ := fun s => Ioo α 1 ∩
+      (fun r => cond s 1 (-1) * ((1 - r) * co (cond s xp xm - x0 X) - tN r)) ⁻¹' Ioi 0 with hUp
+    have hopen : ∀ s, IsOpen (Up s) := by
+      intro s
+      refine ContinuousOn.isOpen_inter_preimage ?_ isOpen_Ioo isOpen_Ioi
+      refine continuousOn_const.mul (ContinuousOn.sub ?_ htNc)
+      exact ((continuous_const.sub continuous_id).mul continuous_const).continuousOn
+    have hcover : Icc α' β' ⊆ ⋃ s, Up s := by
+      intro r hr
+      have hr1 := hIoo r hr
+      rw [mem_iUnion]
+      by_cases h : tN r < (1 - r) * co (xp - x0 X)
+      · refine ⟨true, hr1, ?_⟩
+        simp only [mem_preimage, mem_Ioi, Bool.cond_true, one_mul]
+        linarith
+      · refine ⟨false, hr1, ?_⟩
+        simp only [mem_preimage, mem_Ioi, Bool.cond_false]
+        have h1r : 0 < 1 - r := by linarith [hr1.2]
+        nlinarith [mul_pos h1r hTp, mul_neg_of_pos_of_neg h1r hTm]
+    obtain ⟨δ, hδ, hleb⟩ := lebesgue_number_lemma_of_metric isCompact_Icc hopen hcover
+    obtain ⟨n, hn⟩ := exists_nat_gt ((β' - α') / δ)
+    have hn0 : (0:ℝ) < n := lt_of_le_of_lt (div_nonneg (by linarith) hδ.le) hn
+    set h := (β' - α') / n with hh
+    have hh0 : 0 ≤ h := div_nonneg (by linarith) hn0.le
+    have hhδ : h < δ := by
+      rw [hh, div_lt_iff₀ hn0]
+      rw [div_lt_iff₀ hδ] at hn
+      linarith
+    set P : ℕ → ℝ := fun i => α' + i * h with hP
+    have hPmem : ∀ i ≤ n, P i ∈ Icc α' β' := by
+      intro i hi
+      have hi' : (i:ℝ) ≤ n := by exact_mod_cast hi
+      have h1 : (n:ℝ) * h = β' - α' := by rw [hh]; field_simp
+      have h2 := mul_le_mul_of_nonneg_right hi' hh0
+      have h3 : 0 ≤ (i:ℝ) * h := mul_nonneg i.cast_nonneg hh0
+      exact ⟨by simp only [hP]; linarith, by simp only [hP]; linarith⟩
+    have hchain : ∀ i ≤ n, K.Rel X q (z α') (z (P i)) := by
+      intro i
+      induction i with
+      | zero =>
+        intro _
+        have hr := hIoo α' (left_mem_Icc.2 hαβ)
+        have hr' := Ioo_subset_Icc_self hr
+        obtain ⟨u, hu⟩ := K.sol_exists hXΩ (q := q) (hgood _ hr')
+        have e0 : P 0 = α' := by simp [hP]
+        rw [e0]
+        refine ⟨u, u, hu, hu, ?_⟩
+        rw [sub_self]
+        intro x _ ω _
+        simp
+      | succ i ih =>
+        intro hi
+        have hi0 : i ≤ n := Nat.le_of_succ_le hi
+        have h1 := hPmem i hi0
+        have h2 := hPmem (i+1) hi
+        have hstep : P (i+1) = P i + h := by simp only [hP]; push_cast; ring
+        refine htrans (P i) (Ioo_subset_Icc_self (hIoo _ h1)) _ _ (ih hi0) ?_
+        obtain ⟨s, hs⟩ := hleb (P i) h1
+        have hin : ∀ r ∈ Icc (P i) (P (i+1)), r ∈ Up s := by
+          intro r hr
+          refine hs ?_
+          rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg (by linarith [hr.1])]
+          linarith [hr.2]
+        have hσ : (cond s 1 (-1) : ℝ) ≠ 0 := by cases s <;> simp
+        have hx : cond s xp xm ∈ X := by cases s <;> assumption
+        refine hpiece _ _ hx hσ _ _ (hIoo _ h1).1 (by linarith) (hIoo _ h2).2 fun r hr => ?_
+        have := (hin r hr).2
+        simp only [mem_preimage, mem_Ioi] at this
+        rw [mul_sub] at this
+        linarith
+    have hPn : P n = β' := by
+      simp only [hP, hh]
+      field_simp
+      ring
+    have := hchain n le_rfl
+    rwa [hPn] at this
+  -- the whole arc, by closedness
+  set ε : ℕ → ℝ := fun n => (1 - α) * (1 / ((n:ℝ) + 3)) with hε
+  have hεt : Tendsto ε atTop (𝓝 0) := by
+    have := ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp
+      (tendsto_add_atTop_nat 2)).const_mul (1 - α)
+    rw [mul_zero] at this
+    refine this.congr fun n => ?_
+    simp only [Function.comp_apply, hε]
+    push_cast
+    ring
+  have hzc : Continuous z := by simp only [hz]; fun_prop
+  have hall : K.Rel X q (z α) (z 1) := by
+    refine K.rel_closed hXΩ (hgood α (left_mem_Icc.2 hα1.le))
+      (hgood 1 (right_mem_Icc.2 hα1.le)) (tendsto_const_nhds (x := q))
+      (as := fun n => z (α + ε n)) (bs := fun n => z (1 - ε n)) ?_ ?_
+      (Eventually.of_forall fun n => ?_)
+    · have := (hzc.tendsto (α + 0)).comp (hεt.const_add α)
+      rwa [add_zero] at this
+    · have := (hzc.tendsto (1 - 0)).comp (hεt.const_sub 1)
+      rwa [sub_zero] at this
+    · have h0 : (0:ℝ) ≤ n := n.cast_nonneg
+      have h1 : 0 < ε n := mul_pos (by linarith) (by positivity)
+      have h3 : 1 / ((n:ℝ) + 3) ≤ 1 / 3 := by
+        apply one_div_le_one_div_of_le <;> linarith
+      have h4 : ε n ≤ (1 - α) * (1 / 3) := mul_le_mul_of_nonneg_left h3 (by linarith)
+      exact hmain _ _ (by linarith) (by linarith) (by linarith)
+  obtain ⟨u, v, hu, hv, hcone⟩ := hall
+  have hα' : α ∈ Icc α 1 := left_mem_Icc.2 hα1.le
+  have h1' : (1:ℝ) ∈ Icc α 1 := right_mem_Icc.2 hα1.le
+  have hpu : K.p u = K.p q := by rw [hsol α hα' u hu, hstart, hNα]
+  have ho : u - q ∈ K.Lᗮ := huniq u q hpu (by rw [hsol α hα' u hu]; exact hNri α hα')
+  refine ⟨v, by rw [hsol 1 h1' v hv, hN1], ?_⟩
+  have e' : v - q = (v - u) + (u - q) := by abel
+  rw [e']
+  exact K.cone_add_orth hXΩ hcone ho
+
+/-- Budget additivity on `M̃` gives acute angles up to the edge of `M`, for faces spanning at most
+a line. -/
+theorem acuteAnglesM_of_additive (hadd : K.AdditiveOn K.Mtilde) (huniq : K.UniquePriceState)
+    {X : Finset E} (hX : K.IsFace X) (hXne : X.Nonempty)
+    (hdim : Module.finrank ℝ (V X) ≤ 1) : K.AcuteAnglesM X :=
+  K.acuteAnglesM_of_additiveRI (K.additiveRI_of_additiveOn K.riM_subset_Mtilde hadd) huniq hX hXne
+    hdim
+
+/-- When the outcomes span at most a plane (two securities, say), every non-empty face. -/
+theorem acuteAnglesM_of_additive_plane (hadd : K.AdditiveOn K.Mtilde)
+    (huniq : K.UniquePriceState) (hM : Module.finrank ℝ K.VM ≤ 2)
+    {X : Finset E} (hX : K.IsFace X) (hXne : X.Nonempty) : K.AcuteAnglesM X := by
+  intro μ hμ hμX
+  have hle : V X ≤ K.VM := K.V_le_VM hX.1
+  have hlt : V X < K.VM := by
+    refine lt_of_le_of_ne hle fun h => hμX ?_
+    obtain ⟨x, hx⟩ := hXne
+    have hxM : x ∈ K.M := subset_convexHull ℝ _ (hX.1 hx)
+    have hv : μ - x ∈ V X := h ▸ K.sub_mem_VM hμ hxM
+    have hxA := subset_affineSpan ℝ (X : Set E) hx
+    have := AffineSubspace.vadd_mem_of_mem_direction
+      (by rw [direction_affineSpan]; exact hv) hxA
+    simpa using this
+  have := Submodule.finrank_lt_finrank_of_lt hlt
+  exact K.acuteAnglesM_of_additive hadd huniq hX hXne (by omega) μ hμ hμX
+
+/-- A strictly convex cost has a differentiable conjugate. -/
+lemma uniquePriceState_of_strictConvex (h : StrictConvexOn ℝ univ K.C) : K.UniquePriceState := by
+  intro s t hp _
+  have : s = t := by
+    by_contra hne
+    have hmid := h.2 (mem_univ s) (mem_univ t) hne
+      (show (0:ℝ) < 1/2 by norm_num) (show (0:ℝ) < 1/2 by norm_num)
+      (show (1/2:ℝ) + 1/2 = 1 by norm_num)
+    have h1 := K.grad_le s ((1/2 : ℝ) • s + (1/2 : ℝ) • t)
+    have h2 := K.grad_le t ((1/2 : ℝ) • s + (1/2 : ℝ) • t)
+    rw [← hp] at h2
+    have e1 : (1/2 : ℝ) • s + (1/2 : ℝ) • t - s = (1/2 : ℝ) • (t - s) := by module
+    have e2 : (1/2 : ℝ) • s + (1/2 : ℝ) • t - t = -((1/2 : ℝ) • (t - s)) := by module
+    rw [e1] at h1
+    rw [e2, inner_neg_right] at h2
+    simp only [smul_eq_mul] at hmid
+    linarith
+  rw [this, sub_self]
+  exact zero_mem _
+
+end Market
+
+end BudgetAdditivity
+
+#print axioms BudgetAdditivity.Market.acuteAnglesM_of_additive
+#print axioms BudgetAdditivity.Market.acuteAnglesM_of_additive_plane
+#print axioms BudgetAdditivity.Market.uniquePriceState_of_strictConvex
