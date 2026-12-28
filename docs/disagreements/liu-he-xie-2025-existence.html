@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disagreement 17: shadow banking: at high liquidity requirements the printed equilibrium is not an equilibrium</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Disagreement 17: shadow banking: at high liquidity requirements the printed equilibrium is not an equilibrium">
+  <meta property="og:description" content="Parts (ii) and (iii) of Proposition 1 of Liu, He and Xie do not hold as printed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/disagreements/liu-he-xie-2025-existence.html">
+  <meta name="description" content="Parts (ii) and (iii) of Proposition 1 of Liu, He and Xie do not hold as printed.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.back-link { font-size: 0.9rem; margin: 0 0 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.4rem; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
+}
+.filter-bar input[type="search"] {
+  flex: 1 1 240px;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17202e);
+  font-size: 0.95rem;
+}
+.filter-count { font-size: 0.88rem; color: var(--muted, #526071); margin-left: auto; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2,
+.section-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.callout-neutral {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--muted, #526071);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.table-wrap { overflow-x: auto; width: 100%; }
+table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+table.stack th, table.stack td {
+  text-align: left;
+  padding: 0.52rem 0.55rem;
+  border-bottom: 1px solid var(--border, #dfe4ea);
+  vertical-align: top;
+}
+table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
+table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#disagreements-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#disagreements-table th, #disagreements-table td {
+  padding: 0.55rem 0.55rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#disagreements-table th.col-num, #disagreements-table td.col-num { width: 4%; text-align: right; white-space: nowrap; }
+#disagreements-table th.col-paper, #disagreements-table td.col-paper { width: 31%; }
+#disagreements-table th.col-authors, #disagreements-table td.col-authors { width: 15%; }
+#disagreements-table th.col-finding, #disagreements-table td.col-finding { width: 39%; }
+#disagreements-table th.col-lean, #disagreements-table td.col-lean { width: 11%; white-space: nowrap; text-align: right; }
+.d-title {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.d-title a { text-decoration: none; }
+.d-title a:hover { text-decoration: underline; }
+.d-theorem {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted, #526071);
+  line-height: 1.35;
+}
+.d-status { margin-top: 0.35rem; }
+@media (max-width: 820px) {
+  #disagreements-table { table-layout: auto; }
+  #disagreements-table th, #disagreements-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #disagreements-table thead { display: none; }
+  #disagreements-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.65rem 0;
+  }
+  #disagreements-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #disagreements-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #disagreements-table tbody td.col-paper::before,
+  #disagreements-table tbody td.col-num::before { content: none; }
+  #disagreements-table tbody td.col-num { display: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a href="../solved-problems.html">Open problems solved</a>
+          <a class="active" aria-current="page" href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../disagreements.html">Disagreements</a> / Disagreement 17</p>
+<p class="back-link"><a href="../disagreements.html">&larr; Back to Disagreements</a></p>
+<h1>17. Shadow banking: at high liquidity requirements the printed equilibrium is not an equilibrium</h1>
+<p class="problem-meta"><span class="badge badge-whole">Parts (ii), (iii) false as printed</span> &middot; <strong>Liu, He and Xie, 2025</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/disagreements/liu-he-xie-2025-existence/A23.lean"><code>A23.lean</code></a></p>
+<div class="callout-neutral"><strong>Affected statement:</strong> Liu, He and Xie, "In the shadow of shadow banking: A liquidity perspective", Theoretical Economics 20 (2025), Proposition 1 (ii) and (iii)</div>
+<section class="section-card">
+<h2 id="a-published-statement">(a) Published statement</h2>
+<ul>
+<li>Z. Liu, P. He and C. Xie, "In the shadow of shadow banking: A liquidity perspective", Theoretical Economics 20 (2025), 131-168, 10.3982/TE5712, Proposition 1, parts (ii) and (iii), p.145: below a threshold of the liquidity requirement consumers hold only bank deposits, above it shadow banks coexist with commercial banks, and both regimes are given with formulas for the equilibrium, including the private market return d12.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="b-our-result">(b) Our result</h2>
+<p>Parts (ii) and (iii) do not hold as printed. Take probability of being impatient 1/2, long return 2, a share 1/4 of shadow securities that can be sold, and utility -1/c. For every liquidity requirement above 2/3 there is no equilibrium in the sense of the article's Definition 1 with d12 at least 1, which the article says must hold (pp.137 and 139). At requirement 1, for example, market clearing forces the share of deposits to be 1/(2 d12 + 1), at most 1/3, and a consumer then does better by depositing everything. So the printed formulas cannot describe an equilibrium there: they give d12 below 1, and for requirements above about 0.814 also a long deposit rate below 1, which the banks' problem (5) rules out. The proof does not check these two constraints.</p>
+<p>Even without the condition d12 at least 1, which is not listed in Definition 1 itself, there is no equilibrium for high requirements.</p>
+<p>The article also says that all agents can store goods. If patient consumers may store goods when d12 = 1, which Definition 1 (iii) does not provide for because it requires the private market to clear with equality, then an equilibrium does exist in this example. It is not the printed one. For that reason we do not dispute the sentence "there is always a unique equilibrium" (p.145) here.</p>
+<p>Parts (ii) and (iii) hold if one adds that the printed solution has d12 at least 1, and speaks of equilibria in which the requirement binds (on paper). The optimal liquidity requirement of Proposition 4 lies where the printed solution is an equilibrium, so this example does not affect it (on paper). Other results that use the printed solution at high requirements, including parts of Propositions 2 and 3, rest on it; we have not examined whether their conclusions hold there.</p>
+</section>
+<section class="section-card">
+<h2 id="c-what-lean-checks-vs-what-stays-on-paper">(c) What Lean checks vs. what stays on paper</h2>
+<ul>
+<li><strong>Checked in Lean 4:</strong> that there is no equilibrium with d12 at least 1 for any requirement above 2/3 (<code>A23.no_equilibrium</code>); that no allocation meets the constraints, consumer optimality and market clearing for requirements in [19/20, 1] even without that condition (<code>A23.no_candidate_high</code>); that the existence claim of Proposition 1 therefore fails (<code>A23.proposition1_false</code>); and that with storage the printed formulas still fail (<code>A23.proposition1_storage_false</code>). Standard axioms only.</li>
+<li><strong>Stays on paper:</strong> that the Lean definitions say what the article says; the value 0.814; the repair and the remark on Proposition 4.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="d-lean-file--verification-paths">(d) Lean file &amp; verification paths</h2>
+<ul>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/disagreements/liu-he-xie-2025-existence/A23.lean"><code>proofs/disagreements/liu-he-xie-2025-existence/A23.lean</code></a> (SHA-256: <code>2ef690999d7079c2174a9bfe1c3eaf5ed415cb25c013b85fe3346706f162f672</code>)</li>
+<li>The checking was done by AI agents and a proof assistant. No human expert has reviewed it.</li>
+</ul>
+</section>
+<section class="section-card">
+<h2 id="e-open-invitation-for-correction">(e) Open invitation for correction</h2>
+<p>We found no published correction on 28 December 2026; the search was not exhaustive. A working paper on SSRN (abstract 3243447) was not read and is not compared. If our reading of Definition 1 or of Proposition 1 is wrong, or a correction exists, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Disagreement navigation">
+  <a href="../disagreements.html"><span>&larr; Index</span>All 17 disagreements</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.170, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

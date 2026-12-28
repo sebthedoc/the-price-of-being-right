@@ -488,6 +488,33 @@ We found no published correction on 28 December 2026; the search was not exhaust
 
 ---
 
+## 17. Shadow banking: at high liquidity requirements the printed equilibrium is not an equilibrium (`liu-he-xie-2025-existence`)
+
+### (a) Published statement
+- Z. Liu, P. He and C. Xie, "In the shadow of shadow banking: A liquidity perspective", Theoretical Economics 20 (2025), 131-168, 10.3982/TE5712, Proposition 1, parts (ii) and (iii), p.145: below a threshold of the liquidity requirement consumers hold only bank deposits, above it shadow banks coexist with commercial banks, and both regimes are given with formulas for the equilibrium, including the private market return d12.
+
+### (b) Our result
+Parts (ii) and (iii) do not hold as printed. Take probability of being impatient 1/2, long return 2, a share 1/4 of shadow securities that can be sold, and utility -1/c. For every liquidity requirement above 2/3 there is no equilibrium in the sense of the article's Definition 1 with d12 at least 1, which the article says must hold (pp.137 and 139). At requirement 1, for example, market clearing forces the share of deposits to be 1/(2 d12 + 1), at most 1/3, and a consumer then does better by depositing everything. So the printed formulas cannot describe an equilibrium there: they give d12 below 1, and for requirements above about 0.814 also a long deposit rate below 1, which the banks' problem (5) rules out. The proof does not check these two constraints.
+
+Even without the condition d12 at least 1, which is not listed in Definition 1 itself, there is no equilibrium for high requirements.
+
+The article also says that all agents can store goods. If patient consumers may store goods when d12 = 1, which Definition 1 (iii) does not provide for because it requires the private market to clear with equality, then an equilibrium does exist in this example. It is not the printed one. For that reason we do not dispute the sentence "there is always a unique equilibrium" (p.145) here.
+
+Parts (ii) and (iii) hold if one adds that the printed solution has d12 at least 1, and speaks of equilibria in which the requirement binds (on paper). The optimal liquidity requirement of Proposition 4 lies where the printed solution is an equilibrium, so this example does not affect it (on paper). Other results that use the printed solution at high requirements, including parts of Propositions 2 and 3, rest on it; we have not examined whether their conclusions hold there.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that there is no equilibrium with d12 at least 1 for any requirement above 2/3 (`A23.no_equilibrium`); that no allocation meets the constraints, consumer optimality and market clearing for requirements in [19/20, 1] even without that condition (`A23.no_candidate_high`); that the existence claim of Proposition 1 therefore fails (`A23.proposition1_false`); and that with storage the printed formulas still fail (`A23.proposition1_storage_false`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; the value 0.814; the repair and the remark on Proposition 4.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/liu-he-xie-2025-existence/A23.lean`](proofs/disagreements/liu-he-xie-2025-existence/A23.lean) (SHA-256: `2ef690999d7079c2174a9bfe1c3eaf5ed415cb25c013b85fe3346706f162f672`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 28 December 2026; the search was not exhaustive. A working paper on SSRN (abstract 3243447) was not read and is not compared. If our reading of Definition 1 or of Proposition 1 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

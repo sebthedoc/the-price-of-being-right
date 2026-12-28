@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.170, 28 December 2026, 16:16 UTC
+
+Edition v53.170: Disagreements page: a seventeenth case, Liu, He and Xie (Theoretical Economics, 2025), Proposition 1, whose parts (ii) and (iii) do not hold as printed. The page now lists 17 cases; counts of solved problems are unchanged.
+
 ## v53.169, 28 December 2026, 15:54 UTC
 
 Edition v53.169: Disagreements page: a sixteenth case, Imamura and Kawase (Theoretical Economics, 2025), Theorem 2, whose Pareto efficiency part does not hold; the other two properties hold (on paper only). The page now lists 16 cases; counts of solved problems are unchanged.
