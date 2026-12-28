@@ -1712,6 +1712,7 @@
     "place": "NeurIPS 2021, page 9; arXiv 2102.08218, version 1, 2021, Section 6, page 12",
     "answer": "A part: two numbers are enough, for all distributions with a finite mean on a common interval that is bounded below. For distributions on the whole real line the conjecture remains undecided.",
     "theorems": [
+      "CVaRShape.not_elicits",
       "MeasureCVaR.all_laws_bounded_below",
       "MeasureCVaR.cvarLossQuad_convex",
       "MeasureCVaR.exists_pinballAlpha_minimizer",
