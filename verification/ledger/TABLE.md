@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5927 items, 11269 records.
+5928 items, 11270 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 240 |
+| changed | 241 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -144,6 +144,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `order-book-equilibrium` | Disproof of the Çetin-Waelbroeck conjecture on fat-tailed limit order books | proof-read | 2026-12-28 00:16 | claude-sonnet-5-6 | pass | 1 |
 | `package13` | Problem 248 follow-up: ICM 2022 statement and prior work | proof-read | 2026-12-28 14:10 | claude-sonnet-5-6 | pass | 2 |
 | `package14` | The logistic matching model need not have a unique steady state | lean | 2026-12-28 14:51 | claude-sonnet-5-6 | pass | 1 |
+| `package15` | Comparing forecasts made several steps ahead (lagged weak null) | lean | 2026-12-28 15:32 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:docs/open-science.html` | The page on open science, long version: the parts on our own process | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |

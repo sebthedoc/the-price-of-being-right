@@ -4217,5 +4217,24 @@
    "edition": "v53.162",
    "part": false,
    "main": "Main.lean"
+  },
+  {
+   "name": "choe-ramdas-comparing-forecasters-lagged-weak-null",
+   "title": "Which of two forecasters is better, when forecasts look several steps ahead?",
+   "question": "Can a more powerful e-process and a confidence sequence be constructed for the lagged weak null?",
+   "source": "Y. J. Choe and A. Ramdas",
+   "place": "arXiv:2110.00115, version 6, section 6",
+   "answer": "In part. For bounded score differences, a test and a running confidence interval that use all forecasts together. For small differences the test builds evidence faster than a pooled grouping when overlapping score differences are uncorrelated or negatively correlated, and slower when they are clearly positively correlated.",
+   "theorems": [
+    "WeakNull.blockless_eprocess",
+    "WeakNull.split_eprocess",
+    "WeakNull.average_eprocess",
+    "WeakNull.confidence_sequence",
+    "WeakNull.more_powerful_than_splitting",
+    "WeakNull.iid_more_powerful_than_splitting"
+   ],
+   "edition": "v53.163",
+   "part": true,
+   "main": "Main.lean"
   }
 ]

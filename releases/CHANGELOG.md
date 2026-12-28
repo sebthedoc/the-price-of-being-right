@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.163, 28 December 2026, 13:34 UTC
+
+Edition v53.163: New problem 250 (Choe and Ramdas), solved in part: for bounded score differences, a test and a running confidence interval for the lagged weak null that use all forecasts together, with a comparison that goes either way depending on how overlapping score differences are correlated. Counts: 236 solved, 183 in full and 53 in part.
+
 ## v53.162, 28 December 2026, 12:52 UTC
 
 Edition v53.162: New problem 249 (D. Liu), solved: the logistic search-and-matching model need not have a unique steady state; for any meeting, separation and discount rates there is a two-type market with at least three, when the shock scale is small enough. The preprint's other open question is not touched. Counts: 235 solved, 183 in full and 52 in part.
