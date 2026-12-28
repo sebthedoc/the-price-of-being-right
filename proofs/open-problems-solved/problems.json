@@ -4133,5 +4133,23 @@
    "edition": "v53.145",
    "part": false,
    "main": "Main.lean"
+  },
+  {
+   "name": "graewe-horst-2017-liquidation-round-trips",
+   "title": "Round trips can be optimal when liquidating with instantaneous and persistent price impact",
+   "question": "Can price-triggered round trips be ruled out when there is no initial persistent impact (y = 0)?",
+   "source": "P. Graewe and U. Horst",
+   "place": "arXiv:1611.03435v4, Section 6",
+   "answer": "They cannot be ruled out: there are coefficients satisfying the paper's Assumption 2.1 for which the unique optimal strategy sells and, during part of the period, buys.",
+   "theorems": [
+    "RoundTrip.hasRoundTrip_of",
+    "RoundTrip.large_penalty",
+    "RoundTrip.example1_round_trip",
+    "RoundTrip.smooth_round_trip",
+    "RoundTrip.random_controls"
+   ],
+   "edition": "v53.147",
+   "part": false,
+   "main": "Main.lean"
   }
 ]

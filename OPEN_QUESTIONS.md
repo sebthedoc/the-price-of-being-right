@@ -229,10 +229,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-20. Graewe and Horst (2017): absence of round trips in optimal liquidation
 
-- **Status:** Open | **Chapter:** Ch. 12
+- **Status:** Solved | **Chapter:** Ch. 12
 - **Source:** P. Graewe and U. Horst, Optimal Trade Execution with Instantaneous Price Impact and Stochastic Resilience, arXiv:1611.03435v4, Sec. 6 (2017).
-- **Already done:** Unique optimal trading rate characterized via coupled BSRE system (A_t, B_t, C_t).
-- **Still open:** Whether the optimal liquidation rate satisfies xi_t* >= 0 a.e. for all admissible parameters (no round-trip buying while liquidating).
+- **Already done:** Solved as Problem 246 in `OPEN_PROBLEMS_SOLVED.md`: under Assumption 2.1 the optimal rate need not be non-negative (Lean).
+- **Still open:** Conditions that guarantee a non-negative rate.
 
 ### T2-21. Rochet and Vila (1991): Kyle uniqueness with risk-averse market makers
 

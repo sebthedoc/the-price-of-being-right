@@ -1,0 +1,7 @@
+'RoundTrip.example1_round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundTrip.example2_round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundTrip.large_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundTrip.hasRoundTrip_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundTrip.random_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundTrip.hasRoundTrip_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundTrip.smooth_round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]

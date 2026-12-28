@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.147, 28 December 2026, 06:36 UTC
+
+Edition v53.147: New solved problem 246 (Graewe and Horst): round trips can be optimal when liquidating with instantaneous and persistent price impact, checked in Lean. Counts: 233 solved, 182 in full and 51 in part.
+
 ## v53.146, 28 December 2026, 06:32 UTC
 
 Edition v53.146: Problem 243 (first-price auction learnability, stays part): the no-swap-regret theorem for all value laws whose equilibrium bid never rises by more than N-1 times the rise in value is now checked in Lean in general, the distance bound for fixed bids is checked for bounded values and any number of bidders, and a distance bound for the all-pay auction is added. Counts unchanged: 232 solved, 181 in full and 51 in part.
