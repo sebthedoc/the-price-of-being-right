@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>63</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>64</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (114)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (115)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (63)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (64)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">114 shown</span>
+  <span class="oq-count" id="oq-count">115 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -1020,6 +1020,18 @@
   <p><strong>Status:</strong> New result, not a solved stated open problem. Existence theorem Lean-checked from equations (15) and (16); checked by a second AI agent; not refereed. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/sannikov-skrzypacz-existence/README.md">Proof and files</a>.</p>
   <p><strong>Still open:</strong> Uniqueness; whether all pairs trade with three or more different costs; two traders; a competitive fringe.</p>
 </article>
+<article class="oq-card" data-tier="2" data-search="t2-65 search market duffie garleanu pedersen common pool of buyers several assets steady state global convergence lean">
+  <div class="oq-head">
+    <span class="oq-id">T2-65</span>
+    <span class="oq-badge oq-part">New result: Lean-checked for one rate</span>
+  </div>
+  <h3>Search markets with a common pool of buyers have one steady state, and every starting point leads to it</h3>
+  <p class="oq-src"><strong>Source:</strong> D. Duffie, N. Garleanu and L. H. Pedersen (one asset); A.-S. Belanger, G. Giroux and M. Moisan-Poisson, arXiv:1308.2957; A.-S. Belanger and N. Ndoune, arXiv:1411.7991; arXiv:1806.01924, Theorem 3.1 and Lemma C.1.</p>
+  <p><strong>Already done:</strong> In the search market with several assets and one common pool of buyers (Duffie, Garleanu and Pedersen for one asset; Belanger and coauthors for several), there is exactly one steady state and every starting point leads to it, for all parameters.</p>
+  <p>Lean checks this for the standard matching rate lambda x y, taking existence of solutions as given by standard theory. More general matching rates, including dealers, are proved on paper only. Local stability for several assets was stated in arXiv:1806.01924 (Theorem 3.1); the statement is true, but its printed proof rests on Lemma C.1, which is false (a three-asset counterexample is given). The result here is global.</p>
+  <p><strong>Status:</strong> New result, not a solved stated open problem. No earlier global proof found (arXiv, HAL, hexagonmath and a further search, 28 December 2026; a limited search). Checked by a second AI agent; not refereed. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/search-market-global-convergence/README.md">Proof and files</a></p>
+  <p><strong>Still open:</strong> A machine-checked proof for general matching rates; existence of solutions from each starting point is not formalised.</p>
+</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1494,7 +1506,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.124, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.125, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.125, 28 December 2026, 02:08 UTC
+
+Edition v53.125: Problem 240: the folding score of every law-invariant coherent risk measure other than the expectation is finite (Huang and Wang, Remark A.6; Lean-checked with two published facts as assumptions). Problem 200: the statement withdrawn in v53.124 is restored with a repaired proof; the problem stays solved in part. New result, not a solved stated problem: search markets with a common pool of buyers have one steady state and every starting point leads to it (card T2-65). Counts: 227 solved, 174 in full and 53 in part.
+
 ## v53.124, 28 December 2026, 02:03 UTC
 
 Edition v53.124: Correction to Problem 200: the statement that instant arbitrage exists whenever the gains of the candidate strategy at jumps are bounded (Theorem 3 of the further paper proofs, published in v53.123) is withdrawn, because its proof has a gap. A repair is under check. The other further results are unchanged; the problem remains solved in part.
