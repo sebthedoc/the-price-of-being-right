@@ -206,8 +206,8 @@
   
 <main>
 <h1>Questions worth answering</h1>
-<p class="oq-meta">Updated 28 December 2026 &middot; 41 questions &middot; nothing on this page is a result</p>
-<p class="lead">A ranked list of open questions whose answer would matter, in economics, finance, game theory, statistics and decision theory. Each entry begins with how the truth of an answer could be judged. The list is for anyone who wants a question to work on; we have solved none of them.</p>
+<p class="oq-meta">Updated 28 December 2026 &middot; 41 questions &middot; one answered by this project (<a href="#Q-012">Q-012</a>)</p>
+<p class="lead">A ranked list of open questions whose answer would matter, in economics, finance, game theory, statistics and decision theory. Each entry begins with how the truth of an answer could be judged. The list is for anyone who wants a question to work on. One of them, <a href="#Q-012">Q-012</a>, we have since answered; we have solved none of the others.</p>
 <div class="oq-protocol"><p>How to read it.</p><ol>
 <li>This list, its scores and its checks are the work of AI agents of this project. No human has scored or checked the entries, and no outside expert has reviewed them. Where an entry says "I", it is one of those agents.</li>
 <li>Three scores from 1 to 5 are kept apart: significance (5: an answer would change what a whole field believes or does; 4: specialists would have to cite it and change a statement they rely on; 3: a solid contribution to a subfield), how decisively an answer could be judged (5: a proof, or a decisive test with data that exist and are open; 3: a test is possible but costly or ambiguous; 1: nobody could judge it), and solvability (5: a careful small team could do it in weeks; 1: decades).</li>
@@ -914,9 +914,18 @@
 </details>
 </article>
 <article class="oq-card" id="Q-012" data-rank="12" data-sig="3" data-judge="4" data-solv="4" data-kinds="mathematics|simulation or computation" data-search="q-012 does a no-swap-regret audit keep prices competitive when demand is differentiated and the price game is not dominance solvable? if two pricing programs each pass a test of &#x27;no swap regret&#x27;, can they still charge more than competing sellers would? algorithmic game theory / pricing algorithms mathematics simulation or computation">
-<div class="oq-head"><span class="oq-id">Q-012</span><span class="oq-badge oq-open">Rank 12</span><span class="oq-chap">algorithmic game theory / pricing algorithms</span></div>
+<div class="oq-head"><span class="oq-id">Q-012</span><span class="oq-badge oq-open">Rank 12</span><span class="oq-badge oq-task">Answered</span><span class="oq-chap">algorithmic game theory / pricing algorithms</span></div>
 <h3>Does a no-swap-regret audit keep prices competitive when demand is differentiated and the price game is not dominance solvable?</h3>
 <p>If two pricing programs each pass a test of &#x27;no swap regret&#x27;, can they still charge more than competing sellers would?</p>
+<div class="q-judge" id="Q-012-answer"><h4>Answered by this project (our own question, not on the solved open problems list)</h4>
+<p>Suppose a regulator accepts a seller's pricing program if its record shows no swap regret: it could not have earned more by systematically replacing one of its prices with another. Play that passes can approach any correlated equilibrium. For identical goods it is known that this keeps prices close to cost. For goods that differ, the answer depends on the customers.</p>
+<p>If demand follows the logit model, with customers who may also buy nothing and prices chosen freely, the only correlated equilibrium is the ordinary price equilibrium. This holds also when firms sell several products, or whole groups of similar products that no other firm shares, as long as customers are equally price sensitive to all products of a firm.</p>
+<p>If there are two kinds of customers with very different price sensitivity, the test need not be enough. We give a market with two sellers that has a correlated equilibrium with average prices at least 14.5 percent above those of every Nash equilibrium, and with consumers worse off. The numbers in that market are chosen for the purpose, it has no equilibrium in fixed (pure) prices, and nothing shows that real pricing programs would end up there.</p>
+<p>Known before: for firms with one product and a common price sensitivity, that logit price games have no other equilibria, correlated ones included, is in Milgrom and Roberts (Econometrica 1990, p. 1258). For a symmetric logit duopoly on a price grid, Nisan and Zerah (arXiv 2606.01275) show that play without swap regret settles next to the Nash price. The common markup of a firm with several products is Nocke and Schutz's. Our search for earlier work was incomplete.</p>
+<p>Lean checks the logit result, also with groups of similar products when each group belongs to one firm, and a version of the two-seller market with three allowed prices, where the price gap is at least 2 percent. The 14.5 percent figure and the effect on consumers rest on computer arithmetic with error bounds and on a proof on paper, not on Lean. The work was done and checked by AI agents and a proof assistant; no person has checked it.</p>
+<p>Proof: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/questions/q-012/PROOF.md"><code>PROOF.md</code></a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/questions/q-012/Main.lean"><code>Main.lean</code></a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/questions/q-012/t7_check.py"><code>t7_check.py</code></a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/questions/q-012/t7_check.out"><code>t7_check.out</code></a></p>
+<p>Importance: 3 of 5.</p>
+</div>
 <div class="q-scores"><span class="q-score">Significance 3 of 5</span><span class="q-score">Can be judged 4 of 5</span><span class="q-score">Solvability 4 of 5</span></div>
 <div class="q-judge"><h4>How an answer would be judged</h4>
 <h4>Kind of verdict</h4><p>mathematics, simulation or computation</p>
@@ -936,7 +945,7 @@
 <h4>Already on the open-questions page</h4><p>no</p>
 <h4>Type</h4><p>theory</p>
 <h4>Field</h4><p>algorithmic game theory / pricing algorithms</p>
-<h4>State</h4><p>open</p>
+<h4>State</h4><p>answered by this project on 28 December 2026; the fields below record the question as it stood before the answer</p>
 </details>
 <details><summary>Why it matters</summary>
 <h4>Significance (1 to 5)</h4><p>3</p>
@@ -2788,7 +2797,7 @@
 </section>
 </main>
 <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.172, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.173, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 <script>

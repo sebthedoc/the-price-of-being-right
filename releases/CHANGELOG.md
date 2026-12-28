@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.173, 28 December 2026, 20:07 UTC
+
+Edition v53.173: Significant questions page: Q-012, our own question of whether a swap-regret test keeps prices competitive when products differ, is answered. Under logit demand the only correlated equilibrium is the price equilibrium; with two very different customer types a chosen example has a correlated equilibrium with higher prices. It is not counted as a solved open problem.
+
 ## v53.172, 28 December 2026, 20:05 UTC
 
 Edition v53.172: Disagreements page: an eighteenth case, Scheinkman and Xiong (Journal of Political Economy, 2003), Proposition 4, whose clause that certain derivatives are always finite as the trading cost goes to zero does not hold; the rest is not disputed. The page now lists 18 cases; counts of solved problems are unchanged.
