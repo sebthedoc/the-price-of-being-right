@@ -57,3 +57,7 @@ Otherwise the maker has only the bid side and loses at most $\varepsilon^2$. For
 
 ## What stays open
 If $H$ has several fixed points, only the first part of the theorem holds. Whether an equilibrium can then have best quotes that are not of the form $a(m)$, $b(m)$ is not decided here.
+
+## Other equilibria
+
+When several middle prices fit there can be other mixed equilibria. The example and its proof are in [Main.lean](Main.lean), theorem `OF.other_equilibrium`; they are not written out here.

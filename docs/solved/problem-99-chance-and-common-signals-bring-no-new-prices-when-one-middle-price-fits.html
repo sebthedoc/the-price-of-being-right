@@ -7,10 +7,10 @@
   <title>Problem 99: Chance and common signals bring no new prices when one middle price fits | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 99: Chance and common signals bring no new prices when one middle price fits">
-  <meta property="og:description" content="A part: no, whenever only one middle price fits the values of the asset. Then the best quotes are almost surely those of the equilibrium without chance. The cas">
+  <meta property="og:description" content="Part. If only one middle price fits, every mixed and correlated equilibrium has the zero-profit best quotes. If several fit this can fail: an example with a density on three separate intervals has a mixed equilibrium with other, random quotes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-99-chance-and-common-signals-bring-no-new-prices-when-one-middle-price-fits.html">
-  <meta name="description" content="A part: no, whenever only one middle price fits the values of the asset. Then the best quotes are almost surely those of the equilibrium without chance. The cas">
+  <meta name="description" content="Part. If only one middle price fits, every mixed and correlated equilibrium has the zero-profit best quotes. If several fit this can fail: an example with a density on three separate intervals has a mixed equilibrium with other, random quotes.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -261,7 +261,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <blockquote class="exact-quote"><p>"Indeed, under the regularity of Section 4 and uniqueness of the PSNE mid-price, we establish an asymptotic version of this characterization, but achieving it without such assumptions remains a nontrivial open problem."</p></blockquote>
 <p>Two or more market makers each post a price at which they buy (bid) and one at which they sell (ask). A trader knows the value of the asset. The trader buys at the lowest ask if the value is above the middle of the best two prices, and sells at the highest bid if it is below. A mixed equilibrium (MSNE) lets each maker choose quotes at random. In a correlated equilibrium (CE) a common signal tells each maker what to quote, and nobody gains by quoting something else.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>We give a part. For a middle price <span class="math-inline">$m$</span> let <span class="math-inline">$a(m)$</span> be the mean value above <span class="math-inline">$m$</span> and <span class="math-inline">$b(m)$</span> the mean value below. These are the quotes at which a maker neither gains nor loses. The middle price fits if it lies halfway between <span class="math-inline">$a(m)$</span> and <span class="math-inline">$b(m)$</span>. If only one <span class="math-inline">$m$</span> fits, then in every mixed and every correlated equilibrium the best quotes are almost surely <span class="math-inline">$a(m)$</span> and <span class="math-inline">$b(m)$</span>, and at least two makers post each of them. That is a pure equilibrium, in which the other makers do not trade. The case in which several middle prices fit stays open.</p></section>
+<p>We give a part. For a middle price <span class="math-inline">$m$</span> let <span class="math-inline">$a(m)$</span> be the mean value above <span class="math-inline">$m$</span> and <span class="math-inline">$b(m)$</span> the mean value below. These are the quotes at which a maker neither gains nor loses. The middle price fits if it lies halfway between <span class="math-inline">$a(m)$</span> and <span class="math-inline">$b(m)$</span>. If only one <span class="math-inline">$m$</span> fits, then in every mixed and every correlated equilibrium the best quotes are almost surely <span class="math-inline">$a(m)$</span> and <span class="math-inline">$b(m)$</span>, and at least two makers post each of them. That is a pure equilibrium, in which the other makers do not trade. If several middle prices fit, this can fail: there is a value with a density and a mixed equilibrium of two makers in which the best ask is random without any single likely price, and the best quotes are almost surely not the zero-profit quotes of any fitting middle price. The possible values in this example lie in three separate intervals.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>One may fear that dealers keep the gap between bid and ask wide by quoting at random or by following a common signal, without any promise to each other. In this model, with one round of trading, they cannot if only one middle price fits. The gap is then what covers the losses to a trader who knows more, and no more. Two makers are enough. The result says nothing about dealers who meet again and again and can punish each other later.</p></section>
 <section class="section-card"><h2>An example with invented figures</h2>
@@ -270,16 +270,20 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <p>The value <span class="math-inline">$V$</span> has a distribution on <span class="math-inline">$[0,1]$</span> in which no single value has a positive chance. There are <span class="math-inline">$N\ge 2$</span> makers with quotes <span class="math-inline">$0\le b_i\le a_i\le 1$</span>. The lowest ask is <span class="math-inline">$X$</span> and the highest bid is <span class="math-inline">$Y$</span>, and makers with the same best quote share the trade equally. Let <span class="math-inline">$a(m)=E[V|V\gt m]$</span> and <span class="math-inline">$b(m)=E[V|V\lt m]$</span>. Suppose that</p>
 <div class="formula-block"><code>\frac{a(m)+b(m)}{2}=m</code></div>
 <p>holds for exactly one <span class="math-inline">$m$</span> with values on both sides. Then in every correlated equilibrium, and so in every mixed one, almost surely <span class="math-inline">$X=a(m)$</span> and <span class="math-inline">$Y=b(m)$</span>, and at least two makers post each of these quotes.</p></section>
+<section class="section-card"><h2>Without a single fitting middle price</h2>
+<p>There is an atomless distribution of <span class="math-inline">$V$</span> on <span class="math-inline">$[0,1]$</span> with a density, and a mixed equilibrium of two makers, such that <span class="math-inline">$X$</span> takes no value with positive probability and almost surely <span class="math-inline">$(X,Y)$</span> is not <span class="math-inline">$(a(m),b(m))$</span> for any fitting <span class="math-inline">$m$</span>. In the example <span class="math-inline">$V$</span> is uniform on <span class="math-inline">$[0.41,0.59]$</span> with probability <span class="math-inline">$3/5$</span> and uniform on two intervals of width <span class="math-inline">$0.04$</span>, placed symmetrically about <span class="math-inline">$1/2$</span>, with probability <span class="math-inline">$1/5$</span> each.</p></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>If several <span class="math-inline">$m$</span> fit, we show only that <span class="math-inline">$X$</span> and <span class="math-inline">$Y$</span> lie between the lowest and the highest of these quotes. The authors assume a density with a further condition and one pure equilibrium, and their result is a limit for two makers on a grid of prices. We need no density, and the result is exact for any number of makers. But we ask that one <span class="math-inline">$m$</span> fits, which without their condition is more than one pure equilibrium. So their assumption of uniqueness is changed and not removed.</p></section>
+<p>If several <span class="math-inline">$m$</span> fit, <span class="math-inline">$X$</span> and <span class="math-inline">$Y$</span> still lie between the lowest and the highest of these quotes, but they need not equal any of the pairs. The example that shows this has gaps between its possible values. The authors write of a value with support <span class="math-inline">$[\underline v,\bar v]$</span>; we have not shown such an example for a value whose support is a whole interval. It also stays open what happens under their further condition with a whole interval of fitting <span class="math-inline">$m$</span>, and when several <span class="math-inline">$m$</span> fit but only one gives a pure equilibrium. The authors assume a density with a further condition and one pure equilibrium, and their result is a limit for two makers on a grid of prices. We need no density, and the result is exact for any number of makers. But we ask that one <span class="math-inline">$m$</span> fits, which without their condition is more than one pure equilibrium. So their assumption of uniqueness is changed and not removed.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean">Main.lean</a>, and the theorems to read are <code>all_equilibria_trivial</code> and <code>all_msne_trivial</code>. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean</code>. The bounds for several middle prices are <code>lower</code> and <code>upper</code>. In Lean a correlated equilibrium is defined for all prices between <span class="math-inline">$0$</span> and <span class="math-inline">$1$</span>; the paper defines it on a grid. The second case of the example was computed apart from Lean.</p>
+<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean">Main.lean</a>, and the theorems to read are <code>all_equilibria_trivial</code>, <code>all_msne_trivial</code> and <code>other_equilibrium</code> (the example). Lean 4.36.0 with Mathlib accepts it (28 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean</code>. The bounds for several middle prices are <code>lower</code> and <code>upper</code>. In Lean a correlated equilibrium is defined for all prices between <span class="math-inline">$0$</span> and <span class="math-inline">$1$</span>; the paper defines it on a grid. The second case of the example was computed apart from Lean.</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (2177 lines)</summary><pre><code>/-
+<details class="lean-preview"><summary>Preview Lean code (3587 lines)</summary><pre><code>/-
 Onger and Foscari, "Equilibria and Learning in Competitive Market Making", arXiv 2610.30891v1.
 Mixed Nash and correlated equilibria of the CONTINUOUS game, without their regularity assumption.
-A PART of their open problem: the last theorem assumes that the zero-profit midpoint map has one
-fixed point. See PROOF.md in this folder.
+`all_equilibria_trivial`: with one fixed point of the zero-profit midpoint map, every correlated
+equilibrium has the pure-equilibrium quotes. `other_equilibrium`: without that assumption there is
+a value without atoms and a mixed equilibrium of two makers whose best quotes are random and are
+almost surely not the zero-profit quotes of any fixed point.
 -/
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -289,6 +293,12 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Topology.ContinuousMap.Compact
 
 open MeasureTheory Set Filter Topology
 
@@ -347,19 +357,11 @@ lemma cont_AB (hV : Value ν) :
     Continuous (fun p : ℝ × ℝ =&gt; A ν p.1 p.2) ∧ Continuous (fun p : ℝ × ℝ =&gt; B ν p.1 p.2) := by
   haveI := hV.prob
   constructor
-  all_goals
-    rw [continuous_iff_continuousAt]
-    intro p
-  · refine continuousAt_of_dominated (bound := fun _ =&gt; |p.1| + 2) ?_ ?_ (integrable_const _) ?_
-    · exact Eventually.of_forall (fun q =&gt; (intA hV q.1 _).aestronglyMeasurable)
-    · have : ∀ᶠ q : ℝ × ℝ in 𝓝 p, |q.1| &lt; |p.1| + 1 :=
-        (continuous_fst.abs.tendsto p).eventually (gt_mem_nhds (by linarith))
-      filter_upwards [this] with q hq
--- ... (2097 more lines on GitHub)</code></pre></details></section>
+-- ... (3507 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>The model, the pure equilibria, their existence and the question are the work of Onger and Foscari. For sellers who compete by price on one side of a market, Ole Jann and Christoph Schottmüller, Correlated equilibria in homogeneous good Bertrand competition (2015), show that correlated equilibria bring nothing new; we know this work from its summary only. Here the two sides of the market are tied together by the middle price.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at older work on competition by price, at later papers on arXiv, at Zenodo and at the web. We found no earlier solution. Not opened: older journal papers behind a paywall. Semantic Scholar and OpenAlex did not answer, and Google Scholar was not used.</p></section>
+<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at older work on competition by price, at later papers on arXiv, at Zenodo and at the web. We found no earlier solution. Not opened: older journal papers behind a paywall. Semantic Scholar and OpenAlex did not answer, and Google Scholar was not used. On 28 December 2026 the paper still had one version and two web searches found no answer to this question.</p></section>
 <section class="section-card"><h2>The proof</h2>
 <p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/onger-foscari-msne-ce-market-making/PROOF.md">PROOF.md</a>. An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
@@ -371,7 +373,7 @@ lemma cont_AB (hV : Value ν) :
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.86, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.139, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

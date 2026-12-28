@@ -1,0 +1,7 @@
+'OF.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OF.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OF.all_equilibria_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OF.all_msne_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OF.unif_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OF.unif_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OF.other_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

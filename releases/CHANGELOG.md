@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.139, 28 December 2026, 05:09 UTC
+
+Edition v53.139: Problem 99 (stays part): when several middle prices fit, the answer can fail: a Lean-checked example with a density on three separate intervals has a mixed equilibrium with other, random quotes. Counts unchanged: 230 solved, 178 in full and 52 in part.
+
 ## v53.138, 28 December 2026, 05:04 UTC
 
 Edition v53.138: Problem 20 (credibility and ex post IR) is now solved in whole: the two together can lower the seller's profit also when only the seller is protected, checked in Lean, under the usual meaning of credible. Problem 142: the repaired Theorem E.3 of the article is now checked in Lean, so only Theorem 5.1 is assumed. Counts: 230 solved, 178 in full and 52 in part.
