@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.179, 28 December 2026, 22:20 UTC
+
+Edition v53.179: Disagreements page: a twenty-sixth case, Matějka and McKay (American Economic Review, 2015), Propositions 3 and 5. The page now lists 26 cases; counts of solved problems are unchanged.
+
 ## v53.178, 28 December 2026, 22:12 UTC
 
 Edition v53.178: Disagreements page: a twenty-fifth case, Hellwig and Veldkamp (Review of Economic Studies, 2009), Proposition 1. The page now lists 25 cases; counts of solved problems are unchanged.

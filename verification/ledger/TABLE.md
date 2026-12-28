@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5944 items, 11287 records.
+5945 items, 11288 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 257 |
+| changed | 258 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -72,6 +72,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `case-F7` | Disagreements: Finster, Goldberg and Lock (2025), Proposition 4 | lean | 2026-12-28 17:29 | claude-sonnet-5-6 | pass | 1 |
 | `case-HV1` | Disagreements: Hellwig and Veldkamp (2009), Proposition 1 | lean | 2026-12-29 00:11 | claude-sonnet-5-6 | pass | 1 |
 | `case-LV7` | Disagreements: Levin (2003), Theorem 7, effort bound | lean | 2026-12-28 22:11 | claude-sonnet-5-6 | pass | 1 |
+| `case-MM35` | Disagreements: Matejka and McKay (2015), Propositions 3 and 5 | lean | 2026-12-29 00:18 | claude-sonnet-5-6 | pass | 1 |
 | `case-NG5` | Disagreements: Galeotti et al. (2010), Proposition 5, second sentence | lean | 2026-12-28 22:54 | claude-sonnet-5-6 | pass | 1 |
 | `case-SX4` | Disagreements: Scheinkman and Xiong (2003), Proposition 4, finiteness sentence | lean | 2026-12-28 22:03 | claude-sonnet-5-6 | pass | 1 |
 | `case-VV1` | Disagreements: Vayanos and Vila (2021), Theorem 1, existence | lean | 2026-12-28 22:08 | claude-sonnet-5-6 | pass | 1 |

@@ -713,6 +713,37 @@ We found no published correction on 29 December 2026: the publisher's article pa
 
 ---
 
+## 26. Two comparative statics results that fail with three actions (`matejka-mckay-2015-prop3-prop5`)
+
+### (a) Published statement
+- F. Matějka and A. McKay, "Rational Inattention to Discrete Choices: A New Foundation for the Multinomial Logit Model", American Economic Review 105 (2015), 272-298, 10.1257/aer.20130047.
+- Proposition 3, p.289: when action 1 is improved in the prior (v̂1 ≥ v1 always, strictly on a set of positive measure, other payoffs unchanged), its unconditional probability does not fall, and rises strictly if it was strictly between 0 and 1.
+- Proposition 5, p.291: when probability mass is moved so that the payoffs of actions 1 and 2 coincide more often, the sum of their unconditional probabilities falls strictly.
+
+### (b) Our result
+Both are false as stated with three actions.
+
+In a three-state example, raising the payoff of action 1 in one state lowers its unconditional probability from 1614401/3129585 to 39863084/77495015, although it was strictly between 0 and 1. It still falls when the payoff is also raised slightly in the other two states. The article's sentence before the proposition, that the improved action is then chosen with a higher probability in all states of the world, fails with it.
+
+In a second example, moving mass as Proposition 5 prescribes raises the sum of the two probabilities from 4/5 to 33/40.
+
+The proofs in the online appendix show that a component, or a sum of components, of the gradient of the objective has a definite sign, and conclude that the corresponding probability, or sum, moves the same way. With three actions the other components of the gradient change too, and the conclusion does not follow.
+
+The logit form of the choice probabilities is not disputed. Proposition 3 holds with two actions, and for an improvement of the same size in every state, the case the section's introduction speaks of as a change in the level of payoffs; the statement of the proposition is wider.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that Proposition 3 fails (`MM35.proposition3_false`), also when the action is strictly better in every state (`MM35.proposition3_every_state_false`), with a falling conditional probability (`MM35.proposition3_conditional_falls`); that Proposition 5 fails (`MM35.proposition5_false`); and that Proposition 3 holds with two actions and for a common shift (`MM35.repair_two_actions`, `MM35.repair_common_shift`). Finite sets of states; standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; the article's reduction from signals to choice probabilities (Corollary 1); the remark on the proofs.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/matejka-mckay-2015-prop3-prop5/MM35.lean`](proofs/disagreements/matejka-mckay-2015-prop3-prop5/MM35.lean) (SHA-256: `75e6a12821db11153cb2e1f48201620b383545b40844fd95f6233f128dec5c6e`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published article and the journal's online appendix. We found no published correction on 29 December 2026: the journal's article page showed none and the Crossref record lists none. The search was not exhaustive. If our reading of Proposition 3 or 5 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
