@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5921 items, 11258 records.
+5922 items, 11260 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 234 |
+| changed | 235 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -36,7 +36,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `218` | Uniqueness of equitable prices in natural tontines (repaired) | lean | 2026-12-28 04:13 | claude-sonnet-5-6 | pass | 1 |
 | `242` | Entry 242 (Liu asymmetric learning rate): both bounds in Lean | lean | 2026-12-28 06:33 | claude-sonnet-5-6 | pass | 1 |
-| `243` | general swap theorem, single-bid and all-pay distance bounds | lean | 2026-12-28 08:27 | claude-sonnet-5-6 | pass | 6 |
+| `243` | Which value laws force the equilibrium of a first-price auction (entry 243 extension) | lean | 2026-12-28 10:21 | claude-sonnet-5-6 | pass | 7 |
 | `244` | mistake probability in Gaussian social learning | lean | 2026-12-28 08:21 | claude-sonnet-5-6 | pass | 1 |
 | `245` | Lehmann 1+a^2 bound for local optima: best possible, not attained | lean | 2026-12-28 08:23 | claude-sonnet-5-6 | pass | 1 |
 | `246` | Graewe-Horst liquidation: round trips can be optimal | lean | 2026-12-28 08:30 | claude-sonnet-5-6 | pass | 1 |
@@ -82,6 +82,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `doumas-conj25` | Doumas Conjecture 2.5: a_p is decreasing | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `efficient-communication` | Two rounds suffice when at most one seller cost is below the third-highest buyer value | proof-read | 2026-12-28 00:44 | claude-sonnet-5-6 | pass | 1 |
 | `ekstrom-vaicenavicius-volatility-selling` | More volatility never raises the value of selling under unknown drift (Lean) | lean | 2026-12-28 01:58 | claude-sonnet-5-6 | pass | 1 |
+| `empirical-map` | Corrections to the evidence map | lean | 2026-12-28 09:32 | claude-sonnet-5-6 | pass | 1 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F2` | Gaps between the offers as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
