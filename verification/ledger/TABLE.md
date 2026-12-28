@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5913 items, 11246 records.
+5913 items, 11247 records.
 
 | State | Items |
 |---|---:|
@@ -36,7 +36,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `218` | Uniqueness of equitable prices in natural tontines (repaired) | lean | 2026-12-28 04:13 | claude-sonnet-5-6 | pass | 1 |
 | `242` | Entry 242 (Liu asymmetric learning rate): both bounds in Lean | lean | 2026-12-28 06:33 | claude-sonnet-5-6 | pass | 1 |
-| `243` | First-price learners: repeated auction as one Lean theorem | lean | 2026-12-28 05:35 | claude-sonnet-5-6 | pass | 2 |
+| `243` | Entry 243 extension: swap regret, reserve price, weak distance bound | lean | 2026-12-28 07:43 | claude-sonnet-5-6 | pass | 3 |
 | `88` | Entry 88: angle condition on price paths touching the edge | lean | 2026-12-28 06:58 | claude-sonnet-5-6 | pass | 1 |
 | `99` | Entry 99: other mixed equilibria when several middle prices fit | lean | 2026-12-28 07:16 | claude-sonnet-5-6 | pass | 2 |
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
