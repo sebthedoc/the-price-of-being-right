@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.159, 28 December 2026, 11:58 UTC
+
+Edition v53.159: New problem 248 (Cecchin and Dianetti), solved in part: in closed-loop games with two states, the outcome with many players need not be the minimiser of the potential. Open-loop play is not covered. Counts: 234 solved, 182 in full and 52 in part.
+
 ## v53.158, 28 December 2026, 11:17 UTC
 
 Edition v53.158: Disagreements page: an eleventh case, Malamud and Rostek, Decentralized Exchange (American Economic Review, 2017), Theorem 1(iii), which says an equilibrium exists; in a market of one asset and four exchanges the equilibrium equation has no solution. Perfectly flat demands are excluded, as in the article. The page now lists 11 cases; counts of solved problems are unchanged.

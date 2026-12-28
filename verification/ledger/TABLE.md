@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5924 items, 11265 records.
+5925 items, 11266 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 237 |
+| changed | 238 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -142,6 +142,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
 | `order-book-equilibrium` | Disproof of the Çetin-Waelbroeck conjecture on fat-tailed limit order books | proof-read | 2026-12-28 00:16 | claude-sonnet-5-6 | pass | 1 |
+| `package13` | Closed-loop N-player equilibria need not select the minimiser of the potential | lean | 2026-12-28 13:56 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:docs/open-science.html` | The page on open science, long version: the parts on our own process | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |

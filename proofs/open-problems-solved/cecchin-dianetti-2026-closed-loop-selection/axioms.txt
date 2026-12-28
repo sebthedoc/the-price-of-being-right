@@ -1,0 +1,8 @@
+'B93.pair_of_games_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.pair_of_games' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.theoremA_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.minimiser_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.mflow_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.example_mpe_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B93.gameB' depends on axioms: [propext, Classical.choice, Quot.sound]

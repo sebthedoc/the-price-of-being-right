@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.159. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 248: Do games with many players pick the outcome the potential picks?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 248: Do games with many players pick the outcome the potential picks?">
+  <meta property="og:description" content="In part: not in general. With two states and players who answer each other&#x27;s moves (closed loop), two games that the continuum theory cannot tell apart behave differently with many players, and in one of them the crowd does not go to the minimiser of the potential. Open-loop play is not covered.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/cecchin-dianetti-2026-closed-loop-selection.html">
+  <meta name="description" content="In part: not in general. With two states and players who answer each other&#x27;s moves (closed loop), two games that the continuum theory cannot tell apart behave differently with many players, and in one of them the crowd does not go to the minimiser of the potential. Open-loop play is not covered.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 248</p>
+<h1>Problem 248: Do games with many players pick the outcome the potential picks?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Cecchin and Dianetti, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Alekos Cecchin and Jodi Dianetti, Convergence for linear quadratic potential mean field games, arXiv:2602.14842, version 1, introduction: "A natural conjecture can be formulated for the convergence problem for potential MFGs. In that case, the optimizers of the additional control problem are also solutions to the MFG, but there are MFG equilibria which are not optimizers, but just stationary points. The conjecture is that limit points of Nash equilibria are supported on optimizers of the mean field control problem, thus ruling out equilibria which are not optimizers".</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>Many players each sit in one of two states and pay for moving. A theory with a continuum of players can then have several outcomes, one of which minimises a certain function, the potential. Do many real players end up there?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>Not in general, when players watch each other and answer each other's moves (closed loop) and there are two states. Here are two games that the continuum theory cannot tell apart. In one, from the starting shares considered, nobody ever moves, however many players there are. In the other, when there are many players the crowd goes to the minimiser, ending with a quarter of its starting share in state 1. The difference is a charge that depends only on what the others do: it cancels in the continuum theory, but it changes how a player's move is answered. Both outcomes come from the unique Markov perfect equilibrium of the game with finitely many players. This contradicts the quoted sentence as worded for closed-loop play between two states. The sentence stands in an introduction, not as a numbered conjecture, and the authors' theorems, which concern open-loop play, are not affected.</p>
+<p>The authors call a game potential when its data are derivatives of functions with respect to the measure. Such a derivative is usually fixed only up to a function of the measure, and then both games qualify. If it is normalised to average zero, the first game does not qualify; for one explicit normalised cost, with shares of about two in a hundred thousand in state 1, the many players again fail to go to the minimiser.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>Nothing about open-loop play, diffusions, more than two states, or random switching and other noise: the games here have none. The open-loop conjecture of Daudin, Jackson and Seeger for diffusions (arXiv:2612.15559) is not touched. For the two-state games with symmetric costs studied by Cecchin, Dai Pra, Fischer and Pelino (arXiv:1810.05492) the minimiser is selected.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>Lean checks the pair of games for one smooth cost and every starting share between 32 and 60 percent (both paths are equilibria of the continuum theory of either game, one of them is the only minimiser, one game does not move from a start above the threshold for every number of players, and the other converges to the minimiser at each date as the number grows), and the normalised case. In Lean a player's value is the solution of the backward equation and the distribution of the states the solution of the forward equation; neither is shown to be an expectation over a random process. More general costs, random independent starting states and uniform convergence over time are on paper only.</p>
+<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/Main.lean">Main.lean</a>; the proofs, including the parts on paper only, are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/PROOF.md">PROOF.md</a>.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>That a finite number of players can behave differently from a continuum because single moves are seen is well known. A common charge that leaves the continuum theory unchanged was used by M. R. Livesay (thesis, University of Illinois, 2018, section 4.3), who notes that the continuum outcomes stay the same. We found no earlier statement that it changes which outcome many players reach. The search, on 28 December 2026, was not exhaustive.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="deng-schneider-sivan-2019-mean-based-three-actions.html"><span>Previous</span>Problem 247</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.159, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

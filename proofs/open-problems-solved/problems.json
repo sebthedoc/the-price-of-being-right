@@ -4179,5 +4179,26 @@
    "edition": "v53.152",
    "part": true,
    "main": "Main.lean"
+  },
+  {
+   "name": "cecchin-dianetti-2026-closed-loop-selection",
+   "title": "Do games with many players pick the outcome the potential picks?",
+   "question": "Are limit points of Nash equilibria of potential games with many players supported on optimizers of the mean field control problem?",
+   "source": "A. Cecchin and J. Dianetti",
+   "place": "arXiv:2602.14842, version 1, introduction",
+   "answer": "In part: not in general. With two states and players who answer each other's moves (closed loop), two games that the continuum theory cannot tell apart behave differently with many players, and in one of them the crowd does not go to the minimiser of the potential. Open-loop play is not covered.",
+   "theorems": [
+    "B93.pair_of_games_full",
+    "B93.pair_of_games",
+    "B93.theoremA",
+    "B93.theoremA_gen",
+    "B93.minimiser_data",
+    "B93.mflow_mfe",
+    "B93.example_mpe_ge",
+    "B93.gameB"
+   ],
+   "edition": "v53.159",
+   "part": true,
+   "main": "Main.lean"
   }
 ]
