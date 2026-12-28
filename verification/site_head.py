@@ -12,7 +12,8 @@ SITE = 'https://sebthedoc.github.io/the-price-of-being-right/'
 # the menu: two rows, every page listed; the first is what was found, the second is about the project
 ROWS = ((('index.html', 'Overview'), ('our-results.html', 'Results'), ('solved-problems.html', 'Open problems solved'),
          ('disagreements.html', 'Disagreements'), ('chapters/index.html', 'The monograph'), ('test-it.html', 'Empirical tests'),
-         ('open-questions.html', 'Open questions')),
+         ('open-questions.html', 'Open questions'),
+         ('questions.html', 'Significant questions')),
         (('open-science.html', 'Open science'), ('swarm.html', 'Swarm'), ('checked.html', 'How it is checked'), ('history.html', 'Releases'),
          ('take-part.html', 'Take part'), ('about.html', 'About'), ('funding.html', 'Funding')))
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E"

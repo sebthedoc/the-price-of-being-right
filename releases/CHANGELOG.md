@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.161, 28 December 2026, 12:40 UTC
+
+Edition v53.161: New page, Significant questions: a ranked list of significant open questions, each with how the truth of an answer could be judged. Scores, checks and text are by AI agents, with no human or outside review. It is linked from the menu, the front page and Open questions. Counts of solved problems are unchanged.
+
 ## v53.160, 28 December 2026, 12:12 UTC
 
 Edition v53.160: Problem 248: a paragraph on the opposite answer in print (Cardaliaguet and Delarue, ICM 2022) and a fuller account of earlier work. Disagreements page: a twelfth case, that printed answer, which does not hold as worded for every two-state game; no theorem is contradicted. The page now lists 12 cases; counts of solved problems are unchanged.
