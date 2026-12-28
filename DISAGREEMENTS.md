@@ -352,6 +352,26 @@ If our reading of the appendix does not match the model intended there, please t
 
 ---
 
+## 11. An equilibrium said to exist, in a market that has none (`malamud-rostek-2017-uniqueness`)
+
+### (a) Published statement
+- Malamud and Rostek, Decentralized Exchange, American Economic Review 107(11), 2017, Theorem 1(iii): 'Equilibrium exists and is locally unique, generically in risk aversions and the covariance matrix.'
+
+### (b) Our result
+With one asset, four exchanges and one dealer for each pair of exchanges, the equilibrium equation (15) has no solution for any risk aversions or variance. The uniqueness the authors conjectured holds. Demands that are perfectly flat for some combination of orders are excluded, as in the article. The entry is [problem 141](OPEN_PROBLEMS_SOLVED.md#problem-141-with-many-connected-exchanges-price-impacts-are-settled-in-only-one-way).
+
+### (c) What Lean checks vs. what stays on paper
+- Lean checks the four-exchange market with all risk aversions and the variance equal to 1, from the article's equation (15); the general values are a written proof, on paper only. That equation (15) describes the equilibria is taken from the article.
+
+### (d) Lean file & verification paths
+- [`proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean`](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean) (theorem `no_solution_four_exchanges`; SHA-256: `4ec948c0552779e950d0998963a136d80e0256912d2195a6694dc0a813e366a5`)
+- The written proof for general values is in [`proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF-COMPLETE.md`](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF-COMPLETE.md).
+
+### (e) Open invitation for correction
+If our reading of the article is wrong, or a correction of it exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

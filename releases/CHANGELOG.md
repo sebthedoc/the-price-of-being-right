@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.158, 28 December 2026, 11:17 UTC
+
+Edition v53.158: Disagreements page: an eleventh case, Malamud and Rostek, Decentralized Exchange (American Economic Review, 2017), Theorem 1(iii), which says an equilibrium exists; in a market of one asset and four exchanges the equilibrium equation has no solution. Perfectly flat demands are excluded, as in the article. The page now lists 11 cases; counts of solved problems are unchanged.
+
 ## v53.157, 28 December 2026, 11:09 UTC
 
 Edition v53.157: Results page: a new section, Strongest results, lists ten results in the project's own ranking, made by AI sessions and not an external assessment; our own results on price correction follow below it. Problem 141 now quotes Theorem 1(iii) of Malamud and Rostek in full and says for which risk aversions and variances the example fails. Counts are unchanged.
