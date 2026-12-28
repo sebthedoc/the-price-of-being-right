@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5929 items, 11271 records.
+5930 items, 11272 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 242 |
+| changed | 243 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -62,6 +62,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
+| `case-F7` | Disagreements: Finster, Goldberg and Lock (2025), Proposition 4 | lean | 2026-12-28 17:29 | claude-sonnet-5-6 | pass | 1 |
 | `cetin-waelbroeck-competing-insiders` | Cetin-Waelbroeck conjecture disproved, Lean-checked | lean | 2026-12-28 03:31 | claude-sonnet-5-6 | pass | 1 |
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
 | `chapter:monograph/introduction` | Chapter 1, Introduction, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |

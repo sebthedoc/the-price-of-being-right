@@ -394,6 +394,29 @@ If our reading of the passage is wrong, or a correction of it exists, please tel
 
 ---
 
+## 13. Pricing with budgets: equilibria that do not maximise welfare under the budgets (`finster-goldberg-lock-2025-efficiency`)
+
+### (a) Published statement
+- S. Finster, P. W. Goldberg and E. Lock, "Competitive and revenue-optimal pricing with budgets", Theoretical Economics 20 (2025), 1135-1153, 10.3982/TE5913, Proposition 4, p.1144: "A market outcome is a competitive equilibrium if and only if it is constrained efficient." The valuations are assumed "concave and monotone increasing" (p.1142), and p.1140 says that competitive equilibrium is constrained efficient "irrespective of the valuation".
+
+### (b) Our result
+The statement does not hold at that generality. Take two goods with a supply of one unit each, two buyers with budget 1 each, and values 100 min(x1/2, x2) and 10 min(x1, x2/2), where x1 and x2 are the quantities of the two goods. Then prices (1,1) give a competitive equilibrium with welfare 110/3, while prices (0, 5/2) give a feasible outcome with welfare 42. That second outcome maximises welfare and leaves part of a priced good unsold, so it is not an equilibrium. So with weakly increasing values both directions of the statement fail. Adding (x1 + x2)/100 to both values makes them strictly increasing, and there an equilibrium is still not constrained efficient; we have not shown that the other direction fails for strictly increasing values. The proof in the article compares a buyer's equilibrium bundle with a bundle that need not be affordable at the equilibrium prices.
+
+For linear valuations the statement holds: every competitive equilibrium is constrained efficient, and the converse holds if every good is valued by some buyer with a positive budget. The article's main theorem (Theorem 1) concerns linear valuations and is not contradicted by this example. Only Proposition 4 and the sentences that report it for general valuations are concerned. We make no claim about substitutes valuations, and none about the rest of the article.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** the definitions, both failures for weakly increasing values (`F7.weak_CE_not_CEff`, `F7.weak_CEff_not_CE`) and the first failure for strictly increasing values (`F7.strict_CE_not_CEff`), with the standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; the proof that the statement holds for linear valuations.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/finster-goldberg-lock-2025-efficiency/F7.lean`](proofs/disagreements/finster-goldberg-lock-2025-efficiency/F7.lean) (SHA-256: `e08d9976bbe3f59aabebccd28e8864c711a86f69e5366e06e09b91d44245b665`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 28 December 2026; the search was not exhaustive. If our reading of the model or of Proposition 4 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

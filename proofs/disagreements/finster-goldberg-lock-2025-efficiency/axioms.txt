@@ -1,0 +1,5 @@
+'F7.proposition4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F7.proposition4Strict_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F7.strict_CE_not_CEff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F7.weak_CE_not_CEff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F7.weak_CEff_not_CE' depends on axioms: [propext, Classical.choice, Quot.sound]
