@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.90. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 238: Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 238: Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?">
+  <meta property="og:description" content="No. A single insider can have an equilibrium where the conjecture says none exists (Lean-checked).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/cetin-waelbroeck-competing-insiders.html">
+  <meta name="description" content="No. A single insider can have an equilibrium where the conjecture says none exists (Lean-checked).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 238</p>
+<h1>Problem 238: Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Çetin and Waelbroeck</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cetin-waelbroeck-competing-insiders/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cetin-waelbroeck-competing-insiders/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>No. A single insider can have an equilibrium where the conjecture says none exists.</p>
+<p>Cetin and Waelbroeck conjectured (published version, eq. (7.33); preprint eq. (5.31), with 'at least') that in their one-period limit order book an equilibrium with unbounded values can exist only if the number N of insiders exceeds the limit of the derivative of E[V | V &gt; x], unless that limit is 1. This is false. With values Pareto(alpha) on [1, infinity) and one insider an equilibrium exists for every alpha &gt; 1 and every noise volume, although the limit is alpha/(alpha - 1) &gt; 1 = N (for example alpha = 3: limit 3/2). Lean 4 checks this, including that the Pareto law meets the article's Assumption 5.1, with standard axioms only. Lean also checks that for 1 &lt; alpha &lt;= 1.0002 there is no equilibrium with two or more insiders.</p>
+</section>
+<section class="section-card"><h2>What must be read with it</h2>
+<p>The authors reach their condition by a formal calculation that assumes the marginal cost function F to be regularly varying. The conjecture as they state it does not assume this, and we have not determined whether F in our equilibrium is regularly varying. So the stated conjecture is disproved; their calculation for regularly varying F is not examined. Lean encodes an equilibrium as symmetric, with a measurable order rule and finite expected cost of every order.</p>
+</section>
+<section class="section-card"><h2>Further results, not Lean</h2>
+<p>The following is not part of the Lean-checked answer. With one insider, a paper proof also covers symmetric atomless values with tails of order v^(-alpha), alpha &gt; 1, which includes Student t. Two or more insiders (computer-assisted, not Lean). Values Pareto on [1, infinity) with tail index alpha, N insiders. (1) With N = 2 an equilibrium exists for every alpha &gt;= 1.84. For alpha between 1.84 and 2 the number of insiders does not exceed alpha/(alpha - 1), where the conjecture rules an equilibrium out: the conjecture also fails with competition between insiders. (2) For every N &gt;= 2 an equilibrium exists for every alpha &gt;= 2.2. (3) At alpha = 1.5 there is no equilibrium for any N &gt;= 2, although alpha/(alpha - 1) = 3: many insiders do not restore it. The statements rest on a paper argument (monotone envelope and Schauder for existence, iterated two-sided bounds for non-existence) and on finite computations: kernel weights in ball arithmetic, sums in double precision with error margins. They are not formalised in Lean, not refereed; checked by a second AI agent with independently written code. Numerics, not proof, put the critical tail index near 1.80 for N = 2 and near 2.07 for large N; which tail indices admit an equilibrium remains open.</p>
+<p>Which tail indices admit an equilibrium with two or more insiders remains open. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/order-book-equilibrium/README.md">Proofs and certificates</a>.</p>
+</section>
+<section class="section-card"><h2>The checks</h2>
+<p>Not refereed; checked by a second AI reviewer. We found no earlier proof or counterexample (Zenodo, arXiv, HAL, Crossref, hexagonmath.org, 28 December 2026); the later SSRN revision of the article was not read.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cetin-waelbroeck-competing-insiders/NOTES.md">Definitions and what is not formalised</a>.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="ekstrom-vaicenavicius-volatility-selling.html"><span>Previous</span>Problem 237</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.121, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

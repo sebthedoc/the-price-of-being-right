@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>65</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>64</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (116)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (115)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (65)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (64)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">116 shown</span>
+  <span class="oq-count" id="oq-count">115 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -979,23 +979,6 @@
   <p><strong>Status:</strong> Partial result, computer-assisted, not peer reviewed. Written by AI and checked by a second AI agent; not machine-checked in Lean; no human referee. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/srev-brev-randomised/README.md">Proof and files</a>.</p>
   <p><strong>Still open:</strong> The exact ratio between the upper bound 2.5 and the known lower bounds.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-60 cetin waelbroeck limit order book insiders fat tails equilibrium conjecture disproof paper proof">
-  <div class="oq-head">
-    <span class="oq-id">T2-60</span>
-    <span class="oq-badge oq-part">Paper proof</span>
-  </div>
-  <h3>A disproof of the Çetin-Waelbroeck conjecture on competition among insiders in fat-tailed limit order books</h3>
-  <p class="oq-src"><strong>Source:</strong> U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).</p>
-  <p><strong>Already done:</strong> Çetin and Waelbroeck (Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31)) conjectured that in their one-period limit order book an equilibrium with unbounded values can exist only if the number N of insiders exceeds the limit of the derivative of E[V | V &gt; x] (published version; the arXiv version has "at least"), unless that limit equals 1. For Pareto and Student values with tail index alpha the limit is alpha/(alpha - 1) &gt; 1, so the conjecture rules out a single insider. This is false: with one insider an equilibrium exists for Pareto values on [1, infinity) with any alpha &gt; 1, and for symmetric atomless values with tails of order v^(-alpha), alpha &gt; 1, which includes Student t. In the other direction, for Pareto values with 1 &lt; alpha &lt;= 1.0002 no equilibrium exists for any number N &gt;= 2 of insiders; this constant is not sharp. For two or more insidersexistence holds for alpha &gt;= 1.84 (N = 2) and alpha &gt;= 2.2 (all N), and fails at alpha = 1.5 (computer-assisted); the exact threshold is open. The later SSRN revision of the source paper was not read.</p>
-  <p><strong>Status:</strong> Paper proof, independently checked by an AI agent; not machine-checked, not refereed.. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/order-book-equilibrium/README.md">Proof and files</a>.</p>
-  <p>Two or more insiders (computer-assisted, not Lean). Values Pareto on [1, infinity) with tail index alpha, N insiders.</p>
-  <p>(1) With N = 2 an equilibrium exists for every alpha &gt;= 1.84. For alpha between 1.84 and 2 the number of insiders does not exceed alpha/(alpha - 1), where the conjecture rules an equilibrium out: the conjecture also fails with competition between insiders.</p>
-  <p>(2) For every N &gt;= 2 an equilibrium exists for every alpha &gt;= 2.2.</p>
-  <p>(3) At alpha = 1.5 there is no equilibrium for any N &gt;= 2, although alpha/(alpha - 1) = 3: many insiders do not restore it.</p>
-  <p>The statements rest on a paper argument (monotone envelope and Schauder for existence, iterated two-sided bounds for non-existence) and on finite computations: kernel weights in ball arithmetic, sums in double precision with error margins. They are not formalised in Lean, not refereed; checked by a second AI agent with independently written code. Numerics, not proof, put the critical tail index near 1.80 for N = 2 and near 2.07 for large N; which tail indices admit an equilibrium remains open.</p>
-  <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/order-book-equilibrium/threshold/PROOF.md">Argument and certificates</a>.</p>
-  <p><strong>Still open:</strong> For two or more insiders, the exact threshold.</p>
-</article>
 <article class="oq-card" data-tier="2" data-search="t2-61 efficient communication conjecture mao paes leme wang bilateral trade two rounds buyer seller paper proof partial">
   <div class="oq-head">
     <span class="oq-id">T2-61</span>
@@ -1522,7 +1505,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.120, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.121, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

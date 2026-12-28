@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.121, 28 December 2026, 01:32 UTC
+
+Edition v53.121: Problem 238: the conjecture of Çetin and Waelbroeck that a fat-tailed limit order book needs enough competing insiders to have an equilibrium is false; with Pareto values a single insider has one (Lean-checked). The authors' formal calculation for a regularly varying marginal cost function is not examined. The entry moves from the open questions (T2-60) to the solved problems. Not refereed.
+
 ## v53.120, 28 December 2026, 01:26 UTC
 
 Edition v53.120: New result: in the dynamic trading model of Sannikov and Skrzypacz a stationary linear equilibrium exists for every number of at least three large traders, all holding costs and every discount rate. The solution of the equations is Lean-checked; the step from them to an equilibrium is the article's Proposition 3, cited. Not refereed. It is not a solved stated open problem and is listed with the open questions.

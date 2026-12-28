@@ -1,0 +1,6 @@
+Command: cd ~/fama-lean && lake env lean <path>/Main.lean   (Lean 4 / Mathlib v4.36.0; exit 0, no errors, warnings are deprecations and style only)
+sha256(Main.lean): 9684b4e916bc251f876a0159a9e0688440baf6a08e7cc5d46266abfbe14ab387
+
+'OrderBook.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBook.pareto_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBook.no_equilibrium_competition' depends on axioms: [propext, Classical.choice, Quot.sound]

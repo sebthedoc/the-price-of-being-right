@@ -4016,5 +4016,21 @@
     "edition": "v53.114",
     "part": false,
     "main": "Main.lean"
+  },
+  {
+   "name": "cetin-waelbroeck-competing-insiders",
+   "title": "Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?",
+   "question": "Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?",
+   "source": "\u00c7etin and Waelbroeck",
+   "place": "U. \u00c7etin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).",
+   "answer": "No. A single insider can have an equilibrium where the conjecture says none exists. The authors reach their condition by a formal calculation that assumes the marginal cost function F to be regularly varying. The conjecture as they state it does not assume this, and we have not determined whether F in our equilibrium is regularly varying. So the stated conjecture is disproved; their calculation for regularly varying F is not examined. Lean encodes an equilibrium as symmetric, with a measurable order rule and finite expected cost of every order.",
+   "theorems": [
+    "OrderBook.conjecture_false",
+    "OrderBook.pareto_equilibrium",
+    "OrderBook.no_equilibrium_competition"
+   ],
+   "edition": "v53.121",
+   "part": false,
+   "main": "Main.lean"
   }
 ]
