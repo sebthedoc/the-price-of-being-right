@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 165: A continuous price shows one linear mix, when beliefs are given at every price | The Price of Being Right</title>
+  <title>Problem 165: A continuous price shows one linear mix if the market clears in every state, and need not if it clears only with probability one | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 165: A continuous price shows one linear mix, when beliefs are given at every price">
-  <meta property="og:description" content="In part. The condition can be dropped if beliefs, best demands and cleared markets are required at every price and in every state. The conjecture as printed sta">
+  <meta property="og:title" content="Problem 165: A continuous price shows one linear mix if the market clears in every state, and need not if it clears only with probability one">
+  <meta property="og:description" content="Yes if the market clears in every state, no if it clears only with probability one. We did not read the definition in the printed article. The author&#x27;s online appendix, where the conjecture is printed, states no definition of its own.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-165-a-continuous-price-shows-one-linear-mix-when-beliefs-are-given-at-every-price.html">
-  <meta name="description" content="In part. The condition can be dropped if beliefs, best demands and cleared markets are required at every price and in every state. The conjecture as printed sta">
+  <meta name="description" content="Yes if the market clears in every state, no if it clears only with probability one. We did not read the definition in the printed article. The author&#x27;s online appendix, where the conjecture is printed, states no definition of its own.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -251,122 +251,39 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 165</p>
-<h1>Problem 165: A continuous price shows one linear mix, when beliefs are given at every price</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Breon-Drish, 2015</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean">Main_v2.lean</a></p>
+<h1>Problem 165: A continuous price shows one linear mix if the market clears in every state, and need not if it clears only with probability one</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Breon-Drish, 2015</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean">Main_v2.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> Must a continuous price depend on value and supply through one linear mix, even if it moves like a Cantor function?</div>
-<div class="chapter-box"><strong>Related to <a href="../chapters/how-large.html">Chapter 7: The size of the error</a>.</strong> Shows that requiring beliefs and market clearing at every price forces continuous prices to depend on a single linear index.</div>
+<div class="chapter-box"><strong>Related to <a href="../chapters/how-large.html">Chapter 7: The size of the error</a>.</strong> Shows that whether a continuous price must depend on one linear mix turns on whether the market clears in every state.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Bradyn Breon-Drish, On Existence and Uniqueness of Equilibrium in a Class of Noisy Rational Expectations Models, Review of Economic Studies 82(3), 2015, 868 to 921 (<a href="https://doi.org/10.1093/restud/rdv012">10.1093/restud/rdv012</a>). Proposition 2.2 of the Online Appendix (23 January 2015, page 12) asks that the derivative of the price in the supply is not zero for almost every supply. Footnote 5 says about this condition:</p>
 <blockquote class="exact-quote"><p>"It rules out price functions that are singularly continuous in the <span class="math-inline">$z$</span> variable (Cantor-like functions). As such price functions seem economically implausible and because giving the matter a full treatment would substantially complicate the proof I do not pursue it here. I conjecture that the Proposition remains true without this restriction."</p></blockquote>
 <p>An asset has an unknown value <span class="math-inline">$v$</span>, and its supply <span class="math-inline">$z$</span> is random. Very many traders each have a private signal: the value plus an error of their own. They also see the price <span class="math-inline">$P(v,z)$</span> and learn from it. The price is of the <em>generalized linear form</em> if it depends on <span class="math-inline">$v$</span> and <span class="math-inline">$z$</span> only through one mix <span class="math-inline">$av-z$</span>. Proposition 2.2 says that every continuous equilibrium price is of this form. A <em>Cantor-like</em> function is continuous and rises, but its derivative is zero almost everywhere. The question is whether such a price could be an equilibrium of another form.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>In part. We drop the condition on the derivative, but we use a definition of equilibrium of our own that asks for more: at every possible price there is a belief about the value, this belief never puts all its weight on the price itself, demand is best for every signal, and the market clears in every state. Then every continuous price is of the generalized linear form. The printed conjecture itself stays open.</p></section>
+<p>It depends on one word of the definition. The author's draft of April 2014 asks that the market clears in all states. Then the conjecture is true: beliefs follow the rule of Bayes, and every continuous equilibrium price depends on value and supply through one linear mix only. If the market need clear only with probability one, the conjecture is false: there is a continuous price with Bayes beliefs that depends on more than the mix, and in fact one that stays as close to the value as one likes. Some published papers define equilibrium in this second way; Grossman and Stiglitz (1980) and Pálvölgyi, Venter and Yang ask for all states. We did not read the definition in the printed article. The author's online appendix, where the conjecture is printed, states no definition of its own.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
-<p>The result is about how much a price can tell. If two states have the same mix of value and supply, a good asset in large supply and a worse one in small supply, the price must be the same in both, and nobody can tell them apart from the price. This limits what a market can reveal, even to those who know the whole model. The theorem says that a price with a very rough shape does not escape this limit, as long as traders have a sensible belief at each price.</p></section>
+<p>The result is about how much a price can tell. If two states have the same mix of value and supply, a good asset in large supply and a worse one in small supply, the price must be the same in both, and nobody can tell them apart from the price. This limits what a market can reveal, even to those who know the whole model. A very rough price does not escape this limit if the market clears in every state. It can if clearing may fail in states of probability zero; then the limit on what the price tells disappears altogether.</p></section>
 <section class="section-card"><h2>An example with invented figures</h2>
-<p>A share is worth <span class="math-inline">$10$</span> euros on average, with a standard deviation of <span class="math-inline">$1$</span>. The supply is <span class="math-inline">$5$</span> on average, with a standard deviation of <span class="math-inline">$2$</span>. The errors of the private signals have the variance <span class="math-inline">$\frac{1}{2}$</span>, and the traders have the risk tolerance <span class="math-inline">$1$</span>. The mix is then <span class="math-inline">$2v-z$</span>. The linear equilibrium of this market has the price <span class="math-inline">$\frac{1}{4}\left((2v-z)+10+\frac{1}{2}(2v-z+5)\right)$</span>. If the share is worth <span class="math-inline">$10$</span> euros and the supply is <span class="math-inline">$4$</span>, the price is <span class="math-inline">$9.125$</span> euros. If the share is worth <span class="math-inline">$11$</span> euros and the supply is <span class="math-inline">$6$</span>, the mix is <span class="math-inline">$16$</span> again, and the price is <span class="math-inline">$9.125$</span> euros again. The theorem says that every continuous equilibrium price of this market, with beliefs given at every price, has to be the same in these two states.</p></section>
+<p>A share is worth <span class="math-inline">$10$</span> euros on average, with a standard deviation of <span class="math-inline">$1$</span>. The supply is <span class="math-inline">$5$</span> on average, with a standard deviation of <span class="math-inline">$2$</span>. The errors of the private signals have the variance <span class="math-inline">$\frac{1}{2}$</span>, and the traders have the risk tolerance <span class="math-inline">$1$</span>. The mix is then <span class="math-inline">$2v-z$</span>. The linear equilibrium of this market has the price <span class="math-inline">$\frac{1}{4}\left((2v-z)+10+\frac{1}{2}(2v-z+5)\right)$</span>. If the share is worth <span class="math-inline">$10$</span> euros and the supply is <span class="math-inline">$4$</span>, the price is <span class="math-inline">$9.125$</span> euros. If the share is worth <span class="math-inline">$11$</span> euros and the supply is <span class="math-inline">$6$</span>, the mix is <span class="math-inline">$16$</span> again, and the price is <span class="math-inline">$9.125$</span> euros again. The theorem says that every continuous equilibrium price of this market, with clearing in every state, has to be the same in these two states.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
-<p>Let <span class="math-inline">$V$</span> and <span class="math-inline">$Z$</span> be intervals, and let <span class="math-inline">$P$</span> be continuous on the pairs <span class="math-inline">$(v,z)$</span> with <span class="math-inline">$v$</span> in <span class="math-inline">$V$</span> and <span class="math-inline">$z$</span> in <span class="math-inline">$Z$</span>. All traders have constant absolute risk aversion with the risk tolerance <span class="math-inline">$\tau\gt0$</span>, and the errors of their signals are normal with the variance <span class="math-inline">$\sigma^2\gt0$</span>. Suppose:</p>
-<ul>
-<li>For every price <span class="math-inline">$p$</span> that <span class="math-inline">$P$</span> takes there is a probability law <span class="math-inline">$\kappa_p$</span> on the real line, the belief about the value given the price, and <span class="math-inline">$\kappa_p$</span> is not the law with all its weight at <span class="math-inline">$p$</span>.</li>
-<li>For each such <span class="math-inline">$p$</span> and every signal <span class="math-inline">$s$</span> the demand <span class="math-inline">$X(s,p)$</span> is best for a trader who combines <span class="math-inline">$\kappa_p$</span> with the signal.</li>
-<li>In every state <span class="math-inline">$(v,z)$</span> the market clears.</li>
-</ul>
-<p>Then for all <span class="math-inline">$v,v'$</span> in <span class="math-inline">$V$</span> and <span class="math-inline">$z,z'$</span> in <span class="math-inline">$Z$</span></p>
-<div class="formula-block"><code>av-z=av'-z'\quad\text{implies}\quad P(v,z)=P(v',z'),\qquad a=\frac{\tau}{\sigma^2}.</code></div>
-<p>Nothing is assumed about the derivative of <span class="math-inline">$P$</span> or about a density.</p></section>
+<p>Setting. v lies in an interval V, z in an interval Z, (v, z) has a positive density on V x Z. Investor i has risk tolerance tau_i (bounded), signal s_i = v + e_i, e_i normal with variance sigma_i^2, and a = int tau_i / sigma_i^2 di is positive and finite. Exact law of large numbers: total demand at (p, v) is D(p, v) = int E[X_i(v + e_i, p)] di. The map (i, s, p) -&gt; X_i(s, p) is jointly measurable. X_i(s, p) is optimal under Bayes' rule for almost every (s, p) with respect to the joint law of (s_i, P). P(v, z) is continuous.</p>
+<p>(A) If D(P(v, z), v) = z in every state, then P = g(av - z) with g continuous and strictly monotone on aV - Z.</p>
+<p>(B) If D(P(v, z), v) = z only with probability one, this fails: in the normal model with all parameters 1 there is a continuous equilibrium price that is not a function of v - z.</p>
+<p><em>Close to the value everywhere.</em> (v, z) has a continuous positive density f on the plane. A continuum of CARA investors with bounded risk tolerances tau_i, T = int tau_i &gt; 0, sees s_i = v + e_i, e_i normal with one variance sigma^2; exact law of large numbers. Equilibrium: a price P(v, z) and measurable demands X_i(s, p), optimal under Bayes' rule for almost every (s, P), with int X_i(v + e_i, P) di = z for almost every (v, z). Then for every delta &gt; 0 there is an equilibrium with P continuous and |P - v| &lt;= delta in every state.</p>
+<p><em>Demands.</em> In every equilibrium of this kind, not only this one: If P is continuous and P - v is bounded, then no demand function is continuous in the price at any price, not even after changing it on a null set.</p>
+</section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>Beliefs are defined here at each single price. The rule of Bayes, which should tie the belief <span class="math-inline">$\kappa_p$</span> to the law of the value given the price, is not needed for the conclusion, so the theorem does not ask for it. It holds for the true conditional law too, when that law is given at every price and meets the conditions. But the rule of Bayes fixes a belief only for almost every price, and the paper does not say what happens at the others. If beliefs are left free there, we cannot rule out a continuous price that shows the mix <span class="math-inline">$av-z$</span> and in addition something more about the value. So the conjecture is not settled. In Lean all traders have the same <span class="math-inline">$\tau$</span> and the same <span class="math-inline">$\sigma$</span>. PROOF.md explains on paper why different ones change only the number <span class="math-inline">$a$</span>.</p></section>
+<p>In the second case the trades are the same as in the linear equilibrium. The price differs, and it tells more: within a range of mixes, investors learn that the value is one of three numbers. With a finer construction the price is within any chosen distance of the value in every state. Nobody could trade such an equilibrium: the demand of each investor would have to jump arbitrarily close to every price. The states in which the market does not clear have probability zero, but they lie everywhere. So these prices are not equilibria under the author's draft definition.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The theorem to read is <code>prop_2_2_of_pointwise_equilibrium</code> in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean">Main_v2.lean</a>, and the definition is <code>PointwiseEquilibrium</code>. Market clearing is written there as <span class="math-inline">$X(v,P(v,z))=z$</span>. This is the total demand, because demand is linear in the signal and the errors have the mean zero, and that step is on paper. Lean has no example of such an equilibrium. The linear equilibrium of the article is one. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean</code>.</p>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (768 lines)</summary><pre><code>import Mathlib
-
-/-!
-# Breon-Drish (2015), Proposition 2.2, Footnote 5:
-# Pointwise-Equilibrium Theorem Without `∂P/∂z ≠ 0 a.e.` (PART)
-
-What this file does:
-1. It explicitly defines `PointwiseEquilibrium` with:
-   - one belief `κ p` for every price `p ∈ P '' (V ×ˢ Z)`,
-   - non-degeneracy `κ p {p}ᶜ ≠ 0` for every `p ∈ P '' (V ×ˢ Z)`,
-   - optimal CARA demand `X s p` satisfying the exact FOC at every `(s, p)` with
-     `p ∈ P '' (V ×ˢ Z)`,
-   - pointwise market clearing in every `(v, z) ∈ V ×ˢ Z` (where aggregate demand equals
-     noise supply `z`, deriving `Ψ (P (v, z)) = a * v - z` directly from `demand_linear_in_signal`).
-   Note openly: Bayes' rule (`κ p = Law(V | P = p)` a.e.) is **not** needed for this conclusion
-   and is therefore omitted from the structure; the theorem holds a fortiori whenever `κ p`
-   agrees with the true conditional law of `V` given `P = p` for almost every `p`.
-2. It derives strict monotonicity in `v` and in `z` directly from continuity and `hΨ`
-   (NO `hmono_v` or `hmono_z` assumptions are needed in `generalized_linear_of_continuous_factor`).
-3. It proves the **support-bracketing lemma** `focReduced_root_implies_both_sides_pos`:
-   for every `p ∈ P '' (V ×ˢ Z)`, `0 &lt; κ p (Iio p) ∧ 0 &lt; κ p (Ioi p)`.
-4. It proves **`prop_2_2_of_pointwise_equilibrium`**: every `PointwiseEquilibrium` has a
-   generalized linear price function (`P(v, z)` depends only on `a * v - z` on `V ×ˢ Z`),
-   with **no** assumption that `∂P/∂z ≠ 0` a.e. or that `P | Ṽ` has a Lebesgue density.
-5. It includes a concrete singular probability measure check (`symTwoPoint_foc_zero`)
-   showing `symTwoPoint p` is a non-Dirac probability measure satisfying the exact CARA FOC
-   for `X s p = s - p`. (For a full linear equilibrium with independent `(V, Z)`, see
-   Breon-Drish 2015 itself.)
-
-**Scope (honest PART):**
-The printed conjecture in Footnote 5 assumes a standard equilibrium where the conditional law
-`κ p` is pinned down only for `law.map P`-almost every `p` (and market clearing only a.s.).
-Here we prove Proposition 2.2 without `∂P/∂z ≠ 0` a.e. under the **pointwise** equilibrium
-definition `PointwiseEquilibrium` (which requires a non-Dirac belief `κ p` and optimal demand
-at every `p` in the price range, and market clearing at every `(v, z) ∈ V ×ˢ Z`). Ruling out
-a continuous equilibrium that reveals `L = aV - Z` a.s. plus extra partial information about
-`V` under the purely a.e. definition remains open.
--/
-
-open MeasureTheory Set Filter Topology Real
-
-namespace BreonDrishCantorV2
-
-/-- Unnormalized Gaussian likelihood kernel `exp (-(s - v)² / (2 * σ²))`. -/
-noncomputable def gaussKer (σ s v : ℝ) : ℝ :=
-  Real.exp (-(s - v) ^ 2 / (2 * σ ^ 2))
-
-/-- Reduced FOC integrand weight `exp (-θ * v - v² / (2 * σ²))`. -/
-noncomputable def tiltWeight (σ θ v : ℝ) : ℝ :=
-  Real.exp (-θ * v - v ^ 2 / (2 * σ ^ 2))
-
-/-- Normalizing constant `m(s) = ∫ gaussKer σ s v dκ(v)`. -/
-noncomputable def normConst (κ : Measure ℝ) (σ s : ℝ) : ℝ :=
-  ∫ v, gaussKer σ s v ∂κ
-
-/-- Reduced CARA first-order condition function
-`Φ(θ) = ∫ (v - p) * exp (-θ * v - v² / (2 * σ²)) dκ(v)`. -/
-noncomputable def focReduced (κ : Measure ℝ) (σ p θ : ℝ) : ℝ :=
-  ∫ v, (v - p) * tiltWeight σ θ v ∂κ
-
-lemma gaussKer_pos (σ s v : ℝ) : 0 &lt; gaussKer σ s v :=
-  Real.exp_pos _
-
-lemma tiltWeight_pos (σ θ v : ℝ) : 0 &lt; tiltWeight σ θ v :=
-  Real.exp_pos _
-
-lemma exp_mul_gaussKer_le {σ : ℝ} (hσ : 0 &lt; σ) (s u v : ℝ) :
-    Real.exp (u * v) * gaussKer σ s v ≤ Real.exp (u * s + u ^ 2 * σ ^ 2 / 2) := by
-  unfold gaussKer
-  rw [← Real.exp_add]
-  apply Real.exp_le_exp.mpr
-  have hident :
-      u * v + -(s - v) ^ 2 / (2 * σ ^ 2) =
-        u * s + u ^ 2 * σ ^ 2 / 2 - (v - (s + u * σ ^ 2)) ^ 2 / (2 * σ ^ 2) := by
-    field_simp [ne_of_gt hσ]
-    ring
-  rw [hident]
-  have hnn : 0 ≤ (v - (s + u * σ ^ 2)) ^ 2 / (2 * σ ^ 2) := by positivity
-  linarith
-
--- ... (688 more lines on GitHub)</code></pre></details></section>
+<p>Lean checks the core step of the first part for identical traders: under the pointwise first order condition and clearing on a set of prices that meets every price interval, the price depends on the mix only (<code>price_depends_on_mix</code>, standard axioms), in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PriceMix.lean">PriceMix.lean</a>. The rest of both parts, including the counterexample and the nearness theorem, is a paper proof. The earlier <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean">Main_v2.lean</a> checks the pointwise version.</p>
+</section>
 <section class="section-card"><h2>What was known before</h2>
-<p>The model, Proposition 2.2 and the plan of the proof are from the article and its appendix: demand is linear in the signal, so the clearing of the market shows the mix, and continuity does the rest. Pálvölgyi and Venter (draft of November 2015) build equilibria with prices that are not continuous, and write that they have no uniqueness result for continuous prices in the model with very many traders.</p></section>
+<p>The model, Proposition 2.2 and the plan of the proof are from the article and its appendix: demand is linear in the signal, so the clearing of the market shows the mix, and continuity does the rest. Pálvölgyi and Venter (draft of November 2015) build equilibria with prices that are not continuous, and write that they have no uniqueness result for continuous prices in the model with very many traders.</p>
+<p>A draft of April 2014, Proposition A.17, already stated that every continuous price is of the generalized linear form; the later Online Appendix added the condition and printed the statement without it as a conjecture. For the first part we claim no priority beyond a proof under the draft's definition. Pálvölgyi, Venter and Yang (30 October 2023, page 32) write that they have no uniqueness result for continuous prices in the model with very many traders. Under their definition the first part of our result gives it. Their Theorem 5 (page 30) already gives discontinuous equilibria close to full revelation in the Grossman and Stiglitz model.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>On 26 December 2026 we read the titles of the <span class="math-inline">$74$</span> citing works that Semantic Scholar lists. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Not opened were the printed article (we read the Online Appendix and a draft of 2014) and a newer draft by Pálvölgyi, Venter and Yang, Multiple Equilibria in Noisy Rational Expectations Economies. Zenodo and OpenAlex gave no answer.</p></section>
+<p>On 26 December 2026 we read the titles of the <span class="math-inline">$74$</span> citing works that Semantic Scholar lists. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Not opened was the printed article (we read the Online Appendix and a draft of 2014). We opened the draft of Pálvölgyi, Venter and Yang of 30 October 2023. Further searches on 28 December 2026 (Zenodo, arXiv, Semantic Scholar citing works, Crossref, web; OpenAlex refused) found no earlier proof or counterexample.</p></section>
 <section class="section-card"><h2>The proof</h2>
-<p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF.md">PROOF.md</a>. An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.</p></section>
+<p>Both sides are written out in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF-BOTH-SIDES.md">PROOF-BOTH-SIDES.md</a>; the earlier pointwise version is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF.md">PROOF.md</a>. AI sessions that had no part in the proofs checked them. No human referee has examined them.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>

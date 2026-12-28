@@ -1780,11 +1780,11 @@
   },
   {
     "name": "zhang-2026-fpa-coarse-revenue-bound-attained",
-    "title": "The lowest revenue of a first-price auction is approached but not reached",
+    "title": "The lowest revenue of a first-price auction: found when buyers are alike, reached only with common values",
     "question": "Can the revenue of a first-price auction with learning bidders fall to its lower bound?",
     "source": "Zhang",
     "place": "arXiv 2610.24901, version 1, 2026, Section 7, page 25, and the conclusion, page 30",
-    "answer": "A part: with two buyers and uniform values, no equilibrium reaches the bound. For one explicit prior the bound is still the exact guarantee, as an infimum. For which priors it is exact stays open.",
+    "answer": "No equilibrium reaches the bound unless all buyers always have the same value. If the buyers are treated alike by the distribution of values, the least revenue is known exactly.",
     "theorems": [
       "Zhang2026FPA.R_mu_unif_eq_Rmu",
       "Zhang2026FPA.R_mu_unif_strict_dec_pos",
@@ -1804,7 +1804,7 @@
       "Zhang2026FPA.pooling_reversal_exact_crg_infimum"
     ],
     "edition": "v53.31",
-    "part": true
+    "part": false
   },
   {
     "name": "guo-2026-public-project-bounds",
@@ -2641,19 +2641,20 @@
   },
   {
     "name": "breon-drish-2015-cantor-price-functions",
-    "title": "A continuous price shows one linear mix, when beliefs are given at every price",
+    "title": "A continuous price shows one linear mix if the market clears in every state, and need not if it clears only with probability one",
     "question": "Must a continuous price depend on value and supply through one linear mix, even if it moves like a Cantor function?",
     "source": "Breon-Drish",
     "place": "Online Appendix (23 January 2015) of an article in the Review of Economic Studies 82, 2015, Proposition 2.2, page 12, footnote 5",
-    "answer": "In part. The condition can be dropped if beliefs, best demands and cleared markets are required at every price and in every state. The conjecture as printed stays open, because there beliefs are fixed only for almost every price.",
+    "answer": "Yes if the market clears in every state, no if it clears only with probability one. We did not read the definition in the printed article. The author's online appendix, where the conjecture is printed, states no definition of its own.",
     "theorems": [
-      "BreonDrishCantorV2.focReduced_root_implies_both_sides_pos",
-      "BreonDrishCantorV2.generalized_linear_of_continuous_factor",
-      "BreonDrishCantorV2.prop_2_2_of_pointwise_equilibrium",
-      "BreonDrishCantorV2.symTwoPoint_foc_zero"
-    ],
+    "BreonDrishAE.price_depends_on_mix",
+    "BreonDrishCantorV2.focReduced_root_implies_both_sides_pos",
+    "BreonDrishCantorV2.generalized_linear_of_continuous_factor",
+    "BreonDrishCantorV2.prop_2_2_of_pointwise_equilibrium",
+    "BreonDrishCantorV2.symTwoPoint_foc_zero"
+   ],
     "edition": "v53.39",
-    "part": true,
+    "part": false,
     "main": "Main_v2.lean"
   },
   {

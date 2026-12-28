@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5890 items, 11214 records.
+5892 items, 11216 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 203 |
+| changed | 205 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -22,7 +22,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `111` | Zhang first-price auction: bound attained only with common values; exact guarantee for alike buyers | proof-read | 2026-12-28 03:36 | claude-sonnet-5-6 | pass | 1 |
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
+| `165` | Breon-Drish conjecture: true with clearing in every state, false with probability one | proof-read | 2026-12-28 03:33 | claude-sonnet-5-6 | pass | 1 |
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |

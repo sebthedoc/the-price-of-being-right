@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.122, 28 December 2026, 01:41 UTC
+
+Edition v53.122: Two problems go from part to solved. Problem 165 (Breon-Drish): a continuous price depends on one linear mix if the market clears in every state, and need not if it clears only with probability one; a paper proof, with only its core step in Lean, and the printed definition was not read. Problem 111 (Zhang): the article's revenue bound for first-price auctions is reached only if all buyers always have the same value, and the least revenue is known exactly for alike buyers, where a small reserve price strictly raises it; paper proofs. Counts: 225 solved, 173 in full and 52 in part.
+
 ## v53.121, 28 December 2026, 01:32 UTC
 
 Edition v53.121: Problem 238: the conjecture of Çetin and Waelbroeck that a fat-tailed limit order book needs enough competing insiders to have an equilibrium is false; with Pareto values a single insider has one (Lean-checked). The authors' formal calculation for a regularly varying marginal cost function is not examined. The entry moves from the open questions (T2-60) to the solved problems. Not refereed.
