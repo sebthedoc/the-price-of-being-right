@@ -3,7 +3,7 @@
 **Problem:** D. Halpern, G. Kehne, and J. Tucker-Foltz, *"Can Buyers Reveal for a Better Deal?"*, `arXiv:2106.13882v2` (also IJCAI 2022), Conjecture 3.3:
 > "For $v_A, v_B \sim U[0,1]$ nondisclosure maximizes expected buyer welfare for the class of all symmetric message sets which are interval partitions."
 
-**Result:** **TRUE**, proved in full for **all** finite symmetric interval partitions of $[0, 1]$ via **Leftmost-Merge Monotonicity**, and verified completely in Lean 4 ([Main_full.lean](Main_full.lean), no `sorry`, no `native_decide`, axioms `[propext, Classical.choice, Quot.sound]`).
+**Result:** **TRUE**, proved in full for all symmetric interval partitions of $[0, 1]$, finite or infinite via **Leftmost-Merge Monotonicity**, and verified completely in Lean 4 ([Main_full.lean](Main_full.lean), no `sorry`, no `native_decide`, axioms `[propext, Classical.choice, Quot.sound]`).
 
 ## Exact Cell-Pair Utility Formula
 
@@ -54,9 +54,9 @@ By structural induction on the list of cells, repeatedly merging the leftmost tw
 $$W(P) \le \frac{1}{6}$$
 for **every** finite symmetric interval partition $P$ of $[0, 1]$. $\square$
 
-### 4. Infinite (Countable) Interval Partitions (on paper, not in Lean)
+### 4. Infinite Interval Partitions
 
-Our Lean 4 formalization covers **all finite symmetric interval partitions** of $[0, 1]$ (`ValidChain 0 1 P`). The extension to arbitrary (possibly infinite, including Zeno's partition) symmetric interval partitions holds on paper as follows:
+Lean covers every partition of $[0, 1]$ into intervals (`IntervalPartition.welfare_le_one_sixth`). It takes as cut points the endpoints of the cells hit by the dyadic points of level $n$, applies the finite theorem and passes to the limit by dominated convergence. A second argument, on paper only, runs as follows.
 
 Let $P$ be any partition of $[0, 1]$ into intervals (single-point cells allowed). Fix $\varepsilon > 0$ and $h > 0$. Since each positive-length cell contains a distinct rational, at most countably many cells of $P$ have positive length. Keep finitely many of them so that the unkept positive-length cells have total length at most $\varepsilon$. The complement in $[0, 1]$ is a finite union of gaps; subdivide each gap into finitely many cells of length at most $h$. This yields a finite symmetric interval partition $P'$.
 

@@ -977,12 +977,8 @@
     "place": "arXiv 2106.13882, version 2, page 8, Conjecture 3.3; also IJCAI 2022",
     "answer": "Yes: if both buyers reveal in the same way in which interval their value lies, no way of doing so is better for them than revealing nothing.",
     "theorems": [
-      "DisclosureSymmetricNothingFull.uA_scale",
-      "DisclosureSymmetricNothingFull.selfTerm_nonneg",
-      "DisclosureSymmetricNothingFull.crossRight_unit_nonneg",
-      "DisclosureSymmetricNothingFull.crossRight_nonneg",
-      "DisclosureSymmetricNothingFull.welfare_merge_diff",
-      "DisclosureSymmetricNothingFull.sym_interval_disclosure_le_one_sixth"
+      "IntervalPartition.welfare_le_one_sixth",
+      "IntervalPartition.isGreatest_welfare"
     ],
     "edition": "v53.26",
     "part": false,
@@ -4102,5 +4098,21 @@
    "edition": "v53.132",
    "part": true,
    "main": "repeated/Main.lean"
+  },
+  {
+   "name": "hann-caruthers-martynov-tamuz-gaussian-mistake",
+   "title": "How fast does the chance of a wrong choice fall when people learn from each other with Gaussian signals?",
+   "question": "How fast does the chance of a wrong choice fall when people learn from each other with Gaussian signals?",
+   "source": "Hann-Caruthers, Martynov and Tamuz",
+   "place": "arXiv 1707.02689, version 3, Sections 3.4 and 4",
+   "answer": "The exact order of p_t is exp(-(2√2/σ) √(log t)), for Gaussian signals. The authors' lower bound is true but far from the truth, and no upper bound of any negative power of t exists.",
+   "theorems": [
+    "SocialLearning.mistake_order",
+    "SocialLearning.no_polynomial_bound",
+    "SocialLearning.pub_is_bayes"
+   ],
+   "edition": "v53.144",
+   "part": false,
+   "main": "Main.lean"
   }
 ]

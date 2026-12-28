@@ -266,27 +266,22 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <section class="section-card"><h2>An example with invented figures</h2>
 <p>Two bidders value a flat at anything between <span class="math-inline">$0$</span> and <span class="math-inline">$1$</span> million euros. If they reveal nothing, they gain about 166,700 euros together on average. If both say whether their value is above 250,000 or not, it is the same. If both say whether it is above 750,000 or not, they gain only about 119,800.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
-<p>Let <span class="math-inline">$[0,1]$</span> be cut into finitely many intervals. A buyer with value in <span class="math-inline">$[a,b]$</span>, whose rival has the value <span class="math-inline">$v$</span> in <span class="math-inline">$[c,d]$</span>, wins if their own value is at least</p>
+<p>Let <span class="math-inline">$[0,1]$</span> be cut into intervals in any way, finitely or infinitely many, single points included. A buyer with value in <span class="math-inline">$[a,b]$</span>, whose rival has the value <span class="math-inline">$v$</span> in <span class="math-inline">$[c,d]$</span>, wins if their own value is at least</p>
 <div class="formula-block"><code>\max(a, b/2, v+(b-d)/2),</code></div>
-<p>and pays this amount. This is the auction that is best for the seller, by Myerson. The expected gain of the two buyers together is at most <span class="math-inline">$1/6$</span>, with equality if nothing is revealed.</p></section>
+<p>and pays this amount. This is the auction that is best for the seller, by Myerson. The expected gain of the two buyers together is at most <span class="math-inline">$1/6$</span>, and it equals <span class="math-inline">$1/6$</span> if nothing is revealed.</p></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>Saying nothing is not the only best rule: a single threshold of at most <span class="math-inline">$1/2$</span> gives the same, which the authors showed. Buyers who use different partitions are another conjecture of the paper (3.2), which is not treated here.</p></section>
+<p>Saying nothing is not the only best rule: a single threshold of at most <span class="math-inline">$1/2$</span> gives the same, which the authors showed. Buyers who use different partitions are another conjecture of the paper (3.2), treated in <a href="disclosure-full-k1.html">Problem 208</a>.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/disclosure-symmetric-nothing/Main_full.lean">Main_full.lean</a>, and the theorem to read is <code>sym_interval_disclosure_le_one_sixth</code>. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/disclosure-symmetric-nothing/Main_full.lean</code>. Lean covers partitions into finitely many intervals. For partitions into infinitely many a limit argument is on paper. Lean also starts from a formula for the gain of a buyer in each pair of intervals, whose derivation from the auction is on paper. We checked it against a direct computation of the auction.</p>
+<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/disclosure-symmetric-nothing/Main_full.lean">Main_full.lean</a>, and the theorems to read are <code>IntervalPartition.welfare_le_one_sixth</code> and <code>IntervalPartition.isGreatest_welfare</code>. Lean 4.36.0 with Mathlib accepts it (28 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/disclosure-symmetric-nothing/Main_full.lean</code>. Lean covers every partition of <span class="math-inline">$[0,1]$</span> into intervals, and that revealing nothing gives <span class="math-inline">$1/6$</span>. It starts from the rule of the auction stated above: that the best auction for the seller, given the two announced intervals, lets a buyer win exactly from that value on and charges it. This step is on paper (Myerson). We checked the resulting formula against a direct computation of the auction.</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/disclosure-symmetric-nothing/Main_full.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/disclosure-symmetric-nothing/Main_full.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (777 lines)</summary><pre><code>import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+<details class="lean-preview"><summary>Preview Lean code (1615 lines)</summary><pre><code>import Mathlib
 
 /-!
 # Full Proof of Conjecture 3.3: Symmetric Interval Disclosure in Two-Buyer Myerson Auctions
 
 Source:
   D. Halpern, G. Kehne, and J. Tucker-Foltz,
-  *"Can Buyers Reveal for a Better Deal?"*, `arXiv:2106.13882v2` (IJCAI 2022, Conjecture 3.2),
+  *"Can Buyers Reveal for a Better Deal?"*, `arXiv:2106.13882v2` (IJCAI 2022),
   Conjecture 3.3:
     "For vA, vB ~ U[0,1] nondisclosure maximizes expected buyer welfare for the class of
      all symmetric message sets which are interval partitions."
@@ -310,6 +305,12 @@ Proof (Leftmost-Merge Monotonicity):
        - R5: `(b - m) * (6(2m - b) + 3c(3b - 5m) + (b - m)(2b - 5m)) / 24 ≥ 0`.)
   By induction on the number of cells, every finite symmetric interval partition has
   expected buyer welfare at most `welfare [(0, 1)] = 1 / 6`.
+
+  Parts 1-3 treat finite partitions. Part 4 treats every partition of `[0, 1]` into intervals
+  (`IntervalPartition`), with welfare the integral of the two buyers' ex-post payoffs:
+  `IntervalPartition.welfare_le_one_sixth`, `welfare_nondisclosure`, `isGreatest_welfare`.
+  The proof takes as cut points the endpoints of the cells hit by the dyadic points of level `n`,
+  applies the finite theorem, and passes to the limit by dominated convergence.
 -/
 
 noncomputable section
@@ -353,8 +354,7 @@ lemma intSqLinear_scale {s : ℝ} (hs : 0 &lt; s) (lo hi m : ℝ) :
   · rw [ite_eq_left (mul_le_mul_of_nonneg_left h hs.le), ite_eq_left h, mul_zero]
   · rw [ite_eq_right (fun hh =&gt; h (le_of_mul_le_mul_left hh hs)), ite_eq_right h]; ring
 
-lemma uA_scale {s : ℝ} (hs : 0 &lt; s) (a b c d : ℝ) :
--- ... (697 more lines on GitHub)</code></pre></details></section>
+-- ... (1535 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>The model, the conjecture and the case of one threshold of at most <span class="math-inline">$1/2$</span> are the work of the authors. The best auction is due to Myerson (1981).</p></section>
 <section class="section-card"><h2>How we searched</h2>
@@ -370,7 +370,7 @@ lemma uA_scale {s : ℝ} (hs : 0 &lt; s) (a b c d : ℝ) :
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.86, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.144, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

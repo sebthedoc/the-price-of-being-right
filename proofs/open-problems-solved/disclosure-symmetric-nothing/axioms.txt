@@ -1,0 +1,19 @@
+'DisclosureSymmetricNothingFull.uA_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.selfTerm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.crossRight_unit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.crossRight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.welfare_merge_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.sym_interval_disclosure_le_one_sixth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DisclosureSymmetricNothingFull.uA_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.finite_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisclosureSymmetricNothingFull.IntervalPartition.welfare_le_one_sixth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DisclosureSymmetricNothingFull.IntervalPartition.welfare_nondisclosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DisclosureSymmetricNothingFull.IntervalPartition.isGreatest_welfare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

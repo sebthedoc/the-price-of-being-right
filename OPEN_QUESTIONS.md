@@ -278,10 +278,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-27. Hann-Caruthers, Martynov, and Tamuz (2018): Gaussian sequential learning upper bound
 
-- **Status:** Open | **Chapter:** Ch. 11
+- **Status:** Solved | **Chapter:** Ch. 11
 - **Source:** W. Hann-Caruthers, V. V. Martynov, and O. Tamuz, JET 173, 383-409 (2018), arXiv:1707.02689v3, Sec. 4, p. 11.
-- **Already done:** Lower bound k / t^{1+eps} on mistake probability proved in the paper.
-- **Still open:** Find a matching upper bound on the mistake probability p_t = P(a_t != theta) for Gaussian private signals.
+- **Already done:** Solved as Problem 244 in `OPEN_PROBLEMS_SOLVED.md`. The exact order of p_t is exp(-(2√2/σ) √(log t)): there are positive constants C1 and C2, depending on σ, with C1 exp(-(2√2/σ) √(log t)) ≤ p_t ≤ C2 exp(-(2√2/σ) √(log t)) for all large t. Lean.
+- **Still open:** The constants are not computed, and whether p_t divided by the exponential has a limit is not shown. Equal prior odds and Gaussian signals only.
 
 ### T2-28. Arieli, Babichenko, and Mueller-Frank (2021): universal sequential naive learning pairs
 
@@ -367,12 +367,12 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Already done:** **Part solved in v53.73 as [Problem 204 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/cvitanic-gen-n.html):** Lean 4.36 + Mathlib (`Main.lean`, commit `02eaa8195`, 25/25 std axioms) constructs a `C^1` strictly IC smooth truth serum for `m = 2` and ALL `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus.
 - **Still open:** Complete iff characterization of C1 IC mechanisms in the m x n case with n > 2.
 
-### T2-40. Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure
+### T2-40. Halpern, Kehne, and Tucker-Foltz (2022): interval disclosure by two buyers
 
 - **Status:** Solved | **Chapter:** Ch. 12, 13
-- **Source:** D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.
-- **Already done:** **Solved in v53.82 as [Problem 208](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** Conjecture 3.2 is false, and over all finite interval partitions the welfare is at most 29/168 (our own bound, the supremum).
-- **Still open:** The symmetric conjecture with value 1/6, and formalizing the equilibrium and auction steps.
+- **Source:** D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2 and 3.3.
+- **Already done:** **Conjecture 3.2 solved in v53.82 as [Problem 208](https://sebthedoc.github.io/the-price-of-being-right/solved/disclosure-full-k1.html):** it is false, and over all finite interval partitions the welfare is at most 29/168 (our own bound, the supremum). **Conjecture 3.3 solved as Problem 63 in `OPEN_PROBLEMS_SOLVED.md`:** it is true, no symmetric interval partition, finite or infinite, gives more than the 1/6 of no disclosure (Lean).
+- **Still open:** Nothing in the two conjectures. Not in Lean: the equilibrium and auction steps.
 
 ### T2-41. Frongillo (2025): infinite-time game-theoretic minimax duality
 

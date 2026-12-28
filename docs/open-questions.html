@@ -626,16 +626,16 @@
   <p><strong>Already done:</strong> Exact Unif[0,6] equilibrium constructed with 5 Lean theorems passing on key steps.</p>
   <p><strong>Still open:</strong> Paused until the printed JET article can be verified; general noise-distribution claim and full measure-theoretic Bayes step remain open.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-27 hann-caruthers, martynov, and tamuz (2018): gaussian sequential learning upper bound ch. 11 open w. hann-caruthers, v. v. martynov, and o. tamuz, jet 173, 383-409 (2018), arxiv:1707.02689v3, sec. 4, p. 11. lower bound k / t^{1+eps} on mistake probability proved in the paper. find a matching upper bound on the mistake probability p_t = p(a_t != theta) for gaussian private signals.">
+<article class="oq-card" data-tier="2" data-search="t2-27 hann-caruthers, martynov, and tamuz (2018): gaussian sequential learning upper bound ch. 11 solved w. hann-caruthers, v. v. martynov, and o. tamuz, jet 173, 383-409 (2018), arxiv:1707.02689v3, sec. 4, p. 11. solved as problem 244 in open_problems_solved.md. the exact order of p_t is exp(-(2√2/σ) √(log t)): there are positive constants c1 and c2, depending on σ, with c1 exp(-(2√2/σ) √(log t)) ≤ p_t ≤ c2 exp(-(2√2/σ) √(log t)) for all large t. lean. the constants are not computed, and whether p_t divided by the exponential has a limit is not shown. equal prior odds and gaussian signals only.">
   <div class="oq-head">
     <span class="oq-id">T2-27</span>
-    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-badge oq-solved">Solved</span>
     <span class="oq-chap">Ch. 11</span>
   </div>
   <h3>Hann-Caruthers, Martynov, and Tamuz (2018): Gaussian sequential learning upper bound</h3>
   <p class="oq-src"><strong>Source:</strong> W. Hann-Caruthers, V. V. Martynov, and O. Tamuz, JET 173, 383-409 (2018), arXiv:1707.02689v3, Sec. 4, p. 11.</p>
-  <p><strong>Already done:</strong> Lower bound k / t^{1+eps} on mistake probability proved in the paper.</p>
-  <p><strong>Still open:</strong> Find a matching upper bound on the mistake probability p_t = P(a_t != theta) for Gaussian private signals.</p>
+  <p><strong>Already done:</strong> Solved as Problem 244 in OPEN_PROBLEMS_SOLVED.md. The exact order of p_t is exp(-(2√2/σ) √(log t)): there are positive constants C1 and C2, depending on σ, with C1 exp(-(2√2/σ) √(log t)) ≤ p_t ≤ C2 exp(-(2√2/σ) √(log t)) for all large t. Lean.</p>
+  <p><strong>Still open:</strong> The constants are not computed, and whether p_t divided by the exponential has a limit is not shown. Equal prior odds and Gaussian signals only.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-28 arieli, babichenko, and mueller-frank (2021): universal sequential naive learning pairs ch. 11 open i. arieli, y. babichenko, and m. mueller-frank, sequential naive learning, arxiv:2101.02897v1, sec. 6, p. 19 (2024 wp sec. 4, p. 14). sharp sub-case identified (size-invariant continuous increasing belief formation functions g). characterize all pairs (g, sigma) of belief formation and decision rule that achieve universal asymptotic learning.">
   <div class="oq-head">
@@ -769,16 +769,16 @@
   <p><strong>Already done:</strong> <strong>Part solved in v53.73 as <a href="solved/cvitanic-gen-n.html">Problem 204 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, commit <code>02eaa8195</code>, 25/25 std axioms) constructs a <code>C^1</code> strictly IC smooth truth serum for <code>m = 2</code> and all <code>n = N + 1 &gt;= 3</code> with genuinely <code>N</code>-way strict matching bonus.</p>
   <p><strong>Still open:</strong> Complete iff characterization of C1 IC mechanisms in the m x n case with n &gt; 2.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-40 halpern, kehne, and tucker-foltz (2022): asymmetric interval disclosure ch. 12 13 solved problem 208 disclosure-full-k1 d. halpern, g. kehne, and j. tucker-foltz, can buyers reveal for a better deal?, ijcai 2022 (arxiv:2106.13882v2), conj. 3.2.">
+<article class="oq-card" data-tier="2" data-search="t2-40 halpern, kehne, and tucker-foltz (2022): interval disclosure by two buyers ch. 12, 13 solved d. halpern, g. kehne, and j. tucker-foltz, can buyers reveal for a better deal?, ijcai 2022 (arxiv:2106.13882v2), conj. 3.2 and 3.3. conjecture 3.2 solved in v53.82 as &lt;a href=&quot;solved/disclosure-full-k1.html&quot;&gt;problem 208&lt;/a&gt;: it is false, and over all finite interval partitions the welfare is at most 29/168 (our own bound, the supremum). conjecture 3.3 solved as problem 63 in open_problems_solved.md: it is true, no symmetric interval partition, finite or infinite, gives more than the 1/6 of no disclosure (lean). nothing in the two conjectures. not in lean: the equilibrium and auction steps.">
   <div class="oq-head">
     <span class="oq-id">T2-40</span>
-    <span class="oq-badge oq-part">Solved</span>
+    <span class="oq-badge oq-solved">Solved</span>
     <span class="oq-chap">Ch. 12, 13</span>
   </div>
-  <h3>Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure</h3>
-  <p class="oq-src"><strong>Source:</strong> D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.</p>
-  <p><strong>Already done:</strong> Solved in v53.82 as <a href="solved/disclosure-full-k1.html">Problem 208</a>: Conjecture 3.2 is false, and over all finite interval partitions the welfare is at most 29/168 (our own bound, the supremum).</p>
-  <p><strong>Still open:</strong> The symmetric conjecture with value 1/6, and formalizing the equilibrium and auction steps.</p>
+  <h3>Halpern, Kehne, and Tucker-Foltz (2022): interval disclosure by two buyers</h3>
+  <p class="oq-src"><strong>Source:</strong> D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2 and 3.3.</p>
+  <p><strong>Already done:</strong> Conjecture 3.2 solved in v53.82 as <a href="solved/disclosure-full-k1.html">Problem 208</a>: it is false, and over all finite interval partitions the welfare is at most 29/168 (our own bound, the supremum). Conjecture 3.3 solved as Problem 63 in OPEN_PROBLEMS_SOLVED.md: it is true, no symmetric interval partition, finite or infinite, gives more than the 1/6 of no disclosure (Lean).</p>
+  <p><strong>Still open:</strong> Nothing in the two conjectures. Not in Lean: the equilibrium and auction steps.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-41 frongillo (2025): infinite-time game-theoretic minimax duality ch. 10 partial lean r. frongillo, minimax duality in game-theoretic probability, arxiv:2512.21026v1, sec. 1.4 p. 11 and sec. 6.2 p. 61 (2025). non-full-support lift of example 4.17 to t = infinity verified in lean. printed full-support conjecture for countably infinite time and infinite outcome sets y = [-1,1] or r.">
   <div class="oq-head">
@@ -1531,7 +1531,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.143, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.144, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

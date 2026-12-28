@@ -1,0 +1,3 @@
+'SocialLearning.mistake_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocialLearning.no_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocialLearning.pub_is_bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
