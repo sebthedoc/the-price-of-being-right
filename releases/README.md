@@ -4,6 +4,7 @@ One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.m
 
 | Edition | Note | DOI of the edition |
 |---|---|---|
+| `v53.116` | [note](RELEASE_NOTES_v53.116.md) | not archived: no GitHub release, so no DOI |
 | `v53.115` | [note](RELEASE_NOTES_v53.115.md) | not archived: no GitHub release, so no DOI |
 | `v53.114` | [note](RELEASE_NOTES_v53.114.md) | not archived: no GitHub release, so no DOI |
 | `v53.113` | [note](RELEASE_NOTES_v53.113.md) | not archived: no GitHub release, so no DOI |

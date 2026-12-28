@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.116, 28 December 2026, 00:28 UTC
+
+Edition v53.116: Addition to card T2-63: Corollary 2 of Rostek and Yoon (Econometrica 2021) does not hold as stated, in either direction between its statements (ii) and (iii); an ex post equilibrium exists exactly when the inverse covariance matrix is a sum of positive definite blocks, one for each exchange. Lean checks this from the traders' first-order conditions; the step from equilibrium to those conditions is not formalised.
+
 ## v53.115, 28 December 2026, 00:16 UTC
 
 Edition v53.115: Addition under Problem 65: the same existence condition holds in the later model of Kyle, Obizhaeva and Wang in Trading in Crowded Markets (version of 17 February 2025), for 0 <= rho < 1. This extension is proved on paper, not in Lean; the journal version was not read. It is not a new entry.
