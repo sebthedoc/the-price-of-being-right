@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.140, 28 December 2026, 05:17 UTC
+
+Edition v53.140: Problem 99 (chance and common signals in market making) is now solved in whole: the converse the authors could not show does not hold in general (a Lean-checked example with a density positive on the whole interval), and it does hold when only one middle price fits. Counts: 230 solved, 179 in full and 51 in part.
+
 ## v53.139, 28 December 2026, 05:09 UTC
 
 Edition v53.139: Problem 99 (stays part): when several middle prices fit, the answer can fail: a Lean-checked example with a density on three separate intervals has a mixed equilibrium with other, random quotes. Counts unchanged: 230 solved, 178 in full and 52 in part.

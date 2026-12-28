@@ -5,6 +5,7 @@ Mixed Nash and correlated equilibria of the CONTINUOUS game, without their regul
 equilibrium has the pure-equilibrium quotes. `other_equilibrium`: without that assumption there is
 a value without atoms and a mixed equilibrium of two makers whose best quotes are random and are
 almost surely not the zero-profit quotes of any fixed point.
+`other_equilibrium_full_support`: the same with a density that is positive on all of `[0,1]`.
 -/
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -3009,26 +3010,38 @@ lemma u_two (ν : Measure ℝ) (s : Fin 2 → ℝ × ℝ) (i j : Fin 2) (hij : i
   rw [ask, bid]
 
 set_option maxHeartbeats 1600000 in
-/-- Without the assumption of a single fixed point there are other equilibria: a value with a
-density and a mixed equilibrium of two makers whose best ask has no atom, and whose best quotes are
-almost surely not the zero-profit quotes of any midpoint fixed point. -/
-theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
-    ∃ σ : Fin 2 → Measure (ℝ × ℝ), IsMSNE ν σ ∧ (∀ x, ∀ᵐ s ∂(Measure.pi σ), X s ≠ x) ∧
-      ∀ᵐ s ∂(Measure.pi σ), ∀ m, Fixed ν m → ¬ (X s = a ν m ∧ Y s = b ν m) := by
+/-- The equilibrium exists for every family of values, indexed by the half-spread `s`, that has
+mean `1/2`, is symmetric between the two sides, and has the profit formula of a flat middle
+window. -/
+lemma equilibrium_of (mk : ℝ → Measure ℝ)
+    (mkV : ∀ s : ℝ, 197/1000 ≤ s → s ≤ 203/1000 → Value (mk s))
+    (mkmu : ∀ s : ℝ, 197/1000 ≤ s → s ≤ 203/1000 → mu (mk s) = 1/2)
+    (mkB : ∀ s : ℝ, 197/1000 ≤ s → s ≤ 203/1000 → ∀ x y : ℝ,
+      B (mk s) x y = A (mk s) (1 - y) (1 - x))
+    (mkW : ∀ s : ℝ, 197/1000 ≤ s → s ≤ 203/1000 → ∀ X Y : ℝ, -(9/100) ≤ (X+Y)/2 →
+      (X+Y)/2 ≤ 9/100 → A (mk s) (1/2 + X) (1/2 + Y)
+        = X * (1/2 - 10/3 * ((X+Y)/2)) - s/2 + 10/3 * ((X+Y)/2)^2 / 2)
+    (mklow : ∀ s : ℝ, 197/1000 ≤ s → s ≤ 203/1000 → ∀ Z Xs Y : ℝ, -(1/2) ≤ Y →
+      -(1/5) ≤ (Z+Y)/2 → Z ≤ Xs → (Xs+Y)/2 = -(9/100) →
+      A (mk s) (1/2 + Z) (1/2 + Y) ≤ A (mk s) (1/2 + Xs) (1/2 + Y)) :
+    ∃ s : ℝ, 197/1000 ≤ s ∧ s ≤ 203/1000 ∧
+    ∃ σ : Fin 2 → Measure (ℝ × ℝ), IsMSNE (mk s) σ ∧
+      (∀ x, ∀ᵐ q ∂(Measure.pi σ), X q ≠ x) ∧
+      ∀ᵐ q ∂(Measure.pi σ), ∀ m, Fixed (mk s) m → ¬ (X q = a (mk s) m ∧ Y q = b (mk s) m) := by
   obtain ⟨κ, lam, α, f, fd, hκ0, hκ1, hl, hα, df, hfd, f0, hfb, heq⟩ := curve
   rw [abs_lt] at hl hα
   set s0 : ℝ := 1/5 + 3/10 * lam with hs0
   set c : ℝ := 2/5 * κ with hc
-  set k : ℝ := 5/2 * (s0 - 27/1000) with hk'
-  have hk : k ∈ Icc (2/5 : ℝ) (9/20) := by
-    constructor <;> rw [hk', hs0] <;> linarith [hl.1, hl.2]
   have hc0 : 0 < c := by rw [hc]; linarith
   have hc1 : c ≤ 1/2000 := by rw [hc]; linarith
   have hsb : 197/1000 ≤ s0 ∧ s0 ≤ 203/1000 := by
     constructor <;> rw [hs0] <;> linarith [hl.1, hl.2]
-  set ν := nu3 k with hν
-  have hV : Value ν := nu3_value hk
-  have hmu : mu ν = 1/2 := nu3_mu hk
+  set ν := mk s0 with hν
+  have hV : Value ν := mkV s0 hsb.1 hsb.2
+  have hmu : mu ν = 1/2 := mkmu s0 hsb.1 hsb.2
+  have flipB : ∀ x y : ℝ, B ν x y = A ν (1 - y) (1 - x) := mkB s0 hsb.1 hsb.2
+  have win := mkW s0 hsb.1 hsb.2
+  have low := mklow s0 hsb.1 hsb.2
   have fcont : Continuous f := continuous_iff_continuousAt.2 fun x => (df x).continuousAt
   have fmono : StrictMonoOn f (Icc 0 1) := by
     refine strictMonoOn_of_deriv_pos (convex_Icc _ _) fcont.continuousOn fun x hx => ?_
@@ -3076,10 +3089,8 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
       have h2 := abs_le.1 (fb w hw')
       have e : 1 - qa w = 1/2 + (-(s0 + c * f w)) := by simp only [hqa]; ring
       rw [e]
-      have h := nu3_A_window (s := s0) (X := s0 + c * f t) (Y := -(s0 + c * f w)) (by rw [← hk']; exact hk)
+      have h := win (s0 + c * f t) (-(s0 + c * f w))
         (by linarith [h1.1, h2.2]) (by linarith [h1.2, h2.1])
-      rw [← hk'] at h
-      rw [hν]
       simp only [hqa]
       rw [h, hs0, hc]; ring
     rw [intervalIntegral.integral_congr hpt, intervalIntegral.integral_const_mul]
@@ -3175,8 +3186,7 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
       constructor <;> rw [hY'] <;> linarith [h2.1, h2.2, hsb.1, hsb.2]
     have n' : -(9/100) ≤ (X'+Y')/2 ∧ (X'+Y')/2 ≤ 9/100 := by
       constructor <;> rw [hX', hY'] <;> linarith [h1.1, h1.2, h2.1, h2.2]
-    have hk2 : 5/2 * (s0 - 27/1000) ∈ Icc (2/5 : ℝ) (9/20) := by rw [← hk']; exact hk
-    have W := nu3_A_window (s := s0) (X := X') (Y := Y') hk2 n'.1 n'.2
+    have W := win X' Y' n'.1 n'.2
     have mono : ∀ Z : ℝ, Z ≤ X' → -(9/100) ≤ (Z+Y')/2 →
         Z * (1/2 - 10/3 * ((Z+Y')/2)) - s0/2 + 10/3 * ((Z+Y')/2)^2 / 2
           ≤ X' * (1/2 - 10/3 * ((X'+Y')/2)) - s0/2 + 10/3 * ((X'+Y')/2)^2 / 2 := by
@@ -3184,18 +3194,17 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
       have h : 0 ≤ (X' - Z) * (1/2 - 10/3 * (3 * Z + 3 * X' + 2 * Y') / 8) :=
         mul_nonneg (by linarith) (by linarith [bX.1, bY.1])
       linear_combination h
-    rw [e1, e2, e3, hν, hk', W]
+    rw [e1, e2, e3, W]
     rcases le_or_gt (-(9/100)) ((X0+Y')/2) with hn | hn
-    · rw [nu3_A_window hk2 hn (by linarith [n'.2])]
+    · rw [win X0 Y' hn (by linarith [n'.2])]
       exact mono X0 hX0'.le hn
-    · rw [nu3_A_below hk2 (by linarith [bY.2]) hn.le]
-      set Xs : ℝ := -(18/100) - Y' with hXs
+    · set Xs : ℝ := -(18/100) - Y' with hXs
       have hXs1 : Xs ≤ X' := by rw [hXs]; linarith [bY.2, bX.2]
       have hXsn : (Xs+Y')/2 = -(9/100) := by rw [hXs]; ring
-      have := mono Xs hXs1 (by rw [hXsn])
-      rw [hXsn] at this
       have hlt : X0 ≤ Xs := by rw [hXs]; linarith
-      linarith
+      refine le_trans (low X0 Xs Y' (by linarith [bY.2]) (by linarith [bY.2]) hlt hXsn) ?_
+      rw [win Xs Y' (by rw [hXsn]) (by rw [hXsn]; norm_num)]
+      exact mono Xs hXs1 (by rw [hXsn])
   have ask_nonpos : ∀ x, ∫ τ in (0:ℝ)..1, gA x τ ≤ 0 := by
     intro x
     have h00 : (0:ℝ) ∈ Icc (0:ℝ) 1 := by norm_num
@@ -3290,7 +3299,7 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
         have hlt : 1 - t < 1 - τ := (qa_mono.lt_iff_lt (refl t ht) (refl τ hτ)).1 h'
         have hm : min (qa t) (qa τ) = qa τ :=
           min_eq_right (qa_mono.monotoneOn hτ ht (by linarith))
-        rw [if_pos h, if_pos h', hm, hν, nu3_B hk]
+        rw [if_pos h, if_pos h', hm, flipB]
         have e1 : 1 - qb t = qa (1 - t) := by simp only [hqb]; ring
         have e2 : 1 - qa τ = qb (1 - τ) := by simp only [hqb, sub_sub_cancel]
         rw [e1, e2]
@@ -3324,7 +3333,7 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
       by_cases h : (1 - q.1) ≤ 1/2
       · rw [if_pos h]
         split
-        · rw [hν, nu3_B hk, ← hν]
+        · rw [flipB]
           exact A_nonpos hV (by rw [hmu]; exact h)
         · exact le_rfl
       · rw [if_neg h]
@@ -3332,7 +3341,7 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
         · rw [if_pos h', if_pos (iff.1 h'), eb]
           have hq1 : q.1 ≤ min q.2 (qa τ) := le_min hq.2.1 (by linarith [ha.1])
           refine le_trans (B_mono hV hq1 (min_le_right _ _)) (le_of_eq ?_)
-          rw [hν, nu3_B hk]
+          rw [flipB]
         · rw [if_neg h', if_neg (mt iff.2 h')]
   have flip : ∀ F : ℝ → ℝ, ∫ τ in (0:ℝ)..1, F (1 - τ) = ∫ τ in (0:ℝ)..1, F τ := fun F => by
     rw [intervalIntegral.integral_comp_sub_left, sub_self, sub_zero]
@@ -3535,17 +3544,13 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
     have eY : qb t2 = 1/2 + Y' := by simp only [hqb, hqa, hY']; ring
     have nb : -(1/500) ≤ n ∧ n ≤ 1/500 := by
       constructor <;> rw [hn, hX', hY'] <;> linarith [b1.1, b1.2, b2.1, b2.2]
-    have hk2 : 5/2 * (s0 - 27/1000) ∈ Icc (2/5 : ℝ) (9/20) := by rw [← hk']; exact hk
-    have W1 := nu3_A_window (s := s0) (X := X') (Y := Y') hk2 (by rw [← hn]; linarith [nb.1])
-      (by rw [← hn]; linarith [nb.2])
+    have W1 := win X' Y' (by rw [← hn]; linarith [nb.1]) (by rw [← hn]; linarith [nb.2])
     have e2 : (-Y' + -X')/2 = -n := by rw [hn]; ring
-    have W2 := nu3_A_window (s := s0) (X := -Y') (Y := -X') hk2 (by rw [e2]; linarith [nb.2])
-      (by rw [e2]; linarith [nb.1])
-    rw [← hk', ← hν] at W1 W2
+    have W2 := win (-Y') (-X') (by rw [e2]; linarith [nb.2]) (by rw [e2]; linarith [nb.1])
     rw [← hn] at W1
     rw [e2] at W2
     rw [eX, eY] at hA hB
-    rw [hν, nu3_B hk, ← hν] at hB
+    rw [flipB] at hB
     have c1 : 1 - (1/2 + Y') = 1/2 + -Y' := by ring
     have c2 : 1 - (1/2 + X') = 1/2 + -X' := by ring
     rw [c1, c2, W2] at hB
@@ -3568,13 +3573,271 @@ theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
     have := fmono.injOn m1 (refl t2 m2) this
     have hsum : t1 + t2 = p.1 + p.2 := min_add_max _ _
     exact a3 (by linarith)
-  refine ⟨ν, hV, nu3_ac k, fun _ => σ0, msne, noatom, ?_⟩
+  refine ⟨s0, hsb.1, hsb.2, fun _ => σ0, msne, noatom, ?_⟩
   filter_upwards [notnash] with s hs m hm
   rintro ⟨hx, hy⟩
   obtain ⟨g0, g1, hfix⟩ := hm
   have mid : (X s + Y s)/2 = m := by rw [hx, hy]; exact hfix
   exact hs ⟨by rw [A_eq hV mid g1, ← hx, sub_self, mul_zero],
     by rw [B_eq hV mid g0, ← hy, sub_self, mul_zero]⟩
+
+/-! #### The two values -/
+
+lemma nu3_range {s : ℝ} (h1 : 197/1000 ≤ s) (h2 : s ≤ 203/1000) :
+    5/2 * (s - 27/1000) ∈ Icc (2/5 : ℝ) (9/20) := by
+  constructor <;> linarith
+
+/-- Without the assumption of a single fixed point there are other equilibria: a value with a
+density and a mixed equilibrium of two makers whose best ask has no atom, and whose best quotes are
+almost surely not the zero-profit quotes of any midpoint fixed point. -/
+theorem other_equilibrium : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
+    ∃ σ : Fin 2 → Measure (ℝ × ℝ), IsMSNE ν σ ∧ (∀ x, ∀ᵐ s ∂(Measure.pi σ), X s ≠ x) ∧
+      ∀ᵐ s ∂(Measure.pi σ), ∀ m, Fixed ν m → ¬ (X s = a ν m ∧ Y s = b ν m) := by
+  have h := equilibrium_of (fun s => nu3 (5/2 * (s - 27/1000)))
+    (fun s h1 h2 => nu3_value (nu3_range h1 h2))
+    (fun s h1 h2 => nu3_mu (nu3_range h1 h2))
+    (fun s h1 h2 x y => nu3_B (nu3_range h1 h2))
+    (fun s h1 h2 X Y h3 h4 => nu3_A_window (nu3_range h1 h2) h3 h4)
+    (fun s h1 h2 Z Xs Y _ h3 h4 h5 => by
+      have hk := nu3_range h1 h2
+      rw [nu3_A_below hk h3 (by linarith), nu3_A_below hk (by linarith) h5.le]
+      linarith)
+  obtain ⟨s, h1, h2, σ, h3⟩ := h
+  exact ⟨_, nu3_value (nu3_range h1 h2), nu3_ac _, σ, h3⟩
+
+/-- the same value with density `1/50` added on both sides of the window, and the two clusters
+moved so that the profits near the middle do not change -/
+def nu4 (k : ℝ) : Measure ℝ :=
+  ENNReal.ofReal (10/3) • volume.restrict (Icc (41/100) (59/100))
+  + ENNReal.ofReal (1/50) • volume.restrict (Icc 0 (41/100))
+  + ENNReal.ofReal (1/50) • volume.restrict (Icc (59/100) 1)
+  + ENNReal.ofReal (959/200) • volume.restrict (Icc (1/2 - k - 1/50) (1/2 - k + 1/50))
+  + ENNReal.ofReal (959/200) • volume.restrict (Icc (1/2 + k - 1/50) (1/2 + k + 1/50))
+
+lemma int_nu4 {k : ℝ} (hk : k ∈ Icc (2/5 : ℝ) (9/20)) {F : ℝ → ℝ} (hF : Measurable F) {C : ℝ}
+    (hC : ∀ v ∈ Icc (0:ℝ) 1, |F v| ≤ C) :
+    ∫ v, F v ∂(nu4 k) = 10/3 * (∫ v in (41/100:ℝ)..(59/100), F v)
+      + 1/50 * (∫ v in (0:ℝ)..(41/100), F v)
+      + 1/50 * (∫ v in (59/100:ℝ)..1, F v)
+      + 959/200 * (∫ v in (1/2 - k - 1/50)..(1/2 - k + 1/50), F v)
+      + 959/200 * (∫ v in (1/2 + k - 1/50)..(1/2 + k + 1/50), F v) := by
+  obtain ⟨k1, k2⟩ := hk
+  have h1 := int_piece hF hC (p := 41/100) (q := 59/100) (w := 10/3) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have h2 := int_piece hF hC (p := 0) (q := 41/100) (w := 1/50) le_rfl (by norm_num)
+    (by norm_num) (by norm_num)
+  have h3 := int_piece hF hC (p := 59/100) (q := 1) (w := 1/50) (by norm_num) (by norm_num)
+    le_rfl (by norm_num)
+  have h4 := int_piece hF hC (p := 1/2 - k - 1/50) (q := 1/2 - k + 1/50) (w := 959/200)
+    (by linarith) (by linarith) (by linarith) (by norm_num)
+  have h5 := int_piece hF hC (p := 1/2 + k - 1/50) (q := 1/2 + k + 1/50) (w := 959/200)
+    (by linarith) (by linarith) (by linarith) (by norm_num)
+  unfold nu4
+  rw [integral_add_measure (((h1.1.add_measure h2.1).add_measure h3.1).add_measure h4.1) h5.1,
+    integral_add_measure ((h1.1.add_measure h2.1).add_measure h3.1) h4.1,
+    integral_add_measure (h1.1.add_measure h2.1) h3.1, integral_add_measure h1.1 h2.1,
+    h1.2, h2.2, h3.2, h4.2, h5.2]
+
+lemma nu4_value {k : ℝ} (hk : k ∈ Icc (2/5 : ℝ) (9/20)) : Value (nu4 k) := by
+  obtain ⟨k1, k2⟩ := id hk
+  refine ⟨⟨?_⟩, ?_, ?_⟩
+  · simp only [nu4, Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply,
+      Measure.restrict_apply_univ, Real.volume_Icc, smul_eq_mul]
+    rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_mul (by norm_num),
+      ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_mul (by norm_num),
+      ← ENNReal.ofReal_mul (by norm_num)]
+    have e1 : (10/3 : ℝ) * (59/100 - 41/100) = 3/5 := by norm_num
+    have e2 : (1/50 : ℝ) * (41/100 - 0) = 41/5000 := by norm_num
+    have e3 : (1/50 : ℝ) * (1 - 59/100) = 41/5000 := by norm_num
+    have e4 : (959/200 : ℝ) * (1/2 - k + 1/50 - (1/2 - k - 1/50)) = 959/5000 := by ring
+    have e5 : (959/200 : ℝ) * (1/2 + k + 1/50 - (1/2 + k - 1/50)) = 959/5000 := by ring
+    rw [e1, e2, e3, e4, e5, ← ENNReal.ofReal_add (by norm_num) (by norm_num),
+      ← ENNReal.ofReal_add (by norm_num) (by norm_num),
+      ← ENNReal.ofReal_add (by norm_num) (by norm_num),
+      ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
+    norm_num
+  · exact ⟨fun x => by simp [nu4, measure_singleton]⟩
+  · unfold nu4
+    have key : ∀ (p q : ℝ), 0 ≤ p → q ≤ 1 → ∀ c : ENNReal,
+        ∀ᵐ v ∂(c • volume.restrict (Icc p q)), v ∈ Icc (0:ℝ) 1 := fun p q hp hq c => by
+      refine Measure.ae_smul_measure ?_ c
+      filter_upwards [ae_restrict_mem measurableSet_Icc] with v hv
+      exact ⟨le_trans hp hv.1, le_trans hv.2 hq⟩
+    simp only [ae_add_measure_iff]
+    exact ⟨⟨⟨⟨key _ _ (by norm_num) (by norm_num) _, key _ _ le_rfl (by norm_num) _⟩,
+      key _ _ (by norm_num) le_rfl _⟩, key _ _ (by linarith) (by linarith) _⟩,
+      key _ _ (by linarith) (by linarith) _⟩
+
+lemma nu4_ac (k : ℝ) : nu4 k ≪ volume := by
+  have h : ∀ (s : Set ℝ) (c : ENNReal), c • volume.restrict s ≪ volume := fun s c =>
+    Measure.smul_absolutelyContinuous.trans Measure.absolutelyContinuous_restrict
+  exact ((((h _ _).add_left (h _ _)).add_left (h _ _)).add_left (h _ _)).add_left (h _ _)
+
+/-- the density is at least `1/50` on all of `[0,1]` -/
+lemma nu4_full (k : ℝ) : ENNReal.ofReal (1/50) • volume.restrict (Icc (0:ℝ) 1) ≤ nu4 k := by
+  refine Measure.le_iff.2 fun S hS => ?_
+  simp only [nu4, Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  have cover : volume.restrict (Icc (0:ℝ) 1) S
+      ≤ volume.restrict (Icc (41/100 : ℝ) (59/100)) S + volume.restrict (Icc (0:ℝ) (41/100)) S
+        + volume.restrict (Icc (59/100 : ℝ) 1) S := by
+    have e : Icc (0:ℝ) 1 = Icc 0 (41/100) ∪ Icc (41/100) (59/100) ∪ Icc (59/100) 1 := by
+      rw [Icc_union_Icc_eq_Icc (by norm_num) (by norm_num),
+        Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)]
+    rw [e]
+    refine le_trans (Measure.restrict_union_le _ _ S) ?_
+    rw [Measure.add_apply]
+    refine add_le_add (le_trans (Measure.restrict_union_le _ _ S) ?_) le_rfl
+    rw [Measure.add_apply, add_comm]
+  refine le_trans (mul_le_mul_right cover _) ?_
+  rw [mul_add, mul_add]
+  refine le_trans ?_ le_self_add
+  refine le_trans ?_ le_self_add
+  refine add_le_add (add_le_add (mul_le_mul_left ?_ _) le_rfl) le_rfl
+  exact ENNReal.ofReal_le_ofReal (by norm_num)
+
+lemma nu4_mu {k : ℝ} (hk : k ∈ Icc (2/5 : ℝ) (9/20)) : mu (nu4 k) = 1/2 := by
+  unfold mu
+  rw [int_nu4 hk (F := fun v => v) measurable_id (C := 1) (fun v hv => by
+    rw [abs_of_nonneg hv.1]; exact hv.2)]
+  simp only [integral_id]; ring
+
+lemma nu4_flip {k : ℝ} (hk : k ∈ Icc (2/5 : ℝ) (9/20)) {F : ℝ → ℝ} (hF : Measurable F) {C : ℝ}
+    (hC : ∀ v ∈ Icc (0:ℝ) 1, |F v| ≤ C) :
+    ∫ v, F v ∂(nu4 k) = ∫ v, F (1 - v) ∂(nu4 k) := by
+  have hC' : ∀ v ∈ Icc (0:ℝ) 1, |F (1 - v)| ≤ C := fun v hv =>
+    hC _ ⟨by linarith [hv.2], by linarith [hv.1]⟩
+  rw [int_nu4 hk hF hC, int_nu4 hk (F := fun v => F (1 - v)) (by fun_prop) hC']
+  simp only [intervalIntegral.integral_comp_sub_left]
+  have e1 : (1:ℝ) - 59/100 = 41/100 := by norm_num
+  have e2 : (1:ℝ) - 41/100 = 59/100 := by norm_num
+  have e3 : 1 - (1/2 - k + 1/50) = 1/2 + k - 1/50 := by ring
+  have e4 : 1 - (1/2 - k - 1/50) = 1/2 + k + 1/50 := by ring
+  have e5 : 1 - (1/2 + k + 1/50) = 1/2 - k - 1/50 := by ring
+  have e6 : 1 - (1/2 + k - 1/50) = 1/2 - k + 1/50 := by ring
+  have e7 : (1:ℝ) - 1 = 0 := by norm_num
+  have e8 : (1:ℝ) - 0 = 1 := by norm_num
+  rw [e1, e2, e3, e4, e5, e6, e7, e8]; ring
+
+lemma nu4_B {k : ℝ} (hk : k ∈ Icc (2/5 : ℝ) (9/20)) {x y : ℝ} :
+    B (nu4 k) x y = A (nu4 k) (1 - y) (1 - x) := by
+  unfold B A
+  rw [nu4_flip hk (F := fun v => if v < (x+y)/2 then v - y else 0)
+    (Measurable.ite (measurableSet_lt measurable_id measurable_const)
+      (measurable_id.sub_const y) measurable_const) (C := 1 + |y|) (fun v hv => by
+      split
+      · have := abs_sub v y
+        rw [abs_of_nonneg hv.1] at this
+        linarith [hv.2]
+      · rw [abs_zero]; positivity)]
+  refine integral_congr_ae (ae_of_all _ fun v => ?_)
+  have h : (1 - v < (x+y)/2) ↔ ((1 - y + (1 - x))/2 < v) := by
+    constructor <;> intro h <;> linarith
+  have e : 1 - v - y = 1 - y - v := by ring
+  simp only [h, e]
+
+/-- the ask-side profit, split into the pieces that the midpoint can cut -/
+lemma nu4_A_split {k : ℝ} (hk : k ∈ Icc (2/5 : ℝ) (9/20)) {x y : ℝ}
+    (h1 : 3/10 ≤ (x+y)/2) (h2 : (x+y)/2 ≤ 7/10) :
+    A (nu4 k) x y = 10/3 * (∫ v in (41/100:ℝ)..(59/100), (if (x+y)/2 < v then x - v else 0))
+      + 1/50 * (∫ v in (0:ℝ)..(41/100), (if (x+y)/2 < v then x - v else 0))
+      + 1/50 * (∫ v in (59/100:ℝ)..1, (if (x+y)/2 < v then x - v else 0))
+      + 959/5000 * (x - 1/2 - k) := by
+  obtain ⟨k1, k2⟩ := id hk
+  set m := (x+y)/2 with hm
+  unfold A
+  rw [← hm, int_nu4 hk (F := fun v => if m < v then x - v else 0)
+    (Measurable.ite (measurableSet_lt measurable_const measurable_id)
+      (measurable_id.const_sub x) measurable_const) (C := |x| + 1) (fun v hv => by
+      split
+      · have := abs_sub x v
+        rw [abs_of_nonneg hv.1] at this
+        linarith [hv.2]
+      · rw [abs_zero]; positivity)]
+  have low : ∫ v in (1/2 - k - 1/50)..(1/2 - k + 1/50), (if m < v then x - v else 0) = 0 := by
+    rw [intervalIntegral.integral_congr (g := fun _ => (0:ℝ)) (fun v hv => ?_),
+      intervalIntegral.integral_zero]
+    rw [uIcc_of_le (by linarith)] at hv
+    exact if_neg (not_lt.2 (by linarith [hv.2]))
+  have high : ∫ v in (1/2 + k - 1/50)..(1/2 + k + 1/50), (if m < v then x - v else 0)
+      = (x - 1/2 - k)/25 := by
+    rw [intervalIntegral.integral_congr (g := fun v => x - v) (fun v hv => ?_),
+      intervalIntegral.integral_sub intervalIntegrable_const intervalIntegral.intervalIntegrable_id,
+      intervalIntegral.integral_const, integral_id, smul_eq_mul]
+    · ring
+    rw [uIcc_of_le (by linarith)] at hv
+    exact if_pos (by linarith [hv.1])
+  rw [low, high]; ring
+
+lemma int_all_above {p q m x : ℝ} (h1 : m ≤ p) (h2 : p ≤ q) :
+    ∫ v in p..q, (if m < v then x - v else 0) = x * (q - p) - (q^2 - p^2)/2 := by
+  have w : ∫ v in p..q, (if m < v then x - v else 0) = ∫ v in p..q, (x - v) := by
+    refine intervalIntegral.integral_congr_ae (ae_of_all _ fun v hv => ?_)
+    rw [uIoc_of_le h2] at hv
+    exact if_pos (lt_of_le_of_lt h1 hv.1)
+  rw [w, intervalIntegral.integral_sub intervalIntegrable_const
+    intervalIntegral.intervalIntegrable_id, intervalIntegral.integral_const, integral_id,
+    smul_eq_mul]
+  ring
+
+lemma int_none_above {p q m x : ℝ} (h1 : q ≤ m) (h2 : p ≤ q) :
+    ∫ v in p..q, (if m < v then x - v else 0) = 0 := by
+  rw [intervalIntegral.integral_congr (g := fun _ => (0:ℝ)) (fun v hv => ?_),
+    intervalIntegral.integral_zero]
+  rw [uIcc_of_le h2] at hv
+  exact if_neg (not_lt.2 (le_trans hv.2 h1))
+
+/-- the position of the clusters that gives half-spread `s` -/
+def k4 (s : ℝ) : ℝ := 5000/959 * (s/2 - 15919/1000000)
+
+lemma nu4_range {s : ℝ} (h1 : 197/1000 ≤ s) (h2 : s ≤ 203/1000) :
+    k4 s ∈ Icc (2/5 : ℝ) (9/20) := by
+  unfold k4; constructor <;> linarith
+
+lemma nu4_A_window {s X Y : ℝ} (hk : k4 s ∈ Icc (2/5 : ℝ) (9/20))
+    (h1 : -(9/100) ≤ (X+Y)/2) (h2 : (X+Y)/2 ≤ 9/100) :
+    A (nu4 (k4 s)) (1/2 + X) (1/2 + Y)
+      = X * (1/2 - 10/3 * ((X+Y)/2)) - s/2 + 10/3 * ((X+Y)/2)^2 / 2 := by
+  have e : (1/2 + X + (1/2 + Y))/2 = 1/2 + (X+Y)/2 := by ring
+  rw [nu4_A_split hk (by rw [e]; linarith) (by rw [e]; linarith), e,
+    int_above (by linarith) (by linarith), int_none_above (by linarith) (by norm_num),
+    int_all_above (by linarith) (by norm_num)]
+  unfold k4; ring
+
+lemma nu4_A_low {s Z Xs Y : ℝ} (hk : k4 s ∈ Icc (2/5 : ℝ) (9/20)) (hY : -(1/2) ≤ Y)
+    (h1 : -(1/5) ≤ (Z+Y)/2) (h2 : Z ≤ Xs) (h3 : (Xs+Y)/2 = -(9/100)) :
+    A (nu4 (k4 s)) (1/2 + Z) (1/2 + Y) ≤ A (nu4 (k4 s)) (1/2 + Xs) (1/2 + Y) := by
+  have e : ∀ W : ℝ, (1/2 + W + (1/2 + Y))/2 = 1/2 + (W+Y)/2 := fun W => by ring
+  set n := (Z+Y)/2 with hn
+  have hZ : Z = 2 * n - Y := by rw [hn]; ring
+  have hXs : Xs = -(18/100) - Y := by linarith
+  have hn9 : n ≤ -(9/100) := by rw [hn]; linarith
+  rw [nu4_A_split hk (by rw [e, ← hn]; linarith) (by rw [e, ← hn]; linarith),
+    nu4_A_split hk (by rw [e, h3]; norm_num) (by rw [e, h3]; norm_num), e, e, ← hn, h3,
+    int_all_above (m := 1/2 + n) (p := 41/100) (q := 59/100) (by linarith) (by norm_num),
+    int_above (m := 1/2 + n) (p := 0) (q := 41/100) (by linarith) (by linarith),
+    int_all_above (m := 1/2 + n) (p := 59/100) (q := 1) (by linarith) (by norm_num),
+    int_above (m := 1/2 + -(9/100)) (p := 41/100) (q := 59/100) (by norm_num) (by norm_num),
+    int_none_above (m := 1/2 + -(9/100)) (p := 0) (q := 41/100) (by norm_num) (by norm_num),
+    int_all_above (m := 1/2 + -(9/100)) (p := 59/100) (q := 1) (by norm_num) (by norm_num)]
+  have pos : 0 ≤ (-(9/100) - n) * (8/5 - 1/50 * (1/2 + Z - (41/100 + (1/2 + n))/2)) :=
+    mul_nonneg (by linarith) (by rw [hZ]; linarith)
+  rw [hXs, hZ]; rw [hZ] at pos
+  linear_combination pos
+
+/-- The same as `other_equilibrium`, for a value whose density is positive on all of `[0,1]`, so
+that its support is the whole interval. -/
+theorem other_equilibrium_full_support : ∃ ν : Measure ℝ, Value ν ∧ ν ≪ volume ∧
+    ENNReal.ofReal (1/50) • volume.restrict (Icc (0:ℝ) 1) ≤ ν ∧
+    ∃ σ : Fin 2 → Measure (ℝ × ℝ), IsMSNE ν σ ∧ (∀ x, ∀ᵐ s ∂(Measure.pi σ), X s ≠ x) ∧
+      ∀ᵐ s ∂(Measure.pi σ), ∀ m, Fixed ν m → ¬ (X s = a ν m ∧ Y s = b ν m) := by
+  have h := equilibrium_of (fun s => nu4 (k4 s))
+    (fun s h1 h2 => nu4_value (nu4_range h1 h2))
+    (fun s h1 h2 => nu4_mu (nu4_range h1 h2))
+    (fun s h1 h2 x y => nu4_B (nu4_range h1 h2))
+    (fun s h1 h2 X Y h3 h4 => nu4_A_window (nu4_range h1 h2) h3 h4)
+    (fun s h1 h2 Z Xs Y h3 h4 h5 h6 => nu4_A_low (nu4_range h1 h2) h3 h4 h5 h6)
+  obtain ⟨s, h1, h2, σ, h3⟩ := h
+  exact ⟨_, nu4_value (nu4_range h1 h2), nu4_ac _, nu4_full _, σ, h3⟩
 
 end OF
 
@@ -3585,3 +3848,4 @@ end OF
 #print axioms OF.unif_equilibrium
 #print axioms OF.unif_fixed
 #print axioms OF.other_equilibrium
+#print axioms OF.other_equilibrium_full_support

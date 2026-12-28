@@ -60,4 +60,4 @@ If $H$ has several fixed points, only the first part of the theorem holds. Wheth
 
 ## Other equilibria
 
-When several middle prices fit there can be other mixed equilibria. The example and its proof are in [Main.lean](Main.lean), theorem `OF.other_equilibrium`; they are not written out here.
+When several middle prices fit there can be other mixed equilibria, also with a density positive on the whole interval from 0 to 1. The example and its proof are in [Main.lean](Main.lean), theorem `OF.other_equilibrium_full_support`; they are not written out here.

@@ -1564,9 +1564,9 @@
     "question": "Can market makers who quote at random or follow a common signal end up at other prices than those of the plain equilibrium?",
     "source": "Onger and Foscari",
     "place": "arXiv 2610.30891, version 1, 2026, page 11",
-    "answer": "Part. If only one middle price fits, every mixed and correlated equilibrium has the zero-profit best quotes. If several fit this can fail: an example with a density on three separate intervals has a mixed equilibrium with other, random quotes.",
+    "answer": "Not in general. With a density positive on all of [0,1] there can be mixed equilibria that are neither passive randomisation nor a signal choosing among pure equilibria. If only one middle price fits, the converse does hold, for every mixed and correlated equilibrium.",
     "theorems": [
-      "OF.other_equilibrium",
+      "OF.other_equilibrium_full_support",
       "OF.lower",
       "OF.upper",
       "OF.all_equilibria_trivial",
@@ -1575,7 +1575,7 @@
       "OF.unif_fixed"
     ],
     "edition": "v53.29",
-    "part": true
+    "part": false
   },
   {
     "name": "fayazbakhsh-fazli-2026-belief-conjectures-finite-witness",

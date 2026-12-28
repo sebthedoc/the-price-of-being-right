@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5912 items, 11244 records.
+5912 items, 11245 records.
 
 | State | Items |
 |---|---:|
@@ -37,7 +37,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `242` | Entry 242 (Liu asymmetric learning rate): both bounds in Lean | lean | 2026-12-28 06:33 | claude-sonnet-5-6 | pass | 1 |
 | `243` | First-price learners: repeated auction as one Lean theorem | lean | 2026-12-28 05:35 | claude-sonnet-5-6 | pass | 2 |
 | `88` | Entry 88: angle condition on price paths touching the edge | lean | 2026-12-28 06:58 | claude-sonnet-5-6 | pass | 1 |
-| `99` | Entry 99: other mixed equilibria when several middle prices fit | lean | 2026-12-28 07:08 | claude-sonnet-5-6 | pass | 1 |
+| `99` | Entry 99: other mixed equilibria when several middle prices fit | lean | 2026-12-28 07:16 | claude-sonnet-5-6 | pass | 2 |
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
 | `T2-66` | Revenue share of a first-price auction with value-by-value learners | lean | 2026-12-28 04:15 | claude-sonnet-5-6 | pass | 1 |
 | `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |
