@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.180, 28 December 2026, 23:20 UTC
+
+Edition v53.180: Disagreements page: two further cases, Rochet and Tirole (Journal of the European Economic Association, 2003), Proposition 5(2), captive buyers; and Freixas, Parigi and Rochet (Journal of Money, Credit and Banking, 2000), Proposition 6. The page now lists 28 cases; counts of solved problems are unchanged.
+
 ## v53.179, 28 December 2026, 22:20 UTC
 
 Edition v53.179: Disagreements page: a twenty-sixth case, Matějka and McKay (American Economic Review, 2015), Propositions 3 and 5. The page now lists 26 cases; counts of solved problems are unchanged.

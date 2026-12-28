@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5945 items, 11288 records.
+5947 items, 11290 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 258 |
+| changed | 260 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -70,10 +70,12 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `case-F10` | Disagreements: de Castro, Galvao and Nunes (2025), Theorem A.30 | lean | 2026-12-28 17:45 | claude-sonnet-5-6 | pass | 1 |
 | `case-F4` | Disagreements: Awaya and Krishna (2025), Theorem 2(i) | lean | 2026-12-28 17:35 | claude-sonnet-5-6 | pass | 1 |
 | `case-F7` | Disagreements: Finster, Goldberg and Lock (2025), Proposition 4 | lean | 2026-12-28 17:29 | claude-sonnet-5-6 | pass | 1 |
+| `case-FPR6` | Disagreements: Freixas, Parigi and Rochet (2000), Proposition 6 | lean | 2026-12-29 01:18 | claude-sonnet-5-6 | pass | 1 |
 | `case-HV1` | Disagreements: Hellwig and Veldkamp (2009), Proposition 1 | lean | 2026-12-29 00:11 | claude-sonnet-5-6 | pass | 1 |
 | `case-LV7` | Disagreements: Levin (2003), Theorem 7, effort bound | lean | 2026-12-28 22:11 | claude-sonnet-5-6 | pass | 1 |
 | `case-MM35` | Disagreements: Matejka and McKay (2015), Propositions 3 and 5 | lean | 2026-12-29 00:18 | claude-sonnet-5-6 | pass | 1 |
 | `case-NG5` | Disagreements: Galeotti et al. (2010), Proposition 5, second sentence | lean | 2026-12-28 22:54 | claude-sonnet-5-6 | pass | 1 |
+| `case-RT5` | Disagreements: Rochet and Tirole (2003), Proposition 5(2), captive buyers | lean | 2026-12-29 01:18 | claude-sonnet-5-6 | pass | 1 |
 | `case-SX4` | Disagreements: Scheinkman and Xiong (2003), Proposition 4, finiteness sentence | lean | 2026-12-28 22:03 | claude-sonnet-5-6 | pass | 1 |
 | `case-VV1` | Disagreements: Vayanos and Vila (2021), Theorem 1, existence | lean | 2026-12-28 22:08 | claude-sonnet-5-6 | pass | 1 |
 | `cetin-waelbroeck-competing-insiders` | Cetin-Waelbroeck conjecture disproved, Lean-checked | lean | 2026-12-28 03:31 | claude-sonnet-5-6 | pass | 1 |

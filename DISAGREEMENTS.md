@@ -744,6 +744,63 @@ We read the published article and the journal's online appendix. We found no pub
 
 ---
 
+## 27. When loyal customers lower the price they pay (`rochet-tirole-2003-captive-buyers`)
+
+### (a) Published statement
+- J.-C. Rochet and J. Tirole, "Platform Competition in Two-Sided Markets", Journal of the European Economic Association 1(4) (2003), 990-1029, 10.1162/154247603322493212, Proposition 5(2), p.1008: "The same result holds under competition between associations, except that the comparative statics with respect to captive buyers requires a regularity condition." For captive buyers the result referred to is that the seller price decreases and the buyer price moves in the opposite direction.
+- The regularity condition is defined on p.1023: the authors "postulate that dpsi/dpB > 0", where psi = 0 is the equation of the equilibrium buyer price pB.
+- The wording was read on the publisher's site and agrees with the authors' working paper of 13 December 2002, where the proof and the model were checked.
+
+### (b) Our result
+The statement about captive buyers does not hold as stated. Under the paper's regularity condition the buyer price moves with the sign of 2σ − 1, where σ is the buyers' singlehoming index. The printed direction holds for σ > 1/2 and is reversed for σ < 1/2. The last line of the printed proof reduces to (−λ0/(d + θ))(2σ − 1) < 0, which needs σ > 1/2; this is not assumed.
+
+In an example from the paper's own Hotelling model, with δ/Δ = 3/2 and σ = 2/5, adding a captive mass of 5/99 per platform moves the buyer price from 1/2 to 16/33 and the seller price from 1/2 to 17/33.
+
+The two opposing effects that the authors describe are right. Which of them is larger depends on σ. The monopoly and marquee-buyer results are not disputed and were not examined.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** the sign formula for general differentiable demands (`RT5.sign_price`), the printed direction when σ > 1/2 (`RT5.printed_direction`), and the example with all the stated assumptions, where no other buyer price gives a platform more volume (`RT5.counterexample`, `RT5.not_prop52_captive`). Only the standard axioms are used.
+- **Stays on paper:** that the Lean definitions say what the paper says; that the first-order condition is necessary for equilibrium in general; uniqueness of the equilibrium and asymmetric equilibria.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/rochet-tirole-2003-captive-buyers/RT5.lean`](proofs/disagreements/rochet-tirole-2003-captive-buyers/RT5.lean) (SHA-256: `0dbaa2e995634c236ac9c6a4ff26853e430faaa8be5cee7aa543364e36156771`). The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 29 December 2026. The search was not exhaustive. If our reading of Proposition 5(2) is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
+## 28. Which banks fail when the money centre closes (`freixas-parigi-rochet-2000-too-big-to-fail`)
+
+### (a) Published statement
+- X. Freixas, B. Parigi and J.-C. Rochet, "Systemic Risk, Interbank Relations, and Liquidity Provision by the Central Bank", Journal of Money, Credit and Banking 32(3) (2000), 611-638, 10.2307/2601198, Proposition 6, p.628: "(i) If λ > α(1/D0 − 1/R), the liquidation of bank 1 triggers the liquidation of all other banks (too-big-to-fail); (ii) If λ < 2α/D0, liquidation of banks 2 or 3 does not trigger the liquidation of any of the other two banks."
+- Bank 1 is the money centre. λ is the share of depositors who consume elsewhere, α the early liquidation value of a unit, D0 the early withdrawal payment and R the later return.
+
+### (b) Our result
+Neither part holds as printed.
+
+(i) Take α = 1/2, D0 = 1, R = 2 and λ = 13/50, above the printed threshold 1/4. After the money centre is closed, the two other banks can both keep their depositors: each deposit is worth 48/37 > D0 by the balance sheet equation (13). It stays above D0 (32/29) if the symmetric form, equation (16), is used instead.
+
+(ii) Take α = 1/2, D0 = 1, R = 21/20 and λ = 1/2, below the printed bound 1. After a peripheral bank is closed, the only equilibrium is a run on both remaining banks.
+
+In the printed proof, the formula for D2 in (i) does not follow from equation (13) (a division by 1 − λ is missing), and the coefficient of D1 in equation (21), used for (ii), agrees with (13) only if D0 = α.
+
+The exact conditions, with a depositor who is indifferent allowed to stay, are these. Both peripheral banks are run after the money centre closes, in every equilibrium, if and only if α(R − D0) < λD0(R − α). There is no contagion from a peripheral bank if and only if λD0/α < 2 and 1 + 3h − h(1 + h)D0/α ≥ (D0/R)(1 + 2h − h²), where h = λ/2. These conditions are ours, not the paper's.
+
+The paper's message that the money centre is the more dangerous bank to close holds. The other propositions are not disputed.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** both counterexamples (`FPR6.example_i_robust`, `FPR6.example_i_eq16`, `FPR6.example_ii`, `FPR6.prop6i_false`, `FPR6.prop6ii_false`), the two exact conditions (`FPR6.repair_i`, `FPR6.repair_i_every`, `FPR6.repair_ii`) and the ordering of centre and periphery (`FPR6.central_harmless_imp_peripheral_harmless`). Only the standard axioms are used.
+- **Stays on paper:** that the Lean definitions say what the paper says. "Triggers" is read by the paper's own test, whether everyone staying is still an equilibrium. A reading as "a run is possible" would not save the proposition: when D0 ≥ α a run of all depositors is an equilibrium for every λ, so the threshold in (i) would say nothing and (ii) would be false.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/freixas-parigi-rochet-2000-too-big-to-fail/FPR6.lean`](proofs/disagreements/freixas-parigi-rochet-2000-too-big-to-fail/FPR6.lean) (SHA-256: `f687a365e56ed6c241092fa41941d49ba60d1c9b64badc281679fb3e71774af7`). The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 29 December 2026. The article was reprinted in an Oxford University Press volume (2002) and in J.-C. Rochet's book "Why Are There So Many Banking Crises?" (Princeton University Press); we have not read either reprint, so a correction there cannot be excluded. The search was not exhaustive. If our reading of Proposition 6 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
