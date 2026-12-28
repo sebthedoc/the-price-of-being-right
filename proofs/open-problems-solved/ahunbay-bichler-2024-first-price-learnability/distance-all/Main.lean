@@ -1153,7 +1153,7 @@ variable {k : ℕ} {S R : Type*} [MeasurableSpace S] [MeasurableSpace R]
 variable (σ : Measure S) (ρ : Measure R) [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ]
 variable (hk : 1 ≤ k)
 
-/-! ## 1. One pointwise inequality -/
+/-! ## 1. One pointwise inequality for Lemmas 1, 2 and consequence (M) -/
 
 lemma ν_lt {r : ℝ} (h1 : r ≤ 1) : ν ρ {z | z.1 < r} = ENNReal.ofReal r := by
   have : {z : ℝ × R | z.1 < r} = Iio r ×ˢ univ := by ext z; simp
@@ -1968,7 +1968,7 @@ lemma sq_le {a s : ℝ} (ha : a ∈ Icc (0:ℝ) 1) (hs : s ∈ Icc (0:ℝ) 1) :
   rw [div_le_iff₀ (by positivity)] at key
   linarith
 
-/-- (0.1): `(min(m, β 1) - β a)² ≤ 2 k vb D(m, β a)`. -/
+/-- `(min(m, β 1) - β a)² ≤ 2 k vb D(m, β a)`. -/
 lemma breg_ge {m a : ℝ} (m0 : 0 ≤ m) (ha : a ∈ Icc (0:ℝ) 1) :
     (min m (bb v k 1) - bb v k a)^2 ≤ 2 * (k * vb) * breg v k m a := by
   have one : (1:ℝ) ∈ Icc (0:ℝ) 1 := ⟨zero_le_one, le_rfl⟩
@@ -2138,7 +2138,7 @@ lemma reg_real (hv : Bdd v vb) (r : Fin (k+1) → ℝ → ℝ) (r0 : ∀ i t, 0 
     unfold xs; linarith
 
 include hk in
-/-- **Theorem 1**, with `D₁ = Vd + Dp`: `Q + D₁ ≤ ρ + (N-1) E[v(t_max) - v(t_w)]`, the overshoot
+/-- The main inequality, with `D₁ = Vd + Dp`: `Q + D₁ ≤ ρ + (N-1) E[v(t_max) - v(t_w)]`, the overshoot
 and `D₁` are at most `ρ`, and `Σ_i ∫ (N-1) x_i(t)/t ≤ ρ`. -/
 theorem master (hv : Bdd v vb) (r : Fin (k+1) → ℝ → ℝ) (rm : ∀ i, Measurable (r i))
     (r0 : ∀ i t, 0 ≤ r i t) (hR : Regret σ ρ hk G v r) (hρ : wreg r ≠ ∞) :
@@ -3153,7 +3153,7 @@ lemma bb_pos (hv : Bdd v vb) (hk : 1 ≤ k) {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ)
   have := hv.bb_strict hk (a := 0) (b := θ) ⟨le_rfl, zero_le_one⟩ (Ioo_subset_Icc_self hθ) hθ.1
   rwa [hv.bb0 hk] at this
 
-/-- **Theorem 2** for every bounded law of the class. -/
+/-- The bound for every bounded law of the class. -/
 theorem Q_bound (hv : Bdd v vb) (hk : 1 ≤ k) (r : Fin (k+1) → ℝ → ℝ) (rm : ∀ i, Measurable (r i))
     (r0 : ∀ i t, 0 ≤ r i t) (hR : Regret σ ρ hk G v r) (hρ : wreg r ≠ ∞)
     {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ) 1) :
@@ -3450,5 +3450,1255 @@ theorem equilibrium_example (hv : Bdd v vb) (hk : 1 ≤ k) :
     rw [ENNReal.ofReal_zero, add_zero]
     exact this
   exact ⟨G, hB, hR, zero_rival σ ρ G hv hk hR⟩
+
+end B81N
+
+/-! ## 7. Single bids, every number of bidders  -/
+
+namespace B81N
+open B73
+variable {k : ℕ} {S R : Type*} [MeasurableSpace S] [MeasurableSpace R]
+variable (σ : Measure S) (ρ : Measure R) [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ]
+variable (hk : 1 ≤ k) (G : Play k S R) {v : ℝ → ℝ} {vb : ℝ}
+
+/-- `β(t) - β(t/2) ≥ (N-1) v(t/2) / N`. -/
+lemma Bdd.half_gap (hv : Bdd v vb) (hk : 1 ≤ k) {t : ℝ} (ht : t ∈ Ioo (0:ℝ) 1) :
+    (k:ℝ) * v (t/2) / (k+1) ≤ bb v k t - bb v k (t/2) := by
+  have t0 := ht.1
+  have k0 : (0:ℝ) ≤ k := Nat.cast_nonneg _
+  have h2 : t/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith, by linarith [ht.2]⟩
+  have m1 : t/2 ∈ Icc (0:ℝ) 1 := Ioo_subset_Icc_self h2
+  have m2 : t ∈ Icc (0:ℝ) 1 := Ioo_subset_Icc_self ht
+  rw [← hv.int_g hk m1 m2]
+  set c : ℝ := (k:ℝ) / (k+1) * (v (t/2) / (t/2)) with hc
+  have := intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) (by linarith : t/2 ≤ t)
+    (intervalIntegrable_const (c := c)) (hv.g_ii hk m1 m2) (fun r hr => by
+      have rI : r ∈ Ioo (0:ℝ) 1 := ⟨h2.1.trans hr.1, hr.2.trans ht.2⟩
+      have r0 := rI.1
+      have mono : v (t/2) / (t/2) ≤ v r / r := hv.ratio h2 rI hr.1.le
+      have sb := hv.sub_beta hk rI
+      have e : c ≤ (k:ℝ)/r * (v r / (k+1)) := by
+        have e1 : (k:ℝ)/r * (v r / (k+1)) = (k:ℝ)/(k+1) * (v r / r) := by ring
+        rw [e1, hc]
+        exact mul_le_mul_of_nonneg_left mono (div_nonneg k0 (by linarith))
+      exact e.trans (mul_le_mul_of_nonneg_left sb (div_nonneg k0 r0.le)))
+  rw [intervalIntegral.integral_const, smul_eq_mul] at this
+  refine le_trans (le_of_eq ?_) this
+  have := t0.ne'
+  rw [hc]; field_simp; ring
+
+lemma int_pow_bound {k : ℕ} (hk : 1 ≤ k) {a : ℝ} (a0 : 0 < a) (a1 : a ≤ 1) :
+    ∫ t in a..1, ((k-1 : ℕ):ℝ) / t^k ≤ 1 / a^(k-1) := by
+  obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k-1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  have d : ∀ t ∈ uIcc a 1, HasDerivAt (fun t : ℝ => -(t^n)⁻¹) ((n:ℝ) / t^(n+1)) t := by
+    intro t ht
+    rw [uIcc_of_le a1] at ht
+    have t0 : 0 < t := lt_of_lt_of_le a0 ht.1
+    have h := ((hasDerivAt_pow n t).inv (pow_ne_zero _ t0.ne')).neg
+    refine h.congr_deriv ?_
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    have e : t^n = t^(n-1) * t := by rw [← pow_succ, Nat.sub_add_cancel hn]
+    have e2 : t^(n+1) = t^(n-1) * t * t := by rw [pow_succ, e]
+    have := (pow_pos t0 (n-1)).ne'; have := t0.ne'
+    rw [e2, e]; field_simp
+  have ci : IntervalIntegrable (fun t : ℝ => (n:ℝ) / t^(n+1)) volume a 1 := by
+    refine ContinuousOn.intervalIntegrable ?_
+    refine continuousOn_const.div₀ (continuousOn_pow _) (fun t ht => ?_)
+    rw [uIcc_of_le a1] at ht
+    exact pow_ne_zero _ (lt_of_lt_of_le a0 ht.1).ne'
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d ci, one_pow, inv_one, one_div]
+  linarith
+
+lemma lint_pow_bound {k : ℕ} (hk : 1 ≤ k) (ρ : Measure R) [IsProbabilityMeasure ρ] {a : ℝ}
+    (a0 : 0 < a) (a1 : a < 1) :
+    ∫⁻ y, {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal (((k-1 : ℕ):ℝ) / y.1^k)) y ∂(ν ρ)
+      ≤ ENNReal.ofReal (1 / a^(k-1)) := by
+  set f : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (((k-1 : ℕ):ℝ) / t^k) with hf
+  have fm : Measurable f := (measurable_const.div (measurable_id.pow_const _)).ennreal_ofReal
+  have e : (fun y : ℝ × R => {y : ℝ × R | a ≤ y.1}.indicator (fun y => f y.1) y)
+      = fun y => (Ici a).indicator f y.1 := by
+    funext y
+    by_cases h : a ≤ y.1
+    · rw [indicator_of_mem (show y ∈ {y : ℝ × R | a ≤ y.1} from h),
+        indicator_of_mem (show y.1 ∈ Ici a from h)]
+    · rw [indicator_of_notMem (show y ∉ {y : ℝ × R | a ≤ y.1} from h),
+        indicator_of_notMem (show y.1 ∉ Ici a from h)]
+  have am2 : AEMeasurable (fun y : ℝ × R => (Ici a).indicator f y.1) (τ.prod ρ) :=
+    ((fm.indicator measurableSet_Ici).comp measurable_fst).aemeasurable
+  rw [e, ν, lintegral_prod _ am2]
+  simp only [lintegral_const, measure_univ, mul_one]
+  rw [lintegral_indicator measurableSet_Ici, τ, Measure.restrict_restrict measurableSet_Ici]
+  have s : Ici a ∩ Ioo (0:ℝ) 1 ⊆ Ioc a 1 ∪ {a} := by
+    rintro t ⟨h1, h2⟩
+    rcases eq_or_lt_of_le (show a ≤ t from h1) with h | h
+    · exact Or.inr h.symm
+    · exact Or.inl ⟨h, h2.2.le⟩
+  refine (lintegral_mono_set s).trans ?_
+  have z : ∫⁻ t in {a}, f t = 0 := by
+    rw [Measure.restrict_eq_zero.2 Real.volume_singleton, lintegral_zero_measure]
+  refine (lintegral_union_le _ _ _).trans ?_
+  rw [z, add_zero]
+  have ci : ContinuousOn (fun t : ℝ => ((k-1 : ℕ):ℝ) / t^k) (Icc a 1) :=
+    continuousOn_const.div₀ (continuousOn_pow _) (fun t ht =>
+      pow_ne_zero _ (lt_of_lt_of_le a0 ht.1).ne')
+  have ii : IntegrableOn (fun t : ℝ => ((k-1 : ℕ):ℝ) / t^k) (Ioc a 1) :=
+    ci.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  have nn : ∀ᵐ t ∂(volume.restrict (Ioc a 1)), 0 ≤ ((k-1 : ℕ):ℝ) / t^k := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact div_nonneg (Nat.cast_nonneg _) (pow_nonneg (a0.trans ht.1).le _)
+  rw [hf, ← ofReal_integral_eq_lintegral_ofReal ii nn,
+    ← intervalIntegral.integral_of_le a1.le]
+  exact ENNReal.ofReal_le_ofReal (int_pow_bound hk a0 a1.le)
+
+/-- `∏ (h - q) ≥ h^n - Σ q h^(n-1)`. -/
+lemma prod_sub_ge {ι : Type*} [DecidableEq ι] (O : Finset ι) (q : ι → ℝ) {h : ℝ}
+    (q0 : ∀ l ∈ O, 0 ≤ q l) (qh : ∀ l ∈ O, q l ≤ h) (h0 : 0 ≤ h) :
+    h^O.card ≤ (∏ l ∈ O, (h - q l)) + ∑ l ∈ O, q l * h^(O.card - 1) := by
+  induction O using Finset.induction with
+  | empty => simp
+  | insert a O ha ih =>
+    have q0' : ∀ l ∈ O, 0 ≤ q l := fun l hl => q0 l (Finset.mem_insert_of_mem hl)
+    have qh' : ∀ l ∈ O, q l ≤ h := fun l hl => qh l (Finset.mem_insert_of_mem hl)
+    have i := ih q0' qh'
+    have qa0 := q0 a (Finset.mem_insert_self _ _)
+    have qah := qh a (Finset.mem_insert_self _ _)
+    rw [Finset.prod_insert ha, Finset.sum_insert ha, Finset.card_insert_of_notMem ha,
+      Nat.add_sub_cancel]
+    have P0 : 0 ≤ ∏ l ∈ O, (h - q l) := Finset.prod_nonneg (fun l hl => sub_nonneg.2 (qh' l hl))
+    have Ph : ∏ l ∈ O, (h - q l) ≤ h^O.card := by
+      rw [← Finset.prod_const]
+      exact Finset.prod_le_prod₀ (fun l hl => sub_nonneg.2 (qh' l hl))
+        (fun l hl => by linarith [q0' l hl])
+    have s : ∑ l ∈ O, q l * h^O.card = h * ∑ l ∈ O, q l * h^(O.card - 1) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun l hl => ?_)
+      have c : 0 < O.card := Finset.card_pos.2 ⟨l, hl⟩
+      have e : h^O.card = h^(O.card - 1) * h := by rw [← pow_succ, Nat.sub_add_cancel c]
+      rw [e]; ring
+    rw [s, pow_succ]
+    have m1 := mul_le_mul_of_nonneg_left i h0
+    have m2 := mul_le_mul_of_nonneg_left Ph qa0
+    nlinarith
+
+set_option maxHeartbeats 4000000 in
+/-- The signal-by-signal bound.  `j` is the bidder studied, `i ≠ j` a second bidder. -/
+lemma single_core (hv : Bdd v vb) (hk : 1 ≤ k) (i j : Fin (k+1)) (ij : j ≠ i) (s : S)
+    {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    ∫⁻ x, ENNReal.ofReal ((min (G.B j (s, x j)) (bb v k 1) - bb v k (x j).1)^2) ∂(π ρ k)
+      ≤ ENNReal.ofReal ((3 + 3 * 2^(k+1) * (vb / v (a/2))^2) / a^(k-1))
+          * ∫⁻ x, ENNReal.ofReal ((min (G.M hk i (s, x)) (bb v k 1) - bb v k (T hk i (s, x)))^2)
+              ∂(π ρ k)
+        + ENNReal.ofReal (3 * a * (bb v k a)^2) := by
+  have a0 := ha.1
+  have a1 := ha.2
+  have k0 : (0:ℝ) < k := by exact_mod_cast hk
+  set W : ℝ≥0∞ := ∫⁻ x, ENNReal.ofReal
+    ((min (G.M hk i (s, x)) (bb v k 1) - bb v k (T hk i (s, x)))^2) ∂(π ρ k) with hW
+  set Rr : ℝ := vb / v (a/2) with hRr
+  have a2 : a/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith, by linarith⟩
+  have va2 := hv.pos _ a2
+  have R0 : 0 ≤ Rr := div_nonneg hv.vb0.le va2.le
+  set X : ℝ × R → ℝ := fun y => min (G.B j (s, y)) (bb v k 1) with hX
+  have Bm : ∀ l, Measurable (fun y : ℝ × R => G.B l (s, y)) := fun l =>
+    (G.hBm l).comp (measurable_const.prodMk measurable_id)
+  have Xm : Measurable X := (Bm j).min measurable_const
+  have X0 : ∀ y, 0 ≤ X y := fun y => le_min (G.hB0 _ _) (hv.bb_nonneg hk _)
+  have bbm : Measurable (bb v k) := (hv.bb_cont hk).measurable
+  have bm' : Measurable (fun y : ℝ × R => bb v k y.1) := bbm.comp measurable_fst
+  set dp : ℝ × R → ℝ := fun y => max (X y - bb v k y.1) 0 with hdp
+  set dm : ℝ × R → ℝ := fun y => max (bb v k y.1 - X y) 0 with hdm
+  set da : ℝ × R → ℝ := fun y => max (X y - bb v k a) 0 with hda
+  have dpm : Measurable dp := (Xm.sub bm').max measurable_const
+  have dmm : Measurable dm := (bm'.sub Xm).max measurable_const
+  have dam : Measurable da := (Xm.sub measurable_const).max measurable_const
+  have mge : MeasurableSet {y : ℝ × R | a ≤ y.1} :=
+    measurableSet_le measurable_const measurable_fst
+  have mlt : MeasurableSet {y : ℝ × R | y.1 < a} :=
+    measurableSet_lt measurable_fst measurable_const
+  -- the other bidders
+  set O : Finset (Fin (k+1)) := (Finset.univ.erase j).erase i with hO
+  have iI : i ∈ Finset.univ.erase j := Finset.mem_erase.2 ⟨ij.symm, Finset.mem_univ i⟩
+  have jI : j ∈ Finset.univ.erase i := Finset.mem_erase.2 ⟨ij, Finset.mem_univ j⟩
+  have Oc : O.card = k - 1 := by
+    rw [hO, Finset.card_erase_of_mem iI, card_others]
+  have Om : ∀ l ∈ O, l ≠ i ∧ l ≠ j := fun l hl =>
+    ⟨Finset.ne_of_mem_erase hl, Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hl)⟩
+  -- product formula with `j` singled out and bidder `i` free
+  have prodO : ∀ (A : Fin (k+1) → ℝ → Set (ℝ × R)), (∀ t, A i t = univ) → ∀ t,
+      ∏ l ∈ Finset.univ.erase j, ν ρ (A l t) = ∏ l ∈ O, ν ρ (A l t) := by
+    intro A Ai t
+    rw [← Finset.mul_prod_erase _ _ iI, Ai, measure_univ, one_mul]
+  have Mge : ∀ x : Fin (k+1) → ℝ × R, X (x j) ≤ min (G.M hk i (s, x)) (bb v k 1) := by
+    intro x
+    exact min_le_min (Finset.le_sup' (fun l => G.b l (s, x)) jI) le_rfl
+  have Tle : ∀ (x : Fin (k+1) → ℝ × R) (c : ℝ), (x j).1 ≤ c → (∀ l ∈ O, (x l).1 ≤ c) →
+      T hk i (s, x) ≤ c := by
+    intro x c hj hl
+    show tm (Play.others_nonempty hk i) x ≤ c
+    unfold tm
+    refine Finset.sup'_le _ _ (fun l hl' => ?_)
+    by_cases e : l = j
+    · rw [e]; exact hj
+    · exact hl l (Finset.mem_erase.2 ⟨Finset.ne_of_mem_erase hl',
+        Finset.mem_erase.2 ⟨e, Finset.mem_univ l⟩⟩)
+  have Teq : ∀ (x : Fin (k+1) → ℝ × R), (∀ l ∈ O, (x l).1 ≤ (x j).1) →
+      T hk i (s, x) = (x j).1 := fun x h =>
+    le_antisymm (Tle x _ le_rfl h) (Finset.le_sup' (fun l => (x l).1) jI)
+  -- events in which the others are below a threshold
+  have EvW : ∀ (A : Fin (k+1) → ℝ → Set (ℝ × R)),
+      (∀ l, MeasurableSet {q : (ℝ × R) × (ℝ × R) | q.2 ∈ A l q.1.1}) → (∀ t, A i t = univ) →
+      ∀ φ : ℝ × R → ℝ≥0∞, Measurable φ → ∀ c : ℝ≥0∞, c ≠ ∞ →
+      (∀ x : Fin (k+1) → ℝ × R, (∀ l, l ≠ j → x l ∈ A l (x j).1) → φ (x j) ≤
+        c * ENNReal.ofReal ((min (G.M hk i (s, x)) (bb v k 1) - bb v k (T hk i (s, x)))^2)) →
+      ∫⁻ y, φ y * ∏ l ∈ O, ν ρ (A l y.1) ∂(ν ρ) ≤ c * W := by
+    intro A hA Ai φ φm c cf h
+    have e := split (k := k) ρ j φ φm A hA
+    simp only [prodO A Ai] at e
+    rw [← e, hW, ← lintegral_const_mul' _ _ cf]
+    refine lintegral_mono (fun x => ?_)
+    by_cases hx : x ∈ {x : Fin (k+1) → ℝ × R | ∀ l, l ≠ j → x l ∈ A l (x j).1}
+    · rw [indicator_of_mem hx]; exact h x hx
+    · rw [indicator_of_notMem hx]; exact zero_le
+  have νle : ∀ t : ℝ, 0 < t → t < 1 → ν ρ {z | z.1 ≤ t} = ENNReal.ofReal t := by
+    intro t t0 t1
+    rw [ν_fst_le ρ t0, min_eq_left t1.le]
+  have mA : ∀ (l : Fin (k+1)) (c : ℝ × R → ℝ) (hc : Measurable c),
+      MeasurableSet {q : (ℝ × R) × (ℝ × R) | q.2 ∈
+        (if l = i then univ else {z : ℝ × R | z.1 ≤ c q.1})} := by
+    intro l c hc
+    by_cases e : l = i
+    · simp [e]
+    · simp only [if_neg e]
+      exact measurableSet_le (measurable_fst.comp measurable_snd) (hc.comp measurable_fst)
+  -- above, types at least `a`
+  set I1 : ℝ≥0∞ := ∫⁻ y, {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dp y)^2)) y ∂(ν ρ)
+  set I2 : ℝ≥0∞ := ∫⁻ y, {y : ℝ × R | y.1 < a}.indicator (fun y => ENNReal.ofReal ((da y)^2)) y ∂(ν ρ)
+  have φ1m : Measurable ({y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dp y)^2))) :=
+    (dpm.pow_const 2).ennreal_ofReal.indicator mge
+  have φ2m : Measurable ({y : ℝ × R | y.1 < a}.indicator (fun y => ENNReal.ofReal ((da y)^2))) :=
+    (dam.pow_const 2).ennreal_ofReal.indicator mlt
+  set c0 : ℝ≥0∞ := ENNReal.ofReal (a^(k-1)) with hc0
+  have sq_of : ∀ u z : ℝ, u ≤ z → (max u 0)^2 ≤ z^2 ∨ u ≤ 0 := by
+    intro u z h
+    rcases le_total u 0 with h' | h'
+    · exact Or.inr h'
+    · left; rw [max_eq_left h']; exact pow_le_pow_left₀ h' h 2
+  have sq_of' : ∀ u z : ℝ, u ≤ z → ENNReal.ofReal ((max u 0)^2) ≤ ENNReal.ofReal (z^2) := by
+    intro u z h
+    refine ENNReal.ofReal_le_ofReal ?_
+    rcases sq_of u z h with h' | h'
+    · exact h'
+    · rw [max_eq_right h']; nlinarith [sq_nonneg z]
+  have A1 : I1 * c0 ≤ W := by
+    have h := EvW (fun l t => if l = i then univ else {z : ℝ × R | z.1 ≤ t})
+      (fun l => mA l (fun y => y.1) measurable_fst) (fun t => if_pos rfl) _ φ1m 1 ENNReal.one_ne_top
+      (fun x hx => by
+        rw [one_mul]
+        by_cases c : x j ∈ {y : ℝ × R | a ≤ y.1}
+        swap
+        · rw [indicator_of_notMem c]; exact zero_le
+        rw [indicator_of_mem c]
+        have low : ∀ l ∈ O, (x l).1 ≤ (x j).1 := by
+          intro l hl
+          have := hx l (Om l hl).2
+          rwa [if_neg (Om l hl).1] at this
+        refine sq_of' _ _ ?_
+        rw [Teq x low]
+        exact sub_le_sub_right (Mge x) _)
+    rw [one_mul] at h
+    refine le_trans ?_ h
+    rw [← lintegral_mul_const _ φ1m]
+    refine lintegral_mono_ae ?_
+    filter_upwards [ν_mem ρ] with y hy
+    by_cases c : y ∈ {y : ℝ × R | a ≤ y.1}
+    swap
+    · rw [indicator_of_notMem c, zero_mul]; exact zero_le
+    refine mul_le_mul' le_rfl ?_
+    have e : ∏ l ∈ O, ν ρ (if l = i then univ else {z : ℝ × R | z.1 ≤ y.1})
+        = ∏ l ∈ O, ENNReal.ofReal y.1 :=
+      Finset.prod_congr rfl (fun l hl => by rw [if_neg (Om l hl).1, νle _ hy.1 hy.2])
+    rw [e, Finset.prod_const, Oc, hc0, ENNReal.ofReal_pow a0.le]
+    exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal c) _
+  have A2 : I2 * c0 ≤ W := by
+    have h := EvW (fun l _ => if l = i then univ else {z : ℝ × R | z.1 ≤ a})
+      (fun l => mA l (fun _ => a) measurable_const) (fun t => if_pos rfl) _ φ2m 1 ENNReal.one_ne_top
+      (fun x hx => by
+        rw [one_mul]
+        by_cases c : x j ∈ {y : ℝ × R | y.1 < a}
+        swap
+        · rw [indicator_of_notMem c]; exact zero_le
+        rw [indicator_of_mem c]
+        have low : ∀ l ∈ O, (x l).1 ≤ a := by
+          intro l hl
+          have := hx l (Om l hl).2
+          rwa [if_neg (Om l hl).1] at this
+        refine sq_of' _ _ ?_
+        exact sub_le_sub (Mge x) (hv.bb_mono hk (Tle x a (le_of_lt c) low)))
+    rw [one_mul] at h
+    refine le_trans (le_of_eq ?_) h
+    rw [← lintegral_mul_const _ φ2m]
+    refine lintegral_congr (fun y => ?_)
+    have e : ∏ l ∈ O, ν ρ (if l = i then univ else {z : ℝ × R | z.1 ≤ a})
+        = ∏ l ∈ O, ENNReal.ofReal a :=
+      Finset.prod_congr rfl (fun l hl => by rw [if_neg (Om l hl).1, νle _ a0 a1])
+    rw [e, Finset.prod_const, Oc, hc0, ENNReal.ofReal_pow a0.le]
+  -- below, types at least `a`
+  set half : Fin (k+1) → ℝ → Set (ℝ × R) := fun l t =>
+    {z | z.1 ≤ t/2 ∧ G.B l (s, z) ≤ bb v k t - (bb v k t - bb v k (t/2))/2} with hhalf
+  set high : Fin (k+1) → ℝ → Set (ℝ × R) := fun l t =>
+    {z | z.1 ≤ t/2 ∧ bb v k t - (bb v k t - bb v k (t/2))/2 < G.B l (s, z)} with hhigh
+  set A3 : Fin (k+1) → ℝ → Set (ℝ × R) := fun l t => if l = i then univ else half l t with hA3
+  have mhalf : ∀ l, MeasurableSet {q : (ℝ × R) × (ℝ × R) | q.2 ∈ half l q.1.1} := by
+    intro l
+    have t1 : Measurable (fun q : (ℝ × R) × (ℝ × R) => q.1.1) := measurable_fst.comp measurable_fst
+    have z1 : Measurable (fun q : (ℝ × R) × (ℝ × R) => q.2.1) := measurable_fst.comp measurable_snd
+    exact (measurableSet_le z1 (t1.div_const 2)).inter (measurableSet_le ((Bm l).comp measurable_snd)
+      ((bbm.comp t1).sub (((bbm.comp t1).sub (bbm.comp (t1.div_const 2))).div_const 2)))
+  have mA3 : ∀ l, MeasurableSet {q : (ℝ × R) × (ℝ × R) | q.2 ∈ A3 l q.1.1} := by
+    intro l
+    by_cases e : l = i
+    · simp [hA3, e]
+    · simp only [hA3, if_neg e]; exact mhalf l
+  -- facts at a type `t ≥ a`
+  have gap : ∀ t, t ∈ Ioo (0:ℝ) 1 → a ≤ t →
+      0 < bb v k t - bb v k (t/2) ∧ bb v k t ≤ Rr * (bb v k t - bb v k (t/2)) := by
+    intro t ht hat
+    have t2 : t/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have g1 := hv.half_gap hk ht
+    have vt2 := hv.pos _ t2
+    have gpos : 0 < (k:ℝ) * v (t/2) / (k+1) := div_pos (mul_pos k0 vt2) (by linarith)
+    refine ⟨lt_of_lt_of_le gpos g1, ?_⟩
+    have mono : v (a/2) ≤ v (t/2) := hv.value.mono a2 t2 (by linarith)
+    have bt : bb v k t ≤ (k:ℝ) * vb / (k+1) := by
+      have sb := hv.sub_beta hk ht
+      have le := hv.le t ht
+      have e : (k:ℝ) * vb / (k+1) = vb - vb / (k+1) := by field_simp; ring
+      have e2 : v t - v t / (k+1) = v t * ((k:ℝ) / (k+1)) := by field_simp; ring
+      have m : v t * ((k:ℝ) / (k+1)) ≤ vb * ((k:ℝ) / (k+1)) :=
+        mul_le_mul_of_nonneg_right le (div_nonneg k0.le (by linarith))
+      have e3 : vb * ((k:ℝ) / (k+1)) = (k:ℝ) * vb / (k+1) := by ring
+      linarith
+    have : (k:ℝ) * vb / (k+1) = Rr * ((k:ℝ) * v (a/2) / (k+1)) := by
+      rw [hRr]; have := va2.ne'; field_simp
+    refine (bt.trans_eq this).trans (mul_le_mul_of_nonneg_left (le_trans ?_ g1) R0)
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left mono k0.le) (by linarith)
+  set I3 : ℝ≥0∞ := ∫⁻ y, {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dm y)^2)) y
+    * ∏ l ∈ O, ν ρ (A3 l y.1) ∂(ν ρ) with hI3
+  have φ3m : Measurable ({y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dm y)^2))) :=
+    (dmm.pow_const 2).ennreal_ofReal.indicator mge
+  have B1 : I3 ≤ ENNReal.ofReal (4 * Rr^2) * W := by
+    -- the types of the singled-out bidder are in (0,1) a.s.
+    set good : Set (ℝ × R) := {y | a ≤ y.1 ∧ y.1 < 1} with hgood
+    have mgood : MeasurableSet good := mge.inter (measurableSet_lt measurable_fst measurable_const)
+    have h := EvW A3 mA3 (fun t => if_pos rfl) (good.indicator (fun y => ENNReal.ofReal ((dm y)^2)))
+      ((dmm.pow_const 2).ennreal_ofReal.indicator mgood) (ENNReal.ofReal (4 * Rr^2))
+      ENNReal.ofReal_ne_top (fun x hx => by
+        by_cases c : x j ∈ good
+        swap
+        · rw [indicator_of_notMem c]; exact zero_le
+        rw [indicator_of_mem c, ← ENNReal.ofReal_mul (by positivity)]
+        refine ENNReal.ofReal_le_ofReal ?_
+        obtain ⟨cat, c1⟩ := c
+        set t := (x j).1 with htt
+        have tI : t ∈ Ioo (0:ℝ) 1 := ⟨lt_of_lt_of_le a0 cat, c1⟩
+        obtain ⟨g0, gR⟩ := gap t tI cat
+        set gg' := bb v k t - bb v k (t/2) with hg'
+        have low : ∀ l ∈ O, (x l).1 ≤ t/2 ∧ G.B l (s, x l) ≤ bb v k t - gg'/2 := by
+          intro l hl
+          have := hx l (Om l hl).2
+          simp only [hA3, if_neg (Om l hl).1] at this
+          exact this
+        have Te : T hk i (s, x) = t := Teq x (fun l hl => (low l hl).1.trans (by linarith [tI.1]))
+        have Mle : min (G.M hk i (s, x)) (bb v k 1) ≤ max (X (x j)) (bb v k t - gg'/2) := by
+          have b1 : bb v k t - gg'/2 ≤ bb v k 1 := by linarith [hv.bb_le hk t]
+          have : G.M hk i (s, x) ≤ max (G.B j (s, x j)) (bb v k t - gg'/2) := by
+            refine Finset.sup'_le _ _ (fun l hl' => ?_)
+            by_cases e : l = j
+            · rw [e]; exact le_max_left _ _
+            · exact le_trans (low l (Finset.mem_erase.2 ⟨Finset.ne_of_mem_erase hl',
+                Finset.mem_erase.2 ⟨e, Finset.mem_univ l⟩⟩)).2 (le_max_right _ _)
+          refine (min_le_min this le_rfl).trans ?_
+          rcases le_total (G.B j (s, x j)) (bb v k t - gg'/2) with h' | h'
+          · rw [max_eq_right h', min_eq_left b1]; exact le_max_right _ _
+          · rw [max_eq_left h']; exact le_max_left _ _
+        rw [Te]
+        set Z := min (G.M hk i (s, x)) (bb v k 1) - bb v k t with hZ
+        set d := dm (x j) with hd
+        have d0 : 0 ≤ d := le_max_right _ _
+        have gb : gg' ≤ bb v k t := by rw [hg']; linarith [hv.bb_nonneg hk (v := v) (vb := vb) (t/2)]
+        have dle : d ≤ bb v k t := by
+          rw [hd]
+          exact max_le (by rw [← htt]; linarith [X0 (x j)]) (hv.bb_nonneg hk t)
+        have key : d ≤ 2 * Rr * (-Z) ∨ d = 0 := by
+          rcases le_or_gt d 0 with h0 | h0
+          · exact Or.inr (le_antisymm h0 d0)
+          left
+          have de : d = bb v k t - X (x j) := by
+            have e' : d = max (bb v k t - X (x j)) 0 := rfl
+            rcases le_total (bb v k t - X (x j)) 0 with h' | h'
+            · rw [max_eq_right h'] at e'; linarith
+            · rwa [max_eq_left h'] at e'
+          have R1 : 1 ≤ Rr := by
+            have : gg' ≤ Rr * gg' := gb.trans gR
+            exact le_of_mul_le_mul_right (by rwa [one_mul]) g0
+          rcases le_total (X (x j)) (bb v k t - gg'/2) with h' | h'
+          · rw [max_eq_right h'] at Mle
+            have z : gg'/2 ≤ -Z := by rw [hZ]; linarith
+            have : bb v k t ≤ 2 * Rr * (gg'/2) := by
+              have e : 2 * Rr * (gg'/2) = Rr * gg' := by ring
+              rw [e]; exact gR
+            exact (dle.trans this).trans (mul_le_mul_of_nonneg_left z (by linarith))
+          · rw [max_eq_left h'] at Mle
+            have z : d ≤ -Z := by rw [hZ, de]; linarith
+            exact z.trans (le_mul_of_one_le_left (le_trans d0 z) (by linarith))
+        rcases key with h' | h'
+        · have := pow_le_pow_left₀ d0 h' 2
+          have e : (2 * Rr * -Z)^2 = 4 * Rr^2 * Z^2 := by ring
+          linarith
+        · rw [h']
+          have : 0 ≤ 4 * Rr^2 * Z^2 := by positivity
+          simpa using this)
+    refine le_trans (le_of_eq ?_) h
+    refine lintegral_congr_ae ?_
+    filter_upwards [ν_mem ρ] with y hy
+    congr 1
+    by_cases c : a ≤ y.1
+    · rw [indicator_of_mem (show y ∈ {y : ℝ × R | a ≤ y.1} from c),
+        indicator_of_mem (show y ∈ good from ⟨c, hy.2⟩)]
+    · rw [indicator_of_notMem (show y ∉ {y : ℝ × R | a ≤ y.1} from c),
+        indicator_of_notMem (show y ∉ good from fun h => c h.1)]
+  -- `W` is finite
+  have Wf : W ≠ ∞ := by
+    refine ne_top_of_le_ne_top (b := ENNReal.ofReal ((2 * vb)^2)) ENNReal.ofReal_ne_top ?_
+    have : W ≤ ∫⁻ _, ENNReal.ofReal ((2 * vb)^2) ∂(π ρ k) := by
+      refine lintegral_mono (fun x => ENNReal.ofReal_le_ofReal ?_)
+      have h1 := hv.bb1_le hk
+      have h2 : 0 ≤ min (G.M hk i (s, x)) (bb v k 1) := le_min (G.M0 hk i _) (hv.bb_nonneg hk _)
+      have h3 := min_le_right (G.M hk i (s, x)) (bb v k 1)
+      have h4 := hv.bb_le hk (T hk i (s, x))
+      have h5 := hv.bb_nonneg hk (v := v) (vb := vb) (T hk i (s, x))
+      have := hv.vb0
+      exact sq_le_sq' (by linarith) (by linarith)
+    simpa using this
+  set w := W.toReal with hw
+  have w0 : 0 ≤ w := ENNReal.toReal_nonneg
+  have Ww : W = ENNReal.ofReal w := (ENNReal.ofReal_toReal Wf).symm
+  have Q : ∀ l ∈ O, ∀ t, t ∈ Ioo (0:ℝ) 1 → a ≤ t →
+      ((bb v k t - bb v k (t/2))/2)^2 * ((ν ρ).real (high l t) * (t/2)^(k-1)) ≤ w := by
+    intro l hl t ht hat
+    obtain ⟨g0, _⟩ := gap t ht hat
+    set gg' := bb v k t - bb v k (t/2) with hg'
+    have t2 : t/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have mhigh : MeasurableSet (high l t) :=
+      (measurableSet_le measurable_fst measurable_const).inter
+        (measurableSet_lt measurable_const (Bm l))
+    set A : Fin (k+1) → ℝ → Set (ℝ × R) := fun m _ => if m = i then univ else {z | z.1 ≤ t/2}
+      with hA
+    have hAm : ∀ m, MeasurableSet {q : (ℝ × R) × (ℝ × R) | q.2 ∈ A m q.1.1} :=
+      fun m => mA m (fun _ => t/2) measurable_const
+    have e := split (k := k) ρ l ((high l t).indicator 1) (measurable_one.indicator mhigh) A hAm
+    have li := (Om l hl).1
+    have lj := (Om l hl).2
+    have iIl : i ∈ Finset.univ.erase l := Finset.mem_erase.2 ⟨li.symm, Finset.mem_univ i⟩
+    have pr : ∀ u : ℝ, ∏ m ∈ Finset.univ.erase l, ν ρ (A m u) = ENNReal.ofReal ((t/2)^(k-1)) := by
+      intro u
+      have e1 : ∏ m ∈ (Finset.univ.erase l).erase i, ν ρ (A m u)
+          = ∏ m ∈ (Finset.univ.erase l).erase i, ENNReal.ofReal (t/2) :=
+        Finset.prod_congr rfl (fun m hm => by
+          simp only [hA, if_neg (Finset.ne_of_mem_erase hm)]; exact νle _ t2.1 t2.2)
+      have Ai : A i u = univ := if_pos rfl
+      rw [← Finset.mul_prod_erase _ _ iIl, Ai, measure_univ, one_mul, e1, Finset.prod_const,
+        Finset.card_erase_of_mem iIl, card_others, ENNReal.ofReal_pow t2.1.le]
+    simp only [pr] at e
+    rw [lintegral_mul_const _ (measurable_one.indicator mhigh), lintegral_indicator_one mhigh] at e
+    have le : ENNReal.ofReal ((gg'/2)^2) * (ν ρ (high l t) * ENNReal.ofReal ((t/2)^(k-1))) ≤ W := by
+      rw [← e, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, hW]
+      refine lintegral_mono (fun x => ?_)
+      by_cases hx : x ∈ {x : Fin (k+1) → ℝ × R | ∀ m, m ≠ l → x m ∈ A m (x l).1}
+      swap
+      · rw [indicator_of_notMem hx, mul_zero]; exact zero_le
+      rw [indicator_of_mem hx]
+      by_cases hh : x l ∈ high l t
+      swap
+      · rw [indicator_of_notMem hh, mul_zero]; exact zero_le
+      rw [indicator_of_mem hh, Pi.one_apply, mul_one]
+      refine ENNReal.ofReal_le_ofReal ?_
+      have Tl : T hk i (s, x) ≤ t/2 := by
+        show tm (Play.others_nonempty hk i) x ≤ t/2
+        unfold tm
+        refine Finset.sup'_le _ _ (fun m hm => ?_)
+        by_cases em : m = l
+        · rw [em]; exact hh.1
+        · have := hx m em
+          simpa only [hA, if_neg (Finset.ne_of_mem_erase hm), mem_setOf_eq] using this
+      have Ml : bb v k t - gg'/2 ≤ min (G.M hk i (s, x)) (bb v k 1) := by
+        refine le_min ?_ (by linarith [hv.bb_le hk t])
+        exact hh.2.le.trans (Finset.le_sup' (fun m => G.b m (s, x))
+          (Finset.mem_erase.2 ⟨li, Finset.mem_univ l⟩))
+      have bT := hv.bb_mono hk Tl
+      refine pow_le_pow_left₀ (by linarith) (by linarith) 2
+    rw [Ww, ← ofReal_measureReal, ← ENNReal.ofReal_mul measureReal_nonneg,
+      ← ENNReal.ofReal_mul (sq_nonneg _)] at le
+    exact (ENNReal.ofReal_le_ofReal_iff w0).1 le
+  -- the pointwise inequality behind (c)
+  set K : ℝ := (2/a)^(k-1) with hK
+  have K0 : 0 ≤ K := by positivity
+  have pt : ∀ y : ℝ × R, y.1 ∈ Ioo (0:ℝ) 1 →
+      {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dm y)^2)) y
+      ≤ ENNReal.ofReal K * ({y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dm y)^2)) y
+          * ∏ l ∈ O, ν ρ (A3 l y.1))
+        + ENNReal.ofReal (8 * Rr^2 * w * 2^(k-1)) * {y : ℝ × R | a ≤ y.1}.indicator
+            (fun y => ENNReal.ofReal (((k-1 : ℕ):ℝ) / y.1^k)) y := by
+    intro y hy
+    by_cases c : a ≤ y.1
+    swap
+    · rw [indicator_of_notMem (show y ∉ {y : ℝ × R | a ≤ y.1} from c)]; exact zero_le
+    rw [indicator_of_mem (show y ∈ {y : ℝ × R | a ≤ y.1} from c),
+      indicator_of_mem (show y ∈ {y : ℝ × R | a ≤ y.1} from c)]
+    set t := y.1 with htt
+    have t0 := hy.1
+    have t2 : t/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith, by linarith [hy.2]⟩
+    obtain ⟨g0, gR⟩ := gap t hy c
+    set gg' := bb v k t - bb v k (t/2) with hg'
+    set h := t/2 with hh
+    have h0 : 0 < h := t2.1
+    set q : Fin (k+1) → ℝ := fun l => (ν ρ).real (high l t) with hq
+    have split_half : ∀ l, ν ρ (half l t) + ν ρ (high l t) = ENNReal.ofReal h := by
+      intro l
+      rw [← νle h t2.1 t2.2]
+      have mhalf' : MeasurableSet (half l t) :=
+        (measurableSet_le measurable_fst measurable_const).inter
+          (measurableSet_le (Bm l) measurable_const)
+      have mhigh : MeasurableSet (high l t) :=
+        (measurableSet_le measurable_fst measurable_const).inter
+          (measurableSet_lt measurable_const (Bm l))
+      rw [← measure_union ?_ mhigh]
+      · congr 1
+        ext z
+        simp only [hhalf, hhigh, mem_union, mem_setOf_eq, ← hh, ← hg']
+        constructor
+        · rintro (hz | hz) <;> exact hz.1
+        · intro hz
+          rcases le_or_gt (G.B l (s, z)) (bb v k t - gg'/2) with h' | h'
+          · exact Or.inl ⟨hz, h'⟩
+          · exact Or.inr ⟨hz, h'⟩
+      · rw [Set.disjoint_left]
+        rintro z h1 h2
+        exact absurd h1.2 (not_le.2 h2.2)
+    have q0 : ∀ l ∈ O, 0 ≤ q l := fun _ _ => measureReal_nonneg
+    have half_eq : ∀ l, ν ρ (half l t) = ENNReal.ofReal (h - q l) ∧ q l ≤ h := by
+      intro l
+      have e := split_half l
+      have f1 : ν ρ (half l t) ≠ ∞ := measure_ne_top _ _
+      have f2 : ν ρ (high l t) ≠ ∞ := measure_ne_top _ _
+      have e' : (ν ρ).real (half l t) + q l = h := by
+        have := congrArg ENNReal.toReal e
+        rwa [ENNReal.toReal_add f1 f2, ENNReal.toReal_ofReal h0.le] at this
+      have p0 : 0 ≤ (ν ρ).real (half l t) := measureReal_nonneg
+      refine ⟨?_, by linarith⟩
+      rw [← ofReal_measureReal]; congr 1; linarith
+    set P := ∏ l ∈ O, (h - q l) with hP
+    have P0 : 0 ≤ P := Finset.prod_nonneg (fun l _ => sub_nonneg.2 (half_eq l).2)
+    have Pe : ∏ l ∈ O, ν ρ (A3 l t) = ENNReal.ofReal P := by
+      rw [hP, ENNReal.ofReal_prod_of_nonneg (fun l _ => sub_nonneg.2 (half_eq l).2)]
+      refine Finset.prod_congr rfl (fun l hl => ?_)
+      simp only [hA3, if_neg (Om l hl).1]
+      exact (half_eq l).1
+    have weier := prod_sub_ge O q q0 (fun l _ => (half_eq l).2) h0.le
+    rw [Oc, ← hP] at weier
+    set d := dm y with hd
+    have d0 : 0 ≤ d := le_max_right _ _
+    have dle : d ≤ bb v k t := by
+      rw [hd]
+      exact max_le (by rw [← htt]; linarith [X0 y]) (hv.bb_nonneg hk t)
+    have each : ∀ l ∈ O, d^2 * (q l * h^(k-1-1)) ≤ 8 * Rr^2 * w / t := by
+      intro l hl
+      have Ql := Q l hl t hy c
+      rw [← hg', ← hh] at Ql
+      have k2 : 1 ≤ k - 1 := by rw [← Oc]; exact Finset.card_pos.2 ⟨l, hl⟩
+      have pe : h^(k-1) = h^(k-1-1) * h := by rw [← pow_succ, Nat.sub_add_cancel k2]
+      rw [pe] at Ql
+      set m := q l * h^(k-1-1) with hm
+      have m0 : 0 ≤ m := mul_nonneg (q0 l hl) (pow_nonneg h0.le _)
+      have Ql' : (gg'/2)^2 * (m * h) ≤ w := by
+        refine le_trans (le_of_eq ?_) Ql
+        rw [hm]; simp only [hq]; ring
+      have d2 : d^2 ≤ (Rr * gg')^2 := pow_le_pow_left₀ d0 (dle.trans gR) 2
+      have h1 : d^2 * m ≤ (Rr * gg')^2 * m := mul_le_mul_of_nonneg_right d2 m0
+      have h2 : (Rr * gg')^2 * m = (4 * Rr^2 / h) * ((gg'/2)^2 * (m * h)) := by
+        have := h0.ne'; field_simp; ring
+      have h3 : (4 * Rr^2 / h) * ((gg'/2)^2 * (m * h)) ≤ (4 * Rr^2 / h) * w :=
+        mul_le_mul_of_nonneg_left Ql' (div_nonneg (by positivity) h0.le)
+      have h4 : (4 * Rr^2 / h) * w = 8 * Rr^2 * w / t := by
+        have := t0.ne'; rw [hh]; field_simp; ring
+      linarith
+    have main : d^2 * h^(k-1) ≤ d^2 * P + ((k-1 : ℕ):ℝ) * (8 * Rr^2 * w / t) := by
+      have h1 := mul_le_mul_of_nonneg_left weier (sq_nonneg d)
+      have h2 : d^2 * ∑ l ∈ O, q l * h^(k-1-1) ≤ ((k-1 : ℕ):ℝ) * (8 * Rr^2 * w / t) := by
+        rw [Finset.mul_sum, ← Oc, ← nsmul_eq_mul, ← Finset.sum_const]
+        exact Finset.sum_le_sum (fun l hl => by rw [Oc]; exact each l hl)
+      rw [mul_add] at h1
+      linarith
+    have final : d^2 ≤ K * (d^2 * P)
+        + (8 * Rr^2 * w * 2^(k-1)) * (((k-1 : ℕ):ℝ) / t^k) := by
+      have hp : 0 < h^(k-1) := pow_pos h0 _
+      have e1 : d^2 ≤ d^2 * P / h^(k-1) + ((k-1 : ℕ):ℝ) * (8 * Rr^2 * w / t) / h^(k-1) := by
+        rw [← add_div, le_div_iff₀ hp]; exact main
+      have Kle : 1 / h^(k-1) ≤ K := by
+        have e : K = 1 / (a/2)^(k-1) := by rw [hK, ← one_div_pow, one_div_div]
+        rw [e]
+        exact one_div_le_one_div_of_le (pow_pos (by linarith) _)
+          (pow_le_pow_left₀ (by linarith) (by rw [hh]; linarith) _)
+      have e2 : d^2 * P / h^(k-1) ≤ K * (d^2 * P) := by
+        have := mul_le_mul_of_nonneg_left Kle (mul_nonneg (sq_nonneg d) P0)
+        rw [mul_one_div] at this
+        linarith
+      have e3 : ((k-1 : ℕ):ℝ) * (8 * Rr^2 * w / t) / h^(k-1)
+          = (8 * Rr^2 * w * 2^(k-1)) * (((k-1 : ℕ):ℝ) / t^k) := by
+        have te : t^k = t^(k-1) * t := by rw [← pow_succ, Nat.sub_add_cancel hk]
+        have := (pow_pos t0 (k-1)).ne'; have := t0.ne'
+        have := (pow_pos (two_pos (α := ℝ)) (k-1)).ne'
+        rw [hh, div_pow, te]; field_simp
+        rw [div_pow]; field_simp
+      linarith
+    rw [Pe, ← ENNReal.ofReal_mul (sq_nonneg d), ← ENNReal.ofReal_mul K0,
+      ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_add (mul_nonneg K0 (mul_nonneg (sq_nonneg d) P0))
+        (mul_nonneg (by positivity) (div_nonneg (Nat.cast_nonneg _) (pow_nonneg t0.le _)))]
+    exact ENNReal.ofReal_le_ofReal final
+  set I4 : ℝ≥0∞ := ∫⁻ y, {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dm y)^2)) y ∂(ν ρ)
+  have B3 : I4 ≤ ENNReal.ofReal (3 * 2^(k+1) * Rr^2 * w / a^(k-1)) := by
+    have m1 : Measurable (fun y : ℝ × R => {y : ℝ × R | a ≤ y.1}.indicator
+        (fun y => ENNReal.ofReal ((dm y)^2)) y * ∏ l ∈ O, ν ρ (A3 l y.1)) := by
+      refine φ3m.mul (Finset.measurable_prod _ (fun l _ => ?_))
+      have h := measurable_measure_prodMk_left (ν := ν ρ) (mA3 l)
+      exact h.comp measurable_id
+    have h1 : I4 ≤ ENNReal.ofReal K * I3 + ENNReal.ofReal (8 * Rr^2 * w * 2^(k-1))
+        * ∫⁻ y, {y : ℝ × R | a ≤ y.1}.indicator
+            (fun y => ENNReal.ofReal (((k-1 : ℕ):ℝ) / y.1^k)) y ∂(ν ρ) := by
+      rw [hI3, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+        ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ← lintegral_add_left (m1.const_mul _)]
+      refine lintegral_mono_ae ?_
+      filter_upwards [ν_mem ρ] with y hy
+      exact pt y hy
+    refine h1.trans ?_
+    have h2 := mul_le_mul' (le_refl (ENNReal.ofReal K)) (B1.trans_eq (by rw [Ww]))
+    have h3 := mul_le_mul' (le_refl (ENNReal.ofReal (8 * Rr^2 * w * 2^(k-1))))
+      (lint_pow_bound hk ρ a0 a1)
+    refine (add_le_add h2 h3).trans (le_of_eq ?_)
+    rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul K0,
+      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    congr 1
+    have e : (2:ℝ)^(k+1) = 2^(k-1) * 4 := by
+      rw [show k+1 = (k-1)+2 by omega, pow_add]; norm_num
+    have := (pow_pos a0 (k-1)).ne'
+    rw [hK, div_pow, e]; field_simp; ring
+  -- assemble
+  have c0f : c0 ≠ ∞ := ENNReal.ofReal_ne_top
+  have ap : 0 < a^(k-1) := pow_pos a0 _
+  have inv : ∀ I : ℝ≥0∞, I * c0 ≤ W → I ≤ ENNReal.ofReal (w / a^(k-1)) := by
+    intro I h
+    rw [ENNReal.ofReal_div_of_pos ap, ← Ww]
+    exact (ENNReal.le_div_iff_mul_le (Or.inl (ENNReal.ofReal_pos.2 ap).ne') (Or.inl c0f)).2 h
+  have J1 := inv I1 A1
+  have J2 := inv I2 A2
+  have coord : ∫⁻ x, ENNReal.ofReal ((X (x j) - bb v k (x j).1)^2) ∂(π ρ k)
+      = ∫⁻ y, ENNReal.ofReal ((X y - bb v k y.1)^2) ∂(ν ρ) := by
+    have mp := measurePreserving_eval (fun _ : Fin (k+1) => ν ρ) j
+    have fm' : Measurable (fun y : ℝ × R => ENNReal.ofReal ((X y - bb v k y.1)^2)) :=
+      ((Xm.sub bm').pow_const 2).ennreal_ofReal
+    exact mp.lintegral_comp fm'
+  have bnd : ∀ y : ℝ × R, ENNReal.ofReal ((X y - bb v k y.1)^2)
+      ≤ {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dp y)^2)) y
+        + ({y : ℝ × R | y.1 < a}.indicator (fun y => ENNReal.ofReal (2 * (da y)^2)) y
+        + ({y : ℝ × R | y.1 < a}.indicator (fun _ => ENNReal.ofReal (3 * (bb v k a)^2)) y
+        + {y : ℝ × R | a ≤ y.1}.indicator (fun y => ENNReal.ofReal ((dm y)^2)) y)) := by
+    intro y
+    have dd : (X y - bb v k y.1)^2 = (dp y)^2 + (dm y)^2 := by
+      rcases le_total (X y) (bb v k y.1) with h | h
+      · have e1 : dp y = 0 := max_eq_right (by linarith)
+        have e2 : dm y = bb v k y.1 - X y := max_eq_left (by linarith)
+        rw [e1, e2]; ring
+      · have e1 : dp y = X y - bb v k y.1 := max_eq_left (by linarith)
+        have e2 : dm y = 0 := max_eq_right (by linarith)
+        rw [e1, e2]; ring
+    by_cases c : a ≤ y.1
+    · rw [indicator_of_mem (show y ∈ {y : ℝ × R | a ≤ y.1} from c),
+        indicator_of_mem (show y ∈ {y : ℝ × R | a ≤ y.1} from c),
+        indicator_of_notMem (show y ∉ {y : ℝ × R | y.1 < a} from not_lt.2 c),
+        indicator_of_notMem (show y ∉ {y : ℝ × R | y.1 < a} from not_lt.2 c),
+        zero_add, zero_add, ← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _), dd]
+    · have c' : y.1 < a := not_le.1 c
+      rw [indicator_of_notMem (show y ∉ {y : ℝ × R | a ≤ y.1} from c),
+        indicator_of_notMem (show y ∉ {y : ℝ × R | a ≤ y.1} from c),
+        indicator_of_mem (show y ∈ {y : ℝ × R | y.1 < a} from c'),
+        indicator_of_mem (show y ∈ {y : ℝ × R | y.1 < a} from c'),
+        zero_add, add_zero, ← ENNReal.ofReal_add (by positivity) (by positivity), dd]
+      refine ENNReal.ofReal_le_ofReal ?_
+      have mono : bb v k y.1 ≤ bb v k a := hv.bb_mono hk c'.le
+      have n1 := hv.bb_nonneg hk (v := v) (vb := vb) y.1
+      have dp_le : dp y ≤ da y + bb v k a := by
+        have : X y - bb v k a ≤ da y := le_max_left _ _
+        have : 0 ≤ da y := le_max_right _ _
+        exact max_le (by linarith) (by linarith [hv.bb_nonneg hk (v := v) (vb := vb) a])
+      have dm_le : dm y ≤ bb v k a := max_le (by linarith [X0 y]) (by linarith)
+      have h1 := pow_le_pow_left₀ (show 0 ≤ dp y from le_max_right _ _) dp_le 2
+      have h2 := pow_le_pow_left₀ (show 0 ≤ dm y from le_max_right _ _) dm_le 2
+      nlinarith [sq_nonneg (da y - bb v k a)]
+  have m2 : Measurable ({y : ℝ × R | y.1 < a}.indicator (fun y => ENNReal.ofReal (2 * (da y)^2))) :=
+    (measurable_const.mul (dam.pow_const 2)).ennreal_ofReal.indicator mlt
+  have m3 : Measurable ({y : ℝ × R | y.1 < a}.indicator
+      (fun _ : ℝ × R => ENNReal.ofReal (3 * (bb v k a)^2))) := measurable_const.indicator mlt
+  have i2 : ∫⁻ y, {y : ℝ × R | y.1 < a}.indicator (fun y => ENNReal.ofReal (2 * (da y)^2)) y ∂(ν ρ)
+      = ENNReal.ofReal 2 * I2 := by
+    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_congr (fun y => ?_)
+    by_cases c : y ∈ {y : ℝ × R | y.1 < a}
+    · rw [indicator_of_mem c, indicator_of_mem c, ← ENNReal.ofReal_mul zero_le_two]
+    · rw [indicator_of_notMem c, indicator_of_notMem c, mul_zero]
+  have i3 : ∫⁻ y, {y : ℝ × R | y.1 < a}.indicator
+      (fun _ : ℝ × R => ENNReal.ofReal (3 * (bb v k a)^2)) y ∂(ν ρ)
+      = ENNReal.ofReal (3 * a * (bb v k a)^2) := by
+    rw [lintegral_indicator_const mlt, ν_lt ρ a1.le, ← ENNReal.ofReal_mul (by positivity)]
+    congr 1; ring
+  rw [coord]
+  refine (lintegral_mono bnd).trans ?_
+  rw [lintegral_add_left φ1m, lintegral_add_left m2, lintegral_add_left m3, i2, i3]
+  refine (add_le_add J1 (add_le_add (mul_le_mul' le_rfl J2) (add_le_add le_rfl B3))).trans
+    (le_of_eq ?_)
+  rw [Ww, ← ENNReal.ofReal_mul zero_le_two, ← ENNReal.ofReal_mul (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  congr 1
+  ring
+
+end B81N
+
+/-! ## 8. Single bids: final statements -/
+
+namespace B81N
+open B73
+variable {k : ℕ} {S R : Type*} [MeasurableSpace S] [MeasurableSpace R]
+variable (σ : Measure S) (ρ : Measure R) [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ]
+variable (hk : 1 ≤ k) (G : Play k S R) {v : ℝ → ℝ} {vb : ℝ}
+
+/-- `E (min(b_j, β 1) - β(t_j))²`. -/
+noncomputable def sdist (v : ℝ → ℝ) (j : Fin (k+1)) : ℝ≥0∞ :=
+  ∫⁻ ω, ENNReal.ofReal ((min (G.b j ω) (bb v k 1) - bb v k (ω.2 j).1)^2) ∂(μ σ ρ k)
+
+/-- The explicit bound for single bids, with two free thresholds `a` and `θ`. -/
+noncomputable def Db (v : ℝ → ℝ) (vb : ℝ) (k : ℕ) (x a θ : ℝ) : ℝ :=
+  (3 + 3 * 2^(k+1) * (vb / v (a/2))^2) / a^(k-1) * (2 * (k * vb) * Qb v vb k x θ)
+    + 3 * a * (bb v k a)^2
+
+/-- The same with `θ = a (v(a/2)/vb)²`: an explicit function of `ρ` and `a`. -/
+noncomputable def Fb (v : ℝ → ℝ) (vb : ℝ) (k : ℕ) (x a : ℝ) : ℝ :=
+  Db v vb k x a (a * (v (a/2) / vb)^2)
+
+/-- Single bids through the highest rival bids. -/
+lemma single_of_rival (hv : Bdd v vb) (hk : 1 ≤ k) (j : Fin (k+1)) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    sdist σ ρ G v j
+      ≤ ENNReal.ofReal ((3 + 3 * 2^(k+1) * (vb / v (a/2))^2) / a^(k-1)) * rdist σ ρ hk G v
+        + ENNReal.ofReal (3 * a * (bb v k a)^2) := by
+  have : Nontrivial (Fin (k+1)) := Fin.nontrivial_iff_two_le.2 (by omega)
+  obtain ⟨i, hi⟩ := exists_ne j
+  set c := ENNReal.ofReal ((3 + 3 * 2^(k+1) * (vb / v (a/2))^2) / a^(k-1)) with hc
+  have bbm : Measurable (bb v k) := (hv.bb_cont hk).measurable
+  have m1 : Measurable (fun ω => ENNReal.ofReal
+      ((min (G.b j ω) (bb v k 1) - bb v k (ω.2 j).1)^2)) :=
+    ((((G.bm j).min measurable_const).sub (bbm.comp (am j))).pow_const 2).ennreal_ofReal
+  have m2 : Measurable (fun ω => ENNReal.ofReal
+      ((min (G.M hk i ω) (bb v k 1) - bb v k (T hk i ω))^2)) :=
+    ((((G.Mm hk i).min measurable_const).sub (bbm.comp (T_m hk i))).pow_const 2).ennreal_ofReal
+  have step : sdist σ ρ G v j ≤ c * (∫⁻ ω, ENNReal.ofReal
+        ((min (G.M hk i ω) (bb v k 1) - bb v k (T hk i ω))^2) ∂(μ σ ρ k))
+      + ENNReal.ofReal (3 * a * (bb v k a)^2) := by
+    unfold sdist μ
+    rw [lintegral_prod _ m1.aemeasurable, lintegral_prod _ m2.aemeasurable,
+      ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine (lintegral_mono (fun s => single_core ρ G hv hk i j hi.symm s ha)).trans (le_of_eq ?_)
+    rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one]
+  refine step.trans (add_le_add (mul_le_mul' le_rfl ?_) le_rfl)
+  exact Finset.single_le_sum (f := fun i => ∫⁻ ω, ENNReal.ofReal
+    ((min (G.M hk i ω) (bb v k 1) - bb v k (T hk i ω))^2) ∂(μ σ ρ k))
+    (fun _ _ => zero_le) (Finset.mem_univ i)
+
+/-- **Single bids**, two thresholds. -/
+theorem single_distance (hv : Bdd v vb) (hk : 1 ≤ k) (r : Fin (k+1) → ℝ → ℝ)
+    (rm : ∀ i, Measurable (r i)) (r0 : ∀ i t, 0 ≤ r i t) (hR : Regret σ ρ hk G v r)
+    (hρ : wreg r ≠ ∞) (j : Fin (k+1)) {a θ : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) (hθ : θ ∈ Ioo (0:ℝ) 1) :
+    sdist σ ρ G v j ≤ ENNReal.ofReal (Db v vb k (wreg r).toReal a θ) := by
+  have a0 := ha.1
+  have c0 : 0 ≤ (3 + 3 * 2^(k+1) * (vb / v (a/2))^2) / a^(k-1) :=
+    div_nonneg (by positivity) (pow_nonneg a0.le _)
+  have q0 : 0 ≤ 2 * ((k:ℝ) * vb) * Qb v vb k (wreg r).toReal θ :=
+    mul_nonneg (mul_nonneg zero_le_two (mul_nonneg (Nat.cast_nonneg _) hv.vb0.le))
+      (Qb_nonneg hv hk ENNReal.toReal_nonneg hθ)
+  refine (single_of_rival σ ρ G hv hk j ha).trans ?_
+  refine (add_le_add (mul_le_mul' le_rfl (rival_distance σ ρ G hv hk r rm r0 hR hρ hθ)) le_rfl).trans
+    (le_of_eq ?_)
+  rw [← ENNReal.ofReal_mul c0, ← ENNReal.ofReal_add (mul_nonneg c0 q0)
+    (mul_nonneg (mul_nonneg (by norm_num) a0.le) (sq_nonneg _))]
+  rfl
+
+lemma theta_mem (hv : Bdd v vb) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    a * (v (a/2) / vb)^2 ∈ Ioo (0:ℝ) 1 := by
+  have a2 : a/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith [ha.1], by linarith [ha.2]⟩
+  have p := hv.pos _ a2
+  have h1 : v (a/2) / vb ≤ 1 := (div_le_one hv.vb0).2 (hv.le _ a2)
+  have h0 : 0 < v (a/2) / vb := div_pos p hv.vb0
+  have h2 : (v (a/2) / vb)^2 ≤ 1 := pow_le_one₀ h0.le h1
+  exact ⟨mul_pos ha.1 (pow_pos h0 _),
+    lt_of_le_of_lt (mul_le_of_le_one_right ha.1.le h2) ha.2⟩
+
+/-- **Single bids**, one threshold: an explicit function of `ρ` and `a`. -/
+theorem single_explicit (hv : Bdd v vb) (hk : 1 ≤ k) (r : Fin (k+1) → ℝ → ℝ)
+    (rm : ∀ i, Measurable (r i)) (r0 : ∀ i t, 0 ≤ r i t) (hR : Regret σ ρ hk G v r)
+    (hρ : wreg r ≠ ∞) (j : Fin (k+1)) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    sdist σ ρ G v j ≤ ENNReal.ofReal (Fb v vb k (wreg r).toReal a) :=
+  single_distance σ ρ G hv hk r rm r0 hR hρ j ha (theta_mem hv ha)
+
+/-- At `ρ = 0` the explicit function is `O(a)`. -/
+lemma Fb_zero_le (hv : Bdd v vb) (hk : 1 ≤ k) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    Fb v vb k 0 a ≤ a * (vb^2 * (4 * k^2 * (3 + 3 * 2^(k+1)) + 3)) := by
+  have a0 := ha.1
+  have a2 : a/2 ∈ Ioo (0:ℝ) 1 := ⟨by linarith [ha.1], by linarith [ha.2]⟩
+  have p := hv.pos _ a2
+  have vb0 := hv.vb0
+  have k0 : (0:ℝ) ≤ k := Nat.cast_nonneg _
+  set q := v (a/2) / vb with hq
+  have q0 : 0 < q := div_pos p vb0
+  have q1 : q ≤ 1 := (div_le_one vb0).2 (hv.le _ a2)
+  have inv : vb / v (a/2) = 1/q := by rw [hq, one_div_div]
+  have b0 := hv.bb_nonneg hk a
+  have b1 : bb v k a ≤ vb := (hv.bb_le hk a).trans (hv.bb1_le hk)
+  have b2 : (bb v k a)^2 ≤ vb^2 := pow_le_pow_left₀ b0 b1 2
+  have e : Fb v vb k 0 a = (3 + 3 * 2^(k+1) * (1/q)^2) / a^(k-1)
+      * (2 * (k * vb) * (vb * (k * (2 * (a * q^2)^k)))) + 3 * a * (bb v k a)^2 := by
+    unfold Fb Db Qb
+    rw [← hq, inv]; simp
+  rw [e]
+  have pw : (a * q^2)^k / a^(k-1) ≤ a * q^2 := by
+    have h1 : (q^2)^k ≤ q^2 := by
+      have := pow_le_pow_of_le_one (sq_nonneg q) (pow_le_one₀ q0.le q1) hk
+      simpa using this
+    have h2 : a^k = a^(k-1) * a := by rw [← pow_succ, Nat.sub_add_cancel hk]
+    rw [div_le_iff₀ (pow_pos a0 _), mul_pow, h2]
+    have := mul_le_mul_of_nonneg_left h1 (mul_nonneg (pow_nonneg a0.le (k-1)) a0.le)
+    linarith
+  have e2 : (3 + 3 * 2^(k+1) * (1/q)^2) / a^(k-1) * (2 * (k * vb) * (vb * (k * (2 * (a * q^2)^k))))
+      = (4 * k^2 * vb^2) * ((3 + 3 * 2^(k+1) * (1/q)^2) * ((a * q^2)^k / a^(k-1))) := by ring
+  have h3 : (3 + 3 * 2^(k+1) * (1/q)^2) * ((a * q^2)^k / a^(k-1))
+      ≤ a * (3 + 3 * 2^(k+1)) := by
+    refine (mul_le_mul_of_nonneg_left pw (by positivity)).trans ?_
+    have e3 : (3 + 3 * 2^(k+1) * (1/q)^2) * (a * q^2) = a * (3 * q^2 + 3 * 2^(k+1)) := by
+      have := q0.ne'; field_simp
+    rw [e3]
+    have : q^2 ≤ 1 := pow_le_one₀ q0.le q1
+    exact mul_le_mul_of_nonneg_left (by linarith) a0.le
+  have h4 := mul_le_mul_of_nonneg_left h3 (show (0:ℝ) ≤ 4 * k^2 * vb^2 by positivity)
+  have h5 := mul_le_mul_of_nonneg_left b2 (show 0 ≤ 3 * a by linarith)
+  rw [e2]
+  refine (add_le_add h4 h5).trans (le_of_eq ?_)
+  ring
+
+/-- **The single bids tend to the equilibrium as `ρ → 0`**, uniformly over all plays. -/
+theorem single_uniform (hv : Bdd v vb) (hk : 1 ≤ k) {η : ℝ} (η0 : 0 < η) :
+    ∃ ρ0 > (0:ℝ), ∀ (S R : Type) [MeasurableSpace S] [MeasurableSpace R]
+      (σ : Measure S) (ρ : Measure R) [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ]
+      (G : Play k S R) (r : Fin (k+1) → ℝ → ℝ), (∀ i, Measurable (r i)) → (∀ i t, 0 ≤ r i t) →
+      Regret σ ρ hk G v r → wreg r ≤ ENNReal.ofReal ρ0 →
+      ∀ j, sdist σ ρ G v j ≤ ENNReal.ofReal η := by
+  have vb0 := hv.vb0
+  set a := min (1/2) (η / (6 * vb^2)) with hadef
+  have a0 : 0 < a := lt_min (by norm_num) (div_pos η0 (by positivity))
+  have ha : a ∈ Ioo (0:ℝ) 1 := ⟨a0, lt_of_le_of_lt (min_le_left _ _) (by norm_num)⟩
+  set c := (3 + 3 * 2^(k+1) * (vb / v (a/2))^2) / a^(k-1) with hc
+  have c0 : 0 < c := div_pos (by positivity) (pow_pos a0 _)
+  obtain ⟨ρ0, p0, h⟩ := rival_uniform hv hk (div_pos η0 (mul_pos two_pos c0))
+  refine ⟨ρ0, p0, ?_⟩
+  intro S R _ _ σ ρ _ _ G r rm r0 hR hw j
+  have h1 := h S R σ ρ G r rm r0 hR hw
+  refine (single_of_rival σ ρ G hv hk j ha).trans ?_
+  refine (add_le_add (mul_le_mul' le_rfl h1) le_rfl).trans ?_
+  have b0 := hv.bb_nonneg hk a
+  have b1 : bb v k a ≤ vb := (hv.bb_le hk a).trans (hv.bb1_le hk)
+  rw [← ENNReal.ofReal_mul c0.le, ← ENNReal.ofReal_add
+    (mul_nonneg c0.le (div_nonneg η0.le (mul_pos two_pos c0).le))
+    (mul_nonneg (mul_nonneg (by norm_num) a0.le) (sq_nonneg _))]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have e : c * (η / (2*c)) = η/2 := by have := c0.ne'; field_simp
+  have h2 : 3 * a * (bb v k a)^2 ≤ η/2 := by
+    have q : a * (6 * vb^2) ≤ η := (le_div_iff₀ (by positivity)).1 (min_le_right _ _)
+    have := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ b0 b1 2) (show 0 ≤ 3 * a by linarith)
+    nlinarith
+  linarith
+
+/-- **Uniqueness**: zero regret gives `b_j = β(t_j)` almost surely. -/
+theorem zero_single (hv : Bdd v vb) (hk : 1 ≤ k) (hR : Regret σ ρ hk G v (fun _ _ => 0)) :
+    ∀ᵐ ω ∂(μ σ ρ k), ∀ j, G.b j ω = bb v k (ω.2 j).1 := by
+  have vb0 := hv.vb0
+  have z := zero_rival σ ρ G hv hk hR
+  rw [ae_all_iff]; intro j
+  have d0 : sdist σ ρ G v j = 0 := by
+    refine nonpos_iff_eq_zero.1 (ENNReal.le_of_forall_pos_le_add (fun ε ε0 _ => ?_))
+    rw [zero_add]
+    have ε0' : (0:ℝ) < ε := ε0
+    set a := min (1/2) ((ε:ℝ) / (3 * vb^2)) with hadef
+    have a0 : 0 < a := lt_min (by norm_num) (div_pos ε0' (by positivity))
+    have ha : a ∈ Ioo (0:ℝ) 1 := ⟨a0, lt_of_le_of_lt (min_le_left _ _) (by norm_num)⟩
+    have h := single_of_rival σ ρ G hv hk j ha
+    rw [z, mul_zero, zero_add] at h
+    refine h.trans ?_
+    rw [← ENNReal.ofReal_coe_nnreal]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have b0 := hv.bb_nonneg hk a
+    have b1 : bb v k a ≤ vb := (hv.bb_le hk a).trans (hv.bb1_le hk)
+    have q : a * (3 * vb^2) ≤ ε := (le_div_iff₀ (by positivity)).1 (min_le_right _ _)
+    have := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ b0 b1 2) (show 0 ≤ 3 * a by linarith)
+    nlinarith
+  have bbm : Measurable (bb v k) := (hv.bb_cont hk).measurable
+  have m1 : Measurable (fun ω => ENNReal.ofReal
+      ((min (G.b j ω) (bb v k 1) - bb v k (ω.2 j).1)^2)) :=
+    ((((G.bm j).min measurable_const).sub (bbm.comp (am j))).pow_const 2).ennreal_ofReal
+  filter_upwards [(lintegral_eq_zero_iff m1).1 d0, type_ae σ ρ hk] with ω h ⟨ht, _⟩
+  have h' : (min (G.b j ω) (bb v k 1) - bb v k (ω.2 j).1)^2 ≤ 0 := ENNReal.ofReal_eq_zero.1 h
+  have e : min (G.b j ω) (bb v k 1) = bb v k (ω.2 j).1 :=
+    sub_eq_zero.1 (pow_eq_zero_iff (n := 2) two_ne_zero |>.1 (le_antisymm h' (sq_nonneg _)))
+  have lt : bb v k (ω.2 j).1 < bb v k 1 :=
+    hv.bb_strict hk (Ioo_subset_Icc_self (ht j)) ⟨zero_le_one, le_rfl⟩ (ht j).2
+  rcases le_total (G.b j ω) (bb v k 1) with c | c
+  · rwa [min_eq_left c] at e
+  · rw [min_eq_right c] at e; exact absurd e.symm lt.ne
+
+/-- Overshoot of a single bid above the top equilibrium bid. -/
+theorem single_overshoot (hv : Bdd v vb) (hk : 1 ≤ k) (r : Fin (k+1) → ℝ → ℝ)
+    (rm : ∀ i, Measurable (r i)) (r0 : ∀ i t, 0 ≤ r i t) (hR : Regret σ ρ hk G v r)
+    (hρ : wreg r ≠ ∞) (j : Fin (k+1)) :
+    ∫⁻ ω, ENNReal.ofReal (G.b j ω - bb v k 1) ∂(μ σ ρ k) ≤ wreg r := by
+  have : Nontrivial (Fin (k+1)) := Fin.nontrivial_iff_two_le.2 (by omega)
+  obtain ⟨i, hi⟩ := exists_ne j
+  refine le_trans (lintegral_mono (fun ω => ?_))
+    (le_trans (Finset.single_le_sum (f := fun i => ∫⁻ ω, ENNReal.ofReal
+      (G.M hk i ω - bb v k 1) ∂(μ σ ρ k)) (fun _ _ => zero_le) (Finset.mem_univ i))
+      (overshoot σ ρ G hv hk r rm r0 hR hρ))
+  refine ENNReal.ofReal_le_ofReal (sub_le_sub_right ?_ _)
+  exact Finset.le_sup' (fun l => G.b l ω) (Finset.mem_erase.2 ⟨hi.symm, Finset.mem_univ j⟩)
+
+end B81N
+
+/-! ## 9. Deviation plays and `ε`-regret -/
+
+namespace B81N
+open B73
+variable {k : ℕ} {S R : Type*} [MeasurableSpace S] [MeasurableSpace R]
+variable (σ : Measure S) (ρ : Measure R) [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ]
+variable (hk : 1 ≤ k) (G : Play k S R) {v : ℝ → ℝ} {vb : ℝ}
+
+/-- `∫₀¹ min(c, e/t) dt = e (1 + ln(c/e))` for `0 < e ≤ c`. -/
+lemma lint_min {c e : ℝ} (c0 : 0 < c) (e0 : 0 < e) (ec : e ≤ c) :
+    ∫⁻ t, ENNReal.ofReal (min c (e/t)) ∂τ = ENNReal.ofReal (e * (1 + Real.log (c/e))) := by
+  set f : ℝ → ℝ := fun t => min c (e/t) with hf
+  set a := e/c with ha
+  have a0 : 0 < a := div_pos e0 c0
+  have a1 : a ≤ 1 := (div_le_one c0).2 ec
+  have fm : Measurable f := measurable_const.min (measurable_const.div measurable_id)
+  have fi : ∀ x y : ℝ, 0 ≤ x → x ≤ y → IntervalIntegrable f volume x y := by
+    intro x y hx hxy
+    refine (intervalIntegrable_const (c := c)).mono_fun fm.aestronglyMeasurable ?_
+    rw [uIoc_of_le hxy]
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    have t0 : 0 ≤ t := hx.trans ht.1.le
+    rw [Real.norm_of_nonneg (le_min c0.le (div_nonneg e0.le t0)), Real.norm_of_nonneg c0.le]
+    exact min_le_left _ _
+  have v : ∫ t in (0:ℝ)..1, f t = e * (1 + Real.log (c/e)) := by
+    rw [← intervalIntegral.integral_add_adjacent_intervals (fi 0 a le_rfl a0.le)
+      (fi a 1 a0.le a1)]
+    have p1 : ∫ t in (0:ℝ)..a, f t = e := by
+      have : ∫ t in (0:ℝ)..a, f t = ∫ _ in (0:ℝ)..a, c := by
+        refine intervalIntegral.integral_congr_ae (Eventually.of_forall (fun t ht => ?_))
+        rw [uIoc_of_le a0.le] at ht
+        refine min_eq_left ((le_div_iff₀ ht.1).2 ?_)
+        have := (le_div_iff₀ c0).1 ht.2
+        linarith
+      rw [this, intervalIntegral.integral_const, sub_zero, smul_eq_mul, ha, div_mul_cancel₀ _ c0.ne']
+    have p2 : ∫ t in a..1, f t = e * Real.log (c/e) := by
+      have : ∫ t in a..1, f t = ∫ t in a..1, e * t⁻¹ := by
+        refine intervalIntegral.integral_congr (fun t ht => ?_)
+        rw [uIcc_of_le a1] at ht
+        have t0 : 0 < t := lt_of_lt_of_le a0 ht.1
+        simp only [hf]
+        rw [min_eq_right ((div_le_iff₀ t0).2 ?_), div_eq_mul_inv]
+        have := (div_le_iff₀ c0).1 ht.1
+        linarith
+      rw [this, intervalIntegral.integral_const_mul, integral_inv_of_pos a0 one_pos, ha,
+        one_div_div]
+    rw [p1, p2]; ring
+  rw [← v, intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
+  unfold τ
+  refine (ofReal_integral_eq_lintegral_ofReal ?_ ?_).symm
+  · exact (intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).1 (fi 0 1 le_rfl zero_le_one)
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+    exact le_min c0.le (div_nonneg e0.le ht.1.le)
+
+
+/-- Against a play in which bidder `i` bids `d` (any tie rule): `i` wins at least when `M_i < d`,
+and pays `d` when winning. -/
+lemma deviation_bounds (hk : 1 ≤ k) (i : Fin (k+1)) {d : ℝ} (d0 : 0 ≤ d) (G1 : Play k S R)
+    (hd : ∀ y, G1.B i y = d) (ho : ∀ j, j ≠ i → G1.B j = G.B j) (t : ℝ) :
+    ENNReal.ofReal (H σ ρ hk G i d) ≤ G1.W σ ρ i t ∧
+      G1.Pay σ ρ i t = ENNReal.ofReal d * G1.W σ ρ i t := by
+  constructor
+  · have ms : MeasurableSet {ω : S × (Fin (k+1) → ℝ × R) | G.M hk i ω < d} :=
+      measurableSet_lt (G.Mm hk i) measurable_const
+    rw [H, ofReal_measureReal, Play.W, ← lintegral_indicator_one ms]
+    refine lintegral_mono (fun ω => ?_)
+    by_cases hb : G.M hk i ω < d
+    swap
+    · rw [indicator_of_notMem (show ω ∉ {ω | G.M hk i ω < d} from hb)]; exact zero_le
+    rw [indicator_of_mem (show ω ∈ {ω | G.M hk i ω < d} from hb), Pi.one_apply]
+    have hz : ∀ j, j ≠ i → G1.q j (upd i t ω) = 0 := by
+      intro j ne
+      by_contra hne
+      have := G1.hqw _ _ hne i
+      have e1 : (upd i t ω).2 j = ω.2 j := by simp [upd, Function.update_of_ne ne]
+      rw [hd, ho j ne, e1] at this
+      have : d ≤ G.M hk i ω := le_trans this
+        (Finset.le_sup' (fun l => G.b l ω) (Finset.mem_erase.2 ⟨ne, Finset.mem_univ j⟩))
+      exact absurd hb (not_lt.2 this)
+    have hq : G1.q i (upd i t ω) = 1 := by
+      have h1 := G1.hq1 (upd i t ω)
+      rwa [Finset.sum_eq_single i (fun j _ ne => hz j ne)
+        (fun h => absurd (Finset.mem_univ i) h)] at h1
+    rw [hq, ENNReal.ofReal_one]
+  · rw [Play.Pay, Play.W, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_congr (fun ω => ?_)
+    have : G1.b i (upd i t ω) = d := hd _
+    rw [this, mul_comm, ENNReal.ofReal_mul d0]
+
+/-- Deviation plays exist (ties split evenly). -/
+lemma deviation_exists (i : Fin (k+1)) {d : ℝ} (d0 : 0 ≤ d) :
+    ∃ G1 : Play k S R, (∀ y, G1.B i y = d) ∧ ∀ j, j ≠ i → G1.B j = G.B j := by
+  classical
+  refine ⟨mkPlay (Function.update G.B i (fun _ => d)) (fun j => ?_) (fun j y => ?_),
+    fun y => ?_, fun j hj => ?_⟩
+  · by_cases e : j = i
+    · subst e; rw [Function.update_self]; exact measurable_const
+    · rw [Function.update_of_ne e]; exact G.hBm j
+  · by_cases e : j = i
+    · subst e; rw [Function.update_self]; exact d0
+    · rw [Function.update_of_ne e]; exact G.hB0 j y
+  · show Function.update G.B i (fun _ => d) i y = d
+    rw [Function.update_self]
+  · show Function.update G.B i (fun _ => d) j = G.B j
+    rw [Function.update_of_ne hj]
+
+/-- One deviation inequality gives the inequality in terms of `P(M_i < d)`, for `d ≤ v(t)`. -/
+lemma of_deviation (hk : 1 ≤ k) (i : Fin (k+1)) {d t V : ℝ} (d0 : 0 ≤ d) (dV : d ≤ V)
+    (G1 : Play k S R) (hd : ∀ y, G1.B i y = d) (ho : ∀ j, j ≠ i → G1.B j = G.B j) (e : ℝ≥0∞)
+    (h : ENNReal.ofReal V * G1.W σ ρ i t + G.Pay σ ρ i t
+      ≤ G1.Pay σ ρ i t + (ENNReal.ofReal V * G.W σ ρ i t + e)) :
+    ENNReal.ofReal ((V - d) * H σ ρ hk G i d) + G.Pay σ ρ i t
+      ≤ ENNReal.ofReal V * G.W σ ρ i t + e := by
+  obtain ⟨HW, PW⟩ := deviation_bounds σ ρ G hk i d0 G1 hd ho t
+  rw [PW] at h
+  have fW : G1.W σ ρ i t ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top (G1.W_le_one σ ρ i t)
+  have split : ENNReal.ofReal V * G1.W σ ρ i t
+      = ENNReal.ofReal d * G1.W σ ρ i t + ENNReal.ofReal (V - d) * G1.W σ ρ i t := by
+    rw [← add_mul, ← ENNReal.ofReal_add d0 (by linarith)]
+    congr 2; ring
+  rw [split, add_assoc] at h
+  have h' := (ENNReal.add_le_add_iff_left (ENNReal.mul_ne_top ENNReal.ofReal_ne_top fW)).1 h
+  refine le_trans (add_le_add ?_ le_rfl) h'
+  rw [ENNReal.ofReal_mul (by linarith)]
+  exact mul_le_mul' le_rfl HW
+
+/-- Regret of at most `r` against **actual deviation plays** (any tie rule) implies `Regret r`. -/
+theorem regret_of_deviations (hv : Bdd v vb) (hk : 1 ≤ k) (r : Fin (k+1) → ℝ → ℝ)
+    (G' : Fin (k+1) → ℝ → Play k S R)
+    (hd : ∀ i d, 0 ≤ d → ∀ y, (G' i d).B i y = d)
+    (ho : ∀ i d, 0 ≤ d → ∀ j, j ≠ i → (G' i d).B j = G.B j)
+    (h : ∀ i, ∀ᵐ t ∂τ, ∀ s ∈ Ioc (0:ℝ) t,
+      ENNReal.ofReal (v t) * (G' i (bb v k s)).W σ ρ i t + G.Pay σ ρ i t
+        ≤ (G' i (bb v k s)).Pay σ ρ i t
+          + (ENNReal.ofReal (v t) * G.W σ ρ i t + ENNReal.ofReal (r i t))) :
+    Regret σ ρ hk G v r := by
+  intro i
+  filter_upwards [h i, τ_ae_mem] with t ht hI s hs
+  have d0 := hv.bb_nonneg hk s
+  have dV : bb v k s ≤ v t := by
+    have m : bb v k s ≤ bb v k t := hv.bb_mono hk hs.2
+    have l := hv.sub_beta hk hI
+    have p : 0 ≤ v t / ((k:ℝ)+1) := div_nonneg (hv.pos t hI).le (by positivity)
+    linarith
+  exact of_deviation σ ρ G hk i d0 dV _ (hd i _ d0) (ho i _ d0) _ (ht s hs)
+
+/-- The `ρ` that goes with `ε`-regret: `N (N-1) ε (1 + ln(vb/ε))`. -/
+noncomputable def rhoE (vb : ℝ) (k : ℕ) (ε : ℝ) : ℝ := (k+1) * k * (ε * (1 + Real.log (vb/ε)))
+
+lemma rhoE_nonneg {vb ε : ℝ} (k : ℕ) (ε0 : 0 < ε) (ε1 : ε ≤ vb) : 0 ≤ rhoE vb k ε := by
+  have : 0 ≤ Real.log (vb/ε) := Real.log_nonneg ((one_le_div ε0).2 ε1)
+  unfold rhoE; positivity
+
+/-- **Every type regrets at most `ε`** against every bid and nobody bids above the value: then the
+hypotheses of all the bounds hold with `ρ ≤ N (N-1) ε (1 + ln(vb/ε))`. -/
+theorem eps_regret (hv : Bdd v vb) (hk : 1 ≤ k) {ε : ℝ} (ε0 : 0 < ε) (ε1 : ε ≤ vb)
+    (above : ∀ i s t u, t ∈ Ioo (0:ℝ) 1 → G.B i (s, (t, u)) ≤ v t)
+    (hR : ∀ i, ∀ᵐ t ∂τ, ∀ d : ℝ, 0 ≤ d →
+      ENNReal.ofReal ((v t - d) * H σ ρ hk G i d) + G.Pay σ ρ i t
+        ≤ ENNReal.ofReal (v t) * G.W σ ρ i t + ENNReal.ofReal ε) :
+    ∃ r : Fin (k+1) → ℝ → ℝ, (∀ i, Measurable (r i)) ∧ (∀ i t, 0 ≤ r i t) ∧
+      Regret σ ρ hk G v r ∧ wreg r ≤ ENNReal.ofReal (rhoE vb k ε) := by
+  set r : Fin (k+1) → ℝ → ℝ := fun _ t => max (min ε (v t)) 0 with hr
+  have rm : ∀ i, Measurable (r i) := fun _ => (measurable_const.min hv.meas).max measurable_const
+  have r0 : ∀ i t, 0 ≤ r i t := fun _ _ => le_max_right _ _
+  have pay : ∀ i : Fin (k+1), ∀ t ∈ Ioo (0:ℝ) 1,
+      G.Pay σ ρ i t ≤ ENNReal.ofReal (v t) * G.W σ ρ i t := by
+    intro i t ht
+    rw [Play.Pay, Play.W, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_mono (fun ω => ?_)
+    have hb : G.b i (upd i t ω) ≤ v t := by
+      have e : (upd i t ω).2 i = (t, (ω.2 i).2) := by simp [upd]
+      show G.B i ((upd i t ω).1, (upd i t ω).2 i) ≤ v t
+      rw [e]; exact above i _ t _ ht
+    rw [← ENNReal.ofReal_mul (hv.pos t ht).le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [mul_comm (v t)]
+    exact mul_le_mul_of_nonneg_left hb (G.hq0 i _)
+  have reg : Regret σ ρ hk G v r := by
+    intro i
+    filter_upwards [hR i, τ_ae_mem] with t h hI s hs
+    have vt := hv.pos t hI
+    have e : r i t = min ε (v t) := max_eq_left (le_min ε0.le vt.le)
+    rw [e]
+    have d0 := hv.bb_nonneg hk s
+    rcases le_total ε (v t) with h' | h'
+    · rw [min_eq_left h']; exact h _ d0
+    · rw [min_eq_right h', add_comm (ENNReal.ofReal (v t) * G.W σ ρ i t)]
+      refine add_le_add (ENNReal.ofReal_le_ofReal ?_) (pay i t hI)
+      have h1 : H σ ρ hk G i (bb v k s) ≤ 1 := measureReal_le_one
+      have h2 : 0 ≤ H σ ρ hk G i (bb v k s) := measureReal_nonneg
+      have dV : bb v k s ≤ v t := by
+        have m : bb v k s ≤ bb v k t := hv.bb_mono hk hs.2
+        have l := hv.sub_beta hk hI
+        have p : 0 ≤ v t / ((k:ℝ)+1) := div_nonneg vt.le (by positivity)
+        linarith
+      have := mul_le_mul_of_nonneg_left h1 (show 0 ≤ v t - bb v k s by linarith)
+      linarith
+  refine ⟨r, rm, r0, reg, ?_⟩
+  have k0 : (0:ℝ) ≤ k := Nat.cast_nonneg _
+  have each : ∀ i : Fin (k+1), ∫⁻ t, ENNReal.ofReal (k * r i t / t) ∂τ
+      ≤ ENNReal.ofReal (k * (ε * (1 + Real.log (vb/ε)))) := by
+    intro i
+    have le : ∫⁻ t, ENNReal.ofReal (k * r i t / t) ∂τ
+        ≤ ENNReal.ofReal k * ∫⁻ t, ENNReal.ofReal (min vb (ε/t)) ∂τ := by
+      rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      refine lintegral_mono_ae ?_
+      filter_upwards [τ_ae_mem] with t ht
+      have vt := hv.pos t ht
+      have e : r i t = min ε (v t) := max_eq_left (le_min ε0.le vt.le)
+      rw [← ENNReal.ofReal_mul k0, e, mul_div_assoc]
+      refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (le_min ?_ ?_) k0)
+      · exact (div_le_div_of_nonneg_right (min_le_right _ _) ht.1.le).trans (hv.ratio_le hk ht)
+      · exact div_le_div_of_nonneg_right (min_le_left _ _) ht.1.le
+    rw [lint_min hv.vb0 ε0 ε1, ← ENNReal.ofReal_mul k0] at le
+    exact le
+  refine (Finset.sum_le_sum (fun i _ => each i)).trans (le_of_eq ?_)
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  congr 1
+  unfold rhoE; push_cast; ring
+
+lemma Fb_mono (hv : Bdd v vb) (hk : 1 ≤ k) {x y a : ℝ} (x0 : 0 ≤ x) (xy : x ≤ y)
+    (ha : a ∈ Ioo (0:ℝ) 1) : Fb v vb k x a ≤ Fb v vb k y a := by
+  have hθ := theta_mem hv ha
+  set θ := a * (v (a/2) / vb)^2 with hθd
+  have z := bb_pos hv hk hθ
+  have vθ := hv.pos θ hθ
+  have Λ0 : 0 ≤ Lam v vb θ := le_trans zero_le_one (le_max_left _ _)
+  have vb0 := hv.vb0
+  have k0 : (0:ℝ) ≤ k := Nat.cast_nonneg _
+  have q : Qb v vb k x θ ≤ Qb v vb k y θ := by
+    unfold Qb
+    refine add_le_add xy (mul_le_mul_of_nonneg_left (add_le_add ?_ ?_) vb0.le)
+    · exact div_le_div_of_nonneg_right xy z.le
+    · refine mul_le_mul_of_nonneg_left (add_le_add le_rfl ?_) k0
+      exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left xy (by positivity)) vθ.le
+  unfold Fb Db
+  rw [← hθd]
+  have a0 := ha.1
+  refine add_le_add (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left q (by positivity))
+    (div_nonneg (by positivity) (pow_nonneg a0.le _))) le_rfl
+
+/-- `ε`-regret: single bids. -/
+theorem eps_single (hv : Bdd v vb) (hk : 1 ≤ k) {ε : ℝ} (ε0 : 0 < ε) (ε1 : ε ≤ vb)
+    (above : ∀ i s t u, t ∈ Ioo (0:ℝ) 1 → G.B i (s, (t, u)) ≤ v t)
+    (hR : ∀ i, ∀ᵐ t ∂τ, ∀ d : ℝ, 0 ≤ d →
+      ENNReal.ofReal ((v t - d) * H σ ρ hk G i d) + G.Pay σ ρ i t
+        ≤ ENNReal.ofReal (v t) * G.W σ ρ i t + ENNReal.ofReal ε)
+    (j : Fin (k+1)) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    sdist σ ρ G v j ≤ ENNReal.ofReal (Fb v vb k (rhoE vb k ε) a) := by
+  obtain ⟨r, rm, r0, reg, w⟩ := eps_regret σ ρ G hv hk ε0 ε1 above hR
+  have hρ : wreg r ≠ ∞ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top w
+  have le : (wreg r).toReal ≤ rhoE vb k ε := by
+    have := ENNReal.toReal_mono ENNReal.ofReal_ne_top w
+    rwa [ENNReal.toReal_ofReal (rhoE_nonneg k ε0 ε1)] at this
+  exact (single_explicit σ ρ G hv hk r rm r0 reg hρ j ha).trans
+    (ENNReal.ofReal_le_ofReal (Fb_mono hv hk ENNReal.toReal_nonneg le ha))
+
+/-- The same when the `ε`-regret is against actual deviation plays. -/
+theorem eps_single_deviations (hv : Bdd v vb) (hk : 1 ≤ k) {ε : ℝ} (ε0 : 0 < ε) (ε1 : ε ≤ vb)
+    (above : ∀ i s t u, t ∈ Ioo (0:ℝ) 1 → G.B i (s, (t, u)) ≤ v t)
+    (G' : Fin (k+1) → ℝ → Play k S R)
+    (hd : ∀ i d, 0 ≤ d → ∀ y, (G' i d).B i y = d)
+    (ho : ∀ i d, 0 ≤ d → ∀ j, j ≠ i → (G' i d).B j = G.B j)
+    (h : ∀ i, ∀ᵐ t ∂τ, ∀ d : ℝ, 0 ≤ d →
+      ENNReal.ofReal (v t) * (G' i d).W σ ρ i t + G.Pay σ ρ i t
+        ≤ (G' i d).Pay σ ρ i t + (ENNReal.ofReal (v t) * G.W σ ρ i t + ENNReal.ofReal ε))
+    (j : Fin (k+1)) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
+    sdist σ ρ G v j ≤ ENNReal.ofReal (Fb v vb k (rhoE vb k ε) a) := by
+  refine eps_single σ ρ G hv hk ε0 ε1 above (fun i => ?_) j ha
+  filter_upwards [h i, τ_ae_mem] with t ht hI d d0
+  have vt := hv.pos t hI
+  rcases le_or_gt d (v t) with c | c
+  · exact of_deviation σ ρ G hk i d0 c _ (hd i d d0) (ho i d d0) _ (ht d d0)
+  · have H0' : 0 ≤ H σ ρ hk G i d := measureReal_nonneg
+    have : (v t - d) * H σ ρ hk G i d ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) H0'
+    rw [ENNReal.ofReal_of_nonpos this, zero_add]
+    refine le_trans ?_ le_self_add
+    rw [Play.Pay, Play.W, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_mono (fun ω => ?_)
+    have hb : G.b i (upd i t ω) ≤ v t := by
+      have e : (upd i t ω).2 i = (t, (ω.2 i).2) := by simp [upd]
+      show G.B i ((upd i t ω).1, (upd i t ω).2 i) ≤ v t
+      rw [e]; exact above i _ t _ hI
+    rw [← ENNReal.ofReal_mul vt.le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [mul_comm (v t)]
+    exact mul_le_mul_of_nonneg_left hb (G.hq0 i _)
+
+/-- Non-vacuity of the `ε`-regret hypotheses: the equilibrium satisfies them for every `ε`. -/
+theorem eps_example (hv : Bdd v vb) (hk : 1 ≤ k) :
+    ∃ G : Play k S R, (∀ i s t u, t ∈ Ioo (0:ℝ) 1 → G.B i (s, (t, u)) ≤ v t) ∧
+      ∀ ε : ℝ, ∀ i, ∀ᵐ t ∂τ, ∀ d : ℝ, 0 ≤ d →
+        ENNReal.ofReal ((v t - d) * H σ ρ hk G i d) + G.Pay σ ρ i t
+          ≤ ENNReal.ofReal (v t) * G.W σ ρ i t + ENNReal.ofReal ε := by
+  obtain ⟨G, hB, _, hN⟩ := usual_noRegret σ ρ hk hv.value
+  refine ⟨G, fun i s t u ht => ?_, fun ε i => ?_⟩
+  · have e : G.B i (s, (t, u)) = bb v k t := hB i _
+    have l := hv.sub_beta hk ht
+    have p : 0 ≤ v t / ((k:ℝ)+1) := div_nonneg (hv.pos t ht).le (by positivity)
+    rw [e]; linarith
+  · filter_upwards [hN i] with t h d d0
+    rcases lt_or_ge d (v t) with c | c
+    · exact (h.2 d d0 c).trans le_self_add
+    · have H0' : 0 ≤ H σ ρ hk G i d := measureReal_nonneg
+      have : (v t - d) * H σ ρ hk G i d ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) H0'
+      rw [ENNReal.ofReal_of_nonpos this, zero_add]
+      exact h.1.trans le_self_add
 
 end B81N

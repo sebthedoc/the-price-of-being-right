@@ -4082,6 +4082,9 @@
    "place": "M. S. Ahunbay and M. Bichler, arXiv:2401.01185v4, pp. 1, 6 and 63.",
    "answer": "In part: yes if F(x)/x never increases from zero, without assuming alike strategies; no speed of convergence. Checked in Lean, repeated auction included. Under a stronger no-swap-regret condition more value laws give only equilibrium, and a reserve price is covered; a weak distance bound is added.",
    "theorems": [
+    "B77D.theorem_D",
+    "B81N.single_distance",
+    "AP.theorem2",
     "B77B.theorem_C",
       "B77B.logconcave_nsr",
       "B77B.power_nsr",

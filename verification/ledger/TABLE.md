@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5917 items, 11253 records.
+5917 items, 11254 records.
 
 | State | Items |
 |---|---:|
@@ -36,7 +36,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `218` | Uniqueness of equitable prices in natural tontines (repaired) | lean | 2026-12-28 04:13 | claude-sonnet-5-6 | pass | 1 |
 | `242` | Entry 242 (Liu asymmetric learning rate): both bounds in Lean | lean | 2026-12-28 06:33 | claude-sonnet-5-6 | pass | 1 |
-| `243` | distance bound, any number of bidders | lean | 2026-12-28 08:15 | claude-sonnet-5-6 | pass | 5 |
+| `243` | general swap theorem, single-bid and all-pay distance bounds | lean | 2026-12-28 08:27 | claude-sonnet-5-6 | pass | 6 |
 | `244` | mistake probability in Gaussian social learning | lean | 2026-12-28 08:21 | claude-sonnet-5-6 | pass | 1 |
 | `245` | Lehmann 1+a^2 bound for local optima: best possible, not attained | lean | 2026-12-28 08:23 | claude-sonnet-5-6 | pass | 1 |
 | `63` | symmetric interval disclosure, every partition | lean | 2026-12-28 08:17 | claude-sonnet-5-6 | pass | 1 |
