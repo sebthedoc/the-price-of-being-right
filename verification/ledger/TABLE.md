@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5939 items, 11282 records.
+5941 items, 11284 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 252 |
+| changed | 254 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -63,6 +63,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `case-A23` | Disagreements: Liu, He and Xie (2025), Proposition 1 | lean | 2026-12-28 18:21 | claude-sonnet-5-6 | pass | 2 |
+| `case-ATH2` | Disagreements: Athey (2002), Proposition 2(i), necessity of log-supermodularity | lean | 2026-12-28 22:17 | claude-sonnet-5-6 | pass | 1 |
+| `case-BCKM4` | Disagreements: Budish, Che, Kojima and Milgrom (2013), Corollary 4 | lean | 2026-12-28 22:18 | claude-sonnet-5-6 | pass | 1 |
 | `case-BT1` | Disagreements: Benabou and Tirole (2006), Proposition 1, uniqueness | lean | 2026-12-28 22:10 | claude-sonnet-5-6 | pass | 1 |
 | `case-D13` | Disagreements: Imamura and Kawase (2025), Theorem 2 | lean | 2026-12-28 17:52 | claude-sonnet-5-6 | pass | 1 |
 | `case-F10` | Disagreements: de Castro, Galvao and Nunes (2025), Theorem A.30 | lean | 2026-12-28 17:45 | claude-sonnet-5-6 | pass | 1 |

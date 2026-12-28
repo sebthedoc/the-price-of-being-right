@@ -1,0 +1,7 @@
+'BCKM4.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BCKM4.corollaryFour_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BCKM4.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BCKM4.repair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BCKM4.repaired_corollary_of_Theorem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BCKM4.ex_theorem9_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BCKM4.pseudoMarket_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

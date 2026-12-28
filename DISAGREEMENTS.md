@@ -615,6 +615,56 @@ We read the published article and the secondary appendix in the author's copies.
 
 ---
 
+## 22. A necessity claim that fails: two types with the same preferences (`athey-2002-prop2i-necessity`)
+
+### (a) Published statement
+- S. Athey, "Monotone Comparative Statics under Uncertainty", Quarterly Journal of Economics 117 (2002), 187-223, 10.1162/003355302753399481, Proposition 2, case (i), p.204: for v ≥ 0 with a constant zero set, log-supermodularity of v and weak single crossing of the densities h "are a MPSC" (a minimal pair of sufficient conditions, Definition 4, p.199) for the conclusion that the optimal choice is nondecreasing in the type and in the constraint set. By Definition 4(i) this says in particular that log-supermodularity of v is necessary for the conclusion to hold for all such densities.
+
+### (b) Our result
+That necessity does not hold as printed. Take states s in [0, 1] with Lebesgue measure, two types, v(s,0) = 1 + 2s and v(s,1) = 2 + s. Then v(s,0) = 2 v(s,1) − 3, and a density integrates to one, so both types rank all choices in the same way. The conclusion therefore holds for every family of densities, although v is not log-supermodular.
+
+The reason is that log-supermodularity is lost when a constant is added to one type's utility, while the choices are not changed. The article's necessity argument goes through its Lemma 5, where the function facing v may be any single crossing function; a difference of two densities always integrates to zero. If h could be any nonnegative weight the example would not apply, but the article takes h(·;x) to be a probability density (p.203).
+
+Sufficiency of the two conditions, which is what an application uses to predict the direction of a choice, is not disputed. We did not examine necessity of the condition on h, or cases (ii) and (iii). The smallest correction is to claim sufficiency only in case (i).
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that the conclusion holds for the example and every family of densities (`ATH2.condC_every_family`), that v is not log-supermodular, also almost everywhere (`ATH2.not_logSpmAE`), and so that the necessity claim and the equivalence of Definition 4(i) fail (`ATH2.printedNecessity_false`, `ATH2.minimalPair_i_false`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says. Sufficiency is not in the Lean file.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/athey-2002-prop2i-necessity/ATH2.lean`](proofs/disagreements/athey-2002-prop2i-necessity/ATH2.lean) (SHA-256: `6a5673fc467553cd770a42de4c3eb076daaf56a242b9ff3c767af13a34de1dc5`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published article as deposited in Harvard DASH. We found no published correction on 28 December 2026: the Crossref record lists none, a web search found none, and the author's Stanford publication page shows no notice. The publisher's article page could not be read, so notices there were not checked. If our reading of Proposition 2 or Definition 4 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
+## 23. A bound between two identical agents that fails (`budish-che-kojima-milgrom-2013-cor4`)
+
+### (a) Published statement
+- E. Budish, Y.-K. Che, F. Kojima and P. Milgrom, "Designing Random Allocation Mechanisms: Theory and Applications", American Economic Review 103 (2013), 585-623, 10.1257/aer.103.2.585, Corollary 4, p.613: for agents with identical utility functions and an expected assignment satisfying ex ante equal treatment of equals, some implementing lottery keeps "the difference between i's utility under her pure assignment and her utility under j's pure assignment" at most "her maximum single-unit utility difference at X".
+
+### (b) Our result
+The bound does not hold as printed. There is a four-agent, five-object economy, each agent receiving one object, in which the implementing lottery is unique, both maximum differences equal 1, and with probability 1/10 the difference between the two identical agents is 9/5. It also fails for an equilibrium of the article's generalized pseudo-market mechanism (6/5 against 1), which is the use the article suggests on p.614.
+
+The article calls the corollary immediate from Theorem 9. Theorem 9 compares each agent's realised utility with her own expected utility, so it gives the sum of the two agents' maximum differences as a bound, and no factor below 2 times one of them will do. Theorem 9 itself is not disputed, and ex post envy between identical agents remains bounded.
+
+In the example each agent receives one object, a case in which the article notes that the bound of Theorem 9 is vacuous; giving both identical agents a further sure object of equal value leaves the difference and both bounds unchanged, so demand for several objects does not remove the example (on paper). If the two agents had the same expected bundle, not only the same expected utility, the printed bound would hold (on paper); the article defines equal treatment by indifference.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that Corollary 4 fails (`BCKM4.corollaryFour_false`), that no factor below 2 works (`BCKM4.sharpness`), the pseudo-market example (`BCKM4.pseudoMarket_counterexample`), and that Theorem 9's conclusion, taken as a hypothesis, gives the sum of the two differences (`BCKM4.repaired_corollary_of_Theorem9`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; Theorem 9 itself; the two remarks above.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/budish-che-kojima-milgrom-2013-cor4/BCKM4.lean`](proofs/disagreements/budish-che-kojima-milgrom-2013-cor4/BCKM4.lean) (SHA-256: `a96a48e9fb8ac6f386532d0fbc18a9f4f09260fe17983ff663c55524d8ac3196`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published article in an author's copy. We found no published correction on 28 December 2026: the journal's article page and the Crossref record show none. The search was not exhaustive. If our reading of Corollary 4 or of its definitions is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
