@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.151, 28 December 2026, 07:33 UTC
+
+Edition v53.151: Open question T2-61 (rounds of communication in bilateral trade): one case of the two-round result is now also checked in Lean, by a different argument, together with an example showing that one round is not enough. The general family remains a paper proof and the conjecture remains open. Counts unchanged.
+
 ## v53.150, 28 December 2026, 07:32 UTC
 
 Edition v53.150: A second pre-registered test was withdrawn because of the data source's terms of use. Its figures are removed from the current pages. The other pre-registered tests and the older diagnostics are unchanged, and no verdict changes. Theorem and problem counts unchanged.

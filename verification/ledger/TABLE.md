@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5919 items, 11256 records.
+5920 items, 11257 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 232 |
+| changed | 233 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -44,6 +44,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `81` | Entry 81: finite report sets and linear mixes of quadratic scores | lean | 2026-12-28 07:52 | claude-sonnet-5-6 | pass | 1 |
 | `88` | Entry 88: angle condition on price paths touching the edge | lean | 2026-12-28 06:58 | claude-sonnet-5-6 | pass | 1 |
 | `99` | Entry 99: other mixed equilibria when several middle prices fit | lean | 2026-12-28 07:16 | claude-sonnet-5-6 | pass | 2 |
+| `T2-61` | Efficient communication: two-cost case in Lean | lean | 2026-12-28 09:32 | claude-sonnet-5-6 | pass | 1 |
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
 | `T2-66` | Revenue share of a first-price auction with value-by-value learners | lean | 2026-12-28 04:15 | claude-sonnet-5-6 | pass | 1 |
 | `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |
