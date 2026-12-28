@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.154, 28 December 2026, 08:42 UTC
+
+Edition v53.154: Problem 111 (lowest revenue of a first-price auction with learning bidders, stays whole): the general theorems are now checked in Lean, including the exact value under two conditions, when the article's bound is exact and attained (for marginals without atoms), the limit for many buyers and the lower bound with a reserve price. Not in Lean: the decimals, the table in section 7 of the general proofs, the example with invented figures and the existence of an equilibrium with a reserve price. Counts are unchanged.
+
 ## v53.153, 28 December 2026, 08:30 UTC
 
 Edition v53.153: Problem 243 (first-price auction, stays part) gets point 9: which value laws force the equilibrium, with what is checked in Lean, what is proved on paper and what is computer-assisted kept apart. The evidence map is corrected: the cards for Results 3 and 10 are now marked inconclusive instead of contradicting, and four cards are marked as based on the abstract only, with their text cut to what the abstract says. Counts unchanged: 233 solved, 182 in full and 51 in part.

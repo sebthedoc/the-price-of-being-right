@@ -1788,11 +1788,16 @@
     "question": "Can the revenue of a first-price auction with learning bidders fall to its lower bound?",
     "source": "Zhang",
     "place": "arXiv 2610.24901, version 1, 2026, Section 7, page 25, and the conclusion, page 30",
-    "answer": "No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly.",
+    "answer": "No, unless all buyers always have the same value (checked in Lean, for value distributions without atoms). For buyers treated alike the least revenue is known exactly.",
     "theorems": [
     "B59.lower_bound",
     "B59.revenue_guarantee",
-    "B59.attained_only_if_common"
+    "B59.attained_only_if_common",
+    "B59.guarantee_eq_of_ab",
+    "B59.guarantee_eq_zbound_iff",
+    "B59.attained_iff_common",
+    "B59.guarantee_tendsto_mean",
+    "B59.reserve_bound"
    ],
     "edition": "v53.31",
     "part": false
