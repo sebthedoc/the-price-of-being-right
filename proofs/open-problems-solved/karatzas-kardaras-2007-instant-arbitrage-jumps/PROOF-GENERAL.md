@@ -12,7 +12,7 @@ The family. N is a marked Poisson process on (0,1] with time intensity dt/t and 
 
 1. (In general one cannot.) If E V = infinity and tau(2u) >= c tau(u) for all u >= 0 and some c > 0, then every predictable X-integrable H with 1 + H.X >= 1 has H.X = 0. There is no immediate arbitrage, rho exists and is not integrable on any (0,t]. Example: tau(u) = 1/(1+u), delta_t = exp(-1/t).
 2. (One can, if the log gain has a mean.) If E V < infinity and E Z > 1/2, there is instant arbitrage, and rho is not integrable on any (0,t]. Z may be unbounded.
-3. (One can, if the gains of rho are bounded.) For any semimartingale X with predictable closed convex constraints containing 0: no immediate arbitrage, rho exists, rho^T Delta X <= K, and rho not integrable right after a time, imply instant arbitrage after that time.
+3. (Withdrawn in v53.124.) The statement that instant arbitrage exists whenever rho^T Delta X is bounded above, with the other conditions of the remark, is not proved here. A repair is under check.
 4. (The regularity in 1 cannot simply be dropped.) There is a law with E V = infinity in the family with instant arbitrage.
 
 Corollary. For laws with doubling tail and P(Z > 0) > 0: instant arbitrage exists if and only if E log(1+Z) < infinity and E Z > 1/2. In particular for tau(u) = (1+u)^(-alpha): if and only if alpha > 1.
@@ -61,15 +61,13 @@ Integrability. In block k >= k0: the down jumps add at most h_k N_k/2 = 2^(-k)/(
 
 Positivity. For t in block k >= k0 the finer blocks i > k give at least h_i z_i P_i - h_i D_i/2 >= 2^(-i)/4 - 2^(-i)/8 = 2^(-i)/8 each, and the part of block k already passed loses at most h_k D_k/2 <= 2^(-k) 10^(-5). So C_t >= 2^(-k)/16. Stop at sigma = inf{t : C_t <= 2^(-k(t))/32}, where k(t) is the block of t, and at a fixed block boundary. sigma > 0 a.s. A jump at sigma loses at most h_k/2, far less than 2^(-k)/32, so C stays positive. H/(1+C_-) lies in [0, 1/delta]. So 1 + C is a non-constant wealth process that never falls below 1. rho is not integrable by section 4. QED
 
-## 8. Proof of theorem 3
+## 8. Theorem 3: withdrawn
 
-y = rho^T x > -1, y <= K. G the clock, nu the jump measure, beta the drift of rho.X with all jumps, sigma^2 = rho^T c rho. The numéraire inequality against the zero portfolio is beta - sigma^2 - int y^2/(1+y) nu >= 0. So p = beta >= q = sigma^2 + int y^2/(1+y) nu >= 0, and sigma^2 + int y^2 nu <= (1+K) p. All integrability terms of rho are bounded by a constant times p, so non-integrability means int p dG is infinite; also p Delta G <= K.
-
-Let tau < T be the time after which rho stops being integrable, on the event E (positive probability) where the integral is finite up to tau; E is in F_tau (tau = 0 and E = Omega in the case of time 0). On E, int over (tau, tau+u] of p dG is infinite for every u > 0. Choose deterministic u_j decreasing to 0 with P(E and int over (tau+u_{j+1}, tau+u_j] of p dG < 1) <= 2^(-j). Let h_j = j^(-10) and H = 1_E h_j rho on the j-th stochastic interval while the integral of p over the interval so far is below 1, then 0. The interval integral is at most 1+K. So C = H.X = A + M with A = int h_j p dG nondecreasing and M a martingale from tau. On (tau, tau+u_j] the bracket of M is at most (1+K)^2 sum_{i>=j} h_i^2 = O(j^(-19)) and its jumps at most (1+K) h_j. With x_j = sum_{i>j} h_i/2, of order j^(-9), Freedman's inequality gives probability at most 2 exp(-c j) for sup |M| >= x_j. By Borel and Cantelli, on E and for all large j, this does not occur and every finer interval reaches integral 1; so C_t > x_j > 2 h_{j-1} on the j-th interval. Stop at the first t > tau with C_t <= 2 h_{j(t)-1}, and at (tau+u_J) or T. This time is after tau on E. A jump there loses at most h_{j}, and C just before it is at least 2 h_j, so C stays positive. The fraction H/(1+C_-) = rho times a factor in [0,1], so it satisfies the constraints. So 1 + C is a non-constant wealth process that never falls below 1. QED
+The proof published in v53.123 has a gap. It bets h_j rho on a time interval while the integral of p (the drift of rho.X) over the interval so far is below 1, and then says that every finer interval reaches 1. This fails if p has further non-integrable singularities inside the interval: the integral then jumps from below 1 to infinity and the bet stops with almost nothing, so the strategy can be identically zero. An example of this kind of p is 1/(s - r_k) on short disjoint intervals (r_k, r_k + e_k] with r_k tending to 0, and 0 elsewhere. The statement itself is neither proved nor refuted here. A repair that bets only where p is at most a level n_j is under check.
 
 ## 9. What is not claimed
 
-- No criterion without the doubling condition, and none for general semimartingales beyond theorem 3. In particular not "instant arbitrage if and only if the log gain has a mean" in general: theorem 4 refutes it inside the family.
+- No criterion without the doubling condition, and none for general semimartingales. In particular not "instant arbitrage if and only if the log gain has a mean" in general: theorem 4 refutes it inside the family.
 - Theorems 1, 2 and 4 are for the filtration of the jumps (or one in which N keeps its compensator); nothing about inside information.
 - The examples need jumps whose intensity explodes at time 0 and are not models of observed prices.
 - Nothing about the book of 2021.

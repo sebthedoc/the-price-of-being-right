@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.124, 28 December 2026, 02:03 UTC
+
+Edition v53.124: Correction to Problem 200: the statement that instant arbitrage exists whenever the gains of the candidate strategy at jumps are bounded (Theorem 3 of the further paper proofs, published in v53.123) is withdrawn, because its proof has a gap. A repair is under check. The other further results are unchanged; the problem remains solved in part.
+
 ## v53.123, 28 December 2026, 01:57 UTC
 
 Edition v53.123: Problem 239: Conjecture I of Daley, Kreinin and Trengove on the mean wait in the GI/GI/1 queue is false (Lean-checked; the gap is tiny). Problem 111 now has Lean proofs of its main claims (lower bound, the exact value for alike buyers, and when the article's bound is reached with a common value law). Problem 165 is counted as solved in part again, because Lean covers only part of its results. Problem 194 is corrected: its constant-demand instance lies outside the paper's assumptions; an instance within them is proved on paper, and on other primitives both quantities can decrease. Problem 200 gains further paper proofs and a corrected citation. Counts: 226 solved, 173 in full and 53 in part.

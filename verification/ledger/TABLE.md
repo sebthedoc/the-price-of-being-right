@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5896 items, 11221 records.
+5896 items, 11222 records.
 
 | State | Items |
 |---|---:|
 | verified | 2810 |
 | passed, not tied to the public text | 1817 |
-| withdrawn | 28 |
+| withdrawn | 29 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 209 |
+| changed | 208 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -26,7 +26,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
 | `165` | Breon-Drish conjecture: true with clearing in every state, false with probability one | proof-read | 2026-12-28 03:33 | claude-sonnet-5-6 | pass | 1 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
-| `200` | Instant arbitrage with jumps, paper-proof addition | proof-read | 2026-12-28 03:48 | claude-sonnet-5-6 | pass | 1 |
 | `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
@@ -5940,6 +5939,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `200` | Instant arbitrage with jumps: gap in the paper proof of theorem 3 | proof-read | 2026-12-28 04:03 | not recorded | fail | 2 |
 | `candidate:f5-phenomena/B1` | Candidate B1, 'directions are policed, sizes are not': formulas 1 to 7 and predictions F1 to F5 | own-derivation | 2026-12-25 09:24 | Claude Opus 5.6 | fail | 1 |
 | `candidate:f5-phenomena/B1-F4-F3` | Frozen predictions F4 (reversal over 3 to 5 years follows day returns) and F3 (little of a no-news large move comes back) of candidate B1 against published tables | source-check | 2026-12-25 09:28 | Claude Sonnet 5.6 | partial | 1 |
 | `monograph/chapter-1-new/as-an-introduction` | The new Chapter 1, read as an introduction to its subject | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
