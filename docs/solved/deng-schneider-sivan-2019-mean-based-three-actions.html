@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.152. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 247: Against a mean-based learner with three actions the two forms of Conjecture 11 give the optimal value</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 247: Against a mean-based learner with three actions the two forms of Conjecture 11 give the optimal value">
+  <meta property="og:description" content="In part: with three learner actions the value equals the supremum over the two forms, in the paper&#x27;s reduced coordinates. With four actions it need not be attained by any finite path of either form.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/deng-schneider-sivan-2019-mean-based-three-actions.html">
+  <meta name="description" content="In part: with three learner actions the value equals the supremum over the two forms, in the paper&#x27;s reduced coordinates. With four actions it need not be attained by any finite path of either form.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 247</p>
+<h1>Problem 247: Against a mean-based learner with three actions the two forms of Conjecture 11 give the optimal value</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Deng, Schneider and Sivan, 2019</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/deng-schneider-sivan-2019-mean-based-three-actions/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/deng-schneider-sivan-2019-mean-based-three-actions/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Yuan Deng, Jon Schneider and Balasubramanian Sivan, Strategizing against No-regret Learners, NeurIPS 2019 and arXiv:1909.13861. It is Conjecture 11 in arXiv version 2 and Conjecture 10 in version 1 and in NeurIPS 2019.</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p><em>"The value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mo>*</mo></msup><annotation encoding="application/x-tex">U^*</annotation></semantics></math> is achieved by either: 1. The average utility of a policy starting at the origin and consisting of at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> steps (in distinct regions). 2. The average utility of a path of at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> steps (in distinct regions) which starts at some point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> and returns to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\lambda P</annotation></semantics></math> for some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda \ge 1</annotation></semantics></math>."</em></p>
+<p>Here an optimizer plays a repeated game against a mean-based no-regret learner with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> actions, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mo>*</mo></msup><annotation encoding="application/x-tex">U^*</annotation></semantics></math> is the best average payoff of the optimizer in the control problem to which the authors reduce the game.</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>In part. For a learner with three actions, the optimizer's value against a mean-based learner equals the supremum over the two forms of Conjecture 11: at most three steps from the origin, or from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\lambda P</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda \ge 1</annotation></semantics></math>, in the paper's reduced coordinates. With four actions the value need not be attained by any finite path of either form. Open: the supremum form for four or more learner actions, and attainment with three.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>The conjecture is neither solved nor disproved. The four-action example only shows that "achieved" cannot be read literally: that game satisfies the supremum form. With three actions it is neither proved nor disproved that the value is attained. The result is stated in the paper's reduced coordinates, where states that differ by a common constant are the same; on a reading in the unreduced coordinates the three-action statement is not proved.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>Lean checks that any number bounding the average of every path of the two forms also bounds the average of every policy from the origin (<code>Conj11Three.conjecture11_three_actions</code>). The other inequality, that each form is a lower bound for the value, is the paper's argument and is not in Lean; a second AI session checked it on paper. For the four-action example Lean checks the standing assumptions, that the value is 1 and is approached by three steps from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\lambda P</annotation></semantics></math>, and that no finite path of either form attains it, with any number of steps (<code>Conj11.sup_from_origin</code>, <code>Conj11.sup_three_steps</code>, <code>Conj11.not_attained_origin</code>, <code>Conj11.not_attained_scaled</code>, <code>Conj11.gain_le_time</code>). Lean 4 with Mathlib, no sorry, standard axioms.</p>
+<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/deng-schneider-sivan-2019-mean-based-three-actions/Main.lean">Main.lean</a>.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>The NeurIPS paper and the 2025 revision (version 2) both leave the statement open. Assos, Dagan and Daskalakis (arXiv:2407.04889) still call it a conjecture and prove hardness results for many actions; we found there no proof or disproof. We searched the text of arXiv 2503.04202, 2610.36261, 2608.18067 and 2607.23049 and made three web searches, and found no earlier proof. The list of citing works could not be walked, so the search is limited. 28 December 2026. Not refereed by a human.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="graewe-horst-2017-liquidation-round-trips.html"><span>Previous</span>Problem 246</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.152, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

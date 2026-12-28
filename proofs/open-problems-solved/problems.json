@@ -4152,5 +4152,24 @@
    "edition": "v53.147",
    "part": false,
    "main": "Main.lean"
+  },
+  {
+   "name": "deng-schneider-sivan-2019-mean-based-three-actions",
+   "title": "Against a mean-based learner with three actions the two forms of Conjecture 11 give the optimal value",
+   "question": "Is the value of an optimizer against a mean-based learner achieved by a policy of at most N steps from the origin, or by a path of at most N steps from P to lambda P?",
+   "source": "Y. Deng, J. Schneider and B. Sivan",
+   "place": "arXiv:1909.13861, version 2, Conjecture 11 (Conjecture 10 in version 1 and NeurIPS 2019)",
+   "answer": "In part: with three learner actions the value equals the supremum over the two forms, in the paper's reduced coordinates. With four actions it need not be attained by any finite path of either form.",
+   "theorems": [
+    "Conj11Three.conjecture11_three_actions",
+    "Conj11.sup_from_origin",
+    "Conj11.sup_three_steps",
+    "Conj11.not_attained_origin",
+    "Conj11.not_attained_scaled",
+    "Conj11.gain_le_time"
+   ],
+   "edition": "v53.152",
+   "part": true,
+   "main": "Main.lean"
   }
 ]

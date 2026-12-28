@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.152, 28 December 2026, 07:38 UTC
+
+Edition v53.152: New problem 247 (Deng, Schneider and Sivan), solved in part: with three learner actions the optimizer's value against a mean-based learner equals the supremum over the two forms of their conjecture, in reduced coordinates. With four actions the value need not be attained by any finite path of either form; the conjecture itself remains open there. Counts: 233 solved, 182 in full and 51 in part.
+
 ## v53.151, 28 December 2026, 07:33 UTC
 
 Edition v53.151: Open question T2-61 (rounds of communication in bilateral trade): one case of the two-round result is now also checked in Lean, by a different argument, together with an example showing that one round is not enough. The general family remains a paper proof and the conjecture remains open. Counts unchanged.
