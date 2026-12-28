@@ -372,6 +372,28 @@ If our reading of the article is wrong, or a correction of it exists, please tel
 
 ---
 
+## 12. Large-N limits of two-state games need not be minimisers (`cecchin-dianetti-2026-closed-loop-selection`)
+
+### (a) Published statement
+- Cardaliaguet and Delarue, "Selected topics in mean field games", Proceedings of the ICM 2022, volume 5, page 3691, on whether the large-N limit of the finite two-state game selects minimisers of the control problem: "The answer is yes."
+
+### (b) Our result
+Two closed-loop games of the form set out there, with the same control problem, have different limits, and one of them is not a minimiser. The works cited there treat particular costs and are not affected. See [problem 248](OPEN_PROBLEMS_SOLVED.md#problem-248-do-games-with-many-players-pick-the-outcome-the-potential-picks).
+
+No theorem is contradicted. The one defence is that the authors meant the examples studied ("the results mentioned above"); the question and answer themselves carry no such restriction.
+
+### (c) What Lean checks vs. what stays on paper
+- Lean checks the pair of two-state games for one smooth cost and every starting share between 32 and 60 percent, and that one of them does not converge to the minimiser. A player's value there is the solution of the backward equation and the distribution of states that of the forward equation; neither is shown to be an expectation over a random process. More general costs are on paper only.
+
+### (d) Lean file & verification paths
+- [`proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/Main.lean`](proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/Main.lean) (theorem `pair_of_games_full`; SHA-256: `b0672513c62b527794f90678d06b1967787c98c154dffb23d95b4af0fdd1cca8`)
+- The written proof is in [`proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/PROOF.md`](proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/PROOF.md).
+
+### (e) Open invitation for correction
+If our reading of the passage is wrong, or a correction of it exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
