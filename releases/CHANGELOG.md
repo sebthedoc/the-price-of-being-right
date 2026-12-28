@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.130, 28 December 2026, 02:55 UTC
+
+Edition v53.130: Problem 165 (Breon-Drish's conjecture) is now solved in whole: a continuous price depends on one linear mix only if the market clears in every state, and need not if it clears only with probability one, both checked in Lean. Research result, not a solved problem: a sufficient condition under which no-regret play in a first-price auction is the equilibrium (card T2-68). Counts: 229 solved, 176 in full and 53 in part.
+
 ## v53.129, 28 December 2026, 02:43 UTC
 
 Edition v53.129: Research result, not a solved open problem: a sufficient condition for recursive (Epstein-Zin) utility to be unique when the state is unbounded, and an economy where it has a continuum of solutions (card T2-67; the Lean file covers the parts said on the card). Counts of solved problems are unchanged.

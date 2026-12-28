@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5904 items, 11232 records.
+5905 items, 11234 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 217 |
+| changed | 218 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -24,7 +24,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `111` | First-price auction revenue guarantee, Lean (B59) | lean | 2026-12-28 03:55 | claude-sonnet-5-6 | pass | 2 |
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
-| `165` | Breon-Drish conjecture: true with clearing in every state, false with probability one | proof-read | 2026-12-28 03:33 | claude-sonnet-5-6 | pass | 1 |
+| `165` | Entry 165 Breon-Drish conjecture: both claims in Lean | lean | 2026-12-28 04:52 | claude-sonnet-5-6 | pass | 2 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
 | `200` | Entry 200 theorem 1: instant arbitrage not always, constructed marked Poisson market | lean | 2026-12-28 04:29 | claude-sonnet-5-6 | pass | 4 |
 | `201` | Free one-sided limit order book: limit theorem | proof-read | 2026-12-28 04:12 | claude-sonnet-5-6 | pass | 1 |
@@ -34,6 +34,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
 | `T2-66` | Revenue share of a first-price auction with value-by-value learners | lean | 2026-12-28 04:15 | claude-sonnet-5-6 | pass | 1 |
 | `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |
+| `T2-68` | First-price auction: no-regret play equals equilibrium (research result) | lean | 2026-12-28 04:54 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |
 | `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |

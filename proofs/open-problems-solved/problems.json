@@ -2632,17 +2632,15 @@
     "question": "Must a continuous price depend on value and supply through one linear mix, even if it moves like a Cantor function?",
     "source": "Breon-Drish",
     "place": "Online Appendix (23 January 2015) of an article in the Review of Economic Studies 82, 2015, Proposition 2.2, page 12, footnote 5",
-    "answer": "In part. Paper proofs: yes if the market clears in every state, no if it clears only with probability one. Lean checks only the core step of the first part. We did not read the definition in the printed article.",
+    "answer": "Yes if the market clears in every state: then a continuous price depends on one linear mix only. No if it clears only with probability one: there is a continuous price that does not. Both checked in Lean.",
     "theorems": [
-    "BreonDrishAE.price_depends_on_mix",
-    "BreonDrishCantorV2.focReduced_root_implies_both_sides_pos",
-    "BreonDrishCantorV2.generalized_linear_of_continuous_factor",
-    "BreonDrishCantorV2.prop_2_2_of_pointwise_equilibrium",
-    "BreonDrishCantorV2.symTwoPoint_foc_zero"
+    "BreonDrish165.breonDrish_true_of_clearing_everywhere",
+    "BreonDrish165.breonDrish_false_of_clearing_ae",
+    "GateA.instance_A"
    ],
     "edition": "v53.39",
-    "part": true,
-    "main": "Main_v2.lean"
+    "part": false,
+    "main": "Main.lean"
   },
   {
     "name": "ostrovsky-undiscounted",

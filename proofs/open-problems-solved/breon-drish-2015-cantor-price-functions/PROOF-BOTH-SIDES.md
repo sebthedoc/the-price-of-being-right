@@ -1,6 +1,6 @@
 # Breon-Drish's conjecture: both sides
 
-Paper proof; Lean covers only the core step of the first part ([PriceMix.lean](PriceMix.lean)). Checked by a second AI agent; not refereed.
+Lean checks both claims of section 1 ([Main.lean](Main.lean)); sections 3 and later are a paper proof that Lean does not check.
 
 ## 1. Theorem
 
@@ -23,6 +23,8 @@ g is strictly monotone. Let g(l1) = g(l2) = p with l1 < l2. If g = p on [l1, l2]
 Corollary (Hellwig model, continuum, v ~ N(mu, s_v^2), z ~ N(m_z, s_z^2)). The usual linear equilibrium is the only one with a continuous price. Proof: by (A) the price carries exactly the information of L = av - z. So v given L is normal with precision Pi = 1/s_v^2 + a^2/s_z^2 and mean m(L) = (mu/s_v^2 + a (L + m_z)/s_z^2)/Pi. With T = int tau_i di, total demand is T Pi m(L) + av - p (T Pi + a). Clearing gives p = (L + T Pi m(L)) / (T Pi + a) for almost every L, hence by continuity for every L. ∎ Under their definition (clearing in all states) this answers the sentence of Pálvölgyi, Venter and Yang quoted above.
 
 ## 3. Proof of (B)
+
+Paper construction; its numerical bounds were checked only in floating point on a grid. The Lean proof of (B) does not use it.
 
 v, z ~ N(0, 1) independent, e_i ~ N(0, 1), risk aversion 1. l = v - z, c(l) = 2l/3, s = 1/sqrt(3). The linear price is c(l).
 
@@ -96,7 +98,7 @@ measures are the same copy of beta_theta inside J. Since rho^(N-1) <= 3/(32(3+M)
 inequality holds, also at level N+1, strictly. So lambda has full support, no atoms and digit frequency theta, and
 its mean is that of p0(U). Its distribution function changed only on [1/4, 3/4], by at most |t|; there the
 quantile p is within h + (3+M)|t| < eps/5 of p0. Hence |p - p0| <= eps min(p0, 1-p0) everywhere, and p is
-continuous and strictly increasing in q, jointly continuous in (q, l).
+continuous and strictly increasing in q, jointly continuous in (q, l). Not checked in Lean; Lean uses a different price law in the normal case.
 
 Fold. Solve G(A, q) = int_0^A Q + int_B^{B+q-A} Q = int_0^q p for A. At A0, G = int_0^q p0 (differentiate). With
 r = min(q, 1-q): int_0^1 (p - p0) = 0, so |int_0^q (p - p0)| <= eps (3+M) r^2/2. For |A - A0| <= r^2/12 the
