@@ -683,10 +683,11 @@ All verified public open, partial, or wall-documented candidates retained in our
 
 ### T3-20. Tightness of (1 + a^2) local-optimum bound in a-submodular exchange economies
 
-- **Status:** Open | **Chapter:** Ch. 12
-- **Source:** Lehmann (2020), arXiv:1807.00304v4, Sec. 1, 11, and 15.
+- **Status:** Solved | **Chapter:** Ch. 12
+- **Source:** Lehmann (2020), arXiv:1807.00304v4, Sec. 14 (related remark in Sec. 11).
 - **Question:** For a > 1, does there exist a finite a-submodular exchange economy with a local optimum f and fractional allocation x attaining val(x) = (1 + a^2) val(f)?
 - **Solution criterion:** Exact extremal family attaining 1 + a^2, or strictly sharper upper bound.
+- **Already done:** Solved as Problem 245 in `OPEN_PROBLEMS_SOLVED.md`: 1 + a² is best possible, and for a > 1 no finite economy attains it (Lean).
 
 ### T3-21. Common-price bilateral trade for k >= 3 units
 

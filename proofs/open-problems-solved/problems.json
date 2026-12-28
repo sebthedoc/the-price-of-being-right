@@ -4114,5 +4114,21 @@
    "edition": "v53.144",
    "part": false,
    "main": "Main.lean"
+  },
+  {
+   "name": "lehmann-2020-local-optima-bound",
+   "title": "The bound 1 + a² for local optima with limited complementarity is best possible",
+   "question": "Can the 1 + a²-approximation for any local optimum be improved?",
+   "source": "D. Lehmann",
+   "place": "arXiv 1807.00304, version 4, Section 14",
+   "answer": "No. 1 + a² is best possible, but for a > 1 no finite economy attains it.",
+   "theorems": [
+    "LehmannSharp.sharp",
+    "LehmannSharp.never_attained",
+    "LehmannSharp.upper_bound"
+   ],
+   "edition": "v53.145",
+   "part": false,
+   "main": "Main.lean"
   }
 ]

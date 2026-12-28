@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.145. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 245: The bound 1 + a² for local optima with limited complementarity is best possible</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 245: The bound 1 + a² for local optima with limited complementarity is best possible">
+  <meta property="og:description" content="No. 1 + a² is best possible, but for a &gt; 1 no finite economy attains it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/lehmann-2020-local-optima-bound.html">
+  <meta name="description" content="No. 1 + a² is best possible, but for a &gt; 1 no finite economy attains it.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 245</p>
+<h1>Problem 245: The bound 1 + a² for local optima with limited complementarity is best possible</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Lehmann, 2020</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lehmann-2020-local-optima-bound/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lehmann-2020-local-optima-bound/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>D. Lehmann, Quality of local equilibria in discrete exchange economies, arXiv:1807.00304v4 (7 February 2020), Section 14; Journal of Mathematical Economics 88 (2020) 141-152, doi:10.1016/j.jmateco.2020.03.012. The wording was read in the arXiv version. The journal text was not compared.</p>
+</section>
+<section class="section-card"><h2>The problem, as printed</h2>
+<p>"Can the 1 + a²-approximation for any local optimum be improved? At the moment no a-submodular economy with a local optimum that is only a 1+a²-approximation is known, for a &gt; 1."</p>
+<p>(In Section 11 the author also writes: "I do not know of an economy for which the bound in Theorem 3 is sharp.")</p>
+</section>
+<section class="section-card"><h2>Answer</h2>
+<p>The bound cannot be improved: for every a ≥ 1 and every c &lt; 1 + a² there is a two-agent a-submodular economy with a local optimum and an allocation of whole items worth more than c times as much. An economy with a local optimum that is exactly a factor 1 + a² short does not exist when a &gt; 1: no finite economy attains the bound.</p>
+</section>
+<section class="section-card"><h2>In plain words</h2>
+<p>Items are traded one at a time until no single transfer adds value. Lehmann showed that the result is at most a factor 1 + a² short of the best, where a measures how much items can complement each other. We give economies with two agents whose stopping points come as close to that factor as one likes, and show that the factor itself is never reached when a &gt; 1.</p>
+</section>
+<section class="section-card"><h2>The exact theorem</h2>
+<p>A valuation v (monotone, v(∅) = 0) is a-submodular, a ≥ 1, if v_W(A ∪ {x}) ≤ v_W(A) + a v_W({x}) for disjoint W, A and x outside both, where v_W(A) = v(A ∪ W) − v(W). A total allocation f is a local optimum if no transfer of one item from one agent to another raises the sum of their two values.</p>
+<ol>
+<li>For every a ≥ 1 and c &lt; 1 + a² there are two a-submodular agents, a finite set of items, a local optimum f with val(f) &gt; 0 and a total allocation h with val(h) &gt; c · val(f).</li>
+<li>For a &gt; 1, any finite number of agents and items, a local optimum f with val(f) &gt; 0 and any fractional allocation y: val(y) &lt; (1 + a²) val(f). If val(f) = 0, every fractional allocation has value 0.</li>
+</ol>
+<p>The family: items t_1, ..., t_m and z, with V = m − 1 + a. Agent 1 has value V for any bundle containing z, and otherwise the number of items, except that all m together are worth V. Agent 2 ignores z and values c ≥ 1 of the other items at a + a²(c − 1). The local optimum gives the t_i to agent 1 and z to agent 2 (value V); swapping them is worth V + a + a²(m − 1). The ratio 1 + (a + a²(m − 1))/(m − 1 + a) tends to 1 + a².</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>It does not treat the narrower classes of local optima the author asks about next (strong local optima, Pareto optimality under all bilateral trades), nor whether many agents with non-empty bundles give a better factor, nor the other questions of Section 14. The examples have two agents and need more and more items. For a = 1 the factor 2 is reached by the same family.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lehmann-2020-local-optima-bound/Main.lean">Main.lean</a>: <code>LehmannSharp.sharp</code> (part 1), <code>LehmannSharp.never_attained</code> (part 2), <code>LehmannSharp.upper_bound</code> (Theorem 3 of the paper). Lean 4 with Mathlib, no <code>sorry</code>; axioms propext, Classical.choice, Quot.sound. Checked 28 December 2026 by an AI agent other than the author of the proof. Not refereed.</p>
+<p>The written proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lehmann-2020-local-optima-bound/PROOF.md">PROOF.md</a>.</p>
+</section>
+<section class="section-card"><h2>Earlier answers</h2>
+<p>We found none (searched 28 December 2026).</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="hann-caruthers-martynov-tamuz-gaussian-mistake.html"><span>Previous</span>Problem 244</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.145, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5916 items, 11252 records.
+5917 items, 11253 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 229 |
+| changed | 230 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -38,6 +38,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `242` | Entry 242 (Liu asymmetric learning rate): both bounds in Lean | lean | 2026-12-28 06:33 | claude-sonnet-5-6 | pass | 1 |
 | `243` | distance bound, any number of bidders | lean | 2026-12-28 08:15 | claude-sonnet-5-6 | pass | 5 |
 | `244` | mistake probability in Gaussian social learning | lean | 2026-12-28 08:21 | claude-sonnet-5-6 | pass | 1 |
+| `245` | Lehmann 1+a^2 bound for local optima: best possible, not attained | lean | 2026-12-28 08:23 | claude-sonnet-5-6 | pass | 1 |
 | `63` | symmetric interval disclosure, every partition | lean | 2026-12-28 08:17 | claude-sonnet-5-6 | pass | 1 |
 | `81` | Entry 81: finite report sets and linear mixes of quadratic scores | lean | 2026-12-28 07:52 | claude-sonnet-5-6 | pass | 1 |
 | `88` | Entry 88: angle condition on price paths touching the edge | lean | 2026-12-28 06:58 | claude-sonnet-5-6 | pass | 1 |

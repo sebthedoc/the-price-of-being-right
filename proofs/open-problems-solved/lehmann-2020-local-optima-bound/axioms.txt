@@ -1,0 +1,3 @@
+'LehmannSharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LehmannSharp.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LehmannSharp.never_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

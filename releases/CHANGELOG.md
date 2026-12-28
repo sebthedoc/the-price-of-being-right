@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.145, 28 December 2026, 06:27 UTC
+
+Edition v53.145: New solved problem 245 (Lehmann): the 1 + a² bound for local optima with limited complementarity is best possible, and for a > 1 no finite economy attains it, checked in Lean. Counts: 232 solved, 181 in full and 51 in part.
+
 ## v53.144, 28 December 2026, 06:24 UTC
 
 Edition v53.144: New solved problem 244 (Hann-Caruthers, Martynov and Tamuz): with Gaussian signals the chance of a wrong choice falls exactly at the order exp(-(2 sqrt 2 / sigma) sqrt(log t)), checked in Lean. Problem 63 is now checked in Lean for every interval partition, finite or infinite. Problem 243 (stays part): a distance bound for any number of bidders, and two further results on several lots and the all-pay auction. Counts: 231 solved, 180 in full and 51 in part.
