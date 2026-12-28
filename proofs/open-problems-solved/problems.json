@@ -4195,7 +4195,8 @@
     "B93.minimiser_data",
     "B93.mflow_mfe",
     "B93.example_mpe_ge",
-    "B93.gameB"
+    "B93.gameB",
+    "ShortProof.main_theorem"
    ],
    "edition": "v53.159",
    "part": true,

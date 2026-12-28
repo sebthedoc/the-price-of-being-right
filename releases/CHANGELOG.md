@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.165, 28 December 2026, 15:13 UTC
+
+Edition v53.165: Registry fix for problem 248: the theorem of the second Lean file (ShortProof.main_theorem) is now named in problems.json, so that make verify-open-problems checks its axioms. No claim is changed.
+
 ## v53.164, 28 December 2026, 15:05 UTC
 
 Edition v53.164: Problem 248 (Cecchin and Dianetti, stays solved in part): a further two-state game without a common charge, where many players again do not end at the minimiser of the potential, with a second proof and Lean file; the paragraph on Cardaliaguet and Delarue now says that their sentence may be meant only for particular games. The convergence of the whole path is on paper only. Counts are unchanged.
