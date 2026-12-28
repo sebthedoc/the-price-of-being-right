@@ -1,6 +1,6 @@
 # Open problems of others, solved
 
-Each folder holds one question that its authors, or later ones, have called open in print, and our answer to it. An answer stands here only if it settles the question as it was asked (where it settles a part, the table says so), if a search found no earlier solution (where one came to light after we had printed ours, the table names its author, and we do not count the problem), and if Lean has checked the statement; the page of each problem says what Lean covers.
+Each folder holds one question that its authors, or later ones, have called open in print, and our answer to it. An answer stands here only if it settles the question as it was asked (where it settles a part, the table says so), if a search found no earlier solution (where one came to light after we had printed ours, the table names its author, and we do not count the problem), and if its proof is checked in Lean in whole or in part; the page of each problem says which.
 
 | The question | Said to be open | The answer | Proof | Lean | Since |
 |---|---|---|---|---|---|

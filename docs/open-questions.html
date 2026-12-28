@@ -648,16 +648,16 @@
   <p><strong>Already done:</strong> Sharp sub-case identified (size-invariant continuous increasing belief formation functions g).</p>
   <p><strong>Still open:</strong> Characterize all pairs (g, sigma) of belief formation and decision rule that achieve universal asymptotic learning.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-29 anderson and holmberg (2023): multi-unit auction uniqueness with affiliated signals ch. 12 13 partial solved problem 209 affiliated-3x3 e. anderson and p. holmberg, eprg wp 2310 / cwpe 2339, sec. 2.4, p. 10 (2023; ifn wp 1460, 2024).">
+<article class="oq-card" data-tier="2" data-search="t2-29 anderson and holmberg (2023): multi-unit auction uniqueness with affiliated signals ch. 12, 13 open what restrictions give uniqueness beyond that (asymmetric or irregular strategies, or supply that depends on the signals). without restrictions it fails already for two bidders and one unit: with uniform signals and value x1 + x2 there are classical asymmetric equilibria b1(x) = x + h(x), b2(y) = y + h^{-1}(y). related finite-signal results, outside the authors&#x27; model: problem 209 page.">
   <div class="oq-head">
     <span class="oq-id">T2-29</span>
-    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-badge oq-open">Open</span>
     <span class="oq-chap">Ch. 12, 13</span>
   </div>
   <h3>Anderson and Holmberg (2023): multi-unit auction uniqueness with affiliated signals</h3>
   <p class="oq-src"><strong>Source:</strong> E. Anderson and P. Holmberg, EPRG WP 2310 / CWPE 2339, Sec. 2.4, p. 10 (2023; IFN WP 1460, 2024).</p>
-  <p><strong>Already done:</strong> Uniqueness proved for independent supply and symmetric bidders. <strong>Part solved in v53.76 as <a href="solved/affiliated-3x3.html">Problem 209 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, 17/17 std axioms, over <code>Q</code>, valid verbatim over <code>R</code>) proves <code>2 x m</code> symmetric pure BNE uniqueness, asymmetric <code>2 x 3</code> pure BNE pair, a weakly increasing <code>n = 3, m = 2</code> continuum <code>[361/77, 491/103]</code> for <code>v = (1, 1, 3, 5)</code> (flat tie essential), and sharp <code>r = 1/2</code> non-existence for strictly increasing values.</p>
-  <p><strong>Still open:</strong> Continuous signals, strictly increasing <code>n &gt;= 3</code> counterexample or uniqueness, <code>r = 0</code>, pooled/decreasing symmetric equilibria, and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.</p>
+  <p><strong>Already done:</strong> With independent supply, one symmetric regular equilibrium (Lemma 8).</p>
+  <p><strong>Still open:</strong> What restrictions give uniqueness beyond that (asymmetric or irregular strategies, or supply that depends on the signals). Without restrictions it fails already for two bidders and one unit: with uniform signals and value x1 + x2 there are classical asymmetric equilibria b1(x) = x + h(x), b2(y) = y + h^{-1}(y). Related finite-signal results, outside the authors' model: <a href="solved/affiliated-3x3.html">Problem 209 page</a>.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-30 angeris, evans, and chitra (2021): cfmm trading fees and theta-decay replication ch. 12 open g. angeris, a. evans, and t. chitra, replicating market makers, digital finance 5(2), 367-387 (2023), arxiv:2103.14769v1, pp. 14, 16, 20. three conjectures verified verbatim from arxiv preprint. settle whether positive trading fees can restore self-financing theta-decay replication for arbitrary cfmms.">
   <div class="oq-head">
@@ -1360,14 +1360,15 @@
   <p><strong>Question:</strong> For a small generic perturbation of Example 1 with a non-separable security, characterize aggregating and non-aggregating equilibria in the strategic trading game (note: mixed-MSR sub-question is solved as #193).</p>
   <p><strong>Solution criterion:</strong> Existence or non-existence proof in the strategic trading game (not only MSR).</p>
 </article>
-<article class="oq-card" data-tier="3" data-search="t3-28 takayama (2021): unrestricted multiperiod kyle equilibrium uniqueness ch. 7 open / wall s. takayama, jedc 125 (2021), article 104086, doi:10.1016/j.jedc.2021.104086. in the finite-horizon single-insider gaussian kyle (1985) model, settle equilibrium uniqueness over the unrestricted admissible strategy class beyond linear/analytic restrictions. unrestricted uniqueness proof or a non-linear equilibrium counterexample.">
+<article class="oq-card" data-tier="3" data-search="t3-28 uniqueness of equilibrium in the multiperiod gaussian kyle model ch. 7 open wall a. s. kyle, continuous auctions and insider trading, econometrica 53 (1985), 1315-1335 (the model). the question is mentioned by s. takayama, price manipulation, dynamic informed trading, and the uniqueness of equilibrium in sequential trading, jedc 125 (2021), article 104086 (working paper uq dp 621, p. 7), whose own subject is the glosten-milgrom model. the multiperiod formulation here is ours.">
   <div class="oq-head">
     <span class="oq-id">T3-28</span>
     <span class="oq-badge oq-wall">Open / Wall</span>
     <span class="oq-chap">Ch. 7</span>
   </div>
-  <h3>Takayama (2021): unrestricted multiperiod Kyle equilibrium uniqueness</h3>
-  <p class="oq-src"><strong>Source:</strong> S. Takayama, JEDC 125 (2021), article 104086, doi:10.1016/j.jedc.2021.104086.</p>
+  <h3>Uniqueness of equilibrium in the multiperiod Gaussian Kyle model</h3>
+  <p class="oq-src"><strong>Source:</strong> A. S. Kyle, Continuous auctions and insider trading, Econometrica 53 (1985), 1315-1335 (the model).</p>
+  <p><strong>Mentioned by:</strong> The question is mentioned by S. Takayama, Price manipulation, dynamic informed trading, and the uniqueness of equilibrium in sequential trading, JEDC 125 (2021), article 104086 (working paper UQ DP 621, p. 7), whose own subject is the Glosten-Milgrom model. The multiperiod formulation here is ours.</p>
   <p><strong>Question:</strong> In the finite-horizon single-insider Gaussian Kyle (1985) model, settle equilibrium uniqueness over the unrestricted admissible strategy class beyond linear/analytic restrictions.</p>
   <p><strong>Solution criterion:</strong> Unrestricted uniqueness proof or a non-linear equilibrium counterexample.</p>
 </article>
@@ -1532,7 +1533,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.147, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.148, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

@@ -3473,11 +3473,11 @@
   },
   {
     "name": "affiliated-3x3",
-    "title": "Affiliated-signals UP_HRB multi-unit auction uniqueness beyond 2 x 2 (Part)",
+    "title": "Affiliated-signals UP_HRB multi-unit auction uniqueness beyond 2 x 2 (withdrawn)",
     "question": "In Anderson and Holmberg (2023/2024, EPRG WP 2310 / CWPE 2339, Sec. 2.4, p. 10), are equilibria unique in the affiliated-signals uniform-price highest-rejected-bid (UP_HRB) multi-unit auction model with uncertain supply?",
     "source": "Anderson and Holmberg",
     "place": "EPRG Working Paper 2310 / CWPE 2339 / IFN WP 1460 (DOI 10.17863/CAM.105498), Section 2.4, p. 10",
-    "answer": "Part only. Main.lean (from Aff3x3.lean, commit a4ca8b12d, 833 lines, 41,003 bytes, Lean 4.36 + Mathlib, STATEMENT_CHECK = PARTIAL | part, SECOND_SEARCH = YES, 17/17 std axioms, formalized over Q with proofs valid verbatim over R) proves a sharp structural split for finite discrete signals: (i) for n = 2 bidders and any finite m >= 1 signals (instantiated to m = 3 with strict TP_2) with symmetric positive weak-TP_2 priors, strictly increasing common values, and r = P(Q=1) in (0, 1], b*(s) = v(s, s) is the unique symmetric pure-strategy BNE, while asymmetric tie-free pure BNEs exist (((1,5,9),(1,5,9)) and ((1,6,8),(2,4,9))); (ii) for n = 3, m = 2, stochastic supply Q in {1, 2}, strictly affiliated de Finetti prior, r = 1/4, and weakly increasing common values exVal3b2s (v = (1, 1, 3, 5)), every b = (1, b_1) with b_1 in [361/77, 491/103] is an exact symmetric pure-strategy BNE; and (iii) for strictly increasing common values, no strictly increasing (b_0 < b_1) symmetric pure-strategy BNE exists whenever r != 1/2. Crucial caveat: exVal3b2s = (1, 1, 3, 5) is only weakly increasing, and the flat tie v(0,0,0) = v(0,0,1) = 1 is essential to evade n3_m2_no_inc_sym_bne_of_r_lt_half. Implicitly assumes r > 0 in the 2 x m theorems and treats finite discrete signals over Q.",
+    "answer": "Not an answer to the authors' question (corrected 28 December 2026): the Lean results are about a related finite-signal model.",
     "theorems": [
       "AffiliatedAuction3x3.pool_jump_eq_zero",
       "AffiliatedAuction3x3.tp2_weighted_avg_mono",
@@ -3498,7 +3498,8 @@
       "AffiliatedAuction3x3.n3_m2_no_inc_sym_bne_of_r_lt_half"
     ],
     "edition": "v53.76",
-    "part": true,
+    "part": false,
+    "withdrawn": "28 December 2026: the theorems are about a related finite-signal model",
     "main": "Main.lean"
   },
   {

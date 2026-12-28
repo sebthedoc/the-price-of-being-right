@@ -7,8 +7,8 @@ authors:
     given-names: Sebastian
     email: sebastian.sonntag@tuni.fi
     affiliation: Tampere University
-version: "v53.147"
-date-released: "2026-12-27"
+version: "v53.148"
+date-released: "2026-12-28"
 repository-code: "https://github.com/sebthedoc/the-price-of-being-right"
 url: "https://github.com/sebthedoc/the-price-of-being-right"
 identifiers:

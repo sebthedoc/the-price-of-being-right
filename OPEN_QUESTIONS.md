@@ -292,10 +292,10 @@ These are high-priority unsolved or partially solved problems from our own theor
 
 ### T2-29. Anderson and Holmberg (2023): multi-unit auction uniqueness with affiliated signals
 
-- **Status:** Partial | **Chapter:** Ch. 12, 13
+- **Status:** Open | **Chapter:** Ch. 12, 13
 - **Source:** E. Anderson and P. Holmberg, EPRG WP 2310 / CWPE 2339, Sec. 2.4, p. 10 (2023; IFN WP 1460, 2024).
-- **Already done:** Uniqueness proved for independent supply and symmetric bidders. **Part solved in v53.76 as [Problem 209 (Part)](https://sebthedoc.github.io/the-price-of-being-right/solved/affiliated-3x3.html):** Lean 4.36 + Mathlib (`Main.lean`, 17/17 std axioms, over `Q`, valid verbatim over `R`) proves `2 x m` symmetric pure BNE uniqueness, asymmetric `2 x 3` pure BNE pair, a weakly increasing `n = 3, m = 2` continuum `[361/77, 491/103]` for `v = (1, 1, 3, 5)` (flat tie essential), and sharp `r = 1/2` non-existence for strictly increasing values.
-- **Still open:** Continuous signals, strictly increasing `n >= 3` counterexample or uniqueness, `r = 0`, pooled/decreasing symmetric equilibria, and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.
+- **Already done:** With independent supply, one symmetric regular equilibrium (Lemma 8).
+- **Still open:** What restrictions give uniqueness beyond that (asymmetric or irregular strategies, or supply that depends on the signals). Without restrictions it fails already for two bidders and one unit: with uniform signals and value x1 + x2 there are classical asymmetric equilibria b1(x) = x + h(x), b2(y) = y + h^{-1}(y). Related finite-signal results, outside the authors' model: Problem 209 page.
 
 ### T2-30. Angeris, Evans, and Chitra (2021): CFMM trading fees and theta-decay replication
 
@@ -738,10 +738,11 @@ All verified public open, partial, or wall-documented candidates retained in our
 - **Question:** For a small generic perturbation of Example 1 with a non-separable security, characterize aggregating and non-aggregating equilibria in the strategic trading game (note: mixed-MSR sub-question is solved as #193).
 - **Solution criterion:** Existence or non-existence proof in the strategic trading game (not only MSR).
 
-### T3-28. Takayama (2021): unrestricted multiperiod Kyle equilibrium uniqueness
+### T3-28. Uniqueness of equilibrium in the multiperiod Gaussian Kyle model
 
 - **Status:** Open / Wall | **Chapter:** Ch. 7
-- **Source:** S. Takayama, JEDC 125 (2021), article 104086, doi:10.1016/j.jedc.2021.104086.
+- **Source:** A. S. Kyle, Continuous auctions and insider trading, Econometrica 53 (1985), 1315-1335 (the model).
+- **Mentioned by:** The question is mentioned by S. Takayama, Price manipulation, dynamic informed trading, and the uniqueness of equilibrium in sequential trading, JEDC 125 (2021), article 104086 (working paper UQ DP 621, p. 7), whose own subject is the Glosten-Milgrom model. The multiperiod formulation here is ours.
 - **Question:** In the finite-horizon single-insider Gaussian Kyle (1985) model, settle equilibrium uniqueness over the unrestricted admissible strategy class beyond linear/analytic restrictions.
 - **Solution criterion:** Unrestricted uniqueness proof or a non-linear equilibrium counterexample.
 
