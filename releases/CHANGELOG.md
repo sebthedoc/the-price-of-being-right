@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.143, 28 December 2026, 05:52 UTC
+
+Edition v53.143: Problem 81 (stays part): two further statements checked in Lean, on fixed weighted sums of quadratic scores with four or more experts and two outcomes, and on finite sets of reports. Counts unchanged: 230 solved, 179 in full and 51 in part.
+
 ## v53.142, 28 December 2026, 05:43 UTC
 
 Edition v53.142: Problem 243 (stays part) extended: under a no-swap-regret condition more value laws give only equilibrium, a reserve price is covered for fixed bids, and a weak distance bound is added. Lean checks three classes of laws, the reserve-price statement, and the bound for two bidders with uniform values; the general swap condition and the general bound are on paper. Counts unchanged: 230 solved, 179 in full and 51 in part.

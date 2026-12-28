@@ -1,0 +1,2 @@
+'NeymanRoughgarden.exists_free_on_finite_report_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeymanRoughgarden.linearRule_admits_expected_arbitrage' depends on axioms: [propext, Classical.choice, Quot.sound]

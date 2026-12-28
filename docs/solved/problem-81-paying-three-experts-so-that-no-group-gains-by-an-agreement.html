@@ -274,9 +274,10 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 </ul>
 <p>The same holds for every strictly proper score <span class="math-inline">$s$</span>, and Lean has it in that form too (<code>cyclicRule_three_freeOfExpectedArbitrage</code>).</p></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>For four or more experts we know only what does not work. If each is paid the own quadratic score minus a weighted mean of the others' quadratic scores, with weights that are not negative and add up to one, some pair can always gain by an agreement. This is in Lean too. Payments of another form are not ruled out. The rule for three does not treat the experts alike: it matters who comes after whom. The definition in the paper does not ask that they be treated alike.</p></section>
+<p>For four or more experts we know only what does not work. If each is paid the own quadratic score minus a weighted mean of the others' quadratic scores, with weights that are not negative and add up to one, some pair can always gain by an agreement. This is in Lean too. With two outcomes more is ruled out: if each expert is paid any fixed weighted sum of the quadratic scores of all the reports, with weights of any sign, and the rule is strictly proper, then with four or more experts some group can gain in expectation. Payments of another form are not ruled out. The rule for three does not treat the experts alike: it matters who comes after whom. The definition in the paper does not ask that they be treated alike. If only finitely many reports are allowed, and beliefs are restricted to the same finite set, then for any number of experts and outcomes there is a rule that is strictly proper on that set and admits no expected arbitrage within it. This is not the question asked, where every probability may be reported and believed. It shows only that no argument using finitely many reports and beliefs can prove that there is no such rule.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
 <p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean">Main.lean</a>, and the theorem to read is <code>exists_free_of_expected_arbitrage_m3</code>. The result on four or more is <code>linearBrierRule_admits_expected_arbitrage_ge4</code>. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean</code>.</p>
+<p>The two further statements are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/FourOrMore.lean">FourOrMore.lean</a>: <code>linearRule_admits_expected_arbitrage</code> and <code>exists_free_on_finite_report_set</code> (28 December 2026, standard axioms only).</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean</code></a></p>
 <details class="lean-preview"><summary>Preview Lean code (556 lines)</summary><pre><code>import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.BigOperators
@@ -374,7 +375,7 @@ def FreeOfExpectedArbitrage {m n : ℕ} (cf : ContractFunction m n) : Prop :=
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.86, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.143, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

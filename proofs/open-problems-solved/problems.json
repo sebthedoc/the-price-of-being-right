@@ -1286,6 +1286,8 @@
     "place": "arXiv 2109.01308, version 2, 2021, Section 5, page 8, Question 5.2 (also AAAI 2022)",
     "answer": "Yes for three experts: pay each for their own score minus the score of the next one in a circle. For four or more the question stays open.",
     "theorems": [
+      "NeymanRoughgarden.linearRule_admits_expected_arbitrage",
+      "NeymanRoughgarden.exists_free_on_finite_report_set",
       "NeymanRoughgarden.exists_free_of_expected_arbitrage_le3",
       "NeymanRoughgarden.linearBrierRule_admits_expected_arbitrage_ge4",
       "NeymanRoughgarden.exists_free_of_expected_arbitrage_m3"
