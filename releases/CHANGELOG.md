@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.171, 28 December 2026, 16:21 UTC
+
+Edition v53.171: Disagreements case 17: the Lean file was trimmed to the declarations behind Proposition 1 (ii) and (iii). Three theorems that the page does not claim were removed and the file header was corrected; the case text is unchanged apart from the file's SHA-256.
+
 ## v53.170, 28 December 2026, 16:16 UTC
 
 Edition v53.170: Disagreements page: a seventeenth case, Liu, He and Xie (Theoretical Economics, 2025), Proposition 1, whose parts (ii) and (iii) do not hold as printed. The page now lists 17 cases; counts of solved problems are unchanged.

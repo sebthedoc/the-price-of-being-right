@@ -4,12 +4,11 @@ import Mathlib
 Liu, He and Xie, "In the shadow of shadow banking: A liquidity perspective",
 Theoretical Economics 20 (2025), 131-168.
 
-Statements concerned: the sentence "there is always a unique equilibrium" (p.145), Proposition 1
-(p.145) in its parts (ii) and (iii), and Proposition 3 (p.149). Definition 1 (pp.141-142) is
+Statement concerned: Proposition 1 (p.145) in its parts (ii) and (iii). Definition 1 (pp.141-142) is
 formalised for all parameters and utilities. For probability of being impatient 1/2, liquidation
 value 1/2, R = 2, a-bar = 1/4 and U(c) = -1/c no equilibrium exists for any liquidity requirement
 in (2/3, 1]. The second part (patient consumers may store at d12 = 1) is NOT the paper's
-definition and is labelled so. See A23-NOTES.md.
+definition and is labelled so.
 -/
 
 namespace A23
@@ -100,11 +99,6 @@ structure Equilibrium (P : Prim) (q : ℝ) extends Candidate P q where
   floor : 1 ≤ d12
 
 /-! ## The published statements -/
-
-/- p.145: "we conclude that there is always a unique equilibrium". Requirement in [0, 1]. -/
-def AlwaysUniqueEquilibrium : Prop :=
-  ∀ (P : Prim), ∀ q ∈ Icc (0 : ℝ) 1, ∃ e : Equilibrium P q, ∀ e' : Equilibrium P q,
-    e'.c = e.c ∧ e'.x = e.x ∧ e'.d12 = e.d12
 
 /- Proposition 1, p.145, parts (ii) and (iii), reduced to what they say about existence: "Given
 a-bar < 1, there exists a threshold lhat > λ" such that for λ ≤ q < lhat there is the equilibrium
@@ -332,11 +326,6 @@ theorem no_equilibrium (q : ℝ) (hq : 2 / 3 < q) : IsEmpty (Equilibrium ex0 q) 
 /-- On [19/20, 1] the floor d12 ≥ 1 and bank optimality are not needed. -/
 theorem no_candidate_high (q : ℝ) (hq : 19 / 20 ≤ q) : IsEmpty (Candidate ex0 q) :=
   ⟨fun e => no_candidate (by linarith) e (Or.inr hq)⟩
-
-theorem alwaysUniqueEquilibrium_false : ¬ AlwaysUniqueEquilibrium := by
-  intro h
-  obtain ⟨e, _⟩ := h ex0 1 ⟨by norm_num, le_rfl⟩
-  exact (no_equilibrium 1 (by norm_num)).false e
 
 theorem proposition1_false : ¬ Proposition1 := by
   intro h
@@ -903,70 +892,6 @@ theorem storage_exists {a q : ℝ} {ha : a ∈ Ioo (0 : ℝ) 1} (hq : 3 / 4 < q)
     rw [e]
     linarith
 
-/- Second part, result: the share of deposits and liquidity provision L = ℓx fall as a-bar rises,
-for every requirement above 3/4 and 1-q < a < a' ≤ 3/10. -/
-theorem storage_falls {a a' q : ℝ} {ha : a ∈ Ioo (0 : ℝ) 1} {ha' : a' ∈ Ioo (0 : ℝ) 1}
-    (hq : 3 / 4 < q) (hq1 : q ≤ 1) (hlo : 1 - q < a) (haa : a < a') (hhi : a' ≤ 3 / 10)
-    (e : StorageEq (ex a ha) q) (e' : StorageEq (ex a' ha') q) :
-    e'.x < e.x ∧ e'.c.ell * e'.x < e.c.ell * e.x := by
-  obtain ⟨_, hl, hx, hfoc⟩ := storage_form hq hq1 hlo (by linarith) e
-  obtain ⟨_, hl', hx', hfoc'⟩ := storage_form hq hq1 (by linarith) hhi e'
-  have hq0 : 0 < q := by linarith
-  have key : e'.x < e.x := by
-    by_contra hcon
-    rw [not_lt] at hcon
-    obtain ⟨x, hxd⟩ : ∃ x, x = e.x := ⟨_, rfl⟩
-    obtain ⟨y, hyd⟩ : ∃ y, y = e'.x := ⟨_, rfl⟩
-    rw [← hxd] at hcon hx hfoc
-    rw [← hyd] at hcon hx' hfoc'
-    have ha0 := ha.1
-    have hm : 0 < 2 - q - 2 * a' := by linarith
-    have u0 : 0 ≤ (2 - q) * x + 2 * a * (1 - x) := by
-      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 2 - q) hx.1.le
-      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 2 * a) (by linarith [hx.2] : (0 : ℝ) ≤ 1 - x)
-      linarith
-    have mono1 : (2 - q) * x + 2 * a * (1 - x) ≤ (2 - q) * y + 2 * a' * (1 - y) := by
-      have h1 := mul_le_mul_of_nonneg_left hcon (by linarith : (0 : ℝ) ≤ 2 - q - 2 * a)
-      have h2 := mul_le_mul_of_nonneg_right haa.le (by linarith [hx'.2] : (0 : ℝ) ≤ 1 - y)
-      linarith
-    have v0 : 0 ≤ 2 - q * y := by
-      have := mul_le_mul_of_nonneg_left hx'.2.le hq0.le
-      linarith
-    have mono2 : 2 - q * y ≤ 2 - q * x := by
-      have := mul_le_mul_of_nonneg_left hcon hq0.le
-      linarith
-    have vpos : 0 < 2 - q * x := by
-      have := mul_le_mul_of_nonneg_left hx.2.le hq0.le
-      linarith
-    have c1 : (2 - q - 2 * a') * (2 - q * y) ^ 2 < (2 - q - 2 * a) * (2 - q * x) ^ 2 :=
-      lt_of_le_of_lt (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ v0 mono2 2) hm.le)
-        (mul_lt_mul_of_pos_right (by linarith) (pow_pos vpos 2))
-    have c2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ u0 mono1 2) hq0.le
-    linarith
-  refine ⟨key, ?_⟩
-  rw [hl, hl']
-  exact mul_lt_mul_of_pos_left key hq0
-
-/- Proposition 3(ii) as it reads in the completion, restricted to the example's family:
-"when ℓ is sufficiently large, x and L increase with a-bar" (p.149). NOT about Definition 1. -/
-def Proposition3ii_storage : Prop :=
-  ∃ q0 < (1 : ℝ), ∀ q, q0 < q → q ≤ 1 → ∀ (a a' : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
-    (ha' : a' ∈ Ioo (0 : ℝ) 1), 1 - q < a → a < a' → a' ≤ 3 / 10 →
-    ∀ (e : StorageEq (ex a ha) q) (e' : StorageEq (ex a' ha') q), e.x ≤ e'.x
-
-theorem proposition3ii_storage_false : ¬ Proposition3ii_storage := by
-  rintro ⟨q0, hq0, h⟩
-  have ha : (1 / 4 : ℝ) ∈ Ioo (0 : ℝ) 1 := quarter_mem
-  have ha' : (3 / 10 : ℝ) ∈ Ioo (0 : ℝ) 1 := by constructor <;> norm_num
-  have h1 : (1 : ℝ) - 1 < 1 / 4 := by norm_num
-  obtain ⟨e⟩ := storage_exists (ha := ha) (q := 1) (by norm_num) le_rfl h1 (by norm_num)
-  obtain ⟨e'⟩ := storage_exists (ha := ha') (q := 1) (by norm_num) le_rfl
-    (by norm_num) le_rfl
-  have l := storage_falls (ha := ha) (ha' := ha') (q := 1) (by norm_num) le_rfl h1
-    (by norm_num) le_rfl e e'
-  have := h 1 hq0 le_rfl _ _ ha ha' h1 (by norm_num) le_rfl e e'
-  linarith [l.1]
-
 /-! ## Proposition 1(ii)-(iii) with its printed d12, read in the storage completion -/
 
 /- p.145, part (ii): x = 1 and d12 = λR(1-q)/((1-λ)q). Part (iii): x < 1 and
@@ -1035,13 +960,10 @@ end A23
 
 #print axioms A23.no_equilibrium
 #print axioms A23.no_candidate_high
-#print axioms A23.alwaysUniqueEquilibrium_false
 #print axioms A23.proposition1_false
 #print axioms A23.equilibrium_at_half
 #print axioms A23.storage_form
 #print axioms A23.storage_exists
-#print axioms A23.storage_falls
-#print axioms A23.proposition3ii_storage_false
 #print axioms A23.no_storage_clearing_eq
 #print axioms A23.no_storage_printed_ii
 #print axioms A23.no_storage_printed_iii

@@ -507,7 +507,7 @@ Parts (ii) and (iii) hold if one adds that the printed solution has d12 at least
 - **Stays on paper:** that the Lean definitions say what the article says; the value 0.814; the repair and the remark on Proposition 4.
 
 ### (d) Lean file & verification paths
-- [`proofs/disagreements/liu-he-xie-2025-existence/A23.lean`](proofs/disagreements/liu-he-xie-2025-existence/A23.lean) (SHA-256: `2ef690999d7079c2174a9bfe1c3eaf5ed415cb25c013b85fe3346706f162f672`)
+- [`proofs/disagreements/liu-he-xie-2025-existence/A23.lean`](proofs/disagreements/liu-he-xie-2025-existence/A23.lean) (SHA-256: `4cf3386a372e8135df8b2fc978921bc052cd8ba76491de8f2716fec6e44f95b2`)
 - The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
 
 ### (e) Open invitation for correction

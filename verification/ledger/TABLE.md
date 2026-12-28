@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5934 items, 11276 records.
+5934 items, 11277 records.
 
 | State | Items |
 |---|---:|
-| verified | 2810 |
+| verified | 2811 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 247 |
+| changed | 246 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -62,7 +62,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
-| `case-A23` | Disagreements: Liu, He and Xie (2025), Proposition 1 | lean | 2026-12-28 18:15 | claude-sonnet-5-6 | pass | 1 |
 | `case-D13` | Disagreements: Imamura and Kawase (2025), Theorem 2 | lean | 2026-12-28 17:52 | claude-sonnet-5-6 | pass | 1 |
 | `case-F10` | Disagreements: de Castro, Galvao and Nunes (2025), Theorem A.30 | lean | 2026-12-28 17:45 | claude-sonnet-5-6 | pass | 1 |
 | `case-F4` | Disagreements: Awaya and Krishna (2025), Theorem 2(i) | lean | 2026-12-28 17:35 | claude-sonnet-5-6 | pass | 1 |
@@ -3314,6 +3313,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ca:thm:synergy` | Changed words: ca:thm:synergy | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 2 |
 | `ca:thm:tele` | Repaired part of ca:thm:tele | proof-read | 2026-12-25 11:59 | claude-opus-5-6 | pass | 2 |
 | `ca:thm:thr` | Theorem ca:thm:thr: threshold-supported strategies | proof-read | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
+| `case-A23` | Disagreements: Liu, He and Xie (2025), Proposition 1 | lean | 2026-12-28 18:21 | claude-sonnet-5-6 | pass | 2 |
 | `cb:ass:h` | per-lot hurdle | proof-read | 2026-12-24 13:48 | Claude, version not recorded | pass | 2 |
 | `cb:ass:sw` | sandwich | proof-read | 2026-12-24 13:48 | Claude, version not recorded | pass | 2 |
 | `cb:cert:circle` | Circle certificate | program-run | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
