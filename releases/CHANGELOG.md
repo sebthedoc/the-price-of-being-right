@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.126, 28 December 2026, 02:14 UTC
+
+Edition v53.126: Problem 201 (Lakner, Reed and Simatos, the free one-sided limit order book) gains limit theorems proved on paper: the answer depends on the price rule for the empty book, which the paper does not give, and the conjecture holds only when that rule drifts at the mean step. Not checked in Lean; the problem stays solved in part. Problem 218 (Milevsky and Salisbury, Conjecture 7) gains a second example, built from Gompertz laws and still artificial, and one positive case (two cohorts of one person), both Lean-checked; its title now says that uniqueness fails without further conditions.
+
 ## v53.125, 28 December 2026, 02:08 UTC
 
 Edition v53.125: Problem 240: the folding score of every law-invariant coherent risk measure other than the expectation is finite (Huang and Wang, Remark A.6; Lean-checked with two published facts as assumptions). Problem 200: the statement withdrawn in v53.124 is restored with a repaired proof; the problem stays solved in part. New result, not a solved stated problem: search markets with a common pool of buyers have one steady state and every starting point leads to it (card T2-65). Counts: 227 solved, 174 in full and 53 in part.

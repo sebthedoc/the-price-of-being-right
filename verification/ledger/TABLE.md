@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5898 items, 11225 records.
+5900 items, 11227 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 211 |
+| changed | 213 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -27,8 +27,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `165` | Breon-Drish conjecture: true with clearing in every state, false with probability one | proof-read | 2026-12-28 03:33 | claude-sonnet-5-6 | pass | 1 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
 | `200` | Instant arbitrage with jumps: repaired theorem 3 | proof-read | 2026-12-28 04:07 | claude-sonnet-5-6 | pass | 3 |
+| `201` | Free one-sided limit order book: limit theorem | proof-read | 2026-12-28 04:12 | claude-sonnet-5-6 | pass | 1 |
 | `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
+| `218` | Uniqueness of equitable prices in natural tontines (repaired) | lean | 2026-12-28 04:13 | claude-sonnet-5-6 | pass | 1 |
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |

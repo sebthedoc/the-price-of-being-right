@@ -4,6 +4,10 @@
 
 **Status:** Part only (partial formalization of the discrete/combinatorial core; continuous-time analytic bridge remains on paper and other empty-book conventions are numerical).
 
+## Further results, on paper
+
+The paper does not say where the price is put when the book is empty, and the answer depends on that rule. For every step law of the paper's Theorem 2.1 and every rule under which the empty-book price drifts at a steady rate c per refill, the price converges to alpha (E J (B - m) + c m), where B is a standard Brownian motion, m its running minimum and alpha the square root of twice the arrival rate, and the book keeps constant density. The limit is a Brownian motion only when c equals the mean step E J, and then the conjecture holds in full. If the empty-book price is the past infimum of the price, or stays at the last removed order, this happens only for special step laws; if the price returns to a fixed level, for none. These limit theorems are proved on paper and are not checked in Lean. Statements and proofs: [PROOF-GENERAL.md](PROOF-GENERAL.md).
+
 ## What Lean checks (`Main.lean`, upgraded in v53.73)
 
 `Main.lean` (upgraded to `Main_r2.lean`, commit `984a19509`, 1,516 lines, ~59 KB, pure Lean 4.37.1, zero Mathlib, exit 0, zero errors/warnings, zero `sorry`/`admit`/`native_decide`/custom axioms; all checked theorems depend strictly on `[propext, Classical.choice, Quot.sound]`) formalizes the discrete/combinatorial core:

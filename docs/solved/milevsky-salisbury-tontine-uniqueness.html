@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 218: Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed</title>
+  <title>Problem 218: Equitable tontines: uniqueness in Conjecture 7 of Milevsky and Salisbury fails without further conditions</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 218: Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed">
+  <meta property="og:title" content="Problem 218: Equitable tontines: uniqueness in Conjecture 7 of Milevsky and Salisbury fails without further conditions">
   <meta property="og:description" content="Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival l">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/milevsky-salisbury-tontine-uniqueness.html">
@@ -150,12 +150,13 @@
 
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 218</p>
-<h1>Problem 218: Equitable tontines: the uniqueness part of Conjecture 7 of Milevsky and Salisbury is false as printed</h1>
+<h1>Problem 218: Equitable tontines: uniqueness in Conjecture 7 of Milevsky and Salisbury fails without further conditions</h1>
 <p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Milevsky and Salisbury, 2016 (arXiv)</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean"><code>Main.lean</code></a></p>
 <section class="section-card"><h2>The question</h2>
 <p>Is there, up to a constant multiple, at most one vector of share prices that makes a natural tontine with several cohorts equitable? (arXiv:1610.09384v1, Conjecture 7.)</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read.</p></section>
+<p>Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read.</p>
+<p><strong>Further results (v53.126).</strong> The life table can also be taken as a mixture of five Gompertz laws with almost abrupt mass deaths at a few ages, which is no realistic mortality table: with 8 people aged 65 and 2 aged 85 there are two different equitable price vectors. Uniqueness does hold when there are two cohorts of one person each. For a single Gompertz law, as in the authors' examples, the question stays open. Existence is not treated. The journal version (ASTIN Bulletin 46, 2016, doi:10.1017/asb.2016.19) assumes one survival function for everybody, as the arXiv version does. Lean checks the second example and the positive case: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/OneTable.lean">OneTable.lean</a> (<code>Tontine.two_prices_one_table</code>, <code>Tontine.unique_one_one</code>).</p></section>
 <section class="section-card"><h2>What Lean checks</h2>
 <p><code>Tontine.conjecture7_uniqueness_false</code>: for every interest rate r > 0, with the standard axioms only.</p></section>
 <section class="section-card"><h2>Limits</h2>
