@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.90. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 237: More volatility never raises the value of selling when the drift is unknown</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 237: More volatility never raises the value of selling when the drift is unknown">
+  <meta property="og:description" content="Yes, for every prior: the value of selling a stock with unknown drift never rises when the volatility rises (Lean-checked).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/ekstrom-vaicenavicius-volatility-selling.html">
+  <meta name="description" content="Yes, for every prior: the value of selling a stock with unknown drift never rises when the volatility rises (Lean-checked).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 237</p>
+<h1>Problem 237: More volatility never raises the value of selling when the drift is unknown</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Ekström and Vaicenavicius</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ekstrom-vaicenavicius-volatility-selling/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ekstrom-vaicenavicius-volatility-selling/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>Ekstrom and Vaicenavicius, arXiv 1509.00686v1, Section 5.1, call it an "intuitive conjecture" that the value V should be decreasing in the volatility, and prove it under a condition that fails for normal priors.</p></section>
+<section class="section-card"><h2>The answer</h2>
+<p>Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift X is unknown, independent of W, with any distribution, and the price is all that the seller sees. The best expected price that can be got by selling before a time T never rises when sigma rises. The proof writes the noisier price as the calmer one times an independent martingale and shows that, after a change of measure, the extra noise is only a random draw by the seller, which cannot help. Theorem: for every law of the drift, every starting price s0 &gt; 0, horizon T &gt; 0 and 0 &lt; sigma &lt; sigma', the value at sigma' is at most the value at sigma (values in [0, infinity]).</p></section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>The theorem above in continuous time, for all stopping times of the price's filtration (both the raw filtration and its usual augmentation, which bracket the source's), with no moment condition on the drift. Standard axioms only (propext, Classical.choice, Quot.sound).</p></section>
+<section class="section-card"><h2>Not formalised</h2>
+<p>The price is taken as the explicit solution s0 exp((X - sigma^2/2) t + sigma W_t); the stochastic differential equation itself is not formalised. The theorem is about any model with a Brownian motion W independent of X; that such a model exists (Wiener's theorem) is assumed, not proved in Lean. Strict decrease is not claimed (it fails in trivial cases), nor any extension (time-dependent volatility, discounting, other utilities).</p></section>
+<section class="section-card"><h2>The checks</h2>
+<p>Lean-checked. Written and checked by AI sessions; no human referee. The question is stated in the 2015 arXiv version; we could not read the 2016 journal version or the authors' Uppsala thesis, and the argument is short, so it may be known. We found no earlier proof. No priority is claimed. The authors have not been contacted.</p></section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="lauzier-lin-wang-pareto-weighted-sum.html"><span>Previous</span>Problem 236</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.114, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

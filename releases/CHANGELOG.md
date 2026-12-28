@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.114, 27 December 2026, 23:59 UTC
+
+Edition v53.114: Problem 237: more volatility never raises the value of selling when the drift is unknown. This answers, for every prior, a conjecture of Ekström and Vaicenavicius (arXiv:1509.00686v1) and is now Lean-checked; the stochastic differential equation and the existence of Brownian motion are not formalised. The entry moves from the open questions (T2-55) to the solved problems. No priority is claimed.
+
 ## v53.113, 27 December 2026, 23:54 UTC
 
 Edition v53.113: Correction to open question T2-56 (Condorcet winning sets): whether three candidates always suffice is no longer open. A manuscript of 23 November 2026 (hexagon:2611.00898v1, not checked by us) constructs an election in which they do not. Our bound for at most 13 voters is unchanged.

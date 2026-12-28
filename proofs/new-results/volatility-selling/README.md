@@ -10,7 +10,7 @@ Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift 
 
 ## Status
 
-Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. The question is stated in the 2015 arXiv version; we could not read the 2016 journal version or the authors' Uppsala thesis, and the argument is short, so it may be known. We found no earlier proof. No priority is claimed.
+Superseded on 28 December 2026: the theorem is now Lean-checked and listed as [Problem 237](../../open-problems-solved/ekstrom-vaicenavicius-volatility-selling/README.md).
 
 ## Theorem and proof
 

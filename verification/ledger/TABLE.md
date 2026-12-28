@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5880 items, 11204 records.
+5881 items, 11205 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 193 |
+| changed | 194 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -49,6 +49,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `dobzinski-shaulker-bilateral-trade-gap` | Shared minimum seller and L-shape bound: Lean files | lean | 2026-12-27 23:10 | claude-sonnet-5-6 | pass | 3 |
 | `doumas-conj25` | Doumas Conjecture 2.5: a_p is decreasing | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `efficient-communication` | Two rounds suffice when at most one seller cost is below the third-highest buyer value | proof-read | 2026-12-28 00:44 | claude-sonnet-5-6 | pass | 1 |
+| `ekstrom-vaicenavicius-volatility-selling` | More volatility never raises the value of selling under unknown drift (Lean) | lean | 2026-12-28 01:58 | claude-sonnet-5-6 | pass | 1 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F2` | Gaps between the offers as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |

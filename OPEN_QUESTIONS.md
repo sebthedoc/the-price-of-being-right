@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 65 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 64 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -472,13 +472,6 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** V. Cohen-Addad, A. Eden, M. Feldman and A. Fiat, arXiv:1511.05646; repeated by B. Berger, A. Eden and M. Feldman, arXiv:2002.06863.
 - **Already done:** A part: take any number of buyers, where each buyer values a set of goods at a positive constant times its rank in a paving matroid of rank at least two, and suppose that the buyers can be given pairwise disjoint bases at the same time. Then dynamic item prices reach the optimal welfare, whatever the arrival order and however ties are broken. For two buyers this is already covered by a December 2026 preprint of D. Ireland, which needs less; we found no earlier proof for three or more. The general question remains open. Paper proof written by one AI session and read by a second AI session, with computer tests on small cases. Not machine-checked; no human referee. No priority is claimed. [Proof and files](proofs/new-results/gs-paving-pricing/README.md)
 - **Still open:** Whether every market with gross-substitutes buyers has optimal dynamic item prices.
-
-### T2-55. More volatility never raises the value of selling when the drift is unknown
-
-- **Status:** Paper proof, not machine-checked
-- **Source:** Ekstrom and Vaicenavicius, arXiv 1509.00686v1, Section 5.1, call it an "intuitive conjecture" that the value V should be decreasing in the volatility, and prove it under a condition that fails for normal priors.
-- **Already done:** Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift X is unknown, independent of W, with any distribution, and the price is all that the seller sees. The best expected price that can be got by selling before a time T never rises when sigma rises. The proof writes the noisier price as the calmer one times an independent martingale and shows that, after a change of measure, the extra noise is only a random draw by the seller, which cannot help. Paper proof written by one AI session and read by a second AI session. Not machine-checked; no human referee. The question is stated in the 2015 arXiv version; we could not read the 2016 journal version or the authors' Uppsala thesis, and the argument is short, so it may be known. We found no earlier proof. No priority is claimed. [Theorem and proof](proofs/new-results/volatility-selling/README.md)
-- **Still open:** A check by a human referee, a Lean formalisation, and a comparison with the journal version and the thesis that were not read.
 
 ### T2-56. Condorcet winning sets of three candidates: at most 13 voters
 
