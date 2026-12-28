@@ -4060,13 +4060,14 @@
    "question": "Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?",
    "source": "Liu",
    "place": "Shuo Li Liu, arXiv:2612.00118v1, \"Future work\", p. 24.",
-   "answer": "Part only. Yes on paper. Lean checks the lower bound, taking the paper's Lemma 1 as given, and the last step of the upper bound.",
+   "answer": "Yes. The frontier is the smaller of the two rates; both bounds checked in Lean.",
    "theorems": [
-    "AsymRate.error_bound",
-    "AsymRate.upper_scalar"
+    "AsymRate.frontier",
+    "AsymRate.frontier_network",
+    "AsymRate.frontier_complete"
    ],
    "edition": "v53.128",
-   "part": true,
+   "part": false,
    "main": "Main.lean"
   },
   {

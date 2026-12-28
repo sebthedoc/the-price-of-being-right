@@ -6,7 +6,7 @@
 
 **What we found.** In stylised models of price correction we prove how large an error remains and how correction can fail. If many small traders pay in advance for the means to correct a price, its mean-square error is twice the unit cost of those means. A price can be almost unbeatable for individual traders (ahead by 1%) and still be wrong by 7%. Cheaper correction can push the market abruptly to the worst possible price, and a visible mispricing can persist simply because it closes too slowly to pay for waiting. All 23 main results, including what is proved in Lean and what failed on market data, are on the [Results page](https://sebthedoc.github.io/the-price-of-being-right/our-results.html).
 
-**Open problems solved.** We report answers to 230 open questions from economics, finance and neighbouring fields (176 in full, 54 in part), with Lean-checked proofs. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. Two further entries had earlier answers and are not counted (231 entries in all). [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
+**Open problems solved.** We report answers to 230 open questions from economics, finance and neighbouring fields (177 in full, 53 in part), with Lean-checked proofs. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. Two further entries had earlier answers and are not counted (231 entries in all). [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
 
 ### Why these results matter
 
@@ -134,7 +134,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.134<!--/n-->, <!--n:date-->27 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.135<!--/n-->, <!--n:date-->27 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 

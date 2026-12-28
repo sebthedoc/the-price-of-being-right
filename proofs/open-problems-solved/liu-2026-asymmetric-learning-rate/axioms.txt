@@ -1,2 +1,6 @@
-'AsymRate.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AsymRate.upper_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.nash_netBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.not_all_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.frontier_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.frontier_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

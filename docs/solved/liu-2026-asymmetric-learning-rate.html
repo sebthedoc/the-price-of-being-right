@@ -7,10 +7,10 @@
   <title>Problem 242: Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 242: Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?">
-  <meta property="og:description" content="Part only. Yes on paper. Lean checks the lower bound, taking the paper&#x27;s Lemma 1 as given, and the last step of the upper bound.">
+  <meta property="og:description" content="Yes. The frontier is the smaller of the two rates; both bounds checked in Lean.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/liu-2026-asymmetric-learning-rate.html">
-  <meta name="description" content="Part only. Yes on paper. Lean checks the lower bound, taking the paper&#x27;s Lemma 1 as given, and the last step of the upper bound.">
+  <meta name="description" content="Yes. The frontier is the smaller of the two rates; both bounds checked in Lean.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -151,15 +151,15 @@
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 242</p>
 <h1>Problem 242: Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Liu, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/README.md">Proofs and checks</a></p>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Liu, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/README.md">Proofs and checks</a></p>
 <section class="section-card"><h2>The question</h2>
 <p>The author writes: "Theorem 2 leaves the exact asymmetric rate open. Does the frontier equal the slower of the rates associated with persistent wrong consensus in the two states?"</p>
 </section>
 <section class="section-card"><h2>The answer</h2>
-<p>Yes, in a paper proof. Take finitely many signals with full support, any prior in (0,1), any discount factor in (0,1) and n of at least 2 investors. Put c(u) = -log of the sum over signals x of P+(x)^(1-u) P-(x)^u. The frontier is the smaller of n max c(u)/(1+(n-1)u) and n max c(1-u)/(1+(n-1)u), with u in [0,1].</p>
+<p>Yes. Take finitely many signals with full support and different laws in the two states, any prior in (0,1), any discount factor in (0,1) and n of at least 2 investors. Put c(u) = -log of the sum over signals x of P+(x)^(1-u) P-(x)^u. The frontier is the smaller of n max c(u)/(1+(n-1)u) and n max c(1-u)/(1+(n-1)u), with u in [0,1]. On every observation network and in every Nash equilibrium some investor learns no faster than this, and on the complete network every investor learns at exactly this rate. Every sequential equilibrium is a Nash equilibrium. That a sequential equilibrium exists is taken from the paper (Appendix IA.5 and Theorem 2).</p>
 </section>
 <section class="section-card"><h2>What is checked</h2>
-<p>Lean checks that every investor's error on the complete network decays at least at this rate, taking the paper's posterior support band (its Lemma 1) as given, and checks the last algebraic step of the upper bound. The probabilistic part of the upper bound and the existence of equilibrium are not checked in Lean. The theorems are <code>AsymRate.error_bound</code> and <code>AsymRate.upper_scalar</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/Main.lean">Main.lean</a>). The paper proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/PROOF.md">PROOF.md</a>. The argument is mostly the paper's own, with the optimal tilt in place of one fixed tilt. Checked by a second AI agent; not refereed.</p>
+<p>Lean checks both bounds, including the posterior support band (the paper's Lemma 1), which it derives from Nash equilibrium with behavioural strategies. The existence of equilibrium is not checked in Lean. The theorems are <code>AsymRate.frontier_network</code>, <code>AsymRate.frontier_complete</code> and <code>AsymRate.frontier</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/Main.lean">Main.lean</a>). The route is mostly the paper's own, with the optimal tilt in place of one fixed tilt, and the Lean proof replaces several limit arguments by direct bounds. Checked by a second AI agent; not refereed. The paper proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/PROOF.md">PROOF.md</a>.</p>
 </section>
 <section class="section-card"><h2>How we searched</h2>
 <p>On 28 December 2026: the paper's only version, arXiv, a web search, Zenodo, hexagonmath and OpenCitations. No earlier answer found. Semantic Scholar was not checked. We claim no priority.</p>
@@ -172,7 +172,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.128, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.135, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

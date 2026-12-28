@@ -1,6 +1,6 @@
 # The asymmetric learning rate: proof
 
-Question of Shuo Li Liu, arXiv:2612.00118v1, p. 24. A paper proof. Lean checks that every investor's error on the complete network decays at least at this rate, taking the paper's posterior support band (its Lemma 1) as given, and checks the last algebraic step of the upper bound. The probabilistic part of the upper bound and the existence of equilibrium are not checked in Lean. Checked by a second AI agent; not refereed. The argument is mostly the paper's own, with the optimal tilt in place of one fixed tilt.
+Question of Shuo Li Liu, arXiv:2612.00118v1, p. 24. A written proof. Lean checks both bounds ([Main.lean](Main.lean)); the existence of equilibrium is from the paper. Checked by a second AI agent; not refereed. The argument is mostly the paper's own, with the optimal tilt in place of one fixed tilt.
 
 ## Answer
 Yes, for every finite full-support signal alphabet, every prior in (0,1), every discount factor in (0,1) and every n ≥ 2. With c(u) = −log Σ P₊(x)^(1−u) P₋(x)^u, the frontier is min(Γ₊, Γ₋), where
