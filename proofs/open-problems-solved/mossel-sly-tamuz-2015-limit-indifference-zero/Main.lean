@@ -25,8 +25,14 @@ after it, drop the hub. Theorems to read:
 
 * `lemma_sum_llr_zero`: the lemma for finitely many agents with independent signals.
 * `no_limit_indifference_of_common_event`: any finite network, pure strategies.
-* `conjecture_given_agreement`, `common_limit_action`: the article's conjecture, with the
-  conclusions of its Theorems 5.1 and E.3 as hypotheses.
+* `theorem_E3`: Theorem E.3 of the article, proved (with `limit_optimal`, its Theorem 5.2, and
+  `both_of_half`, the step whose printed proof needs a repair).
+* `conjecture_of_equilibrium`, `common_limit_action_of_equilibrium`: the article's conjecture in
+  equilibrium, with the conclusion of its Theorem 5.1 as the only theorem of the article assumed.
+* `conjecture_mixed_of_equilibrium`, `conjecture_countable_of_equilibrium`: the same with private
+  randomness and on countably infinite networks.
+* `conjecture_given_agreement`, `common_limit_action`: the same step with the conclusions of
+  Theorems 5.1 and E.3 as hypotheses; used by the statements above.
 * `no_limit_indifference_mixed`, `conjecture_mixed_given_agreement`: finite networks, private
   randomness.
 * `lemma_countable`, `no_limit_indifference_countable`, `conjecture_countable_given_agreement`:
@@ -36,7 +42,9 @@ not claimed as new (Mossel, Mueller-Frank, Sly, Tamuz 2020, Proposition 2).
 
 * `ring3_instance`: a network where nobody observes everybody.
 
-No equilibrium is defined in this file.
+Equilibrium is Nash equilibrium for the discounted probability of choosing the true state, with
+discount factor strictly between 0 and 1 (`IsPureEquilibrium`, `IsNash`). That an equilibrium
+exists is not proved here; `ownSignal_isPureEquilibrium` gives one where nobody observes others.
 -/
 
 /-!
@@ -2004,7 +2012,7 @@ lemma measurableSet_actionSet_univ (j : Fin n) :
 /-- **The conjecture on finite networks.** `h51` is the conclusion of the article's Theorem 5.1
 (all agents take the same actions infinitely often) and `hE3` that of Theorem E.3
 (`B_∞^i = C_i`). Both are theorems of the article about equilibria on strongly connected networks;
-they are hypotheses here and are not proved in this file. Conclusion: for every agent the
+they are hypotheses of this statement. `hE3` is proved below (`bestSet_eq_actionSet`). Conclusion: for every agent the
 probability that both states stay optimal is zero. -/
 theorem conjecture_given_agreement (hn : 0 < n)
     (hq : ∀ i t h, Measurable (fun x : ℝ => q i t x h))
@@ -2138,7 +2146,8 @@ def mixedActionSet (q : MixedStrat G (R := R)) (j : Fin n)
 
 /-- **The conjecture on finite networks with mixed strategies.** `h51` is the conclusion of the
 article's Theorem 5.1 and `hE3` the part of Theorem E.3 used here (both states stay most probable
-exactly if both actions are taken infinitely often); both are hypotheses. Conclusion: the limit
+exactly if both actions are taken infinitely often); both are hypotheses of this statement, and
+`hE3` is proved below (`conjecture_mixed_of_equilibrium`). Conclusion: the limit
 belief of agent `i` equals one half with probability zero. -/
 theorem conjecture_mixed_given_agreement (hn : 0 < n) (q : MixedStrat G (R := R))
     (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
@@ -2672,7 +2681,8 @@ def cActionSet (q : CStrat G (R := R)) (j : ℕ) (ω : Bool × ((ℕ → ℝ) ×
   {a | ∃ᶠ t in atTop, cAction G q ω.2 t j = a}
 
 /-- **The conjecture on countably infinite networks**, given the conclusions of the article's
-Theorems 5.1 (`h51`) and E.3 (`hE3`), which are hypotheses here. `both` is the event that both
+Theorems 5.1 (`h51`) and E.3 (`hE3`), which are hypotheses of this statement; `hE3` is proved
+below (`conjecture_countable_of_equilibrium`). `both` is the event that both
 states stay most probable for agent `i`, that is, that the limit belief is one half. -/
 theorem conjecture_countable_given_agreement (q : CStrat G (R := R))
     (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
@@ -2721,8 +2731,1853 @@ end CountableNetwork
 end MSTHubTheorem
 end
 
+open MeasureTheory Set Filter Topology ProbabilityTheory
+open scoped ENNReal
+
+noncomputable section
+
+namespace MSTHubTheorem
+
+/-! ## The article's Theorem E.3, proved
+
+One set of definitions for finite and countable networks, pure and mixed strategies: a countable
+set of agents `V`, a space `Y` which carries the signals and the private draws of all agents, and
+the two laws `μ0`, `μ1` of `Y` given the state. -/
+
+section Game
+
+variable {V : Type*} [DecidableEq V] (nbrs : V → Finset V)
+
+/-- The actions which `i` has seen before time `t`: those of the neighbours. -/
+abbrev Hist (i : V) (t : ℕ) := Fin t → {m : V // m ∈ nbrs i} → Bool
+
+variable {R : Type*} [MeasurableSpace R]
+
+/-- A strategy profile: own log odds, own private draw and observed history give the action. -/
+abbrev Profile := ∀ (i : V) (t : ℕ), ℝ → R → Hist nbrs i t → Bool
+
+variable {Y : Type*} [MeasurableSpace Y] (L : V → Y → ℝ) (D : V → Y → R)
+  (q : Profile nbrs (R := R))
+
+/-- The actions of all agents. -/
+def play (y : Y) : ℕ → V → Bool
+  | t, i => q i t (L i y) (D i y) (fun s m => play y s.val m.val)
+termination_by t _ => t
+decreasing_by exact s.isLt
+
+lemma play_eq (y : Y) (t : ℕ) (i : V) :
+    play nbrs L D q y t i = q i t (L i y) (D i y) (fun s m => play nbrs L D q y s.val m.val) := by
+  rw [play]
+
+/-- The history which `i` has observed before time `t`. -/
+def seen (i : V) (t : ℕ) (y : Y) : Hist nbrs i t := fun s m => play nbrs L D q y s.val m.val
+
+/-- The own data of `i`: signal and private draw. -/
+def own (i : V) (y : Y) : ℝ × R := (L i y, D i y)
+
+/-- The signals and draws of everybody except `i`. -/
+def rest (i : V) (y : Y) (j : {j : V // j ≠ i}) : ℝ × R := (L j.1 y, D j.1 y)
+
+/-- The actions of all agents when those of `i` are held at the sequence `a`, computed from the
+signals and draws of the others alone. -/
+def held (i : V) (a : ℕ → Bool) (w : {j : V // j ≠ i} → ℝ × R) : ℕ → V → Bool
+  | t, j =>
+    if h : j = i then a t
+    else q j t (w ⟨j, h⟩).1 (w ⟨j, h⟩).2 (fun s m => held i a w s.val m.val)
+termination_by t _ => t
+decreasing_by exact s.isLt
+
+/-- What `i` observes when the own actions are held at `a`. -/
+def heldSeen (i : V) (a : ℕ → Bool) (t : ℕ) (w : {j : V // j ≠ i} → ℝ × R) : Hist nbrs i t :=
+  fun s m => held nbrs q i a w s.val m.val
+
+/-- `i`'s own actions in the history `h` are those which the strategy gives. -/
+def Plays (self : ∀ i, i ∈ nbrs i) (i : V) (t : ℕ) (z : ℝ × R) (h : Hist nbrs i t) : Prop :=
+  ∀ s : Fin t, q i s.val z.1 z.2 (fun r m => h ⟨r.val, r.isLt.trans s.isLt⟩ m)
+    = h s ⟨i, self i⟩
+
+/-- The own actions of the history `h`, continued arbitrarily. -/
+def ownSeq (self : ∀ i, i ∈ nbrs i) (i : V) (t : ℕ) (h : Hist nbrs i t) (s : ℕ) : Bool :=
+  if hs : s < t then h ⟨s, hs⟩ ⟨i, self i⟩ else false
+
+variable (self : ∀ i, i ∈ nbrs i)
+
+lemma held_self (i : V) (a : ℕ → Bool) (w : {j : V // j ≠ i} → ℝ × R) (t : ℕ) :
+    held nbrs q i a w t i = a t := by
+  rw [held]; simp
+
+lemma held_other (i : V) (a : ℕ → Bool) (w : {j : V // j ≠ i} → ℝ × R) (t : ℕ) (j : V)
+    (h : j ≠ i) : held nbrs q i a w t j
+      = q j t (w ⟨j, h⟩).1 (w ⟨j, h⟩).2 (fun s m => held nbrs q i a w s.val m.val) := by
+  conv_lhs => rw [held]
+  simp [h]
+
+/-- Holding `i`'s actions at those which `i` really takes changes nothing. -/
+lemma held_eq_play (i : V) (a : ℕ → Bool) (y : Y) (t : ℕ)
+    (ha : ∀ s < t, play nbrs L D q y s i = a s) :
+    ∀ s < t, ∀ j, held nbrs q i a (rest L D i y) s j = play nbrs L D q y s j := by
+  intro s
+  induction s using Nat.strong_induction_on with
+  | _ s ih =>
+    intro hs j
+    by_cases h : j = i
+    · subst h; rw [held_self]; exact (ha s hs).symm
+    · rw [held_other nbrs q i a _ s j h, play_eq]
+      exact congrArg (q j s (L j y) (D j y))
+        (funext fun r => funext fun m => ih r.val r.isLt (r.isLt.trans hs) m.val)
+
+/-- **The repair.** The history `h` occurs exactly if `i`'s own strategy gives the own actions in
+`h` and the others produce `h` when `i`'s actions are held at those of `h`. The first event depends
+on the own data of `i` only, the second on the data of the others only. -/
+lemma seen_eq_iff (i : V) (t : ℕ) (h : Hist nbrs i t) (y : Y) :
+    seen nbrs L D q i t y = h ↔
+      Plays nbrs q self i t (own L D i y) h ∧
+      heldSeen nbrs q i (ownSeq nbrs self i t h) t (rest L D i y) = h := by
+  constructor
+  · intro hs
+    have hplay : ∀ s (hst : s < t) (m : {m : V // m ∈ nbrs i}),
+        play nbrs L D q y s m.val = h ⟨s, hst⟩ m := fun s hst m =>
+      congrFun (congrFun hs ⟨s, hst⟩) m
+    have ha : ∀ s < t, play nbrs L D q y s i = ownSeq nbrs self i t h s := by
+      intro s hst
+      rw [ownSeq, dif_pos hst]; exact hplay s hst ⟨i, self i⟩
+    refine ⟨fun s => ?_, ?_⟩
+    · rw [← hplay s.val s.isLt ⟨i, self i⟩, play_eq]
+      exact congrArg (q i s.val (L i y) (D i y)) (funext fun r => funext fun m =>
+        (hplay r.val (r.isLt.trans s.isLt) m).symm)
+    · funext s m
+      exact (held_eq_play nbrs L D q i _ y t ha s.val s.isLt m.val).trans (hplay s.val s.isLt m)
+  · rintro ⟨hp, hh⟩
+    set a := ownSeq nbrs self i t h with hadef
+    have hheld : ∀ s (hst : s < t) (m : {m : V // m ∈ nbrs i}),
+        held nbrs q i a (rest L D i y) s m.val = h ⟨s, hst⟩ m := fun s hst m =>
+      congrFun (congrFun hh ⟨s, hst⟩) m
+    have key : ∀ s, s < t → ∀ j, play nbrs L D q y s j = held nbrs q i a (rest L D i y) s j := by
+      intro s
+      induction s using Nat.strong_induction_on with
+      | _ s ih =>
+        intro hs j
+        by_cases hj : j = i
+        · subst hj
+          rw [held_self, play_eq]
+          have e : (fun (r : Fin s) (m : {m : V // m ∈ nbrs j}) => play nbrs L D q y r.val m.val)
+              = fun r m => h ⟨r.val, r.isLt.trans hs⟩ m :=
+            funext fun r => funext fun m => (ih r.val r.isLt (r.isLt.trans hs) m.val).trans
+              (hheld r.val (r.isLt.trans hs) m)
+          rw [e]
+          refine (hp ⟨s, hs⟩).trans ?_
+          rw [hadef, ownSeq, dif_pos hs]
+        · rw [held_other nbrs q i a _ s j hj, play_eq]
+          exact congrArg (q j s (L j y) (D j y))
+            (funext fun r => funext fun m => ih r.val r.isLt (r.isLt.trans hs) m.val)
+    funext s m
+    exact (key s.val s.isLt m.val).trans (hheld s.val s.isLt m)
+
+/-! ### Measurability -/
+
+lemma measurable_apply_hist (i : V) (t : ℕ)
+    (hq : ∀ h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h)) :
+    Measurable (fun p : (ℝ × R) × Hist nbrs i t => q i t p.1.1 p.1.2 p.2) :=
+  measurable_from_prod_countable_left fun h => hq h
+
+variable (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
+  (hL : ∀ i, Measurable (L i)) (hD : ∀ i, Measurable (D i))
+include hq
+
+include hL hD in
+lemma measurable_play (t : ℕ) (i : V) : Measurable (fun y => play nbrs L D q y t i) := by
+  induction t using Nat.strong_induction_on generalizing i with
+  | _ t ih =>
+    have e : (fun y => play nbrs L D q y t i) = (fun p => q i t p.1.1 p.1.2 p.2) ∘
+        (fun y => ((L i y, D i y), (fun s m => play nbrs L D q y s.val m.val : Hist nbrs i t))) :=
+      funext fun y => play_eq nbrs L D q y t i
+    rw [e]
+    exact (measurable_apply_hist nbrs q i t (hq i t)).comp (((hL i).prodMk (hD i)).prodMk
+      (Measurable.of_eval fun s => Measurable.of_eval fun m => ih s.val s.isLt m.val))
+
+include hL hD in
+lemma measurable_seen (i : V) (t : ℕ) : Measurable (seen nbrs L D q i t) :=
+  Measurable.of_eval fun s => Measurable.of_eval fun m =>
+    measurable_play nbrs L D q hq hL hD s.val m.val
+
+lemma measurable_held (i : V) (a : ℕ → Bool) (t : ℕ) (j : V) :
+    Measurable (fun w : {j : V // j ≠ i} → ℝ × R => held nbrs q i a w t j) := by
+  induction t using Nat.strong_induction_on generalizing j with
+  | _ t ih =>
+    by_cases h : j = i
+    · subst h; simp only [held_self]; exact measurable_const
+    · have e : (fun w => held nbrs q i a w t j) = (fun p => q j t p.1.1 p.1.2 p.2) ∘
+          (fun w => (w ⟨j, h⟩, (fun s m => held nbrs q i a w s.val m.val : Hist nbrs j t))) :=
+        funext fun w => held_other nbrs q i a w t j h
+      rw [e]
+      exact (measurable_apply_hist nbrs q j t (hq j t)).comp
+        ((measurable_pi_apply (⟨j, h⟩ : {j : V // j ≠ i})).prodMk
+          (Measurable.of_eval fun s => Measurable.of_eval fun m => ih s.val s.isLt m.val))
+
+lemma measurable_heldSeen (i : V) (a : ℕ → Bool) (t : ℕ) :
+    Measurable (heldSeen nbrs q i a t) :=
+  Measurable.of_eval fun s => Measurable.of_eval fun m =>
+    measurable_held nbrs q hq i a s.val m.val
+
+lemma measurableSet_plays (i : V) (t : ℕ) (h : Hist nbrs i t) :
+    MeasurableSet {z : ℝ × R | Plays nbrs q self i t z h} := by
+  simp only [Plays, setOf_forall]
+  exact MeasurableSet.iInter fun s =>
+    (hq i s.val (fun r m => h ⟨r.val, r.isLt.trans s.isLt⟩ m)) (measurableSet_singleton _)
+
+/-! ### The laws -/
+
+omit hq
+
+variable (μ0 μ1 : Measure Y)
+
+/-- The probability, in the state with law `μ`, that the others produce `h` when `i`'s actions are
+held at those of `h`. -/
+def othersProb (μ : Measure Y) (i : V) (t : ℕ) (h : Hist nbrs i t) : ℝ≥0∞ :=
+  μ {y | heldSeen nbrs q i (ownSeq nbrs self i t h) t (rest L D i y) = h}
+
+/-- The posterior probability of state 1 as a function of own data and observed history. -/
+def post (i : V) (t : ℕ) (p : (ℝ × R) × Hist nbrs i t) : ℝ≥0∞ :=
+  ENNReal.ofReal (Real.exp p.1.1) * othersProb nbrs L D q self μ1 i t p.2 /
+    (ENNReal.ofReal (Real.exp p.1.1) * othersProb nbrs L D q self μ1 i t p.2
+      + othersProb nbrs L D q self μ0 i t p.2)
+
+lemma post_le_one (i : V) (t : ℕ) (p : (ℝ × R) × Hist nbrs i t) :
+    post nbrs L D q self μ0 μ1 i t p ≤ 1 :=
+  ENNReal.div_le_of_le_mul (by rw [one_mul]; exact le_self_add)
+
+lemma measurable_post (i : V) (t : ℕ) : Measurable (post nbrs L D q self μ0 μ1 i t) := by
+  refine measurable_from_prod_countable_left fun h => ?_
+  have he : Measurable (fun z : ℝ × R => ENNReal.ofReal (Real.exp z.1)) :=
+    (Real.measurable_exp.comp measurable_fst).ennreal_ofReal
+  have h1 : Measurable (fun z : ℝ × R => ENNReal.ofReal (Real.exp z.1)
+      * othersProb nbrs L D q self μ1 i t h) := Measurable.mul_const he _
+  have h2 : Measurable (fun z : ℝ × R => ENNReal.ofReal (Real.exp z.1)
+      * othersProb nbrs L D q self μ1 i t h + othersProb nbrs L D q self μ0 i t h) :=
+    Measurable.add_const h1 _
+  exact Measurable.div h1 h2
+
+/-- What is assumed of the two laws: the own data of each agent are independent of the data of the
+others, and the own signal is the log likelihood ratio of the own data, without atoms. -/
+structure Laws : Prop where
+  prob0 : IsProbabilityMeasure μ0
+  prob1 : IsProbabilityMeasure μ1
+  indep0 : ∀ i, IndepFun (own L D i) (rest L D i) μ0
+  indep1 : ∀ i, IndepFun (own L D i) (rest L D i) μ1
+  tilt : ∀ i, μ1.map (own L D i)
+    = (μ0.map (own L D i)).withDensity fun z => ENNReal.ofReal (Real.exp z.1)
+  atomless : ∀ i c, μ0 {y | L i y = c} = 0
+
+include hL hD in
+lemma measurable_own (i : V) : Measurable (own L D i) := (hL i).prodMk (hD i)
+
+include hL hD in
+lemma measurable_rest [Countable V] (i : V) : Measurable (rest L D i) :=
+  Measurable.of_eval fun j => (hL j.1).prodMk (hD j.1)
+
+/-- Under independence the integral over an event of the form `{own ∈ A, rest ∈ B}` splits. -/
+lemma setLIntegral_own [Countable V] (μ : Measure Y) [IsProbabilityMeasure μ] (i : V)
+    (hi : IndepFun (own L D i) (rest L D i) μ)
+    (hZ : Measurable (own L D i)) (hW : Measurable (rest L D i))
+    (A : Set (ℝ × R)) (hA : MeasurableSet A) (B : Set ({j : V // j ≠ i} → ℝ × R))
+    (hB : MeasurableSet B) (f : ℝ × R → ℝ≥0∞) (hf : Measurable f) :
+    ∫⁻ y in {y | own L D i y ∈ A ∧ rest L D i y ∈ B}, f (own L D i y) ∂μ
+      = (∫⁻ z in A, f z ∂(μ.map (own L D i))) * μ {y | rest L D i y ∈ B} := by
+  have hmap := (indepFun_iff_map_prod_eq_prod_map_map hZ.aemeasurable hW.aemeasurable).1 hi
+  have e : ∫⁻ y in {y | own L D i y ∈ A ∧ rest L D i y ∈ B}, f (own L D i y) ∂μ
+      = ∫⁻ p in A ×ˢ B, f p.1 ∂(μ.map fun y => (own L D i y, rest L D i y)) :=
+    (setLIntegral_map (hA.prod hB) (hf.comp measurable_fst) (hZ.prodMk hW)).symm
+  rw [e, hmap, ← Measure.prod_restrict]
+  have h1 := lintegral_prod_mul (μ := (μ.map (own L D i)).restrict A)
+    (ν := (μ.map (rest L D i)).restrict B) (f := f) (g := fun _ => 1) hf.aemeasurable
+    aemeasurable_const
+  simp only [mul_one] at h1
+  rw [h1, setLIntegral_one, Measure.map_apply hW hB]
+  rfl
+
+variable (hlaw : Laws L D μ0 μ1)
+include hq hL hD hlaw
+
+/-- **Bayes' rule.** On every set which `i` can tell apart at time `t`, integrating the formula
+`post` gives the probability of the set together with state 1. -/
+lemma lintegral_post [Countable V] (i : V) (t : ℕ) (C : Set ((ℝ × R) × Hist nbrs i t))
+    (hC : MeasurableSet C) :
+    ∫⁻ y in {y | (own L D i y, seen nbrs L D q i t y) ∈ C},
+        post nbrs L D q self μ0 μ1 i t (own L D i y, seen nbrs L D q i t y) ∂μ0
+      + ∫⁻ y in {y | (own L D i y, seen nbrs L D q i t y) ∈ C},
+        post nbrs L D q self μ0 μ1 i t (own L D i y, seen nbrs L D q i t y) ∂μ1
+      = μ1 {y | (own L D i y, seen nbrs L D q i t y) ∈ C} := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  have hZ := measurable_own L D hL hD i
+  have hW := measurable_rest L D hL hD i
+  have hJ : Measurable (fun y => (own L D i y, seen nbrs L D q i t y)) :=
+    hZ.prodMk (measurable_seen nbrs L D q hq hL hD i t)
+  set S := {y | (own L D i y, seen nbrs L D q i t y) ∈ C} with hSdef
+  have hS : MeasurableSet S := hJ hC
+  set F : Hist nbrs i t → Set Y := fun h => S ∩ seen nbrs L D q i t ⁻¹' {h} with hFdef
+  have hF : ∀ h, MeasurableSet (F h) := fun h =>
+    hS.inter (measurable_seen nbrs L D q hq hL hD i t (measurableSet_singleton h))
+  have hdisj : Pairwise (Function.onFun Disjoint F) := by
+    intro h h' hne
+    refine Set.disjoint_left.2 fun y hy hy' => hne ?_
+    exact hy.2.symm.trans hy'.2
+  have hU : S = ⋃ h, F h := by
+    ext y; simp [hFdef]
+  have split : ∀ (μ : Measure Y) (g : Y → ℝ≥0∞),
+      ∫⁻ y in S, g y ∂μ = ∑' h, ∫⁻ y in F h, g y ∂μ := by
+    intro μ g
+    conv_lhs => rw [hU]
+    exact lintegral_iUnion hF hdisj g
+  have hone : ∀ μ : Measure Y, μ S = ∑' h, μ (F h) := by
+    intro μ
+    conv_lhs => rw [hU]
+    exact measure_iUnion hdisj hF
+  rw [split, split, hone, ← ENNReal.tsum_add]
+  refine tsum_congr fun h => ?_
+  set A : Set (ℝ × R) := {z | (z, h) ∈ C ∧ Plays nbrs q self i t z h} with hAdef
+  set B : Set ({j : V // j ≠ i} → ℝ × R) :=
+    {w | heldSeen nbrs q i (ownSeq nbrs self i t h) t w = h} with hBdef
+  have hA : MeasurableSet A :=
+    (measurable_prodMk_right hC).inter (measurableSet_plays nbrs q self hq i t h)
+  have hB : MeasurableSet B := measurable_heldSeen nbrs q hq i _ t (measurableSet_singleton h)
+  have hFAB : F h = {y | own L D i y ∈ A ∧ rest L D i y ∈ B} := by
+    ext y
+    simp only [hFdef, hSdef, hAdef, hBdef, mem_inter_iff, mem_ofPred_eq, mem_preimage,
+      mem_singleton_iff]
+    constructor
+    · rintro ⟨h1, h2⟩
+      have h3 := (seen_eq_iff nbrs L D q self i t h y).1 h2
+      exact ⟨⟨h2 ▸ h1, h3.1⟩, h3.2⟩
+    · rintro ⟨⟨h1, h2⟩, h3⟩
+      have h4 := (seen_eq_iff nbrs L D q self i t h y).2 ⟨h2, h3⟩
+      exact ⟨h4 ▸ h1, h4⟩
+  set e : ℝ × R → ℝ≥0∞ := fun z => ENNReal.ofReal (Real.exp z.1) with hedef
+  have he : Measurable e := (Real.measurable_exp.comp measurable_fst).ennreal_ofReal
+  set f : ℝ × R → ℝ≥0∞ := fun z => post nbrs L D q self μ0 μ1 i t (z, h) with hfdef
+  have hf : Measurable f := (measurable_post nbrs L D q self μ0 μ1 i t).comp
+    measurable_prodMk_right
+  have hcongr : ∀ μ : Measure Y,
+      ∫⁻ y in F h, post nbrs L D q self μ0 μ1 i t (own L D i y, seen nbrs L D q i t y) ∂μ
+        = ∫⁻ y in F h, f (own L D i y) ∂μ := by
+    intro μ
+    refine setLIntegral_congr_fun (hF h) fun y hy => ?_
+    simp only [hfdef]
+    rw [show seen nbrs L D q i t y = h from hy.2]
+  rw [hcongr, hcongr, hFAB,
+    setLIntegral_own L D μ0 i (hlaw.indep0 i) hZ hW A hA B hB f hf,
+    setLIntegral_own L D μ1 i (hlaw.indep1 i) hZ hW A hA B hB f hf]
+  have hg : ∀ μ : Measure Y, μ {y | rest L D i y ∈ B} = othersProb nbrs L D q self μ i t h :=
+    fun μ => rfl
+  rw [hg, hg]
+  set g0 := othersProb nbrs L D q self μ0 i t h with hg0
+  set g1 := othersProb nbrs L D q self μ1 i t h with hg1
+  have hg0top : g0 ≠ ∞ := measure_ne_top _ _
+  have hg1top : g1 ≠ ∞ := measure_ne_top _ _
+  have h1 : μ1 {y | own L D i y ∈ A ∧ rest L D i y ∈ B} = (∫⁻ z in A, e z ∂(μ0.map (own L D i))) * g1 := by
+    have := setLIntegral_own L D μ1 i (hlaw.indep1 i) hZ hW A hA B hB (fun _ => 1)
+      measurable_const
+    rw [setLIntegral_one, setLIntegral_one, hg, ← hg1] at this
+    rw [this, hlaw.tilt i, withDensity_apply _ hA]
+  rw [h1, hlaw.tilt i, setLIntegral_withDensity_eq_setLIntegral_mul _ he hf hA]
+  rw [← lintegral_mul_const _ hf, ← lintegral_mul_const _ (show Measurable fun z => (e * f) z
+      from he.mul hf), ← lintegral_mul_const _ he,
+    ← lintegral_add_left (hf.mul_const g0)]
+  refine lintegral_congr fun z => ?_
+  have hz : f z = e z * g1 / (e z * g1 + g0) := rfl
+  have hne : e z * g1 + g0 ≠ ∞ :=
+    ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top ENNReal.ofReal_ne_top hg1top, hg0top⟩
+  have key : f z * (e z * g1 + g0) = e z * g1 := by
+    rw [hz]
+    by_cases h0 : e z * g1 + g0 = 0
+    · rw [h0, mul_zero]; exact ((add_eq_zero.1 h0).1).symm
+    · exact ENNReal.div_mul_cancel h0 hne
+  rw [← key, Pi.mul_apply]; ring
+
+/-! ### The information of an agent -/
+
+omit hlaw
+
+/-- What `i` knows at time `t`. -/
+@[instance_reducible]
+def infoAt (i : V) (t : ℕ) : MeasurableSpace (Bool × Y) :=
+  MeasurableSpace.comap (fun ω : Bool × Y => (own L D i ω.2, seen nbrs L D q i t ω.2))
+    inferInstance
+
+/-- What `i` knows at the end. -/
+@[instance_reducible]
+def info (i : V) : MeasurableSpace (Bool × Y) := ⨆ t, infoAt nbrs L D q i t
+
+omit hq hL hD in
+lemma infoAt_mono (i : V) : Monotone (infoAt nbrs L D q i) := by
+  intro t₁ t₂ hle
+  rintro _ ⟨u, hu, rfl⟩
+  let proj : (ℝ × R) × Hist nbrs i t₂ → (ℝ × R) × Hist nbrs i t₁ :=
+    fun p => (p.1, fun s m => p.2 ⟨s.val, s.isLt.trans_le hle⟩ m)
+  have hpm : Measurable proj := measurable_fst.prodMk
+    (Measurable.of_eval fun s => Measurable.of_eval fun m =>
+      (measurable_pi_apply m).comp ((measurable_pi_apply
+        (⟨s.val, s.isLt.trans_le hle⟩ : Fin t₂)).comp measurable_snd))
+  exact ⟨proj ⁻¹' u, hpm hu, by ext ω; rfl⟩
+
+lemma infoAt_le (i : V) (t : ℕ) :
+    infoAt nbrs L D q i t ≤ (inferInstance : MeasurableSpace (Bool × Y)) :=
+  Measurable.comap_le (((measurable_own L D hL hD i).comp measurable_snd).prodMk
+    ((measurable_seen nbrs L D q hq hL hD i t).comp measurable_snd))
+
+/-- The filtration of agent `i`. -/
+def infoFilt (i : V) : Filtration ℕ (inferInstance : MeasurableSpace (Bool × Y)) where
+  seq := infoAt nbrs L D q i
+  mono' _ _ h := infoAt_mono nbrs L D q i h
+  le' t := infoAt_le nbrs L D q hq hL hD i t
+
+/-- The formula for the belief of `i` at time `t`, along a play. -/
+def belief (i : V) (t : ℕ) (ω : Bool × Y) : ℝ :=
+  (post nbrs L D q self μ0 μ1 i t (own L D i ω.2, seen nbrs L D q i t ω.2)).toReal
+
+omit hq hL hD in
+lemma belief_mem (i : V) (t : ℕ) (ω : Bool × Y) :
+    0 ≤ belief nbrs L D q self μ0 μ1 i t ω ∧ belief nbrs L D q self μ0 μ1 i t ω ≤ 1 := by
+  refine ⟨ENNReal.toReal_nonneg, ?_⟩
+  have h := ENNReal.toReal_mono ENNReal.one_ne_top
+    (post_le_one nbrs L D q self μ0 μ1 i t (own L D i ω.2, seen nbrs L D q i t ω.2))
+  rwa [ENNReal.toReal_one] at h
+
+lemma measurable_belief_info (i : V) (t : ℕ) :
+    Measurable[infoAt nbrs L D q i t] (belief nbrs L D q self μ0 μ1 i t) :=
+  (measurable_post nbrs L D q self μ0 μ1 i t).ennreal_toReal.comp (comap_measurable _)
+
+lemma measurable_belief (i : V) (t : ℕ) : Measurable (belief nbrs L D q self μ0 μ1 i t) :=
+  (measurable_belief_info nbrs L D q self hq hL hD μ0 μ1 i t).mono
+    (infoAt_le nbrs L D q hq hL hD i t) le_rfl
+
+include hlaw
+
+lemma integrable_belief (i : V) (t : ℕ) :
+    Integrable (belief nbrs L D q self μ0 μ1 i t) (mix μ0 μ1) := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  refine Integrable.of_bound
+    (measurable_belief nbrs L D q self hq hL hD μ0 μ1 i t).aestronglyMeasurable 1
+    (ae_of_all _ fun ω => ?_)
+  have h := belief_mem nbrs L D q self μ0 μ1 i t ω
+  rw [Real.norm_of_nonneg h.1]; exact h.2
+
+/-- The formula is the conditional probability of state 1: set integrals. -/
+lemma setIntegral_belief [Countable V] (i : V) (t : ℕ) (s : Set (Bool × Y))
+    (hs : MeasurableSet[infoAt nbrs L D q i t] s) :
+    ∫ ω in s, belief nbrs L D q self μ0 μ1 i t ω ∂(mix μ0 μ1)
+      = ∫ ω in s, stateInd ω ∂(mix μ0 μ1) := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  have hs' : MeasurableSet s := infoAt_le nbrs L D q hq hL hD i t s hs
+  obtain ⟨C, hC, hCs⟩ := hs
+  set S : Set Y := {y | (own L D i y, seen nbrs L D q i t y) ∈ C} with hSdef
+  have hsS : s = Prod.snd ⁻¹' S := hCs.symm
+  have hS : MeasurableSet S :=
+    ((measurable_own L D hL hD i).prodMk (measurable_seen nbrs L D q hq hL hD i t)) hC
+  have hb := measurable_belief nbrs L D q self hq hL hD μ0 μ1 i t
+  set f : Y → ℝ≥0∞ := fun y =>
+    post nbrs L D q self μ0 μ1 i t (own L D i y, seen nbrs L D q i t y) with hfdef
+  have hf : Measurable f := (measurable_post nbrs L D q self μ0 μ1 i t).comp
+    ((measurable_own L D hL hD i).prodMk (measurable_seen nbrs L D q hq hL hD i t))
+  have hlt : ∀ y, f y < ∞ := fun y =>
+    (post_le_one nbrs L D q self μ0 μ1 i t _).trans_lt ENNReal.one_lt_top
+  have hprod : ∀ (b : Bool) (m : Measure Y) [IsProbabilityMeasure m],
+      ((Measure.dirac b).prod m).restrict s = (Measure.dirac b).prod (m.restrict S) := by
+    intro b m _
+    rw [hsS, show (Prod.snd ⁻¹' S : Set (Bool × Y)) = univ ×ˢ S from by ext; simp,
+      ← Measure.prod_restrict, Measure.restrict_univ]
+  have hbelief : ∀ (b : Bool) (m : Measure Y) [IsProbabilityMeasure m],
+      ∫ ω in s, belief nbrs L D q self μ0 μ1 i t ω ∂((Measure.dirac b).prod m)
+        = (∫⁻ y in S, f y ∂m).toReal := by
+    intro b m _
+    have e : (fun ω => belief nbrs L D q self μ0 μ1 i t ω) = fun ω : Bool × Y => (f ω.2).toReal :=
+      rfl
+    rw [hprod b m, e, integral_fun_snd (μ := Measure.dirac b) (ν := m.restrict S)
+      (f := fun y => (f y).toReal)]
+    simp only [probReal_univ, one_smul]
+    exact integral_toReal hf.aemeasurable (ae_of_all _ hlt)
+  have hstate : ∀ (b : Bool) (m : Measure Y) [IsProbabilityMeasure m],
+      ∫ ω in s, stateInd ω ∂((Measure.dirac b).prod m) = if b then (m S).toReal else 0 := by
+    intro b m _
+    have e : (stateInd : Bool × Y → ℝ) = fun ω => (fun c : Bool => if c then (1 : ℝ) else 0) ω.1 :=
+      rfl
+    rw [hprod b m, e, integral_fun_fst (μ := Measure.dirac b) (ν := m.restrict S)
+      (fun c : Bool => if c then (1 : ℝ) else 0), integral_dirac]
+    cases b <;> simp [measureReal_def]
+  have hsm : ∀ g : Bool × Y → ℝ, Measurable g → (∀ ω, ‖g ω‖ ≤ 1) →
+      ∫ ω in s, g ω ∂(mix μ0 μ1) = (1 / 2 : ℝ) * ∫ ω in s, g ω ∂((Measure.dirac false).prod μ0)
+        + (1 / 2 : ℝ) * ∫ ω in s, g ω ∂((Measure.dirac true).prod μ1) := by
+    intro g hg hg1
+    have hint : ∀ m : Measure (Bool × Y), IsProbabilityMeasure m → Integrable g (m.restrict s) :=
+      fun m _ => (Integrable.of_bound hg.aestronglyMeasurable 1 (ae_of_all _ hg1)).restrict
+    have h2 : (1 / 2 : ENNReal) ≠ ∞ := by norm_num
+    unfold mix
+    rw [Measure.restrict_add, Measure.restrict_smul, Measure.restrict_smul,
+      integral_add_measure ((hint _ inferInstance).smul_measure h2)
+        ((hint _ inferInstance).smul_measure h2), integral_smul_measure, integral_smul_measure]
+    norm_num
+  rw [hsm _ hb (fun ω => by
+      have h := belief_mem nbrs L D q self μ0 μ1 i t ω
+      rw [Real.norm_of_nonneg h.1]; exact h.2),
+    hsm _ measurable_stateInd (fun ω => by unfold stateInd; split <;> simp),
+    hbelief false μ0, hbelief true μ1, hstate false μ0, hstate true μ1]
+  simp only [Bool.false_eq_true, if_false, if_true, mul_zero, zero_add]
+  have h0 : ∫⁻ y in S, f y ∂μ0 ≠ ∞ := by
+    refine ne_top_of_le_ne_top (measure_ne_top μ0 S) ?_
+    rw [← setLIntegral_one]
+    exact lintegral_mono fun y => post_le_one nbrs L D q self μ0 μ1 i t _
+  have h1 : ∫⁻ y in S, f y ∂μ1 ≠ ∞ := by
+    refine ne_top_of_le_ne_top (measure_ne_top μ1 S) ?_
+    rw [← setLIntegral_one]
+    exact lintegral_mono fun y => post_le_one nbrs L D q self μ0 μ1 i t _
+  rw [← mul_add, ← ENNReal.toReal_add h0 h1,
+    lintegral_post nbrs L D q self hq hL hD μ0 μ1 hlaw i t C hC]
+
+lemma belief_ae_eq [Countable V] (i : V) (t : ℕ) :
+    belief nbrs L D q self μ0 μ1 i t
+      =ᵐ[mix μ0 μ1] (mix μ0 μ1)[stateInd | infoAt nbrs L D q i t] := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  have hle := infoAt_le nbrs L D q hq hL hD i t
+  have hint : Integrable (stateInd (Y := Y)) (mix μ0 μ1) :=
+    Integrable.of_bound measurable_stateInd.aestronglyMeasurable 1
+      (ae_of_all _ fun ω => by unfold stateInd; split <;> simp)
+  refine ae_eq_condExp_of_forall_setIntegral_eq hle hint
+    (fun s _ _ => (integrable_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i t).integrableOn)
+    (fun s hs _ => setIntegral_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i t s hs)
+    (measurable_belief_info nbrs L D q self hq hL hD μ0 μ1 i t).stronglyMeasurable.aestronglyMeasurable
+
+/-- The beliefs converge to the limit belief. -/
+lemma tendsto_belief [Countable V] (i : V) : ∀ᵐ ω ∂(mix μ0 μ1),
+    Tendsto (fun t => belief nbrs L D q self μ0 μ1 i t ω) atTop
+      (𝓝 ((mix μ0 μ1)[stateInd | info nbrs L D q i] ω)) := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  have h1 := tendsto_ae_condExp (μ := mix μ0 μ1) (ℱ := infoFilt nbrs L D q hq hL hD i)
+    (stateInd (Y := Y))
+  have h2 := ae_all_iff.2 fun t => belief_ae_eq nbrs L D q self hq hL hD μ0 μ1 hlaw i t
+  filter_upwards [h1, h2] with ω ha hb
+  exact ha.congr fun t => (hb t).symm
+
+/-! ### Theorem E.3, the part with the repair: no equilibrium is used -/
+
+include self
+
+/-- An agent whose limit belief is one half cannot take any prescribed sequence of actions, except
+on a null set. -/
+lemma null_sequence [Countable V] (i : V) (a : ℕ → Bool) :
+    mix μ0 μ1 {ω | (∀ t, play nbrs L D q ω.2 t i = a t) ∧
+      (mix μ0 μ1)[stateInd | info nbrs L D q i] ω = (1 / 2 : ℝ)} = 0 := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  have hZ := measurable_own L D hL hD i
+  have hW := measurable_rest L D hL hD i
+  -- the value which the signal is forced to have, a function of the others' data only
+  set g : Measure Y → (t : ℕ) → ({j : V // j ≠ i} → ℝ × R) → ℝ := fun μ t w =>
+    (othersProb nbrs L D q self μ i t (heldSeen nbrs q i a t w)).toReal with hgdef
+  have hg : ∀ μ t, Measurable (g μ t) := fun μ t =>
+    (measurable_of_countable (fun h => (othersProb nbrs L D q self μ i t h).toReal)).comp
+      (measurable_heldSeen nbrs q hq i a t)
+  set F : ({j : V // j ≠ i} → ℝ × R) → ℝ := fun w =>
+    -liminf (fun t => Real.log (g μ1 t w / g μ0 t w)) atTop with hFdef
+  have hF : Measurable F :=
+    (Measurable.liminf fun t => Real.measurable_log.comp ((hg μ1 t).div (hg μ0 t))).neg
+  have hnull : ∀ μ : Measure Y, IsProbabilityMeasure μ →
+      IndepFun (own L D i) (rest L D i) μ → (∀ c, μ {y | L i y = c} = 0) →
+      μ {y | L i y = F (rest L D i y)} = 0 := by
+    intro μ _ hind hat
+    have hmap := (indepFun_iff_map_prod_eq_prod_map_map hZ.aemeasurable hW.aemeasurable).1 hind
+    set T : Set ((ℝ × R) × ({j : V // j ≠ i} → ℝ × R)) := {p | p.1.1 = F p.2} with hTdef
+    have hT : MeasurableSet T :=
+      measurableSet_eq_fun (measurable_fst.comp measurable_fst) (hF.comp measurable_snd)
+    have e : μ {y | L i y = F (rest L D i y)}
+        = (μ.map fun y => (own L D i y, rest L D i y)) T := by
+      rw [Measure.map_apply (hZ.prodMk hW) hT]; rfl
+    rw [e, hmap, Measure.prod_apply_symm hT]
+    refine lintegral_eq_zero_of_ae_eq_zero (ae_of_all _ fun w => ?_)
+    have hsec : MeasurableSet ((fun z : ℝ × R => (z, w)) ⁻¹' T) := measurable_prodMk_right hT
+    show (μ.map (own L D i)) ((fun z : ℝ × R => (z, w)) ⁻¹' T) = 0
+    rw [Measure.map_apply hZ hsec]
+    exact hat (F w)
+  have h0 : μ0 {y | L i y = F (rest L D i y)} = 0 :=
+    hnull μ0 hlaw.prob0 (hlaw.indep0 i) (hlaw.atomless i)
+  have h1 : μ1 {y | L i y = F (rest L D i y)} = 0 := by
+    refine hnull μ1 hlaw.prob1 (hlaw.indep1 i) fun c => ?_
+    have hm : MeasurableSet {z : ℝ × R | z.1 = c} := measurable_fst (measurableSet_singleton c)
+    have e : ∀ μ : Measure Y, μ {y | L i y = c} = (μ.map (own L D i)) {z | z.1 = c} := by
+      intro μ; rw [Measure.map_apply hZ hm]; rfl
+    rw [e, hlaw.tilt i]
+    exact withDensity_absolutelyContinuous _ _ (by rw [← e]; exact hlaw.atomless i c)
+  have hP : mix μ0 μ1 (Prod.snd ⁻¹' {y | L i y = F (rest L D i y)}) = 0 :=
+    mix_snd μ0 μ1 _ h0 h1
+  refine measure_eq_zero_iff_ae_notMem.2 ?_
+  filter_upwards [measure_eq_zero_iff_ae_notMem.1 hP,
+    tendsto_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i] with ω hne hlim ⟨hplay, hhalf⟩
+  apply hne
+  show L i ω.2 = F (rest L D i ω.2)
+  rw [hhalf] at hlim
+  have hseen : ∀ t, seen nbrs L D q i t ω.2 = heldSeen nbrs q i a t (rest L D i ω.2) := by
+    intro t
+    funext s m
+    exact (held_eq_play nbrs L D q i a ω.2 t (fun r _ => hplay r) s.val s.isLt m.val).symm
+  set x := L i ω.2 with hx
+  have hb : ∀ t, belief nbrs L D q self μ0 μ1 i t ω
+      = Real.exp x * g μ1 t (rest L D i ω.2)
+        / (Real.exp x * g μ1 t (rest L D i ω.2) + g μ0 t (rest L D i ω.2)) := by
+    intro t
+    have hfin : ∀ μ : Measure Y, IsProbabilityMeasure μ → ∀ h : Hist nbrs i t,
+        othersProb nbrs L D q self μ i t h ≠ ∞ := fun μ _ h => measure_ne_top _ _
+    unfold belief post
+    rw [ENNReal.toReal_div, ENNReal.toReal_add
+      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hfin μ1 hlaw.prob1 _))
+      (hfin μ0 hlaw.prob0 _), ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_nonneg _),
+      hseen t]
+    rfl
+  have hratio : Tendsto (fun t => Real.exp x * (g μ1 t (rest L D i ω.2) / g μ0 t (rest L D i ω.2)))
+      atTop (𝓝 1) := by
+    have h2 : Tendsto (fun t => belief nbrs L D q self μ0 μ1 i t ω
+        / (1 - belief nbrs L D q self μ0 μ1 i t ω)) atTop (𝓝 ((1 / 2) / (1 - 1 / 2))) :=
+      hlim.div (tendsto_const_nhds.sub hlim) (by norm_num)
+    rw [show ((1 / 2 : ℝ) / (1 - 1 / 2)) = 1 by norm_num] at h2
+    refine h2.congr' ?_
+    filter_upwards [hlim.eventually_const_lt (show (1 / 4 : ℝ) < 1 / 2 by norm_num),
+      hlim.eventually_lt_const (show (1 / 2 : ℝ) < 3 / 4 by norm_num)] with t hlo hhi
+    rw [hb t] at hlo hhi ⊢
+    have hA0 : 0 ≤ g μ1 t (rest L D i ω.2) := ENNReal.toReal_nonneg
+    have hB0 : 0 ≤ g μ0 t (rest L D i ω.2) := ENNReal.toReal_nonneg
+    set A := g μ1 t (rest L D i ω.2)
+    set B := g μ0 t (rest L D i ω.2)
+    have he := Real.exp_pos x
+    have hsum : Real.exp x * A + B ≠ 0 := by
+      intro hz; rw [hz, div_zero] at hlo; norm_num at hlo
+    have hBne : B ≠ 0 := by
+      intro hz
+      rw [hz, add_zero] at hhi hsum
+      rw [div_self hsum] at hhi; norm_num at hhi
+    rw [one_sub_div hsum, div_div_div_cancel_right₀ hsum, add_sub_cancel_left, mul_div_assoc]
+  have hlog : Tendsto (fun t => Real.log (g μ1 t (rest L D i ω.2) / g μ0 t (rest L D i ω.2)))
+      atTop (𝓝 (-x)) := by
+    have h3 := (hratio.log one_ne_zero)
+    rw [Real.log_one] at h3
+    have h4 := h3.sub_const x
+    rw [zero_sub] at h4
+    refine h4.congr' ?_
+    filter_upwards [hratio.eventually_const_lt zero_lt_one] with t ht
+    have hr : g μ1 t (rest L D i ω.2) / g μ0 t (rest L D i ω.2) ≠ 0 := by
+      intro hz; rw [hz, mul_zero] at ht; exact lt_irrefl _ ht
+    rw [Real.log_mul (Real.exp_ne_zero _) hr, Real.log_exp]; ring
+  rw [hFdef]
+  simp only [hlog.liminf_eq, neg_neg]
+
+/-- **Theorem E.3, the part whose printed proof needs a repair.** For every strategy profile,
+in equilibrium or not: if the limit belief of `i` is one half, then `i` takes both actions
+infinitely often, almost surely. -/
+theorem both_of_half [Countable V] (i : V) : ∀ᵐ ω ∂(mix μ0 μ1),
+    (mix μ0 μ1)[stateInd | info nbrs L D q i] ω = (1 / 2 : ℝ) →
+      ∀ b, ∃ᶠ t in atTop, play nbrs L D q ω.2 t i = b := by
+  -- the sequences in which one action is taken only finitely often form a countable family
+  let a : (Σ N : ℕ, Bool × (Fin N → Bool)) → ℕ → Bool := fun p t =>
+    if h : t < p.1 then p.2.2 ⟨t, h⟩ else p.2.1
+  have h := ae_all_iff.2 fun p => measure_eq_zero_iff_ae_notMem.1
+    (null_sequence nbrs L D q self hq hL hD μ0 μ1 hlaw i (a p))
+  filter_upwards [h] with ω h hhalf b
+  by_contra hfreq
+  rw [not_frequently, eventually_atTop] at hfreq
+  obtain ⟨N, hN⟩ := hfreq
+  refine h ⟨N, !b, fun t => play nbrs L D q ω.2 t.val i⟩ ⟨fun t => ?_, hhalf⟩
+  simp only [a]
+  split
+  · rfl
+  · rename_i ht
+    have h2 := hN t (not_lt.1 ht)
+    revert h2
+    cases play nbrs L D q ω.2 t i <;> cases b <;> simp
+
+end Game
+
+section Equilibrium
+
+variable {V : Type*} [DecidableEq V] (nbrs : V → Finset V)
+variable {R : Type*} [MeasurableSpace R]
+variable {Y : Type*} [MeasurableSpace Y] (L : V → Y → ℝ) (D : V → Y → R)
+  (q : Profile nbrs (R := R))
+
+/-! ### Equilibrium, and the article's Theorem 5.2 -/
+
+/-- The probability that `i` chooses the true state at time `t`. -/
+def stageProb (μ0 μ1 : Measure Y) (q : Profile nbrs (R := R)) (i : V) (t : ℕ) : ℝ :=
+  (mix μ0 μ1).real {ω | play nbrs L D q ω.2 t i = ω.1}
+
+/-- The article's utility: the discounted probability of choosing the true state. -/
+def utility (μ0 μ1 : Measure Y) (lam : ℝ) (q : Profile nbrs (R := R)) (i : V) : ℝ :=
+  ∑' t : ℕ, (1 - lam) * lam ^ t * stageProb nbrs L D μ0 μ1 q i t
+
+/-- Nash equilibrium: no agent gains by replacing the own strategy. The new strategy may use the
+own signal, the own private draw and the observed history. -/
+def IsNash (μ0 μ1 : Measure Y) (lam : ℝ) (q : Profile nbrs (R := R)) : Prop :=
+  ∀ (i : V) (r : ∀ t : ℕ, ℝ → R → Hist nbrs i t → Bool),
+    (∀ t h, Measurable (fun z : ℝ × R => r t z.1 z.2 h)) →
+    utility nbrs L D μ0 μ1 lam (Function.update q i r) i ≤ utility nbrs L D μ0 μ1 lam q i
+
+/-- The strategy of `i` which switches to the constant action `b` for good at time `t0`, if the
+own data and the history at `t0` lie in `Γ`. -/
+def switchTo (q : Profile nbrs (R := R)) (i : V) (t0 : ℕ) (Γ : Set ((ℝ × R) × Hist nbrs i t0))
+    [DecidablePred (· ∈ Γ)] (b : Bool) : ∀ t : ℕ, ℝ → R → Hist nbrs i t → Bool :=
+  fun t x d h =>
+    if ht : t0 ≤ t then
+      if ((x, d), fun s m => h ⟨s.val, s.isLt.trans_le ht⟩ m) ∈ Γ then b else q i t x d h
+    else q i t x d h
+
+lemma play_switch_before (i : V) (t0 : ℕ) (Γ : Set ((ℝ × R) × Hist nbrs i t0))
+    [DecidablePred (· ∈ Γ)] (b : Bool) (y : Y) :
+    ∀ s < t0, ∀ j,
+      play nbrs L D (Function.update q i (switchTo nbrs q i t0 Γ b)) y s j
+        = play nbrs L D q y s j := by
+  intro s
+  induction s using Nat.strong_induction_on with
+  | _ s ih =>
+    intro hs j
+    rw [play_eq, play_eq nbrs L D q]
+    have e : (fun (r : Fin s) (m : {m : V // m ∈ nbrs j}) =>
+        play nbrs L D (Function.update q i (switchTo nbrs q i t0 Γ b)) y r.val m.val)
+        = fun r m => play nbrs L D q y r.val m.val :=
+      funext fun r => funext fun m => ih r.val r.isLt (r.isLt.trans hs) m.val
+    rw [e]
+    by_cases hj : j = i
+    · subst hj
+      rw [Function.update_self, switchTo, dite_eq_right (not_le.2 hs)]
+    · rw [Function.update_of_ne hj]
+
+lemma play_switch_outside (i : V) (t0 : ℕ) (Γ : Set ((ℝ × R) × Hist nbrs i t0))
+    [DecidablePred (· ∈ Γ)] (b : Bool) (y : Y)
+    (hy : (own L D i y, seen nbrs L D q i t0 y) ∉ Γ) :
+    ∀ s j, play nbrs L D (Function.update q i (switchTo nbrs q i t0 Γ b)) y s j
+        = play nbrs L D q y s j := by
+  intro s
+  induction s using Nat.strong_induction_on with
+  | _ s ih =>
+    intro j
+    rw [play_eq, play_eq nbrs L D q]
+    have e : (fun (r : Fin s) (m : {m : V // m ∈ nbrs j}) =>
+        play nbrs L D (Function.update q i (switchTo nbrs q i t0 Γ b)) y r.val m.val)
+        = fun r m => play nbrs L D q y r.val m.val :=
+      funext fun r => funext fun m => ih r.val r.isLt m.val
+    rw [e]
+    by_cases hj : j = i
+    · subst hj
+      rw [Function.update_self, switchTo]
+      split
+      · rw [if_neg (by exact hy)]
+      · rfl
+    · rw [Function.update_of_ne hj]
+
+lemma play_switch_inside (i : V) (t0 : ℕ) (Γ : Set ((ℝ × R) × Hist nbrs i t0))
+    [DecidablePred (· ∈ Γ)] (b : Bool) (y : Y)
+    (hy : (own L D i y, seen nbrs L D q i t0 y) ∈ Γ) (s : ℕ) (hs : t0 ≤ s) :
+    play nbrs L D (Function.update q i (switchTo nbrs q i t0 Γ b)) y s i = b := by
+  rw [play_eq, Function.update_self, switchTo, dite_eq_left hs, if_pos]
+  have e : (fun (r : Fin t0) (m : {m : V // m ∈ nbrs i}) =>
+      play nbrs L D (Function.update q i (switchTo nbrs q i t0 Γ b)) y r.val m.val)
+      = seen nbrs L D q i t0 y :=
+    funext fun r => funext fun m => play_switch_before nbrs L D q i t0 Γ b y r.val r.isLt m.val
+  rw [e]; exact hy
+
+lemma measurable_switch (i : V) (t0 : ℕ) (Γ : Set ((ℝ × R) × Hist nbrs i t0))
+    [DecidablePred (· ∈ Γ)] (hΓ : MeasurableSet Γ) (b : Bool)
+    (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h)) (t : ℕ) (h : Hist nbrs i t) :
+    Measurable (fun z : ℝ × R => switchTo nbrs q i t0 Γ b t z.1 z.2 h) := by
+  unfold switchTo
+  by_cases ht : t0 ≤ t
+  · simp only [dif_pos ht]
+    exact Measurable.ite (measurable_prodMk_right hΓ) measurable_const (hq i t h)
+  · simp only [dif_neg ht]
+    exact hq i t h
+
+lemma measurableSet_stage (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
+    (hL : ∀ i, Measurable (L i)) (hD : ∀ i, Measurable (D i)) (i : V) (t : ℕ) :
+    MeasurableSet {ω : Bool × Y | play nbrs L D q ω.2 t i = ω.1} :=
+  measurableSet_eq_fun ((measurable_play nbrs L D q hq hL hD t i).comp measurable_snd)
+    measurable_fst
+
+lemma summable_utility (μ0 μ1 : Measure Y) [IsProbabilityMeasure μ0] [IsProbabilityMeasure μ1]
+    (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1) (q : Profile nbrs (R := R)) (i : V) :
+    Summable (fun t : ℕ => (1 - lam) * lam ^ t * stageProb nbrs L D μ0 μ1 q i t) := by
+  have hc : ∀ t : ℕ, 0 ≤ (1 - lam) * lam ^ t := fun t =>
+    mul_nonneg (by linarith) (pow_nonneg h0 t)
+  refine Summable.of_nonneg_of_le (fun t => mul_nonneg (hc t) measureReal_nonneg)
+    (fun t => ?_) ((summable_geometric_of_lt_one h0 h1).mul_left (1 - lam))
+  calc (1 - lam) * lam ^ t * stageProb nbrs L D μ0 μ1 q i t
+      ≤ (1 - lam) * lam ^ t * 1 := mul_le_mul_of_nonneg_left measureReal_le_one (hc t)
+    _ = _ := mul_one _
+
+/-- What equilibrium gives: on a set which `i` can tell apart at time `t0`, switching to a constant
+action from then on is not better than the strategy. -/
+lemma switch_not_better (μ0 μ1 : Measure Y) [IsProbabilityMeasure μ0] [IsProbabilityMeasure μ1]
+    (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1)
+    (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
+    (hL : ∀ i, Measurable (L i)) (hD : ∀ i, Measurable (D i))
+    (hN : IsNash nbrs L D μ0 μ1 lam q) (i : V) (t0 : ℕ)
+    (Γ : Set ((ℝ × R) × Hist nbrs i t0)) (hΓ : MeasurableSet Γ) (b : Bool) :
+    let G : Set (Bool × Y) := {ω | (own L D i ω.2, seen nbrs L D q i t0 ω.2) ∈ Γ}
+    ∑' k : ℕ, lam ^ k * ((mix μ0 μ1).real (G ∩ {ω | ω.1 = b})
+      - (mix μ0 μ1).real (G ∩ {ω | play nbrs L D q ω.2 (t0 + k) i = ω.1})) ≤ 0 := by
+  classical
+  intro G
+  set q' := Function.update q i (switchTo nbrs q i t0 Γ b) with hq'def
+  have hq' : ∀ i t h, Measurable (fun z : ℝ × R => q' i t z.1 z.2 h) := by
+    intro j t h
+    by_cases hj : j = i
+    · subst hj
+      simp only [hq'def, Function.update_self]
+      exact measurable_switch nbrs q j t0 Γ hΓ b hq t h
+    · simp only [hq'def, Function.update_of_ne hj]
+      exact hq j t h
+  have hG : MeasurableSet G :=
+    (((measurable_own L D hL hD i).prodMk (measurable_seen nbrs L D q hq hL hD i t0)).comp
+      measurable_snd) hΓ
+  have hgain := hN i (switchTo nbrs q i t0 Γ b)
+    (measurable_switch nbrs q i t0 Γ hΓ b hq)
+  rw [← hq'def] at hgain
+  set d : ℕ → ℝ := fun t => (1 - lam) * lam ^ t * stageProb nbrs L D μ0 μ1 q' i t
+    - (1 - lam) * lam ^ t * stageProb nbrs L D μ0 μ1 q i t with hddef
+  have hs' := summable_utility nbrs L D μ0 μ1 lam h0.le h1 q' i
+  have hs := summable_utility nbrs L D μ0 μ1 lam h0.le h1 q i
+  have hd : Summable d := hs'.sub hs
+  have hsum : ∑' t, d t ≤ 0 := by
+    rw [hs'.tsum_sub hs]
+    exact sub_nonpos.2 hgain
+  have hbefore : ∀ t < t0, d t = 0 := by
+    intro t ht
+    have : stageProb nbrs L D μ0 μ1 q' i t = stageProb nbrs L D μ0 μ1 q i t := by
+      unfold stageProb
+      congr 1
+      ext ω
+      simp only [mem_ofPred_eq, hq'def, play_switch_before nbrs L D q i t0 Γ b ω.2 t ht i]
+    simp only [hddef, this, sub_self]
+  have hafter : ∀ k, d (k + t0) = ((1 - lam) * lam ^ t0) *
+      (lam ^ k * ((mix μ0 μ1).real (G ∩ {ω | ω.1 = b})
+        - (mix μ0 μ1).real (G ∩ {ω | play nbrs L D q ω.2 (t0 + k) i = ω.1}))) := by
+    intro k
+    have split : ∀ p : Profile nbrs (R := R), stageProb nbrs L D μ0 μ1 p i (k + t0)
+        = (mix μ0 μ1).real (G ∩ {ω | play nbrs L D p ω.2 (k + t0) i = ω.1})
+          + (mix μ0 μ1).real ({ω | play nbrs L D p ω.2 (k + t0) i = ω.1} \ G) := by
+      intro p
+      unfold stageProb
+      rw [inter_comm, measureReal_inter_add_diff hG]
+    have hin : G ∩ {ω | play nbrs L D q' ω.2 (k + t0) i = ω.1} = G ∩ {ω | ω.1 = b} := by
+      ext ω
+      refine and_congr_right fun hω => ?_
+      simp only [mem_ofPred_eq, hq'def,
+        play_switch_inside nbrs L D q i t0 Γ b ω.2 hω (k + t0) (Nat.le_add_left _ _)]
+      exact eq_comm
+    have hout : {ω : Bool × Y | play nbrs L D q' ω.2 (k + t0) i = ω.1} \ G
+        = {ω | play nbrs L D q ω.2 (k + t0) i = ω.1} \ G := by
+      ext ω
+      refine and_congr_left fun hω => ?_
+      simp only [mem_ofPred_eq, hq'def, play_switch_outside nbrs L D q i t0 Γ b ω.2 hω]
+    simp only [hddef, split q', split q, hin, hout]
+    rw [Nat.add_comm k t0, pow_add]
+    ring
+  have htail : ∑' t, d t = ∑' k, d (k + t0) := by
+    rw [← hd.sum_add_tsum_nat_add t0,
+      Finset.sum_eq_zero fun t ht => hbefore t (Finset.mem_range.1 ht), zero_add]
+  rw [htail] at hsum
+  simp only [hafter] at hsum
+  rw [tsum_mul_left] at hsum
+  have hpos : 0 < (1 - lam) * lam ^ t0 := mul_pos (by linarith) (pow_pos h0 _)
+  by_contra hcon
+  exact absurd hsum (not_le.2 (mul_pos hpos (not_le.1 hcon)))
+
+variable (self : ∀ i, i ∈ nbrs i) (μ0 μ1 : Measure Y) (hlaw : Laws L D μ0 μ1)
+  (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
+  (hL : ∀ i, Measurable (L i)) (hD : ∀ i, Measurable (D i))
+include self hlaw hq hL hD
+
+/-- The probability of a set known at time `t` together with a state, from the belief. -/
+lemma real_inter_state [Countable V] (i : V) (t : ℕ) (s : Set (Bool × Y))
+    (hs : MeasurableSet[infoAt nbrs L D q i t] s) (c : Bool) :
+    (mix μ0 μ1).real (s ∩ {ω | ω.1 = c})
+      = ∫ ω in s, (if c then belief nbrs L D q self μ0 μ1 i t ω
+          else 1 - belief nbrs L D q self μ0 μ1 i t ω) ∂(mix μ0 μ1) := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  have hs' : MeasurableSet s := infoAt_le nbrs L D q hq hL hD i t s hs
+  have htrue : MeasurableSet {ω : Bool × Y | ω.1 = true} :=
+    measurable_fst (measurableSet_singleton true)
+  have hb : ∫ ω in s, belief nbrs L D q self μ0 μ1 i t ω ∂(mix μ0 μ1)
+      = (mix μ0 μ1).real (s ∩ {ω | ω.1 = true}) := by
+    rw [setIntegral_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i t s hs]
+    have e : (stateInd : Bool × Y → ℝ) = {ω : Bool × Y | ω.1 = true}.indicator 1 := by
+      funext ω
+      cases h : ω.1 <;> simp [stateInd, h]
+    rw [e, integral_indicator_one htrue, measureReal_restrict_apply htrue, inter_comm]
+  cases c
+  · have e : s ∩ {ω : Bool × Y | ω.1 = false} = s \ {ω | ω.1 = true} := by
+      ext ω; simp
+    simp only [Bool.false_eq_true, if_false]
+    rw [e, integral_sub (integrable_const _)
+      (integrable_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i t).restrict, hb,
+      setIntegral_const, smul_eq_mul, mul_one, ← measureReal_inter_add_diff (s := s) htrue]
+    ring
+  · simp only [if_true]; exact hb.symm
+
+/-- **Theorem 5.2 of the article** (there after Rosenberg, Solan and Vieille), proved from the
+equilibrium property: an action which `i` takes infinitely often is optimal in the limit. -/
+theorem limit_optimal [Countable V] (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1)
+    (hN : IsNash nbrs L D μ0 μ1 lam q) (i : V) : ∀ᵐ ω ∂(mix μ0 μ1), ∀ a : Bool,
+      (∃ᶠ t in atTop, play nbrs L D q ω.2 t i = a) →
+        (1 / 2 : ℝ) ≤ (if a then (mix μ0 μ1)[stateInd | info nbrs L D q i] ω
+          else 1 - (mix μ0 μ1)[stateInd | info nbrs L D q i] ω) := by
+  have := hlaw.prob0
+  have := hlaw.prob1
+  set P := mix μ0 μ1 with hPdef
+  set p := P[stateInd | info nbrs L D q i] with hpdef
+  set β := belief nbrs L D q self μ0 μ1 i with hβdef
+  -- it is enough that, for each margin, the set where the other state is better is null
+  have hnull : ∀ (b : Bool) (n : ℕ), P {ω | (∃ᶠ t in atTop, play nbrs L D q ω.2 t i = !b) ∧
+      (1 / 2 : ℝ) + 1 / (n + 1) < (if b then p ω else 1 - p ω)} = 0 := by
+    intro b n
+    set ε : ℝ := 1 / (n + 1) with hεdef
+    have hε : 0 < ε := by positivity
+    set K := {ω : Bool × Y | (∃ᶠ t in atTop, play nbrs L D q ω.2 t i = !b) ∧
+      (1 / 2 : ℝ) + ε < (if b then p ω else 1 - p ω)} with hKdef
+    -- the oscillation of the belief after time `N`
+    set W : ℕ → Bool × Y → ℝ := fun N ω => ⨆ m : ℕ × ℕ, |β (N + m.1) ω - β (N + m.2) ω| with hWdef
+    have hβm : ∀ t, Measurable (β t) := fun t =>
+      measurable_belief nbrs L D q self hq hL hD μ0 μ1 i t
+    have hβ01 : ∀ t ω, 0 ≤ β t ω ∧ β t ω ≤ 1 := fun t ω =>
+      belief_mem nbrs L D q self μ0 μ1 i t ω
+    have hdiff : ∀ t s ω, |β t ω - β s ω| ≤ 1 := by
+      intro t s ω
+      rw [abs_sub_le_iff]
+      have h1 := hβ01 t ω
+      have h2 := hβ01 s ω
+      constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+    have hbdd : ∀ N ω, BddAbove (range fun m : ℕ × ℕ => |β (N + m.1) ω - β (N + m.2) ω|) :=
+      fun N ω => ⟨1, by rintro _ ⟨m, rfl⟩; exact hdiff _ _ _⟩
+    have hWm : ∀ N, Measurable (W N) := fun N =>
+      Measurable.iSup fun m => ((hβm _).sub (hβm _)).norm
+    have hW0 : ∀ N ω, 0 ≤ W N ω := fun N ω => Real.iSup_nonneg fun _ => abs_nonneg _
+    have hW1 : ∀ N ω, W N ω ≤ 1 := fun N ω => ciSup_le fun _ => hdiff _ _ _
+    have hWi : ∀ N, Integrable (W N) P := fun N =>
+      Integrable.of_bound (hWm N).aestronglyMeasurable 1
+        (ae_of_all _ fun ω => by rw [Real.norm_of_nonneg (hW0 N ω)]; exact hW1 N ω)
+    have hconv : ∀ᵐ ω ∂P, Tendsto (fun t => β t ω) atTop (𝓝 (p ω)) :=
+      tendsto_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i
+    have hWlim : Tendsto (fun N => ∫ ω, W N ω ∂P) atTop (𝓝 0) := by
+      have := tendsto_integral_of_dominated_convergence (μ := P) (F := W) (f := fun _ => (0 : ℝ))
+        (fun _ => (1 : ℝ)) (fun N => (hWm N).aestronglyMeasurable) (integrable_const _)
+        (fun N => ae_of_all _ fun ω => by rw [Real.norm_of_nonneg (hW0 N ω)]; exact hW1 N ω)
+        (by
+          filter_upwards [hconv] with ω hω
+          rw [Metric.tendsto_atTop]
+          intro δ hδ
+          obtain ⟨N0, hN0⟩ := Metric.cauchySeq_iff.1 hω.cauchySeq (δ / 2) (half_pos hδ)
+          refine ⟨N0, fun N hN => ?_⟩
+          rw [Real.dist_0_eq_abs, abs_of_nonneg (hW0 N ω)]
+          refine lt_of_le_of_lt (ciSup_le fun m => ?_) (half_lt_self hδ)
+          have := hN0 (N + m.1) (by omega) (N + m.2) (by omega)
+          rw [Real.dist_eq] at this
+          exact this.le)
+      simpa using this
+    -- the first time after `N` at which `i` plays `!b` although `b` looks clearly better
+    set val : (t : ℕ) → (ℝ × R) × Hist nbrs i t → ℝ := fun t z =>
+      if b then (post nbrs L D q self μ0 μ1 i t z).toReal
+      else 1 - (post nbrs L D q self μ0 μ1 i t z).toReal with hvaldef
+    set cond : (t : ℕ) → Set ((ℝ × R) × Hist nbrs i t) := fun t =>
+      {z | q i t z.1.1 z.1.2 z.2 = !b ∧ 1 / 2 + ε < val t z} with hconddef
+    have hcondm : ∀ t, MeasurableSet (cond t) := by
+      intro t
+      have hv : Measurable (val t) := by
+        have hp := (measurable_post nbrs L D q self μ0 μ1 i t).ennreal_toReal
+        cases b
+        · simp only [hvaldef, Bool.false_eq_true, if_false]; exact measurable_const.sub hp
+        · simp only [hvaldef, if_true]; exact hp
+      exact ((measurable_apply_hist nbrs q i t (hq i t)) (measurableSet_singleton (!b))).inter
+        (hv (measurableSet_Ioi (a := 1 / 2 + ε)))
+    have hestimate : ∀ N : ℕ, P.real K * (2 * ε * (1 - lam)) ≤ ∫ ω, W N ω ∂P := by
+      intro N
+      set cut : (t s : ℕ) → s < t → (ℝ × R) × Hist nbrs i t → (ℝ × R) × Hist nbrs i s :=
+        fun t s h z => (z.1, fun r m => z.2 ⟨r.val, r.isLt.trans h⟩ m) with hcutdef
+      have hcutm : ∀ t s h, Measurable (cut t s h) := fun t s h =>
+        measurable_fst.prodMk (Measurable.of_eval fun r => Measurable.of_eval fun m =>
+          (measurable_pi_apply m).comp ((measurable_pi_apply
+            (⟨r.val, r.isLt.trans h⟩ : Fin t)).comp measurable_snd))
+      set Γ : (k : ℕ) → Set ((ℝ × R) × Hist nbrs i (N + k)) := fun k =>
+        cond (N + k) ∩ ⋂ j : Fin k, (cut (N + k) (N + j.val) (by have := j.isLt; omega)) ⁻¹'
+          (cond (N + j.val))ᶜ with hΓdef
+      have hΓm : ∀ k, MeasurableSet (Γ k) := fun k =>
+        (hcondm _).inter (MeasurableSet.iInter fun j => hcutm (N + k) (N + j.val) (by have := j.isLt; omega) (hcondm _).compl)
+      set C : ℕ → Set (Bool × Y) := fun k =>
+        {ω | (own L D i ω.2, seen nbrs L D q i (N + k) ω.2) ∈ Γ k} with hCdef
+      have hCinfo : ∀ k t, N + k ≤ t → MeasurableSet[infoAt nbrs L D q i t] (C k) :=
+        fun k t h => infoAt_mono nbrs L D q i h _ ⟨Γ k, hΓm k, rfl⟩
+      have hCm : ∀ k, MeasurableSet (C k) := fun k =>
+        infoAt_le nbrs L D q hq hL hD i _ _ (hCinfo k _ le_rfl)
+      have hmemC : ∀ k ω, ω ∈ C k ↔
+          (own L D i ω.2, seen nbrs L D q i (N + k) ω.2) ∈ cond (N + k) ∧
+          ∀ j < k, (own L D i ω.2, seen nbrs L D q i (N + j) ω.2) ∉ cond (N + j) := by
+        intro k ω
+        simp only [hCdef, hΓdef, mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_preimage,
+          mem_compl_iff]
+        exact and_congr_right fun _ => ⟨fun h j hj => h ⟨j, hj⟩, fun h j => h j.val j.isLt⟩
+      have hdisj : Pairwise (Function.onFun Disjoint C) := by
+        refine (pairwise_disjoint_on C).2 fun k l hkl => Set.disjoint_left.2 fun ω hk hl => ?_
+        exact ((hmemC l ω).1 hl).2 k hkl ((hmemC k ω).1 hk).1
+      have hcell : ∀ k, P.real (C k) * (2 * ε * (1 - lam)) ≤ ∫ ω in C k, W N ω ∂P := by
+        intro k
+        set t0 := N + k with ht0
+        set v : ℕ → Bool × Y → ℝ := fun t ω => if b then β t ω else 1 - β t ω with hvdef
+        have hvm : ∀ t, Measurable (v t) := by
+          intro t
+          cases b
+          · simp only [hvdef, Bool.false_eq_true, if_false]; exact measurable_const.sub (hβm t)
+          · simp only [hvdef, if_true]; exact hβm t
+        have hv01 : ∀ t ω, 0 ≤ v t ω ∧ v t ω ≤ 1 := by
+          intro t ω
+          have h := hβ01 t ω
+          simp only [hvdef]
+          split
+          · exact h
+          · constructor <;> linarith [h.1, h.2]
+        have hvi : ∀ t, Integrable (v t) P := fun t =>
+          Integrable.of_bound (hvm t).aestronglyMeasurable 1
+            (ae_of_all _ fun ω => by rw [Real.norm_of_nonneg (hv01 t ω).1]; exact (hv01 t ω).2)
+        set M := P.real (C k ∩ {ω | ω.1 = b}) with hMdef
+        have hM : M = ∫ ω in C k, v t0 ω ∂P :=
+          real_inter_state nbrs L D q self μ0 μ1 hlaw hq hL hD i t0 _ (hCinfo k _ le_rfl) b
+        have hvC : ∀ ω ∈ C k, 1 / 2 + ε < v t0 ω := fun ω hω => ((hmemC k ω).1 hω).1.2
+        have hMlow : P.real (C k) * (1 / 2 + ε) ≤ M := by
+          rw [hM, ← smul_eq_mul, ← setIntegral_const]
+          exact setIntegral_mono_on (integrable_const _).integrableOn (hvi t0).integrableOn (hCm k)
+            fun ω hω => (hvC ω hω).le
+        -- the stage at `t0`: there `i` chooses `!b`
+        have hfirst : P.real (C k ∩ {ω | play nbrs L D q ω.2 (t0 + 0) i = ω.1})
+            = P.real (C k) - M := by
+          have e : C k ∩ {ω | play nbrs L D q ω.2 (t0 + 0) i = ω.1} = C k \ {ω | ω.1 = b} := by
+            ext ω
+            refine and_congr_right fun hω => ?_
+            have hp : play nbrs L D q ω.2 t0 i = !b := by
+              rw [play_eq]; exact ((hmemC k ω).1 hω).1.1
+            simp only [Nat.add_zero, mem_ofPred_eq, hp]
+            cases ω.1 <;> cases b <;> simp
+          have hb' : MeasurableSet {ω : Bool × Y | ω.1 = b} :=
+            measurable_fst (measurableSet_singleton b)
+          rw [e, hMdef, ← measureReal_inter_add_diff (s := C k) hb']
+          ring
+        -- later stages
+        have hlater : ∀ m, P.real (C k ∩ {ω | play nbrs L D q ω.2 (t0 + m) i = ω.1})
+            ≤ M + ∫ ω in C k, W N ω ∂P := by
+          intro m
+          set s := t0 + m with hs
+          set Au : Set (Bool × Y) := {ω | play nbrs L D q ω.2 s i = true} with hAu
+          have hAinfo : MeasurableSet[infoAt nbrs L D q i s] Au := by
+            refine ⟨{z | q i s z.1.1 z.1.2 z.2 = true},
+              (measurable_apply_hist nbrs q i s (hq i s)) (measurableSet_singleton true), ?_⟩
+            ext ω
+            simp only [hAu, mem_preimage, mem_ofPred_eq, play_eq nbrs L D q ω.2 s i]
+            rfl
+          have hAm : MeasurableSet Au := infoAt_le nbrs L D q hq hL hD i _ _ hAinfo
+          have hCs : MeasurableSet[infoAt nbrs L D q i s] (C k) := hCinfo k s (by omega)
+          have e1 : C k ∩ {ω | play nbrs L D q ω.2 s i = ω.1} ∩ Au
+              = (C k ∩ Au) ∩ {ω | ω.1 = true} := by
+            ext ω
+            simp only [hAu, mem_inter_iff, mem_ofPred_eq]
+            cases play nbrs L D q ω.2 s i <;> cases ω.1 <;> simp
+          have e2 : (C k ∩ {ω | play nbrs L D q ω.2 s i = ω.1}) \ Au
+              = (C k \ Au) ∩ {ω | ω.1 = false} := by
+            ext ω
+            simp only [hAu, mem_inter_iff, Set.mem_diff, mem_ofPred_eq]
+            cases play nbrs L D q ω.2 s i <;> cases ω.1 <;> simp
+          have h1 := real_inter_state nbrs L D q self μ0 μ1 hlaw hq hL hD i s _
+            (@MeasurableSet.inter _ (infoAt nbrs L D q i s) _ _ hCs hAinfo) true
+          have h2 := real_inter_state nbrs L D q self μ0 μ1 hlaw hq hL hD i s _
+            (@MeasurableSet.diff _ (infoAt nbrs L D q i s) _ _ hCs hAinfo) false
+          simp only [Bool.false_eq_true, if_false, if_true] at h1 h2
+          rw [← measureReal_inter_add_diff (s := C k ∩ {ω | play nbrs L D q ω.2 s i = ω.1}) hAm,
+            e1, e2, h1, h2, hM, ← integral_add (hvi t0).integrableOn (hWi N).integrableOn,
+            ← integral_inter_add_sdiff (s := C k) (t := Au)
+              (f := fun ω => v t0 ω + W N ω) hAm ((hvi t0).add (hWi N)).integrableOn]
+          have hbound : ∀ ω ∈ C k, β s ω ≤ v t0 ω + W N ω ∧ 1 - β s ω ≤ v t0 ω + W N ω := by
+            intro ω hω
+            have hw : |β s ω - β t0 ω| ≤ W N ω := by
+              have h := le_ciSup (hbdd N ω) (k + m, k)
+              simpa only [hWdef, hs, ht0, Nat.add_assoc] using h
+            have h3 := abs_sub_le_iff.1 hw
+            have h4 := hvC ω hω
+            simp only [hvdef] at h4 ⊢
+            cases b
+            · simp only [Bool.false_eq_true, if_false] at h4 ⊢
+              constructor <;> linarith [h3.1, h3.2]
+            · simp only [if_true] at h4 ⊢
+              constructor <;> linarith [h3.1, h3.2]
+          have hβi : Integrable (β s) P :=
+            integrable_belief nbrs L D q self hq hL hD μ0 μ1 hlaw i s
+          refine add_le_add
+            (setIntegral_mono_on hβi.integrableOn ((hvi t0).add (hWi N)).integrableOn
+              ((hCm k).inter hAm) fun ω hω => (hbound ω hω.1).1)
+            (setIntegral_mono_on ((integrable_const (1 : ℝ)).sub hβi).integrableOn
+              ((hvi t0).add (hWi N)).integrableOn ((hCm k).diff hAm)
+              fun ω hω => (hbound ω hω.1).2)
+        -- equilibrium
+        have heq := switch_not_better nbrs L D q μ0 μ1 lam h0 h1 hq hL hD hN i t0 (Γ k) (hΓm k) b
+        change ∑' m : ℕ, lam ^ m * (M - P.real (C k ∩ {ω | play nbrs L D q ω.2 (t0 + m) i = ω.1}))
+          ≤ 0 at heq
+        set E := ∫ ω in C k, W N ω ∂P with hEdef
+        have hE0 : 0 ≤ E := setIntegral_nonneg (hCm k) fun ω _ => hW0 N ω
+        set c : ℕ → ℝ := fun m => P.real (C k ∩ {ω | play nbrs L D q ω.2 (t0 + m) i = ω.1})
+          with hcdef
+        have hgeo := summable_geometric_of_lt_one h0.le h1
+        have hsum : Summable (fun m => lam ^ m * (M - c m)) := by
+          refine Summable.of_norm_bounded (hgeo.mul_right (|M| + 1)) fun m => ?_
+          rw [norm_mul, Real.norm_of_nonneg (pow_nonneg h0.le m), Real.norm_eq_abs]
+          refine mul_le_mul_of_nonneg_left ((abs_sub _ _).trans (add_le_add le_rfl ?_))
+            (pow_nonneg h0.le m)
+          rw [hcdef, abs_of_nonneg measureReal_nonneg]; exact measureReal_le_one
+        have htail : lam * (1 - lam)⁻¹ * (-E) ≤ ∑' m, lam ^ (m + 1) * (M - c (m + 1)) := by
+          have hg : Summable (fun m => lam ^ (m + 1) * (-E)) :=
+            ((summable_nat_add_iff 1).2 hgeo).mul_right _
+          have e : ∑' m, lam ^ (m + 1) * (-E) = lam * (1 - lam)⁻¹ * (-E) := by
+            rw [tsum_mul_right]
+            simp only [pow_succ']
+            rw [tsum_mul_left, tsum_geometric_of_lt_one h0.le h1]
+          rw [← e]
+          refine hg.tsum_le_tsum (fun m => ?_) ((summable_nat_add_iff 1).2 hsum)
+          refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg h0.le _)
+          have := hlater (m + 1)
+          simp only [hcdef]; linarith
+        rw [hsum.tsum_eq_zero_add, pow_zero, one_mul, show c 0 = P.real (C k) - M from hfirst]
+          at heq
+        have h5 : (M - (P.real (C k) - M)) + lam * (1 - lam)⁻¹ * (-E) ≤ 0 :=
+          (add_le_add le_rfl htail).trans heq
+        have h6 : (1 - lam) * (2 * M - P.real (C k)) ≤ lam * E := by
+          have h7 := mul_le_mul_of_nonneg_left h5 (show 0 ≤ 1 - lam by linarith)
+          have h8 : (1 - lam) * (1 - lam)⁻¹ = 1 := mul_inv_cancel₀ (by linarith)
+          have h9 : (1 - lam) * (M - (P.real (C k) - M) + lam * (1 - lam)⁻¹ * -E)
+              = (1 - lam) * (2 * M - P.real (C k)) - lam * E * ((1 - lam) * (1 - lam)⁻¹) := by
+            ring
+          rw [h9, h8, mul_zero, mul_one] at h7
+          linarith
+        have h10 : lam * E ≤ E := mul_le_of_le_one_left hE0 h1.le
+        have h11 : P.real (C k) * (2 * ε) ≤ 2 * M - P.real (C k) := by linarith
+        calc P.real (C k) * (2 * ε * (1 - lam))
+            = (1 - lam) * (P.real (C k) * (2 * ε)) := by ring
+          _ ≤ (1 - lam) * (2 * M - P.real (C k)) :=
+              mul_le_mul_of_nonneg_left h11 (by linarith)
+          _ ≤ E := h6.trans h10
+      -- the cells are disjoint and cover the set
+      have hcover : ∀ᵐ ω ∂P, ω ∈ K → ω ∈ ⋃ k, C k := by
+        filter_upwards [hconv] with ω hω hK
+        obtain ⟨hfreq, hbetter⟩ := hK
+        have hv : ∀ᶠ t in atTop, 1 / 2 + ε < (if b then β t ω else 1 - β t ω) := by
+          cases b
+          · simp only [Bool.false_eq_true, if_false] at hbetter ⊢
+            exact (tendsto_const_nhds.sub hω).eventually_const_lt hbetter
+          · simp only [if_true] at hbetter ⊢
+            exact hω.eventually_const_lt hbetter
+        obtain ⟨T, hT⟩ := eventually_atTop.1 hv
+        obtain ⟨t, ht, hplay⟩ := frequently_atTop.1 hfreq (max T N)
+        have hex : ∃ k, (own L D i ω.2, seen nbrs L D q i (N + k) ω.2) ∈ cond (N + k) := by
+          refine ⟨t - N, ?_⟩
+          rw [Nat.add_sub_cancel' ((le_max_right _ _).trans ht)]
+          refine ⟨?_, hT t ((le_max_left _ _).trans ht)⟩
+          rw [play_eq] at hplay
+          exact hplay
+        classical
+        exact mem_iUnion.2 ⟨Nat.find hex,
+          (hmemC _ _).2 ⟨Nat.find_spec hex, fun j hj => Nat.find_min hex hj⟩⟩
+      have hU : MeasurableSet (⋃ k, C k) := MeasurableSet.iUnion hCm
+      have hKU : P.real K ≤ P.real (⋃ k, C k) :=
+        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hcover)
+      have hsumC : HasSum (fun k => P.real (C k)) (P.real (⋃ k, C k)) := by
+        have h := ENNReal.hasSum_toReal (f := fun k => P (C k))
+          (by rw [← measure_iUnion hdisj hCm]; exact measure_ne_top _ _)
+        rwa [← ENNReal.tsum_toReal_eq (fun k => measure_ne_top _ _),
+          ← measure_iUnion hdisj hCm] at h
+      have hsumW := hasSum_integral_iUnion hCm hdisj (hWi N).integrableOn
+      have hfinal : P.real (⋃ k, C k) * (2 * ε * (1 - lam)) ≤ ∫ ω in ⋃ k, C k, W N ω ∂P :=
+        hasSum_le hcell (hsumC.mul_right _) hsumW
+      calc P.real K * (2 * ε * (1 - lam))
+          ≤ P.real (⋃ k, C k) * (2 * ε * (1 - lam)) :=
+            mul_le_mul_of_nonneg_right hKU (mul_nonneg (by positivity) (by linarith))
+        _ ≤ ∫ ω in ⋃ k, C k, W N ω ∂P := hfinal
+        _ ≤ ∫ ω, W N ω ∂P := setIntegral_le_integral (hWi N) (ae_of_all _ (hW0 N))
+    have hzero : P.real K * (2 * ε * (1 - lam)) ≤ 0 := ge_of_tendsto' hWlim hestimate
+    have hK0 : P.real K = 0 := by
+      have hpos : 0 < 2 * ε * (1 - lam) := mul_pos (by positivity) (by linarith)
+      exact le_antisymm (nonpos_of_mul_nonpos_left hzero hpos) measureReal_nonneg
+    exact (measureReal_eq_zero_iff (measure_ne_top _ _)).1 hK0
+  have h := ae_all_iff.2 fun b : Bool => ae_all_iff.2 fun n : ℕ =>
+    measure_eq_zero_iff_ae_notMem.1 (hnull b n)
+  filter_upwards [h] with ω h a hfreq
+  by_contra hcon
+  rw [not_le] at hcon
+  have hflip : (1 / 2 : ℝ) < (if (!a) then p ω else 1 - p ω) := by
+    cases a
+    · simp only [Bool.false_eq_true, if_false, Bool.not_false, if_true] at hcon ⊢; linarith
+    · simp only [if_true, Bool.not_true, Bool.false_eq_true, if_false] at hcon ⊢; linarith
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 hflip)
+  refine h (!a) n ⟨by rwa [Bool.not_not], ?_⟩
+  linarith
+
+/-- **Theorem E.3 of the article:** in every equilibrium the actions which `i` takes infinitely
+often are exactly those which are optimal given all that `i` learns. -/
+theorem theorem_E3 [Countable V] (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1)
+    (hN : IsNash nbrs L D μ0 μ1 lam q) (i : V) : ∀ᵐ ω ∂(mix μ0 μ1), ∀ a : Bool,
+      (∃ᶠ t in atTop, play nbrs L D q ω.2 t i = a) ↔
+        (if a then (1 / 2 : ℝ) ≤ (mix μ0 μ1)[stateInd | info nbrs L D q i] ω
+          else (mix μ0 μ1)[stateInd | info nbrs L D q i] ω ≤ (1 / 2 : ℝ)) := by
+  filter_upwards [limit_optimal nbrs L D q self μ0 μ1 hlaw hq hL hD lam h0 h1 hN i,
+    both_of_half nbrs L D q self hq hL hD μ0 μ1 hlaw i] with ω h52 hboth a
+  set p := (mix μ0 μ1)[stateInd | info nbrs L D q i] ω with hp
+  have hopt : ∀ c : Bool, (∃ᶠ t in atTop, play nbrs L D q ω.2 t i = c) →
+      (if c then (1 / 2 : ℝ) ≤ p else p ≤ (1 / 2 : ℝ)) := by
+    intro c hc
+    have h := h52 c hc
+    cases c
+    · simp only [Bool.false_eq_true, if_false] at h ⊢; linarith
+    · simpa only [if_true] using h
+  refine ⟨hopt a, fun ha => ?_⟩
+  by_cases hhalf : p = (1 / 2 : ℝ)
+  · exact hboth hhalf a
+  have hsome : ∃ c : Bool, ∃ᶠ t in atTop, play nbrs L D q ω.2 t i = c := by
+    by_contra hnone
+    rw [not_exists] at hnone
+    have h := (not_frequently.1 (hnone true)).and (not_frequently.1 (hnone false))
+    obtain ⟨t, ht, hf⟩ := h.exists
+    revert ht hf
+    cases play nbrs L D q ω.2 t i <;> simp
+  obtain ⟨c, hc⟩ := hsome
+  have h2 := hopt c hc
+  have e : c = a := by
+    cases a <;> cases c <;> simp only [Bool.false_eq_true, if_false, if_true] at ha h2 ⊢
+    · exact (hhalf (le_antisymm ha h2)).elim
+    · exact (hhalf (le_antisymm h2 ha)).elim
+  exact e ▸ hc
+
+end Equilibrium
+
+/-! ### The laws of the game satisfy the assumptions -/
+
+/-- Replacing one coordinate by that of an independent copy keeps a product law. -/
+lemma measurePreserving_exchange {ι X : Type*} [DecidableEq ι] [MeasurableSpace X]
+    (μ : ι → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : ι) :
+    MeasurePreserving (fun p : (ι → X) × (ι → X) => Function.update p.1 i (p.2 i))
+      ((Measure.infinitePi μ).prod (Measure.infinitePi μ)) (Measure.infinitePi μ) := by
+  have hm : Measurable (fun p : (ι → X) × (ι → X) => Function.update p.1 i (p.2 i)) := by
+    refine Measurable.of_eval fun j => ?_
+    by_cases h : j = i
+    · subst h; simp only [Function.update_self]
+      exact (measurable_pi_apply j).comp measurable_snd
+    · simp only [Function.update_of_ne h]
+      exact (measurable_pi_apply j).comp measurable_fst
+  refine ⟨hm, Measure.eq_infinitePi μ fun s t ht => ?_⟩
+  rw [Measure.map_apply hm (MeasurableSet.pi s.countable_toSet fun j _ => ht j)]
+  have e : (fun p : (ι → X) × (ι → X) => Function.update p.1 i (p.2 i)) ⁻¹' Set.pi s t
+      = Set.pi (s.erase i : Set ι) t ×ˢ (if i ∈ s then (fun y : ι → X => y i) ⁻¹' t i else univ) := by
+    ext ⟨x, y⟩
+    simp only [mem_preimage, mem_prod, Set.mem_pi, SetLike.mem_coe, Finset.mem_erase]
+    constructor
+    · intro h
+      refine ⟨fun j hj => ?_, ?_⟩
+      · have := h j hj.2
+        rwa [Function.update_of_ne hj.1] at this
+      · split
+        · rename_i hi
+          have := h i hi
+          rwa [Function.update_self] at this
+        · trivial
+    · rintro ⟨h1, h2⟩ j hj
+      by_cases hji : j = i
+      · subst hji
+        rw [if_pos hj] at h2
+        rw [Function.update_self]; exact h2
+      · rw [Function.update_of_ne hji]; exact h1 j ⟨hji, hj⟩
+  rw [e, Measure.prod_prod, Measure.infinitePi_pi μ fun j _ => ht j]
+  split
+  · rename_i hi
+    have : (Measure.infinitePi μ) ((fun y : ι → X => y i) ⁻¹' t i) = μ i (t i) :=
+      (measurePreserving_eval_infinitePi μ i).measure_preimage (ht i).nullMeasurableSet
+    rw [this, Finset.prod_erase_mul _ _ hi]
+  · rename_i hi
+    rw [measure_univ, mul_one, Finset.erase_eq_of_notMem hi]
+
+/-- Exchanging the two middle factors of a product of four probability measures. -/
+lemma measurePreserving_middle_swap {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B]
+    [MeasurableSpace C] [MeasurableSpace D] (a : Measure A) (b : Measure B) (c : Measure C)
+    (d : Measure D) [IsProbabilityMeasure a] [IsProbabilityMeasure b] [IsProbabilityMeasure c]
+    [IsProbabilityMeasure d] :
+    MeasurePreserving (fun p : (A × B) × (C × D) => ((p.1.1, p.2.1), (p.1.2, p.2.2)))
+      ((a.prod b).prod (c.prod d)) ((a.prod c).prod (b.prod d)) := by
+  have h1 := measurePreserving_prodAssoc a b (c.prod d)
+  have h2 := (MeasurePreserving.id a).prod ((measurePreserving_prodAssoc b c d).symm
+    MeasurableEquiv.prodAssoc)
+  have h3 := (MeasurePreserving.id a).prod
+    ((Measure.measurePreserving_swap (μ := b) (ν := c)).prod (MeasurePreserving.id d))
+  have h4 := (MeasurePreserving.id a).prod (measurePreserving_prodAssoc c b d)
+  have h5 := (measurePreserving_prodAssoc a c (b.prod d)).symm MeasurableEquiv.prodAssoc
+  exact h5.comp (h4.comp (h3.comp (h2.comp h1)))
+
+/-- Independence from a measure preserving exchange of two independent copies. -/
+lemma indepFun_of_exchange {Y A B : Type*} [MeasurableSpace Y] [MeasurableSpace A]
+    [MeasurableSpace B] (μ : Measure Y) [IsProbabilityMeasure μ] (Z : Y → A) (W : Y → B)
+    (hZ : Measurable Z) (hW : Measurable W) (U : Y × Y → Y)
+    (hU : MeasurePreserving U (μ.prod μ) μ) (h1 : ∀ p, Z (U p) = Z p.2)
+    (h2 : ∀ p, W (U p) = W p.1) : IndepFun Z W μ := by
+  refine indepFun_iff_measure_inter_preimage_eq_mul.2 fun s t hs ht => ?_
+  rw [← hU.measure_preimage ((hZ hs).inter (hW ht)).nullMeasurableSet]
+  have e : U ⁻¹' (Z ⁻¹' s ∩ W ⁻¹' t) = (W ⁻¹' t) ×ˢ (Z ⁻¹' s) := by
+    ext p
+    simp only [mem_preimage, mem_inter_iff, mem_prod, h1, h2]
+    exact and_comm
+  rw [e, Measure.prod_prod, mul_comm]
+
+section ProductLaws
+
+variable {V : Type*} [DecidableEq V] [Countable V] {R : Type*} [MeasurableSpace R]
+  (ν₀ : Measure ℝ) [IsProbabilityMeasure ν₀]
+
+/-- Independent signals and independent private draws satisfy `Laws`. -/
+theorem laws_product (hno : ∀ x : ℝ, ν₀ {x} = 0)
+    (hexp1 : ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) ∂ν₀ = 1)
+    (κ : V → Measure R) [∀ i, IsProbabilityMeasure (κ i)] :
+    Laws (Y := (V → ℝ) × (V → R)) (fun i p => p.1 i) (fun i p => p.2 i)
+      ((Measure.infinitePi fun _ : V => ν₀).prod (Measure.infinitePi κ))
+      ((Measure.infinitePi fun _ : V => tilt ν₀).prod (Measure.infinitePi κ)) := by
+  have htilt : IsProbabilityMeasure (tilt ν₀) := isProb_tilt ν₀ hexp1
+  have hind : ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (i : V),
+      IndepFun (own (fun i (p : (V → ℝ) × (V → R)) => p.1 i) (fun i p => p.2 i) i)
+        (rest (fun i (p : (V → ℝ) × (V → R)) => p.1 i) (fun i p => p.2 i) i)
+        ((Measure.infinitePi fun _ : V => ν).prod (Measure.infinitePi κ)) := by
+    intro ν _ i
+    refine indepFun_of_exchange _ _ _
+      (measurable_own _ _ (fun i => (measurable_pi_apply i).comp measurable_fst)
+        (fun i => (measurable_pi_apply i).comp measurable_snd) i)
+      (measurable_rest _ _ (fun i => (measurable_pi_apply i).comp measurable_fst)
+        (fun i => (measurable_pi_apply i).comp measurable_snd) i)
+      (fun p => (Function.update p.1.1 i (p.2.1 i), Function.update p.1.2 i (p.2.2 i))) ?_ ?_ ?_
+    · have h1 := measurePreserving_exchange (fun _ : V => ν) i
+      have h2 := measurePreserving_exchange κ i
+      exact (h1.prod h2).comp (measurePreserving_middle_swap
+        (Measure.infinitePi fun _ : V => ν) (Measure.infinitePi κ)
+        (Measure.infinitePi fun _ : V => ν) (Measure.infinitePi κ))
+    · intro p
+      simp only [own, Function.update_self]
+    · intro p
+      funext j
+      simp only [rest, Function.update_of_ne j.2]
+  have hown : ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (i : V),
+      ((Measure.infinitePi fun _ : V => ν).prod (Measure.infinitePi κ)).map
+        (own (fun i (p : (V → ℝ) × (V → R)) => p.1 i) (fun i p => p.2 i) i) = ν.prod (κ i) := by
+    intro ν _ i
+    have e : own (fun i (p : (V → ℝ) × (V → R)) => p.1 i) (fun i p => p.2 i) i
+        = Prod.map (fun x : V → ℝ => x i) (fun r : V → R => r i) := rfl
+    rw [e, ← Measure.map_prod_map _ _ (measurable_pi_apply i) (measurable_pi_apply i),
+      (measurePreserving_eval_infinitePi (fun _ : V => ν) i).map_eq,
+      (measurePreserving_eval_infinitePi κ i).map_eq]
+  have he : Measurable fun x : ℝ => ENNReal.ofReal (Real.exp x) :=
+    Real.measurable_exp.ennreal_ofReal
+  refine ⟨inferInstance, inferInstance, fun i => hind ν₀ i, fun i => hind (tilt ν₀) i,
+    fun i => ?_, fun i c => ?_⟩
+  · rw [hown, hown, tilt, prod_withDensity_left he]
+  · have e : {y : (V → ℝ) × (V → R) | y.1 i = c} = ((fun x : V → ℝ => x i) ⁻¹' {c}) ×ˢ univ := by
+      ext; simp
+    rw [e, Measure.prod_prod, (measurePreserving_eval_infinitePi (fun _ : V => ν₀) i).measure_preimage
+      (measurableSet_singleton c).nullMeasurableSet, hno, zero_mul]
+
+/-- Independent signals alone (pure strategies) satisfy `Laws`. -/
+theorem laws_pure {n : ℕ} (hno : ∀ x : ℝ, ν₀ {x} = 0)
+    (hexp1 : ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) ∂ν₀ = 1) :
+    Laws (Y := Fin n → ℝ) (R := Unit) (fun i x => x i) (fun _ _ => ())
+      (sigLaw0 ν₀) (sigLaw1 ν₀) := by
+  have htilt : IsProbabilityMeasure (tilt ν₀) := isProb_tilt ν₀ hexp1
+  have he : Measurable fun x : ℝ => ENNReal.ofReal (Real.exp x) :=
+    Real.measurable_exp.ennreal_ofReal
+  have h0 : sigLaw0 (n := n) ν₀ = Measure.infinitePi fun _ : Fin n => ν₀ := by
+    rw [Measure.infinitePi_eq_pi]; rfl
+  have h1 : sigLaw1 (n := n) ν₀ = Measure.infinitePi fun _ : Fin n => tilt ν₀ := by
+    rw [Measure.infinitePi_eq_pi]
+    exact (pi_withDensity_exp (fun _ : Fin n => ν₀) (fun _ x => x) (fun _ => measurable_id)
+      (fun _ => hexp1)).symm
+  rw [h0, h1]
+  have hind : ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (i : Fin n),
+      IndepFun (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i)
+        (rest (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i)
+        (Measure.infinitePi fun _ : Fin n => ν) := by
+    intro ν _ i
+    refine indepFun_of_exchange _ _ _
+      (measurable_own _ _ (fun i => measurable_pi_apply i) (fun _ => measurable_const) i)
+      (measurable_rest _ _ (fun i => measurable_pi_apply i) (fun _ => measurable_const) i)
+      (fun p => Function.update p.1 i (p.2 i)) (measurePreserving_exchange (fun _ => ν) i) ?_ ?_
+    · intro p
+      simp only [own, Function.update_self]
+    · intro p
+      funext j
+      simp only [rest, Function.update_of_ne j.2]
+  have hown : ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (i : Fin n),
+      (Measure.infinitePi fun _ : Fin n => ν).map
+        (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i)
+        = ν.prod (Measure.dirac ()) := by
+    intro ν _ i
+    have e : own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i
+        = (fun a : ℝ => (a, ())) ∘ fun x : Fin n → ℝ => x i := rfl
+    have hg : Measurable (fun a : ℝ => (a, ())) := measurable_id.prodMk measurable_const
+    rw [e, ← Measure.map_map hg (measurable_pi_apply i),
+      (measurePreserving_eval_infinitePi (fun _ : Fin n => ν) i).map_eq, Measure.prod_dirac]
+  refine ⟨inferInstance, inferInstance, fun i => hind ν₀ i, fun i => hind (tilt ν₀) i,
+    fun i => ?_, fun i c => ?_⟩
+  · rw [hown, hown, tilt, prod_withDensity_left he]
+  · show (Measure.infinitePi fun _ : Fin n => ν₀) ((fun x : Fin n → ℝ => x i) ⁻¹' {c}) = 0
+    rw [(measurePreserving_eval_infinitePi (fun _ : Fin n => ν₀) i).measure_preimage
+      (measurableSet_singleton c).nullMeasurableSet, hno]
+
+end ProductLaws
+
+/-! ### Finite networks, pure strategies: no hypothesis on Theorem E.3 -/
+
+section PureGame
+
+variable {n : ℕ} (G : Network n) (q : Strat G) (ν₀ : Measure ℝ)
+
+/-- The article's utility of agent `i`. -/
+def pureUtility (lam : ℝ) (i : Fin n) : ℝ :=
+  ∑' t : ℕ, (1 - lam) * lam ^ t * (gameLaw ν₀).real {ω | action G q ω.2 t i = ω.1}
+
+/-- Nash equilibrium in pure strategies. -/
+def IsPureEquilibrium (lam : ℝ) : Prop :=
+  ∀ (i : Fin n) (r : ∀ t : ℕ, ℝ → NbrHist G i t → Bool),
+    (∀ t h, Measurable (fun x : ℝ => r t x h)) →
+    pureUtility G (Function.update q i r) ν₀ lam i ≤ pureUtility G q ν₀ lam i
+
+/-- A pure strategy profile as a profile which ignores its private draw. -/
+def liftPure : Profile G.nbrs (R := Unit) := fun i t x _ h => q i t x h
+
+lemma action_eq_play (L : Fin n → ℝ) : ∀ t i,
+    action G q L t i
+      = play G.nbrs (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) (liftPure G q) L t i := by
+  intro t
+  induction t using Nat.strong_induction_on with
+  | _ t ih =>
+    intro i
+    rw [action, play_eq]
+    exact congrArg (q i t (L i)) (funext fun s => funext fun m => ih s.val s.isLt m.val)
+
+lemma F_inf_eq_info (j : Fin n) :
+    F_inf G q j = info G.nbrs (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ())
+      (liftPure G q) j := by
+  refine iSup_congr fun t => ?_
+  set f : Ω n → ℝ × NbrHist G j t := fun ω => (ω.2 j, obsNbr G q j t ω) with hf
+  set g : Ω n → (ℝ × Unit) × Hist G.nbrs j t := fun ω =>
+    (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) j ω.2,
+      seen G.nbrs (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) (liftPure G q) j t ω.2) with hg
+  have h1 : g = (fun p : ℝ × NbrHist G j t => ((p.1, ()), p.2)) ∘ f := by
+    funext ω
+    refine Prod.ext rfl ?_
+    funext s m
+    exact (action_eq_play G q ω.2 s.val m.val).symm
+  have h2 : f = (fun p : (ℝ × Unit) × Hist G.nbrs j t => (p.1.1, p.2)) ∘ g := by
+    rw [h1]; rfl
+  show MeasurableSpace.comap f inferInstance = MeasurableSpace.comap g inferInstance
+  apply le_antisymm
+  · conv_lhs => rw [h2]
+    rw [← MeasurableSpace.comap_comp]
+    exact MeasurableSpace.comap_mono
+      ((measurable_fst.comp measurable_fst).prodMk measurable_snd).comap_le
+  · conv_lhs => rw [h1]
+    rw [← MeasurableSpace.comap_comp]
+    exact MeasurableSpace.comap_mono
+      ((measurable_fst.prodMk measurable_const).prodMk measurable_snd).comap_le
+
+lemma isNash_of_pureEquilibrium (lam : ℝ) (heq : IsPureEquilibrium G q ν₀ lam) :
+    IsNash G.nbrs (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) (sigLaw0 ν₀) (sigLaw1 ν₀) lam
+      (liftPure G q) := by
+  intro i r hr
+  set r' : ∀ t : ℕ, ℝ → NbrHist G i t → Bool := fun t x h => r t x () h with hr'
+  have e : Function.update (liftPure G q) i r = liftPure G (Function.update q i r') := by
+    funext j t x u h
+    show Function.update (liftPure G q) i r j t x u h = Function.update q i r' j t x h
+    by_cases hj : j = i
+    · subst hj
+      rw [Function.update_self]
+      exact (congrFun (congrFun (congrFun (Function.update_self
+        (β := fun k => ∀ t : ℕ, ℝ → NbrHist G k t → Bool) j r' q) t) x) h).symm
+    · rw [Function.update_of_ne hj]
+      exact (congrFun (congrFun (congrFun (Function.update_of_ne
+        (β := fun k => ∀ t : ℕ, ℝ → NbrHist G k t → Bool) hj r' q) t) x) h).symm
+  have key : ∀ (p : Strat G),
+      utility G.nbrs (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) (sigLaw0 ν₀) (sigLaw1 ν₀) lam
+        (liftPure G p) i = pureUtility G p ν₀ lam i := by
+    intro p
+    refine tsum_congr fun t => ?_
+    unfold stageProb
+    congr 2
+    ext ω
+    simp only [mem_ofPred_eq, ← action_eq_play]
+  rw [e]
+  exact (key _).le.trans ((heq i r' fun t h =>
+    (hr t h).comp (measurable_id.prodMk measurable_const)).trans (key q).ge)
+
+variable (hq : ∀ i t h, Measurable (fun x : ℝ => q i t x h))
+  [IsProbabilityMeasure ν₀] (hno : ∀ x : ℝ, ν₀ {x} = 0)
+  (hexp1 : ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) ∂ν₀ = 1)
+  (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1) (heq : IsPureEquilibrium G q ν₀ lam)
+include hq hno hexp1 h0 h1 heq
+
+/-- **Theorem E.3 of the article**, finite networks, pure strategies: in every equilibrium the set
+of limit optimal actions is the set of actions taken infinitely often. -/
+theorem bestSet_eq_actionSet (j : Fin n) :
+    ∀ᵐ ω ∂(gameLaw ν₀), bestSet G q ν₀ j ω = actionSet G q j ω := by
+  have h := theorem_E3 G.nbrs (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) (liftPure G q)
+    G.self_loop (sigLaw0 ν₀) (sigLaw1 ν₀) (laws_pure ν₀ hno hexp1)
+    (fun i t h => (hq i t h).comp measurable_fst) (fun i => measurable_pi_apply i)
+    (fun _ => measurable_const) lam h0 h1 (isNash_of_pureEquilibrium G q ν₀ lam heq) j
+  have h' : ∀ᵐ ω ∂(gameLaw ν₀), ∀ a : Bool, (∃ᶠ t in atTop, action G q ω.2 t j = a) ↔
+      (if a then (1 / 2 : ℝ) ≤ (gameLaw ν₀)[indS | F_inf G q j] ω
+        else (gameLaw ν₀)[indS | F_inf G q j] ω ≤ (1 / 2 : ℝ)) := by
+    simp only [action_eq_play, F_inf_eq_info]
+    exact h
+  filter_upwards [h'] with ω hω
+  ext a
+  exact (hω a).symm
+
+/-- **The article's conjecture** on finite networks with pure equilibria. The only theorem of the
+article which is assumed is the conclusion `h51` of Theorem 5.1. -/
+theorem conjecture_of_equilibrium (hn : 0 < n)
+    (h51 : ∀ i j : Fin n, ∀ᵐ ω ∂(gameLaw ν₀), actionSet G q i ω = actionSet G q j ω)
+    (i : Fin n) : gameLaw ν₀ {ω | bestSet G q ν₀ i ω = univ} = 0 :=
+  conjecture_given_agreement G q ν₀ hn hq hno hexp1 h51
+    (bestSet_eq_actionSet G q ν₀ hq hno hexp1 lam h0 h1 heq) i
+
+/-- Under the same assumptions there is almost surely one action which everybody takes from some
+time on. -/
+theorem common_limit_action_of_equilibrium (hn : 0 < n)
+    (h51 : ∀ i j : Fin n, ∀ᵐ ω ∂(gameLaw ν₀), actionSet G q i ω = actionSet G q j ω) :
+    ∀ᵐ ω ∂(gameLaw ν₀), ∃ a : Bool, ∀ i : Fin n, ∀ᶠ t in atTop, action G q ω.2 t i = a :=
+  common_limit_action G q ν₀ hn hq hno hexp1 h51
+    (bestSet_eq_actionSet G q ν₀ hq hno hexp1 lam h0 h1 heq)
+
+end PureGame
+
+/-! ### Finite networks, mixed strategies -/
+
+section MixedGame
+
+variable {n : ℕ} (G : Network n) {R : Type*} [MeasurableSpace R] (q : MixedStrat G (R := R))
+
+lemma mixedAction_eq_play (p : (Fin n → ℝ) × (Fin n → R)) : ∀ t i,
+    mixedAction G q p t i
+      = play G.nbrs (fun i (p : (Fin n → ℝ) × (Fin n → R)) => p.1 i) (fun i p => p.2 i) q p t i := by
+  intro t
+  induction t using Nat.strong_induction_on with
+  | _ t ih =>
+    intro i
+    unfold mixedAction
+    refine (action.eq_1 (n := n) _ _ _ _ _).trans (Eq.trans ?_ (play_eq G.nbrs
+      (fun i (p : (Fin n → ℝ) × (Fin n → R)) => p.1 i) (fun i p => p.2 i) q p t i).symm)
+    exact congrArg (q i t (p.1 i) (p.2 i))
+      (funext fun s => funext fun m => ih s.val s.isLt m.val)
+
+/-- **Theorem E.3 and the article's conjecture**, finite networks, mixed strategies: the private
+draws are independent, agent `i` having law `κ i`. Equilibrium is `IsNash`. The only theorem of the
+article which is assumed is the conclusion `h51` of Theorem 5.1. -/
+theorem conjecture_mixed_of_equilibrium (hn : 0 < n)
+    (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
+    (ν₀ : Measure ℝ) [IsProbabilityMeasure ν₀] (hno : ∀ x : ℝ, ν₀ {x} = 0)
+    (hexp1 : ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) ∂ν₀ = 1)
+    (κ : Fin n → Measure R) [∀ i, IsProbabilityMeasure (κ i)]
+    (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1) :
+    let μ0 := law0 (fun _ : Fin n => ν₀) (Measure.pi κ)
+    let μ1 := law1 (fun _ : Fin n => ν₀) (fun _ x => x) (Measure.pi κ)
+    let P := mix μ0 μ1
+    IsNash G.nbrs (fun i (p : (Fin n → ℝ) × (Fin n → R)) => p.1 i) (fun i p => p.2 i) μ0 μ1 lam q →
+    (∀ i j, ∀ᵐ ω ∂P, mixedActionSet G q i ω = mixedActionSet G q j ω) →
+    (∀ j, ∀ᵐ ω ∂P, (P[stateInd | mixedInfo G q j] ω = (1 / 2 : ℝ) ↔
+      mixedActionSet G q j ω = univ)) ∧
+    ∀ i, P {ω | P[stateInd | mixedInfo G q i] ω = (1 / 2 : ℝ)} = 0 := by
+  intro μ0 μ1 P hN h51
+  have htilt : IsProbabilityMeasure (tilt ν₀) := isProb_tilt ν₀ hexp1
+  have hlaw : Laws (Y := (Fin n → ℝ) × (Fin n → R)) (fun i p => p.1 i) (fun i p => p.2 i)
+      μ0 μ1 := by
+    have e0 : μ0 = (Measure.infinitePi fun _ : Fin n => ν₀).prod (Measure.infinitePi κ) := by
+      simp only [Measure.infinitePi_eq_pi]; rfl
+    have e1 : μ1 = (Measure.infinitePi fun _ : Fin n => tilt ν₀).prod (Measure.infinitePi κ) := by
+      simp only [Measure.infinitePi_eq_pi]; rfl
+    rw [e0, e1]
+    exact laws_product ν₀ hno hexp1 κ
+  have hinfo : ∀ j, mixedInfo G q j = info G.nbrs
+      (fun i (p : (Fin n → ℝ) × (Fin n → R)) => p.1 i) (fun i p => p.2 i) q j := by
+    intro j
+    unfold mixedInfo info infoAt
+    simp only [mixedAction_eq_play]
+    rfl
+  have hE3 : ∀ j, ∀ᵐ ω ∂P, (P[stateInd | mixedInfo G q j] ω = (1 / 2 : ℝ) ↔
+      mixedActionSet G q j ω = univ) := by
+    intro j
+    have h := theorem_E3 G.nbrs _ _ q G.self_loop μ0 μ1 hlaw hq
+      (fun i => (measurable_pi_apply i).comp measurable_fst)
+      (fun i => (measurable_pi_apply i).comp measurable_snd) lam h0 h1 hN j
+    have h' : ∀ᵐ ω ∂P, ∀ a : Bool, (∃ᶠ t in atTop, mixedAction G q ω.2 t j = a) ↔
+        (if a then (1 / 2 : ℝ) ≤ P[stateInd | mixedInfo G q j] ω
+          else P[stateInd | mixedInfo G q j] ω ≤ (1 / 2 : ℝ)) := by
+      simp only [mixedAction_eq_play, hinfo]
+      exact h
+    filter_upwards [h'] with ω hω
+    rw [Set.eq_univ_iff_forall]
+    constructor
+    · intro hp a
+      refine (hω a).2 ?_
+      rw [hp]; split <;> exact le_rfl
+    · intro hu
+      exact le_antisymm ((hω false).1 (hu false)) ((hω true).1 (hu true))
+  exact ⟨hE3, conjecture_mixed_given_agreement G hn q hq ν₀ hno hexp1 (Measure.pi κ) h51 hE3⟩
+
+end MixedGame
+
+/-! ### Countably infinite networks -/
+
+section CountableGame
+
+variable (G : CNetwork) {R : Type*} [MeasurableSpace R] (q : CStrat G (R := R))
+
+lemma cAction_eq_play (p : (ℕ → ℝ) × (ℕ → R)) : ∀ t i,
+    cAction G q p t i
+      = play G.nbrs (fun i (p : (ℕ → ℝ) × (ℕ → R)) => p.1 i) (fun i p => p.2 i) q p t i := by
+  intro t
+  induction t using Nat.strong_induction_on with
+  | _ t ih =>
+    intro i
+    rw [cAction]
+    refine Eq.trans ?_ (play_eq G.nbrs (fun i (p : (ℕ → ℝ) × (ℕ → R)) => p.1 i) (fun i p => p.2 i)
+      q p t i).symm
+    exact congrArg (q i t (p.1 i) (p.2 i))
+      (funext fun s => funext fun m => ih s.val s.isLt m.val)
+
+/-- **Theorem E.3 and the article's conjecture**, countably infinite networks. Equilibrium is
+`IsNash`. The only theorem of the article which is assumed is the conclusion `h51` of
+Theorem 5.1. -/
+theorem conjecture_countable_of_equilibrium
+    (hq : ∀ i t h, Measurable (fun z : ℝ × R => q i t z.1 z.2 h))
+    (ν₀ : Measure ℝ) [IsProbabilityMeasure ν₀] (hno : ∀ x : ℝ, ν₀ {x} = 0)
+    (hexp1 : ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) ∂ν₀ = 1)
+    (κ : ℕ → Measure R) [∀ i, IsProbabilityMeasure (κ i)]
+    (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1) :
+    let P := cLaw ν₀ (Measure.infinitePi κ)
+    IsNash G.nbrs (fun i (p : (ℕ → ℝ) × (ℕ → R)) => p.1 i) (fun i p => p.2 i)
+      (inf0 ν₀ (Measure.infinitePi κ)) (inf1 ν₀ (Measure.infinitePi κ)) lam q →
+    (∀ i j, ∀ᵐ ω ∂P, cActionSet G q i ω = cActionSet G q j ω) →
+    (∀ j, ∀ᵐ ω ∂P, (P[stateInd | cInfo G q j] ω = (1 / 2 : ℝ) ↔ cActionSet G q j ω = univ)) ∧
+    ∀ i, P {ω | P[stateInd | cInfo G q i] ω = (1 / 2 : ℝ)} = 0 := by
+  intro P hN h51
+  have hlaw : Laws (Y := (ℕ → ℝ) × (ℕ → R)) (fun i p => p.1 i) (fun i p => p.2 i)
+      (inf0 ν₀ (Measure.infinitePi κ)) (inf1 ν₀ (Measure.infinitePi κ)) :=
+    laws_product ν₀ hno hexp1 κ
+  have hinfo : ∀ j, cInfo G q j = info G.nbrs
+      (fun i (p : (ℕ → ℝ) × (ℕ → R)) => p.1 i) (fun i p => p.2 i) q j := by
+    intro j
+    unfold cInfo cInfoAt info infoAt
+    simp only [cAction_eq_play]
+    rfl
+  have hE3 : ∀ j, ∀ᵐ ω ∂P, (P[stateInd | cInfo G q j] ω = (1 / 2 : ℝ) ↔
+      cActionSet G q j ω = univ) := by
+    intro j
+    have h := theorem_E3 G.nbrs _ _ q G.self_loop _ _ hlaw hq
+      (fun i => (measurable_pi_apply i).comp measurable_fst)
+      (fun i => (measurable_pi_apply i).comp measurable_snd) lam h0 h1 hN j
+    have h' : ∀ᵐ ω ∂P, ∀ a : Bool, (∃ᶠ t in atTop, cAction G q ω.2 t j = a) ↔
+        (if a then (1 / 2 : ℝ) ≤ P[stateInd | cInfo G q j] ω
+          else P[stateInd | cInfo G q j] ω ≤ (1 / 2 : ℝ)) := by
+      simp only [cAction_eq_play, hinfo]
+      exact h
+    filter_upwards [h'] with ω hω
+    rw [Set.eq_univ_iff_forall]
+    constructor
+    · intro hp a
+      refine (hω a).2 ?_
+      rw [hp]; split <;> exact le_rfl
+    · intro hu
+      exact le_antisymm ((hω false).1 (hu false)) ((hω true).1 (hu true))
+  exact ⟨hE3, conjecture_countable_given_agreement G q hq ν₀ hno hexp1
+    (Measure.infinitePi κ) h51 hE3⟩
+
+end CountableGame
+
+/-! ### The equilibrium assumption can be met -/
+
+/-- Where nobody observes anybody else, following the own signal is an equilibrium. -/
+theorem ownSignal_isPureEquilibrium {n : ℕ} (G : Network n) (hself : ∀ i, G.nbrs i = {i})
+    (ν₀ : Measure ℝ) [IsProbabilityMeasure ν₀] (hno : ∀ x : ℝ, ν₀ {x} = 0)
+    (hexp1 : ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) ∂ν₀ = 1)
+    (lam : ℝ) (h0 : 0 < lam) (h1 : lam < 1) :
+    IsPureEquilibrium G (fun _ _ x _ => decide (0 < x)) ν₀ lam := by
+  intro i r hr
+  have htilt : IsProbabilityMeasure (tilt ν₀) := isProb_tilt ν₀ hexp1
+  have hlaw := laws_pure (n := n) ν₀ hno hexp1
+  have := hlaw.prob0
+  have := hlaw.prob1
+  set q : Strat G := fun _ _ x _ => decide (0 < x) with hqdef
+  set q' := Function.update q i r with hq'def
+  have hq : ∀ j t h, Measurable (fun x : ℝ => q j t x h) := by
+    intro j t h
+    refine measurable_to_countable' fun b => ?_
+    cases b
+    · have e : (fun x : ℝ => q j t x h) ⁻¹' {false} = (Ioi 0)ᶜ := by ext; simp [hqdef]
+      rw [e]; exact measurableSet_Ioi.compl
+    · have e : (fun x : ℝ => q j t x h) ⁻¹' {true} = Ioi 0 := by ext; simp [hqdef]
+      rw [e]; exact measurableSet_Ioi
+  have hq' : ∀ j t h, Measurable (fun x : ℝ => q' j t x h) := by
+    intro j t h
+    by_cases hj : j = i
+    · subst hj
+      rw [show q' j = r from
+        Function.update_self (β := fun k => ∀ t : ℕ, ℝ → NbrHist G k t → Bool) j r q]
+      exact hr t h
+    · rw [show q' j = q j from
+        Function.update_of_ne (β := fun k => ∀ t : ℕ, ℝ → NbrHist G k t → Bool) hj r q]
+      exact hq j t h
+  -- the action of `i` under any profile with these neighbourhoods depends on the own signal only
+  have hown : ∀ t, ∀ L L' : Fin n → ℝ, L i = L' i → action G q' L t i = action G q' L' t i := by
+    intro t
+    induction t using Nat.strong_induction_on with
+    | _ t ih =>
+      intro L L' h
+      rw [action.eq_1 (n := n) G q' L, action.eq_1 (n := n) G q' L', h]
+      refine congrArg (q' i t (L' i)) (funext fun s => funext fun m => ?_)
+      have hm : m.val = i := Finset.mem_singleton.1 (hself i ▸ m.2)
+      rw [hm]; exact ih s.val s.isLt L L' h
+  have hstage : ∀ t, (gameLaw ν₀).real {ω | action G q' ω.2 t i = ω.1}
+      ≤ (gameLaw ν₀).real {ω | action G q ω.2 t i = ω.1} := by
+    intro t
+    have hsplit : ∀ A : Set (Fin n → ℝ), MeasurableSet A → ∀ S : Set (Ω n),
+        (∀ ω, ω ∈ S ↔ (ω.1 = true ↔ ω.2 ∈ A)) →
+        (gameLaw (n := n) ν₀).real S
+          = (1 / 2) * (sigLaw1 ν₀).real A + (1 / 2) * (sigLaw0 ν₀).real Aᶜ := by
+      intro A hA S hS
+      have hSm : MeasurableSet S := by
+        have e : S = ({true} ×ˢ A) ∪ ({false} ×ˢ Aᶜ) := by
+          ext ⟨b, x⟩
+          rw [hS]
+          cases b <;> simp
+        rw [e]
+        exact ((measurableSet_singleton _).prod hA).union
+          ((measurableSet_singleton _).prod hA.compl)
+      have h0' : Prod.mk false ⁻¹' S = Aᶜ := by ext x; simp [hS]
+      have h1' : Prod.mk true ⁻¹' S = A := by ext x; simp [hS]
+      have e : gameLaw (n := n) ν₀ S
+          = (1 / 2) * sigLaw0 ν₀ Aᶜ + (1 / 2) * sigLaw1 ν₀ A := by
+        unfold gameLaw
+        rw [Measure.add_apply, Measure.smul_apply, Measure.smul_apply, Measure.dirac_prod,
+          Measure.dirac_prod, Measure.map_apply measurable_prodMk_left hSm,
+          Measure.map_apply measurable_prodMk_left hSm, h0', h1']
+        rfl
+      have h2 : (1 / 2 : ENNReal) ≠ ∞ := by norm_num
+      rw [measureReal_def, e, ENNReal.toReal_add (ENNReal.mul_ne_top h2 (measure_ne_top _ _))
+        (ENNReal.mul_ne_top h2 (measure_ne_top _ _)), ENNReal.toReal_mul, ENNReal.toReal_mul,
+        add_comm]
+      norm_num [measureReal_def]
+    -- the value of the set of signal profiles on which `i` chooses 1
+    set f : (Fin n → ℝ) → ℝ := fun x => Real.exp (x i) with hfdef
+    have hm : Measurable (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i) :=
+      (measurable_pi_apply i).prodMk measurable_const
+    have he1 : Measurable (fun z : ℝ × Unit => ENNReal.ofReal (Real.exp z.1)) :=
+      (Real.measurable_exp.comp measurable_fst).ennreal_ofReal
+    have hdens : ∀ C : Set (ℝ × Unit), MeasurableSet C →
+        sigLaw1 (n := n) ν₀ (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i ⁻¹' C)
+          = ∫⁻ x in own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i ⁻¹' C,
+              ENNReal.ofReal (f x) ∂(sigLaw0 ν₀) := by
+      intro C hC
+      have h : (sigLaw1 (n := n) ν₀).map
+          (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i) C
+          = ((sigLaw0 (n := n) ν₀).map
+              (own (R := Unit) (fun i (x : Fin n → ℝ) => x i) (fun _ _ => ()) i)).withDensity
+              (fun z => ENNReal.ofReal (Real.exp z.1)) C := by rw [hlaw.tilt i]
+      rw [Measure.map_apply hm hC, withDensity_apply _ hC, setLIntegral_map hC he1 hm] at h
+      exact h
+    have htl : ∀ B : Set ℝ, MeasurableSet B →
+        (sigLaw1 (n := n) ν₀).real ((fun x => x i) ⁻¹' B)
+          = ∫ x in (fun x : Fin n → ℝ => x i) ⁻¹' B, f x ∂(sigLaw0 ν₀) := by
+      intro B hB
+      have h := hdens {z | z.1 ∈ B} (measurable_fst hB)
+      rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun x => Real.exp_nonneg _)
+        (by exact (Real.measurable_exp.comp (measurable_pi_apply i)).aestronglyMeasurable),
+        measureReal_def]
+      exact congrArg ENNReal.toReal h
+    have hfi : Integrable f (sigLaw0 (n := n) ν₀) := by
+      refine ⟨(Real.measurable_exp.comp (measurable_pi_apply i)).aestronglyMeasurable, ?_⟩
+      rw [hasFiniteIntegral_iff_ofReal (ae_of_all _ fun x => Real.exp_nonneg _)]
+      have h := hdens univ MeasurableSet.univ
+      rw [preimage_univ, setLIntegral_univ] at h
+      rw [← h]
+      exact measure_lt_top _ _
+    have hval : ∀ A : Set (Fin n → ℝ), MeasurableSet A → (∃ B, MeasurableSet B ∧
+        A = (fun x => x i) ⁻¹' B) →
+        (sigLaw1 ν₀).real A + (sigLaw0 ν₀).real Aᶜ
+          = 1 + ∫ x, A.indicator (fun x => f x - 1) x ∂(sigLaw0 ν₀) := by
+      rintro A hA ⟨B, hB, rfl⟩
+      rw [integral_indicator hA, integral_sub hfi.restrict (integrable_const _), htl B hB,
+        probReal_compl_eq_one_sub hA, setIntegral_const, smul_eq_mul, mul_one]
+      ring
+    set A' : Set (Fin n → ℝ) := {x | action G q' x t i = true} with hA'
+    set A : Set (Fin n → ℝ) := (fun x => x i) ⁻¹' Ioi 0 with hAdef
+    have hA'm : MeasurableSet A' :=
+      action_measurable G q' hq' t i (measurableSet_singleton true)
+    have hAm : MeasurableSet A := measurable_pi_apply i measurableSet_Ioi
+    have hA'own : ∃ B, MeasurableSet B ∧ A' = (fun x => x i) ⁻¹' B := by
+      set c : ℝ → (Fin n → ℝ) := fun a _ => a with hc
+      refine ⟨c ⁻¹' A', (Measurable.of_eval fun _ => measurable_id) hA'm, ?_⟩
+      ext x
+      simp only [hA', hc, mem_preimage, mem_ofPred_eq]
+      rw [hown t x (fun _ => x i) rfl]
+    have hS' : ∀ ω : Ω n, ω ∈ {ω : Ω n | action G q' ω.2 t i = ω.1} ↔ (ω.1 = true ↔ ω.2 ∈ A') := by
+      intro ω
+      simp only [hA', mem_ofPred_eq]
+      cases ω.1 <;> simp
+    have hS : ∀ ω : Ω n, ω ∈ {ω : Ω n | action G q ω.2 t i = ω.1} ↔ (ω.1 = true ↔ ω.2 ∈ A) := by
+      intro ω
+      have e : action G q ω.2 t i = decide (0 < ω.2 i) := action.eq_1 (n := n) _ _ _ _ _
+      simp only [hAdef, mem_ofPred_eq, mem_preimage, mem_Ioi, e]
+      cases ω.1 <;> simp
+    rw [hsplit A' hA'm _ hS', hsplit A hAm _ hS, ← mul_add, ← mul_add,
+      hval A' hA'm hA'own, hval A hAm ⟨Ioi 0, measurableSet_Ioi, rfl⟩]
+    have hgi : Integrable (fun x => f x - 1) (sigLaw0 (n := n) ν₀) := hfi.sub (integrable_const _)
+    refine mul_le_mul_of_nonneg_left (add_le_add le_rfl ?_) (by norm_num)
+    refine integral_mono (hgi.indicator hA'm) (hgi.indicator hAm) fun x => ?_
+    by_cases hx : x ∈ A
+    · have : 0 ≤ f x - 1 := sub_nonneg.2 (Real.one_le_exp (le_of_lt hx))
+      rw [indicator_of_mem hx]
+      exact indicator_le_self' (fun _ _ => this) x
+    · have : f x - 1 ≤ 0 := sub_nonpos.2 (Real.exp_le_one_iff.2 (not_lt.1 hx))
+      rw [indicator_of_notMem hx]
+      exact indicator_apply_le' (fun _ => this) (fun _ => le_rfl)
+  have hsum : ∀ p : Strat G, (∀ j t h, Measurable (fun x : ℝ => p j t x h)) →
+      Summable fun t : ℕ => (1 - lam) * lam ^ t
+        * (gameLaw ν₀).real {ω | action G p ω.2 t i = ω.1} := by
+    intro p _
+    have : IsProbabilityMeasure (gameLaw (n := n) ν₀) := isProb_mix (sigLaw0 ν₀) (sigLaw1 ν₀)
+    have hc : ∀ t : ℕ, 0 ≤ (1 - lam) * lam ^ t := fun t =>
+      mul_nonneg (by linarith) (pow_nonneg h0.le t)
+    refine Summable.of_nonneg_of_le (fun t => mul_nonneg (hc t) measureReal_nonneg)
+      (fun t => ?_) ((summable_geometric_of_lt_one h0.le h1).mul_left (1 - lam))
+    calc _ ≤ (1 - lam) * lam ^ t * 1 := mul_le_mul_of_nonneg_left measureReal_le_one (hc t)
+      _ = _ := mul_one _
+  exact (hsum q' hq').tsum_le_tsum (fun t => mul_le_mul_of_nonneg_left (hstage t)
+    (mul_nonneg (by linarith) (pow_nonneg h0.le t))) (hsum q hq)
+
+end MSTHubTheorem
+end
+
 #print axioms MSTHubTheorem.lemma_countable
 #print axioms MSTHubTheorem.no_limit_indifference_countable
 #print axioms MSTHubTheorem.conjecture_countable_given_agreement
 #print axioms MSTHubTheorem.ring3_no_hub
 #print axioms MSTHubTheorem.conjecture_mixed_given_agreement
+#print axioms MSTHubTheorem.both_of_half
+#print axioms MSTHubTheorem.limit_optimal
+#print axioms MSTHubTheorem.theorem_E3
+#print axioms MSTHubTheorem.bestSet_eq_actionSet
+#print axioms MSTHubTheorem.conjecture_of_equilibrium
+#print axioms MSTHubTheorem.common_limit_action_of_equilibrium
+#print axioms MSTHubTheorem.conjecture_mixed_of_equilibrium
+#print axioms MSTHubTheorem.conjecture_countable_of_equilibrium
+#print axioms MSTHubTheorem.ownSignal_isPureEquilibrium

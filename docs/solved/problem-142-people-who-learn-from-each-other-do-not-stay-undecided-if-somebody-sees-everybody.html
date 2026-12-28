@@ -7,10 +7,10 @@
   <title>Problem 142: People who learn from each other do not stay undecided for ever | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 142: People who learn from each other do not stay undecided for ever">
-  <meta property="og:description" content="Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020.">
+  <meta property="og:description" content="Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given one theorem of the article (Theorem 5.1); the case of infinitely many people was already shown in substance in 2020.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-142-people-who-learn-from-each-other-do-not-stay-undecided-if-somebody-sees-everybody.html">
-  <meta name="description" content="Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020.">
+  <meta name="description" content="Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given one theorem of the article (Theorem 5.1); the case of infinitely many people was already shown in substance in 2020.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -270,11 +270,11 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <section class="section-card"><h2>How the proof goes</h2>
 <p>If person <span class="math-inline">$i$</span> is undecided for ever, then by Theorems 5.1 and E.3 of the article everybody takes both choices infinitely often, so everybody knows that all are undecided. An event that everybody knows and on which everybody's belief is one half forces the private log odds of all to add up to zero. For finitely many people this has probability zero because the beliefs have no atoms; for countably many it follows from the law of large numbers. This lemma uses neither the network nor the equilibrium.</p></section>
 <section class="section-card"><h2>A repair in the article</h2>
-<p>The printed proof of Theorem E.3 says that, for the actions of the neighbours, knowing person <span class="math-inline">$i$</span>'s signal adds nothing to knowing person <span class="math-inline">$i$</span>'s actions. That is not so in general, because person <span class="math-inline">$i$</span>'s actions also depend on the others. The theorem stays true: one takes instead the probability that the others act as observed when the actions of person <span class="math-inline">$i$</span> are held fixed. This repair is on paper.</p></section>
+<p>The printed proof of Theorem E.3 says that, for the actions of the neighbours, knowing person <span class="math-inline">$i$</span>'s signal adds nothing to knowing person <span class="math-inline">$i$</span>'s actions. That is not so in general, because person <span class="math-inline">$i$</span>'s actions also depend on the others. The theorem stays true: one takes instead the probability that the others act as observed when the actions of person <span class="math-inline">$i$</span> are held fixed. The repair and Theorem E.3 itself are checked in Lean.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean">Main.lean</a> proves the lemma and the step to the conjecture for finite networks with pure strategies (<code>conjecture_given_agreement</code>, <code>common_limit_action</code>), for finite networks with mixed strategies (<code>conjecture_mixed_given_agreement</code>) and for countably infinite networks (<code>conjecture_countable_given_agreement</code>). Theorems 5.1 and E.3 of the article are named hypotheses in these statements (<code>h51</code>, <code>hE3</code>; the mixed and infinite ones use only the part of E.3 about indifference). They are not proved in Lean, and Lean does not define an equilibrium. Lean 4.36.0 with Mathlib accepts the file (28 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean">Main.lean</a> defines the equilibrium and proves the conjecture for finite networks with pure strategies (<code>conjecture_of_equilibrium</code>, <code>common_limit_action_of_equilibrium</code>), for finite networks with mixed strategies (<code>conjecture_mixed_of_equilibrium</code>) and for countably infinite networks (<code>conjecture_countable_of_equilibrium</code>). Theorem E.3 of the article is proved in the file, with the repair (<code>theorem_E3</code>). One theorem of the article is assumed: Theorem 5.1, that all take the same actions infinitely often (the hypothesis <code>h51</code>). That equilibria exist is taken from the article; Lean shows only that the equilibrium assumption can be met where nobody observes anybody else. Lean 4.36.0 with Mathlib accepts the file (28 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound.</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (2728 lines)</summary><pre><code>import Mathlib.MeasureTheory.Constructions.Pi
+<details class="lean-preview"><summary>Preview Lean code (4583 lines)</summary><pre><code>import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Probability.StrongLaw
 import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.MeasureTheory.Measure.WithDensity
@@ -301,8 +301,14 @@ after it, drop the hub. Theorems to read:
 
 * `lemma_sum_llr_zero`: the lemma for finitely many agents with independent signals.
 * `no_limit_indifference_of_common_event`: any finite network, pure strategies.
-* `conjecture_given_agreement`, `common_limit_action`: the article's conjecture, with the
-  conclusions of its Theorems 5.1 and E.3 as hypotheses.
+* `theorem_E3`: Theorem E.3 of the article, proved (with `limit_optimal`, its Theorem 5.2, and
+  `both_of_half`, the step whose printed proof needs a repair).
+* `conjecture_of_equilibrium`, `common_limit_action_of_equilibrium`: the article's conjecture in
+  equilibrium, with the conclusion of its Theorem 5.1 as the only theorem of the article assumed.
+* `conjecture_mixed_of_equilibrium`, `conjecture_countable_of_equilibrium`: the same with private
+  randomness and on countably infinite networks.
+* `conjecture_given_agreement`, `common_limit_action`: the same step with the conclusions of
+  Theorems 5.1 and E.3 as hypotheses; used by the statements above.
 * `no_limit_indifference_mixed`, `conjecture_mixed_given_agreement`: finite networks, private
   randomness.
 * `lemma_countable`, `no_limit_indifference_countable`, `conjecture_countable_given_agreement`:
@@ -312,7 +318,9 @@ not claimed as new (Mossel, Mueller-Frank, Sly, Tamuz 2020, Proposition 2).
 
 * `ring3_instance`: a network where nobody observes everybody.
 
-No equilibrium is defined in this file.
+Equilibrium is Nash equilibrium for the discounted probability of choosing the true state, with
+discount factor strictly between 0 and 1 (`IsPureEquilibrium`, `IsNash`). That an equilibrium
+exists is not proved here; `ownSignal_isPureEquilibrium` gives one where nobody observes others.
 -/
 
 /-!
@@ -346,15 +354,7 @@ structure Network (n : ℕ) where
 /-- Agent `j`'s neighbor history up to time `t` (automatically `Fintype` and `DiscreteMeasurableSpace`). -/
 abbrev NbrHist {n : ℕ} (G : Network n) (j : Fin n) (t : ℕ) :=
   Fin t → {m : Fin n // m ∈ G.nbrs j} → Bool
-
-/-- A pure strategy profile on `G : Network n` (MST 2015 §4.3). -/
-def Strat {n : ℕ} (G : Network n) : Type :=
-  ∀ (i : Fin n) (t : ℕ), ℝ → NbrHist G i t → Bool
-
-/-- Strong-recursion action of agent `i` at time `t` under private LLRs `L`. -/
-def action {n : ℕ} (G : Network n) (q : Strat G) (L : Fin n → ℝ) : ℕ → Fin n → Bool
-  | t, i =&gt; q i t (L i) (fun s m =&gt; action G q L s.val m.val)
--- ... (2648 more lines on GitHub)</code></pre></details></section>
+-- ... (4503 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>The model and Theorems 5.1 and E.3 are from Mossel, Sly and Tamuz, who rely there on results of Rosenberg, Solan and Vieille. For countably infinite strongly connected networks the answer follows from Proposition 2 of the 2020 paper named above (preprint arXiv:1207.5895). Its introduction speaks of any strongly connected network; the proposition and its proof are in a setting with countably infinitely many people, and for finite groups the same paper gives a bound that goes to zero as the group grows, not zero. An earlier paper (arXiv:1207.5893) treats people who do not look ahead and leaves indifference of everybody possible.</p></section>
 <section class="section-card"><h2>How we searched</h2>
@@ -370,7 +370,7 @@ def action {n : ℕ} (G : Network n) (q : Strat G) (L : Fin n → ℝ) : ℕ →
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.86, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.138, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

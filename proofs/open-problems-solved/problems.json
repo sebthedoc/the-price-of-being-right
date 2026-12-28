@@ -276,18 +276,22 @@
     "question": "Does it cost a seller something if nobody can hold them to their own rules?",
     "source": "Tucker-Foltz and Zeckhauser",
     "place": "arXiv 2606.01250, version 1, 2026, page 10, footnote 3",
-    "answer": "Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here.",
+    "answer": "Yes, credibility and ex post IR together can lower the seller's profit, whether both sides, the buyer alone or the seller alone are protected. For the seller alone this needs the usual meaning of credible, where the seller may adjust after hearing the buyer; if only the whole plan can be swapped beforehand, there is no loss in that case.",
     "theorems": [
-      "CredibleIR.credibility_costs",
-      "CredibleIR.bound_reached",
-      "CredibleBothSides.credible_le",
-      "CredibleBothSides.commitment_both",
-      "CredibleBothSides.gap_both",
-      "CredibleBothSides.gap_buyer",
-      "CredibleBothSides.bound_reached"
-    ],
+    "CredibleIR.credibility_costs",
+    "CredibleIR.bound_reached",
+    "CredibleBothSides.credible_le",
+    "CredibleBothSides.commitment_both",
+    "CredibleBothSides.gap_both",
+    "CredibleBothSides.gap_buyer",
+    "CredibleBothSides.bound_reached",
+    "SellerIR.gap",
+    "SellerIR.credible_le",
+    "SellerIR.credible_le_mixed",
+    "WholePlan.no_loss"
+   ],
     "edition": "v53.18",
-    "part": true
+    "part": false
   },
   {
     "name": "contract-signal-count",
@@ -2255,13 +2259,13 @@
     "question": "Can people who learn from each other stay undecided for ever?",
     "source": "Mossel, Sly and Tamuz",
     "place": "Econometrica 83, 2015, Section 5 (page 12 of arXiv:1209.5527v2)",
-    "answer": "Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020.",
+    "answer": "Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given one theorem of the article (Theorem 5.1); the case of infinitely many people was already shown in substance in 2020.",
     "theorems": [
-    "MSTHubTheorem.conjecture_given_agreement",
-    "MSTHubTheorem.common_limit_action",
-    "MSTHubTheorem.conjecture_mixed_given_agreement",
-    "MSTHubTheorem.conjecture_countable_given_agreement",
-    "MSTHubTheorem.hub_no_limit_indifference"
+    "MSTHubTheorem.theorem_E3",
+    "MSTHubTheorem.conjecture_of_equilibrium",
+    "MSTHubTheorem.common_limit_action_of_equilibrium",
+    "MSTHubTheorem.conjecture_mixed_of_equilibrium",
+    "MSTHubTheorem.conjecture_countable_of_equilibrium"
    ],
     "edition": "v53.36",
     "part": false,

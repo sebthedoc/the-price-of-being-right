@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.138, 28 December 2026, 05:04 UTC
+
+Edition v53.138: Problem 20 (credibility and ex post IR) is now solved in whole: the two together can lower the seller's profit also when only the seller is protected, checked in Lean, under the usual meaning of credible. Problem 142: the repaired Theorem E.3 of the article is now checked in Lean, so only Theorem 5.1 is assumed. Counts: 230 solved, 178 in full and 52 in part.
+
 ## v53.137, 28 December 2026, 04:58 UTC
 
 Edition v53.137: Problem 88 (stays part): for market makers whose conjugate cost is differentiable, budgets adding up now implies the angle condition also along price paths that reach the edge of the set of average payoffs, when the payoffs span at most a plane (checked in Lean). The table row of problem 88 is repaired. Counts unchanged: 230 solved, 177 in full and 53 in part.

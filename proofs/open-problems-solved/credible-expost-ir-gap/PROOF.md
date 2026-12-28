@@ -49,3 +49,7 @@ All shares lie between 0 and 1, so the profit is at most 33/32 + 9/32 + 15/8 + 7
 
 ## The bound is reached
 The menu (3/4, 1) for 37/4 or (1, 0) for 7, the same for both seller types, meets every condition, with no loss on either side, and gives 65/16. The seller has nothing to misstate, so the bound is reached under every meaning of credibility.
+
+## Only the seller is protected ([SellerIR.lean](SellerIR.lean))
+
+The buyer values the good at $9$ or $5$, the seller's cost is $0$ or $8$, all equally likely. The seller never ends with a loss, and the buyer takes part if this pays on average. A bound seller offers: to a buyer who says $9$, the whole good for $6$ if the cost is $0$ and for $8$ if it is $8$; to a buyer who says $5$, the whole good for $5$ if the cost is $0$ and no trade if it is $8$. This earns $11/4$. Under credible rules the most is $75/28$: once the buyer has said $9$, a seller of either cost who hands over the whole good must ask the same price, at least $8$, while such a buyer can be asked only $7$ on average. The bound is reached when the row for $9$ is: the good for $40/7$ if the cost is $0$, and the good with chance $5/7$ for $40/7$ if it is $8$.

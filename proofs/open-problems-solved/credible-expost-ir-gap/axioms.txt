@@ -1,0 +1,6 @@
+'SellerIR.credible_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SellerIR.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SellerIR.bound_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SellerIR.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholePlan.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SellerIR.credible_le_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

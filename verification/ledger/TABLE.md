@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5909 items, 11241 records.
+5911 items, 11243 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 222 |
+| changed | 224 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -24,8 +24,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `111` | First-price auction revenue guarantee, Lean (B59) | lean | 2026-12-28 03:55 | claude-sonnet-5-6 | pass | 2 |
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
+| `142` | Entry 142: Theorem E.3 in Lean; only Theorem 5.1 assumed | lean | 2026-12-28 07:03 | claude-sonnet-5-6 | pass | 1 |
 | `165` | Entry 165 Breon-Drish conjecture: both claims in Lean | lean | 2026-12-28 04:52 | claude-sonnet-5-6 | pass | 2 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
+| `20` | Entry 20: credibility and ex post IR when only the seller is protected | lean | 2026-12-28 07:01 | claude-sonnet-5-6 | pass | 1 |
 | `200` | Entry 200 theorems 1, 2 and 4: constructed marked Poisson market | lean | 2026-12-28 06:25 | claude-sonnet-5-6 | pass | 5 |
 | `201` | Free one-sided limit order book: limit theorem | proof-read | 2026-12-28 04:12 | claude-sonnet-5-6 | pass | 1 |
 | `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
