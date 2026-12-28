@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5881 items, 11205 records.
+5882 items, 11206 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 194 |
+| changed | 195 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -99,6 +99,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `jackson-malladi-mcadams-learner-ratio` | The 4/3 conjecture of Jackson, Malladi and McAdams (single chain) | proof-read | 2026-12-27 22:59 | not recorded | pass | 1 |
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |

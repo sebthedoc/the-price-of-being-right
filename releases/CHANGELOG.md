@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.115, 28 December 2026, 00:16 UTC
+
+Edition v53.115: Addition under Problem 65: the same existence condition holds in the later model of Kyle, Obizhaeva and Wang in Trading in Crowded Markets (version of 17 February 2025), for 0 <= rho < 1. This extension is proved on paper, not in Lean; the journal version was not read. It is not a new entry.
+
 ## v53.114, 27 December 2026, 23:59 UTC
 
 Edition v53.114: Problem 237: more volatility never raises the value of selling when the drift is unknown. This answers, for every prior, a conjecture of Ekström and Vaicenavicius (arXiv:1509.00686v1) and is now Lean-checked; the stochastic differential equation and the existence of Brownian motion are not formalised. The entry moves from the open questions (T2-55) to the solved problems. No priority is claimed.
