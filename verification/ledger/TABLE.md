@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5943 items, 11286 records.
+5944 items, 11287 records.
 
 | State | Items |
 |---|---:|
-| verified | 2811 |
+| verified | 2810 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 255 |
+| changed | 257 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -70,6 +70,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `case-F10` | Disagreements: de Castro, Galvao and Nunes (2025), Theorem A.30 | lean | 2026-12-28 17:45 | claude-sonnet-5-6 | pass | 1 |
 | `case-F4` | Disagreements: Awaya and Krishna (2025), Theorem 2(i) | lean | 2026-12-28 17:35 | claude-sonnet-5-6 | pass | 1 |
 | `case-F7` | Disagreements: Finster, Goldberg and Lock (2025), Proposition 4 | lean | 2026-12-28 17:29 | claude-sonnet-5-6 | pass | 1 |
+| `case-HV1` | Disagreements: Hellwig and Veldkamp (2009), Proposition 1 | lean | 2026-12-29 00:11 | claude-sonnet-5-6 | pass | 1 |
 | `case-LV7` | Disagreements: Levin (2003), Theorem 7, effort bound | lean | 2026-12-28 22:11 | claude-sonnet-5-6 | pass | 1 |
 | `case-NG5` | Disagreements: Galeotti et al. (2010), Proposition 5, second sentence | lean | 2026-12-28 22:54 | claude-sonnet-5-6 | pass | 1 |
 | `case-SX4` | Disagreements: Scheinkman and Xiong (2003), Proposition 4, finiteness sentence | lean | 2026-12-28 22:03 | claude-sonnet-5-6 | pass | 1 |
@@ -193,6 +194,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `sdid-jackknife` | SDID jackknife interval, Theorem 2 with few treated units | own-derivation | 2026-12-28 12:48 | claude-sonnet-5-6 | pass | 1 |
+| `site-counts` | Current counts on public pages against the list rows | source-check | 2026-12-28 23:58 | claude-sonnet-5-6 | pass | 1 |
 | `skowron-seqpav-degree` | Sequential PAV has proportionality degree >= l/(4 ln 2) - 1 for all committee sizes | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `srev-brev-randomised` | REV > 2.2007 max{SREV, BREV}, randomised (partial). Gate read PROOF.md 4208364b; one attribution sentence added afterwards by the author | proof-read | 2026-12-28 00:03 | not recorded | pass | 1 |
 | `ss-existence` | Sannikov-Skrzypacz: stationary linear equilibrium exists for every N>=3 | lean | 2026-12-28 03:25 | claude-sonnet-5-6 | pass | 1 |
@@ -5254,7 +5256,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sg:lem:mix` | Lemma on mixed rules | own-derivation | 2026-12-24 14:10 | not recorded | pass | 3 |
 | `sg:thm:ex` | Recheck of (iv) | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
 | `sg:thm:exist` | Existence theorem | own-derivation | 2026-12-24 14:00 | not recorded | pass | 1 |
-| `site-counts` | Current counts on public pages against the list rows | source-check | 2026-12-28 23:58 | claude-sonnet-5-6 | pass | 1 |
 | `sl:thm:many` | Changed parts of sl:thm:many | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `sl:thm:one` | One trader who pays for learning | proof-read | 2026-12-25 11:58 | claude-opus-5-6 | pass | 2 |
 | `so:cor:quad` | Second order: repairs read | proof-read | 2026-12-25 19:27 | claude-opus-5-6 | pass | 4 |

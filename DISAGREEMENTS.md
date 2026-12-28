@@ -688,6 +688,31 @@ We read the published journal article. We found no published correction on 28 De
 
 ---
 
+## 25. Knowing what others know can be worth less when they know more (`hellwig-veldkamp-2009-prop1`)
+
+### (a) Published statement
+- C. Hellwig and L. Veldkamp, "Knowing What Others Know: Coordination Motives in Information Acquisition", Review of Economic Studies 76 (2009), 223-251, 10.1111/j.1467-937X.2008.00515.x, Proposition 1, the article's main result: when χ is more informative than χ′ and µ leads to more information acquisition than µ′, "the value of additional information is increasing in the information acquisition of other agents" if decisions are complementary (r > 0), and decreasing if they are substitutes (r < 0). The wording was read on the publisher's site; the displayed equations were read in the authors' draft of 12 March 2008.
+
+### (b) Our result
+The proposition does not hold as stated for r > 0 or r < 0, also with weak inequalities. Take two public signals of equal precision. An agent holds the first and may add the second; the others move from holding the second only to holding both. The agent's value of the second signal falls from 25/24 to 2/3 when r = 1/2, and rises from 1/24 to 2/27 when r = −1/2. When the others learn the first signal too, their price depends less on the part the agent can still learn.
+
+The proof in appendix A.4 uses that "sums and products of positive definite matrices are positive definite". That is true of sums and not of products, so the signs of the factors do not give the sign of the difference.
+
+The inequalities do hold, weakly, when the others choose between the agent's own two information sets. This is the setting of the multiplicity argument in section 1.3.1, so that argument is not disputed here. The proposition itself asks only that χ be more informative than χ′ and µ than µ′, and the article says it covers arbitrary combinations of public and private information. The case r = 0 is correct, and on paper so is the case where all signals are private. We have not examined Proposition 2 or the price-setting results.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that the four statements (strict and weak, complements and substitutes) are false (`HV1.prop1_complements_false`, `HV1.prop1_substitutes_false`, `HV1.prop1_complements_weak_false`, `HV1.prop1_substitutes_weak_false`); the values above, with uniqueness of the linear equilibrium in each case; a second example with a private signal where the agent holds nothing (`HV1.prop1_false_by_example2`); and the weak inequalities when the others choose between the agent's two sets (`HV1.value_monotone`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; averaging over a continuum of agents; uniqueness beyond linear pricing rules; the case of private signals only.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/hellwig-veldkamp-2009-prop1/HV1.lean`](proofs/disagreements/hellwig-veldkamp-2009-prop1/HV1.lean) (SHA-256: `fa8066c8fe7ee0f150994c80bf9e34feb7fa9648321c1035a80d95a1a2297a62`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 29 December 2026: the publisher's article page showed no notice, the Crossref record lists none, and web searches found none. The search was not exhaustive. We could not obtain Veldkamp's 2011 textbook, so we do not know how it states the result. If our reading of Proposition 1 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

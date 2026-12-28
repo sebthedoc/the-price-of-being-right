@@ -51,7 +51,7 @@
 <li>Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.</li>
 <li>A part of the theory is checked by the proof assistant Lean: 75,918 lines in 136 files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.</li>
 <li>Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.</li>
-<li>A public ledger has 11,286 records on 5,943 items. Of the records, 387 say that something failed, and 2,449 say that it passed with changes. In 3,898 of them nobody wrote down which AI model did the check.</li>
+<li>A public ledger has 11,287 records on 5,944 items. Of the records, 387 say that something failed, and 2,449 say that it passed with changes. In 3,898 of them nobody wrote down which AI model did the check.</li>
 <li>Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.</li>
 <li>None of the results that we add has passed a test on market data.</li>
 </ul>
@@ -123,7 +123,7 @@
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Verdict</th><th>Meaning</th><th>Records</th></tr></thead>
 <tbody>
-<tr><td><code>pass</code></td><td><span class="phone-label">Meaning: </span>Nothing that must be changed was found.</td><td><span class="phone-label">Records: </span>8,268</td></tr>
+<tr><td><code>pass</code></td><td><span class="phone-label">Meaning: </span>Nothing that must be changed was found.</td><td><span class="phone-label">Records: </span>8,269</td></tr>
 <tr><td><code>pass-with-changes</code></td><td><span class="phone-label">Meaning: </span>The result holds, but the statement, the proof or the wording needs a repair.</td><td><span class="phone-label">Records: </span>2,449</td></tr>
 <tr><td><code>partial</code></td><td><span class="phone-label">Meaning: </span>Only a part was checked, or could be decided.</td><td><span class="phone-label">Records: </span>182</td></tr>
 <tr><td><code>fail</code></td><td><span class="phone-label">Meaning: </span>The item is false, not proved or not usable as it stands.</td><td><span class="phone-label">Records: </span>387</td></tr>
@@ -175,7 +175,7 @@
 <li>A program, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/scan_lean.py"><code>verification/scan_lean.py</code></a>, reads all files without their comments and stops if it finds one of four words: <code>sorry</code> and <code>admit</code>, which leave a gap in a proof, <code>axiom</code>, which declares something true without proof, and <code>native_decide</code>, which trusts compiled code. It finds none. The scan searches text and proves nothing by itself.</li>
 <li>On each change of the main branch, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/.github/workflows/verify.yml">GitHub builds all seven libraries</a> and tests that every file was compiled. The <a href="https://github.com/sebthedoc/the-price-of-being-right/actions">results of these runs</a> are public. A run is cancelled when a newer change arrives while it is under way.</li>
 <li>A full build on 24 December 2026 was followed by a check of the axioms behind every declaration. It found only the three standard ones of Lean: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/lean/README.md">account</a>). The automatic runs repeat such an audit for the parts added in <code>v38.0</code>, <code>v39.0</code> and <code>v40.0</code> only.</li>
-<li>Readers compare Lean statements with the text, since a correct proof of the wrong statement is of no use. The ledger has 409 records on Lean, not all of them readings. In one case, record V-01535, a file compiled without complaint and proved facts about a wrong pair of equations. In an example with numbers it gave 0.2925 where the text had 0.5827. The compiler could not see this, and a reader did. The file was changed and read again.</li>
+<li>Readers compare Lean statements with the text, since a correct proof of the wrong statement is of no use. The ledger has 410 records on Lean, not all of them readings. In one case, record V-01535, a file compiled without complaint and proved facts about a wrong pair of equations. In an example with numbers it gave 0.2925 where the text had 0.5827. The compiler could not see this, and a reader did. The file was changed and read again.</li>
 </ul>
 <h2 id="computations-and-certificates">Computations and certificates</h2>
 <p>Three kinds of computation have to be kept apart, because they carry different weight.</p>
@@ -207,7 +207,7 @@
 <p>The <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a> is a file to which records are added, one for each check. It says what was checked, when, how, by which model if that was written down, with what verdict, and in which version of the text. The same content stands as a <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/TABLE.md">table</a>. Records are not edited afterwards. There has been one exception, on 25 December 2026: one statement in each of thirteen records was reworded, and no verdict was changed (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">account</a>). It was begun on 25 December 2026, and 5,767 of its records were entered afterwards from older reports. That is why so many lack a model: the old reports did not name it, and we do not guess.</p>
 <h3 id="one-verification-for-each-result">One verification for each result</h3>
 <p>Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.</p>
-<p>Many records have no fingerprint: 4,328 of the 11,286, nearly all of them entered from older reports. So for 1,817 items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: 1,702 have no fingerprint in the records that decide their state, and for another 115 the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and 2,810 items count as verified. Of all the gaps in the ledger we regard this as the most serious.</p>
+<p>Many records have no fingerprint: 4,328 of the 11,287, nearly all of them entered from older reports. So for 1,817 items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: 1,702 have no fingerprint in the records that decide their state, and for another 115 the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and 2,810 items count as verified. Of all the gaps in the ledger we regard this as the most serious.</p>
 <p>The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.</p>
 <h3 id="kinds-of-check">Kinds of check</h3>
 <div class="table-wrap"><table class="stack">
@@ -218,7 +218,7 @@
 <tr><td><code>source-check</code></td><td><span class="phone-label">What was done: </span>A sentence was compared with its source, inside or outside the project.</td><td><span class="phone-label">Records: </span>2,202</td><td><span class="phone-label">Of these failed: </span>21</td></tr>
 <tr><td><code>program-run</code></td><td><span class="phone-label">What was done: </span>A program was run, or its saved run was entered.</td><td><span class="phone-label">Records: </span>437</td><td><span class="phone-label">Of these failed: </span>8</td></tr>
 <tr><td><code>numbers</code></td><td><span class="phone-label">What was done: </span>Printed numbers were computed again or compared.</td><td><span class="phone-label">Records: </span>352</td><td><span class="phone-label">Of these failed: </span>18</td></tr>
-<tr><td><code>lean</code></td><td><span class="phone-label">What was done: </span>A Lean file was built, or its statement was compared with the text.</td><td><span class="phone-label">Records: </span>409</td><td><span class="phone-label">Of these failed: </span>3</td></tr>
+<tr><td><code>lean</code></td><td><span class="phone-label">What was done: </span>A Lean file was built, or its statement was compared with the text.</td><td><span class="phone-label">Records: </span>410</td><td><span class="phone-label">Of these failed: </span>3</td></tr>
 <tr><td><code>build</code></td><td><span class="phone-label">What was done: </span>A whole package was built.</td><td><span class="phone-label">Records: </span>5</td><td><span class="phone-label">Of these failed: </span>0</td></tr>
 </tbody>
 </table></div>
@@ -233,7 +233,7 @@
 <tr><td><code>partial</code></td><td><span class="phone-label">Meaning: </span>Only a part was checked.</td><td><span class="phone-label">Items: </span>111</td></tr>
 <tr><td><code>repaired, wording only</code></td><td><span class="phone-label">Meaning: </span>The words were changed as asked.</td><td><span class="phone-label">Items: </span>131</td></tr>
 <tr><td><code>repaired, not read again</code></td><td><span class="phone-label">Meaning: </span>The change is in the text, and nobody has read it.</td><td><span class="phone-label">Items: </span>23</td></tr>
-<tr><td><code>changed</code></td><td><span class="phone-label">Meaning: </span>The item passed, and its text or program is no longer the same.</td><td><span class="phone-label">Items: </span>256</td></tr>
+<tr><td><code>changed</code></td><td><span class="phone-label">Meaning: </span>The item passed, and its text or program is no longer the same.</td><td><span class="phone-label">Items: </span>257</td></tr>
 <tr><td><code>repair</code></td><td><span class="phone-label">Meaning: </span>A change was asked for and has not been followed up.</td><td><span class="phone-label">Items: </span>13</td></tr>
 <tr><td><code>open</code></td><td><span class="phone-label">Meaning: </span>The fault is still there, or nobody has found out.</td><td><span class="phone-label">Items: </span>34</td></tr>
 <tr><td><code>failed</code></td><td><span class="phone-label">Meaning: </span>A bad verdict that has not been followed up.</td><td><span class="phone-label">Items: </span>3</td></tr>
@@ -381,7 +381,7 @@ make verify-g1 PYTHON="$PWD/.venv/bin/python -B"</code></pre>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.177, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.178, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>
