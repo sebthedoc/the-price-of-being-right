@@ -90,6 +90,11 @@ filters:
 	  done; \
 	else echo "winfilt.c needs Apple's Accelerate framework: not built"; fi
 
+# compiles the Lean files of proofs/disagreements (or FILES="..."); LEAN_DIR as for the other Lean targets
+verify-disagreements:
+	cd $(LEAN_DIR) && lake exe cache get
+	LEAN_DIR=$(abspath $(LEAN_DIR)) $(PYTHON) verification/check_disagreements.py $(FILES)
+
 verify-all: verify-fast verify-docs verify-lean
 
 G1C = verification/generators/v410_g1_certificate

@@ -417,6 +417,29 @@ We found no published correction on 28 December 2026; the search was not exhaust
 
 ---
 
+## 14. Common beliefs with noisy signals: an event said to be empty that is not (`awaya-krishna-2025-common-p-belief`)
+
+### (a) Published statement
+- Y. Awaya and V. Krishna, "Commonality of information and commonality of beliefs", Theoretical Economics 20 (2025), 1155-1180, 10.3982/TE6256, Theorem 2(i), p.1169, for nonconclusive signals X and Y: "For any T, if rho0 < qY < qX < rho1, then for p in (qY, qX), C^p_Y(Omega^G) = empty and C^p_X(Omega^G) = Omega+".
+
+### (b) Our result
+The statement has two halves. The second, that C^p_X(Omega^G) equals Omega+, holds. The first, that C^p_Y(Omega^G) is empty, does not hold in general. With two agents, two periods, prior 1/100 and the distributions in the file, all hypotheses hold, and for p between qY and qX the state G is common p-believed under Y whenever both agents saw two 1-signals. The argument in the article relies on Lemma B.1, which holds when one signal reveals the state but not in general.
+
+A weaker first half is true under the same hypotheses: C^p_Y(Omega^G) is strictly smaller than C^p_X(Omega^G) = Omega+. Only the emptiness claim of Theorem 2(i), and the matching part (ii) of Proposition 4.1, are concerned. Theorem 1, which treats conclusive signals, is not contradicted, and neither is the abstract. We make no claim about the rest of the article.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that the example satisfies the hypotheses, and that C^p_Y(Omega^G) is not empty at one p between qY and qX (`F4.common_Y_nonempty`, `F4.theorem2i_false`), with the standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; that the same holds for every p in the interval; that the second half holds; the proof of the weaker first half.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/awaya-krishna-2025-common-p-belief/F4.lean`](proofs/disagreements/awaya-krishna-2025-common-p-belief/F4.lean) (SHA-256: `9aa801cc48f3912352630b4ca51af1cb77ad08baaf50b16057b23880d5bbc695`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 28 December 2026; the search was not exhaustive. A working paper with more general signals on SSRN (4114760) was not compared. If our reading of the model or of Theorem 2 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

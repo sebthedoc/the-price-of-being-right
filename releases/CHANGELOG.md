@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.167, 28 December 2026, 15:36 UTC
+
+Edition v53.167: Disagreements page: a fourteenth case, Awaya and Krishna (Theoretical Economics, 2025), Theorem 2(i), whose claim that an event is empty does not hold in general; the other half holds, and Theorem 1 and the abstract are not contradicted. New target make verify-disagreements compiles the Lean files of the disagreement folders and checks their axioms. The page now lists 14 cases; counts of solved problems are unchanged.
+
 ## v53.166, 28 December 2026, 15:30 UTC
 
 Edition v53.166: Disagreements page: a thirteenth case, Finster, Goldberg and Lock (Theoretical Economics, 2025), Proposition 4, which does not hold at its stated generality; for linear valuations it holds (on paper only), and the article's main theorem is not contradicted. The page now lists 13 cases; counts of solved problems are unchanged.
