@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5936 items, 11279 records.
+5939 items, 11282 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 249 |
+| changed | 252 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -63,11 +63,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `case-A23` | Disagreements: Liu, He and Xie (2025), Proposition 1 | lean | 2026-12-28 18:21 | claude-sonnet-5-6 | pass | 2 |
+| `case-BT1` | Disagreements: Benabou and Tirole (2006), Proposition 1, uniqueness | lean | 2026-12-28 22:10 | claude-sonnet-5-6 | pass | 1 |
 | `case-D13` | Disagreements: Imamura and Kawase (2025), Theorem 2 | lean | 2026-12-28 17:52 | claude-sonnet-5-6 | pass | 1 |
 | `case-F10` | Disagreements: de Castro, Galvao and Nunes (2025), Theorem A.30 | lean | 2026-12-28 17:45 | claude-sonnet-5-6 | pass | 1 |
 | `case-F4` | Disagreements: Awaya and Krishna (2025), Theorem 2(i) | lean | 2026-12-28 17:35 | claude-sonnet-5-6 | pass | 1 |
 | `case-F7` | Disagreements: Finster, Goldberg and Lock (2025), Proposition 4 | lean | 2026-12-28 17:29 | claude-sonnet-5-6 | pass | 1 |
+| `case-LV7` | Disagreements: Levin (2003), Theorem 7, effort bound | lean | 2026-12-28 22:11 | claude-sonnet-5-6 | pass | 1 |
 | `case-SX4` | Disagreements: Scheinkman and Xiong (2003), Proposition 4, finiteness sentence | lean | 2026-12-28 22:03 | claude-sonnet-5-6 | pass | 1 |
+| `case-VV1` | Disagreements: Vayanos and Vila (2021), Theorem 1, existence | lean | 2026-12-28 22:08 | claude-sonnet-5-6 | pass | 1 |
 | `cetin-waelbroeck-competing-insiders` | Cetin-Waelbroeck conjecture disproved, Lean-checked | lean | 2026-12-28 03:31 | claude-sonnet-5-6 | pass | 1 |
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
 | `chapter:monograph/introduction` | Chapter 1, Introduction, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |

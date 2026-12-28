@@ -540,6 +540,81 @@ The text compared is the typeset journal pages in an author's copy. We found no 
 
 ---
 
+## 19. Existence of a preferred-habitat equilibrium needs a further condition (`vayanos-vila-2021-thm1-existence`)
+
+### (a) Published statement
+- D. Vayanos and J.-L. Vila, "A Preferred-Habitat Model of the Term Structure of Interest Rates", Econometrica 89 (2021), 77-112, 10.3982/ECTA17440, Theorem 1, p.96, for one demand factor, exponential demand functions, infinite maximum maturity and large δθ: "An equilibrium exists under either of the sufficient conditions" κβ close to zero, or δα(δα + κr)(δα + κβ) > 2aθσrσβ.
+
+### (b) Our result
+The statement does not hold without a further condition. Take δα = κr = σr = σβ = θ = a = 1, θ₀ = 0, α = 10⁻⁶, any κβ in (0, 0.01] and any δθ ≥ 1000. There is then no equilibrium of the affine form the article studies: any bond loadings that solve the equations for them grow so fast that the integral defining the constant term of bond prices, equation (42), diverges. These parameters are chosen for the proof and are not estimates.
+
+The article states on p.83 that it restricts the demand functions so that integrals involving them are well defined. The example satisfies that assumption; the integral that fails also involves the equilibrium price coefficients, and the existence proof checks convergence of the integrals in the matrix M only. A reader may hold that convergence of every integral is meant as an implicit condition; the theorem does not state it.
+
+The article's calibration uses a maximum maturity of 30 years, so all its integrals are over a finite range: this example does not touch it. The equations for the bond loadings are not disputed. On paper, adding the condition b² < (2δα/9)(δα + 3κβ) when κβ < δα/3, where b = aθσrσβ/(δα(δα + κr)), together with convergence of ∫|θ₀A|, gives existence; this relies on the article's own construction of M, which we have not re-verified.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that there is no equilibrium in the example (`VV1.no_equilibrium`), also when the integrals are read as limits (`VV1.no_equilibrium_all_improper`), and that the existence claim fails under each of the two conditions (`VV1.theorem1_small_kappa_false`, `VV1.theorem1_product_false`). Equilibrium means here the article's equations (36), (37), (41) and (42) with affine bond prices. Standard axioms only.
+- **Stays on paper:** that these equations and the Lean definitions say what the article says; the arbitrageurs' optimisation and market clearing; the added condition.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/vayanos-vila-2021-thm1-existence/VV1.lean`](proofs/disagreements/vayanos-vila-2021-thm1-existence/VV1.lean) (SHA-256: `415524177d035aa387abec36628a77b7fa835d03e8099f92c3044d50db2973b8`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published article, the authors' full version and the 2023 corrigendum, which does not change the theorem. The journal's online appendix was not opened. We found no other correction on 28 December 2026; the search was not exhaustive. If our reading of Theorem 1 or of what an equilibrium requires is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
+## 20. A uniqueness claim that needs bounded marginal reputation (`benabou-tirole-2006-prop1-uniqueness`)
+
+### (a) Published statement
+- R. Bénabou and J. Tirole, "Incentives and Prosocial Behavior", American Economic Review 96 (2006), 1652-1678, 10.1257/aer.96.5.1652, Proposition 1, p.1661, when all agents have the same image concern: "There is a unique (differentiable-reputation) equilibrium".
+
+### (b) Our result
+Uniqueness does not hold as printed. Fix the incentive level y and let μ be the net reputational coefficient, μ = μ̄a ρ(y) − μ̄y χ(y) in the article's notation. When μ is not zero, every constant ζ with ζ/μ ≥ 0 gives an equilibrium with differentiable reputations, in which the contribution a solves a − ζ e^(−a/μ) = (va + y vy)/k + μ. Each agent's problem is strictly concave with one solution and beliefs follow Bayes' rule. The article's formula (12) is the case ζ = 0 and is correct as an equilibrium. It is the only equilibrium with bounded marginal reputation.
+
+The article's proof (p.1674) finds the same family and discards the nonzero constants because the objective "is not globally concave and is actually maximized at a = ±∞". That is right when ζ/μ < 0 and not when ζ/μ > 0. Adding "with bounded marginal reputation" (or "linear-reputation") to the proposition makes it correct. The article says on p.1660 that its normal specification is a local approximation consistent with linear preferences; a reader may take this to intend the linear equilibrium, but Proposition 1 asks only for differentiability.
+
+The properties of formula (12), and the article's results on crowding out derived from it, are not disputed for that equilibrium.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that formula (12) is an equilibrium (`BT1.formula12_is_equilibrium`); that each ζ with ζ/μ ≥ 0 gives an equilibrium, with different contributions for every type (`BT1.continuum`); that uniqueness therefore fails (`BT1.proposition1_false`); and that bounded marginal reputation restores it (`BT1.proposition1_repaired`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; that there are no equilibria other than those with ζ/μ ≥ 0.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/benabou-tirole-2006-prop1-uniqueness/BT1.lean`](proofs/disagreements/benabou-tirole-2006-prop1-uniqueness/BT1.lean) (SHA-256: `8e28a7894a0fa87bd5867f3dfd3ae237ec2427bf2b69da6b230231ca99ba4927`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published article in an author's copy. We found no published correction on 28 December 2026; the search was not exhaustive. If our reading of Proposition 1 or of its equilibrium concept is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
+## 21. An effort bound that does not hold under the stated assumptions (`levin-2003-thm7-effort-bound`)
+
+### (a) Published statement
+- J. Levin, "Relational Incentive Contracts", American Economic Review 93 (2003), 835-857, 10.1257/000282803322157115, Theorem 7, p.846: an optimal termination contract "specifies some e ≤ e^FB and a threshold ŷ".
+
+### (b) Our result
+The bound on effort does not hold as printed. Take output y = (27/5)z with z in [0, 1] of density 1 − e + 2ez, cost e²/2 + e/10 for effort e in [0, 9/10], joint outside payoff 27/10 and discount factor δ = 24624000/24648479. The stated assumptions hold and first best effort is 4/5. Contracts that never ask for more than 4/5 give a joint surplus of at most 27/10 + 7/50. A termination contract with effort 17/20 gives 27/10 + 24479/143200, which is more. An optimal contract exists, and every optimal one has effort above 4/5 in its first period.
+
+The reason is that near first best a little more effort costs little surplus and can make a bad output, and so a costly separation, less likely. The proof in the author's secondary appendix (p.4) states the bound in one sentence, from the monotone likelihood ratio property, which fixes the cut-off form for a given effort but does not compare efforts.
+
+The rest of the theorem, that a termination contract attains the optimum and takes a one-step form, is not disputed. The example uses a discount factor close to one, and we did not look for the smallest one. Deleting "e ≤ e^FB" leaves a statement this example does not contradict. The author's published correction of the salary formula in the same theorem concerns a different point.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that the example meets the assumptions (`LV7.ex_assumptions`), the bound for efforts up to 4/5 (`LV7.low_effort_bound`), the better contract (`LV7.better_printed_form`), existence of an optimum (`LV7.exists_optimal`), that every optimal contract has first period effort above 4/5 (`LV7.optimal_effort_above_first_best`), and so that the bound fails (`LV7.theorem7_effort_bound_false`). Standard axioms only.
+- **Stays on paper:** Lean uses the recursive conditions that the secondary appendix states as equivalent to self-enforcement, not the repeated game itself; that equivalence, and that the Lean definitions say what the article says.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/levin-2003-thm7-effort-bound/LV7.lean`](proofs/disagreements/levin-2003-thm7-effort-bound/LV7.lean) (SHA-256: `86a9203231cdfe0914d7d775e387bf9e240812df558689c265d78a6db8641cac`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published article and the secondary appendix in the author's copies. We found no published correction of the effort bound on 28 December 2026; the search was not exhaustive. If our reading of Theorem 7 or its assumptions is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

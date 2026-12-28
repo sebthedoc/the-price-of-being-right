@@ -1,0 +1,8 @@
+'LV7.low_effort_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.better_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.better_printed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.ex_assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.optimal_effort_above_first_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.optimal_value_trades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LV7.theorem7_effort_bound_false' depends on axioms: [propext, Classical.choice, Quot.sound]

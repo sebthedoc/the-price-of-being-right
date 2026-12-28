@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.174, 28 December 2026, 20:20 UTC
+
+Edition v53.174: Disagreements page: three further cases, Vayanos and Vila (Econometrica, 2021), Theorem 1, which needs a further condition; Bénabou and Tirole (American Economic Review, 2006), Proposition 1, uniqueness; and Levin (American Economic Review, 2003), Theorem 7, the effort bound. The page now lists 21 cases; counts of solved problems are unchanged.
+
 ## v53.173, 28 December 2026, 20:07 UTC
 
 Edition v53.173: Significant questions page: Q-012, our own question of whether a swap-regret test keeps prices competitive when products differ, is answered. Under logit demand the only correlated equilibrium is the price equilibrium; with two very different customer types a chosen example has a correlated equilibrium with higher prices. It is not counted as a solved open problem.

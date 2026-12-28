@@ -54,7 +54,7 @@ Every entry passes two AI checks in separate sessions: that the statement matche
 - [**#212 Frongillo (2025)**](https://sebthedoc.github.io/the-price-of-being-right/solved/frongillo-gt-full.html) (part)
 - [**#213 Babaioff, Kleinberg & Paes Leme (2012)**](https://sebthedoc.github.io/the-price-of-being-right/solved/babaioff-uncommitted-npt.html) (part)
 
-**Disagreements with published claims.** Separately, we document **18 cases** in which published statements fail as stated or require corrected hypotheses (one is a conjecture), each accompanied by explicit counterexamples or proofs showing where the claim reverses ([browse all 10 disagreements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html)). The authors have not been contacted and have not confirmed these.
+**Disagreements with published claims.** Separately, we document **21 cases** in which published statements fail as stated or require corrected hypotheses (one is a conjecture), each accompanied by explicit counterexamples or proofs showing where the claim reverses ([browse all 10 disagreements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html)). The authors have not been contacted and have not confirmed these.
 
 **Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are listed on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 
@@ -133,7 +133,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.173<!--/n-->, <!--n:date-->28 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.174<!--/n-->, <!--n:date-->28 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 

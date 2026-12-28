@@ -1,0 +1,8 @@
+'VV1.no_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.no_improper_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.no_equilibrium_all_improper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.theorem1_small_kappa_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.theorem1_product_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.theorem1_small_kappa_false_improper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.theorem1_product_false_improper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VV1.satisfiable_without_risk_aversion' depends on axioms: [propext, Classical.choice, Quot.sound]
