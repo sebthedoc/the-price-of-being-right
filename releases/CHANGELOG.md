@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.129, 28 December 2026, 02:43 UTC
+
+Edition v53.129: Research result, not a solved open problem: a sufficient condition for recursive (Epstein-Zin) utility to be unique when the state is unbounded, and an economy where it has a continuum of solutions (card T2-67; the Lean file covers the parts said on the card). Counts of solved problems are unchanged.
+
 ## v53.128, 28 December 2026, 02:39 UTC
 
 Edition v53.128: Problem 241: the conjecture of Brandl, Huang and Jain that a planner cannot make social learning efficient for any signal law with thin tails is true (Lean-checked). Problem 242: Liu's asymmetric learning rate is the slower of the two consensus rates (part: paper proof, with the lower bound in Lean). Problem 200: its first further result is now checked in Lean without added assumptions; still solved in part. Counts: 229 solved, 175 in full and 54 in part.

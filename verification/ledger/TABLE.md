@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5903 items, 11231 records.
+5904 items, 11232 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 216 |
+| changed | 217 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -33,6 +33,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `218` | Uniqueness of equitable prices in natural tontines (repaired) | lean | 2026-12-28 04:13 | claude-sonnet-5-6 | pass | 1 |
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
 | `T2-66` | Revenue share of a first-price auction with value-by-value learners | lean | 2026-12-28 04:15 | claude-sonnet-5-6 | pass | 1 |
+| `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |
 | `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
