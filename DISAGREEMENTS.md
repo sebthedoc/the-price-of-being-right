@@ -465,6 +465,29 @@ We found no published correction on 28 December 2026; the search was not exhaust
 
 ---
 
+## 16. Serial dictatorship with an accessible constraint: the outcome need not be efficient (`imamura-kawase-2025-theorem-2`)
+
+### (a) Published statement
+- K. Imamura and Y. Kawase, "Efficient and strategy-proof mechanism under general constraints", Theoretical Economics 20 (2025), 481-509, 10.3982/TE6039, Theorem 2, p.491: "If one school s* has an accessible constraint F_s* and each of the other schools s in S \ {s*} has a capacity constraint F_s = {X subset of I : |X| <= q_s}, then Algorithm 2 satisfies PE, IR, and GSP."
+
+### (b) Our result
+The Pareto efficiency (PE) part does not hold. Take students 1, 2, 3, a school s* whose feasible sets are the empty set, {1}, {2}, {2,3} and {1,2,3} (an accessible family), and a school t with one seat. All prefer s* to being unmatched, and being unmatched to t. With the order (1,2,3), Algorithm 2 places only student 1 at s*, although placing all three there is feasible and better for students 2 and 3. The step of the proof that says a student can still choose the school they have in the dominating matching does not follow.
+
+Only this part of Theorem 2, and statements resting on it, are concerned: the sentences in the abstract and introduction that report it, and the sufficiency half of the summary on p.494 (accessibility as necessary and sufficient when at most one school lacks a capacity constraint), which is left without this proof. Individual rationality and group strategy-proofness hold by short paper arguments. Theorem 2 holds in full if F_s* is also augmentable: for feasible sets A properly contained in B, some student in B but not in A can be added to A. We have not determined whether some other mechanism is efficient, individually rational and group strategy-proof on the whole class of Theorem 2, and we claim nothing against the article's other theorems.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that the example satisfies the hypotheses, that the outcome of Algorithm 2 is not Pareto efficient (`D13.theorem2PE_false`, `D13.theorem2_false`), and that Pareto efficiency holds under augmentability (`D13.repair_paretoEfficient`), with the standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; individual rationality and group strategy-proofness.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/imamura-kawase-2025-theorem-2/D13.lean`](proofs/disagreements/imamura-kawase-2025-theorem-2/D13.lean) (SHA-256: `22e5f7dfe7269b928b100600628d25877689f9cb9bf007c1e76a60b784c6e133`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 28 December 2026; the search was not exhaustive. The working paper SSRN 4844451 and the EC '24 extended abstract were not opened and are not compared. If our reading of the definitions, of Algorithm 2 or of Theorem 2 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
