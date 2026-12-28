@@ -1,0 +1,4 @@
+N,T,m,n,R,defaultzeta,seed (40, 20, 10, 2, 3000, True, 1) size 0.21
+N,T,m,n,R,defaultzeta,seed (40, 20, 10, 2, 3000, False, 1) size 0.21166666666666667
+N,T,m,n,R,defaultzeta,seed (200, 200, 10, 2, 1000, False, 2) size 0.203
+N,T,m,n,R,defaultzeta,seed (40, 20, 10, 10, 2000, True, 3) size 0.082

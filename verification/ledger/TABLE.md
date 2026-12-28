@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5922 items, 11262 records.
+5923 items, 11263 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 235 |
+| changed | 236 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -174,6 +174,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `rostek-yoon-exchange-design` | No symmetric linear equilibrium with three assets and uncontingent schedules (Rostek-Yoon Theorem 2) | lean | 2026-12-28 01:07 | unrecorded | pass | 1 |
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `sdid-jackknife` | SDID jackknife interval, Theorem 2 with few treated units | own-derivation | 2026-12-28 12:48 | claude-sonnet-5-6 | pass | 1 |
 | `skowron-seqpav-degree` | Sequential PAV has proportionality degree >= l/(4 ln 2) - 1 for all committee sizes | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `srev-brev-randomised` | REV > 2.2007 max{SREV, BREV}, randomised (partial). Gate read PROOF.md 4208364b; one attribution sentence added afterwards by the author | proof-read | 2026-12-28 00:03 | not recorded | pass | 1 |
 | `ss-existence` | Sannikov-Skrzypacz: stationary linear equilibrium exists for every N>=3 | lean | 2026-12-28 03:25 | claude-sonnet-5-6 | pass | 1 |

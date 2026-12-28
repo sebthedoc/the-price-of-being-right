@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.156, 28 December 2026, 10:49 UTC
+
+Edition v53.156: Correction note, on the site under Correction notes: Theorem 2 of Synthetic Difference-in-Differences (Arkhangelsky and others, 2021), as stated in arXiv version 4 and proved in the journal's online appendix, does not hold when the number of treated units is fixed; the typeset article was not read. Hand proof and simulation, no Lean. It is not a solved open problem, so the solved list and the counts are unchanged.
+
 ## v53.155, 28 December 2026, 08:58 UTC
 
 Edition v53.155: Problem 111 (lowest revenue of a first-price auction with learning bidders, stays whole): Lean now checks that an equilibrium with every positive reserve price exists for every distribution of values, and states the lower bound with a reserve price for the least revenue itself. Not in Lean: the decimals, the table in section 7 of the general proofs and the example with invented figures. Counts are unchanged.

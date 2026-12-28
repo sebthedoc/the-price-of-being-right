@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Correction note: Jackknife interval of synthetic difference-in-differences with few treated units | The Price of Being Right</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Correction note: Jackknife interval of synthetic difference-in-differences with few treated units">
+  <meta property="og:description" content="A correction note on Theorem 2 of Synthetic Difference-in-Differences (American Economic Review, 2021).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/correction-note-sdid-jackknife.html">
+  <meta name="description" content="A correction note on Theorem 2 of Synthetic Difference-in-Differences (American Economic Review, 2021).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="index.html">Overview</a>
+          <a href="our-results.html">Results</a>
+          <a href="solved-problems.html">Open problems solved</a>
+          <a href="disagreements.html">Disagreements</a>
+          <a href="chapters/index.html">The monograph</a>
+          <a href="test-it.html">Empirical tests</a>
+          <a href="open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="open-science.html">Open science</a>
+          <a href="swarm.html">Swarm</a>
+          <a href="checked.html">How it is checked</a>
+          <a href="history.html">Releases</a>
+          <a href="take-part.html">Take part</a>
+          <a href="about.html">About</a>
+          <a href="funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>Correction notes</h1>
+<h2>Jackknife interval of synthetic difference-in-differences with few treated units</h2>
+<p>Arkhangelsky, Athey, Hirshberg, Imbens and Wager, "Synthetic Difference-in-Differences", American Economic Review 111(12), 2021. Theorem 2 (quoted from the last arXiv version, 1812.09970v4; the journal's online appendix prints the same proof; we have not read the typeset article) states that under the conditions of Theorem 1 the jackknife interval of Algorithm 3 is conservative: in the limit it covers the effect with probability at least 1 - α. Those conditions allow the number of treated units to stay fixed while the number of treated periods grows.</p>
+<p>In that case the statement does not hold. Take independent standard normal outcomes, no treatment effect, two treated units, numbers of treated periods, control units and earlier periods that grow as Assumption 2 requires, and a unit weight penalty large enough for Theorem 1. The t statistic of the jackknife then converges to a Student t variable with one degree of freedom divided by √2, so the nominal 95% interval covers the true value with limit probability about 0.78. The limit rejection rate of a true null at nominal 5% is 0.220 with 2 treated units, 0.138 with 3, 0.094 with 5 and 0.069 with 10. The second claim of the theorem, exact coverage when effects are constant and condition (5.3) holds, fails in the same example.</p>
+<p>The printed proof replaces the factors 1 − ω̂ᵢ by 1 also for treated units, whose weight is one over the number of treated units, and applies a law of large numbers over treated units. Both steps need that number to grow.</p>
+<p>The authors warn after the theorem: "Now, both the bootstrap and jackknife-based methods discussed so far are designed with the setting of Theorem 1 in mind, i.e., for large panels with many treated units. These methods may be less reliable when the number of treated units Ntr is small, and the jackknife is not even defined when Ntr = 1." The theorem itself states no lower limit on the number of treated units.</p>
+<p>What this does not affect: the point estimator and its asymptotic normality (Theorem 1). We do not dispute Theorem 2 when the number of treated units grows, and we make no claim about the bootstrap or placebo procedures. The method's default penalty (equation 2.2) grows more slowly than Theorem 1 requires and is outside the proof; in a simulation with it (40 control units, 20 earlier and 10 treated periods, 2 treated units, 3000 draws) the rejection rate at nominal 5% was 0.21.</p>
+<p>The <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/correction-notes/sdid-jackknife/PROOF.md">hand proof</a> (not checked in Lean), the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/correction-notes/sdid-jackknife/sim.py">simulation script</a> and its <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/correction-notes/sdid-jackknife/sim.out">output</a> are in the repository. 28 December 2026.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.156, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
