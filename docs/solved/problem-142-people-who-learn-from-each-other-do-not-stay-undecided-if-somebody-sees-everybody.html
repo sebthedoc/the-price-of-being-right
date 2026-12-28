@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 142: People who learn from each other do not stay undecided if somebody sees everybody | The Price of Being Right</title>
+  <title>Problem 142: People who learn from each other do not stay undecided for ever | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 142: People who learn from each other do not stay undecided if somebody sees everybody">
-  <meta property="og:description" content="A part: yes for every finite connected network in which somebody observes everybody, in every equilibrium in pure strategies. There the chance that a person is">
+  <meta property="og:title" content="Problem 142: People who learn from each other do not stay undecided for ever">
+  <meta property="og:description" content="Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-142-people-who-learn-from-each-other-do-not-stay-undecided-if-somebody-sees-everybody.html">
-  <meta name="description" content="A part: yes for every finite connected network in which somebody observes everybody, in every equilibrium in pure strategies. There the chance that a person is ">
+  <meta name="description" content="Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -251,30 +251,33 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 142</p>
-<h1>Problem 142: People who learn from each other do not stay undecided if somebody sees everybody</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Mossel, Sly and Tamuz, 2015</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/HubTheorem.lean">HubTheorem.lean</a></p>
+<h1>Problem 142: People who learn from each other do not stay undecided for ever</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Mossel, Sly and Tamuz, 2015</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> Can people who learn from each other stay undecided for ever?</div>
-<div class="chapter-box"><strong>Related to <a href="../chapters/learning.html">Chapter 11: Learning</a>.</strong> Proves that rational learners on a connected network with a central observer almost never remain indifferent forever.</div>
+<div class="chapter-box"><strong>Related to <a href="../chapters/learning.html">Chapter 11: Learning</a>.</strong> Proves that nobody stays exactly undecided for ever on any strongly connected network.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Elchanan Mossel, Allan Sly and Omer Tamuz, Strategic Learning and the Topology of Social Networks, Econometrica 83(5), 2015, 1755 to 1794 (<a href="https://doi.org/10.3982/ECTA12058">10.3982/ECTA12058</a>). In Section 5 (page 12 of the version arXiv:1209.5527v2) they write:</p>
 <blockquote class="exact-quote"><p>"Note that a reasonable conjecture is that the probability that <span class="math-inline">$B_\infty^i=\lbrace0,1\rbrace$</span> is zero, but we are not able to prove this. This does not, however, prevent us from proving our results, but it does complicate the proofs."</p></blockquote>
 <p>There are two states of the world, <span class="math-inline">$0$</span> and <span class="math-inline">$1$</span>, equally likely. Each person gets one private signal about the state at the start. Then in every period each person chooses <span class="math-inline">$0$</span> or <span class="math-inline">$1$</span> and wants to match the state, and sees the choices of some others, the <em>neighbours</em>. Nobody is told whether a choice was right. People look ahead: a choice also influences what others do later, and so what one can learn from them. The set <span class="math-inline">$B_\infty^i$</span> holds the choices that are best for person <span class="math-inline">$i$</span> with everything that the person ever learns. If it is <span class="math-inline">$\lbrace0,1\rbrace$</span>, the person ends up with a belief of exactly one half and is <em>indifferent</em> for ever.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>We prove a part. The conjecture holds for every finite network in which the influence of each person reaches every other and in which at least one person observes everybody. The equilibrium can be any one in pure strategies. Examples are groups in which all see each other, and groups with one person in the middle who sees everybody and is seen by everybody, such as a market maker among traders who do not see each other. For networks in which nobody sees everybody the question stays open. The smallest one is a ring of three in which each observes only the next.</p></section>
+<p>Yes, the conjecture holds. On every network in which the influence of each person reaches every other, the only kind the article considers, the probability that somebody stays exactly undecided for ever is zero, and everybody's choices settle on the same one, each person from some time of their own on. The equilibrium can use pure or mixed strategies. For networks with infinitely many people this was already shown in substance by Mossel, Mueller-Frank, Sly and Tamuz (Social Learning Equilibria, Econometrica 88(3), 2020, Proposition 2); their argument needs infinitely many people. We prove it for finite networks, such as a ring of three in which each observes only the next.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
-<p>Traders watch what others do and learn from it. If they could stay undecided for ever, they could also go on switching between buying and selling for ever, without new information. The theorem excludes this when one participant sees all the others. In that case all of them settle on one action, though it may be the wrong one.</p></section>
+<p>Traders watch what others do and learn from it. If they could stay undecided for ever, they could also go on switching between buying and selling for ever, without new information. In this model that cannot happen: all settle on one action, though it may be the wrong one.</p></section>
 <section class="section-card"><h2>An example with invented figures</h2>
-<p>Three people stand in a row, and the one in the middle sees the other two. The private signals favour state <span class="math-inline">$1$</span> with odds of <span class="math-inline">$2$</span> to <span class="math-inline">$1$</span>, <span class="math-inline">$3$</span> to <span class="math-inline">$1$</span> and <span class="math-inline">$1$</span> to <span class="math-inline">$6$</span>. Suppose that the choices over time reveal all three. Then the odds multiply to <span class="math-inline">$2\cdot3\cdot\frac{1}{6}=1$</span>, and the one in the middle is exactly undecided. If the last signal has the odds <span class="math-inline">$1$</span> to <span class="math-inline">$5$</span> instead, the odds are <span class="math-inline">$\frac{6}{5}$</span> and the belief is <span class="math-inline">$\frac{6}{11}$</span>, about <span class="math-inline">$55$</span> percent. The signals vary continuously, so that they hit a product of exactly <span class="math-inline">$1$</span> has probability zero. The core of the proof is to show that being undecided for ever does force the choices to reveal every signal, and does force this product to be <span class="math-inline">$1$</span>.</p></section>
+<p>Three people stand in a row, and the one in the middle sees the other two, who both see the one in the middle. The private signals favour state <span class="math-inline">$1$</span> with odds of <span class="math-inline">$2$</span> to <span class="math-inline">$1$</span>, <span class="math-inline">$3$</span> to <span class="math-inline">$1$</span> and <span class="math-inline">$1$</span> to <span class="math-inline">$6$</span>. The product <span class="math-inline">$2\cdot3\cdot\frac{1}{6}$</span> is <span class="math-inline">$1$</span>. The core of the proof is to show that if everybody is undecided for ever, the product of everybody's own private odds must be <span class="math-inline">$1$</span>, whether or not the choices reveal the signals. The signals vary continuously, so that they hit a product of exactly <span class="math-inline">$1$</span> has probability zero.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
-<p>Let the network be finite and let some person observe everybody. Let the state be <span class="math-inline">$0$</span> or <span class="math-inline">$1$</span> with probability <span class="math-inline">$\frac{1}{2}$</span> each. Given the state, the private signals are independent with the same law, and the beliefs that they lead to have a law without atoms. Let the strategies be any pure ones, in equilibrium or not. Let <span class="math-inline">$E$</span> be an event that is determined by the choices of all people in all periods. If on <span class="math-inline">$E$</span> everybody ends up with a belief of exactly <span class="math-inline">$\frac{1}{2}$</span>, then <span class="math-inline">$E$</span> has probability zero.</p></section>
-<section class="section-card"><h2>From this to the conjecture</h2>
-<p>This step is on paper and uses three theorems of the article. In an equilibrium on a finite, strongly connected network all people take the same choices infinitely often, and such choices are best in the limit (Theorems 5.1 and 5.2). So if both choices are taken infinitely often, everybody is indifferent, and the theorem says that this has probability zero. If only one choice is taken infinitely often, then almost surely it is the only best one (Theorem E.3).</p></section>
-<section class="section-card"><h2>What it does not say</h2>
-<p>Networks in which nobody observes everybody are not covered, and neither are infinite networks, where nobody can observe everybody because each person has finitely many neighbours. The article also allows mixed strategies. The Lean theorem is for pure ones. On paper the same proof covers mixed strategies, as the written proof says at its end.</p></section>
+<p>Let the network be strongly connected, finite or countably infinite, each person observing finitely many others. Let the state be <span class="math-inline">$0$</span> or <span class="math-inline">$1$</span> with probability <span class="math-inline">$\frac{1}{2}$</span> each. Given the state, the private signals are independent with the same law, and the private beliefs have a law without atoms. Then in every equilibrium, for every person <span class="math-inline">$i$</span>, the probability that <span class="math-inline">$B_\infty^i=\lbrace0,1\rbrace$</span> is zero.</p></section>
+<section class="section-card"><h2>How the proof goes</h2>
+<p>If person <span class="math-inline">$i$</span> is undecided for ever, then by Theorems 5.1 and E.3 of the article everybody takes both choices infinitely often, so everybody knows that all are undecided. An event that everybody knows and on which everybody's belief is one half forces the private log odds of all to add up to zero. For finitely many people this has probability zero because the beliefs have no atoms; for countably many it follows from the law of large numbers. This lemma uses neither the network nor the equilibrium.</p></section>
+<section class="section-card"><h2>A repair in the article</h2>
+<p>The printed proof of Theorem E.3 says that, for the actions of the neighbours, knowing person <span class="math-inline">$i$</span>'s signal adds nothing to knowing person <span class="math-inline">$i$</span>'s actions. That is not so in general, because person <span class="math-inline">$i$</span>'s actions also depend on the others. The theorem stays true: one takes instead the probability that the others act as observed when the actions of person <span class="math-inline">$i$</span> are held fixed. This repair is on paper.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The theorem to read is <code>hub_no_limit_indifference</code> in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/HubTheorem.lean">HubTheorem.lean</a>. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/HubTheorem.lean</code>. The file defines the network, the strategies, the choices and the beliefs. It also shows that the conditions can be met, with three people in a row. The three theorems of the article are not in the file.</p>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/HubTheorem.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/HubTheorem.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (1274 lines)</summary><pre><code>import Mathlib.MeasureTheory.Measure.WithDensity
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean">Main.lean</a> proves the lemma and the step to the conjecture for finite networks with pure strategies (<code>conjecture_given_agreement</code>, <code>common_limit_action</code>), for finite networks with mixed strategies (<code>conjecture_mixed_given_agreement</code>) and for countably infinite networks (<code>conjecture_countable_given_agreement</code>). Theorems 5.1 and E.3 of the article are named hypotheses in these statements (<code>h51</code>, <code>hE3</code>; the mixed and infinite ones use only the part of E.3 about indifference). They are not proved in Lean, and Lean does not define an equilibrium. Lean 4.36.0 with Mathlib accepts the file (28 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean</code></a></p>
+<details class="lean-preview"><summary>Preview Lean code (2728 lines)</summary><pre><code>import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Probability.StrongLaw
+import Mathlib.Probability.Independence.InfinitePi
+import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
@@ -291,7 +294,29 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Basic
 
 /-!
-# End-to-End Lean 4.36 Proof of Reader 5's Hub Theorem (`STATEMENT_CHECK.md` §6)
+# Limit indifference on any observation network (Mossel, Sly, Tamuz, Section 5)
+
+The first part of this file is the earlier file on networks with a hub, unchanged. The new parts,
+after it, drop the hub. Theorems to read:
+
+* `lemma_sum_llr_zero`: the lemma for finitely many agents with independent signals.
+* `no_limit_indifference_of_common_event`: any finite network, pure strategies.
+* `conjecture_given_agreement`, `common_limit_action`: the article's conjecture, with the
+  conclusions of its Theorems 5.1 and E.3 as hypotheses.
+* `no_limit_indifference_mixed`, `conjecture_mixed_given_agreement`: finite networks, private
+  randomness.
+* `lemma_countable`, `no_limit_indifference_countable`, `conjecture_countable_given_agreement`:
+  countably infinite networks.
+The signal of an agent is the log odds of the own private belief. The countably infinite case is
+not claimed as new (Mossel, Mueller-Frank, Sly, Tamuz 2020, Proposition 2).
+
+* `ring3_instance`: a network where nobody observes everybody.
+
+No equilibrium is defined in this file.
+-/
+
+/-!
+# End-to-End Lean 4.36 Proof of the hub theorem
 
 **Theorem (`hub_no_limit_indifference`).**
 For every finite network `G : Network n` (`n ≥ 1`) with a hub agent `k : Fin n` observing everybody
@@ -304,7 +329,7 @@ event `E` determined by the full action history `H`:
 
 NO equilibrium assumption is needed (combining with MST 2015 Theorems 5.1, 5.2, and E.3 yields
 `P[B_∞^i = {0, 1}] = 0` for every equilibrium of any finite strongly connected network with a hub).
-General no-hub networks (e.g., directed 3-cycle, `C_4`) and countably infinite graphs remain open.
+Networks without a hub and countably infinite networks are treated in the later parts of this file.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -329,38 +354,13 @@ def Strat {n : ℕ} (G : Network n) : Type :=
 /-- Strong-recursion action of agent `i` at time `t` under private LLRs `L`. -/
 def action {n : ℕ} (G : Network n) (q : Strat G) (L : Fin n → ℝ) : ℕ → Fin n → Bool
   | t, i =&gt; q i t (L i) (fun s m =&gt; action G q L s.val m.val)
-termination_by t _ =&gt; t
-decreasing_by exact s.isLt
-
-/-- Decoupled action where agent `j`'s actions are replaced by a deterministic sequence `hj`. -/
-def actionFix {n : ℕ} (G : Network n) (q : Strat G) (j : Fin n) (hj : ℕ → Bool)
-    (L : Fin n → ℝ) : ℕ → Fin n → Bool
-  | t, i =&gt;
-    if i = j then hj t
-    else q i t (L i) (fun s m =&gt; actionFix G q j hj L s.val m.val)
-termination_by t _ =&gt; t
-decreasing_by exact s.isLt
-
-/-- `actionFix` does not depend on `L j`. -/
-lemma actionFix_indep {n : ℕ} (G : Network n) (q : Strat G) (j : Fin n) (hj : ℕ → Bool)
-    (L₁ L₂ : Fin n → ℝ) (hother : ∀ i : Fin n, i ≠ j → L₁ i = L₂ i) :
-    ∀ t i, actionFix G q j hj L₁ t i = actionFix G q j hj L₂ t i := by
-  intro t
-  induction t using Nat.strong_induction_on with
-  | ind t ih =&gt;
-    intro i
-    rw [actionFix, actionFix]
-    by_cases hij : i = j
-    · simp [hij]
-    · simp only [hij, ite_false]
-      rw [hother i hij]
--- ... (1194 more lines on GitHub)</code></pre></details></section>
+-- ... (2648 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
-<p>The model and the theorems named above are from Mossel, Sly and Tamuz. Some cases follow from their work. The case in which the choices settle is their Theorem E.3. For certain infinite networks the conjecture follows from their Theorem 1, and for people who do not look ahead, on infinite networks with a bounded number of neighbours, from an earlier paper of the same authors (arXiv:1207.5893).</p></section>
+<p>The model and Theorems 5.1 and E.3 are from Mossel, Sly and Tamuz, who rely there on results of Rosenberg, Solan and Vieille. For countably infinite strongly connected networks the answer follows from Proposition 2 of the 2020 paper named above (preprint arXiv:1207.5895). Its introduction speaks of any strongly connected network; the proposition and its proof are in a setting with countably infinitely many people, and for finite groups the same paper gives a bound that goes to zero as the group grows, not zero. An earlier paper (arXiv:1207.5893) treats people who do not look ahead and leaves indifference of everybody possible.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>On 26 December 2026 we read the titles of the <span class="math-inline">$80$</span> works that OpenCitations lists as citing the article, looked into later papers of the authors and a survey of social learning, and searched the web and arXiv. A second search was made by an AI session that had no part in the solution. We found no earlier answer for finite networks. The printed article could not be opened, so the quote is from the arXiv version. The survey of learning in social networks by Golub and Sadler was not read, and Google Scholar was not used.</p></section>
+<p>On 28 December 2026 we searched arXiv, Zenodo, HAL, Crossref and hexagonmath.org and the web, and read the 2020 paper in the authors' preprint of 27 September 2019. The journal version could not be opened without a subscription. We found no earlier proof for finite networks. The survey by Golub and Sadler was not read, and Google Scholar was not used.</p></section>
 <section class="section-card"><h2>The proof</h2>
-<p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/PROOF.md">PROOF.md</a>. An AI session that had no part in the first solution held the formal statement against the printed words. The same session had found a gap in an earlier proof for all networks and proposed the proof that is given here. No human referee has examined it.</p></section>
+<p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/PROOF.md">PROOF.md</a>. An AI session that had no part in the solution held the formal statements against the printed words. No human referee has examined it.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>

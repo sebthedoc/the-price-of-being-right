@@ -1173,10 +1173,10 @@
     "question": "When do two like-minded traders move a price as far as one trader with both budgets?",
     "source": "Devanur, Dudík, Huang and Pennock",
     "place": "arXiv 1510.02045, version 1, 2015, Section 5, page 8 of the file",
-    "answer": "Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open.",
+    "answer": "Yes for the quadratic market maker and, along price paths as in the authors' definition, for log-partition cost functions, with any finite set of outcomes. For other market makers it is shown only along price paths that stay strictly inside the set of average payoffs; the rest stays open.",
     "theorems": [
-      "DDHP.quadratic_acute_angles_necessary"
-    ],
+    "DDHP.quadratic_acute_angles_necessary"
+   ],
     "edition": "v53.27",
     "part": true
   },
@@ -2264,18 +2264,21 @@
   },
   {
     "name": "mossel-sly-tamuz-2015-limit-indifference-zero",
-    "title": "People who learn from each other do not stay undecided if somebody sees everybody",
+    "title": "People who learn from each other do not stay undecided for ever",
     "question": "Can people who learn from each other stay undecided for ever?",
     "source": "Mossel, Sly and Tamuz",
     "place": "Econometrica 83, 2015, Section 5 (page 12 of arXiv:1209.5527v2)",
-    "answer": "A part: yes for every finite connected network in which somebody observes everybody, in every equilibrium in pure strategies. There the chance that a person is left indifferent for ever is zero. For other networks the question stays open.",
+    "answer": "Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020.",
     "theorems": [
-      "MSTHubTheorem.hub_no_limit_indifference",
-      "MSTHubTheorem.concrete_P3_hub_theorem"
-    ],
+    "MSTHubTheorem.conjecture_given_agreement",
+    "MSTHubTheorem.common_limit_action",
+    "MSTHubTheorem.conjecture_mixed_given_agreement",
+    "MSTHubTheorem.conjecture_countable_given_agreement",
+    "MSTHubTheorem.hub_no_limit_indifference"
+   ],
     "edition": "v53.36",
-    "part": true,
-    "main": "HubTheorem.lean"
+    "part": false,
+    "main": "Main.lean"
   },
   {
     "name": "celen-kariv-2004-welfare-monotonicity",

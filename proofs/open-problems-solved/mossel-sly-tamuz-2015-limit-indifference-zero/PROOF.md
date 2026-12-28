@@ -1,65 +1,64 @@
-# Nobody stays undecided for ever if somebody observes everybody
+# Problem 142: nobody stays undecided for ever, on every strongly connected network
 
-The question is from Elchanan Mossel, Allan Sly and Omer Tamuz, Strategic Learning and the Topology of Social Networks, Econometrica 83, 2015, Section 5. The file `HubTheorem.lean` proves the theorem below. The step to equilibria after it is on paper and uses theorems of the article.
+Source: Mossel, Sly, Tamuz, Strategic Learning and the Topology of Social Networks, arXiv 1209.5527v2, Section 5: "a reasonable conjecture is that the probability that B^i_infinity = {0,1} is zero, but we are not able to prove this."
 
-## The model
+What Lean checks, and what it does not: [Main.lean](Main.lean) proves the lemma and the step to the conjecture for finite networks with pure strategies (`conjecture_given_agreement`, `common_limit_action`), for finite networks with mixed strategies (`conjecture_mixed_given_agreement`) and for countably infinite networks (`conjecture_countable_given_agreement`). Theorems 5.1 and E.3 of the article are named hypotheses in these statements (`h51`, `hE3`; the mixed and infinite ones use only the part of E.3 about indifference). They are not proved in Lean, and Lean does not define an equilibrium. Lean 4.36.0 with Mathlib accepts the file (28 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound.
 
-There are $n$ people. The state $S$ is $0$ or $1$ with probability $\frac{1}{2}$ each. Person $j$ observes the people in a set $N(j)$, which contains $j$. At the start $j$ gets a private signal. We describe it by the logarithm $L_j$ of the odds that it gives for the state $1$. Given $S=0$ the numbers $L_1,\ldots,L_n$ are independent with a law $\nu_0$ without atoms. Given $S=1$ they are independent with the law $\nu_1$ that has the density $e^x$ with respect to $\nu_0$. This is what it means that $L_j$ is the logarithm of the odds.
+## Setting (the article's Section 4)
 
-In each period $t=0,1,2,\ldots$ everybody chooses $0$ or $1$. A pure strategy of $j$ is a rule that gives the choice in each period from $L_j$ and the earlier choices of the people in $N(j)$. Let $H$ be the list of the choices of all people in all periods, and $H_j$ the part of it that $j$ observes, which includes the own choices. What $j$ ever knows is $(L_j,H_j)$.
+S is 0 or 1 with probability 1/2 each. Given S, the signals W_i are i.i.d. with law mu_S; mu_0 and mu_1 are mutually absolutely continuous; the private belief I_i = P(S=1 | W_i) has a non-atomic law. Each agent i observes the actions of the finite set N(i), which contains i. Strategies may be mixed; the random strategies Q_i are independent of each other and of (S, W). Put L_i = log(dmu_1/dmu_0)(W_i), the log odds of I_i. F_i is all that i ever learns (own signal, own strategy, the actions observed), and B_i = argmax P(S=s | F_i). C_i is the set of actions i takes infinitely often.
 
-*Theorem.* Let some person $k$ observe everybody. Let $E$ be an event that is determined by $H$, and suppose that almost surely on $E$
+## Beliefs in place of signals
 
-$$\mathrm{P}(S=1|L_j,H_j)=\frac{1}{2}\quad\text{for every }j.$$
+The article's information is F_i = sigma(I_i, Q_i, observed actions) (p. 12), and strategies depend on I_i (p. 10). So sigma(W_j) need not lie in F_j. In the Lemma and Theorem read W_j := L_j = log(I_j/(1-I_j)). Given S these are independent, and L_j is the log likelihood ratio of its own law. E is a function of (L, Q) by induction on time. F_j may be completed, so that E in F_j up to null sets is enough.
 
-Then $\mathrm{P}(E)=0$. The strategies need not be an equilibrium.
+## A step of the article's Theorem E.3 (pp. 27-29)
 
-*The idea.* A person with belief one half has a private signal that exactly balances what the others' choices say. So whoever sees these choices can read off the signal. This holds for everybody, so the choices reveal all signals. The person who sees all choices then knows all signals and still has the belief one half. So the signals add up to zero, and this has probability zero.
+Claim E.1 sets Y_t = log ratio of P[A^N(i)_[0,t) | A^i_[0,t), Q^i, S] and states P[A^N(i) | I_i, Q^i, S] = P[A^N(i) | A^i, Q^i, S]. Since i is in N(i) and i's actions depend on the others' actions, conditioning on A^i is not the same as conditioning on I_i, and the equality fails in general. Repair: for a history h of N(i) let g_s(h) be the probability, given S = s, that the agents other than i produce h on N(i)\{i} when i's actions are fixed to h_i. Their signals and strategies are independent of (I_i, Q_i) given S, so
+P[h | I_i, Q_i, S=s] = 1{i plays h_i on h} g_s(h).
+Hence Z_t = Z_0 + Y_t with Y_t = log g_1/g_0. Y_t converges because Z_t does, and on {A^i = a} its limit is a function of (a, the others' signals and strategies). The rest of the proof of E.3 is unchanged. It needs finite out-degrees, not strong connectivity.
 
-## Step 1. The odds of one person split into two parts
+## Lemma (no network, no equilibrium)
 
-Fix a person $j$ and a period $t$, and let $h$ be a possible list of the choices that $j$ observes before $t$. The event that $h$ occurs is the intersection of two events. The first is that the own choices of $j$ in $h$ are those that the strategy gives for $L_j$ and $h$. It depends on $L_j$ only. The second is that the others choose as in $h$ when $j$ is made to choose as in $h$. It depends on the other signals only. Let $c_s(h)$ be the probability of the second event given $S=s$. Given $S$ the signals are independent. So, by the rule of Bayes, if $h$ has occurred,
+Let finitely many agents j = 1..n have signals as above (conditionally independent given S is enough; the laws may differ). Let Q be randomness independent of (S, W), and F_j sigma-fields with sigma(W_j) inside F_j inside sigma(W, Q). Let E be an event, a function of (W, Q), such that for every j: E belongs to F_j and P(S=1 | F_j) = 1/2 on E. Then L_1 + ... + L_n = 0 almost surely on E. If some L_j is non-atomic given S, then P(E) = 0.
 
-$$\ln\frac{\mathrm{P}(S=1|L_j,h)}{\mathrm{P}(S=0|L_j,h)}=L_j+Y_j(t),\qquad Y_j(t)=\ln\frac{c_1(h)}{c_0(h)}.\tag{1}$$
+Proof. Write s = 2 S - 1. For every bounded F_j-measurable g,
+E[1_E g s] = E[1_E g (2 P(S=1|F_j) - 1)] = 0. (1)
 
-The important point is that $Y_j(t)$ is a function of the observed choices only.
+Integrability. Take g = min(|L_j|, m) 1{L_j < 0}. By (1) the expectation of g on E with S=0 equals that with S=1, so E[1_E g] = 2 E[1_E g 1{S=1}] <= E_mu1[min(|L_j|,m) 1{L_j<0}] <= E_mu0[e^{L_j} |L_j| 1{L_j<0}] <= 1/e. The same with L_j > 0 and S = 0 gives a bound E_mu1[e^{-L_j} L_j 1{L_j>0}] <= 1/e. Let m grow: E[1_E |L_j|] <= 2/e.
 
-## Step 2. On E the choices reveal every signal
+So (1) holds with g = L_j (truncate and use dominated convergence). Summing over j, with T = L_1 + ... + L_n:
+E[1_E T s] = 0.
+1_E and T are functions of (W, Q), and E[s | W, Q] = tanh(T/2), because the signals are conditionally independent. Hence
+E[1_E T tanh(T/2)] = 0.
+The function t tanh(t/2) is positive except at t = 0. So T = 0 almost surely on E. Given S and the other signals, T = 0 fixes L_j to one value, which has probability zero if L_j is non-atomic. QED
 
-As $t$ grows, the belief of $j$ converges almost surely to the belief given everything that $j$ ever observes (the theorem of Lévy). On $E$ this limit is $\frac{1}{2}$, so the odds in (1) tend to $1$ and $L_j+Y_j(t)\to0$. Put
+## Theorem (the conjecture)
 
-$$L_j'=-\liminf_{t\to\infty}Y_j(t),$$
+Let the network be strongly connected, finite or countably infinite, and let the strategies be an equilibrium. Then P(B_i = {0,1}) = 0 for every agent i.
 
-and $L_j'=0$ where this is not finite. This is a function of $H$, and $L_j'=L_j$ almost surely on $E$. This holds for every $j$.
+What is used from the article, none of it assuming the conjecture: Theorem 5.2 (C_i inside B_i, Rosenberg, Solan and Vieille), Theorem 5.1 (all C_i are equal) and Theorem E.3 (B_i = C_i).
 
-## Step 3. The person who sees everybody
+Proof. By E.3 and 5.1 the events {B_i = {0,1}} and {C_j = {0,1}}, for all j, coincide up to null sets. Call it E. It belongs to every F_j, because j knows the own actions. On E both actions are taken infinitely often by j, so both are in B_j (5.2), that is P(S=1 | F_j) = 1/2.
 
-Person $k$ observes $H$. So the event $E$ and the numbers $L'=(L_1',\ldots,L_n')$ are known to $k$ in the limit. Let $A$ be a set of possible lists of signals. Then
+Finite network: the Lemma gives P(E) = 0.
 
-$$\mathrm{P}(S=1,E,L\in A)=\mathrm{P}(S=1,E,L'\in A)=\frac{1}{2}\mathrm{P}(E,L'\in A)=\frac{1}{2}\mathrm{P}(E,L\in A).$$
+Countably infinite network: take agents j = 1, 2, ... As above E[1_E s L_j] = 0 (the integrability bound holds for each j), so E[1_E Z_N] = 0 for Z_N = s (L_1 + ... + L_N)/N. Given S=1 the s L_j are i.i.d. with mean E_mu1[L], in (0, infinity]; given S=0 with mean -E_mu0[L], in (0, infinity]. Both are positive because mu_0 differs from mu_1 (the belief is non-atomic). The negative parts of s L_j are i.i.d. and integrable (mean at most 1 + 1/e), so their averages are uniformly integrable, and by the strong law Z_N tends to a positive limit, possibly infinite. Fatou's lemma, applied to Z_N plus the average of the negative parts, gives 0 = liminf E[1_E Z_N] >= E[1_E lim Z_N]. Hence P(E) = 0. QED
 
-The middle step holds because $k$ has the belief $\frac{1}{2}$ on $E$, and because $k$ knows whether $E$ and $L'\in A$ hold. Hence
+## Corollary
 
-$$\mathrm{P}(S=1,E,L\in A)=\mathrm{P}(S=0,E,L\in A).\tag{2}$$
+On every strongly connected network and in every equilibrium, almost surely there is one action that every agent takes from some time on (each agent from its own time). Reason: C_i = B_i is a single action, the same for all. The article notes, before this, that Theorem 5.1 does not exclude that no agent converges.
 
-## Step 4. The signals add up to zero
+## Where the conditions bite
 
-The strategies are pure, so all choices are functions of $L$, and so is $E$. By the law of the signals, the measure $\mathrm{P}(S=1,L\in\cdot)$ has the density $e^{L_1+\ldots+L_n}$ with respect to $\mathrm{P}(S=0,L\in\cdot)$. Take for $A$ the set where $L_1+\ldots+L_n\gt0$. Then the density is above $1$ on $A$, and (2) is possible only if $\mathrm{P}(S=0,E,L\in A)=0$. By (2), $\mathrm{P}(E,L\in A)=0$. In the same way $E$ has probability zero together with $L_1+\ldots+L_n\lt0$. So almost surely on $E$
+- Atoms: two agents with opposite binary signals of equal strength have T = 0 with positive probability. The conjecture needs non-atomic beliefs.
+- Conditional independence: with S = X xor Y for two fair bits X, Y, each belief is 1/2 while the pooled information decides S.
+- E must be known to everybody. Strong connectivity provides this.
 
-$$L_1+\ldots+L_n=0.$$
+## Not covered
 
-Given the state and the numbers $L_2,\ldots,L_n$, this fixes $L_1$ to one value, which has probability zero because the law has no atoms. So $\mathrm{P}(E)=0$. $\blacksquare$
+Networks that are not strongly connected. There the common event comes only for a group that all observe each other through paths. For a group that observes nobody outside it, and for a single agent observing others whose actions settle, the same proof applies. In general the members of a group may observe different outsiders whose actions are correlated, and the sum in the Lemma no longer gives the pooled log odds.
 
-Only step 3 uses that somebody observes everybody. Without such a person, steps 1 and 2 still say that on $E$ the choices reveal every signal. But then nobody needs to know all of them, and nothing says that a person who saw all choices would have the belief one half.
+## The idea in one line, and where it comes from
 
-## From the theorem to equilibria
-
-Let the network be finite and strongly connected, let person $k$ observe everybody, and take an equilibrium in pure strategies. Let $C_i$ be the set of choices that $i$ makes infinitely often, and $B_i$ the set of choices that are best for $i$ in the limit. The article shows, almost surely:
-
-- every choice in $C_i$ is in $B_i$ (Theorem 5.2);
-- all $C_i$ are the same set $C$ (Theorem 5.1);
-- $B_i=C_i$ outside the event $C=\lbrace0,1\rbrace$ (from the proof of Theorem E.3).
-
-Let $E$ be the event that $C=\lbrace0,1\rbrace$, that is, that $k$ makes both choices infinitely often. It is determined by $H$. On $E$ both choices are best for everybody, so everybody has the limit belief $\frac{1}{2}$. By the theorem $\mathrm{P}(E)=0$. Outside $E$ the set $B_i=C_i$ has one element. So $B_i=\lbrace0,1\rbrace$ has probability zero for every $i$. $\blacksquare$
-
-*Mixed strategies.* Let each person also have a private random number that does not depend on the state or on anything else, and let the choices depend on it. In step 1 the first event then depends on $L_j$ and the random number of $j$, and the second on the signals and random numbers of the others. So (1) holds with the same kind of $Y_j(t)$. Steps 2 and 3 do not change. In step 4, $E$ is a function of the signals and the random numbers, and the density is still $e^{L_1+\ldots+L_n}$. So the proof goes through. This remark is not in Lean.
+The test functions are the agents' own log odds; their sum has the sign of the posterior minus 1/2. This is the pattern of the dual criterion for separable securities, Theorem 7 of Ostrovsky, Information Aggregation in Dynamic Markets with Strategic Traders, Econometrica 80 (2012), page 2614, which the author traces to DeMarzo and Skiadas (1998, 1999). That criterion is stated there for finitely many states of information.
