@@ -25,7 +25,7 @@ import site_pages
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-PAGES = ('README.md', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html', 'docs/open-science.html')
+PAGES = ('README.md', 'OPEN_PROBLEMS_SOLVED.md', 'docs/our-results.html', 'docs/solved-problems.html', 'docs/disagreements.html', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html', 'docs/open-science.html')
 MARK = re.compile(r'<!--n:([a-z0-9_]+)-->(.*?)<!--/n-->', re.S)
 WORDS = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
@@ -141,6 +141,20 @@ def evidence():
     return {'ev_' + k: format(v, ',') for k, v in f.items()}
 
 
+def counts():
+    """Entries of the solved list by kind and the disagreement cases, counted from the rows of the two pages."""
+    kinds = re.findall(r'<tr data-kind="([a-z]+)"', (ROOT / 'docs/solved-problems.html').read_text(encoding='utf-8'))
+    c = {k: kinds.count(k) for k in ('whole', 'part', 'earlier', 'withdrawn')}
+    cases = len(re.findall(r'<tr id="disagreement-\d+"', (ROOT / 'docs/disagreements.html').read_text(encoding='utf-8')))
+    for p in sorted((ROOT / 'docs').glob('*.html')):
+        for m in re.finditer(r'content="[^"]*"', p.read_text(encoding='utf-8')):
+            for x in re.findall(r'\b(\d+) (?:solved open problems|Lean-checked open-problem results)', m.group()):
+                if int(x) != c['whole'] + c['part']:
+                    sys.exit('%s: a description says %s solved, the list has %d' % (p.name, x, c['whole'] + c['part']))
+    return {'solved': c['whole'] + c['part'], 'solved_full': c['whole'], 'solved_part': c['part'], 'earlier': c['earlier'],
+            'withdrawn': c['withdrawn'], 'entries': len(kinds), 'cases': cases}
+
+
 def figures():
     bad = []
     pages = json.loads((HERE / 'pages.json').read_text(encoding='utf-8'))
@@ -194,6 +208,7 @@ def figures():
     f['latest'] = site_pages.latest()
     f.update(checks(items, ledger, claims))
     f.update(evidence())
+    f.update(counts())
     for i in range(1, 10):
         f['pages_part%d' % i] = n(str(next((ROOT / PARTS).glob('the-theory-part-%d-*.pdf' % i)).relative_to(ROOT)))
     for k in ('reviews', 'works'):

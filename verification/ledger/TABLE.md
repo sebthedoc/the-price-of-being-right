@@ -2,11 +2,11 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5942 items, 11285 records.
+5943 items, 11286 records.
 
 | State | Items |
 |---|---:|
-| verified | 2810 |
+| verified | 2811 |
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
@@ -5254,6 +5254,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sg:lem:mix` | Lemma on mixed rules | own-derivation | 2026-12-24 14:10 | not recorded | pass | 3 |
 | `sg:thm:ex` | Recheck of (iv) | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
 | `sg:thm:exist` | Existence theorem | own-derivation | 2026-12-24 14:00 | not recorded | pass | 1 |
+| `site-counts` | Current counts on public pages against the list rows | source-check | 2026-12-28 23:58 | claude-sonnet-5-6 | pass | 1 |
 | `sl:thm:many` | Changed parts of sl:thm:many | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `sl:thm:one` | One trader who pays for learning | proof-read | 2026-12-25 11:58 | claude-opus-5-6 | pass | 2 |
 | `so:cor:quad` | Second order: repairs read | proof-read | 2026-12-25 19:27 | claude-opus-5-6 | pass | 4 |

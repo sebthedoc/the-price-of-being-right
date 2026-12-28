@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.177, 28 December 2026, 21:57 UTC
+
+Edition v53.177: Counts brought up to date: the front page and the Results page gave 222 entries for the solved list (now 239), and the front page and README.md linked to 10 disagreements (now 24). These counts are now computed from the rows of the lists and checked at each release. No claim is changed.
+
 ## v53.176, 28 December 2026, 20:56 UTC
 
 Edition v53.176: Disagreements page: a twenty-fourth case, Galeotti, Goyal, Jackson, Vega-Redondo and Yariv (Review of Economic Studies, 2010), Proposition 5, second sentence. The page now lists 24 cases; counts of solved problems are unchanged.
