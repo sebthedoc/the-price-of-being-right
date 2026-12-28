@@ -92,6 +92,18 @@ So if the cost falls to an eighth, the lead falls to about a third and the typic
 
 *What it does not say.* Not that every hard price is wrong. It says that "nobody can beat it" is no proof that it is right. Somebody who knew all the parts could beat this price by far, so it lasts only where putting them together is dear.
 
+*How far this can go.* The error of result 2 belongs to one kind of equilibrium. A limit holds in any of them. Let the value be a sum of $m$ parts that are uncorrelated, of mean zero and of equal size, and let $V_0$ be its variance. Let each kind of trader know the price and its own part, let trading costs be as in result 1, and let no kind gain by hiring more, so that the mean square of its lead over the price is at most $2k$. Then, for any law of the parts and any price that rests on public information,
+
+$$
+V\le k+\sqrt{k^2+2k(m-1)V_0}
+$$
+
+With one part this is $2k$, as in result 1. For $k\le V_0/(2m)$ a market with one round of trade, normal news, and a market maker who sets the price at what the public expects and takes the rest of the orders reaches the limit. In the example the limit is 5.5 per cent with two parts and 9.5 with ten, against 3.5 and 7.1 above. As the cost falls, the limit falls with its square root and the error of result 2 with its power 2/3. The limit needs uncorrelated parts that add up. If the value is the product of two independent signs, no kind can expect anything, and the error stays at $V_0$ however small the cost is.
+
+*Known, and ours.* For prediction by two parties with bounded additive parts, Collina and others (arXiv 2504.06075, 2025, Theorems 3.3, 3.6 and 3.8) showed that if neither can improve on a forecast, the forecast is close to the best that both could do together, with a square-root rate that cannot be improved in general. So the rate is not ours. Ours are the exact constant for $m$ uncorrelated parts of equal size, without bounds on the parts, and a market that reaches it. We found no earlier statement of this form.
+
+*Proof.* Checked by the proof assistant [Lean](proofs/lean/core-results/Result2Limit.lean) in the language of vectors (two theorems, the limit and the example that reaches it); the step to random variables and to the market is on paper.
+
 ### 3. Better means of correction can end in the worst price
 
 This happens if those who lose to the correctors give up at a loss below what a perfectly right price would cost them, and the correctors are many, small, and do not reckon with that.

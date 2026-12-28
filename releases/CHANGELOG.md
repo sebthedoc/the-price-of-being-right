@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.149, 28 December 2026, 07:29 UTC
+
+Edition v53.149: Result 2 now says how far its error can go: with uncorrelated parts of equal size, no price resting on public information can be wrong by more than a limit of square-root form when no kind of trader can gain by hiring more, and a simple market reaches it. The rate is known from Collina and others; the exact constant and the market are ours. The vector-language theorems are checked in Lean. Counts unchanged.
+
 ## v53.148, 28 December 2026, 06:56 UTC
 
 Edition v53.148: Corrections. Problem 209 (Anderson and Holmberg) is withdrawn from the solved list: the Lean theorems are correct but concern a related finite-signal model and do not answer the authors' question, which is listed as open again (T2-29). The summary sentence now says that proofs are checked in Lean in whole or in part and that each entry says which. Open question T3-28 is retitled and its source corrected. Counts: 232 solved, 182 in full and 50 in part.

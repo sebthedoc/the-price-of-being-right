@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5918 items, 11255 records.
+5919 items, 11256 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 231 |
+| changed | 232 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -175,6 +175,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `srev-brev-randomised` | REV > 2.2007 max{SREV, BREV}, randomised (partial). Gate read PROOF.md 4208364b; one attribution sentence added afterwards by the author | proof-read | 2026-12-28 00:03 | not recorded | pass | 1 |
 | `ss-existence` | Sannikov-Skrzypacz: stationary linear equilibrium exists for every N>=3 | lean | 2026-12-28 03:25 | claude-sonnet-5-6 | pass | 1 |
 | `t260-threshold` | Order book with N>=2 insiders: computer-assisted existence and non-existence | proof-read | 2026-12-28 03:20 | claude-sonnet-5-6 | pass | 1 |
+| `theory-partial-knowledge` | limit on the error when each corrector knows one part | lean | 2026-12-28 09:05 | claude-sonnet-5-6 | pass | 1 |
 | `tontine-ms-conj7` | Milevsky-Salisbury Conjecture 7 (uniqueness part) is false | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `tournament-hmw-conj42` | Hegarty-Martinsson-Wedin Conjecture 4.2 (A*_n = A_n) is false at n=4 | lean | 2026-12-27 14:00 | claude-sonnet-5-6 | pass | 1 |
 | `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 19 |
