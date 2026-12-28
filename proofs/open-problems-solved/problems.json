@@ -1784,25 +1784,12 @@
     "question": "Can the revenue of a first-price auction with learning bidders fall to its lower bound?",
     "source": "Zhang",
     "place": "arXiv 2610.24901, version 1, 2026, Section 7, page 25, and the conclusion, page 30",
-    "answer": "No equilibrium reaches the bound unless all buyers always have the same value. If the buyers are treated alike by the distribution of values, the least revenue is known exactly.",
+    "answer": "No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly.",
     "theorems": [
-      "Zhang2026FPA.R_mu_unif_eq_Rmu",
-      "Zhang2026FPA.R_mu_unif_strict_dec_pos",
-      "Zhang2026FPA.uniform_bottom_quantile_lb",
-      "Zhang2026FPA.eq23_unif",
-      "Zhang2026FPA.theorem4_lower_bound_unif_n2",
-      "Zhang2026FPA.exact_attainment_impossible_n2",
-      "Zhang2026FPA.v2_uniform_marginal",
-      "Zhang2026FPA.v2_isUniform01",
-      "Zhang2026FPA.actualRev_eq",
-      "Zhang2026FPA.actualPayoff1_eq",
-      "Zhang2026FPA.actualDev1_le_actualPayoff1",
-      "Zhang2026FPA.actualPayoff2_eq_actualPayoff1",
-      "Zhang2026FPA.actualDev2_le_actualPayoff2",
-      "Zhang2026FPA.pooling_reversal_attains_infimum",
-      "Zhang2026FPA.exact_attainment_impossible_witness_pooling",
-      "Zhang2026FPA.pooling_reversal_exact_crg_infimum"
-    ],
+    "B59.lower_bound",
+    "B59.revenue_guarantee",
+    "B59.attained_only_if_common"
+   ],
     "edition": "v53.31",
     "part": false
   },
@@ -2645,7 +2632,7 @@
     "question": "Must a continuous price depend on value and supply through one linear mix, even if it moves like a Cantor function?",
     "source": "Breon-Drish",
     "place": "Online Appendix (23 January 2015) of an article in the Review of Economic Studies 82, 2015, Proposition 2.2, page 12, footnote 5",
-    "answer": "Yes if the market clears in every state, no if it clears only with probability one. We did not read the definition in the printed article. The author's online appendix, where the conjecture is printed, states no definition of its own.",
+    "answer": "In part. Paper proofs: yes if the market clears in every state, no if it clears only with probability one. Lean checks only the core step of the first part. We did not read the definition in the printed article.",
     "theorems": [
     "BreonDrishAE.price_depends_on_mix",
     "BreonDrishCantorV2.focReduced_root_implies_both_sides_pos",
@@ -2654,7 +2641,7 @@
     "BreonDrishCantorV2.symTwoPoint_foc_zero"
    ],
     "edition": "v53.39",
-    "part": false,
+    "part": true,
     "main": "Main_v2.lean"
   },
   {
@@ -3070,7 +3057,7 @@
     "question": "When information becomes very precise, do dark-pool participation and adverse selection decrease with precision?",
     "source": "Ye",
     "place": "arXiv:1612.08486v1, Remark 1, page 28 (27 December 2016)",
-    "answer": "Part only. For the model of arXiv:1612.08486v1 with deterministic liquidity demands Z+ = Z- = 5, uniform delay cost G(d) = d/2 on [0, 2], fundamental scale 1, informed mass 1, and total liquidity mean 10, there is a unique equilibrium for all sufficiently small signal noise, and both dark-pool adverse selection and net informed dark-pool participation strictly increase with information precision as noise tends to zero.",
+    "answer": "Part only. Both can happen: proved increasing in one instance and decreasing on a branch in others (paper proofs); the constant-demand case is Lean-checked.",
     "theorems": [
       "YeDarkPoolsFull.ye_dark_pools_high_precision_monotone"
     ],
@@ -3202,8 +3189,8 @@
     "title": "Instant arbitrage in the presence of jumps (restricted 1D class on paper; continuous-R singular L^1 Gronwall in Lean)",
     "question": "In the presence of jumps, can one construct an instant arbitrage on [0, epsilon], i.e., a non-constant wealth process that never falls below its initial capital?",
     "source": "Karatzas and Kardaras",
-    "place": "Finance and Stochastics 11(4), 447-493 (2007); arXiv:0803.1877, Remark 3.17, pp. 26-27; doi:10.1007/s00780-007-0047-3",
-    "answer": "Part only (partial negative answer on paper for a restricted 1D class; upgraded in v53.73 to continuous-R Mathlib formalization of the survival cone, singular L^1 Gronwall uniqueness, and s^(-1/2) drift specialization). For a 1D quasi-left-continuous semimartingale on [0, epsilon] with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds c_-, c_+ > 0, a predictable survival-cone bound and Doleans-Dade uniqueness force W_t = 1 a.s. (no zero-cushion instant arbitrage). Main.lean (Main_r2.lean, commit 3131305d3, Lean 4.36 + Mathlib, 14/14 theorems strictly standard axioms) proves the continuous-R jump survival cone, sharp two-sided iff, singular L^1 continuous Gronwall uniqueness, quantitative exponential Gronwall bound, s^(-1/2) drift specialization, and four real witnesses. Probability spaces, filtrations, cadlag jump paths, stochastic integrals, Doleans-Dade uniqueness, non-quasi-left-continuous processes, vanishing jump sizes, and multidimensional markets (d > 1) remain open.",
+    "place": "Finance and Stochastics 11(4), 447-493 (2007); arXiv:0803.1877, Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877); doi:10.1007/s00780-007-0047-3",
+    "answer": "Part only (partial negative answer on paper for a restricted 1D class; upgraded in v53.73 to continuous-R Mathlib formalization of the survival cone, singular L^1 Gronwall uniqueness, and s^(-1/2) drift specialization). For a 1D quasi-left-continuous semimartingale on [0, epsilon] with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds c_-, c_+ > 0, a predictable survival-cone bound and Doleans-Dade uniqueness force W_t = 1 a.s. (no zero-cushion instant arbitrage). Main.lean (Main_r2.lean, commit 3131305d3, Lean 4.36 + Mathlib, 14/14 theorems strictly standard axioms) proves the continuous-R jump survival cone, sharp two-sided iff, singular L^1 continuous Gronwall uniqueness, quantitative exponential Gronwall bound, s^(-1/2) drift specialization, and four real witnesses. Probability spaces, filtrations, cadlag jump paths, stochastic integrals, Doleans-Dade uniqueness, non-quasi-left-continuous processes, vanishing jump sizes, and multidimensional markets (d > 1) remain open. Further, on paper and not in Lean: The answer is not always. There is a market whose price only jumps, in which the candidate for the growth-optimal strategy cannot be integrated from time 0 and yet there is no instant arbitrage. In a family of such markets, where the upward jumps are not identically zero and the tail of the log gain falls by no more than a fixed factor when its argument is doubled, instant arbitrage exists exactly when the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss. Without that regularity the rule fails. In any market, if the gains of the candidate strategy at jumps are bounded, instant arbitrage exists. The examples are for the filtration of the jumps and use jumps whose intensity is unbounded near time 0. The book of the authors from 2021 was not opened.",
     "theorems": [
       "KK2007Remark317.jump_survival_cone",
       "KK2007Remark317.jump_survival_abs_bound",
@@ -4031,6 +4018,21 @@
     "OrderBook.no_equilibrium_competition"
    ],
    "edition": "v53.121",
+   "part": false,
+   "main": "Main.lean"
+  },
+  {
+   "name": "daley-kreinin-trengove-conjecture-i",
+   "title": "Is the largest mean wait in the GI/GI/1 queue the constant-service value plus a variance term (Conjecture I of Daley, Kreinin and Trengove)?",
+   "question": "Is the largest mean wait in the GI/GI/1 queue the constant-service value plus a variance term (Conjecture I of Daley, Kreinin and Trengove)?",
+   "source": "Daley, Kreinin and Trengove",
+   "place": "D. J. Daley, A. Ya. Kreinin and C. D. Trengove (1992), Conjecture I, eq. (10.9a), p. 209.",
+   "answer": "No. Variability of the service times can add more to the worst mean wait than the conjectured formula allows. Lean-checked. The gap is extremely small: a disproof, not a practical effect.",
+   "theorems": [
+    "DKT.conjectureI_false",
+    "DKT.dkt_gap"
+   ],
+   "edition": "v53.123",
    "part": false,
    "main": "Main.lean"
   }

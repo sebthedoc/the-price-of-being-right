@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.123, 28 December 2026, 01:57 UTC
+
+Edition v53.123: Problem 239: Conjecture I of Daley, Kreinin and Trengove on the mean wait in the GI/GI/1 queue is false (Lean-checked; the gap is tiny). Problem 111 now has Lean proofs of its main claims (lower bound, the exact value for alike buyers, and when the article's bound is reached with a common value law). Problem 165 is counted as solved in part again, because Lean covers only part of its results. Problem 194 is corrected: its constant-demand instance lies outside the paper's assumptions; an instance within them is proved on paper, and on other primitives both quantities can decrease. Problem 200 gains further paper proofs and a corrected citation. Counts: 226 solved, 173 in full and 53 in part.
+
 ## v53.122, 28 December 2026, 01:41 UTC
 
 Edition v53.122: Two problems go from part to solved. Problem 165 (Breon-Drish): a continuous price depends on one linear mix if the market clears in every state, and need not if it clears only with probability one; a paper proof, with only its core step in Lean, and the printed definition was not read. Problem 111 (Zhang): the article's revenue bound for first-price auctions is reached only if all buyers always have the same value, and the least revenue is known exactly for alike buyers, where a small reserve price strictly raises it; paper proofs. Counts: 225 solved, 173 in full and 52 in part.

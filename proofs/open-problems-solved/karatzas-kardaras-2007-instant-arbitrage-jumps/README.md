@@ -1,8 +1,12 @@
-# Problem 200 (Part): Karatzas and Kardaras (2007), Remark 3.17 — Instant Arbitrage in the Presence of Jumps
+# Problem 200 (Part): Karatzas and Kardaras (2007), Remark 4.17: Instant Arbitrage in the Presence of Jumps
 
-**Paper:** Ioannis Karatzas and Constantinos Kardaras, *The numeraire portfolio in semimartingale financial models*, *Finance and Stochastics* 11(4), 447-493 (2007), `arXiv:0803.1877`, Remark 3.17 (pp. 26-27), `10.1007/s00780-007-0047-3`.
+**Paper:** Ioannis Karatzas and Constantinos Kardaras, *The numeraire portfolio in semimartingale financial models*, *Finance and Stochastics* 11(4), 447-493 (2007), `arXiv:0803.1877`, Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877), `10.1007/s00780-007-0047-3`.
 
 **Status:** Part only (partial negative answer on paper for a restricted 1D class; continuous-`ℝ` Mathlib formalization of the survival cone, singular `L^1` Gronwall uniqueness, and `s^{-1/2}` drift specialization in Lean).
+
+## Further results
+
+Further results, proved on paper and not checked in Lean. The answer is not always. There is a market whose price only jumps, in which the candidate for the growth-optimal strategy cannot be integrated from time 0 and yet there is no instant arbitrage. In a family of such markets, where the upward jumps are not identically zero and the tail of the log gain falls by no more than a fixed factor when its argument is doubled, instant arbitrage exists exactly when the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss. Without that regularity the rule fails. In any market, if the gains of the candidate strategy at jumps are bounded, instant arbitrage exists. The examples are for the filtration of the jumps and use jumps whose intensity is unbounded near time 0. The book of the authors from 2021 was not opened. Statements and proofs: [PROOF-GENERAL.md](PROOF-GENERAL.md).
 
 ## What is proved on paper vs. what Lean checks (`Main.lean`, upgraded in v53.73)
 

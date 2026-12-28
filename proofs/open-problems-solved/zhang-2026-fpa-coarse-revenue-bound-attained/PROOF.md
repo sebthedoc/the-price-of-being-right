@@ -1,6 +1,6 @@
 # The lower bound on the revenue of a first-price auction is not reached, but it can be exact
 
-Question of Zhang, Coarse Revenue Guarantee in First Price Auction and Beyond, arXiv 2610.24901, version 1, Section 7, page 25, and page 30. The file `Main.lean` proves parts 1 and 2 for two buyers and uniform values.
+Question of Zhang, Coarse Revenue Guarantee in First Price Auction and Beyond, arXiv 2610.24901, version 1, Section 7, page 25, and page 30. The file `TwoBuyers.lean` proves parts 1 and 2 for two buyers and uniform values.
 
 ## Setting
 Two buyers have values $v_1,v_2$, each uniform on $[0,1]$, with any joint distribution. They bid $a_1,a_2\ge0$. The higher bid wins and is paid, and equal bids win with the chance $\frac{1}{2}$ each. A joint distribution of values and bids is an equilibrium here if for each buyer $i$ the mean payoff $K_i$ is at least the mean payoff from any one fixed bid $\delta\ge0$ against the bids of the other. The mean revenue is $\text{Rev}=E[\max(a_1,a_2)]$. Let $m_2=E[\max(v_1,v_2)]$ and

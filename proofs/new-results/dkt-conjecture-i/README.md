@@ -1,5 +1,7 @@
 # Daley, Kreinin and Trengove Conjecture I for the mean wait in the GI/GI/1 queue is false
 
+The disproof for small interarrival variance is now Lean-checked by a separate argument: see [Problem 239](../../open-problems-solved/daley-kreinin-trengove-conjecture-i/README.md). The other statements below are not.
+
 Status: Paper proof with an interval-arithmetic certificate, checked by an independent AI reviewer; not machine-checked, not refereed. We claim no priority.
 
 Source: D. J. Daley, A. Ya. Kreinin and C. D. Trengove (1992), Conjecture I, eq. (10.9a), p. 209. [Scan](https://www.columbia.edu/~ww2040/8100F16/Daley_Kreinin_Trengove_1992.pdf#page=33).

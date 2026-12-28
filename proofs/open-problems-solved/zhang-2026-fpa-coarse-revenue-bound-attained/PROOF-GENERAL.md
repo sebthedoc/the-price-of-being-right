@@ -1,6 +1,6 @@
 # The lowest revenue of a first-price auction: found when buyers are alike, reached only with common values: general theorems and proofs
 
-Source of the question: Linchen Zhang, "Coarse Revenue Guarantee in First Price Auction and Beyond", arXiv 2610.24901v1; page numbers are PDF pages. Paper proofs; Lean checks one step of the general argument ([EqualityStep.lean](EqualityStep.lean)). All statements about attaining the article's bound assume, as the article does, marginals with continuous positive densities. The formula for alike buyers needs no density. Checked by a second AI agent; not refereed. We found no earlier statement (arXiv, Zenodo, hexagonmath; citing works could not be listed); the paper is ten weeks old.
+Source of the question: Linchen Zhang, "Coarse Revenue Guarantee in First Price Auction and Beyond", arXiv 2610.24901v1; page numbers are PDF pages. Paper proofs. Lean checks Theorem 1, Theorem 2 for exchangeable priors and Theorem 4 for a common marginal without atoms ([Main.lean](Main.lean)), and one step of the general argument ([EqualityStep.lean](EqualityStep.lean)). All statements about attaining the article's bound assume, as the article does, marginals with continuous positive densities. The formula for alike buyers needs no density. Checked by a second AI agent; not refereed. We found no earlier statement (arXiv, Zenodo, hexagonmath; citing works could not be listed); the paper is ten weeks old.
 
 ## 1. Setting
 

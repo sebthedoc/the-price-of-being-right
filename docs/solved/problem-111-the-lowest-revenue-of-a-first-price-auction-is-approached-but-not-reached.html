@@ -7,10 +7,10 @@
   <title>Problem 111: The lowest revenue of a first-price auction: found when buyers are alike, reached only with common values | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 111: The lowest revenue of a first-price auction: found when buyers are alike, reached only with common values">
-  <meta property="og:description" content="No equilibrium reaches the bound unless all buyers always have the same value. If the buyers are treated alike by the distribution of values, the least revenue is known exactly.">
+  <meta property="og:description" content="No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-111-the-lowest-revenue-of-a-first-price-auction-is-approached-but-not-reached.html">
-  <meta name="description" content="No equilibrium reaches the bound unless all buyers always have the same value. If the buyers are treated alike by the distribution of values, the least revenue is known exactly.">
+  <meta name="description" content="No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -262,7 +262,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <blockquote class="exact-quote"><p>"Away from common values, the paper gives only a lower bound on the guarantee, and it is not known whether the bound is attained, or by which coupling of bids and values."</p></blockquote>
 <p>BCCE stands for Bayes coarse correlated equilibrium. Here a joint distribution of values and bids is one if no buyer would gain on average by using one fixed bid all the time instead. Bidding programs that learn from the past without regret lead to such outcomes. The seller asks for the least mean revenue over all of them, the coarse revenue guarantee. If all buyers have the same value, the paper finds it. If values differ, it proves a lower bound.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>No equilibrium reaches the bound unless all buyers always have the same value. If the buyers are treated alike by the distribution of values, the least revenue is known exactly: it is the common-value formula of the article applied to the average of the buyers' values, with the expected highest value as the money to be shared. With marginals that have densities, the article's bound is the exact value only if all values coincide whenever the highest is above a certain level. For two independent uniform values it is therefore not exact: the least revenue is 0.02064, not 0.01760.</p></section>
+<p>No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly. It is the common-value formula of the article applied to the average of the buyers' values, with the expected highest value as the money to be shared (checked in Lean for every exchangeable prior). For buyers with different value distributions, with marginals that have continuous positive densities, no equilibrium reaches the bound unless all values always coincide (paper proof). With such marginals the article's bound is the exact value only if all values coincide whenever the highest is above a certain level (paper proof). For two independent uniform values it is therefore not exact: the least revenue is 0.02064, not 0.01760.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>Bids in online auctions are often placed by programs that learn. The bound says how badly a seller can do with them. The result says that, for the prior given here, the bound cannot be improved, so a seller who counts on more counts on something that need not hold. It also shows what the bad case looks like: with low values the two bids are almost equal and almost nothing, and the buyer who wants the good more wins by a tiny margin.</p></section>
 <section class="section-card"><h2>An example with invented figures</h2>
@@ -272,95 +272,94 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <div class="formula-block"><code>R(K)=\int_0^1\frac{\max(q^2/2-K,0)}{q}dq.</code></div>
 <p>Let <span class="math-inline">$\tilde{K}$</span> with <span class="math-inline">$0\lt\tilde{K}\lt\frac{1}{2}$</span> solve <span class="math-inline">$m_2-2\tilde{K}=R(\tilde{K})$</span>. The bound is <span class="math-inline">$R(\tilde{K})$</span>. In every equilibrium the mean revenue is at least <span class="math-inline">$R(\tilde{K})$</span>. If <span class="math-inline">$m_2\gt\frac{1}{2}$</span>, that is, if the values are not always equal, it is strictly more.</p>
 <p>Now let <span class="math-inline">$w$</span> in <span class="math-inline">$(\frac{2}{3},1)$</span> solve <span class="math-inline">$2w^2(1+\log w)=1$</span>, about <span class="math-inline">$0.8014$</span>, and let <span class="math-inline">$v_2=w-v_1$</span> if <span class="math-inline">$v_1\le w$</span> and <span class="math-inline">$v_2=v_1$</span> if <span class="math-inline">$v_1\gt w$</span>. For this prior <span class="math-inline">$\tilde{K}=\frac{w^2}{2}$</span>, and for every <span class="math-inline">$\eta\gt0$</span> there is an equilibrium with a mean revenue below <span class="math-inline">$R(\tilde{K})+\eta$</span>.</p>
-<p><em>The general theorems.</em> Let <span class="math-inline">$M$</span> be the highest value, <span class="math-inline">$y$</span> the mean of the buyers' values, <span class="math-inline">$x$</span> its quantile function, <span class="math-inline">$\Phi(q)$</span> the integral of <span class="math-inline">$x$</span> from <span class="math-inline">$0$</span> to <span class="math-inline">$q$</span>, <span class="math-inline">$R(K)$</span> the integral from <span class="math-inline">$0$</span> to <span class="math-inline">$1$</span> of <span class="math-inline">$\max(\Phi(q)-K,0)/q$</span>, and <span class="math-inline">$K$</span> the positive root of <span class="math-inline">$E[M]-NK=R(K)$</span>. For every prior the least revenue is at least <span class="math-inline">$R(K)$</span>. It equals <span class="math-inline">$R(K)$</span> if the mean of each buyer's value given <span class="math-inline">$y$</span> is <span class="math-inline">$y$</span> and a buyer with the highest value can be chosen so that, given <span class="math-inline">$y$</span>, each buyer is chosen with the chance <span class="math-inline">$1/N$</span> and the expected highest value is shared equally, as is so for every exchangeable prior. With marginals that have continuous positive densities, the least revenue equals the article's bound if and only if there is a level above which all values coincide and below which the buyers' truncated means fit the bound, and some equilibrium attains the bound if and only if all values always coincide. For independent values with a common law, the least revenue tends to the mean value as the number of buyers grows.</p>
+<p><em>The general theorems.</em> Lean checks the lower bound and the exact value for exchangeable priors; the other statements of this paragraph are paper proofs. Let <span class="math-inline">$M$</span> be the highest value, <span class="math-inline">$y$</span> the mean of the buyers' values, <span class="math-inline">$x$</span> its quantile function, <span class="math-inline">$\Phi(q)$</span> the integral of <span class="math-inline">$x$</span> from <span class="math-inline">$0$</span> to <span class="math-inline">$q$</span>, <span class="math-inline">$R(K)$</span> the integral from <span class="math-inline">$0$</span> to <span class="math-inline">$1$</span> of <span class="math-inline">$\max(\Phi(q)-K,0)/q$</span>, and <span class="math-inline">$K$</span> the positive root of <span class="math-inline">$E[M]-NK=R(K)$</span>. For every prior the least revenue is at least <span class="math-inline">$R(K)$</span>. It equals <span class="math-inline">$R(K)$</span> if the mean of each buyer's value given <span class="math-inline">$y$</span> is <span class="math-inline">$y$</span> and a buyer with the highest value can be chosen so that, given <span class="math-inline">$y$</span>, each buyer is chosen with the chance <span class="math-inline">$1/N$</span> and the expected highest value is shared equally, as is so for every exchangeable prior. With marginals that have continuous positive densities, the least revenue equals the article's bound if and only if there is a level above which all values coincide and below which the buyers' truncated means fit the bound, and some equilibrium attains the bound if and only if all values always coincide. For independent values with a common law, the least revenue tends to the mean value as the number of buyers grows.</p>
 <p><em>A reserve price.</em> Let the values lie in a bounded interval, put <span class="math-inline">$q_0$</span> equal to the largest <span class="math-inline">$q$</span> with <span class="math-inline">$\Phi(q)$</span> at most <span class="math-inline">$K$</span> and <span class="math-inline">$L=\ln(1/q_0)$</span>, and let <span class="math-inline">$L&gt;0$</span>. For every distribution of values, the least revenue with reserve <span class="math-inline">$r$</span> is at least <span class="math-inline">$R(K)+(1+\Lambda)Kr/(Nt)-o(r)$</span> as <span class="math-inline">$r$</span> tends to <span class="math-inline">$0$</span>, where <span class="math-inline">$\Lambda=(L/N)/(1-L/N)$</span> and <span class="math-inline">$t$</span> is the limit of the quantile of the average value just above <span class="math-inline">$q_0$</span>. So for buyers treated alike, where <span class="math-inline">$R(K)$</span> is the exact guarantee, a small reserve strictly raises it (also when <span class="math-inline">$L=0$</span>, if every buyer has a positive mean value). This is a lower bound only: it gives no optimal reserve and no upper bound with a reserve for private values. It is a paper proof, not in Lean. The article already treats reserves with common values (Theorem 3); there this adds nothing.</p></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>The least revenue is not determined here for every distribution in which the buyers differ. All statements are about the article's notion of equilibrium, where a buyer compares with one fixed bid that does not depend on the own value. That notion is weak. Under a stricter notion, where the comparison is made separately for each own value and bidding strategies are symmetric and increasing, arXiv:2401.01185 shows that only the usual equilibrium remains, under its conditions. All statements about attaining the article's bound assume, as the article does, marginals with continuous positive densities. The formula for alike buyers needs no density. Checked by a second AI agent; not refereed. We found no earlier statement (arXiv, Zenodo, hexagonmath; citing works could not be listed); the paper is ten weeks old.</p></section>
+<p>The least revenue is not determined here for every distribution in which the buyers differ. All statements are about the article's notion of equilibrium, where a buyer compares with one fixed bid that does not depend on the own value. That notion is weak. Under a stricter notion, where the comparison is made separately for each own value and bidding strategies are symmetric and increasing, arXiv:2401.01185 shows that only the usual equilibrium remains, under its conditions. All paper statements about attaining the article's bound assume, as the article does, marginals with continuous positive densities. The formula for alike buyers needs no density. Checked by a second AI agent; not refereed. We found no earlier statement (arXiv, Zenodo, hexagonmath; citing works could not be listed); the paper is ten weeks old.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean">Main.lean</a>, and the theorems to read are <code>theorem4_lower_bound_unif_n2</code>, <code>exact_attainment_impossible_n2</code> and <code>pooling_reversal_exact_crg_infimum</code>. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean</code>. The auction, the condition on fixed bids for both buyers and the uniform distribution are defined in the file, and the lower bound is proved there for this case. The solution <span class="math-inline">$\tilde{K}$</span> is taken as given in the first two theorems.</p>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean</code></a></p>
-<p>Lean checks the earlier results for two buyers with uniform values, and one step of the general argument (where equality with the article's bound forces common values above a level). The step is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/EqualityStep.lean">EqualityStep.lean</a>. The general theorems are proved on paper only.</p>
-<details class="lean-preview"><summary>Preview Lean code (1913 lines)</summary><pre><code>import Mathlib
+<p>Lean checks three things. For every prior on [0,V]^N the revenue of every equilibrium is at least R(K), where R belongs to the law of the average value. For every exchangeable prior this is the exact guarantee. If the buyers share one value law without atoms, under any dependence, an equilibrium with revenue equal to the article's bound exists only if all values are almost surely equal. That common values do give attainment is the article's Theorem 1. Proved on paper only: the case of different value distributions, the theorem for many buyers and the reserve price.</p>
+<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean">Main.lean</a> (<code>B59.lower_bound</code>, <code>B59.revenue_guarantee</code>, <code>B59.attained_only_if_common</code>); Lean 4.36.0 with Mathlib accepts it (28 December 2026) with no <code>sorry</code> and only the standard axioms. The earlier checks for two buyers with uniform values are kept in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/TwoBuyers.lean">TwoBuyers.lean</a>.</p>
+<details class="lean-preview"><summary>Preview Lean code (3305 lines)</summary><pre><code>import Mathlib
 
 /-!
-# Coarse Revenue Guarantee in First-Price Auctions Away from Common Values
+# Revenue guarantee of a first-price auction with learning bidders
 
-Formalization of our partial resolution of the open question in:
-  Linchen Zhang, "Coarse Revenue Guarantee in First Price Auction and Beyond",
-  arXiv:2610.24901v1 [econ.TH] (17 Oct 2026), Section 7 (Theorem 4) &amp; Section 10.
+Zhang, arXiv 2610.24901v1: Definition 2 (Bayes coarse correlated equilibrium), Theorem 4.
+For every exchangeable prior on `[0,V]^N` the infimum of revenue over equilibria is `R(K)`,
+where `R` is the revenue function of the law of the average value and `E max v - N K = R(K)`.
 
-Printed open question:
-  "Whether some other BCCE attains the bound is left open."
-  (Conclusion: "Away from common values, the paper gives only a lower bound on the
-   guarantee, and it is not known whether the bound is attained, or by which coupling
-   of bids and values.")
-
-Verdict formalized here (for two buyers: never attained by one equilibrium; as an
-infimum, exact for one explicit prior; zero `sorry`, zero `native_decide`, standard
-axioms only):
-
-1. **First-price auction with even ties** (`fpaAlloc`, `fpaPayoff`, `fpaRev`).
-2. **Revenue functional `R_mu_unif` (eqs. 8–9) and its properties:**
-   - `R_mu_unif K := ∫ q in 0..1, max (q^2 / 2 - K) 0 / q`,
-   - `R_mu_unif_strictAntiOn`: strictly decreasing on `[0, 1/2]`,
-   - `R_mu_unif_eq_Rmu`: equals `(1 - vt^2)/4 + (vt^2/2) * log vt` at `K = vt^2 / 2`,
-   - **`eq23_unif` (Appendix D eq. (23) proved in Lean!):** For any probability space
-     `(Ω, P)` with `v ~ U[0, 1]` and `a_rival ≥ 0`, coarse obedience
-     `∀ δ ∈ [0, 1], ∫ fpaPayoff v δ a_rival ∂P ≤ K` implies `R_mu_unif K ≤ ∫ a_rival ∂P`!
-3. **Theorem 4 lower bound (`theorem4_lower_bound_unif_n2`):**
-   For any two-buyer BCCE with uniform marginals `U[0, 1]` and `m₂ - 2 K̃ = R_mu_unif K̃`,
-   `R_mu_unif K̃ ≤ ∫ fpaRev a₁ a₂ ∂P`.
-4. **Part A (`exact_attainment_impossible_n2`):**
-   For any two-buyer BCCE `(v₁, v₂, a₁, a₂)` with uniform marginals `U[0, 1]`,
-   non-common values `1/2 &lt; E[max(v₁, v₂)]`, and `m₂ - 2 K̃ = R_mu_unif K̃` (taking
-   **no** eq. (23) or strict-decrease hypotheses: both are proved directly from
-   coarse obedience and `R_mu_unif`!), `∫ fpaRev a₁ a₂ ∂P ≠ R_mu_unif K̃`.
-5. **Part B (`pooling_reversal_attains_infimum`):**
-   Explicit exchangeable pooling-reversal coupling `(v1, v2 vt)` with `μ = U[0, 1]`
-   and `m₂ &gt; m`, proving in ONE theorem:
-   - uniform marginal of `v₂`,
-   - `m₂ - 2 K̃ = R_mu_unif K̃`,
-   - coarse obedience for **both** buyers (with integrability discharged!),
-   - Theorem 4 lower bound `R_mu_unif K̃ ≤ actualRev vt ε`,
-   - upper bound `actualRev vt ε &lt; R_mu_unif K̃ + η` for every `η &gt; 0`.
-6. **Non-vacuity witness (`exact_attainment_impossible_witness_pooling`):**
-   Instantiates **all** hypotheses of `exact_attainment_impossible_n2` simultaneously
-   with the real Part B pooling-reversal coupling at `ε = vt^2 / 4`.
+Main results:
+* `B59.lower_bound`: every prior, every equilibrium earns at least `R(K)`.
+* `B59.revenue_guarantee`: every exchangeable prior, the guarantee equals `R(K)`.
+* `B59.attained_only_if_common`: common atomless marginal, Zhang's bound is attained only if all
+  values are equal.
+* `B59.example_two_bidders`: the guarantee is `1 - 2/e` for two bidders with value 1.
 -/
 
+set_option linter.all false
 noncomputable section
-open Real MeasureTheory intervalIntegral Set Filter
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped Topology ENNReal
 
-namespace Zhang2026FPA
+namespace B59
 
-/-! ## First-Price Auction with Even Ties -/
+/-! ## The auction -/
 
-/-- First-price auction allocation rule for two buyers with even tie-breaking. -/
-def fpaAlloc (a₁ a₂ : ℝ) : ℝ :=
-  if a₁ &gt; a₂ then 1 else if a₁ = a₂ then (1 : ℝ) / 2 else 0
+section Auction
 
-/-- Buyer's ex-post payoff in the two-buyer first-price auction. -/
-def fpaPayoff (v a₁ a₂ : ℝ) : ℝ := fpaAlloc a₁ a₂ * (v - a₁)
+open Finset
 
-/-- Seller's ex-post revenue in the two-buyer first-price auction. -/
-def fpaRev (a₁ a₂ : ℝ) : ℝ := max a₁ a₂
+variable {N : ℕ} [NeZero N]
 
-/-- When bids are equal, even tie-breaking allocates `1/2` to each buyer. -/
-lemma fpaAlloc_self (a : ℝ) : fpaAlloc a a = (1 : ℝ) / 2 := by
-  simp [fpaAlloc]
+/-- The highest entry. -/
+def top (a : Fin N → ℝ) : ℝ := univ.sup' univ_nonempty a
 
-/-- Exact surplus identity: sum of buyer payoffs equals winner's value minus revenue. -/
-lemma fpaPayoff_sum (v₁ v₂ a₁ a₂ : ℝ) :
-    fpaPayoff v₁ a₁ a₂ + fpaPayoff v₂ a₂ a₁ =
-    fpaAlloc a₁ a₂ * v₁ + fpaAlloc a₂ a₁ * v₂ - fpaRev a₁ a₂ := by
-  unfold fpaPayoff fpaAlloc fpaRev
-  rcases lt_trichotomy a₁ a₂ with hlt | heq | hgt
-  · have h1 : ¬ (a₁ &gt; a₂) := not_lt.mpr hlt.le
-    have h2 : a₁ ≠ a₂ := ne_of_lt hlt
-    simp [h1, h2, hlt, max_eq_right hlt.le]
-  · subst heq
-    simp [max_self]; ring
--- ... (1833 more lines on GitHub)</code></pre></details></section>
+/-- Probability that `i` wins with the bids `a`: the highest bid wins, ties are split equally. -/
+def share (a : Fin N → ℝ) (i : Fin N) : ℝ :=
+  if a i = top a then ((univ.filter fun j =&gt; a j = top a).card : ℝ)⁻¹ else 0
+
+/-- Payoff of `i` with values `v` and bids `a`: the winner pays the own bid. -/
+def pay (i : Fin N) (v a : Fin N → ℝ) : ℝ := share a i * (v i - a i)
+
+/-- Bayes coarse correlated equilibrium (Definition 2): a law `σ` of (values, bids) with value law
+`π`, bids in `[0,V]`, in which no bidder gains by one fixed bid `d`. -/
+structure IsBCCE (V : ℝ) (π : Measure (Fin N → ℝ))
+    (σ : Measure ((Fin N → ℝ) × (Fin N → ℝ))) : Prop where
+  prob : IsProbabilityMeasure σ
+  values : σ.map Prod.fst = π
+  bids : ∀ᵐ z ∂σ, ∀ i, z.2 i ∈ Icc 0 V
+  obey : ∀ i, ∀ d ∈ Icc 0 V,
+    ∫ z, pay i z.1 (Function.update z.2 i d) ∂σ ≤ ∫ z, pay i z.1 z.2 ∂σ
+
+/-- Expected highest bid. -/
+def revenue (σ : Measure ((Fin N → ℝ) × (Fin N → ℝ))) : ℝ := ∫ z, top z.2 ∂σ
+
+/-- The revenue guarantee: the infimum of revenue over all equilibria. -/
+def guarantee (V : ℝ) (π : Measure (Fin N → ℝ)) : ℝ :=
+  sInf (revenue '' {σ | IsBCCE V π σ})
+
+/-- The average value. -/
+def avg (v : Fin N → ℝ) : ℝ := (∑ i, v i) / N
+
+/-- The expected highest value. -/
+def mN (π : Measure (Fin N → ℝ)) : ℝ := ∫ v, top v ∂π
+
+lemma le_top (a : Fin N → ℝ) (i : Fin N) : a i ≤ top a := le_sup' a (mem_univ i)
+
+lemma top_le {a : Fin N → ℝ} {c : ℝ} (h : ∀ i, a i ≤ c) : top a ≤ c :=
+  sup'_le _ _ fun i _ =&gt; h i
+
+lemma exists_top (a : Fin N → ℝ) : ∃ i, a i = top a := by
+  obtain ⟨i, -, h⟩ := exists_mem_eq_sup' univ_nonempty a
+  exact ⟨i, h.symm⟩
+
+lemma card_top_pos (a : Fin N → ℝ) : 0 &lt; (univ.filter fun j =&gt; a j = top a).card := by
+  obtain ⟨i, h⟩ := exists_top a
+  exact Finset.card_pos.2 ⟨i, mem_filter.2 ⟨mem_univ _, h⟩⟩
+
+lemma share_nonneg (a : Fin N → ℝ) (i : Fin N) : 0 ≤ share a i := by
+  unfold share; split</code></pre></details>
+</section>
 <section class="section-card"><h2>What was known before</h2>
 <p>The auction, the notion of the guarantee, the lower bound (Theorem 4) and the remark that identical bids do not reach it are the work of Zhang. The idea of giving the buyer with the higher value a tiny margin is in the paper too (page 24). The same guarantee under a stricter notion of equilibrium is due to Bergemann, Brooks and Morris (2017). New are the proof that no equilibrium reaches the bound and the prior for which it is exact.</p></section>
 <section class="section-card"><h2>How we searched</h2>

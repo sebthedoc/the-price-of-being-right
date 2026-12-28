@@ -80,7 +80,7 @@ For **Footnote 31's stochastic example** ($\mu = 30$, $\mu_z = 60$, $Z^\pm \sim 
 
 ## 5. Complete Proof of Existence, Uniqueness, $o(\varepsilon)$ Remainder, and Strict Monotonicity on $(0, s)$
 
-For full rigor, we write out every step for the concrete allowed instance:
+For full rigor, we write out every step for the limiting case of a constant demand, which the paper's assumption of continuously distributed demand does not include (see REPAIR.md for an instance within the assumptions):
 $\sigma_v = 1$, $\mu = 1$, $\mu_z = 10$ ($\rho = 10$, $r = \rho/2 = 5$), deterministic $Z^+ = Z^- = 5$, and $G(d) = \min(\max(d, 0)/2, 1)$ on $[0, 2]$ (so $\bar{d} = 2$, $G \in C^2([0, 2])$, $G'(x) + x G''(x) = 1/2 \ge 0$ on $[0, 1]$). Write $\sigma := 1/\sigma_e \to +\infty$, $\varphi(x) := (2\pi)^{-1/2} e^{-x^2/2}$, $\Phi(x) := \int_{-\infty}^x \varphi(t)\,dt$, and $\varepsilon := \Phi(-\sigma)$.
 
 **Mills' ratio (M).** For every $x > 0$,

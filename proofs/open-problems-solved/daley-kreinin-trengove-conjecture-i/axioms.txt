@@ -1,0 +1,5 @@
+Lean leanprover/lean4:v4.36.0, Mathlib v4.36.0; lake env lean Main.lean: exit 0, 0 errors (about 6.5 min on M5, one thread).
+shasum -a 256 Main.lean: 096566bf5bbd319a6ff8e66cfba0c9972a48cfbaa0dd2d18f9dc71d656c95408
+
+'DKT.conjectureI_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DKT.dkt_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
