@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.133, 28 December 2026, 03:37 UTC
+
+Edition v53.133: Problem 243 (stays part), wording corrected: the repeated first-price auction with learning bidders is now checked in Lean as one theorem, including exponential weights with full information. For learners who see only their own payoff the regret bound is still cited. Counts unchanged: 230 solved, 176 in full and 54 in part.
+
 ## v53.132, 28 December 2026, 03:32 UTC
 
 Edition v53.132: Problem 243 added, solved in part: when learning bidders find the equilibrium of a first-price auction (it replaces research card T2-68). The model of the learning rounds is assumed in Lean, a standard regret guarantee is cited, the last step for learners is on paper, and no speed of convergence is given. Problem 213 (stays part): the optimal revenue on the authors' Example 5.3 is now found exactly in Lean, and no finite protocol attains it. Counts: 230 solved, 176 in full and 54 in part.

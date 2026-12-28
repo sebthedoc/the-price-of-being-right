@@ -2207,8 +2207,7 @@ theorem control_common_value :
 
 end B73
 
-/-! # Second half, copied from lean-b73b (member 9243d714), sha256 a0b8b2746b4427128f14b42c233f07f7a22f978e2cdbb22bfeb7420e954f4814.
-Only change: `beta k v` renamed to `beta v k`; its copy of the definitions is dropped. -/
+/-! # Second half -/
 section Second
 set_option linter.all false
 noncomputable section
