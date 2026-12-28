@@ -1,0 +1,2 @@
+'AsymRate.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsymRate.upper_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]

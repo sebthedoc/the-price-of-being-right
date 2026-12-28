@@ -1,6 +1,6 @@
 # Instant arbitrage with jumps: further results and proofs
 
-Source of the question: I. Karatzas and C. Kardaras, "The numéraire portfolio in semimartingale financial models", Finance and Stochastics 11 (2007), Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877). Paper proofs; Theorem 1 is also in Lean ([Theorem1.lean](Theorem1.lean)): Lean checks that no strategy gains, taking the compensation formula for the marked Poisson process as a named assumption; no such market is constructed in the file. Theorems 2 to 4 are not in Lean; checked by a second AI agent, not refereed. No earlier answer found; we claim no priority. The book of the authors from 2021 was not opened.
+Source of the question: I. Karatzas and C. Kardaras, "The numéraire portfolio in semimartingale financial models", Finance and Stochastics 11 (2007), Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877). Paper proofs; ([Theorem1.lean](Theorem1.lean)) Theorem 1 is checked in Lean without added assumptions: the marked Poisson market is constructed and its compensation formula proved. The file uses the natural filtration and writes the gains as a finite sum over jumps. Theorems 2 to 4 are not checked in Lean. checked by a second AI agent, not refereed. No earlier answer found; we claim no priority. The book of the authors from 2021 was not opened.
 
 ## 2. Setting
 

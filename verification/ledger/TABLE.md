@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5901 items, 11228 records.
+5903 items, 11231 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 214 |
+| changed | 216 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -26,7 +26,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
 | `165` | Breon-Drish conjecture: true with clearing in every state, false with probability one | proof-read | 2026-12-28 03:33 | claude-sonnet-5-6 | pass | 1 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
-| `200` | Instant arbitrage with jumps: repaired theorem 3 | proof-read | 2026-12-28 04:07 | claude-sonnet-5-6 | pass | 3 |
+| `200` | Entry 200 theorem 1: instant arbitrage not always, constructed marked Poisson market | lean | 2026-12-28 04:29 | claude-sonnet-5-6 | pass | 4 |
 | `201` | Free one-sided limit order book: limit theorem | proof-read | 2026-12-28 04:12 | claude-sonnet-5-6 | pass | 1 |
 | `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
@@ -42,6 +42,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ak-three-equilibria` | At least three equilibria on a nonempty open set of beliefs (Sard argument) | proof-read | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
 | `ak-v130-text-lean` | AK v1.3.0 text and Lean (equal-tolerance multiplicity) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
+| `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `cetin-waelbroeck-competing-insiders` | Cetin-Waelbroeck conjecture disproved, Lean-checked | lean | 2026-12-28 03:31 | claude-sonnet-5-6 | pass | 1 |
@@ -117,6 +118,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
+| `liu-2026-asymmetric-learning-rate` | Liu 2612.00118: asymmetric learning rate frontier | lean | 2026-12-28 04:37 | claude-sonnet-5-6 | pass | 1 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |

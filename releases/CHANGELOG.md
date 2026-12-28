@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.128, 28 December 2026, 02:39 UTC
+
+Edition v53.128: Problem 241: the conjecture of Brandl, Huang and Jain that a planner cannot make social learning efficient for any signal law with thin tails is true (Lean-checked). Problem 242: Liu's asymmetric learning rate is the slower of the two consensus rates (part: paper proof, with the lower bound in Lean). Problem 200: its first further result is now checked in Lean without added assumptions; still solved in part. Counts: 229 solved, 175 in full and 54 in part.
+
 ## v53.127, 28 December 2026, 02:16 UTC
 
 Edition v53.127: New result, not a solved stated problem: in a first-price auction whose bidders have no regret at any own value, and where the others' bids are independent of the own value, expected revenue is at least (sqrt N - 1)/(sqrt N + 1) times the expected second highest value (Lean-checked; card T2-66). Counts of solved problems are unchanged.

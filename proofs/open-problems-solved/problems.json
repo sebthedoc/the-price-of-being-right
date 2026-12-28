@@ -3190,7 +3190,7 @@
     "question": "In the presence of jumps, can one construct an instant arbitrage on [0, epsilon], i.e., a non-constant wealth process that never falls below its initial capital?",
     "source": "Karatzas and Kardaras",
     "place": "Finance and Stochastics 11(4), 447-493 (2007); arXiv:0803.1877, Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877); doi:10.1007/s00780-007-0047-3",
-    "answer": "Part only (partial negative answer on paper for a restricted 1D class; upgraded in v53.73 to continuous-R Mathlib formalization of the survival cone, singular L^1 Gronwall uniqueness, and s^(-1/2) drift specialization). For a 1D quasi-left-continuous semimartingale on [0, epsilon] with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds c_-, c_+ > 0, a predictable survival-cone bound and Doleans-Dade uniqueness force W_t = 1 a.s. (no zero-cushion instant arbitrage). Main.lean (Main_r2.lean, commit 3131305d3, Lean 4.36 + Mathlib, 14/14 theorems strictly standard axioms) proves the continuous-R jump survival cone, sharp two-sided iff, singular L^1 continuous Gronwall uniqueness, quantitative exponential Gronwall bound, s^(-1/2) drift specialization, and four real witnesses. Probability spaces, filtrations, cadlag jump paths, stochastic integrals, Doleans-Dade uniqueness, non-quasi-left-continuous processes, vanishing jump sizes, and multidimensional markets (d > 1) remain open. Further, on paper and not in Lean: The answer is not always. There is a market whose price only jumps, in which the candidate for the growth-optimal strategy cannot be integrated from time 0 and yet there is no instant arbitrage. In a family of such markets, where the upward jumps are not identically zero and the tail of the log gain falls by no more than a fixed factor when its argument is doubled, instant arbitrage exists exactly when the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss. Without that regularity the rule fails. In any market, if the gains of the candidate strategy at jumps are bounded, instant arbitrage exists. (Version v53.124 withdrew this statement because of a gap in its first proof; v53.125 restores it with a repaired proof.) For the first of the further results (the market with no instant arbitrage): Lean checks that no strategy gains, taking the compensation formula for the marked Poisson process as a named assumption; no such market is constructed in the file. The examples are for the filtration of the jumps and use jumps whose intensity is unbounded near time 0. The book of the authors from 2021 was not opened.",
+    "answer": "Part only (partial negative answer on paper for a restricted 1D class; upgraded in v53.73 to continuous-R Mathlib formalization of the survival cone, singular L^1 Gronwall uniqueness, and s^(-1/2) drift specialization). For a 1D quasi-left-continuous semimartingale on [0, epsilon] with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds c_-, c_+ > 0, a predictable survival-cone bound and Doleans-Dade uniqueness force W_t = 1 a.s. (no zero-cushion instant arbitrage). Main.lean (Main_r2.lean, commit 3131305d3, Lean 4.36 + Mathlib, 14/14 theorems strictly standard axioms) proves the continuous-R jump survival cone, sharp two-sided iff, singular L^1 continuous Gronwall uniqueness, quantitative exponential Gronwall bound, s^(-1/2) drift specialization, and four real witnesses. Probability spaces, filtrations, cadlag jump paths, stochastic integrals, Doleans-Dade uniqueness, non-quasi-left-continuous processes, vanishing jump sizes, and multidimensional markets (d > 1) remain open. Further, on paper: The answer is not always. There is a market whose price only jumps, in which the candidate for the growth-optimal strategy cannot be integrated from time 0 and yet there is no instant arbitrage. In a family of such markets, where the upward jumps are not identically zero and the tail of the log gain falls by no more than a fixed factor when its argument is doubled, instant arbitrage exists exactly when the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss. Without that regularity the rule fails. In any market, if the gains of the candidate strategy at jumps are bounded, instant arbitrage exists. (Version v53.124 withdrew this statement because of a gap in its first proof; v53.125 restores it with a repaired proof.) Theorem 1 is checked in Lean without added assumptions: the marked Poisson market is constructed and its compensation formula proved. The file uses the natural filtration and writes the gains as a finite sum over jumps. Theorems 2 to 4 are not checked in Lean. The examples are for the filtration of the jumps and use jumps whose intensity is unbounded near time 0. The book of the authors from 2021 was not opened.",
     "theorems": [
       "KK2007Remark317.jump_survival_cone",
       "KK2007Remark317.jump_survival_abs_bound",
@@ -4050,6 +4050,36 @@
    ],
    "edition": "v53.125",
    "part": false,
+   "main": "Main.lean"
+  },
+  {
+   "name": "brandl-huang-jain-2026-planner-thin-tails",
+   "title": "Does the planner's failure to make social learning efficient extend to every signal law with thin tails?",
+   "question": "Does the planner's failure to make social learning efficient extend to every signal law with thin tails?",
+   "source": "Brandl, Huang and Jain",
+   "place": "Brandl, Huang and Jain, \"On the Inefficiency of Social Learning\", arXiv:2602.08812v2, p. 17.",
+   "answer": "Yes. With such signals, either the expected number of wrong actions is infinite or the offered transfers come arbitrarily close to their full size (Lean-checked).",
+   "theorems": [
+    "planner_impossibility",
+    "GateInstance.instance_inefficient"
+   ],
+   "edition": "v53.128",
+   "part": false,
+   "main": "Main.lean"
+  },
+  {
+   "name": "liu-2026-asymmetric-learning-rate",
+   "title": "Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?",
+   "question": "Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?",
+   "source": "Liu",
+   "place": "Shuo Li Liu, arXiv:2612.00118v1, \"Future work\", p. 24.",
+   "answer": "Part only. Yes on paper. Lean checks the lower bound, taking the paper's Lemma 1 as given, and the last step of the upper bound.",
+   "theorems": [
+    "AsymRate.error_bound",
+    "AsymRate.upper_scalar"
+   ],
+   "edition": "v53.128",
+   "part": true,
    "main": "Main.lean"
   }
 ]

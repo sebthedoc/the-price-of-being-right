@@ -1,0 +1,3 @@
+'planner_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'update_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateInstance.instance_inefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

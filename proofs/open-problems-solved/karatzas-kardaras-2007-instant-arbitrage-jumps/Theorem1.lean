@@ -1,11 +1,15 @@
 /-
 Entry 200: Karatzas and Kardaras (2007), Remark 4.17 (arXiv 0803.1877, Remark 3.17):
-with jumps, can instant arbitrage always be constructed?
+with jumps, can instant arbitrage always be constructed? Theorem 1: no, without assumptions.
 
-Part A. Theorem 1 of the package (the explicit jump market allows none).
-        Assumed: the compensation formula of the marked Poisson process (`Market.comp`).
-Part B. Theorem 3 (bounded jump gains): NOT the theorem. Only checked steps of its proof,
-        including a flaw in the paper's cut at 1 and the repair.
+* Part A proves theorem 1 for any `Market`, a structure whose field `comp` is the
+  compensation formula.
+* `namespace Build` constructs a `Market`, so that no assumption is left.
+* The last section proves three facts that the paper proof leaves to the reader.
+
+Main results: `Entry200.instant_arbitrage_not_always`, `Entry200.Build.market`,
+`Entry200.Build.predictable_rectangle`, `Entry200.delta_exists`,
+`Entry200.jumps_of_both_signs`, `Entry200.rho_is_first_order`.
 -/
 import Mathlib
 
@@ -1663,219 +1667,1304 @@ theorem law_example : Law ((volume.restrict (Ioc (0:ℝ) 1)).map
       div_le_div_iff₀ (by positivity) (by positivity)]
     nlinarith
 
-/-! ## Part B. Theorem 3: steps of the proof only, NOT the theorem
 
-Stochastic integration, semimartingale characteristics and Freedman's inequality in
-continuous time are not used or proved here. -/
+/-! ## Construction of a market
 
-namespace Thm3
+In `τ = -log t` the marked process is a Poisson process with unit rate on `(0,∞)`. It is built
+from i.i.d. pairs (gap with law Exp(1), mark with law `markLaw ν`): the `n`-th jump is at
+`exp(-S n)`, where `S n` is the sum of the first `n+1` gaps. -/
 
-/-- **The flaw.** The paper takes `H = h rho` while the integral of `p` over the interval so far
-is below 1, and then says each interval on which the integral of `p` is infinite reaches 1.
-False: `p = 1/(s-r)` after `r` and 0 elsewhere. On `(a,b]` with `a < r < b` the integral of `p`
-is infinite, but the cut strategy collects nothing. -/
-theorem cut_at_one_fails (a r b : ℝ) (har : a < r) (hrb : r < b) :
-    let p : ℝ → ℝ≥0∞ := (Ioi r).indicator fun s => ENNReal.ofReal (s - r)⁻¹
-    (∫⁻ s in Ioc a b, p s) = ∞ ∧
-    (∫⁻ s in Ioc a b, {s | (∫⁻ u in Ioo a s, p u) < 1}.indicator p s) = 0 := by
-  intro p
-  have blow : ∀ s, r < s → (∫⁻ u in Ioo r s, p u) = ∞ := by
-    intro s hs
-    by_contra hc
-    have h1 : (∫⁻ u in Ioo r s, ENNReal.ofReal (u - r)⁻¹) ≠ ∞ := by
-      rwa [setLIntegral_congr_fun measurableSet_Ioo
-        (fun u (hu : u ∈ Ioo r s) => indicator_of_mem (show u ∈ Ioi r from hu.1) _)] at hc
-    have h2 : IntegrableOn (fun u : ℝ => (u - r)⁻¹) (Ioc r s) := by
-      rw [integrableOn_Ioc_iff_integrableOn_Ioo]
-      refine ⟨Measurable.aestronglyMeasurable (by fun_prop), ?_⟩
-      rw [hasFiniteIntegral_iff_ofReal]
-      · exact lt_top_iff_ne_top.2 h1
-      filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
-      exact inv_nonneg.2 (by linarith [hu.1])
-    have h3 : IntervalIntegrable (fun u : ℝ => (u - r)⁻¹) volume r s :=
-      (intervalIntegrable_iff_integrableOn_Ioc_of_le hs.le).2 h2
-    rw [intervalIntegrable_sub_inv_iff] at h3
-    rcases h3 with h3 | h3
-    · exact hs.ne h3
-    · exact h3 left_mem_uIcc
-  constructor
-  · exact top_unique (blow b hrb ▸ lintegral_mono_set fun u hu =>
-      ⟨har.trans hu.1, hu.2.le⟩)
-  · refine lintegral_eq_zero_of_ae_eq_zero (Eventually.of_forall fun s => ?_)
-    simp only [Pi.zero_apply, indicator_apply_eq_zero]
-    intro hs
-    refine indicator_of_notMem (fun (hrs : r < s) => ?_) _
-    have : (∫⁻ u in Ioo r s, p u) ≤ ∫⁻ u in Ioo a s, p u :=
-      lintegral_mono_set (Ioo_subset_Ioo_left har.le)
-    rw [blow s hrs] at this
-    exact absurd (lt_of_le_of_lt this hs) (not_lt.2 le_top)
+namespace Build
 
-/-- **The repair** (measure theoretic core): cut also at `p ≤ n`. With `n` large the bounded part
-still has integral at least 1 with probability near 1, uniformly in the sense needed. `m ω` is
-the clock `dG`, finite on bounded intervals; `E` the event where integrability fails at `τ`. -/
-theorem choose_cut {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
-    (m : ProbabilityTheory.Kernel Ω ℝ) [ProbabilityTheory.IsSFiniteKernel m]
-    (p : Ω → ℝ → ℝ≥0∞) (hp : Measurable (Function.uncurry p))
-    (hfin : ∀ ω s, p ω s ≠ ∞)
-    (τ : Ω → ℝ) (hτ : Measurable τ) (E : Set Ω) (hE : MeasurableSet E)
-    (hdiv : ∀ ω ∈ E, ∀ u > 0, ∫⁻ s in Ioc (τ ω) (τ ω + u), p ω s ∂(m ω) = ∞)
-    (u : ℝ) (hu : 0 < u) (ε : ℝ≥0∞) (hε : ε ≠ 0) :
-    ∃ v, 0 < v ∧ v < u ∧ ∃ n : ℕ,
-      μ {ω | ω ∈ E ∧ (∫⁻ s in Ioc (τ ω + v) (τ ω + u),
-        {s | p ω s ≤ n}.indicator (p ω) s ∂(m ω)) < 1} ≤ ε := by
+abbrev Path := ℕ → ℝ × ℝ
+
+noncomputable def expLaw : Measure ℝ :=
+  (volume.restrict (Ioi 0)).withDensity fun u => ENNReal.ofReal (Real.exp (-u))
+
+noncomputable def markLaw (ν : Measure ℝ) : Measure ℝ :=
+  (2⁻¹ : ℝ≥0∞) • Measure.dirac (-(1/2)) + (2⁻¹ : ℝ≥0∞) • ν
+
+instance : IsProbabilityMeasure expLaw := ⟨by
+  rw [expLaw, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+    ← ofReal_integral_eq_lintegral_ofReal, integral_exp_neg_Ioi_zero, ENNReal.ofReal_one]
+  · exact integrableOn_exp_neg_Ioi 0
+  · exact Eventually.of_forall fun u => (Real.exp_pos _).le⟩
+
+lemma markLaw_prob (ν : Measure ℝ) [IsProbabilityMeasure ν] : IsProbabilityMeasure (markLaw ν) :=
+  ⟨by
+    simp only [markLaw, Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply,
+      measure_univ, smul_eq_mul, mul_one]
+    exact ENNReal.inv_two_add_inv_two⟩
+
+lemma lintegral_markLaw (ν : Measure ℝ) (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
+    ∫⁻ y, g y ∂markLaw ν = 2⁻¹ * g (-(1/2)) + 2⁻¹ * ∫⁻ z, g z ∂ν := by
+  rw [markLaw, lintegral_add_measure, lintegral_smul_measure, lintegral_smul_measure,
+    lintegral_dirac' _ hg]
+  rfl
+
+lemma lintegral_expLaw (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
+    ∫⁻ u, g u ∂expLaw = ∫⁻ u in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-u)) * g u := by
+  rw [expLaw, lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hg]
+  rfl
+
+def cons (a : ℝ × ℝ) (ω : Path) : Path := fun n => Nat.casesOn n a ω
+def shift (k : ℕ) (ω : Path) : Path := fun i => ω (i + k)
+noncomputable def S (ω : Path) (n : ℕ) : ℝ := ∑ i ∈ Finset.range (n+1), (ω i).1
+
+lemma measurable_cons : Measurable fun p : (ℝ × ℝ) × Path => cons p.1 p.2 := by
+  refine measurable_pi_iff.2 fun n => ?_
+  cases n
+  · exact measurable_fst
+  · exact (measurable_pi_apply _).comp measurable_snd
+
+@[fun_prop] lemma measurable_shift (k : ℕ) : Measurable (shift k) :=
+  measurable_pi_iff.2 fun _ => measurable_pi_apply _
+
+@[fun_prop] lemma measurable_S (n : ℕ) : Measurable fun ω => S ω n := by
+  unfold S
+  exact Finset.measurable_sum _ fun i _ => (measurable_pi_apply i).fst
+
+lemma S_zero (ω : Path) : S ω 0 = (ω 0).1 := by simp [S]
+
+lemma S_succ (ω : Path) (n : ℕ) : S ω (n+1) = S ω n + (ω (n+1)).1 := by
+  unfold S; rw [Finset.sum_range_succ]
+
+lemma S_cons (a : ℝ × ℝ) (ω : Path) (n : ℕ) : S (cons a ω) (n+1) = a.1 + S ω n := by
+  unfold S
+  rw [Finset.sum_range_succ', add_comm]
+  rfl
+
+lemma shift_cons (a : ℝ × ℝ) (ω : Path) (n : ℕ) : shift (n+2) (cons a ω) = shift (n+1) ω := rfl
+
+lemma shift_one_cons (a : ℝ × ℝ) (ω : Path) : shift 1 (cons a ω) = ω := rfl
+
+variable (ν : Measure ℝ) [IsProbabilityMeasure ν]
+
+instance : IsProbabilityMeasure (markLaw ν) := markLaw_prob ν
+
+/-- Law of one (gap, mark) pair. -/
+noncomputable def P : Measure (ℝ × ℝ) := expLaw.prod (markLaw ν)
+
+instance : IsProbabilityMeasure (P ν) := by unfold P; infer_instance
+
+noncomputable def μ0 : Measure Path := Measure.infinitePi fun _ => P ν
+
+instance : IsProbabilityMeasure (μ0 ν) := by unfold μ0; infer_instance
+
+lemma map_cons : ((P ν).prod (μ0 ν)).map (fun p => cons p.1 p.2) = μ0 ν := by
+  unfold μ0
+  refine Measure.eq_infinitePi _ fun s t ht => ?_
+  rw [Measure.map_apply measurable_cons
+    (MeasurableSet.pi s.countable_toSet fun i _ => ht i)]
+  set s' := s.preimage Nat.succ Nat.succ_injective.injOn with hs'
+  have e : (fun p : (ℝ × ℝ) × Path => cons p.1 p.2) ⁻¹' (Set.pi s t)
+      = (if 0 ∈ s then t 0 else univ) ×ˢ Set.pi s' (fun i => t (i+1)) := by
+    ext ⟨a, ω⟩
+    simp only [mem_preimage, Set.mem_pi, Finset.mem_coe, mem_prod, hs', Finset.mem_preimage]
+    constructor
+    · intro h
+      refine ⟨?_, fun i hi => h (i+1) hi⟩
+      split
+      · rename_i h0; exact h 0 h0
+      · trivial
+    · rintro ⟨h0, h⟩ i hi
+      cases i with
+      | zero => rw [if_pos hi] at h0; exact h0
+      | succ i => exact h i hi
+  rw [e, Measure.prod_prod, Measure.infinitePi_pi _ fun i _ => ht (i+1)]
+  have h1 : ∏ i ∈ s', P ν (t (i+1)) = ∏ i ∈ s.erase 0, P ν (t i) := by
+    refine Finset.prod_bij (fun i _ => i+1) (fun i hi => ?_) (fun a _ b _ h => by omega)
+      (fun b hb => ?_) (fun a _ => rfl)
+    · exact Finset.mem_erase.2 ⟨Nat.succ_ne_zero i, by simpa [hs'] using hi⟩
+    · obtain ⟨hb0, hbs⟩ := Finset.mem_erase.1 hb
+      obtain ⟨c, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hb0
+      exact ⟨c, by simpa [hs'] using hbs, rfl⟩
+  rw [h1]
+  split
+  · rename_i h0
+    exact Finset.mul_prod_erase s (fun i => P ν (t i)) h0
+  · rename_i h0
+    rw [Finset.erase_eq_of_notMem h0, measure_univ, one_mul]
+
+/-- First step decomposition. -/
+lemma lintegral_cons (g : Path → ℝ≥0∞) (hg : Measurable g) :
+    ∫⁻ ω, g ω ∂μ0 ν = ∫⁻ u in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-u)) *
+      ∫⁻ y, ∫⁻ ω, g (cons (u, y) ω) ∂μ0 ν ∂markLaw ν := by
+  have h : Measurable fun p : (ℝ × ℝ) × Path => g (cons p.1 p.2) := hg.comp measurable_cons
+  have h' : Measurable fun a : ℝ × ℝ => ∫⁻ ω, g (cons a ω) ∂μ0 ν := h.lintegral_prod_right'
+  conv_lhs => rw [← map_cons ν]
+  rw [lintegral_map hg measurable_cons, lintegral_prod _ h.aemeasurable]
+  unfold P
+  rw [lintegral_prod _ h'.aemeasurable, lintegral_expLaw _ h'.lintegral_prod_right']
+
+/-- `∫∫ e^{-e} e^{-u} u^n/n! Ψ(e+u) = ∫ e^{-v} v^{n+1}/(n+1)! Ψ(v)` -/
+lemma convolution (n : ℕ) (Ψ : ℝ → ℝ≥0∞) (hΨ : Measurable Ψ) :
+    ∫⁻ e in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-e)) *
+        ∫⁻ u in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial) * Ψ (e + u)
+      = ∫⁻ v in Ioi (0:ℝ),
+          ENNReal.ofReal (Real.exp (-v) * v ^ (n+1) / (n+1).factorial) * Ψ v := by
+  set w : ℝ → ℝ → ℝ≥0∞ := fun e v => (Ioo 0 v).indicator
+    (fun e => ENNReal.ofReal ((v - e) ^ n / n.factorial)) e with hw
+  set k : ℝ → ℝ≥0∞ := fun v => ENNReal.ofReal (Real.exp (-v)) * Ψ v with hk
+  have hkm : Measurable k := (by fun_prop : Measurable fun v : ℝ =>
+    ENNReal.ofReal (Real.exp (-v))).mul hΨ
+  have hwm : Measurable (Function.uncurry w) := by
+    have : Function.uncurry w = {p : ℝ × ℝ | 0 < p.1 ∧ p.1 < p.2}.indicator
+        (fun p => ENNReal.ofReal ((p.2 - p.1) ^ n / n.factorial)) := by
+      funext p
+      simp only [Function.uncurry, hw, indicator_apply, mem_Ioo, mem_setOf_eq]
+    rw [this]
+    refine Measurable.indicator (by fun_prop) ?_
+    have a : MeasurableSet {p : ℝ × ℝ | (0:ℝ) < p.1} :=
+      measurableSet_lt measurable_const measurable_fst
+    have b : MeasurableSet {p : ℝ × ℝ | p.1 < p.2} :=
+      measurableSet_lt measurable_fst measurable_snd
+    exact a.inter b
+  have step : ∀ e ∈ Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-e)) *
+      (∫⁻ u in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial) * Ψ (e + u))
+      = ∫⁻ v in Ioi (0:ℝ), w e v * k v := by
+    intro e he
+    have he' : (0:ℝ) < e := he
+    have shift' : ∫⁻ u in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial)
+          * Ψ (e + u)
+        = ∫⁻ v in Ioi e, ENNReal.ofReal (Real.exp (-(v - e)) * (v - e) ^ n / n.factorial)
+          * Ψ v := by
+      rw [← lintegral_indicator measurableSet_Ioi, ← lintegral_indicator measurableSet_Ioi]
+      conv_rhs => rw [← lintegral_add_left_eq_self _ e]
+      refine lintegral_congr fun u => ?_
+      by_cases hu : 0 < u
+      · rw [indicator_of_mem (show u ∈ Ioi (0:ℝ) from hu),
+          indicator_of_mem (show e + u ∈ Ioi e from lt_add_of_pos_right e hu),
+          add_sub_cancel_left]
+      · rw [indicator_of_notMem (show u ∉ Ioi (0:ℝ) from hu),
+          indicator_of_notMem (show e + u ∉ Ioi e from fun c => hu (by
+            have : e < e + u := c
+            linarith))]
+    have e2 : ∫⁻ v in Ioi (0:ℝ), w e v * k v
+        = ∫⁻ v in Ioi e, ENNReal.ofReal ((v - e) ^ n / n.factorial) * k v := by
+      rw [← lintegral_indicator measurableSet_Ioi, ← lintegral_indicator measurableSet_Ioi]
+      refine lintegral_congr fun v => ?_
+      by_cases hv : e < v
+      · have hv0 : (0:ℝ) < v := he'.trans hv
+        rw [indicator_of_mem (show v ∈ Ioi (0:ℝ) from hv0),
+          indicator_of_mem (show v ∈ Ioi e from hv)]
+        simp only [hw]
+        rw [indicator_of_mem (show e ∈ Ioo 0 v from ⟨he', hv⟩)]
+      · rw [indicator_of_notMem (show v ∉ Ioi e from hv)]
+        refine indicator_apply_eq_zero.2 fun _ => ?_
+        simp only [hw]
+        rw [indicator_of_notMem (show e ∉ Ioo 0 v from fun c => hv c.2), zero_mul]
+    rw [shift', e2, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine setLIntegral_congr_fun measurableSet_Ioi fun v (hv : e < v) => ?_
+    have h0 : 0 ≤ (v - e) ^ n / (n.factorial : ℝ) :=
+      div_nonneg (pow_nonneg (by linarith) _) (Nat.cast_nonneg _)
+    show ENNReal.ofReal (Real.exp (-e)) *
+        (ENNReal.ofReal (Real.exp (-(v - e)) * (v - e) ^ n / n.factorial) * Ψ v)
+      = ENNReal.ofReal ((v - e) ^ n / n.factorial) * (ENNReal.ofReal (Real.exp (-v)) * Ψ v)
+    have he2 : Real.exp (-e) * Real.exp (-(v - e)) = Real.exp (-v) := by
+      rw [← Real.exp_add]; congr 1; ring
+    rw [← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
+      ← ENNReal.ofReal_mul h0, ← he2]
+    congr 2
+    ring
+  have inner : ∀ v ∈ Ioi (0:ℝ), ∫⁻ e in Ioi (0:ℝ), w e v
+      = ENNReal.ofReal (v ^ (n+1) / (n+1).factorial) := by
+    intro v (hv : 0 < v)
+    have e1 : ∫⁻ e in Ioi (0:ℝ), w e v
+        = ∫⁻ e in Ioc (0:ℝ) v, ENNReal.ofReal ((v - e) ^ n / n.factorial) := by
+      simp only [hw]
+      rw [lintegral_indicator measurableSet_Ioo, Measure.restrict_restrict measurableSet_Ioo,
+        inter_eq_self_of_subset_left (Ioo_subset_Ioi_self), setLIntegral_congr Ioo_ae_eq_Ioc]
+    have hc : Continuous fun e : ℝ => (v - e) ^ n / (n.factorial : ℝ) := by fun_prop
+    have val : ∫ e in (0:ℝ)..v, (v - e) ^ n / (n.factorial : ℝ)
+        = v ^ (n+1) / (n+1).factorial := by
+      rw [intervalIntegral.integral_div,
+        intervalIntegral.integral_comp_sub_left (fun y => y ^ n), sub_self, sub_zero,
+        integral_pow, zero_pow (Nat.succ_ne_zero n), sub_zero, Nat.factorial_succ]
+      push_cast
+      rw [div_div]
+    rw [e1, ← ofReal_integral_eq_lintegral_ofReal hc.integrableOn_Ioc,
+      ← intervalIntegral.integral_of_le hv.le, val]
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with e he
+    exact div_nonneg (pow_nonneg (by linarith [he.2]) _) (Nat.cast_nonneg _)
+  rw [setLIntegral_congr_fun measurableSet_Ioi step,
+    lintegral_lintegral_swap (f := fun e v => w e v * k v)
+      ((hwm.mul (hkm.comp measurable_snd)).aemeasurable)]
+  refine setLIntegral_congr_fun measurableSet_Ioi fun v (hv : 0 < v) => ?_
+  show ∫⁻ e in Ioi (0:ℝ), w e v * k v = _
+  have hwv : Measurable fun e => w e v := hwm.comp (measurable_id.prodMk measurable_const)
+  have h0 : 0 ≤ v ^ (n+1) / ((n+1).factorial : ℝ) :=
+    div_nonneg (pow_nonneg hv.le _) (Nat.cast_nonneg _)
+  rw [lintegral_mul_const _ hwv, inner v hv]
+  simp only [hk]
+  rw [← mul_assoc, ← ENNReal.ofReal_mul h0]
+  congr 2
+  ring
+
+/-- `Φ` integrated over the law of the mark and of the rest of the path. -/
+noncomputable def Psi (Φ : ℝ × ℝ × Path → ℝ≥0∞) (u : ℝ) : ℝ≥0∞ :=
+  ∫⁻ y, ∫⁻ ω, Φ (u, y, ω) ∂μ0 ν ∂markLaw ν
+
+lemma measurable_Psi {Φ : ℝ × ℝ × Path → ℝ≥0∞} (hΦ : Measurable Φ) : Measurable (Psi ν Φ) := by
+  have h : Measurable fun p : (ℝ × ℝ) × Path => Φ (p.1.1, p.1.2, p.2) :=
+    hΦ.comp (measurable_fst.fst.prodMk (measurable_fst.snd.prodMk measurable_snd))
+  exact (h.lintegral_prod_right' (ν := μ0 ν)).lintegral_prod_right'
+
+/-- The `n`-th jump: its `τ` has the Gamma(n+1) density, and the mark and the rest of the path
+are independent of it. -/
+lemma renewal (n : ℕ) : ∀ Φ : ℝ × ℝ × Path → ℝ≥0∞, Measurable Φ →
+    ∫⁻ ω, Φ (S ω n, (ω n).2, shift (n+1) ω) ∂μ0 ν
+      = ∫⁻ u in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial)
+          * Psi ν Φ u := by
+  induction n with
+  | zero =>
+    intro Φ hΦ
+    have hm : Measurable fun ω : Path => Φ (S ω 0, (ω 0).2, shift 1 ω) :=
+      hΦ.comp ((measurable_S 0).prodMk ((measurable_pi_apply 0).snd.prodMk (measurable_shift 1)))
+    rw [lintegral_cons ν _ hm]
+    refine setLIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
+    simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, mul_one, Psi]
+    refine congrArg _ (lintegral_congr fun y => lintegral_congr fun ω => ?_)
+    rw [S_zero]
+    rfl
+  | succ n ih =>
+    intro Φ hΦ
+    have hm : Measurable fun ω : Path => Φ (S ω (n+1), (ω (n+1)).2, shift (n+2) ω) :=
+      hΦ.comp ((measurable_S _).prodMk ((measurable_pi_apply _).snd.prodMk (measurable_shift _)))
+    have key : ∀ u y : ℝ, ∫⁻ ω, Φ (S (cons (u, y) ω) (n+1), (cons (u, y) ω (n+1)).2,
+          shift (n+2) (cons (u, y) ω)) ∂μ0 ν
+        = ∫⁻ v in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-v) * v ^ n / n.factorial)
+            * Psi ν Φ (u + v) := by
+      intro u y
+      have hΦu : Measurable fun q : ℝ × ℝ × Path => Φ (u + q.1, q.2.1, q.2.2) :=
+        hΦ.comp ((measurable_const.add measurable_fst).prodMk measurable_snd)
+      have h := ih (fun q => Φ (u + q.1, q.2.1, q.2.2)) hΦu
+      refine Eq.trans (lintegral_congr fun ω => ?_) h
+      rw [S_cons, shift_cons]
+      rfl
+    rw [lintegral_cons ν _ hm]
+    refine Eq.trans ?_ (convolution n (Psi ν Φ) (measurable_Psi ν hΦ))
+    refine setLIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
+    simp only [key, lintegral_const, measure_univ, mul_one]
+
+/-- **The renewal measure of Exp(1) is Lebesgue measure.** -/
+lemma renewal_sum (Φ : ℝ × ℝ × Path → ℝ≥0∞) (hΦ : Measurable Φ) :
+    ∫⁻ ω, ∑' n, Φ (S ω n, (ω n).2, shift (n+1) ω) ∂μ0 ν = ∫⁻ u in Ioi (0:ℝ), Psi ν Φ u := by
+  have hm : ∀ n, Measurable fun ω : Path => Φ (S ω n, (ω n).2, shift (n+1) ω) := fun n =>
+    hΦ.comp ((measurable_S _).prodMk ((measurable_pi_apply _).snd.prodMk (measurable_shift _)))
+  have hm2 : ∀ n : ℕ, Measurable fun u : ℝ =>
+      ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial) * Psi ν Φ u := fun n =>
+    (by fun_prop : Measurable fun u : ℝ =>
+      ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial)).mul (measurable_Psi ν hΦ)
+  rw [lintegral_tsum fun n => (hm n).aemeasurable]
+  simp only [fun n => renewal ν n Φ hΦ]
+  rw [← lintegral_tsum fun n => (hm2 n).aemeasurable]
+  refine setLIntegral_congr_fun measurableSet_Ioi fun u (hu : 0 < u) => ?_
+  show ∑' n : ℕ, ENNReal.ofReal (Real.exp (-u) * u ^ n / n.factorial) * Psi ν Φ u = _
+  rw [ENNReal.tsum_mul_right]
+  have hs : HasSum (fun n : ℕ => Real.exp (-u) * u ^ n / n.factorial) 1 := by
+    have h := (NormedSpace.expSeries_div_hasSum_exp u).mul_left (Real.exp (-u))
+    rw [← Real.exp_eq_exp_ℝ, ← Real.exp_add, neg_add_cancel, Real.exp_zero] at h
+    simpa only [mul_div_assoc] using h
+  have h0 : ∀ n : ℕ, 0 ≤ Real.exp (-u) * u ^ n / n.factorial := fun n =>
+    div_nonneg (mul_nonneg (Real.exp_pos _).le (pow_nonneg hu.le _)) (Nat.cast_nonneg _)
+  rw [← ENNReal.ofReal_tsum_of_nonneg h0 hs.summable, hs.tsum_eq, ENNReal.ofReal_one, one_mul]
+
+/-! ### The good paths -/
+
+def GoodMark (y : ℝ) : Prop := y = -(1/2) ∨ 0 ≤ y
+
+/-- Positive gaps, admissible marks, and only finitely many jumps before any time `τ`. -/
+def Good (ω : Path) : Prop :=
+  (∀ n, 0 < (ω n).1) ∧ (∀ n, GoodMark (ω n).2) ∧ Tendsto (S ω) atTop atTop
+
+lemma measurableSet_good : MeasurableSet {ω : Path | Good ω} := by
+  have h1 : MeasurableSet {ω : Path | ∀ n, 0 < (ω n).1} := by
+    rw [setOf_forall]
+    exact MeasurableSet.iInter fun n =>
+      measurableSet_lt measurable_const (measurable_pi_apply n).fst
+  have h2 : MeasurableSet {ω : Path | ∀ n, GoodMark (ω n).2} := by
+    rw [setOf_forall]
+    refine MeasurableSet.iInter fun n => ?_
+    show MeasurableSet ({ω : Path | (ω n).2 = -(1/2)} ∪ {ω : Path | (0:ℝ) ≤ (ω n).2})
+    refine MeasurableSet.union ?_ ?_
+    · have a : MeasurableSet {ω : Path | (ω n).2 = -(1/2)} :=
+        measurableSet_eq_fun (measurable_pi_apply n).snd measurable_const
+      exact a
+    · have b : MeasurableSet {ω : Path | (0:ℝ) ≤ (ω n).2} :=
+        measurableSet_le measurable_const (measurable_pi_apply n).snd
+      exact b
+  have h3 : MeasurableSet {ω : Path | Tendsto (S ω) atTop atTop} :=
+    measurableSet_tendsto atTop fun n => measurable_S n
+  exact h1.inter (h2.inter h3)
+
+lemma law_apply (n : ℕ) : (μ0 ν).map (fun ω => ω n) = P ν := by
+  unfold μ0
+  exact (measurePreserving_eval_infinitePi (fun _ : ℕ => P ν) n).map_eq
+
+lemma ae_pair (Q : ℝ × ℝ → Prop) (hQ : ∀ᵐ a ∂P ν, Q a) : ∀ᵐ ω ∂μ0 ν, ∀ n, Q (ω n) := by
+  refine ae_all_iff.2 fun n => ?_
+  rw [← law_apply ν n] at hQ
+  exact ae_of_ae_map (measurable_pi_apply n).aemeasurable hQ
+
+lemma ae_good (h0 : ∀ᵐ z ∂ν, 0 ≤ z) : ∀ᵐ ω ∂μ0 ν, Good ω := by
+  have g1 : ∀ᵐ ω ∂μ0 ν, ∀ n, 0 < (ω n).1 := by
+    refine ae_pair ν (fun a => 0 < a.1) ?_
+    have : ∀ᵐ u ∂expLaw, 0 < u :=
+      (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem measurableSet_Ioi)
+    exact Measure.quasiMeasurePreserving_fst.ae this
+  have g2 : ∀ᵐ ω ∂μ0 ν, ∀ n, GoodMark (ω n).2 := by
+    refine ae_pair ν (fun a => GoodMark a.2) ?_
+    have : ∀ᵐ y ∂markLaw ν, GoodMark y := by
+      unfold markLaw
+      refine ae_add_measure_iff.2 ⟨?_, ?_⟩
+      · refine Measure.ae_smul_measure ?_ _
+        rw [ae_dirac_eq]; exact Or.inl rfl
+      · refine Measure.ae_smul_measure ?_ _
+        filter_upwards [h0] with z hz using Or.inr hz
+    exact Measure.quasiMeasurePreserving_snd.ae this
+  have g3 : ∀ᵐ ω ∂μ0 ν, ∀ K : ℕ, ∀ᶠ n in atTop, (K:ℝ) < S ω n := by
+    refine ae_all_iff.2 fun K => ?_
+    set Φ : ℝ × ℝ × Path → ℝ≥0∞ := fun q => (Iic (K:ℝ)).indicator 1 q.1 with hΦ
+    have hΦm : Measurable Φ := (measurable_one.indicator measurableSet_Iic).comp measurable_fst
+    have hP : ∀ u, Psi ν Φ u = (Iic (K:ℝ)).indicator 1 u := by
+      intro u
+      simp only [Psi, hΦ, lintegral_const, measure_univ, mul_one]
+    have hfin : ∫⁻ ω, ∑' n, Φ (S ω n, (ω n).2, shift (n+1) ω) ∂μ0 ν ≠ ∞ := by
+      rw [renewal_sum ν Φ hΦm]
+      simp only [hP]
+      rw [lintegral_indicator_one measurableSet_Iic, Measure.restrict_apply measurableSet_Iic,
+        Iic_inter_Ioi, Real.volume_Ioc]
+      exact ENNReal.ofReal_ne_top
+    have hm : Measurable fun ω => ∑' n, Φ (S ω n, (ω n).2, shift (n+1) ω) :=
+      Measurable.tsum fun n => hΦm.comp
+        ((measurable_S _).prodMk ((measurable_pi_apply _).snd.prodMk (measurable_shift _)))
+    filter_upwards [ae_lt_top hm hfin] with ω hω
+    have h1 := ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
+    filter_upwards [h1.eventually_lt_const zero_lt_one] with n hn
+    refine lt_of_not_ge fun hc => ?_
+    simp only [hΦ, indicator_of_mem (show S ω n ∈ Iic (K:ℝ) from hc), Pi.one_apply] at hn
+    exact lt_irrefl _ hn
+  filter_upwards [g1, g2, g3] with ω a b c
+  refine ⟨a, b, tendsto_atTop.2 fun x => ?_⟩
+  obtain ⟨K, hK⟩ := exists_nat_gt x
+  filter_upwards [c K] with n hn using (hK.trans hn).le
+
+/-! ### The configuration strictly below `τ = x` -/
+
+open Classical in
+/-- The path seen from `τ = x`: the jumps with `τ > x`, re-based at `x`. -/
+noncomputable def R (x : ℝ) (ω : Path) : Path :=
+  if h : ∃ n, x < S ω n then
+    fun i => if i = 0 then (S ω (Nat.find h) - x, (ω (Nat.find h)).2) else ω (Nat.find h + i)
+  else ω
+
+open Classical in
+lemma measurable_R : Measurable fun p : ℝ × Path => R p.1 p.2 := by
+  have hE : MeasurableSet {p : ℝ × Path | ∃ n, p.1 < S p.2 n} := by
+    rw [setOf_exists]
+    exact MeasurableSet.iUnion fun n =>
+      measurableSet_lt measurable_fst ((measurable_S n).comp measurable_snd)
+  set N : ℝ × Path → ℕ := fun p => if h : ∃ n, p.1 < S p.2 n then Nat.find h else 0 with hN
+  have hNm : Measurable N := by
+    refine measurable_to_countable' fun k => ?_
+    have : N ⁻¹' {k} = ({p | p.1 < S p.2 k} ∩ ⋂ m < k, {p | p.1 < S p.2 m}ᶜ)
+        ∪ ({p | ∃ n, p.1 < S p.2 n}ᶜ ∩ {_p | k = 0}) := by
+      ext p
+      simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, mem_iInter,
+        mem_compl_iff, mem_setOf_eq, hN]
+      by_cases h : ∃ n, p.1 < S p.2 n
+      · rw [dif_pos h, Nat.find_eq_iff]
+        simp [h]
+      · rw [dif_neg h]
+        constructor
+        · rintro rfl; exact Or.inr ⟨h, rfl⟩
+        · rintro (⟨a, -⟩ | ⟨-, a⟩)
+          · exact absurd ⟨k, a⟩ h
+          · exact a.symm
+    rw [this]
+    refine MeasurableSet.union (MeasurableSet.inter ?_ ?_) (hE.compl.inter (MeasurableSet.const _))
+    · exact measurableSet_lt measurable_fst ((measurable_S k).comp measurable_snd)
+    · exact MeasurableSet.iInter fun m => MeasurableSet.iInter fun _ =>
+        (measurableSet_lt measurable_fst ((measurable_S m).comp measurable_snd)).compl
+  set G : ℕ → ℝ × Path → Path := fun k p i =>
+    if i = 0 then (S p.2 k - p.1, (p.2 k).2) else p.2 (k + i) with hG
+  have hGm : Measurable fun q : ℕ × (ℝ × Path) => G q.1 q.2 := by
+    refine measurable_from_prod_countable_right fun k => measurable_pi_iff.2 fun i => ?_
+    by_cases hi : i = 0
+    · simp only [hG, if_pos hi]
+      exact (((measurable_S k).comp measurable_snd).sub measurable_fst).prodMk
+        ((measurable_pi_apply k).comp measurable_snd).snd
+    · simp only [hG, if_neg hi]
+      exact (measurable_pi_apply _).comp measurable_snd
+  have e : (fun p : ℝ × Path => R p.1 p.2)
+      = fun p => if ∃ n, p.1 < S p.2 n then G (N p) p else p.2 := by
+    funext p
+    unfold R
+    by_cases h : ∃ n, p.1 < S p.2 n
+    · rw [dif_pos h, if_pos h]
+      funext i
+      simp only [hG, hN, dif_pos h]
+    · rw [dif_neg h, if_neg h]
+  rw [e]
+  exact Measurable.ite hE (hGm.comp (hNm.prodMk measurable_id)) measurable_snd
+
+/-- What `R x ω` is, when `N` is the index of the first jump with `τ > x`. -/
+def Base (x : ℝ) (ω : Path) (N : ℕ) : Prop := x < S ω N ∧ ∀ m < N, S ω m ≤ x
+
+lemma exists_base {ω : Path} (h : Good ω) (x : ℝ) : ∃ N, Base x ω N := by
   classical
-  set v : ℕ → ℝ := fun k => u / (k + 2) with hv
-  have vpos : ∀ k, 0 < v k := fun k => by positivity
-  have vlt : ∀ k, v k < u := fun k => by
-    rw [hv]; refine div_lt_self hu ?_
-    have := Nat.cast_nonneg (α := ℝ) k; linarith
-  have vanti : Antitone v := fun a b hab => by
-    refine div_le_div_of_nonneg_left hu.le (by positivity) ?_
-    have : (a:ℝ) ≤ b := by exact_mod_cast hab
-    linarith
-  set J : ℕ → Ω → ℝ≥0∞ := fun k ω => ∫⁻ s,
-    (Ioc (τ ω + v k) (τ ω + u)).indicator ({s | p ω s ≤ k}.indicator (p ω)) s ∂(m ω) with hJ
-  have Jm : ∀ k, Measurable (J k) := by
-    intro k
-    refine Measurable.lintegral_kernel_prod_right (κ := m)
-      (f := fun ω s => (Ioc (τ ω + v k) (τ ω + u)).indicator
-        ({s | p ω s ≤ k}.indicator (p ω)) s) ?_
-    have e : (Function.uncurry fun ω s => (Ioc (τ ω + v k) (τ ω + u)).indicator
-          ({s | p ω s ≤ k}.indicator (p ω)) s)
-        = {q : Ω × ℝ | τ q.1 + v k < q.2 ∧ q.2 ≤ τ q.1 + u ∧ p q.1 q.2 ≤ k}.indicator
-            (Function.uncurry p) := by
-      funext ⟨ω, s⟩
-      simp only [Function.uncurry, indicator_apply, mem_Ioc, mem_setOf_eq]
-      by_cases h1 : τ ω + v k < s <;> by_cases h2 : s ≤ τ ω + u <;> simp [h1, h2]
+  have he : ∃ n, x < S ω n := (h.2.2.eventually_gt_atTop x).exists
+  exact ⟨Nat.find he, Nat.find_spec he, fun m hm => not_lt.1 (Nat.find_min he hm)⟩
+
+lemma R_eq {x : ℝ} {ω : Path} {N : ℕ} (h : Base x ω N) :
+    R x ω = fun i => if i = 0 then (S ω N - x, (ω N).2) else ω (N + i) := by
+  classical
+  have he : ∃ n, x < S ω n := ⟨N, h.1⟩
+  have : Nat.find he = N := (Nat.find_eq_iff he).2 ⟨h.1, fun m hm => not_lt.2 (h.2 m hm)⟩
+  unfold R
+  rw [dif_pos he, this]
+
+lemma S_R {x : ℝ} {ω : Path} {N : ℕ} (h : Base x ω N) (m : ℕ) :
+    S (R x ω) m = S ω (N + m) - x := by
+  induction m with
+  | zero => rw [S_zero, R_eq h]; simp
+  | succ m ih =>
+    rw [S_succ, ih, R_eq h, show N + (m+1) = (N+m)+1 by omega, S_succ]
+    simp only [Nat.succ_ne_zero, if_false, show N + (m+1) = N+m+1 by omega]
+    ring
+
+lemma mark_R {x : ℝ} {ω : Path} {N : ℕ} (h : Base x ω N) (m : ℕ) :
+    (R x ω m).2 = (ω (N + m)).2 := by
+  rw [R_eq h]
+  by_cases hm : m = 0 <;> simp [hm]
+
+lemma shift_R {x : ℝ} {ω : Path} {N : ℕ} (h : Base x ω N) (m : ℕ) :
+    shift (m+1) (R x ω) = shift (N+m+1) ω := by
+  rw [R_eq h]
+  funext i
+  have : i + (m+1) ≠ 0 := by omega
+  simp only [shift, if_neg this]
+  congr 1
+  omega
+
+lemma good_R {x : ℝ} {ω : Path} (hg : Good ω) : Good (R x ω) := by
+  obtain ⟨N, h⟩ := exists_base hg x
+  refine ⟨fun n => ?_, fun n => by rw [mark_R h]; exact hg.2.1 _, ?_⟩
+  · rw [R_eq h]
+    by_cases h0 : n = 0
+    · simp only [if_pos h0]; exact sub_pos.2 h.1
+    · simp only [if_neg h0]; exact hg.1 _
+  · have e : S (R x ω) = fun m => S ω (N + m) - x := funext (S_R h)
     rw [e]
-    refine hp.indicator ?_
-    simp only [setOf_and]
-    refine MeasurableSet.inter ?_ (MeasurableSet.inter ?_ ?_)
-    · exact measurableSet_lt ((hτ.comp measurable_fst).add_const _) measurable_snd
-    · exact measurableSet_le measurable_snd ((hτ.comp measurable_fst).add_const _)
-    · exact measurableSet_le hp measurable_const
-  set B : ℕ → Set Ω := fun k => E ∩ {ω | J k ω < 1} with hB
-  have Jmono : ∀ ω, Monotone fun k => (Ioc (τ ω + v k) (τ ω + u)).indicator
-      ({s | p ω s ≤ k}.indicator (p ω)) := by
-    intro ω a b hab s
-    have h1 : Ioc (τ ω + v a) (τ ω + u) ⊆ Ioc (τ ω + v b) (τ ω + u) :=
-      Ioc_subset_Ioc_left (add_le_add le_rfl (vanti hab))
-    have h2 : {s | p ω s ≤ a} ⊆ {s | p ω s ≤ b} := fun t (ht : p ω t ≤ a) =>
-      show p ω t ≤ b from le_trans ht (Nat.cast_le.2 hab)
-    refine le_trans (indicator_le_indicator_of_subset h1 (fun _ => zero_le) s) ?_
-    exact indicator_le_indicator (indicator_le_indicator_of_subset h2 (fun _ => zero_le) s)
-  have Banti : Antitone B := by
-    intro a b hab ω hω
-    exact ⟨hω.1, lt_of_le_of_lt (lintegral_mono fun s => Jmono ω hab s) hω.2⟩
-  have Bempty : ⋂ k, B k = ∅ := by
-    refine eq_empty_iff_forall_notMem.2 fun ω hω => ?_
-    have hωE : ω ∈ E := (mem_iInter.1 hω 0).1
-    have hsup : ∀ s, ⨆ k, (Ioc (τ ω + v k) (τ ω + u)).indicator
-        ({s | p ω s ≤ k}.indicator (p ω)) s = (Ioc (τ ω) (τ ω + u)).indicator (p ω) s := by
-      intro s
-      refine le_antisymm (iSup_le fun k => ?_) ?_
-      · have h1 : Ioc (τ ω + v k) (τ ω + u) ⊆ Ioc (τ ω) (τ ω + u) :=
-          Ioc_subset_Ioc_left (by linarith [vpos k])
-        refine le_trans (indicator_le_indicator (indicator_le_self' (fun _ _ => zero_le) s)) ?_
-        exact indicator_le_indicator_of_subset h1 (fun _ => zero_le) s
-      by_cases hs : s ∈ Ioc (τ ω) (τ ω + u)
-      swap
-      · rw [indicator_of_notMem hs]; exact zero_le
-      obtain ⟨k1, hk1⟩ := exists_nat_gt (u / (s - τ ω))
-      obtain ⟨k2, hk2⟩ := ENNReal.exists_nat_gt (hfin ω s)
-      refine le_iSup_of_le (max k1 k2) ?_
-      have hpos : 0 < s - τ ω := by linarith [hs.1]
-      have h1 : v (max k1 k2) < s - τ ω := by
-        have h3 : u / (s - τ ω) < (max k1 k2 : ℕ) + 2 := by
-          have : (k1:ℝ) ≤ (max k1 k2 : ℕ) := by exact_mod_cast le_max_left _ _
-          linarith
-        rw [div_lt_iff₀ hpos] at h3
-        rw [hv]; simp only
-        rw [div_lt_iff₀ (by positivity)]; linarith
-      have h2 : p ω s ≤ (max k1 k2 : ℕ) :=
-        le_trans hk2.le (Nat.cast_le.2 (le_max_right _ _))
-      rw [indicator_of_mem hs,
-        indicator_of_mem (show s ∈ Ioc (τ ω + v (max k1 k2)) (τ ω + u) from
-          ⟨by linarith, hs.2⟩),
-        indicator_of_mem (show s ∈ {s | p ω s ≤ (max k1 k2 : ℕ)} from h2)]
-    have hpm : Measurable (p ω) := hp.comp measurable_prodMk_left
-    have e : ⨆ k, J k ω = ∞ := by
-      have h1 := lintegral_iSup (μ := m ω) (f := fun k => (Ioc (τ ω + v k) (τ ω + u)).indicator
-        ({s | p ω s ≤ k}.indicator (p ω)))
-        (fun k => (hpm.indicator (measurableSet_le hpm measurable_const)).indicator
-          measurableSet_Ioc) (Jmono ω)
-      simp only [hsup] at h1
-      rw [lintegral_indicator measurableSet_Ioc, hdiv ω hωE u hu] at h1
-      exact h1.symm
-    have h2 : ⨆ k, J k ω ≤ 1 := iSup_le fun k => (mem_iInter.1 hω k).2.le
-    rw [e] at h2
-    exact absurd h2 (not_le.2 ENNReal.one_lt_top)
-  have hlim : Tendsto (μ ∘ B) atTop (𝓝 0) := by
-    have := tendsto_measure_iInter_atTop (μ := μ)
-      (fun k => (hE.inter (measurableSet_lt (Jm k) measurable_const)).nullMeasurableSet)
-      Banti ⟨0, measure_ne_top _ _⟩
-    rwa [Bempty, measure_empty] at this
-  obtain ⟨k, hk⟩ := (hlim.eventually (gt_mem_nhds (pos_iff_ne_zero.2 hε))).exists
-  refine ⟨v k, vpos k, vlt k, k, le_trans (le_of_eq ?_) (le_of_lt hk)⟩
-  change μ _ = μ (B k)
-  congr 1; ext ω
-  simp only [hB, hJ, mem_setOf_eq, mem_inter_iff, lintegral_indicator measurableSet_Ioc]
+    have h1 : Tendsto (fun m => S ω (N + m)) atTop atTop :=
+      hg.2.2.comp (tendsto_atTop_mono (fun m => Nat.le_add_left m N) tendsto_id)
+    simpa [sub_eq_add_neg] using h1.atTop_add (tendsto_const_nhds (x := -x))
 
-/-- numéraire inequality gives `σ² + ∫y² ≤ (1+K) p` (pointwise, `ν` the jump measure) -/
-theorem bracket_bound (lam : Measure ℝ) (y : ℝ → ℝ) (K σ2 p : ℝ) (hK : 0 ≤ K) (hσ : 0 ≤ σ2)
-    (hy : ∀ᵐ x ∂lam, -1 < y x ∧ y x ≤ K)
-    (h1 : Integrable (fun x => y x ^ 2) lam) (h2 : Integrable (fun x => y x ^ 2 / (1 + y x)) lam)
-    (hnum : σ2 + ∫ x, y x ^ 2 / (1 + y x) ∂lam ≤ p) :
-    σ2 + ∫ x, y x ^ 2 ∂lam ≤ (1 + K) * p := by
-  have h3 : ∫ x, y x ^ 2 ∂lam ≤ (1 + K) * ∫ x, y x ^ 2 / (1 + y x) ∂lam := by
-    rw [← integral_const_mul]
-    refine integral_mono_ae h1 (h2.const_mul _) ?_
-    filter_upwards [hy] with x hx
-    have h4 : 0 < 1 + y x := by linarith [hx.1]
-    rw [mul_div_assoc', le_div_iff₀ h4]
-    nlinarith [mul_le_mul_of_nonneg_left (show 1 + y x ≤ 1 + K by linarith [hx.2])
-      (sq_nonneg (y x))]
-  have h5 : 0 ≤ ∫ x, y x ^ 2 / (1 + y x) ∂lam := by
-    refine integral_nonneg_of_ae (hy.mono fun x hx => ?_)
-    exact div_nonneg (sq_nonneg _) (by linarith [hx.1])
-  nlinarith
+lemma S_mono {ω : Path} (hg : Good ω) : StrictMono (S ω) :=
+  strictMono_nat_of_lt_succ fun n => by rw [S_succ]; linarith [hg.1 (n+1)]
 
-/-- the orders of magnitude: eventually `x_j > 2 h_{j-1}`, with `h_j = j^{-10}` and
-`x_j ≥ j^{-9}/C`; here the form `2 (j-1)^{-10} < j^{-9}/36` -/
-theorem levels : ∀ᶠ j : ℕ in atTop,
-    2 * (((j:ℝ) - 1) ^ 10)⁻¹ < ((j:ℝ) ^ 9)⁻¹ / 36 := by
-  have h1 : Tendsto (fun j : ℕ => (j:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [h1.eventually_ge_atTop 100000] with j hj
-  set x := (j:ℝ)
-  have h0 : 0 < x - 1 := by linarith
-  have h2 : 72 * x ^ 9 < (x - 1) ^ 10 := by
-    have h3 : (1 - 1 / x) ^ 10 ≥ 1 - 10 / x := by
-      have := one_add_mul_le_pow (a := -(1 / x)) (by
-        have : 1 / x ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-        linarith) 10
-      rw [show 1 - 10 / x = 1 + ((10:ℕ):ℝ) * -(1 / x) by push_cast; ring,
-        show 1 - 1 / x = 1 + -(1 / x) by ring]
-      exact this
-    have h4 : (x - 1) ^ 10 = x ^ 10 * (1 - 1 / x) ^ 10 := by
-      rw [← mul_pow]; congr 1; field_simp
-    have h5 : x ^ 10 * (1 - 10 / x) = x ^ 9 * (x - 10) := by field_simp
-    have h6 := mul_le_mul_of_nonneg_left h3 (show 0 ≤ x ^ 10 by positivity)
-    have h7 : 72 * x ^ 9 < x ^ 9 * (x - 10) := by
-      rw [mul_comm 72]
-      exact mul_lt_mul_of_pos_left (by linarith) (by positivity)
-    linarith
-  rw [← one_div, ← one_div, mul_one_div, div_div, div_lt_div_iff₀ (by positivity) (by positivity)]
-  linarith
+lemma S_pos {ω : Path} (hg : Good ω) (n : ℕ) : 0 < S ω n := by
+  refine lt_of_lt_of_le ?_ ((S_mono hg).monotone (Nat.zero_le n))
+  rw [S_zero]; exact hg.1 0
 
-end Thm3
+/-- Looking from `x` and then `δ` further is looking from `x + δ`. -/
+lemma R_R {ω : Path} (hg : Good ω) (x : ℝ) {δ : ℝ} (hδ : 0 ≤ δ) : R δ (R x ω) = R (x + δ) ω := by
+  obtain ⟨N, h⟩ := exists_base hg x
+  obtain ⟨M, h'⟩ := exists_base (good_R (x := x) hg) δ
+  have hM : Base (x + δ) ω (N + M) := by
+    refine ⟨?_, fun m hm => ?_⟩
+    · have := h'.1
+      rw [S_R h] at this; linarith
+    · rcases lt_or_ge m N with h1 | h1
+      · exact (h.2 m h1).trans (le_add_of_nonneg_right hδ)
+      · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h1
+        have := h'.2 k (by omega)
+        rw [S_R h] at this; linarith
+  rw [R_eq h', R_eq hM]
+  funext i
+  by_cases hi : i = 0
+  · simp only [if_pos hi, S_R h, mark_R h]
+    refine Prod.ext ?_ rfl
+    show S ω (N + M) - x - δ = S ω (N + M) - (x + δ)
+    ring
+  · have : M + i ≠ 0 := by omega
+    simp only [if_neg hi]
+    rw [R_eq h]
+    simp only [if_neg this]
+    congr 1
+    omega
+
+/-- At a jump time, the configuration strictly below is the rest of the path. -/
+lemma R_S {ω : Path} (hg : Good ω) (n : ℕ) : R (S ω n) ω = shift (n+1) ω := by
+  have h : Base (S ω n) ω (n+1) :=
+    ⟨S_mono hg (Nat.lt_succ_self n), fun m hm => (S_mono hg).monotone (by omega)⟩
+  rw [R_eq h]
+  funext i
+  by_cases hi : i = 0
+  · subst hi
+    simp only [if_pos, shift, Nat.zero_add]
+    refine Prod.ext ?_ rfl
+    show S ω (n+1) - S ω n = (ω (n+1)).1
+    rw [S_succ]; ring
+  · simp only [if_neg hi, shift, add_comm]
+
+/-! ### Memorylessness -/
+
+/-- The first gap is shortened by `a`, on the event that it is longer than `a`. -/
+noncomputable def k (h : Path → ℝ≥0∞) (a : ℝ) (ω : Path) : ℝ≥0∞ :=
+  if a < (ω 0).1 then h (cons ((ω 0).1 - a, (ω 0).2) (shift 1 ω)) else 0
+
+lemma measurable_k {h : Path → ℝ≥0∞} (hh : Measurable h) :
+    Measurable fun p : ℝ × Path => k h p.1 p.2 := by
+  have h1 : Measurable fun p : ℝ × Path => (p.2 0).1 :=
+    ((measurable_pi_apply 0).comp measurable_snd).fst
+  refine Measurable.ite (measurableSet_lt measurable_fst h1) ?_ measurable_const
+  exact hh.comp (measurable_cons.comp (((h1.sub measurable_fst).prodMk
+    ((measurable_pi_apply 0).comp measurable_snd).snd).prodMk
+    ((measurable_shift 1).comp measurable_snd)))
+
+lemma int_k {h : Path → ℝ≥0∞} (hh : Measurable h) {a : ℝ} (ha : 0 ≤ a) :
+    ∫⁻ ω, k h a ω ∂μ0 ν = ENNReal.ofReal (Real.exp (-a)) * ∫⁻ ω, h ω ∂μ0 ν := by
+  have hk : Measurable (k h a) := (measurable_k hh).comp measurable_prodMk_left
+  set G : ℝ → ℝ≥0∞ := fun v => ∫⁻ y, ∫⁻ ω, h (cons (v, y) ω) ∂μ0 ν ∂markLaw ν with hG
+  have hGm : Measurable G := by
+    have : Measurable fun p : (ℝ × ℝ) × Path => h (cons p.1 p.2) := hh.comp measurable_cons
+    exact (this.lintegral_prod_right' (ν := μ0 ν)).lintegral_prod_right'
+  have e1 : ∫⁻ ω, k h a ω ∂μ0 ν
+      = ∫⁻ u in Ioi (0:ℝ), (Ioi a).indicator
+          (fun u => ENNReal.ofReal (Real.exp (-u)) * G (u - a)) u := by
+    rw [lintegral_cons ν _ hk]
+    refine setLIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
+    have : ∀ y ω, k h a (cons (u, y) ω) = if a < u then h (cons (u - a, y) ω) else 0 :=
+      fun y ω => rfl
+    simp only [this]
+    by_cases hau : a < u
+    · rw [indicator_of_mem (show u ∈ Ioi a from hau)]
+      simp only [if_pos hau, hG]
+    · rw [indicator_of_notMem (show u ∉ Ioi a from hau)]
+      simp only [if_neg hau, lintegral_zero, mul_zero]
+  have e2 : ∫⁻ ω, h ω ∂μ0 ν = ∫⁻ v in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-v)) * G v :=
+    lintegral_cons ν h hh
+  rw [e1, e2, setLIntegral_indicator measurableSet_Ioi,
+    inter_eq_self_of_subset_left (Ioi_subset_Ioi ha),
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+    ← lintegral_indicator measurableSet_Ioi, ← lintegral_indicator measurableSet_Ioi]
+  conv_lhs => rw [← lintegral_add_left_eq_self _ a]
+  refine lintegral_congr fun v => ?_
+  by_cases hv : 0 < v
+  · rw [indicator_of_mem (show a + v ∈ Ioi a from lt_add_of_pos_right a hv),
+      indicator_of_mem (show v ∈ Ioi (0:ℝ) from hv), add_sub_cancel_left, ← mul_assoc,
+      ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add, neg_add]
+  · rw [indicator_of_notMem (show a + v ∉ Ioi a from fun c => hv (by
+        have : a < a + v := c
+        linarith)), indicator_of_notMem (show v ∉ Ioi (0:ℝ) from hv)]
+
+lemma exp_total {x : ℝ} (hx : 0 ≤ x) :
+    ENNReal.ofReal (Real.exp (-x)) + ∫⁻ u in Ioc (0:ℝ) x, ENNReal.ofReal (Real.exp (-(x - u)))
+      = 1 := by
+  have hc : Continuous fun u : ℝ => Real.exp (-(x - u)) := by fun_prop
+  rw [← ofReal_integral_eq_lintegral_ofReal hc.integrableOn_Ioc
+    (Eventually.of_forall fun u => (Real.exp_pos _).le), ← intervalIntegral.integral_of_le hx]
+  have : ∫ u in (0:ℝ)..x, Real.exp (-(x - u)) = 1 - Real.exp (-x) := by
+    rw [intervalIntegral.integral_comp_sub_left (fun y => Real.exp (-y)), sub_self, sub_zero,
+      intervalIntegral.integral_comp_neg (fun y => Real.exp y), neg_zero, integral_exp,
+      Real.exp_zero]
+  have h1 : Real.exp (-x) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+  rw [this, ← ENNReal.ofReal_add (Real.exp_pos _).le (by linarith), add_sub_cancel,
+    ENNReal.ofReal_one]
+
+/-- **Memorylessness.** Seen from any `x ≥ 0`, the path has the law of the path. -/
+lemma memoryless (h0 : ∀ᵐ z ∂ν, 0 ≤ z) {h : Path → ℝ≥0∞} (hh : Measurable h) {x : ℝ}
+    (hx : 0 ≤ x) : ∫⁻ ω, h (R x ω) ∂μ0 ν = ∫⁻ ω, h ω ∂μ0 ν := by
+  set H := ∫⁻ ω, h ω ∂μ0 ν with hH
+  set Φ : ℝ × ℝ × Path → ℝ≥0∞ := fun q => (Iic x).indicator (fun u => k h (x - u) q.2.2) q.1
+    with hΦ
+  have hΦm : Measurable Φ := by
+    have : Φ = {q : ℝ × ℝ × Path | q.1 ≤ x}.indicator (fun q => k h (x - q.1) q.2.2) := by
+      funext q
+      simp only [hΦ, indicator_apply, mem_Iic, mem_setOf_eq]
+    rw [this]
+    refine Measurable.indicator ?_ (measurableSet_le measurable_fst measurable_const)
+    exact (measurable_k hh).comp ((measurable_const.sub measurable_fst).prodMk
+      measurable_snd.snd)
+  have dec : ∀ᵐ ω ∂μ0 ν, h (R x ω)
+      = k h x ω + ∑' n, Φ (S ω n, (ω n).2, shift (n+1) ω) := by
+    filter_upwards [ae_good ν h0] with ω hg
+    obtain ⟨N, hN⟩ := exists_base hg x
+    have term : ∀ n, n + 1 ≠ N → Φ (S ω n, (ω n).2, shift (n+1) ω) = 0 := by
+      intro n hn
+      simp only [hΦ]
+      refine indicator_apply_eq_zero.2 fun (hS : S ω n ≤ x) => if_neg fun hc => hn ?_
+      have hc' : x - S ω n < (ω (n+1)).1 := by
+        simpa only [shift, Nat.zero_add] using hc
+      have h1 : x < S ω (n+1) := by rw [S_succ]; linarith
+      refine le_antisymm ?_ ?_
+      · refine Nat.succ_le_of_lt (lt_of_not_ge fun c => ?_)
+        exact absurd (hN.1.trans_le ((S_mono hg).monotone c)) (not_lt.2 hS)
+      · exact le_of_not_gt fun c => absurd h1 (not_lt.2 (hN.2 _ c))
+    cases N with
+    | zero =>
+      have hx0 : x < (ω 0).1 := by rw [← S_zero]; exact hN.1
+      rw [ENNReal.tsum_eq_zero.2 fun n => term n (Nat.succ_ne_zero n), add_zero, k, if_pos hx0,
+        R_eq hN]
+      refine congrArg h (funext fun i => ?_)
+      cases i with
+      | zero => simp [cons, S_zero]
+      | succ i => simp [cons, shift]
+    | succ m =>
+      have hm : S ω m ≤ x := hN.2 m (Nat.lt_succ_self m)
+      have hk0 : k h x ω = 0 := by
+        refine if_neg fun c => ?_
+        rw [← S_zero] at c
+        exact absurd (c.trans_le ((S_mono hg).monotone (Nat.zero_le m))) (not_lt.2 hm)
+      rw [hk0, zero_add, tsum_eq_single m fun n hn => term n (by omega)]
+      simp only [hΦ, indicator_of_mem (show S ω m ∈ Iic x from hm)]
+      have hgap : x - S ω m < (shift (m+1) ω 0).1 := by
+        have h1 := hN.1
+        rw [S_succ] at h1
+        simp only [shift, Nat.zero_add]
+        linarith
+      rw [k, if_pos hgap, R_eq hN]
+      refine congrArg h (funext fun i => ?_)
+      cases i with
+      | zero =>
+        simp only [if_pos, cons, shift, Nat.zero_add]
+        refine Prod.ext ?_ rfl
+        show S ω (m+1) - x = (ω (m+1)).1 - (x - S ω m)
+        rw [S_succ]; ring
+      | succ i =>
+        have e1 : cons ((shift (m+1) ω 0).1 - (x - S ω m), (shift (m+1) ω 0).2)
+            (shift 1 (shift (m+1) ω)) (i+1) = ω (i + 1 + (m+1)) := rfl
+        rw [if_neg (Nat.succ_ne_zero i), e1]
+        congr 1
+        omega
+  have hk : Measurable (k h x) := (measurable_k hh).comp measurable_prodMk_left
+  have hP : ∀ u ∈ Ioi (0:ℝ), Psi ν Φ u
+      = (Iic x).indicator (fun u => ENNReal.ofReal (Real.exp (-(x - u))) * H) u := by
+    intro u _
+    by_cases hu : u ≤ x
+    · rw [indicator_of_mem (show u ∈ Iic x from hu)]
+      have : ∀ y ω, Φ (u, y, ω) = k h (x - u) ω := fun y ω => by
+        simp only [hΦ, indicator_of_mem (show u ∈ Iic x from hu)]
+      simp only [Psi, this, lintegral_const, measure_univ, mul_one]
+      exact int_k ν hh (sub_nonneg.2 hu)
+    · rw [indicator_of_notMem (show u ∉ Iic x from hu)]
+      have : ∀ y ω, Φ (u, y, ω) = 0 := fun y ω => by
+        simp only [hΦ, indicator_of_notMem (show u ∉ Iic x from hu)]
+      simp only [Psi, this, lintegral_zero]
+  have hsum : ∫⁻ ω, ∑' n, Φ (S ω n, (ω n).2, shift (n+1) ω) ∂μ0 ν
+      = (∫⁻ u in Ioc (0:ℝ) x, ENNReal.ofReal (Real.exp (-(x - u)))) * H := by
+    rw [renewal_sum ν Φ hΦm, setLIntegral_congr_fun measurableSet_Ioi hP,
+      setLIntegral_indicator measurableSet_Iic, Iic_inter_Ioi,
+      lintegral_mul_const _ (by fun_prop)]
+  rw [lintegral_congr_ae dec, lintegral_add_left hk, hsum, int_k ν hh hx, ← hH, ← add_mul,
+    exp_total hx, one_mul]
+
+/-! ### The market -/
+
+abbrev Om := {ω : Path // Good ω}
+
+noncomputable def μM : Measure Om := (μ0 ν).comap Subtype.val
+
+lemma int_Om (h0 : ∀ᵐ z ∂ν, 0 ≤ z) (g : Path → ℝ≥0∞) :
+    ∫⁻ ω : Om, g ω.1 ∂μM ν = ∫⁻ ω, g ω ∂μ0 ν := by
+  have e := lintegral_subtype_comap (μ := μ0 ν) measurableSet_good g
+  have r : (μ0 ν).restrict {ω : Path | Good ω} = μ0 ν :=
+    Measure.restrict_eq_self_of_ae_mem (ae_good ν h0)
+  exact e.trans (by rw [r])
+
+lemma prob_Om (h0 : ∀ᵐ z ∂ν, 0 ≤ z) : IsProbabilityMeasure (μM ν) := ⟨by
+  have := int_Om ν h0 (fun _ => 1)
+  simpa using this⟩
+
+/-- Time and the configuration of the strictly earlier jumps. -/
+noncomputable def past (x : Om × ℝ) : ℝ × Path := (x.2, R (-Real.log x.2) x.1.1)
+
+/-- The predictable σ-algebra. -/
+noncomputable def predM : MeasurableSpace (Om × ℝ) := MeasurableSpace.comap past inferInstance
+
+lemma measurable_past : Measurable past := by
+  have h1 : Measurable fun x : Om × ℝ => (-Real.log x.2, x.1.1) :=
+    (Real.measurable_log.comp measurable_snd).neg.prodMk
+      (measurable_subtype_coe.comp measurable_fst)
+  have h2 : Measurable fun x : Om × ℝ => R (-Real.log x.2) x.1.1 := by
+    exact measurable_R.comp h1
+  exact measurable_snd.prodMk h2
+
+lemma past_meas : Measurable[predM] past := comap_measurable past
+
+/-- jump times -/
+noncomputable def Tm (ω : Om) (n : ℕ) : ℝ := Real.exp (-S ω.1 n)
+
+lemma log_Tm (ω : Om) (n : ℕ) : -Real.log (Tm ω n) = S ω.1 n := by
+  rw [Tm, Real.log_exp, neg_neg]
+
+lemma past_Tm (ω : Om) (n : ℕ) : past (ω, Tm ω n) = (Tm ω n, shift (n+1) ω.1) := by
+  unfold past
+  simp only [log_Tm, R_S ω.2]
+
+lemma Tm_lt_iff (ω : Om) {s : ℝ} (hs : 0 < s) (n : ℕ) : Tm ω n < s ↔ -Real.log s < S ω.1 n := by
+  rw [Tm, ← Real.lt_log_iff_exp_lt hs, neg_lt]
+
+lemma lt_Tm_iff (ω : Om) {s : ℝ} (hs : 0 < s) (n : ℕ) : s < Tm ω n ↔ S ω.1 n < -Real.log s := by
+  rw [Tm, ← Real.log_lt_iff_lt_exp hs, lt_neg]
+
+/-- A predictable integrand is a function of time, the earlier jumps and the mark. -/
+lemma factor {f : (Om × ℝ) × ℝ → ℝ≥0∞} (hf : Measurable[predM.prod inferInstance] f) :
+    ∃ G : (ℝ × Path) × ℝ → ℝ≥0∞, Measurable G ∧ ∀ p, f p = G (past p.1, p.2) := by
+  have e : (predM.prod inferInstance : MeasurableSpace ((Om × ℝ) × ℝ))
+      = MeasurableSpace.comap (Prod.map past (id : ℝ → ℝ)) inferInstance := by
+    rw [show (inferInstance : MeasurableSpace ((ℝ × Path) × ℝ))
+        = (inferInstance : MeasurableSpace (ℝ × Path)).prod inferInstance from rfl]
+    simp only [predM, MeasurableSpace.prod, MeasurableSpace.comap_sup,
+      MeasurableSpace.comap_comp]
+    rfl
+  rw [e] at hf
+  obtain ⟨G, hG, h⟩ := hf.exists_eq_measurable_comp
+  exact ⟨G, hG, fun p => congrFun h p⟩
+
+lemma integral_pred_M (g : Om × ℝ → ℝ≥0∞) (hg : Measurable[predM] g) :
+    Measurable[predM] fun x => ∫⁻ u in Ioc (0:ℝ) x.2, g (x.1, u) := by
+  obtain ⟨G, hG, e⟩ := Measurable.exists_eq_measurable_comp (f := past) hg
+  set H : ℝ × Path → ℝ≥0∞ := fun q => ∫⁻ u, {p : (ℝ × Path) × ℝ | p.2 ∈ Ioc 0 p.1.1}.indicator
+      (fun p => G (p.2, R (Real.log (p.1.1 / p.2)) p.1.2)) (q, u) with hH
+  have hHm : Measurable H := by
+    refine Measurable.lintegral_prod_right' (ν := volume)
+      (f := {p : (ℝ × Path) × ℝ | p.2 ∈ Ioc 0 p.1.1}.indicator
+        (fun p => G (p.2, R (Real.log (p.1.1 / p.2)) p.1.2))) (Measurable.indicator ?_ ?_)
+    · have h1 : Measurable fun p : (ℝ × Path) × ℝ => (Real.log (p.1.1 / p.2), p.1.2) :=
+        (Real.measurable_log.comp (measurable_fst.fst.div measurable_snd)).prodMk
+          measurable_fst.snd
+      have h2 : Measurable fun p : (ℝ × Path) × ℝ => R (Real.log (p.1.1 / p.2)) p.1.2 := by
+        exact measurable_R.comp h1
+      exact hG.comp (measurable_snd.prodMk h2)
+    · have a : MeasurableSet {p : (ℝ × Path) × ℝ | (0:ℝ) < p.2} :=
+        measurableSet_lt measurable_const measurable_snd
+      have b : MeasurableSet {p : (ℝ × Path) × ℝ | p.2 ≤ p.1.1} :=
+        measurableSet_le measurable_snd measurable_fst.fst
+      exact a.inter b
+  have key : (fun x : Om × ℝ => ∫⁻ u in Ioc (0:ℝ) x.2, g (x.1, u)) = H ∘ past := by
+    funext x
+    obtain ⟨ω, s⟩ := x
+    rw [← lintegral_indicator measurableSet_Ioc]
+    refine lintegral_congr fun u => ?_
+    by_cases hu : u ∈ Ioc 0 s
+    · have hs : 0 < s := hu.1.trans_le hu.2
+      have hmem : ((past (ω, s), u) : (ℝ × Path) × ℝ)
+          ∈ {p : (ℝ × Path) × ℝ | p.2 ∈ Ioc 0 p.1.1} := hu
+      rw [indicator_of_mem hu, indicator_of_mem hmem]
+      have hδ : 0 ≤ Real.log (s / u) := Real.log_nonneg ((one_le_div hu.1).2 hu.2)
+      have : -Real.log s + Real.log (s / u) = -Real.log u := by
+        rw [Real.log_div hs.ne' hu.1.ne']; ring
+      rw [e]
+      show G (past (ω, u)) = G (u, R (Real.log (s / u)) (R (-Real.log s) ω.1))
+      rw [R_R ω.2 _ hδ, this]
+      rfl
+    · have hmem : ((past (ω, s), u) : (ℝ × Path) × ℝ)
+          ∉ {p : (ℝ × Path) × ℝ | p.2 ∈ Ioc 0 p.1.1} := hu
+      rw [indicator_of_notMem hu, indicator_of_notMem hmem]
+  rw [key]
+  exact hHm.comp past_meas
+
+lemma past_pred_M (f : (Om × ℝ) × ℝ → ℝ≥0∞) (hf : Measurable[predM.prod inferInstance] f) :
+    Measurable[predM] fun x => ∑' n, {n | n ∈ (univ : Set ℕ) ∧ Tm x.1 n < x.2}.indicator
+      (fun n => f ((x.1, Tm x.1 n), (x.1.1 n).2)) n := by
+  obtain ⟨G, hG, e⟩ := factor hf
+  set H : ℝ × Path → ℝ≥0∞ := fun q => {q : ℝ × Path | 0 < q.1}.indicator
+    (fun q => ∑' m, G ((q.1 * Real.exp (-S q.2 m), shift (m+1) q.2), (q.2 m).2)) q with hH
+  have hHm : Measurable H := by
+    refine Measurable.indicator (Measurable.tsum fun m => hG.comp ?_)
+      (measurableSet_lt measurable_const measurable_fst)
+    exact ((measurable_fst.mul (((measurable_S m).comp measurable_snd).neg.exp)).prodMk
+      ((measurable_shift _).comp measurable_snd)).prodMk
+      ((measurable_pi_apply m).comp measurable_snd).snd
+  have key : (fun x : Om × ℝ => ∑' n, {n | n ∈ (univ : Set ℕ) ∧ Tm x.1 n < x.2}.indicator
+      (fun n => f ((x.1, Tm x.1 n), (x.1.1 n).2)) n) = H ∘ past := by
+    funext x
+    obtain ⟨ω, s⟩ := x
+    by_cases hs : 0 < s
+    swap
+    · have h1 : H (past (ω, s)) = 0 :=
+        indicator_of_notMem (show past (ω, s) ∉ {q : ℝ × Path | 0 < q.1} from hs) _
+      rw [Function.comp, h1]
+      refine ENNReal.tsum_eq_zero.2 fun n => indicator_of_notMem (fun c => hs ?_) _
+      exact (Real.exp_pos _).trans c.2
+    have h1 : H (past (ω, s)) = ∑' m, G ((s * Real.exp (-S (R (-Real.log s) ω.1) m),
+        shift (m+1) (R (-Real.log s) ω.1)), (R (-Real.log s) ω.1 m).2) :=
+      indicator_of_mem (show past (ω, s) ∈ {q : ℝ × Path | 0 < q.1} from hs) _
+    rw [Function.comp, h1]
+    obtain ⟨N, hN⟩ := exists_base ω.2 (-Real.log s)
+    have hmem : ∀ n, n ∈ {n | n ∈ (univ : Set ℕ) ∧ Tm ω n < s} ↔ N ≤ n := by
+      intro n
+      show (True ∧ Tm ω n < s) ↔ N ≤ n
+      rw [true_and, Tm_lt_iff ω hs]
+      constructor
+      · intro h
+        exact le_of_not_gt fun c => absurd h (not_lt.2 (hN.2 n c))
+      · intro h
+        exact hN.1.trans_le ((S_mono ω.2).monotone h)
+    set a : ℕ → ℝ≥0∞ := fun n => {n | n ∈ (univ : Set ℕ) ∧ Tm ω n < s}.indicator
+      (fun n => f ((ω, Tm ω n), (ω.1 n).2)) n with ha
+    have ha0 : ∑ i ∈ Finset.range N, a i = 0 := Finset.sum_eq_zero fun i hi =>
+      indicator_of_notMem (fun c => absurd ((hmem i).1 c) (by
+        have := Finset.mem_range.1 hi; omega)) _
+    have hsplit : ∑' n, a n = ∑' m, a (m + N) := by
+      rw [← ENNReal.summable.sum_add_tsum_nat_add' (k := N), ha0, zero_add]
+    show ∑' n, a n = _
+    rw [hsplit]
+    refine tsum_congr fun m => ?_
+    have h2 : a (m + N) = f ((ω, Tm ω (m+N)), (ω.1 (m+N)).2) :=
+      indicator_of_mem ((hmem _).2 (Nat.le_add_left N m)) _
+    have h3 : s * Real.exp (-S (R (-Real.log s) ω.1) m) = Tm ω (m+N) := by
+      rw [S_R hN, Tm, add_comm N m]
+      conv_lhs => rw [← Real.exp_log hs]
+      rw [← Real.exp_add, Real.exp_log hs]
+      congr 1
+      ring
+    rw [h2, e, past_Tm, h3, shift_R hN, mark_R hN, add_comm N m]
+  rw [key]
+  exact hHm.comp past_meas
+
+/-- change of variables `s = e^{-u}` -/
+lemma change_var (g : ℝ → ℝ≥0∞) :
+    ∫⁻ s in Ioc (0:ℝ) 1, ENNReal.ofReal s⁻¹ * g s = ∫⁻ u in Ioi (0:ℝ), g (Real.exp (-u)) := by
+  have himg : (fun u => Real.exp (-u)) '' Ioi (0:ℝ) = Ioo 0 1 := by
+    ext s
+    constructor
+    · rintro ⟨u, hu, rfl⟩
+      exact ⟨Real.exp_pos _, Real.exp_lt_one_iff.2 (neg_lt_zero.2 hu)⟩
+    · rintro ⟨h0, h1⟩
+      refine ⟨-Real.log s, neg_pos.2 (Real.log_neg h0 h1), ?_⟩
+      simp only [neg_neg, Real.exp_log h0]
+  have hd : ∀ u ∈ Ioi (0:ℝ), HasDerivWithinAt (fun u => Real.exp (-u))
+      (-Real.exp (-u)) (Ioi 0) u := by
+    intro u _
+    have := (hasDerivAt_neg u).exp
+    simpa using this.hasDerivWithinAt
+  have hinj : InjOn (fun u => Real.exp (-u)) (Ioi (0:ℝ)) := fun a _ b _ h =>
+    neg_injective (Real.exp_injective h)
+  rw [← setLIntegral_congr (Ioo_ae_eq_Ioc (μ := volume) (a := 0) (b := 1)), ← himg,
+    lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Ioi hd hinj]
+  refine setLIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
+  show ENNReal.ofReal |-Real.exp (-u)| * (ENNReal.ofReal (Real.exp (-u))⁻¹ * g (Real.exp (-u)))
+    = g (Real.exp (-u))
+  rw [abs_neg, abs_of_pos (Real.exp_pos _), ← mul_assoc,
+    ← ENNReal.ofReal_mul (Real.exp_pos _).le, mul_inv_cancel₀ (Real.exp_pos _).ne',
+    ENNReal.ofReal_one, one_mul]
+
+/-- **The compensation formula.** -/
+lemma comp_M (h0 : ∀ᵐ z ∂ν, 0 ≤ z) (f : (Om × ℝ) × ℝ → ℝ≥0∞)
+    (hf : Measurable[predM.prod inferInstance] f) :
+    ∫⁻ ω, ∑' n, (univ : Set ℕ).indicator (fun n => f ((ω, Tm ω n), (ω.1 n).2)) n ∂μM ν
+      = ∫⁻ ω, (∫⁻ s in Ioc (0:ℝ) 1, ENNReal.ofReal s⁻¹ *
+          (2⁻¹ * f ((ω, s), -(1/2)) + 2⁻¹ * ∫⁻ z, f ((ω, s), z) ∂ν)) ∂μM ν := by
+  obtain ⟨G, hG, e⟩ := factor hf
+  set Φ : ℝ × ℝ × Path → ℝ≥0∞ := fun q => G ((Real.exp (-q.1), q.2.2), q.2.1) with hΦ
+  have hΦm : Measurable Φ := hG.comp (((measurable_fst.neg.exp).prodMk
+    measurable_snd.snd).prodMk measurable_snd.fst)
+  set K : ℝ × Path → ℝ≥0∞ := fun q => ∫⁻ y, G (q, y) ∂markLaw ν with hK
+  have hKm : Measurable K := hG.lintegral_prod_right'
+  -- left side
+  have lhs : ∫⁻ ω, ∑' n, (univ : Set ℕ).indicator (fun n => f ((ω, Tm ω n), (ω.1 n).2)) n ∂μM ν
+      = ∫⁻ u in Ioi (0:ℝ), ∫⁻ ω, K (Real.exp (-u), ω) ∂μ0 ν := by
+    have a : ∀ ω : Om, ∑' n, (univ : Set ℕ).indicator
+          (fun n => f ((ω, Tm ω n), (ω.1 n).2)) n
+        = ∑' n, Φ (S ω.1 n, (ω.1 n).2, shift (n+1) ω.1) := by
+      intro ω
+      refine tsum_congr fun n => ?_
+      rw [indicator_of_mem (mem_univ n), e, past_Tm]
+      rfl
+    simp only [a]
+    rw [int_Om ν h0 (fun ω => ∑' n, Φ (S ω n, (ω n).2, shift (n+1) ω)), renewal_sum ν Φ hΦm]
+    refine setLIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
+    show ∫⁻ y, ∫⁻ ω, G ((Real.exp (-u), ω), y) ∂μ0 ν ∂markLaw ν
+      = ∫⁻ ω, ∫⁻ y, G ((Real.exp (-u), ω), y) ∂markLaw ν ∂μ0 ν
+    refine lintegral_lintegral_swap ?_
+    exact (hG.comp ((measurable_const.prodMk measurable_snd).prodMk measurable_fst)).aemeasurable
+  -- right side
+  have rhs : ∫⁻ ω, (∫⁻ s in Ioc (0:ℝ) 1, ENNReal.ofReal s⁻¹ *
+        (2⁻¹ * f ((ω, s), -(1/2)) + 2⁻¹ * ∫⁻ z, f ((ω, s), z) ∂ν)) ∂μM ν
+      = ∫⁻ s in Ioc (0:ℝ) 1, ENNReal.ofReal s⁻¹ * ∫⁻ ω, K (s, ω) ∂μ0 ν := by
+    have a : ∀ (ω : Om) (s : ℝ), 2⁻¹ * f ((ω, s), -(1/2)) + 2⁻¹ * ∫⁻ z, f ((ω, s), z) ∂ν
+        = K (s, R (-Real.log s) ω.1) := by
+      intro ω s
+      simp only [e, hK]
+      exact (lintegral_markLaw ν (fun y => G (past (ω, s), y))
+        (hG.comp measurable_prodMk_left)).symm
+    simp only [a]
+    have hm : Measurable fun p : Path × ℝ => ENNReal.ofReal p.2⁻¹
+        * K (p.2, R (-Real.log p.2) p.1) :=
+      (measurable_snd.inv.ennreal_ofReal).mul (hKm.comp (measurable_snd.prodMk
+        (measurable_R.comp ((Real.measurable_log.comp measurable_snd).neg.prodMk
+          measurable_fst))))
+    rw [int_Om ν h0 (fun ω => ∫⁻ s in Ioc (0:ℝ) 1,
+        ENNReal.ofReal s⁻¹ * K (s, R (-Real.log s) ω)),
+      lintegral_lintegral_swap (f := fun ω s => ENNReal.ofReal s⁻¹ * K (s, R (-Real.log s) ω))
+        hm.aemeasurable]
+    refine setLIntegral_congr_fun measurableSet_Ioc fun s (hs : s ∈ Ioc (0:ℝ) 1) => ?_
+    show ∫⁻ ω, ENNReal.ofReal s⁻¹ * K (s, R (-Real.log s) ω) ∂μ0 ν = _
+    have hKs : Measurable fun ω => K (s, ω) := hKm.comp measurable_prodMk_left
+    have hx : 0 ≤ -Real.log s := neg_nonneg.2 (Real.log_nonpos hs.1.le hs.2)
+    rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, memoryless ν h0 hKs hx]
+  rw [lhs, rhs, change_var]
+
+/-- **A market exists**, for every law of the up mark. -/
+noncomputable def market (h0 : ∀ᵐ z ∂ν, 0 ≤ z) : Market Om ν where
+  μ := μM ν
+  prob := prob_Om ν h0
+  pred := predM
+  pred_le := measurable_past.comap_le
+  J := fun _ => univ
+  T := Tm
+  Y := fun ω n => (ω.1 n).2
+  J_meas := fun _ => MeasurableSet.const _
+  T_meas := fun n => (((measurable_S n).comp measurable_subtype_coe).neg).exp
+  Y_meas := fun n => ((measurable_pi_apply n).comp measurable_subtype_coe).snd
+  T_mem := fun ω n _ => ⟨Real.exp_pos _, Real.exp_le_one_iff.2 (neg_nonpos.2 (S_pos ω.2 n).le)⟩
+  fin := fun ω s hs => by
+    refine Set.Finite.subset (s := {n | S ω.1 n < -Real.log s}) ?_
+      fun n hn => (lt_Tm_iff ω hs n).1 hn.2
+    obtain ⟨N, hN⟩ := exists_base ω.2 (-Real.log s)
+    refine (Set.finite_Iio (N : ℕ)).subset fun n (hn : S ω.1 n < -Real.log s) => ?_
+    refine Set.mem_Iio.2 (lt_of_not_ge fun c => ?_)
+    exact absurd (hN.1.trans_le ((S_mono ω.2).monotone c)) (not_lt.2 hn.le)
+  inj := fun ω a _ b _ h =>
+    (S_mono ω.2).injective (neg_injective (Real.exp_injective h))
+  marks := fun ω n _ => ω.2.2.1 n
+  time_pred := measurable_fst.comp past_meas
+  integral_pred := integral_pred_M
+  past_pred := past_pred_M
+  comp := comp_M ν h0
+
+/-! ### `pred` contains the predictable σ-algebra of the jumps -/
+
+/-- The natural filtration of the marked point process: what is known at time `s`. -/
+def Fs (s : ℝ) : MeasurableSpace Om :=
+  MeasurableSpace.generateFrom
+    {A | ∃ B C : Set ℝ, MeasurableSet B ∧ MeasurableSet C ∧
+      A = {ω | ∃ n, Tm ω n ∈ B ∧ Tm ω n ≤ s ∧ (ω.1 n).2 ∈ C}}
+
+/-- Every predictable rectangle `A × (s,t]`, `A` known at `s`, is in `predM`. -/
+theorem predictable_rectangle {s t : ℝ} {A : Set Om} (hA : MeasurableSet[Fs s] A) :
+    MeasurableSet[predM] (A ×ˢ Ioc s t) := by
+  have htime : Measurable[predM] (Prod.snd : Om × ℝ → ℝ) := measurable_fst.comp past_meas
+  have key : MeasurableSet[predM] (A ×ˢ univ ∩ Prod.snd ⁻¹' Ioi s) := by
+    induction A, hA using MeasurableSpace.generateFrom_induction with
+    | hC A hA _ =>
+      obtain ⟨B, C, hB, hC, rfl⟩ := hA
+      set f : (Om × ℝ) × ℝ → ℝ≥0∞ := fun p =>
+        (B ∩ Iic s).indicator 1 p.1.2 * C.indicator 1 p.2 with hf
+      have hfm : Measurable[predM.prod inferInstance] f := by
+        let := predM
+        exact ((measurable_one.indicator (hB.inter measurableSet_Iic)).comp
+          (htime.comp measurable_fst)).mul
+          ((measurable_one.indicator hC).comp measurable_snd)
+      have h1 := past_pred_M f hfm
+      have e : {ω : Om | ∃ n, Tm ω n ∈ B ∧ Tm ω n ≤ s ∧ (ω.1 n).2 ∈ C} ×ˢ univ
+            ∩ Prod.snd ⁻¹' Ioi s
+          = (fun x : Om × ℝ => ∑' n, {n | n ∈ (univ : Set ℕ) ∧ Tm x.1 n < x.2}.indicator
+              (fun n => f ((x.1, Tm x.1 n), (x.1.1 n).2)) n) ⁻¹' {0}ᶜ
+            ∩ Prod.snd ⁻¹' Ioi s := by
+        ext ⟨ω, u⟩
+        simp only [mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage, mem_Ioi,
+          mem_compl_iff, mem_singleton_iff, ENNReal.tsum_eq_zero, not_forall, mem_setOf_eq]
+        refine and_congr_left fun hu => exists_congr fun n => ?_
+        constructor
+        · rintro ⟨h1, h2, h3⟩
+          have hm : n ∈ {n : ℕ | True ∧ Tm ω n < u} := ⟨trivial, h2.trans_lt hu⟩
+          rw [indicator_of_mem hm]
+          simp [hf, h1, h2, h3]
+        · intro h
+          have h' := (indicator_apply_ne_zero.1 h).2
+          simp only [Function.mem_support, hf] at h'
+          obtain ⟨a, b⟩ := mul_ne_zero_iff.1 h'
+          have a' := (indicator_apply_ne_zero.1 a).1
+          have b' := (indicator_apply_ne_zero.1 b).1
+          exact ⟨a'.1, a'.2, b'⟩
+      rw [e]
+      exact (h1 (measurableSet_singleton 0).compl).inter (htime measurableSet_Ioi)
+    | empty => simp
+    | compl A _ ih =>
+      have e : Aᶜ ×ˢ (univ : Set ℝ) ∩ Prod.snd ⁻¹' Ioi s
+          = Prod.snd ⁻¹' Ioi s \ (A ×ˢ univ ∩ Prod.snd ⁻¹' Ioi s) := by
+        ext ⟨ω, u⟩
+        simp only [mem_inter_iff, mem_prod, mem_compl_iff, mem_univ, and_true, mem_preimage,
+          Set.mem_sdiff]
+        tauto
+      rw [e]
+      exact (htime measurableSet_Ioi).diff ih
+    | iUnion g _ ih =>
+      rw [iUnion_prod_const, iUnion_inter]
+      exact MeasurableSet.iUnion ih
+  have e : A ×ˢ Ioc s t = (A ×ˢ univ ∩ Prod.snd ⁻¹' Ioi s) ∩ Prod.snd ⁻¹' Ioc s t := by
+    ext ⟨ω, u⟩
+    simp only [mem_prod, mem_inter_iff, mem_univ, and_true, mem_preimage, mem_Ioi, mem_Ioc]
+    tauto
+  rw [e]
+  exact key.inter (htime measurableSet_Ioc)
+
+end Build
+
+/-! ## Theorem 1 without assumptions -/
+
+/-- There are a law `ν` of the up mark and a market (marked Poisson process with intensity
+`dt/t`, marks `-1/2` or `Z ~ ν`, predictable σ-algebra containing that of the jumps) in which
+every admissible strategy with nonnegative gains gains nothing, while `rho = a/δ` exists and
+`∫ rho dX` diverges at 0. -/
+theorem instant_arbitrage_not_always :
+    ∃ ν : Measure ℝ, Law ν ∧ ∃ (Ω : Type) (_ : MeasurableSpace Ω) (M : Market Ω ν),
+      (∀ H : M.Strategy, ∀ᵐ ω ∂M.μ, ∀ t ∈ Icc (0:ℝ) 1, H.C ω t = 0) ∧
+      ∃ a ∈ Ioo (0:ℝ) 2, ∫ z, z / (1 + a * z) ∂ν = 1 / (2 - a) ∧
+        ∀ᵐ ω ∂M.μ, ¬ ∃ P : ℝ → ℝ, (∃ p, Tendsto P (𝓝[>] 0) (𝓝 p)) ∧
+          ∀ s t, 0 < s → s ≤ t → t ≤ 1 → ∀ S : Finset ℕ,
+            (∀ n, n ∈ S ↔ n ∈ M.J ω ∧ M.T ω n ∈ Ioc s t) →
+            P t - P s = ∑ n ∈ S, a * M.Y ω n := by
+  refine ⟨_, law_example, ?_⟩
+  have hν := law_example
+  have := hν.prob
+  set M := Build.market _ hν.nonneg with hM
+  obtain ⟨a, ha, hroot⟩ := rho_exists hν
+  exact ⟨Build.Om, inferInstance, M, fun H => M.no_instant_arbitrage hν H, a, ha, hroot,
+    M.rho_not_integrable hν ha.1⟩
 
 end Entry200
 
-#print axioms Entry200.Market.no_instant_arbitrage
-#print axioms Entry200.Market.rho_not_integrable
-#print axioms Entry200.rho_exists
-#print axioms Entry200.law_example
-#print axioms Entry200.Thm3.cut_at_one_fails
-#print axioms Entry200.Thm3.choose_cut
-#print axioms Entry200.Thm3.bracket_bound
-#print axioms Entry200.Thm3.levels
+namespace Entry200
+
+/-! ## What the paper proof leaves to the reader (PROOF-GENERAL.md, sections 2 and 4) -/
+
+/-- **A scale `δ` exists** for every law of the up mark: `δ > 0` deterministic with
+`Σ δ_t |Δy_t| < ∞`. -/
+theorem delta_exists {Ω : Type*} [MeasurableSpace Ω] {ν : Measure ℝ} (M : Market Ω ν)
+    (hν : Law ν) :
+    ∃ δ : ℝ → ℝ, Measurable δ ∧ (∀ t, 0 < t → 0 < δ t) ∧
+      ∀ᵐ ω ∂M.μ, Summable ((M.J ω).indicator fun n => δ (M.T ω n) * |M.Y ω n|) := by
+  classical
+  have := hν.prob
+  have := M.prob
+  have hex : ∀ t : ℝ, ∃ k : ℕ, 0 < t → ν {z | (k:ℝ) + 1 < z} ≤ ENNReal.ofReal t := by
+    intro t
+    by_cases ht : 0 < t
+    swap
+    · exact ⟨0, fun h => absurd h ht⟩
+    have h1 : Tendsto (fun k : ℕ => ν {z | (k:ℝ) + 1 < z}) atTop (𝓝 0) := by
+      have anti : Antitone fun k : ℕ => {z : ℝ | (k:ℝ) + 1 < z} := fun a b hab z hz => by
+        have h2 : (a:ℝ) ≤ b := Nat.cast_le.2 hab
+        have h3 : (b:ℝ) + 1 < z := hz
+        show (a:ℝ) + 1 < z
+        linarith
+      have h := tendsto_measure_iInter_atTop (μ := ν) (s := fun k : ℕ => {z : ℝ | (k:ℝ) + 1 < z})
+        (fun k => (measurableSet_lt measurable_const measurable_id).nullMeasurableSet) anti
+        ⟨0, measure_ne_top _ _⟩
+      have e : (⋂ k : ℕ, {z : ℝ | (k:ℝ) + 1 < z}) = ∅ := by
+        refine eq_empty_of_forall_notMem fun z hz => ?_
+        obtain ⟨k, hk⟩ := exists_nat_gt z
+        have : (k:ℝ) + 1 < z := mem_iInter.1 hz k
+        linarith
+      rwa [e, measure_empty] at h
+    obtain ⟨k, hk⟩ := (h1.eventually_lt_const (ENNReal.ofReal_pos.2 ht)).exists
+    exact ⟨k, fun _ => hk.le⟩
+  set q : ℝ → ℝ := fun t => (Nat.find (hex t) : ℝ) + 1 with hq
+  have hqm : Measurable q := by
+    have hN : Measurable fun t => Nat.find (hex t) := by
+      refine measurable_find hex fun k => ?_
+      have : {t : ℝ | 0 < t → ν {z | (k:ℝ) + 1 < z} ≤ ENNReal.ofReal t}
+          = {t | 0 < t}ᶜ ∪ {t | ν {z | (k:ℝ) + 1 < z} ≤ ENNReal.ofReal t} := by
+        ext t
+        simp only [mem_setOf_eq, mem_union, mem_compl_iff]
+        exact imp_iff_not_or
+      rw [this]
+      exact (measurableSet_lt measurable_const measurable_id).compl.union
+        (measurableSet_le measurable_const ENNReal.measurable_ofReal)
+    exact ((measurable_of_countable fun k : ℕ => (k:ℝ)).comp hN).add_const 1
+  have hq1 : ∀ t, 1 ≤ q t := fun t => le_add_of_nonneg_left (Nat.cast_nonneg _)
+  have htail : ∀ t, 0 < t → ν {z | q t < z} ≤ ENNReal.ofReal t := fun t ht =>
+    Nat.find_spec (hex t) ht
+  refine ⟨fun t => t / q t, measurable_id.div hqm,
+    fun t ht => div_pos ht (lt_of_lt_of_le zero_lt_one (hq1 t)), ?_⟩
+  set f : (Ω × ℝ) × ℝ → ℝ≥0∞ := fun p => ENNReal.ofReal p.1.2 with hf
+  set g : (Ω × ℝ) × ℝ → ℝ≥0∞ := fun p =>
+    {p : (Ω × ℝ) × ℝ | q p.1.2 < p.2}.indicator 1 p with hg
+  have hfm : Measurable[M.pred.prod inferInstance] f := by
+    let := M.pred
+    exact (M.time_pred.comp measurable_fst).ennreal_ofReal
+  have hgm : Measurable[M.pred.prod inferInstance] g := by
+    let := M.pred
+    exact measurable_one.indicator
+      (measurableSet_lt (hqm.comp (M.time_pred.comp measurable_fst)) measurable_snd)
+  have hfin : ∀ k : (Ω × ℝ) × ℝ → ℝ≥0∞, Measurable[M.pred.prod inferInstance] k →
+      (∀ ω s, s ∈ Ioc (0:ℝ) 1 → M.lam k (ω, s) ≤ 1) → ∀ᵐ ω ∂M.μ, M.jsum k ω < ∞ := by
+    intro k hk hle
+    have h1 : ∫⁻ ω, M.jsum k ω ∂M.μ ≤ 1 := by
+      have h2 : ∫⁻ ω, M.jsum k ω ∂M.μ
+          = ∫⁻ ω, (∫⁻ s in Ioc (0:ℝ) 1, M.lam k (ω, s)) ∂M.μ := M.comp k hk
+      rw [h2]
+      refine (lintegral_mono (g := fun _ => (1 : ℝ≥0∞)) fun ω => ?_).trans (by simp)
+      refine (setLIntegral_mono measurable_const fun s hs => hle ω s hs).trans ?_
+      simp
+    exact ae_lt_top (M.jsum_meas hk) (ne_of_lt (h1.trans_lt ENNReal.one_lt_top))
+  have lf : ∀ ω s, s ∈ Ioc (0:ℝ) 1 → M.lam f (ω, s) ≤ 1 := by
+    intro ω s hs
+    have h2 : (2⁻¹ * ENNReal.ofReal s + 2⁻¹ * ∫⁻ _ : ℝ, ENNReal.ofReal s ∂ν)
+        = ENNReal.ofReal s := by
+      rw [lintegral_const, measure_univ, mul_one, ← add_mul, ENNReal.inv_two_add_inv_two, one_mul]
+    show ENNReal.ofReal s⁻¹ * (2⁻¹ * ENNReal.ofReal s + 2⁻¹ * ∫⁻ _ : ℝ, ENNReal.ofReal s ∂ν) ≤ 1
+    rw [h2, ← ENNReal.ofReal_mul (inv_nonneg.2 hs.1.le), inv_mul_cancel₀ hs.1.ne',
+      ENNReal.ofReal_one]
+  have lg : ∀ ω s, s ∈ Ioc (0:ℝ) 1 → M.lam g (ω, s) ≤ 1 := by
+    intro ω s hs
+    have a : g ((ω, s), -(1/2)) = 0 := by
+      refine indicator_of_notMem (fun c : q s < -(1/2) => ?_) _
+      linarith [hq1 s]
+    have b : ∫⁻ z, g ((ω, s), z) ∂ν ≤ ENNReal.ofReal s := by
+      have e : (fun z => g ((ω, s), z)) = {z | q s < z}.indicator 1 := by
+        funext z
+        rfl
+      rw [e]
+      exact (lintegral_indicator_one (measurableSet_Ioi (a := q s))).trans_le (htail s hs.1)
+    show ENNReal.ofReal s⁻¹ * (2⁻¹ * g ((ω, s), -(1/2)) + 2⁻¹ * ∫⁻ z, g ((ω, s), z) ∂ν) ≤ 1
+    rw [a, mul_zero, zero_add]
+    have c : 2⁻¹ * ∫⁻ z, g ((ω, s), z) ∂ν ≤ ENNReal.ofReal s :=
+      (mul_le_of_le_one_left' (ENNReal.inv_le_one.2 one_le_two)).trans b
+    refine (mul_le_mul_of_nonneg_left c zero_le).trans ?_
+    rw [← ENNReal.ofReal_mul (inv_nonneg.2 hs.1.le), inv_mul_cancel₀ hs.1.ne', ENNReal.ofReal_one]
+  filter_upwards [hfin f hfm lf, hfin g hgm lg] with ω h1 h2
+  -- finitely many up jumps exceed `q`
+  have hF : {n | n ∈ M.J ω ∧ q (M.T ω n) < M.Y ω n}.Finite := by
+    have h3 := ENNReal.finite_const_le_of_tsum_ne_top h2.ne (one_ne_zero)
+    refine h3.subset fun n hn => ?_
+    show (1:ℝ≥0∞) ≤ (M.J ω).indicator (fun n => g ((ω, M.T ω n), M.Y ω n)) n
+    have e : g ((ω, M.T ω n), M.Y ω n) = 1 := indicator_of_mem
+      (show ((ω, M.T ω n), M.Y ω n) ∈ {p : (Ω × ℝ) × ℝ | q p.1.2 < p.2} from hn.2) _
+    rw [indicator_of_mem hn.1, e]
+  have s1 : Summable fun n => ((M.J ω).indicator
+      (fun n => f ((ω, M.T ω n), M.Y ω n)) n).toReal := ENNReal.summable_toReal h1.ne
+  set a : ℕ → ℝ := (M.J ω).indicator fun n => M.T ω n / q (M.T ω n) * |M.Y ω n| with ha
+  set b : ℕ → ℝ := {n | n ∈ M.J ω ∧ q (M.T ω n) < M.Y ω n}.indicator a with hb
+  have s2 : Summable b := by
+    refine summable_of_ne_finset_zero (s := hF.toFinset) fun n hn => ?_
+    exact indicator_of_notMem (fun c => hn (hF.mem_toFinset.2 c)) _
+  have a0 : ∀ n, 0 ≤ a n := by
+    intro n
+    refine indicator_nonneg (fun n hn => mul_nonneg (div_nonneg (M.T_mem ω n hn).1.le
+      (le_trans zero_le_one (hq1 _))) (abs_nonneg _)) n
+  refine Summable.of_nonneg_of_le a0 (fun n => ?_) (s1.add s2)
+  by_cases hn : n ∈ M.J ω
+  swap
+  · rw [show a n = 0 from indicator_of_notMem hn _]
+    exact add_nonneg ENNReal.toReal_nonneg (indicator_nonneg (fun n _ => a0 n) n)
+  have hT := (M.T_mem ω n hn).1
+  rw [indicator_of_mem hn]
+  have e1 : (f ((ω, M.T ω n), M.Y ω n)).toReal = M.T ω n := ENNReal.toReal_ofReal hT.le
+  rw [e1]
+  by_cases hc : q (M.T ω n) < M.Y ω n
+  · rw [show b n = a n from indicator_of_mem (show n ∈ {n | n ∈ M.J ω ∧
+      q (M.T ω n) < M.Y ω n} from ⟨hn, hc⟩) _]
+    exact le_add_of_nonneg_left hT.le
+  · have hY : |M.Y ω n| ≤ q (M.T ω n) := by
+      rcases M.marks ω n hn with h | h
+      · rw [h, abs_neg, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+        linarith [hq1 (M.T ω n)]
+      · rw [abs_of_nonneg h]; exact not_lt.1 hc
+    have hq0 : 0 < q (M.T ω n) := lt_of_lt_of_le zero_lt_one (hq1 _)
+    have : a n ≤ M.T ω n := by
+      rw [show a n = M.T ω n / q (M.T ω n) * |M.Y ω n| from indicator_of_mem hn _]
+      refine (mul_le_mul_of_nonneg_left hY (div_nonneg hT.le hq0.le)).trans_eq ?_
+      rw [div_mul_cancel₀ _ hq0.ne']
+    exact this.trans (le_add_of_nonneg_right (indicator_nonneg (fun n _ => a0 n) n))
+
+/-- **No immediate arbitrage.** `X` has no continuous part and no drift beyond its jumps, and for
+every position `ξ ≠ 0` and every scale `d = δ_t > 0` the jumps `d y` with `ξ d y < 0` have
+positive intensity: down jumps if `ξ > 0`, up jumps if `ξ < 0`. -/
+theorem jumps_of_both_signs {ν : Measure ℝ} (hν : Law ν) {ξ d : ℝ} (hξ : ξ ≠ 0) (hd : 0 < d) :
+    0 < Build.markLaw ν {y | ξ * (d * y) < 0} := by
+  have := hν.prob
+  unfold Build.markLaw
+  rw [Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul, smul_eq_mul]
+  have h2 : (2⁻¹ : ℝ≥0∞) ≠ 0 := ENNReal.inv_ne_zero.2 ENNReal.ofNat_ne_top
+  rcases lt_or_gt_of_ne hξ with h | h
+  · have hpos : ν {y | ξ * (d * y) < 0} ≠ 0 := by
+      intro h0
+      have e : {y : ℝ | ξ * (d * y) < 0} = {y | 0 < y} := by
+        ext y
+        simp only [mem_setOf_eq]
+        rw [← mul_assoc]
+        have hxd : ξ * d < 0 := mul_neg_of_neg_of_pos h hd
+        constructor
+        · intro c
+          exact pos_of_mul_neg_right c hxd.le
+        · intro c
+          exact mul_neg_of_neg_of_pos hxd c
+      rw [e] at h0
+      have hz : ∀ᵐ z ∂ν, ENNReal.ofReal (V z) = 0 := by
+        have : ∀ᵐ z ∂ν, ¬ 0 < z := by
+          rw [ae_iff]; simpa only [not_not] using h0
+        filter_upwards [this, hν.nonneg] with z a b
+        have : z = 0 := le_antisymm (not_lt.1 a) b
+        simp [V, this]
+      have := hν.mean
+      rw [lintegral_congr_ae hz, lintegral_zero] at this
+      exact ENNReal.zero_ne_top this
+    exact lt_of_lt_of_le (pos_iff_ne_zero.2 (mul_ne_zero h2 hpos)) le_add_self
+  · have hmem : (-(1/2) : ℝ) ∈ {y | ξ * (d * y) < 0} := by
+      show ξ * (d * -(1/2)) < 0
+      have := mul_pos h hd
+      linarith [show ξ * (d * -(1/2)) = -(ξ * d) / 2 by ring]
+    rw [Measure.dirac_apply_of_mem hmem, mul_one]
+    exact lt_of_lt_of_le (pos_iff_ne_zero.2 h2) le_self_add
+
+/-- **The root gives `ρ = a/δ`.** With `a` the root and `d = δ_t`, the fraction `a/d` keeps the
+wealth positive, and the relative rate of return `∫ (p - a/d) d y / (1 + (a/d) d y)` of every
+other fraction `p` against it is zero (the integral against the jump measure, up to `1/t`). -/
+theorem rho_is_first_order {ν : Measure ℝ} (hν : Law ν) {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 2)
+    (hroot : ∫ z, z / (1 + a * z) ∂ν = 1 / (2 - a)) {d : ℝ} (hd : 0 < d) :
+    (∀ᵐ y ∂Build.markLaw ν, 0 < 1 + a / d * (d * y)) ∧
+    ∀ p : ℝ, Integrable (fun y => (p - a / d) * (d * y) / (1 + a / d * (d * y)))
+        (Build.markLaw ν) ∧
+      ∫ y, (p - a / d) * (d * y) / (1 + a / d * (d * y)) ∂Build.markLaw ν = 0 := by
+  have := hν.prob
+  have e1 : ∀ y, a / d * (d * y) = a * y := fun y => by
+    rw [← mul_assoc, div_mul_cancel₀ _ hd.ne']
+  have half : (0:ℝ) < 1 + a * -(1/2) := by linarith [ha.2]
+  have up : ∀ᵐ z ∂ν, 0 < 1 + a * z := by
+    filter_upwards [hν.nonneg] with z hz
+    have := mul_nonneg ha.1.le hz
+    linarith
+  have h2 : (2⁻¹ : ℝ≥0∞) ≠ ∞ := ENNReal.inv_ne_top.2 two_ne_zero
+  refine ⟨?_, fun p => ?_⟩
+  · simp only [e1]
+    unfold Build.markLaw
+    refine ae_add_measure_iff.2 ⟨Measure.ae_smul_measure ?_ _, Measure.ae_smul_measure up _⟩
+    rw [ae_dirac_eq]; exact half
+  have e2 : (fun y => (p - a / d) * (d * y) / (1 + a / d * (d * y)))
+      = fun y => ((p - a / d) * d) * (y / (1 + a * y)) := by
+    funext y
+    rw [e1]; ring
+  have iu : Integrable (fun z => z / (1 + a * z)) ν := by
+    refine Integrable.of_bound (Measurable.aestronglyMeasurable (by fun_prop)) (1 / a) ?_
+    filter_upwards [up, hν.nonneg] with z h hz
+    rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg hz h.le), div_le_div_iff₀ h ha.1]
+    linarith
+  have id : Integrable (fun z : ℝ => z / (1 + a * z)) (Measure.dirac (-(1/2) : ℝ)) := by
+    refine (integrable_const ((-(1/2) : ℝ) / (1 + a * -(1/2)))).congr ?_
+    rw [Filter.EventuallyEq, ae_dirac_eq]
+    rfl
+  have i1 := id.smul_measure h2
+  have i2 := iu.smul_measure h2
+  rw [e2]
+  have iall : Integrable (fun z => z / (1 + a * z)) (Build.markLaw ν) := i1.add_measure i2
+  refine ⟨iall.const_mul _, ?_⟩
+  rw [integral_const_mul]
+  unfold Build.markLaw
+  rw [integral_add_measure i1 i2, integral_smul_measure, integral_smul_measure, integral_dirac,
+    hroot, ← smul_add]
+  have : (-(1/2) : ℝ) / (1 + a * -(1/2)) + 1 / (2 - a) = 0 := by
+    have a1 : (2:ℝ) - a ≠ 0 := by linarith [ha.2]
+    have a2 : (1:ℝ) + a * -(1/2) ≠ 0 := half.ne'
+    field_simp
+    have h : (2 - a) * (2 - a)⁻¹ = 1 := mul_inv_cancel₀ a1
+    linear_combination (-1:ℝ) * h
+  rw [this, smul_zero, mul_zero]
+
+end Entry200
