@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.136, 28 December 2026, 04:44 UTC
+
+Edition v53.136: Consistency repair of the list of solved problems, with no change to any claim or label: the table in OPEN_PROBLEMS_SOLVED.md now has all 232 rows, two malformed rows are fixed, duplicate entries are removed, entries stand under the heading that matches their status, and the web page's row counter is corrected. Counts unchanged: 230 solved, 177 in full and 53 in part.
+
 ## v53.135, 28 December 2026, 04:34 UTC
 
 Edition v53.135: Problem 242 (Liu, learning rate with asymmetric signals) is now solved in whole: both bounds are checked in Lean; existence of equilibrium is from the paper. Counts: 230 solved, 177 in full and 53 in part.

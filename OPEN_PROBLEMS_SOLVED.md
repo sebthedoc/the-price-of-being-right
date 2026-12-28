@@ -177,8 +177,8 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [115. When is the demand of uninformed investors unique if some informed investors have a value-at-risk limit?](#problem-115-with-a-value-at-risk-limit-the-demand-of-the-uninformed-need-not-be-unique) | Kang, in a chapter based on joint work with Kaji, 2018 | A part: the demand is not always unique. There is an economy with three solutions at one price. At a given price it is unique for every mean supply exactly when one explicit function is increasing. A condition written in the parameters themselves is not given. | part | [Main.lean](proofs/open-problems-solved/kang-var-uninformed-demand-uniqueness/Main.lean) |
 | [116. How many prices can be best for a seller of data at the same time?](#problem-116-two-sellers-of-data-can-need-every-price-on-their-lists) | Ray Chaudhury, Garg, Sharma and Song, 2026 | A part: no bound depends only on the numbers of buyers and sellers. With two of each, there are markets with price lists of any length where both sellers use every price in every equilibrium of the kind the paper uses. If the seller can earn something and every buyer who still has money can pay the price in full, the number is at most the number of buyers. | part | [EveryEquilibrium.lean](proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean) |
 | [119. With public budgets, can an auction be efficient and fair if a safe lie needs full knowledge of the other bids?](#problem-119-two-bidders-with-public-budgets-an-efficient-auction-in-which-no-lie-is-safe) | Eliaz and Gonen, 2026 | A part: yes for two bidders, if every kind of auction is allowed. In the auction we give, the price in one exceptional case reads a code of the bidder's own report, so it is not a menu mechanism, and it is Pareto optimal only against outcomes that pay no bidder. Menu mechanisms and three or more bidders stay open. | part | [Main.lean](proofs/open-problems-solved/eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1/Main.lean) |
-| [141. When assets trade in many connected exchanges, is there only one equilibrium?](#problem-141-with-many-connected-exchanges-price-impacts-are-settled-in-only-one-way) | Malamud and Rostek, 2017 | A part. The equilibrium is globally unique whenever no trader can trade the same asset in two exchanges. If some traders can, there is at most one equilibrium in which every order of a trader moves the prices. Whether there can be another one, in which some orders move no price, stays open. | part | The conjecture holds. In every market of the article, price impacts that are zero for some combinations of orders included, equation (15), with inverses read as the Moore-Penrose inverses of the article's footnote 13, has at most one solution. So there is never more than one equilibrium in demand schedules that are functions of the prices, the schedules of the article's definition. A solution need not exist. With one asset traded in four exchanges and one dealer for each pair of exchanges (risk aversion 1, variance 1; every exchange has three traders) equation (15) has none, although Theorem 1(iii) of the article says that an equilibrium exists. So in such a market there is no equilibrium to be unique, and part (iii) of Theorem 1 does not hold as stated. If demands that are perfectly flat for some combination of orders were admitted, which the article's definition (demand strictly downward-sloping in each exchange, given as a function of the prices) excludes, some markets would have a second solution. |
-| [142. Can people who learn from each other stay undecided for ever?](#problem-142-people-who-learn-from-each-other-do-not-stay-undecided-for-ever) | Mossel, Sly and Tamuz, 2015 | A part: yes for every finite connected network in which somebody observes everybody, in every equilibrium in pure strategies. There the chance that a person is left indifferent for ever is zero. For other networks the question stays open. | part | Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020. |
+| [141. When assets trade in many connected exchanges, is there only one equilibrium?](#problem-141-with-many-connected-exchanges-price-impacts-are-settled-in-only-one-way) | Malamud and Rostek, 2017 | The conjecture holds. In every market of the article, price impacts that are zero for some combinations of orders included, equation (15), with inverses read as the Moore-Penrose inverses of the article's footnote 13, has at most one solution. So there is never more than one equilibrium in demand schedules that are functions of the prices, the schedules of the article's definition. A solution need not exist. With one asset traded in four exchanges and one dealer for each pair of exchanges (risk aversion 1, variance 1; every exchange has three traders) equation (15) has none, although Theorem 1(iii) of the article says that an equilibrium exists. So in such a market there is no equilibrium to be unique, and part (iii) of Theorem 1 does not hold as stated. If demands that are perfectly flat for some combination of orders were admitted, which the article's definition (demand strictly downward-sloping in each exchange, given as a function of the prices) excludes, some markets would have a second solution. | whole | [Main.lean](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean) |
+| [142. Can people who learn from each other stay undecided for ever?](#problem-142-people-who-learn-from-each-other-do-not-stay-undecided-for-ever) | Mossel, Sly and Tamuz, 2015 | Yes: on every network in which the influence of each person reaches every other, the probability that somebody stays exactly undecided for ever is zero. Lean checks finite and countably infinite networks, given two theorems of the article; the case of infinitely many people was already shown in substance in 2020. | whole | [Main.lean](proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean) |
 | [143. Do people decide better when they see all earlier decisions and not only the last?](#problem-143-seeing-all-earlier-decisions-helps-the-third-in-line-however-long-the-line) | Çelen and Kariv, 2004 | A part: yes for the third person. In every line of three or more people the third one is right more often when all earlier decisions can be seen than when only the last one can. On paper we also have both claims for up to four people, and with full view later people are right more often than earlier ones. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/celen-kariv-2004-welfare-monotonicity/Main.lean) |
 | [148. Do larger groups learn faster from each other's choices?](#problem-148-three-people-who-watch-each-other-learn-at-least-as-fast-as-two) | Rospuskova, 2026 | A part. If everybody sees everybody, signals are symmetric with finitely many values and there are two actions, then three people learn at least as fast as two, and for every n a group of 2n - 1 learns at least as fast as a group of n. Whether each added person helps stays open. | part | [Main.lean](proofs/open-problems-solved/rospuskova-2026-learning-rate-monotonicity/Main.lean) |
 | [160. Is there no equilibrium when prices carry no noise and information costs something?](#problem-160-without-noise-there-can-be-an-equilibrium-in-which-nobody-buys-information) | Grossman and Stiglitz, 1980 | In part, and for Conjecture 6 only. For traders who are alike when they trade, with no noise, a positive cost and finitely many states, nobody buys information in equilibrium, as the authors say, but an equilibrium can exist. It exists exactly when nobody would gain from the information at the price that forms without it. | part | [Conjecture6Theorem.lean](proofs/open-problems-solved/grossman-stiglitz-1980-conjecture-6/Conjecture6Theorem.lean) |
@@ -231,6 +231,13 @@ Cases where a result here contradicts a published theorem or stated claim are co
 | [203. Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g)](#problem-203-op26-law2g-asymp) | Monograph OP-2.6 (Law 2g), 2026 | Part only (upgraded in v53.73): `Main_r4.lean` adds 5 adjugate-nullspace cancellation identities (12/12 std axioms); `results_r4.json` certifies `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit); continuous `|rho_k| <= delta` and all 119 gaps remain open. | part | [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) |
 | [204. General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3)](#problem-204-cvitanic-gen-n) | Cvitanic, Prelec, Radas and Sikic, 2026 | Part only. Lean 4.36 + Mathlib constructs a `C^1` strictly IC smooth truth serum for `m = 2` and all `n = N + 1 >= 3` with genuinely `N`-way strict matching bonus (25/25 std axioms); full `iff` characterization and `m >= 3` remain open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) |
 | [205. Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4)](#problem-205-zy-gap-iii) | Zachariadis and Yang, 2026 | Part only. Lean 4.36 + Mathlib proves finite LP-relaxation parallelogram swap, four-gap domination, and discrete `Fintype` Hellinger/TV/Le Cam inequalities (21/21 std axioms); continuous measure theory, Step 3 constant `C_s`, and rough interior densities remain outside Lean or open. | part | [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) |
+| [206. Tightened asymptotic recurrence certificate for SPA with reserve (rho* <= 2000000/3292309)](#problem-206-tightened-asymptotic-recurrence-certificate-for-spa-with-reserve-rho--20000003292309-part) | Tang and Wang, 2026 | Part only. Lean 4.36 + Mathlib (9/9 std axioms) certifies vCert = 3292309/2000000 for all m >= 2, t >= 0 (conditional bound rho* <= 2000000/3292309 < 10000/16461); analytic global adversary reduction remains open. | part | [Main.lean](proofs/open-problems-solved/tang-wang-tight/Main.lean) |
+| [207. Self-confirming similarity witnesses in 3x3, 4x4, 5x5, and 6x6 supermodular Prisoner's Dilemmas](#problem-207-self-confirming-similarity-witnesses-in-3x3-4x4-5x5-and-6x6-supermodular-prisoners-dilemmas-part) | Sasaki, 2026 | Part only. Upgraded to Round-3 `Main_r3.lean` (commit `f1bb0214e`, 48/48 new std axioms): adds `U5`, `U5big` (gap > 1/2), `U6big` (gap > 2/3) on Delta_5/Delta_6 and `bilinear_alpha_gt_one_minus_ratio`, plus exact Python `N = 10` witness (gap ~ 0.782906). | part | [Main.lean](proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean) |
+| [208. Halpern, Kehne and Tucker-Foltz: Conjecture 3.2 on the best disclosure is false; buyer surplus is at most 29/168](#problem-208-halpern-kehne-and-tucker-foltz-conjecture-32-on-the-best-disclosure-is-false-buyer-surplus-is-at-most-29168-whole) | Halpern, Kehne and Tucker-Foltz, 2022 | No. P_A = {[0,1/4],[1/4,1/2],[1/2,1]} with P_B = {[0,1]} gives expected buyer welfare 265/1536 = 11/64 + 1/1536, more than the 11/64 of the conjectured profile. Beyond the conjecture, and as our own result that the paper does not state: over all pairs of finite interval partitions the welfare is at most 29/168, and 29/168 is the supremum. That these interval profiles are equilibria is the argument of the paper and is not in Lean. The symmetric conjecture (IJCAI Conjecture 3.2, arXiv 3.3, value 1/6) is not addressed. | whole | [Refutation.lean](proofs/open-problems-solved/disclosure-full-k1/Refutation.lean) |
+| [209. Affiliated-signals UP_HRB multi-unit auction uniqueness beyond 2 x 2](#problem-209-affiliated-signals-up_hrb-multi-unit-auction-uniqueness-beyond-2-x-2-part) | Anderson and Holmberg, 2023/2024 | Part only. `Main.lean` (17/17 std axioms, over `Q`) proves `2 x m` symmetric pure BNE uniqueness with asymmetric `2 x 3` pair, weakly increasing `n = 3, m = 2` continuum `[361/77, 491/103]` for `v = (1, 1, 3, 5)` (flat tie essential), and sharp `r = 1/2` non-existence for strictly increasing values. | part | [Main.lean](proofs/open-problems-solved/affiliated-3x3/Main.lean) |
+| [210. Correlation-free pure PBE (N = 2, \|S\| = 3) and arbitrary-N unanimity cascade](#problem-210-correlation-free-pure-pbe-n--2-s--3-and-arbitrary-n-unanimity-cascade-part) | Luo and Wolitzky, 2026 | Part only. `Main.lean` (32/32 std axioms) checks core real-valued Bayesian and IC inequalities for generic `N = 2, \|S\| = 3`, arbitrary-`N` unanimity cascades, and the `N = 3` non-unanimity obstruction (minor `d = 2` vs `d = 3` slip noted). | part | [Main.lean](proofs/open-problems-solved/luo-wolitzky-full/Main.lean) |
+| [211. Nash risk-sharing equilibrium: unique for three agents, not always unique for four or more](#problem-211-nash-risk-sharing-equilibrium-unique-for-three-agents-not-always-unique-for-four-or-more-whole) | Anthropelos and Kardaras, 2017 | Answers the uniqueness question left open by Anthropelos and Kardaras (2017): not for every four or more agents. A constructed 4-agent, 3-state example with some very unequal risk tolerances and beliefs has three equilibria. Two and three agents: unique, on any probability space. Four agents with equal risk tolerances: unique. Five or more agents with equal risk tolerances and enough states: not necessarily unique (Lean checks a negative determinant). With the degree theorem as a hypothesis (not formalised), Lean also checks that in these cases some open set of beliefs has at least three equilibria. | whole | [AKDisproofFull.lean](proofs/open-problems-solved/ak-4agent-disproof/AKDisproofFull.lean) |
+| [212. Discrete/finite-horizon minimax duality core in game-theoretic probability](#problem-212-discretefinite-horizon-minimax-duality-core-in-game-theoretic-probability-part) | Frongillo, 2025 | Part only. `Main.lean` (34/34 std axioms) proves full-support 2-point atom laws on `[-1, 1]` and `R`, finite-horizon kernel pasting, multi-step collapse of linear gambles, and algebraic core of Propositions B2, B3, and B4. | part | [Main.lean](proofs/open-problems-solved/frongillo-gt-full/Main.lean) |
 | [56. How bad is it when option quotes fail only the last condition?](#problem-56-when-option-quotes-fail-only-the-last-condition) | Gerhold and Gülüm, 2020 | No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. Zhiyuan Liu showed this before us, on 21 December 2026. | answered earlier by Zhiyuan Liu | [Main.lean](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean) |
 | [93. How large must trading costs be so that several traders in several assets do not trade back and forth?](#problem-93-the-trading-cost-that-keeps-linked-markets-calm) | Cordoni and Lillo, 2024 | Yes: the largest trading cost that is ever needed to keep trading calm is a quarter of the largest eigenvalue of the cross-impact matrix times the number of traders less one. Zhouding Liu showed this before us, on 5 November 2026. | answered earlier by Zhouding Liu | [Main.lean](proofs/open-problems-solved/cordoni-multi-asset-threshold/Main.lean) |
 
@@ -2967,6 +2974,49 @@ Nothing is assumed about $\hat{\Gamma}$, $V$ and $\psi$, not even that they are 
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/casalaina-martin-frongillo-morgan-waggoner-2017-multi-obs-extension/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 111: The lowest revenue of a first-price auction: found when buyers are alike, reached only with common values
+
+*Who asked.* Linchen Zhang, Coarse Revenue Guarantee in First Price Auction and Beyond, [arXiv 2610.24901](https://arxiv.org/abs/2610.24901), version 1 of 17 October 2026, Section 7, page 25, after Theorem 4:
+
+"Whether some other BCCE attains the bound is left open."
+
+And in the conclusion, page 30:
+
+"Away from common values, the paper gives only a lower bound on the guarantee, and it is not known whether the bound is attained, or by which coupling of bids and values."
+
+BCCE stands for Bayes coarse correlated equilibrium. Here a joint distribution of values and bids is one if no buyer would gain on average by using one fixed bid all the time instead. Bidding programs that learn from the past without regret lead to such outcomes. The seller asks for the least mean revenue over all of them, the coarse revenue guarantee. If all buyers have the same value, the paper finds it. If values differ, it proves a lower bound.
+
+*The answer.* No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly. It is the common-value formula of the article applied to the average of the buyers' values, with the expected highest value as the money to be shared (checked in Lean for every exchangeable prior). For buyers with different value distributions, with marginals that have continuous positive densities, no equilibrium reaches the bound unless all values always coincide (paper proof). With such marginals the article's bound is the exact value only if all values coincide whenever the highest is above a certain level (paper proof). For two independent uniform values it is therefore not exact: the least revenue is 0.02064, not 0.01760.
+
+*What it means for prices and markets.* Bids in online auctions are often placed by programs that learn. The bound says how badly a seller can do with them. The result says that, for the prior given here, the bound cannot be improved, so a seller who counts on more counts on something that need not hold. It also shows what the bad case looks like: with low values the two bids are almost equal and almost nothing, and the buyer who wants the good more wins by a tiny margin.
+
+*An example with invented figures.* The value of each buyer is uniform between $0$ and $100$ euros. If the first value is above $80.14$ euros, the second is the same. If it is below, the two values add up to $80.14$ euros. The mean of the higher value is $66.06$ euros. The bound on the mean revenue is $1.83$ euros. Now let the buyers bid as follows. If the values differ, the buyer with the higher value bids $10$ cents and the other nothing. If they are the same, both bid the same amount, which rises with the value: at the value of $90$ euros it is $9.42$ euros. Neither buyer gains by a fixed bid. The mean revenue is $1.93$ euros, $10$ cents above the bound. With a margin of $1$ cent instead of $10$ it is $1$ cent above the bound. With no margin at all both would bid nothing when the values differ. Then each would win half the time, and the good would no longer go to the one who wants it more.
+
+*The exact theorem.* Two buyers have values $v_1,v_2$, each uniform on $[0,1]$, with any joint distribution. They bid $a_1,a_2\ge0$. The higher bid wins and is paid, and equal bids win with the chance $\frac{1}{2}$ each. Let $m_2$ be the mean of the higher value, and let
+
+$$
+R(K)=\int_0^1\frac{\max(q^2/2-K,0)}{q}dq.
+$$
+
+Let $\tilde{K}$ with $0\lt\tilde{K}\lt\frac{1}{2}$ solve $m_2-2\tilde{K}=R(\tilde{K})$. The bound is $R(\tilde{K})$. In every equilibrium the mean revenue is at least $R(\tilde{K})$. If $m_2\gt\frac{1}{2}$, that is, if the values are not always equal, it is strictly more.
+
+Now let $w$ in $(\frac{2}{3},1)$ solve $2w^2(1+\log w)=1$, about $0.8014$, and let $v_2=w-v_1$ if $v_1\le w$ and $v_2=v_1$ if $v_1\gt w$. For this prior $\tilde{K}=\frac{w^2}{2}$, and for every $\eta\gt0$ there is an equilibrium with a mean revenue below $R(\tilde{K})+\eta$.
+
+*The general theorems.* Lean checks the lower bound and the exact value for exchangeable priors; the other statements of this paragraph are paper proofs. Let $M$ be the highest value, $y$ the mean of the buyers' values, $x$ its quantile function, $\Phi(q)$ the integral of $x$ from $0$ to $q$, $R(K)$ the integral from $0$ to $1$ of $\max(\Phi(q)-K,0)/q$, and $K$ the positive root of $E[M]-NK=R(K)$. For every prior the least revenue is at least $R(K)$. It equals $R(K)$ if the mean of each buyer's value given $y$ is $y$ and a buyer with the highest value can be chosen so that, given $y$, each buyer is chosen with the chance $1/N$ and the expected highest value is shared equally, as is so for every exchangeable prior. With marginals that have continuous positive densities, the least revenue equals the article's bound if and only if there is a level above which all values coincide and below which the buyers' truncated means fit the bound, and some equilibrium attains the bound if and only if all values always coincide. For independent values with a common law, the least revenue tends to the mean value as the number of buyers grows.
+
+*A reserve price.* Let the values lie in a bounded interval, put $q_0$ equal to the largest $q$ with $\Phi(q)$ at most $K$ and $L=\ln(1/q_0)$, and let $L>0$. For every distribution of values, the least revenue with reserve $r$ is at least $R(K)+(1+\Lambda)Kr/(Nt)-o(r)$ as $r$ tends to $0$, where $\Lambda=(L/N)/(1-L/N)$ and $t$ is the limit of the quantile of the average value just above $q_0$. So for buyers treated alike, where $R(K)$ is the exact guarantee, a small reserve strictly raises it (also when $L=0$, if every buyer has a positive mean value). This is a lower bound only: it gives no optimal reserve and no upper bound with a reserve for private values. It is a paper proof, not in Lean. The article already treats reserves with common values (Theorem 3); there this adds nothing.
+
+*What it does not say.* The least revenue is not determined here for every distribution in which the buyers differ. All statements are about the article's notion of equilibrium, where a buyer compares with one fixed bid that does not depend on the own value. That notion is weak. Under a stricter notion, where the comparison is made separately for each own value and bidding strategies are symmetric and increasing, arXiv:2401.01185 shows that only the usual equilibrium remains, under its conditions. All paper statements about attaining the article's bound assume, as the article does, marginals with continuous positive densities. The formula for alike buyers needs no density. Checked by a second AI agent; not refereed. We found no earlier statement (arXiv, Zenodo, hexagonmath; citing works could not be listed); the paper is ten weeks old.
+
+*Lean.* Lean checks three things. For every prior on [0,V]^N the revenue of every equilibrium is at least R(K), where R belongs to the law of the average value. For every exchangeable prior this is the exact guarantee. If the buyers share one value law without atoms, under any dependence, an equilibrium with revenue equal to the article's bound exists only if all values are almost surely equal. That common values do give attainment is the article's Theorem 1. Proved on paper only: the case of different value distributions, the theorem for many buyers and the reserve price. The file is [Main.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean) (`B59.lower_bound`, `B59.revenue_guarantee`, `B59.attained_only_if_common`); Lean 4.36.0 with Mathlib accepts it (28 December 2026) with no `sorry` and only the standard axioms. The earlier checks for two buyers with uniform values are kept in [TwoBuyers.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/TwoBuyers.lean) (`theorem4_lower_bound_unif_n2`, `exact_attainment_impossible_n2`, `pooling_reversal_exact_crg_infimum`).
+
+*Known before.* The auction, the notion of the guarantee, the lower bound (Theorem 4) and the remark that identical bids do not reach it are the work of Zhang. The idea of giving the buyer with the higher value a tiny margin is in the paper too (page 24). The same guarantee under a stricter notion of equilibrium is due to Bergemann, Brooks and Morris (2017). New are the proof that no equilibrium reaches the bound and the prior for which it is exact.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at OpenCitations, which lists no work that cites it, at Crossref, which shows an SSRN copy and no journal version, and at Zenodo. We found no earlier solution. Semantic Scholar did not have the paper, a general web search was refused, and OpenAlex was not asked. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+ The general theorems are in [PROOF-GENERAL.md](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/PROOF-GENERAL.md).
+
 ## Problem 112: Two error bounds for paying for a public project: one is tight, one is not
 
 *Who asked.* Mingyu Guo, Asymptotically Optimal Public Project Redistribution without Bounded Precision: A Complex-Analytic Proof, [arXiv 2610.10995](https://arxiv.org/abs/2610.10995), version 1 of 7 October 2026, Section 6, Remark 6.2, page 14, on the bounds of Lemma 4.2 and Lemma 4.6:
@@ -3920,6 +3970,81 @@ A seller knows something about the payoff of a risky asset. There are two ways t
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/admati-pfleiderer-1990-imperfect-direct-indirect/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 141: With many connected exchanges, price impacts are settled in only one way
+
+*Who asked.* Semyon Malamud and Marzena Rostek, Decentralized Exchange, American Economic Review 107(11), 2017, 3320 to 3362 ([10.1257/aer.20140759](https://doi.org/10.1257/aer.20140759)). In footnote 18 on page 3335 they write:
+
+"While Theorem 1 only establishes the existence of an equilibrium, we conjecture that equilibrium is globally unique. This is true in all of the examples in the paper and is confirmed by extensive numerical simulations."
+
+Risky assets are traded in several exchanges at the same time. Each trader can use some of the exchanges and not the others, and so the exchanges are connected through the traders. Everybody dislikes risk and is large enough to move prices. The *price impact* of a trader says by how much each price rises if the trader buys one unit more. It depends on how the others react to prices. But how they react depends on their own price impacts. An equilibrium is a set of price impacts that fits together: each trader expects exactly the price impact that the orders of the others produce.
+
+*The answer.* The conjecture holds. In every market of the article, price impacts that are zero for some combinations of orders included, equation (15), with inverses read as the Moore-Penrose inverses of the article's footnote 13, has at most one solution. So there is never more than one equilibrium in demand schedules that are functions of the prices, the schedules of the article's definition.
+
+A solution need not exist. With one asset traded in four exchanges and one dealer for each pair of exchanges (risk aversion 1, variance 1; every exchange has three traders) equation (15) has none, although Theorem 1(iii) of the article says that an equilibrium exists. So in such a market there is no equilibrium to be unique, and part (iii) of Theorem 1 does not hold as stated.
+
+If demands that are perfectly flat for some combination of orders were admitted, which the article's definition (demand strictly downward-sloping in each exchange, given as a function of the prices) excludes, some markets would have a second solution.
+
+*What it means for prices and markets.* The article compares ways to organize trade: one large exchange, several small ones, or several that are linked by a few traders. It asks how price impact and welfare change from one to the other. Such a comparison speaks about one market against another, and it is clear only if each market has one outcome. If there were two, a market could be liquid or illiquid with the same traders and the same assets, depending on what everybody expects. The theorem excludes this. In the markets it covers, expectations alone cannot make an exchange illiquid in this model: the price impacts follow from who can trade where, how the assets move together and how much the traders dislike risk.
+
+*An example with invented figures.* One asset is traded in two exchanges. Two traders use only the first exchange, two others use only the second, and a fifth trader uses both. The variance of the value is $1$. The aversion to risk is $1$ for the four and $2$ for the fifth. Then there is an equilibrium in which one unit more moves the price by exactly one euro, for every trader in every exchange that the trader uses. The fifth trader can trade the same asset twice, so this is the second case above, and there is no other equilibrium. One can also see it by computing. Suppose that everybody first expects a price impact of only one cent and trades accordingly. Then the true price impacts are between $29$ and $51$ cents. If everybody corrects the expectation again and again, all price impacts are within half a cent of one euro after $10$ rounds. If everybody first expects $100$ euros, they get there too, after $16$ rounds. This way of getting there is computed for the example and is not part of the theorem.
+
+*The exact theorems.* Number the assets in all exchanges, so that the same asset in two exchanges counts twice, and let $N(i)$ be those that trader $i$ can trade. Let $V_{N(i)}$ be the covariance matrix of the assets in $N(i)$, let $\alpha_i\gt0$ be the aversion to risk, and let $\Lambda_i$ be the matrix of price impacts. By Theorem 1 of the article the price impacts of an equilibrium are the solutions of
+
+$$
+\Lambda_i=\left(\left(\sum_{j\neq i}\left(\alpha_j\bar{V}_{N(j)}+\bar{\Lambda}_j\right)^{-1}\right)^{-1}\right)_{N(i)}\qquad\text{for every trader }i,
+$$
+
+where the bar means that the inverse is taken on $N(j)$ and filled up with zeros, and the last index means that only the rows and columns of $N(i)$ are kept. The price impacts determine the demand of each trader.
+
+- *First theorem.* If every $V_{N(i)}$ is positive definite, there is at most one solution. In this case all price impacts of an equilibrium are positive definite, by Theorem 1 of the article, and an equilibrium exists. So there is exactly one.
+- *Second theorem.* Let every $V_{N(i)}$ be positive semidefinite, and let at least three traders be active in every exchange, as the article assumes throughout. Then there is at most one solution in which every $\Lambda_i$ is positive definite.
+
+The matrix $V_{N(i)}$ is positive definite exactly if trader $i$ cannot trade the same asset in two exchanges, because the article assumes that no asset can be copied by a combination of the others.
+
+*Third theorem.* Let the covariance matrix of the assets be positive definite, let every aversion to risk be above zero and let at least three traders be active in every exchange. Read both inverses as Moore-Penrose inverses, written with a plus sign. Then the equation below has at most one solution with positive semidefinite price impacts, singular ones included.
+
+$$
+\Lambda_i=\left(\left(\sum_{j\neq i}\overline{\left(\alpha_jV_{N(j)}+\Lambda_j\right)^{+}}\right)^{+}\right)_{N(i)}\qquad\text{for every trader }i,
+$$
+
+*What it does not say.* It does not say that every market has an equilibrium; see the four exchanges above. The theorems are about equilibria with demands that are linear in the price, as in the article.
+
+*Lean.* Lean checks the uniqueness (at least three traders in every exchange, positive definite covariance of the assets, positive risk aversions, positive semidefinite price impacts) and the four-exchange market without a solution, from equation (15), with standard axioms only. Not formalised: that equation (15) describes the equilibria (Theorem 1(i) and (ii) of the article), that inverting a matrix on a trader's exchanges and then filling with zeros is the Moore-Penrose inverse of the filled matrix, the reading of the outer inverse the same way (footnote 13 is stated for the inner one), the second solution with flat demands, and the general existence condition, which are argued on paper only. Checked by a second AI reviewer; not refereed. The theorems to read are `global_uniqueness_pseudoinverse` and `no_solution_four_exchanges` in [Main.lean](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean). To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean`.
+
+*Known before.* The model, the equation and the existence of an equilibrium are from Malamud and Rostek. They also show uniqueness when everybody trades in one exchange (Proposition 1), and for almost all parameters that no other equilibrium lies close by (Theorem 1). The way of the first proof is known mathematics: maps that preserve an order and grow less than in proportion have at most one fixed point (Thompson 1963, Krasnosel'skii 1964; there is a book by Lemmens and Nussbaum, 2012). In the second case the map can grow in proportion in some directions, and the condition of three traders in every exchange takes care of these.
+
+*How we searched.* On 26 December 2026 we went through the $173$ works that OpenCitations lists as citing the article, among them the later papers by Rostek and Yoon, by Glebkin and Malamud, and by Chen and Duffie, by title and author. We found no earlier proof and no counterexample. The survey by Rostek and Yoon in the Journal of Economic Literature (2025) and other papers behind paywalls were not read. On 28 December 2026 we found no earlier proof and no counterexample to the existence statement (web search, the free survey by Rostek and Yoon, titles of recent citing works, hexagonmath.org); this is not an exhaustive search.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF.md) (positive definite price impacts) and [PROOF-COMPLETE.md](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF-COMPLETE.md) (all price impacts). AI sessions that had no part in the proofs checked them. No human referee has examined them.
+
+## Problem 142: People who learn from each other do not stay undecided for ever
+
+*Who asked.* Elchanan Mossel, Allan Sly and Omer Tamuz, Strategic Learning and the Topology of Social Networks, Econometrica 83(5), 2015, 1755 to 1794 ([10.3982/ECTA12058](https://doi.org/10.3982/ECTA12058)). In Section 5 (page 12 of the version arXiv:1209.5527v2) they write:
+
+"Note that a reasonable conjecture is that the probability that $B_\infty^i=\lbrace0,1\rbrace$ is zero, but we are not able to prove this. This does not, however, prevent us from proving our results, but it does complicate the proofs."
+
+There are two states of the world, $0$ and $1$, equally likely. Each person gets one private signal about the state at the start. Then in every period each person chooses $0$ or $1$ and wants to match the state, and sees the choices of some others, the *neighbours*. Nobody is told whether a choice was right. People look ahead: a choice also influences what others do later, and so what one can learn from them. The set $B_\infty^i$ holds the choices that are best for person $i$ with everything that the person ever learns. If it is $\lbrace0,1\rbrace$, the person ends up with a belief of exactly one half and is *indifferent* for ever.
+
+*The answer.* Yes, the conjecture holds. On every network in which the influence of each person reaches every other, the only kind the article considers, the probability that somebody stays exactly undecided for ever is zero, and everybody's choices settle on the same one, each person from some time of their own on. The equilibrium can use pure or mixed strategies. For networks with infinitely many people this was already shown in substance by Mossel, Mueller-Frank, Sly and Tamuz (Social Learning Equilibria, Econometrica 88(3), 2020, Proposition 2); their argument needs infinitely many people. We prove it for finite networks, such as a ring of three in which each observes only the next.
+
+*What it means for prices and markets.* Traders watch what others do and learn from it. If they could stay undecided for ever, they could also go on switching between buying and selling for ever, without new information. In this model that cannot happen: all settle on one action, though it may be the wrong one.
+
+*An example with invented figures.* Three people stand in a row, and the one in the middle sees the other two, who both see the one in the middle. The private signals favour state $1$ with odds of $2$ to $1$, $3$ to $1$ and $1$ to $6$. The product $2\cdot3\cdot\frac{1}{6}$ is $1$. The core of the proof is to show that if everybody is undecided for ever, the product of everybody's own private odds must be $1$, whether or not the choices reveal the signals. The signals vary continuously, so that they hit a product of exactly $1$ has probability zero.
+
+*The exact theorem.* Let the network be strongly connected, finite or countably infinite, each person observing finitely many others. Let the state be $0$ or $1$ with probability $\frac{1}{2}$ each. Given the state, the private signals are independent with the same law, and the private beliefs have a law without atoms. Then in every equilibrium, for every person $i$, the probability that $B_\infty^i=\lbrace0,1\rbrace$ is zero.
+
+*How the proof goes.* If person $i$ is undecided for ever, then by Theorems 5.1 and E.3 of the article everybody takes both choices infinitely often, so everybody knows that all are undecided. An event that everybody knows and on which everybody's belief is one half forces the private log odds of all to add up to zero. For finitely many people this has probability zero because the beliefs have no atoms; for countably many it follows from the law of large numbers. This lemma uses neither the network nor the equilibrium.
+
+*A repair in the article.* The printed proof of Theorem E.3 says that, for the actions of the neighbours, knowing person $i$'s signal adds nothing to knowing person $i$'s actions. That is not so in general, because person $i$'s actions also depend on the others. The theorem stays true: one takes instead the probability that the others act as observed when the actions of person $i$ are held fixed. This repair is on paper.
+
+*What Lean checks, and what it does not.* [Main.lean](proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean) proves the lemma and the step to the conjecture for finite networks with pure strategies (`conjecture_given_agreement`, `common_limit_action`), for finite networks with mixed strategies (`conjecture_mixed_given_agreement`) and for countably infinite networks (`conjecture_countable_given_agreement`). Theorems 5.1 and E.3 of the article are named hypotheses in these statements (`h51`, `hE3`; the mixed and infinite ones use only the part of E.3 about indifference). They are not proved in Lean, and Lean does not define an equilibrium. Lean 4.36.0 with Mathlib accepts the file (28 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound.
+
+*Known before.* The model and Theorems 5.1 and E.3 are from Mossel, Sly and Tamuz, who rely there on results of Rosenberg, Solan and Vieille. For countably infinite strongly connected networks the answer follows from Proposition 2 of the 2020 paper named above (preprint arXiv:1207.5895). Its introduction speaks of any strongly connected network; the proposition and its proof are in a setting with countably infinitely many people, and for finite groups the same paper gives a bound that goes to zero as the group grows, not zero. An earlier paper (arXiv:1207.5893) treats people who do not look ahead and leaves indifference of everybody possible.
+
+*How we searched.* On 28 December 2026 we searched arXiv, Zenodo, HAL, Crossref and hexagonmath.org and the web, and read the 2020 paper in the authors' preprint of 27 September 2019. The journal version could not be opened without a subscription. We found no earlier proof for finite networks. The survey by Golub and Sadler was not read, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/PROOF.md). An AI session that had no part in the solution held the formal statements against the printed words. No human referee has examined it.
+
 ## Problem 144: Without knowing the future, the best guarantee on a one-way payment channel is about 2.62, for the worst fees
 
 *Who asked.* Mahsa Bastankhah, Krishnendu Chatterjee, Mohammad Ali Maddah-Ali, Stefan Schmid, Jakub Svoboda and Michelle Yeo, Online Admission Control and Rebalancing in Payment Channel Networks, arXiv:[2209.11936](https://arxiv.org/abs/2209.11936)v1, 2022, also in the proceedings of Financial Cryptography 2023 under the title R2: Boosting Liquidity in Payment Channel Networks with Online Admission Control. On page 11 they write:
@@ -4474,6 +4599,40 @@ $$
 *How we searched.* On 26 December 2026 we filtered the $609$ citing works that Semantic Scholar lists by words in the title and read about $110$ titles. A second search was made by an AI session that had no part in the solution. It also covered Zenodo, arXiv, Crossref and HAL. We found no earlier answer. Two likely places were not opened: Chambers and Bailey, A Theory of Commodity Price Fluctuations, Journal of Political Economy 104(5), 1996, the companion article in the same issue, and Williams and Wright, Storage and Commodity Markets, 1991, Chapter 8. Google Scholar was not searched.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/deaton-laroque-1996-negative-ar1-monotonicity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 165: A continuous price shows one linear mix if the market clears in every state, and need not if it clears only with probability one
+
+*Who asked.* Bradyn Breon-Drish, On Existence and Uniqueness of Equilibrium in a Class of Noisy Rational Expectations Models, Review of Economic Studies 82(3), 2015, 868 to 921 ([10.1093/restud/rdv012](https://doi.org/10.1093/restud/rdv012)). Proposition 2.2 of the Online Appendix (23 January 2015, page 12) asks that the derivative of the price in the supply is not zero for almost every supply. Footnote 5 says about this condition:
+
+"It rules out price functions that are singularly continuous in the $z$ variable (Cantor-like functions). As such price functions seem economically implausible and because giving the matter a full treatment would substantially complicate the proof I do not pursue it here. I conjecture that the Proposition remains true without this restriction."
+
+An asset has an unknown value $v$, and its supply $z$ is random. Very many traders each have a private signal: the value plus an error of their own. They also see the price $P(v,z)$ and learn from it. The price is of the *generalized linear form* if it depends on $v$ and $z$ only through one mix $av-z$. Proposition 2.2 says that every continuous equilibrium price is of this form. A *Cantor-like* function is continuous and rises, but its derivative is zero almost everywhere. The question is whether such a price could be an equilibrium of another form.
+
+*The answer.* The conjecture is true. It depends on one word of the definition of equilibrium. The author's draft of April 2014 asks that the market clears in all states. Then the conjecture is true: beliefs follow the rule of Bayes, and every continuous equilibrium price depends on value and supply through one linear mix only. If the market need clear only with probability one, the conjecture is false: there is a continuous price with Bayes beliefs that depends on more than the mix, and in fact one that stays as close to the value as one likes. Some published papers define equilibrium in this second way; Grossman and Stiglitz (1980) and Pálvölgyi, Venter and Yang ask for all states. We did not read the definition in the printed article. The author's online appendix, where the conjecture is printed, states no definition of its own. Its argument that every continuous equilibrium price is strictly monotone in the supply uses clearing in each state.
+
+*What it means for prices and markets.* The result is about how much a price can tell. If two states have the same mix of value and supply, a good asset in large supply and a worse one in small supply, the price must be the same in both, and nobody can tell them apart from the price. This limits what a market can reveal, even to those who know the whole model. A very rough price does not escape this limit if the market clears in every state. It can if clearing may fail in states of probability zero; then the limit on what the price tells disappears altogether.
+
+*An example with invented figures.* A share is worth $10$ euros on average, with a standard deviation of $1$. The supply is $5$ on average, with a standard deviation of $2$. The errors of the private signals have the variance $\frac{1}{2}$, and the traders have the risk tolerance $1$. The mix is then $2v-z$. The linear equilibrium of this market has the price $\frac{1}{4}\left((2v-z)+10+\frac{1}{2}(2v-z+5)\right)$. If the share is worth $10$ euros and the supply is $4$, the price is $9.125$ euros. If the share is worth $11$ euros and the supply is $6$, the mix is $16$ again, and the price is $9.125$ euros again. The theorem says that every continuous equilibrium price of this market, with clearing in every state, has to be the same in these two states.
+
+*The exact theorem.* Setting. v lies in an open interval V, z in an open interval Z, (v, z) has a positive density on V x Z. Investor i has risk tolerance tau_i (bounded), signal s_i = v + e_i, e_i normal with variance sigma_i^2, and a = int tau_i / sigma_i^2 di is positive and finite. Exact law of large numbers: total demand at (p, v) is D(p, v) = int E[X_i(v + e_i, p)] di. The map (i, s, p) -> X_i(s, p) is jointly measurable. X_i(s, p) is optimal under Bayes' rule for almost every (s, p) with respect to the joint law of (s_i, P). P(v, z) is continuous.
+
+(A) If D(P(v, z), v) = z in every state, then P = g(av - z) with g continuous and strictly monotone on aV - Z.
+
+(B) If D(P(v, z), v) = z only with probability one, this fails: in the normal model with all parameters 1 there is a continuous equilibrium price that is not a function of v - z.
+
+*Close to the value everywhere.* Lean checks this in the normal model with all parameters 1; the general statement below is a paper proof. (v, z) has a continuous positive density f on the plane. A continuum of CARA investors with bounded risk tolerances tau_i, T = int tau_i > 0, sees s_i = v + e_i, e_i normal with one variance sigma^2; exact law of large numbers. Equilibrium: a price P(v, z) and measurable demands X_i(s, p), optimal under Bayes' rule for almost every (s, P), with int X_i(v + e_i, P) di = z for almost every (v, z). Then for every delta > 0 there is an equilibrium with P continuous and |P - v| <= delta in every state.
+
+*Demands.* In every equilibrium of this kind, not only this one: If P is continuous and P - v is bounded, then no demand function is continuous in the price at any price, not even after changing it on a null set. Paper proof only.
+
+*What it does not say.* In the second case the trades are the same as in the linear equilibrium. The price differs, and it tells more: within a range of mixes, investors learn that the value is one of three numbers. With a finer construction the price is within any chosen distance of the value in every state. Nobody could trade such an equilibrium: the demand of each investor would have to jump arbitrarily close to every price. The states in which the market does not clear have probability zero, but they lie everywhere. So these prices are not equilibria under the author's draft definition.
+
+*Lean.* Lean checks both claims ([Main.lean](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main.lean), standard axioms only). First part: with a continuum of investors with any positive risk tolerances and error variances, V and Z open intervals, and clearing in every state, a continuous price is g(av - z) with g continuous and strictly monotone (breonDrish_true_of_clearing_everywhere); the linear equilibrium meets these assumptions (instance_A). Second part: in the normal model with all parameters 1, for every distance delta there is a continuous equilibrium price within delta of the value that clears with probability one and does not depend on v - z alone (breonDrish_false_of_clearing_ae). On paper only: the nearness theorem for general densities and unequal risk tolerances, the statement on demand functions, the corollary for the normal model, and closed interval ends. No human referee has examined the results. The earlier files [PriceMix.lean](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PriceMix.lean) and [Main_v2.lean](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean) check smaller steps.
+
+*Known before.* The model, Proposition 2.2 and the plan of the proof are from the article and its appendix: demand is linear in the signal, so the clearing of the market shows the mix, and continuity does the rest. Pálvölgyi and Venter (draft of November 2015) build equilibria with prices that are not continuous, and write that they have no uniqueness result for continuous prices in the model with very many traders. A draft of April 2014, Proposition A.17, already stated that every continuous price is of the generalized linear form; the later Online Appendix added the condition and printed the statement without it as a conjecture. For the first part we claim no priority beyond a proof under the draft's definition. Pálvölgyi, Venter and Yang (30 October 2023, page 32) write that they have no uniqueness result for continuous prices in the model with very many traders. Under their definition the first part of our result gives it. Their Theorem 5 (page 30) already gives discontinuous equilibria close to full revelation in the Grossman and Stiglitz model.
+
+*How we searched.* On 26 December 2026 we read the titles of the $74$ citing works that Semantic Scholar lists. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Not opened was the printed article (we read the Online Appendix and a draft of 2014). We opened the draft of Pálvölgyi, Venter and Yang of 30 October 2023. Further searches on 28 December 2026 (Zenodo, arXiv, Semantic Scholar citing works, Crossref, web; OpenAlex refused) found no earlier proof or counterexample.
+
+*The proof.* Both sides are written out in [PROOF-BOTH-SIDES.md](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF-BOTH-SIDES.md); the earlier pointwise version is in [PROOF.md](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF.md). AI sessions that had no part in the proofs checked them. No human referee has examined them. Lean proves the second part by a construction different from the one written in PROOF-BOTH-SIDES.md.
 
 ## Problem 166: With a reserve requirement in gold the interest rate can swing for ever
 
@@ -5250,6 +5409,530 @@ In the model, a single good has common value $v_\omega \in \lbrace v_\ell, v_h \
 
 *The proof.* Written out in [PROOF.md](proofs/open-problems-solved/lauermann-wolinsky-2022-poisson-participation/PROOF.md). Statement check and Lean verification are recorded in `STATEMENT_CHECK.md` and `verification.json`; no human referee has examined it.
 
+## Problem 195: Risk-neutral wisdom of the crowd fails under low CRRA risk aversion
+
+*Who asked.* Pietro Dindo and Filippo Massari, The wisdom of the crowd in dynamic economies, Theoretical Economics 15(4), November 2020, pages 1627 to 1668 ([10.3982/TE3924](https://doi.org/10.3982/TE3924)), Section 4.2, page 1643 (PDF page 17). Section 4.3 (page 1644) refers back to the same restriction for Theorem 2:
+
+"Proposition 6 tells us that, with general preferences, $p^{RN}$ might be less accurate than $p^M$ or even $\pi^{BIP}$ in equilibrium. This eventuality makes it harder for the WOCRN to occur when agents rely on $p^{RN}$ rather than $p^M$. Stronger conditions are needed to prevent the system from entering a dynamics that has long-run heterogeneity but does not deliver an accurate consensus and our proof technique cannot handle this case. In this paper, we focus on the case in which all agents in $\bar{I}$ have CRRA utility with $\gamma^i \gt 1$ and leave the general case for future research."
+
+*The answer.* No. Theorem 2 does not hold for all CRRA risk aversion values in $(0, 1)$. We construct an explicit counterexample inside all hypotheses A1 to A5 of Theorem 2 with two states, three agents (all in $\bar{I}$), identical CRRA risk aversion $\gamma = 1/100$, constant endowments, and common discount factor $\beta = 1/10$. In every competitive equilibrium, the risk-neutral price remains bounded away from the true probability as $\bar{\alpha} \to 0$.
+
+*What it means for prices and markets.* When traders learn naively from risk-neutral Arrow-Debreu prices rather than the wealth-weighted market consensus, low risk aversion can reverse the equilibrium accuracy ranking: risk-neutral prices can be systematically less accurate than the consensus belief. As a result, vanishing reliance on private beliefs does not force prices toward the truth. From the specified endowments, long-run heterogeneity persists and the market stays bounded away from the true distribution, even though from other endowments the same economy can converge to the accurate consensus.
+
+*The exact theorem.* Fix two i.i.d. states $S = \lbrace u, d \rbrace$ with $P(u) = P(d) = 1/2$, three agents $I = \lbrace 1, 2, 3 \rbrace$ with common discount factor $\beta = 1/10$, identical CRRA utility $u(c) = c^{99/100}/(99/100)$ ($\gamma = 1/100$), and constant endowments $w_1 = 10^{-6}$ and $w_2 = w_3 = (1 - 10^{-6})/2$ summing to $1$. Dogmatic beliefs are $\pi^1(u) = 1/10$, $\pi^2(u) = 9/10$, and $\pi^3(u) = 2/5$, with $\hat{I} = \lbrace 1, 2 \rbrace$ relying on $p^{RN}$ at weight $\alpha^1 = \alpha^2 = \bar{\alpha} \in (0, 8 \times 10^{-5}]$ and exogenous Agent 3 ($\alpha^3 = 1$, $\mathrm{BIP} = \lbrace 3 \rbrace$). Then $P \in \mathrm{Conv}(\hat{I})$, all hypotheses A1 to A5 hold (with $\bar{I} = \lbrace 1, 2, 3 \rbrace$), and there exist constants $c' \gt 0$ and $\eta = 2(0.09/32)^2 \gt 0$ independent of $\bar{\alpha}$ such that in every competitive equilibrium,
+
+$$
+P(\liminf_{T \to \infty} \frac{1}{T} \sum_{t=0}^{T-1} d(P, p^{RN}_{t,\bar{\alpha}}) \ge \eta) \ge 1 - \exp(-c'/\bar{\alpha}) \to 1 \quad \text{as } \bar{\alpha} \to 0.
+$$
+
+Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, the almost-sure convergence conclusion of Theorem 2 fails.
+
+*What it does not say.* The counterexample settles the general extension to $\gamma^i \in (0, 1)$ in the negative at $\gamma = 1/100$. It does not determine the exact threshold value of $\gamma$ between $1/100$ and $1$ above which Theorem 2 holds.
+
+*Lean.* The entry file is [Main.lean](proofs/open-problems-solved/dindo-massari-2020-wocrn-low-rra/Main.lean), wiring `MainCore.lean`, `Bridge.lean`, and `Certificate.lean` (plus `Statement.lean`, `Dynamics.lean`, `Equilibrium.lean`, `Existence.lean`, and `Probability.lean`). The theorems to read are `DindoMassariLowRRA.dindoMassari_2020_full_result` and `DindoMassariLowRRA.ceEconomy_example_nonvacuous`. It has zero `sorry`, zero `native_decide`, and depends only on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+*Known before.* Theorem 2 of Dindo and Massari (2020) proved risk-neutral wisdom of the crowd for CRRA $\gamma^i \ge 1$. Theorem 1 of the same paper treated learning from the wealth-weighted consensus price $p^M$, which does not suffer the same accuracy reversal.
+
+*How we searched.* Checked on 26 December 2026 across OpenAlex (`W2761102845`, 28 of 29 citing works scanned), Semantic Scholar (27 of 27 citing works scanned), Crossref (23 citations), Zenodo API, DataCite API (including `client_id:` queries and all 15 frequent depositors), and Dindo and Massari's 2025 working paper Learning Models from Prices. No earlier resolution was found.
+
+*The proof.* It is written out in [PROOF.md](proofs/open-problems-solved/dindo-massari-2020-wocrn-low-rra/PROOF.md). An AI reader checked the formal statement against the printed text. No independent human referee has examined it.
+
+## Problem 198: No polyhedral convex potential for ascending auctions with payment frictions (with convex hull)
+
+*Who asked.* Taihei Oki and Ryosuke Sato, *Ascending Auctions for Combinatorial Markets with Frictions: A Unified Framework via Discrete Convex Analysis*, `arXiv:2604.10563v3` (22 September 2026, accepted at EC'26), Section 6, Problem 6.2, pp. 22-23, evaluated **with the convex hull included in condition (i)**:
+
+"Let $\underline{p}$ be the minimum equilibrium price. Determine whether there exists a polyhedral convex function $L : \mathbb{R}_+^M \to \mathbb{R}_+$ and a direction map $d : \mathbb{R}_+^M \to \mathbb{R}_{++}^M$ satisfying the following for any $p \le \underline{p}$: (i) $\partial L(p) = d_p^{-1} \circ \operatorname{conv}(s - \sum_{i \in N} D_i(p))$ ... (ii) $0 \in \partial L(p) \iff L'(p; X) \ge 0$ for all $X \subseteq M$."
+
+*The answer.* No (whole). Even with the convex hull included in (i), and even without assuming continuity of $d$, non-negativity of $L$, or condition (ii), no polyhedral convex function $L$ and positive direction map $d$ exist in general.
+
+*What it means for prices and markets.* When buyer-specific fees or taxes are separable ($q'_{ij}(p_j) = \alpha_i \beta_j$), Oki and Sato's Theorem 6.4 constructs a polyhedral convex potential driving ascending price adjustments. Once the friction slopes are non-separable, two indifference curves cross at different slopes around an open triangle of constant excess demand, and no constant gradient on that region can satisfy both boundary conditions simultaneously under any positive diagonal rescaling.
+
+*The exact theorem.* On $M = \{1, 2\}$, $s = (1, 1)$, and $N = \{1, 2, 3\}$, set $v_1 = (0, 10, 12, 13)$, $v_2 = (0, 12, 10, 13)$, $v_3 = (0, 10, 10, 15)$ with linear payments $q_{11} = p_1$, $q_{12} = 2p_2$, $q_{21} = 2p_1$, $q_{22} = p_2$, $q_{31} = p_1$, $q_{32} = p_2$. The slopes are non-separable ($\det [[1, 2], [2, 1]] = -3 \ne 0$), and the minimum equilibrium price is $\underline{p} = (10, 10)$. On the open triangle $W = \operatorname{int}\operatorname{conv}\{(2,2), (3, 5/2), (5/2, 3)\} \subset (2, 3)^2$, $E(p) = \{(-1, -1)\}$. Along $C_1 = ((2,2), (3, 5/2))$ (tangent $(2,1)$) and $C_2 = ((2,2), (5/2, 3))$ (tangent $(1,2)$), $E(p)$ equals $\{(-1,-1), (0,-2)\}$ and $\{(-2,0), (-1,-1)\}$. A constant gradient $g = (-a, -b)$ on $W$ must satisfy $b > 0$, $2a - b \le 0$, and $-a + 2b \le 0$; combining these with weights $(1, 2)$ yields $3b \le 0$, a contradiction.
+
+*What it does not say.* This refutes Problem 6.2 for polyhedral convex potential functions $L$. It does not rule out a smooth, non-polyhedral convex potential function.
+
+*Lean.* Upgraded in Edition v53.75 with [Main_r2.lean](proofs/open-problems-solved/oki-sato-frictions-potential/Main_r2.lean) (commit `808a3aca4`, 895 lines, 41,014 bytes, Lean 4.36.0 + Mathlib, exit 0, 0 errors, 0 warnings, zero `sorry`/`admit`/`native_decide`/custom axioms; standard axioms only), proving the complete continuous $\mathbb{R}^2$ disproof (`Continuous.eq_at_10_10_R`, `Continuous.min_eq_price_10_10_R`, `Continuous.excessSupplyR_on_W`, `Continuous.excessSupplyR_on_C1`, `Continuous.excessSupplyR_on_C2`, `Continuous.single_affine_piece_on_W`, `Continuous.no_polyhedral_potential_with_hull_real` via Mathlib `convexHull_pair`). Round-1 pure Lean [Main.lean](proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean) is retained alongside it. Non-polyhedral convex potentials remain open (Round-2 exact rational cyclic-monotonicity Farkas sweep over 2,072 instances and 19,795 cycles found no obstruction).
+
+*Known before.* Oki and Sato (2026, `arXiv:2604.10563v3`) solved the separable case (Theorem 6.4) and left the general case open as Problem 6.2.
+
+*How we searched.* Independent second prior-answer search performed on 26 December 2026 across arXiv (v3 and authors' later 2026 papers), DBLP, Crossref, OpenCitations v2 (0 citations), OpenAlex, Zenodo API, DataCite API (including all 15 frequent depositors), SSRN, and GitHub `lefttosolve2/open-math-agents` (`VERDICT: YES`, no prior answer found).
+
+*The proof.* An independent AI reader audited the counterexample, the 2-row Farkas argument, and `Main.lean` against all printed Problem 6.2 assumptions with the convex hull included (`STATEMENT_CHECK.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 208: Halpern, Kehne and Tucker-Foltz: Conjecture 3.2 on the best disclosure is false; buyer surplus is at most 29/168 (Whole)
+
+**Source:** Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, *Can Buyers Reveal for a Better Deal?*, `arXiv:2106.13882v2`, Section 3.2, Conjecture 3.2 (p. 8); Conjecture 3.1 in IJCAI-22.
+
+**Whole or part:** whole (disproof).
+
+*The question.* Does the two-interval disclosure by one buyer and none by the other maximize expected buyer welfare over partitional equilibria?
+
+*The answer.* No. P_A = {[0,1/4],[1/4,1/2],[1/2,1]} with P_B = {[0,1]} gives expected buyer welfare 265/1536 = 11/64 + 1/1536, more than the 11/64 of the conjectured profile. Beyond the conjecture, and as our own result that the paper does not state: over all pairs of finite interval partitions the welfare is at most 29/168, and 29/168 is the supremum. That these interval profiles are equilibria is the argument of the paper and is not in Lean. The symmetric conjecture (IJCAI Conjecture 3.2, arXiv 3.3, value 1/6) is not addressed. Editions before v53.82 wrongly described Conjecture 3.2 as the bound 29/168 and called it open.
+
+*Lean.* [Refutation.lean](proofs/open-problems-solved/disclosure-full-k1/Refutation.lean), [Complete29_168.lean](proofs/open-problems-solved/disclosure-full-k1/Complete29_168.lean), [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean); standard axioms only.
+
+*Verification.* Statement check and search for an earlier answer by AI. No human referee has examined it.
+
+## Problem 211: Nash risk-sharing equilibrium: unique for three agents, not always unique for four or more (Whole)
+
+**Source:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3`, Section 3.4, p. 27.
+
+**Whole or part:** whole (upgraded from part to whole in Edition `v53.79`).
+
+*The question.* Is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?
+
+Answers the uniqueness question left open by Anthropelos and Kardaras (2017): not for every four or more agents. A constructed 4-agent, 3-state example with some very unequal risk tolerances and beliefs has three equilibria. Two and three agents: unique, on any probability space. Four agents with equal risk tolerances: unique. Five or more agents with equal risk tolerances and enough states: not necessarily unique (Lean checks a negative determinant). With the degree theorem as a hypothesis (not formalised), Lean also checks that in these cases some open set of beliefs has at least three equilibria.
+
+*The answer.* No (whole disproof of the uniqueness question for this class, upgraded from part to whole in `v53.79`). `AKDisproofFull.lean` gives a completely self-contained, zero-numerical-gap Lean 4.36.0 proof (`ak_4agent_3state_nonuniqueness`) of three pairwise distinct Nash risk-sharing equilibria (`z2 0 < 0 = z1 0 < z3 0`) satisfying every printed equation of Propositions 3.5-3.6 for an explicit exact-rational, `Z_2`-symmetric 4-agent, 3-state CARA game with `delta = (1/100, 1/100, 97/100, 1/100)`. All `Real.log` bounds are proved from first principles using the elementary `arctanh` series remainder inequality, and the three equilibria are separated on disjoint rational intervals `[21/25, 43/50]`, `{16501/16998}`, and `[3327/1000, 8319/2500]` via `intermediate_value_Icc'`, with zero reliance on degree theory, Poincare-Hopf, or external scripts. Companion `Main.lean` certifies the exact rational equilibrium at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)` and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Theorem 3.2 equates Definition 3.1 Nash equilibria with Propositions 3.5-3.6; the Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z -> z + E^{Q*}[C*]` inside `Delta_4` (admitting a pure strictly positive heterogeneous-beliefs realization on 3 states, ratios down to `4.13e-120`); and with three agents the equilibrium is unique (below).
+
+*Where the equilibrium is unique.* For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space. Equal risk tolerances do not force uniqueness in general: with equal tolerances there are beliefs with at least two equilibria for five or six agents and at least five states, and for seven or more agents and at least four. With three states and five or more agents, and with five or six agents and four states, it is open. For these cases Lean checks an exact equilibrium with a negative Jacobian determinant; that this gives a second equilibrium follows from the degree theorem, and that the equations describe equilibrium is a theorem of Anthropelos and Kardaras; both are cited and not formalised. The proofs for five agents with five states, and for nine or more agents, are in `AKEqualAll.lean`, part of release v1.4.0 of the companion repository (Zenodo DOI 10.5281/zenodo.25693270). Lean now also checks, with the degree theorem as a hypothesis (it is not formalised), that with equal tolerances, in the same cases (seven or more agents and at least four states, five or more agents and at least five), a non-empty open set of beliefs has at least three equilibria, and that for every number of agents from four on, with at least three states, there are risk tolerances with such a set. The file is `AKThreeEquilibria.lean`. It is not shown for the beliefs of the examples that Lean checks. That the equations describe equilibrium is again cited and not formalised. [The argument](proofs/open-problems-solved/ak-4agent-disproof/THREE_EQUILIBRIA.md). Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results. Lean: [AKN3General.lean](proofs/open-problems-solved/ak-4agent-disproof/AKN3General.lean), [AKEqualFour.lean](proofs/open-problems-solved/ak-4agent-disproof/AKEqualFour.lean), [AKEqualAll.lean](proofs/open-problems-solved/ak-4agent-disproof/AKEqualAll.lean).
+
+*Lean.* [AKDisproofFull.lean](proofs/open-problems-solved/ak-4agent-disproof/AKDisproofFull.lean) (commit `6adaa5125`, 2,805 lines, 197,699 bytes, SHA-256 `60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee`, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, zero errors/warnings/forbidden tokens, 10/10 checked theorems strictly `[propext, Classical.choice, Quot.sound]`). Companion: [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 13/13 declarations strictly standard axioms).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Upgrade Re-Check on `AKDisproofFull.lean`: `VERDICT: YES | SCOPE: whole`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 18/18 S2 and 23/23 OpenCitations citing works screened). No independent human referee has examined it.
+
+## Problem 214: Monograph OP-2.5 (P6, M = 3): strict positivity in the full case (Whole)
+
+**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`).
+
+**Whole or part:** whole for the `P6` statement.
+
+*The question.* Is the trace form of conjecture `P6` strictly positive in the full case?
+
+*The answer.* Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 < l3 < l2 < l1 < 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of the OP-2.5 row (general rho, k = M LMI certificate). The sharper lower bound (1/4)(1/2 - l1) Pi_I is proved in Lean only for a12 a13 a23 <= 0.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean): `OP25.Gate.conjecture_P6_strict`; standard axioms only.
+
+*Verification.* Statement check and search for an earlier answer by AI. No human referee has examined it.
+
+## Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)
+
+**Source:** Daniel Quint and Marek Weretka, *Slope-Takers in Anonymous Markets*, January 31, 2022 draft (GRAPE WP 64), Section 3.2, p. 10, Idea 1 (published as *AEJ: Microeconomics* 15(4), 306-318, 2023, DOI `10.1257/mic.20220078`; paywalled version not opened).
+
+**Whole or part:** whole.
+
+*The question.* With non-quadratic utility and stochastic endowments, does the price-impact learning model converge to a steady state?
+
+*The answer.* No (refutes Idea 1 as printed in the January 31, 2022 draft). An explicit `I = 3` trader economy (two identical sellers with mean endowment `4`, one buyer with mean endowment `1`) with globally `C^2`, strictly concave utilities (`u''' >= 0` where defined, strictly increasing on `(0, 9.1]`) produces an exact attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` at prices `16` and `22` with log-space `l_inf` contraction factor `<= 4/5` per period from an open neighborhood `N_A union N_B`. Scope caveats: piecewise-quadratic utility is not globally DARA, traders are heterogeneous, and convergence failure is proved on an open neighborhood rather than globally from all `R_+^3`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) (commit `95c8dc48b`, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors/warnings/`sorry`, standard axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PASS`) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
+
+## Problem 216: Prophet inequality with a random horizon: no constant factor on decreasing hazard rate horizons (Whole)
+
+**Source:** Giambartolomei, Mallmann-Trenn and Saona, arXiv:2407.11752v4, Sections 1.3 and 4.2.
+
+**Whole or part:** whole.
+
+*The question.* Is there no constant-factor approximation by single-threshold rules when the random horizon has a decreasing hazard rate?
+
+*The answer.* Yes, the printed conjecture holds: for every c > 0 there are a horizon with decreasing hazard rate and finite mean, and a value law, such that every single-threshold rule earns less than c times what the prophet earns. Our extension, which the paper does not claim: the same holds for every stopping rule, adaptive or randomised.
+
+*Credit.* The idea of separating scales is from Alijani, Banerjee, Gollapudi, Munagala and Wang (arXiv:2001.06779, App. A.1), who showed unboundedness against all policies for general horizons. Their horizon does not have a decreasing hazard rate, so it does not give this case.
+
+*Limits.* We read arXiv version 4. The ICALP 2025 proceedings text was not read for the check. The value laws in the proofs are discrete. That every randomised stopping time can be written as acceptance probabilities is argued, not formalised.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/dhr-horizon-prophet/Main.lean), [AllRules.lean](proofs/open-problems-solved/dhr-horizon-prophet/AllRules.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 217: Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players (Whole)
+
+**Source:** Hegarty, Martinsson and Wedin, arXiv:1803.00823v1, Section 4, Conjecture 4.2.
+
+**Whole or part:** whole.
+
+*The question.* Is the set of win probability vectors of symmetric, honest n-player tournaments given by the convex hull A*_n, for every n?
+
+*The answer.* No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player.
+
+*Limits.* Only n = 4 is treated, and the set A`4` is not determined. The tournament is given by a table found by computer, without a structural explanation. The source is a preprint; no journal version was found.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 219: Informationally robust auctions: the allocation that Brooks and Du asked for exists for every number of bidders (Whole)
+
+**Source:** Brooks and Du, Econometrica 92(5), 2024, pages 1426 to 1427.
+
+**Whole or part:** whole.
+
+*The question.* Is there an allocation for which the weighted sum of the smallest upward gradients behaves like 1/N for every number N of bidders?
+
+*The answer.* Yes. For every number of bidders there is an explicit feasible allocation whose sum tends to 1/N as the grid parameter k grows. The article had simulations for three bidders. The further step to transfers, which the authors describe as straightforward, is not formalised.
+
+*Limits.* The extension to transfers is the authors' own step and is not formalised. The result adds no economic conclusion beyond what the authors said would follow. The search of citing papers screened titles only.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/brooks-du-allocation-every-n/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 220: A monotonicity conjecture of the 2020 working paper of Brooks and Du is false (Whole)
+
+**Source:** Brooks and Du, working paper "A Strong Minimax Theorem for Informationally-Robust Auction Design", 12 October 2020, Section 5.4.
+
+**Whole or part:** whole.
+
+*The question.* Does a monotone solution always exist for the two programs of the working paper, for all k?
+
+*The answer.* No. With two bidders and k = 2 neither program has a monotone optimal solution. The conjecture is stated in the 2020 working paper only: the published article (Econometrica 92(5), 2024) does not state it.
+
+*Limits.* The proof covers two bidders and k = 2. A version for all large k is not disproved. The conjecture is in the working paper, not a claim of the published article. The search of citing papers screened titles only.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/brooks-du-monotonicity-conjecture/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 221: Core-selecting auctions: under the quadratic payment rule a winner's price can rise faster than the bid (Whole)
+
+**Source:** Abhishek and Hajek, arXiv:1209.2131v1.
+
+**Whole or part:** whole.
+
+*The question.* Does the price paid by a winning buyer under the quadratic core payment rule increase no faster than the buyer's bid?
+
+*The answer.* No. There is a family of auctions in which the price rises k/2 times as fast as the bid; the smallest case has a ratio of 3/2, with 10 winners and 12 losing buyers. The statement is about the quadratic rule with Vickrey reference prices only.
+
+*Limits.* Not refuted: the minimum-revenue core variant, the paper's theorem for star networks and its lower bound. The instance is constructed, not an auction seen in practice. The 2012 conference version and a 2015 thesis of Yu Su were not read, so novelty is not certain.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Main.lean), [Second.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Second.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 222: Collecting processes: the sequence of Conjecture 2.5 of Doumas is decreasing (Whole)
+
+**Source:** Doumas, arXiv:2202.03713v1, Conjecture 2.5 (Statistics and Probability Letters 185, 2022).
+
+**Whole or part:** whole.
+
+*The question.* Is the sequence a_p of Conjecture 2.5 decreasing in p?
+
+*The answer.* Yes, strictly. This is a modest result, and only the monotonicity is new: arXiv:2603.11129 proves that a_p is positive by the same variance identity and calls the monotonicity open.
+
+*Credit.* A. V. Doumas, `arXiv:2603.11129`, proves positivity by the identity that writes a_p as a variance.
+
+*Limits.* The published journal version was not read.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/doumas-conjecture-2-5/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 223: Sequential proportional approval voting: Janson's Conjecture 7.19 on two thresholds is true (Whole)
+
+**Source:** Janson, arXiv:1810.06377v1, pages 38 to 39, Conjecture 7.19 and Problem 7.20.
+
+**Whole or part:** whole.
+
+*The question.* Do the two proportionality thresholds of sequential proportional approval voting for justified representation and for identical ballots both equal l/(l + alpha(S+1-l))?
+
+*The answer.* Yes, for all l and S with 1 ≤ l ≤ S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered.
+
+*Limits.* The papers citing the source were only partly checked. The order of alpha(n) is treated in `Problem 224`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/janson-conjecture-7-19/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 224: Sequential proportional approval voting: alpha(n) is not o(n), against Janson's conjecture (Whole)
+
+**Source:** Janson, arXiv:1810.06377v1, page 38, Problem 7.16.
+
+**Whole or part:** whole.
+
+*The question.* Is alpha(n) = o(n), as conjectured?
+
+*The answer.* No: alpha(n) is at least n/12 for every n, so it is of exact order n. The exact constant is open.
+
+*A better constant.* The proof for `Problem 226` gives alpha(n) ≥ n/(4 ln 2).
+
+*Limits.* The papers citing the source were only partly read. No human expert has reviewed the result.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/janson-problem-7-16/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 225: Network design on a ring: the potential-optimal price of anarchy comes arbitrarily close to 2 (Whole)
+
+**Source:** Mamageishvili and Mihalák; Mamageishvili, Mihalák and Montemezzani, arXiv:1507.04222, Conjecture 4.3; International Journal of Game Theory 47 (2018), Conjecture 5.3.
+
+**Whole or part:** whole.
+
+*The question.* Are there multicast games on a ring whose potential-optimal price of anarchy is arbitrarily close to 2?
+
+*The answer.* Yes. This is a small result: it proves a statement that the authors had supported numerically.
+
+*Limits.* The construction is not the authors' own, so the limit of their construction stays unproved. The work of Kawase and Makino on general graphs was not read.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/ring-multicast-popoa-two/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 227: Plug-in estimation of risk measures: the rate of Proposition 2.5 of Bartl and Tangpi cannot be improved to N^(-1/(2q)) (Whole)
+
+**Source:** Bartl and Tangpi, arXiv:2003.10479v2, after Proposition 2.5 (Mathematics of Operations Research 48(4), 2023).
+
+**Whole or part:** whole.
+
+*The question.* Does Proposition 2.5 hold with the rate N^(-1/(2q)) instead of N^(-1/q)?
+
+*The answer.* No. With no hedging, G = {0}, and bounded F, the plug-in error of a q-regular law-invariant convex risk measure is at most a constant times N^(-min(1/q, 1/2)), and for every q > 1 some q-regular risk measure attains this exponent. The authors pose this as an open question. It is a modest result with a short, elementary proof.
+
+*What Lean checks.* `RiskRate.plugin_rate`, the upper bound; `RiskRate.not_half_rate`, the negative answer; and `RiskRate.rate_sharp`, the matching lower bound for every N of at least 2, with the standard axioms only. The exponent is optimal for the class of q-regular risk measures, not for each of them.
+
+*Not formalised.* The transfer from the interval [0,1) to a general atomless space is not formalised. Neither are the lower bound at N = 1 and for a general function F with two values, nor the regularity of the example for Pareto variables of other scales.
+
+*Limits.* Only G = {0} is treated. The hedged functional of Theorem 2.2 and its deviation inequality are not treated. The search for an earlier answer was not exhaustive.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/bartl-tangpi-plugin-rate/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 228: Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false (Whole)
+
+**Source:** Chen, Giessler, Mamageishvili, Mihalák and Penna, arXiv:1611.04159v4, Section 5, Conjecture 3.
+
+**Whole or part:** whole.
+
+*The question.* For two unrelated machines, is the sequential price of stability equal to 1, that is, is there always a fixed order of the jobs that leads to an optimal schedule?
+
+*The answer.* No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ.
+
+*Limits.* The journal version (Journal of Scheduling 27(4), 2024) was not read. It is known to differ from arXiv version 4: its indexed abstract no longer mentions the linear upper bounds of the part that holds the conjecture. Whether the conjecture is still there, or what became of it, we do not know. Identical and related machines, adaptive orders and the size of the price of stability are not covered.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/spos-two-machines-conjecture-3/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 229: Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures (Whole)
+
+**Source:** Guo, Wang, Xia and Yang, arXiv:2506.13435v2, after Theorem 5.
+
+**Whole or part:** whole.
+
+*The question.* Are the pooling properties [S-PE] and [S-PM] equivalent for S-distortion risk measures?
+
+*The answer.* Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; what is added is the discontinuous case with two or more scenarios. It is a modest result.
+
+*Limits.* Lean states the conditionally independent sequences in de Finetti form; the passage from the sequences of the paper to that form is not formalised. Losses are taken in [0,1]; the extension to losses in (-∞, 1] is not formalised. The list of citing papers that was searched is probably incomplete.
+
+*Second proof.* `SDist.spe_iff_spm_iff_cond`, in a second file written and checked separately, gives the same equivalence and characterisation for every class of loss sequences that contains the finite mixtures of independent identical ones and consists of exchangeable ones; `SDist.gEx_spe` gives a discontinuous example that has the property. Standard axioms only. That the conditionally independent sequences of the paper form such a class, and that exchangeable laws can be realised on the probability space of the paper, are standard steps that are not formalised. [SDist.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/SDist.lean).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 230: Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2 (Whole)
+
+**Source:** Roughgarden and Schrijvers, arXiv:1702.03615, Theorem 12, Lemma 20 and Section 7.
+
+**Whole or part:** whole.
+
+*The question.* What is the best constant of deterministic weighted majority when experts report truthfully under the spherical rule? The paper proves at most 2 + √2 and at least 2 + 1/5, and leaves the gap open in Section 7.
+
+*The answer.* It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. A further result answers part of the question of the paper about truthful rules: among symmetric proper rules with a fixed learning rate the best constant of deterministic weighted majority is 1/(1 - m/2), about 3.19, approached as the learning rate tends to zero and with many experts. Asymmetric rules, learning rates that change over time and randomised algorithms remain open.
+
+*The best symmetric rule.* For deterministic weighted majority with multiplicative updates, take the class of symmetric proper scoring rules, normalised to penalty 0 at loss 0 and 1 at loss 1, and a fixed learning rate. Let k = 1 - m/2, where the numbers a and m solve m log(2a) = -(1 + log(1 - a)) and -log(1 - a) - a + m(1 - a) = 1. Lower bound (`SelfishExperts.lower_general`): for every rule of the class, every learning rate in (0,1), every factor below 1/k and every additive constant, there are experts and outcomes on which the number of mistakes exceeds that factor times the loss of one expert plus the constant. Upper bound (second half of `SelfishExperts.exact_constant`): one strictly proper rule makes, at learning rate eta below 1/2, at most (-log(1 - eta)/eta) times the loss of the best expert divided by k, plus log n / (eta k). This factor tends to 1/k as eta tends to zero. Lean also shows 3.18 < 1/k < 3.21; the value 3.1916 is a numerical evaluation of 1/k. [ExactConstant.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/ExactConstant.lean).
+
+*Limits.* Tight only as the number of experts grows: it is a supremum over the number of experts, not the constant for each number. The Lean statement keeps the learning rate fixed over the horizon. Randomised algorithms are not covered. The search for earlier work was not exhaustive. The new result is for symmetric proper rules only. The lower bound needs many experts and is for a fixed learning rate. 1/k is approached as the learning rate tends to zero; it is not shown to be attained at any fixed rate, and the constant of a given rule at a given rate is not determined. Asymmetric rules, time-varying learning rates, randomised algorithms and updates that are not multiplicative are not covered, so the question of the paper about all truthful rules is only partly answered.
+
+*Lean.* [SelfishExperts.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/SelfishExperts.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 231: Risk aggregation: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures is false (Whole)
+
+**Source:** Chen, Liu, Liu and Wang, arXiv:2007.12338v2, Conjecture 1 (Mathematical Finance 32, 421-451; the journal text was not read).
+
+**Whole or part:** whole.
+
+*The question.* Take a law F with a decreasing density and positive weights lambda_1, ..., lambda_n that add to one, and let F^a be the law of aX when X has law F. Is every law of a sum with marginals F^(n lambda_1), ..., F^(n lambda_n) also the law of a sum with all n marginals equal to F? This is form (iii), the weakest form of the conjecture.
+
+*The answer.* Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). Lean also checks a classification: for a doubly stochastic matrix Lambda and n >= 2, the inclusion of the aggregation set of F in that of Lambda F holds for all tuples F of laws with decreasing densities if and only if Lambda is a permutation matrix. A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed; we have not seen it, cannot tell whether it contains any of these results, and claim no priority.
+
+*What Lean checks.* `QuantileMixture.conjecture_iii_false`: for every n of at least 2 and all positive weights that are not all equal, form (iii) fails for a mixture F of two uniform laws. `QuantileMixture.not_subset` states the condition on F, and `QuantileMixture.F_eq_withDensity` and `QuantileMixture.density_antitone` show that F has a decreasing density. Standard axioms only.
+
+*Not formalised.* The other forms (i) and (ii) and the main statement, each of which implies (iii), are therefore false too; that step is an argument by hand. So are the versions for increasing and for strictly decreasing densities, and an example with uniform laws for n = 2. None of these is in Lean. The paper speaks of random variables on an atomless space and Lean of couplings; that the two give the same laws is standard and not formalised.
+
+*Limits.* The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
+
+*Note and archive.* A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.1.0, which contains the classification, archived at [doi:10.5281/zenodo.25694356](https://doi.org/10.5281/zenodo.25694356).
+
+*Lean.* [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean); the classification is in [Classification.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Classification.lean), [Universal.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Universal.lean) and [Distance.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Distance.lean); standard axioms only. For n = 2 and all entries of Lambda equal to 1/2 the conclusion of the paper's Proposition 2 fails; for uniform marginals and other matrices Lambda the authors' question remains open, and the classification does not answer it. Proofs and Lean files are by AI; no human referee has examined them.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 232: Risk-taking contests: the lower bound conjectured by Nutz and Zhang on the optimal number of prizes is false as stated (Whole)
+
+**Source:** Nutz and Zhang, arXiv:2102.03417v2, Remark 3.13(b) (SIAM Journal on Financial Mathematics 13(1), 129-146).
+
+**Whole or part:** whole.
+
+*The question.* A designer splits a reward into equal prizes for the best j of n players and wants the performance at the target rank k to be high. With positive drift, does the optimal cut-off j satisfy k <= j <= k*, where k* is the bound that the authors define? They conjecture that it does.
+
+*The answer.* False as stated: at target rank k = 2 with four or more players, when the drift is close enough to the largest that the model allows, one prize does better than two, so k <= j fails. The lower bound k <= j does hold for every k >= 3, and for k = 2 with three players. The result is modest to fair and rests on the equilibrium and the objective as the paper gives them (Proposition 2.3 and Lemma 3.9(ii)).
+
+*What Lean checks.* `Contest.counterexample`: for every n of at least 4 and k = 2, one prize beats two when the drift is close enough to its upper limit. `Contest.lower_bound`: for every k >= 3 below n, each cut-off below k is strictly worse than the cut-off at k. `Contest.three_players`: the case k = 2, n = 3. `Contest.winner_takes_all_optimal`: in one game with n = 4, k = 2, x0 = sigma = 1 and drift 7/50, winner-takes-all beats every other normalised reward. Standard axioms only.
+
+*Not formalised.* Taken from the paper: existence, uniqueness and form of the equilibrium (Proposition 2.3), and the formula for the expected performance (Lemma 3.9(ii)), which is the objective in Lean. Their Proposition 3.12 (j <= k*) is used only to say that winner-takes-all is the optimum for five or more players, not for the refutation. That every normalised monotone reward with last prize zero is a mixture of cut-offs is elementary and not formalised.
+
+*Limits.* Nothing is claimed about where the drift starts to make one prize better than two: it is not proved that two prizes win below any particular value. The remark that both inequalities may be strict is not otherwise treated. The search for an earlier answer was not exhaustive.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/nutz-zhang-contest-cutoff/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 234: Learning by word of mouth: the 4/3 bound conjectured by Jackson, Malladi and McAdams (Whole)
+
+**Source:** Jackson, Malladi and McAdams, arXiv:2608.18283, footnote 19 (Proposition 2); also arXiv:1812.03354, Proposition 4.
+
+**Whole or part:** whole.
+
+*The question.* A message passes along one chain of people and may be dropped or changed on the way. A Bayesian learner is compared with three limited learners who follow simple rules (survival, content, naive). The authors prove that the Bayesian is right at most 3/2 times as often as the best of the three when the chain is longer than one step, and write in a footnote: "We conjecture that the bound is 4/3 for any t > 1."
+
+*The answer.* Yes, the conjecture is true. In the single-chain setting of Proposition 2 of Jackson, Malladi and McAdams (arXiv:2608.18283; also Proposition 4 of arXiv:1812.03354), for every chain length t >= 1 the Bayesian learner's probability of a correct guess is at most 4/3 times that of the best of the three limited learners (survival, content, naive). The constant 4/3 is the best possible at every t (a supremum, approached as the prior tends to 1/2 from above). We are not aware of an earlier proof.
+
+*What Lean checks.* `LearnerRatio.four_thirds`: the bound, also for asymmetric mutation with mu01 + mu10 <= 1. `LearnerRatio.sharp`: for every t >= 1 there are parameters with ratio exactly 2/(1+theta), so 4/3 cannot be lowered. `LearnerRatio.naive_needed`: without the naive learner the bound is false. No sorry; standard axioms only.
+
+*Not formalised.* That the ratio 4/3 is never attained is checked by hand and is not machine-checked.
+
+*Limits.* One chain only, as in Proposition 2. Nothing is claimed about several chains or the thresholds for multiple sources. The naive learner must be among the three.
+
+*Lean.* [LearnerRatio.lean](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/LearnerRatio.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/README.md).
+
+*Verification.* The proof and the Lean file were made by AI and read by a second AI agent. No human referee has examined the work. The search for an earlier proof was limited: journal versions behind paywalls and citing papers were not checked systematically. The authors have not been contacted.
+
+## Problem 235: Is a closed mixture preorder always multi-representable? (Whole)
+
+**Source:** McCarthy, Mikkola and Thomas, arXiv:2102.06898; J. Math. Econ. 97, 102538.
+
+**Whole or part:** whole.
+
+*The question.* The authors study preferences on a mixture space that need not be complete. With the weak topology, a representation by a set of mixture-preserving functions (MR) implies that the graph of the preference is closed (Cl). They write: "For us, it is an open question whether Cl and MR are equivalent."
+
+*The answer.* Every closed mixture preorder has a mixture-preserving multi-representation: for mixture spaces with the weak topology, Cl is equivalent to MR, in any dimension. This answers the question left open by McCarthy, Mikkola and Thomas (arXiv:2102.06898; J. Math. Econ. 97, 102538).
+
+*What Lean checks.* The convex-set form of the statement, with the weak topology given by linear functionals, is verified in Lean 4 / Mathlib using only the standard axioms; the reduction from abstract mixture spaces (Hausner's embedding and affine extension) is standard and not formalised.
+
+*Not formalised.* The reduction from abstract mixture spaces to convex sets (Hausner's embedding and affine extension) is standard and not formalised.
+
+*Limits.* Nothing is claimed about weaker continuity conditions than a closed graph. The publisher's version of the article was not read.
+
+*Lean.* [Mixture.lean](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/Mixture.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/README.md).
+
+*Verification.* The proof is short and elementary. We have found no earlier solution, but the literature search was not exhaustive. The proof and the Lean file were made by AI and checked by a second AI agent; no human referee has examined the work.
+
+## Problem 236: Must a Pareto optimal split of risk minimise a weighted sum of distortion riskmetrics? (Whole)
+
+**Source:** Lauzier, Lin and Wang, Mathematical Finance, 10.1111/mafi.70007; authors' copy dated 10 September 2025, p. 13, after Proposition 3; also arXiv:2302.04034.
+
+**Whole or part:** whole.
+
+*The question.* Agents share a total risk and each measures their part with a signed Choquet functional with distortion function h_i. If all h_i(1) = 0 and an allocation is Pareto optimal, is there a nonzero choice of weights lambda_i >= 0 for which it minimises the weighted sum of the riskmetrics? The authors write: "we do not know whether this holds true for general distortion functions with h_1(1) = ... = h_n(1) = 0".
+
+*The answer.* No, already for two agents. Let (Omega, F, P) be atomless, P(A) = 1/2, X = 1_A. For k = 0..6 let H_1 = (0,0,0,2,1,2,0), H_2 = (0,2,2,1,0,1,0), and for t in [0,1] put h_i(t) = min_k ( H_i[k] + 200 |6t - k| ). Then h_i are Lipschitz (hence of bounded variation), h_i(0) = h_i(1) = 0, and: (1) (X/3, 2X/3) is Pareto optimal in A_2(X) = {(X_1,X_2) in (L^inf)^2 : X_1 + X_2 = X}; its values are (2/3, 2/3). (2) For no lambda in [0,inf)^2 \ {0} does it minimise lambda_1 rho_{h_1}(X_1) + lambda_2 rho_{h_2}(X_2) over A_2(X). We found no published answer (searched 28 December 2026).
+
+*What Lean checks.* `Choquet.counterexample` states the values (2/3, 2/3), Pareto optimality over every bounded measurable allocation, and that for every nonzero lambda >= 0 some allocation is strictly cheaper. `Choquet.lower_bound` is the bound on which it rests and `Choquet.space_exists` shows that the assumptions can be met without atoms. No sorry; standard axioms only.
+
+*Not formalised.* That the distortions have bounded variation (immediate) and the variant with distortions positive inside (0,1) are not in Lean.
+
+*Limits.* h_i are neither monotone nor concave and are contrived (near 0 at the points k/6, of order 100 between them); X is two-valued. Nothing is claimed for continuously distributed X, for monotone, smooth, symmetric or identical distortions, or for n >= 3 agents all taking part. The variant with h_i > 0 on (0,1) (add eta on (0,1), eta < 1/14) is a hand proof, not in Lean, and gives some Pareto optimum, not an explicit one. The typeset journal version was not read. Ghossoub, Ren and Wang (arXiv:2612.25119) study related questions for increasing distortions and constrained allocations; it does not cover this question.
+
+*Lean.* [Choquet.lean](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sum/Choquet.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sum/README.md).
+
+*Verification.* The proof, the Lean file and the checks were made by AI, with a second AI agent independent of the author. No human referee has examined the work. No priority is claimed: we found no published answer (searched 28 December 2026), and the list of works citing the article was not checked. The authors have not been contacted.
+
+## Problem 237: More volatility never raises the value of selling when the drift is unknown (Whole)
+
+**Source:** Ekstrom and Vaicenavicius, arXiv 1509.00686v1, Section 5.1, call it an "intuitive conjecture" that the value V should be decreasing in the volatility, and prove it under a condition that fails for normal priors.
+
+**Whole or part:** whole.
+
+*The answer.* Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift X is unknown, independent of W, with any distribution, and the price is all that the seller sees. The best expected price that can be got by selling before a time T never rises when sigma rises. The proof writes the noisier price as the calmer one times an independent martingale and shows that, after a change of measure, the extra noise is only a random draw by the seller, which cannot help. Theorem: for every law of the drift, every starting price s0 > 0, horizon T > 0 and 0 < sigma < sigma', the value at sigma' is at most the value at sigma (values in [0, infinity]).
+
+*What Lean checks.* The theorem above in continuous time, for all stopping times of the price's filtration (both the raw filtration and its usual augmentation, which bracket the source's), with no moment condition on the drift. Standard axioms only (propext, Classical.choice, Quot.sound).
+
+*Not formalised.* The price is taken as the explicit solution s0 exp((X - sigma^2/2) t + sigma W_t); the stochastic differential equation itself is not formalised. The theorem is about any model with a Brownian motion W independent of X; that such a model exists (Wiener's theorem) is assumed, not proved in Lean. Strict decrease is not claimed (it fails in trivial cases), nor any extension (time-dependent volatility, discounting, other utilities).
+
+*Verification.* Lean-checked. Written and checked by AI sessions; no human referee. The question is stated in the 2015 arXiv version; we could not read the 2016 journal version or the authors' Uppsala thesis, and the argument is short, so it may be known. We found no earlier proof. No priority is claimed. [Files](proofs/open-problems-solved/ekstrom-vaicenavicius-volatility-selling/README.md).
+
+## Problem 238: Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium? (Whole)
+
+**Source:** U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).
+
+**Whole or part:** whole.
+
+*The answer.* No. A single insider can have an equilibrium where the conjecture says none exists. Cetin and Waelbroeck conjectured (published version, eq. (7.33); preprint eq. (5.31), with 'at least') that in their one-period limit order book an equilibrium with unbounded values can exist only if the number N of insiders exceeds the limit of the derivative of E[V | V > x], unless that limit is 1. This is false. With values Pareto(alpha) on [1, infinity) and one insider an equilibrium exists for every alpha > 1 and every noise volume, although the limit is alpha/(alpha - 1) > 1 = N (for example alpha = 3: limit 3/2). Lean 4 checks this, including that the Pareto law meets the article's Assumption 5.1, with standard axioms only. Lean also checks that for 1 < alpha <= 1.0002 there is no equilibrium with two or more insiders.
+
+The authors reach their condition by a formal calculation that assumes the marginal cost function F to be regularly varying. The conjecture as they state it does not assume this, and we have not determined whether F in our equilibrium is regularly varying. So the stated conjecture is disproved; their calculation for regularly varying F is not examined. Lean encodes an equilibrium as symmetric, with a measurable order rule and finite expected cost of every order.
+
+*Further results, not Lean.* The following is not part of the Lean-checked answer. With one insider, a paper proof also covers symmetric atomless values with tails of order v^(-alpha), alpha > 1, which includes Student t. Two or more insiders (computer-assisted, not Lean). Values Pareto on [1, infinity) with tail index alpha, N insiders. (1) With N = 2 an equilibrium exists for every alpha >= 1.84. For alpha between 1.84 and 2 the number of insiders does not exceed alpha/(alpha - 1), where the conjecture rules an equilibrium out: the conjecture also fails with competition between insiders. (2) For every N >= 2 an equilibrium exists for every alpha >= 2.2. (3) At alpha = 1.5 there is no equilibrium for any N >= 2, although alpha/(alpha - 1) = 3: many insiders do not restore it. The statements rest on a paper argument (monotone envelope and Schauder for existence, iterated two-sided bounds for non-existence) and on finite computations: kernel weights in ball arithmetic, sums in double precision with error margins. They are not formalised in Lean, not refereed; checked by a second AI agent with independently written code. Numerics, not proof, put the critical tail index near 1.80 for N = 2 and near 2.07 for large N; which tail indices admit an equilibrium remains open. [Proofs and certificates](proofs/new-results/order-book-equilibrium/README.md). Which tail indices admit an equilibrium with two or more insiders remains open.
+
+*Verification.* Not refereed; checked by a second AI reviewer. We found no earlier proof or counterexample (Zenodo, arXiv, HAL, Crossref, hexagonmath.org, 28 December 2026); the later SSRN revision of the article was not read. [Files](proofs/open-problems-solved/cetin-waelbroeck-competing-insiders/README.md).
+
+## Problem 239: Is the largest mean wait in the GI/GI/1 queue the constant-service value plus a variance term (Conjecture I of Daley, Kreinin and Trengove)?
+
+**Source:** D. J. Daley, A. Ya. Kreinin and C. D. Trengove (1992), Conjecture I, eq. (10.9a), p. 209.
+
+**Whole or part:** whole.
+
+*The answer.* No. Variability of the service times can add more to the worst mean wait than the conjectured formula allows. Daley, Kreinin and Trengove's Conjecture I (1992, eq. (10.9a), p. 209) says that in the GI/GI/1 queue the largest mean wait, given the first two moments of interarrival and service times, equals the largest mean wait with constant service times plus var S / (2 (1 - rho) E T). This is false. Lean 4 checks, with standard axioms only, that for every 0 < v <= 1e-9 (mean interarrival time 1, interarrival variance v, mean service (1 + v)/5) some service variance gives a supremum that exceeds the conjectured value by at least v^8 / 50.
+
+*What must be read with it.* The mean wait is taken as E sup_n S_n (Loynes). The gap is extremely small: a disproof, not a practical effect. Lean proves the small-v statement by its own, more elementary upper bound. The paper's certified points v = 1/135, 1/150 and 1/1000, its upper-bound steps 0 to 3, the statement for every large enough service variance, the integer-m corollary and the constant 5/128 are not formalised and stay paper proof with interval certificate (checked by an AI reviewer). Not refereed. We claim no priority.
+
+Conjecture I is distinct from Conjecture II (the worst arrival law for constant service), for which a disproof was announced in an unrefereed preprint (Zenodo 25017923), and from the joint two-point conjecture disproved by J. van Leeuwaarden (arXiv:2612.14595). Neither of those is our result.
+
+*Still open.* The sharp bound at general parameters, and whether Conjecture I fails for every v > 0.
+
+*Verification.* Checked by an AI session that had no part in the proof; not refereed. [Files](proofs/open-problems-solved/daley-kreinin-trengove-conjecture-i/README.md).
+
+## Problem 240: Is the folding score finite for every law-invariant coherent risk measure other than the expectation?
+
+**Source:** Huang and Wang, "Coherent risk measures and uniform integrability", arXiv:2404.03783v3, Remark A.6, p. 28.
+
+**Whole or part:** whole.
+
+*The question.* For a risk measure rho, the folding score s_rho is the largest ratio of rho(|X|) to the larger of |rho(X)| and |rho(-X)|, with 0/0 read as 1. The question is whether it is finite whenever rho is not the expectation.
+
+*The answer.* Yes. For every law-invariant coherent risk measure other than the expectation, the risk of |X| is bounded by a fixed multiple of the larger of the risks of X and of -X.
+
+*What must be read with it.* Lean takes two known facts as named assumptions: Kusuoka's representation of law-invariant coherent risk measures as a supremum of concave distortion measures (the form the authors quote in the remark) and subadditivity. The result is for bounded random variables, as in the appendix. The authors' Theorem 3.1 does much of the work: it bounds E|X| for a single distortion; the step added here is to split X into its positive and negative parts. A sharper constant and an extension to integrable variables are argued on paper only.
+
+*Known before.* The authors' Theorem 3.1 does much of the work; the step added here is to split X into its positive and negative parts. That rho other than the expectation forces a premium over the mean is close to known results on "collapse to the mean". We claim no priority: no earlier solution found (searched 28 December 2026: the authors' copy of the journal version, two citing works listed by Semantic Scholar, mathfinlib, Zenodo, hexagonmath, arXiv, web).
+
+*Verification.* Checked by an AI session that had no part in the proof; it also checked that the assumptions can all hold (NonVacuity.lean). Not refereed. [Files](proofs/open-problems-solved/huang-wang-2024-folding-score-finite/README.md).
+
+## Problem 241: Does the planner's failure to make social learning efficient extend to every signal law with thin tails?
+
+**Source:** Brandl, Huang and Jain, "On the Inefficiency of Social Learning", arXiv:2602.08812v2, p. 17.
+
+**Whole or part:** whole.
+
+*The question.* The authors write: "We conjecture that our Theorem 1 extends to any signal distribution whose tails at both extremes are no thicker than those of a symmetric tail-regular distribution under which learning is inefficient with full disclosure."
+
+People act one after another on a two-valued state. Each has a private signal. A planner decides what each one sees of the past and may offer transfers that reward or charge an action. Learning is efficient if the expected number of wrong actions is finite.
+
+*The answer.* Yes. Suppose the law of private beliefs puts at most Cq mass within q of either end, and is informative. Then under any disclosure policy and any transfers below 1 in size, either the expected number of wrong actions is infinite, or the limsup of the offered transfers is 1 almost surely. Symmetry and continuity are not needed. This covers Gaussian signals.
+
+*What is checked.* Lean 4 checks the theorem `planner_impossibility` with standard axioms only ([Main.lean](proofs/open-problems-solved/brandl-huang-jain-2026-planner-thin-tails/Main.lean)), and `GateInstance.instance_inefficient` shows that the assumptions can all hold. The model is formalised through the planner's log-likelihood ratio, the social belief and the offered transfer. Checked by an AI session that had no part in the proof; no independent human referee.
+
+*How we searched.* On 28 December 2026: the two versions of the paper, Zenodo, hexagonmath, an arXiv query and one web search. No earlier proof found. Citing works could not be listed. We claim no priority.
+
+## Problem 242: Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?
+
+**Source:** Shuo Li Liu, arXiv:2612.00118v1, "Future work", p. 24.
+
+**Whole or part:** whole.
+
+*The question.* The author writes: "Theorem 2 leaves the exact asymmetric rate open. Does the frontier equal the slower of the rates associated with persistent wrong consensus in the two states?"
+
+*The answer.* Yes. Take finitely many signals with full support and different laws in the two states, any prior in (0,1), any discount factor in (0,1) and n of at least 2 investors. Put c(u) = -log of the sum over signals x of P+(x)^(1-u) P-(x)^u. The frontier is the smaller of n max c(u)/(1+(n-1)u) and n max c(1-u)/(1+(n-1)u), with u in [0,1]. On every observation network and in every Nash equilibrium some investor learns no faster than this, and on the complete network every investor learns at exactly this rate. Every sequential equilibrium is a Nash equilibrium. That a sequential equilibrium exists is taken from the paper (Appendix IA.5 and Theorem 2).
+
+*What is checked.* Lean checks both bounds, including the posterior support band (the paper's Lemma 1), which it derives from Nash equilibrium with behavioural strategies. The existence of equilibrium is not checked in Lean. The theorems are `AsymRate.frontier_network`, `AsymRate.frontier_complete` and `AsymRate.frontier` ([Main.lean](proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/Main.lean)). The route is mostly the paper's own, with the optimal tilt in place of one fixed tilt, and the Lean proof replaces several limit arguments by direct bounds. Checked by a second AI agent; not refereed.
+
+*How we searched.* On 28 December 2026: the paper's only version, arXiv, a web search, Zenodo, hexagonmath and OpenCitations. No earlier answer found. Semantic Scholar was not checked. We claim no priority.
+
 ## Solved in part
 
 Here a part of the question is answered. Each entry says which part, and what stays open.
@@ -5982,48 +6665,6 @@ Third, for memory $5$, $p=1/2$ and $0\lt\ell\le1093/11605$, the two rules of the
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/wang-2026-optimal-temporally-closed-restriction/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
-## Problem 111: The lowest revenue of a first-price auction: found when buyers are alike, reached only with common values
-
-*Who asked.* Linchen Zhang, Coarse Revenue Guarantee in First Price Auction and Beyond, [arXiv 2610.24901](https://arxiv.org/abs/2610.24901), version 1 of 17 October 2026, Section 7, page 25, after Theorem 4:
-
-"Whether some other BCCE attains the bound is left open."
-
-And in the conclusion, page 30:
-
-"Away from common values, the paper gives only a lower bound on the guarantee, and it is not known whether the bound is attained, or by which coupling of bids and values."
-
-BCCE stands for Bayes coarse correlated equilibrium. Here a joint distribution of values and bids is one if no buyer would gain on average by using one fixed bid all the time instead. Bidding programs that learn from the past without regret lead to such outcomes. The seller asks for the least mean revenue over all of them, the coarse revenue guarantee. If all buyers have the same value, the paper finds it. If values differ, it proves a lower bound.
-
-*The answer.* No, unless all buyers always have the same value, when buyers share one value distribution (checked in Lean). For buyers treated alike the least revenue is known exactly. It is the common-value formula of the article applied to the average of the buyers' values, with the expected highest value as the money to be shared (checked in Lean for every exchangeable prior). For buyers with different value distributions, with marginals that have continuous positive densities, no equilibrium reaches the bound unless all values always coincide (paper proof). With such marginals the article's bound is the exact value only if all values coincide whenever the highest is above a certain level (paper proof). For two independent uniform values it is therefore not exact: the least revenue is 0.02064, not 0.01760.
-
-*What it means for prices and markets.* Bids in online auctions are often placed by programs that learn. The bound says how badly a seller can do with them. The result says that, for the prior given here, the bound cannot be improved, so a seller who counts on more counts on something that need not hold. It also shows what the bad case looks like: with low values the two bids are almost equal and almost nothing, and the buyer who wants the good more wins by a tiny margin.
-
-*An example with invented figures.* The value of each buyer is uniform between $0$ and $100$ euros. If the first value is above $80.14$ euros, the second is the same. If it is below, the two values add up to $80.14$ euros. The mean of the higher value is $66.06$ euros. The bound on the mean revenue is $1.83$ euros. Now let the buyers bid as follows. If the values differ, the buyer with the higher value bids $10$ cents and the other nothing. If they are the same, both bid the same amount, which rises with the value: at the value of $90$ euros it is $9.42$ euros. Neither buyer gains by a fixed bid. The mean revenue is $1.93$ euros, $10$ cents above the bound. With a margin of $1$ cent instead of $10$ it is $1$ cent above the bound. With no margin at all both would bid nothing when the values differ. Then each would win half the time, and the good would no longer go to the one who wants it more.
-
-*The exact theorem.* Two buyers have values $v_1,v_2$, each uniform on $[0,1]$, with any joint distribution. They bid $a_1,a_2\ge0$. The higher bid wins and is paid, and equal bids win with the chance $\frac{1}{2}$ each. Let $m_2$ be the mean of the higher value, and let
-
-$$
-R(K)=\int_0^1\frac{\max(q^2/2-K,0)}{q}dq.
-$$
-
-Let $\tilde{K}$ with $0\lt\tilde{K}\lt\frac{1}{2}$ solve $m_2-2\tilde{K}=R(\tilde{K})$. The bound is $R(\tilde{K})$. In every equilibrium the mean revenue is at least $R(\tilde{K})$. If $m_2\gt\frac{1}{2}$, that is, if the values are not always equal, it is strictly more.
-
-Now let $w$ in $(\frac{2}{3},1)$ solve $2w^2(1+\log w)=1$, about $0.8014$, and let $v_2=w-v_1$ if $v_1\le w$ and $v_2=v_1$ if $v_1\gt w$. For this prior $\tilde{K}=\frac{w^2}{2}$, and for every $\eta\gt0$ there is an equilibrium with a mean revenue below $R(\tilde{K})+\eta$.
-
-*The general theorems.* Lean checks the lower bound and the exact value for exchangeable priors; the other statements of this paragraph are paper proofs. Let $M$ be the highest value, $y$ the mean of the buyers' values, $x$ its quantile function, $\Phi(q)$ the integral of $x$ from $0$ to $q$, $R(K)$ the integral from $0$ to $1$ of $\max(\Phi(q)-K,0)/q$, and $K$ the positive root of $E[M]-NK=R(K)$. For every prior the least revenue is at least $R(K)$. It equals $R(K)$ if the mean of each buyer's value given $y$ is $y$ and a buyer with the highest value can be chosen so that, given $y$, each buyer is chosen with the chance $1/N$ and the expected highest value is shared equally, as is so for every exchangeable prior. With marginals that have continuous positive densities, the least revenue equals the article's bound if and only if there is a level above which all values coincide and below which the buyers' truncated means fit the bound, and some equilibrium attains the bound if and only if all values always coincide. For independent values with a common law, the least revenue tends to the mean value as the number of buyers grows.
-
-*A reserve price.* Let the values lie in a bounded interval, put $q_0$ equal to the largest $q$ with $\Phi(q)$ at most $K$ and $L=\ln(1/q_0)$, and let $L>0$. For every distribution of values, the least revenue with reserve $r$ is at least $R(K)+(1+\Lambda)Kr/(Nt)-o(r)$ as $r$ tends to $0$, where $\Lambda=(L/N)/(1-L/N)$ and $t$ is the limit of the quantile of the average value just above $q_0$. So for buyers treated alike, where $R(K)$ is the exact guarantee, a small reserve strictly raises it (also when $L=0$, if every buyer has a positive mean value). This is a lower bound only: it gives no optimal reserve and no upper bound with a reserve for private values. It is a paper proof, not in Lean. The article already treats reserves with common values (Theorem 3); there this adds nothing.
-
-*What it does not say.* The least revenue is not determined here for every distribution in which the buyers differ. All statements are about the article's notion of equilibrium, where a buyer compares with one fixed bid that does not depend on the own value. That notion is weak. Under a stricter notion, where the comparison is made separately for each own value and bidding strategies are symmetric and increasing, arXiv:2401.01185 shows that only the usual equilibrium remains, under its conditions. All paper statements about attaining the article's bound assume, as the article does, marginals with continuous positive densities. The formula for alike buyers needs no density. Checked by a second AI agent; not refereed. We found no earlier statement (arXiv, Zenodo, hexagonmath; citing works could not be listed); the paper is ten weeks old.
-
-*Lean.* Lean checks three things. For every prior on [0,V]^N the revenue of every equilibrium is at least R(K), where R belongs to the law of the average value. For every exchangeable prior this is the exact guarantee. If the buyers share one value law without atoms, under any dependence, an equilibrium with revenue equal to the article's bound exists only if all values are almost surely equal. That common values do give attainment is the article's Theorem 1. Proved on paper only: the case of different value distributions, the theorem for many buyers and the reserve price. The file is [Main.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean) (`B59.lower_bound`, `B59.revenue_guarantee`, `B59.attained_only_if_common`); Lean 4.36.0 with Mathlib accepts it (28 December 2026) with no `sorry` and only the standard axioms. The earlier checks for two buyers with uniform values are kept in [TwoBuyers.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/TwoBuyers.lean) (`theorem4_lower_bound_unif_n2`, `exact_attainment_impossible_n2`, `pooling_reversal_exact_crg_infimum`).
-
-*Known before.* The auction, the notion of the guarantee, the lower bound (Theorem 4) and the remark that identical bids do not reach it are the work of Zhang. The idea of giving the buyer with the higher value a tiny margin is in the paper too (page 24). The same guarantee under a stricter notion of equilibrium is due to Bergemann, Brooks and Morris (2017). New are the proof that no equilibrium reaches the bound and the prior for which it is exact.
-
-*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at OpenCitations, which lists no work that cites it, at Crossref, which shows an SSRN copy and no journal version, and at Zenodo. We found no earlier solution. Semantic Scholar did not have the paper, a general web search was refused, and OpenAlex was not asked. Google Scholar was not used.
-
-*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
- The general theorems are in [PROOF-GENERAL.md](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/PROOF-GENERAL.md).
 ## Problem 115: With a value-at-risk limit, the demand of the uninformed need not be unique
 
 *Who asked.* Hyungjune Kang, Essays in Financial Economics, doctoral thesis, MIT Sloan School of Management, June 2018 ([1721.1/118006](https://hdl.handle.net/1721.1/118006)), Chapter 2, Value-at-Risk Constraint and Price Informativeness, which is based on joint work with Tetsuya Kaji, page 74:
@@ -6122,81 +6763,6 @@ Several goods are sold at once, and each bidder may value any bundle differently
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at works that cite it or the papers named above in OpenCitations and Semantic Scholar, at Zenodo, at public code on GitHub and at the web by topic and authors. We found no earlier solution. Not opened: the full text of the second paper of Gonen and Lerner and the journal version of Shinozaki. OpenAlex was not asked.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
-
-## Problem 141: With many connected exchanges, price impacts are settled in only one way
-
-*Who asked.* Semyon Malamud and Marzena Rostek, Decentralized Exchange, American Economic Review 107(11), 2017, 3320 to 3362 ([10.1257/aer.20140759](https://doi.org/10.1257/aer.20140759)). In footnote 18 on page 3335 they write:
-
-"While Theorem 1 only establishes the existence of an equilibrium, we conjecture that equilibrium is globally unique. This is true in all of the examples in the paper and is confirmed by extensive numerical simulations."
-
-Risky assets are traded in several exchanges at the same time. Each trader can use some of the exchanges and not the others, and so the exchanges are connected through the traders. Everybody dislikes risk and is large enough to move prices. The *price impact* of a trader says by how much each price rises if the trader buys one unit more. It depends on how the others react to prices. But how they react depends on their own price impacts. An equilibrium is a set of price impacts that fits together: each trader expects exactly the price impact that the orders of the others produce.
-
-*The answer.* The conjecture holds. In every market of the article, price impacts that are zero for some combinations of orders included, equation (15), with inverses read as the Moore-Penrose inverses of the article's footnote 13, has at most one solution. So there is never more than one equilibrium in demand schedules that are functions of the prices, the schedules of the article's definition.
-
-A solution need not exist. With one asset traded in four exchanges and one dealer for each pair of exchanges (risk aversion 1, variance 1; every exchange has three traders) equation (15) has none, although Theorem 1(iii) of the article says that an equilibrium exists. So in such a market there is no equilibrium to be unique, and part (iii) of Theorem 1 does not hold as stated.
-
-If demands that are perfectly flat for some combination of orders were admitted, which the article's definition (demand strictly downward-sloping in each exchange, given as a function of the prices) excludes, some markets would have a second solution.
-
-*What it means for prices and markets.* The article compares ways to organize trade: one large exchange, several small ones, or several that are linked by a few traders. It asks how price impact and welfare change from one to the other. Such a comparison speaks about one market against another, and it is clear only if each market has one outcome. If there were two, a market could be liquid or illiquid with the same traders and the same assets, depending on what everybody expects. The theorem excludes this. In the markets it covers, expectations alone cannot make an exchange illiquid in this model: the price impacts follow from who can trade where, how the assets move together and how much the traders dislike risk.
-
-*An example with invented figures.* One asset is traded in two exchanges. Two traders use only the first exchange, two others use only the second, and a fifth trader uses both. The variance of the value is $1$. The aversion to risk is $1$ for the four and $2$ for the fifth. Then there is an equilibrium in which one unit more moves the price by exactly one euro, for every trader in every exchange that the trader uses. The fifth trader can trade the same asset twice, so this is the second case above, and there is no other equilibrium. One can also see it by computing. Suppose that everybody first expects a price impact of only one cent and trades accordingly. Then the true price impacts are between $29$ and $51$ cents. If everybody corrects the expectation again and again, all price impacts are within half a cent of one euro after $10$ rounds. If everybody first expects $100$ euros, they get there too, after $16$ rounds. This way of getting there is computed for the example and is not part of the theorem.
-
-*The exact theorems.* Number the assets in all exchanges, so that the same asset in two exchanges counts twice, and let $N(i)$ be those that trader $i$ can trade. Let $V_{N(i)}$ be the covariance matrix of the assets in $N(i)$, let $\alpha_i\gt0$ be the aversion to risk, and let $\Lambda_i$ be the matrix of price impacts. By Theorem 1 of the article the price impacts of an equilibrium are the solutions of
-
-$$
-\Lambda_i=\left(\left(\sum_{j\neq i}\left(\alpha_j\bar{V}_{N(j)}+\bar{\Lambda}_j\right)^{-1}\right)^{-1}\right)_{N(i)}\qquad\text{for every trader }i,
-$$
-
-where the bar means that the inverse is taken on $N(j)$ and filled up with zeros, and the last index means that only the rows and columns of $N(i)$ are kept. The price impacts determine the demand of each trader.
-
-- *First theorem.* If every $V_{N(i)}$ is positive definite, there is at most one solution. In this case all price impacts of an equilibrium are positive definite, by Theorem 1 of the article, and an equilibrium exists. So there is exactly one.
-- *Second theorem.* Let every $V_{N(i)}$ be positive semidefinite, and let at least three traders be active in every exchange, as the article assumes throughout. Then there is at most one solution in which every $\Lambda_i$ is positive definite.
-
-The matrix $V_{N(i)}$ is positive definite exactly if trader $i$ cannot trade the same asset in two exchanges, because the article assumes that no asset can be copied by a combination of the others.
-
-*Third theorem.* Let the covariance matrix of the assets be positive definite, let every aversion to risk be above zero and let at least three traders be active in every exchange. Read both inverses as Moore-Penrose inverses, written with a plus sign. Then the equation below has at most one solution with positive semidefinite price impacts, singular ones included.
-
-$$
-\Lambda_i=\left(\left(\sum_{j\neq i}\overline{\left(\alpha_jV_{N(j)}+\Lambda_j\right)^{+}}\right)^{+}\right)_{N(i)}\qquad\text{for every trader }i,
-$$
-
-*What it does not say.* It does not say that every market has an equilibrium; see the four exchanges above. The theorems are about equilibria with demands that are linear in the price, as in the article.
-
-*Lean.* Lean checks the uniqueness (at least three traders in every exchange, positive definite covariance of the assets, positive risk aversions, positive semidefinite price impacts) and the four-exchange market without a solution, from equation (15), with standard axioms only. Not formalised: that equation (15) describes the equilibria (Theorem 1(i) and (ii) of the article), that inverting a matrix on a trader's exchanges and then filling with zeros is the Moore-Penrose inverse of the filled matrix, the reading of the outer inverse the same way (footnote 13 is stated for the inner one), the second solution with flat demands, and the general existence condition, which are argued on paper only. Checked by a second AI reviewer; not refereed. The theorems to read are `global_uniqueness_pseudoinverse` and `no_solution_four_exchanges` in [Main.lean](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean). To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean`.
-
-*Known before.* The model, the equation and the existence of an equilibrium are from Malamud and Rostek. They also show uniqueness when everybody trades in one exchange (Proposition 1), and for almost all parameters that no other equilibrium lies close by (Theorem 1). The way of the first proof is known mathematics: maps that preserve an order and grow less than in proportion have at most one fixed point (Thompson 1963, Krasnosel'skii 1964; there is a book by Lemmens and Nussbaum, 2012). In the second case the map can grow in proportion in some directions, and the condition of three traders in every exchange takes care of these.
-
-*How we searched.* On 26 December 2026 we went through the $173$ works that OpenCitations lists as citing the article, among them the later papers by Rostek and Yoon, by Glebkin and Malamud, and by Chen and Duffie, by title and author. We found no earlier proof and no counterexample. The survey by Rostek and Yoon in the Journal of Economic Literature (2025) and other papers behind paywalls were not read. On 28 December 2026 we found no earlier proof and no counterexample to the existence statement (web search, the free survey by Rostek and Yoon, titles of recent citing works, hexagonmath.org); this is not an exhaustive search.
-
-*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF.md) (positive definite price impacts) and [PROOF-COMPLETE.md](proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF-COMPLETE.md) (all price impacts). AI sessions that had no part in the proofs checked them. No human referee has examined them.
-
-## Problem 142: People who learn from each other do not stay undecided for ever
-
-*Who asked.* Elchanan Mossel, Allan Sly and Omer Tamuz, Strategic Learning and the Topology of Social Networks, Econometrica 83(5), 2015, 1755 to 1794 ([10.3982/ECTA12058](https://doi.org/10.3982/ECTA12058)). In Section 5 (page 12 of the version arXiv:1209.5527v2) they write:
-
-"Note that a reasonable conjecture is that the probability that $B_\infty^i=\lbrace0,1\rbrace$ is zero, but we are not able to prove this. This does not, however, prevent us from proving our results, but it does complicate the proofs."
-
-There are two states of the world, $0$ and $1$, equally likely. Each person gets one private signal about the state at the start. Then in every period each person chooses $0$ or $1$ and wants to match the state, and sees the choices of some others, the *neighbours*. Nobody is told whether a choice was right. People look ahead: a choice also influences what others do later, and so what one can learn from them. The set $B_\infty^i$ holds the choices that are best for person $i$ with everything that the person ever learns. If it is $\lbrace0,1\rbrace$, the person ends up with a belief of exactly one half and is *indifferent* for ever.
-
-*The answer.* Yes, the conjecture holds. On every network in which the influence of each person reaches every other, the only kind the article considers, the probability that somebody stays exactly undecided for ever is zero, and everybody's choices settle on the same one, each person from some time of their own on. The equilibrium can use pure or mixed strategies. For networks with infinitely many people this was already shown in substance by Mossel, Mueller-Frank, Sly and Tamuz (Social Learning Equilibria, Econometrica 88(3), 2020, Proposition 2); their argument needs infinitely many people. We prove it for finite networks, such as a ring of three in which each observes only the next.
-
-*What it means for prices and markets.* Traders watch what others do and learn from it. If they could stay undecided for ever, they could also go on switching between buying and selling for ever, without new information. In this model that cannot happen: all settle on one action, though it may be the wrong one.
-
-*An example with invented figures.* Three people stand in a row, and the one in the middle sees the other two, who both see the one in the middle. The private signals favour state $1$ with odds of $2$ to $1$, $3$ to $1$ and $1$ to $6$. The product $2\cdot3\cdot\frac{1}{6}$ is $1$. The core of the proof is to show that if everybody is undecided for ever, the product of everybody's own private odds must be $1$, whether or not the choices reveal the signals. The signals vary continuously, so that they hit a product of exactly $1$ has probability zero.
-
-*The exact theorem.* Let the network be strongly connected, finite or countably infinite, each person observing finitely many others. Let the state be $0$ or $1$ with probability $\frac{1}{2}$ each. Given the state, the private signals are independent with the same law, and the private beliefs have a law without atoms. Then in every equilibrium, for every person $i$, the probability that $B_\infty^i=\lbrace0,1\rbrace$ is zero.
-
-*How the proof goes.* If person $i$ is undecided for ever, then by Theorems 5.1 and E.3 of the article everybody takes both choices infinitely often, so everybody knows that all are undecided. An event that everybody knows and on which everybody's belief is one half forces the private log odds of all to add up to zero. For finitely many people this has probability zero because the beliefs have no atoms; for countably many it follows from the law of large numbers. This lemma uses neither the network nor the equilibrium.
-
-*A repair in the article.* The printed proof of Theorem E.3 says that, for the actions of the neighbours, knowing person $i$'s signal adds nothing to knowing person $i$'s actions. That is not so in general, because person $i$'s actions also depend on the others. The theorem stays true: one takes instead the probability that the others act as observed when the actions of person $i$ are held fixed. This repair is on paper.
-
-*What Lean checks, and what it does not.* [Main.lean](proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/Main.lean) proves the lemma and the step to the conjecture for finite networks with pure strategies (`conjecture_given_agreement`, `common_limit_action`), for finite networks with mixed strategies (`conjecture_mixed_given_agreement`) and for countably infinite networks (`conjecture_countable_given_agreement`). Theorems 5.1 and E.3 of the article are named hypotheses in these statements (`h51`, `hE3`; the mixed and infinite ones use only the part of E.3 about indifference). They are not proved in Lean, and Lean does not define an equilibrium. Lean 4.36.0 with Mathlib accepts the file (28 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound.
-
-*Known before.* The model and Theorems 5.1 and E.3 are from Mossel, Sly and Tamuz, who rely there on results of Rosenberg, Solan and Vieille. For countably infinite strongly connected networks the answer follows from Proposition 2 of the 2020 paper named above (preprint arXiv:1207.5895). Its introduction speaks of any strongly connected network; the proposition and its proof are in a setting with countably infinitely many people, and for finite groups the same paper gives a bound that goes to zero as the group grows, not zero. An earlier paper (arXiv:1207.5893) treats people who do not look ahead and leaves indifference of everybody possible.
-
-*How we searched.* On 28 December 2026 we searched arXiv, Zenodo, HAL, Crossref and hexagonmath.org and the web, and read the 2020 paper in the authors' preprint of 27 September 2019. The journal version could not be opened without a subscription. We found no earlier proof for finite networks. The survey by Golub and Sadler was not read, and Google Scholar was not used.
-
-*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/PROOF.md). An AI session that had no part in the solution held the formal statements against the printed words. No human referee has examined it.
 
 ## Problem 143: Seeing all earlier decisions helps the third in line, however long the line
 
@@ -6385,40 +6951,6 @@ $$
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bonacorsi-2026-certified-alpha-random-deadline/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
-## Problem 165: A continuous price shows one linear mix if the market clears in every state, and need not if it clears only with probability one
-
-*Who asked.* Bradyn Breon-Drish, On Existence and Uniqueness of Equilibrium in a Class of Noisy Rational Expectations Models, Review of Economic Studies 82(3), 2015, 868 to 921 ([10.1093/restud/rdv012](https://doi.org/10.1093/restud/rdv012)). Proposition 2.2 of the Online Appendix (23 January 2015, page 12) asks that the derivative of the price in the supply is not zero for almost every supply. Footnote 5 says about this condition:
-
-"It rules out price functions that are singularly continuous in the $z$ variable (Cantor-like functions). As such price functions seem economically implausible and because giving the matter a full treatment would substantially complicate the proof I do not pursue it here. I conjecture that the Proposition remains true without this restriction."
-
-An asset has an unknown value $v$, and its supply $z$ is random. Very many traders each have a private signal: the value plus an error of their own. They also see the price $P(v,z)$ and learn from it. The price is of the *generalized linear form* if it depends on $v$ and $z$ only through one mix $av-z$. Proposition 2.2 says that every continuous equilibrium price is of this form. A *Cantor-like* function is continuous and rises, but its derivative is zero almost everywhere. The question is whether such a price could be an equilibrium of another form.
-
-*The answer.* The conjecture is true. It depends on one word of the definition of equilibrium. The author's draft of April 2014 asks that the market clears in all states. Then the conjecture is true: beliefs follow the rule of Bayes, and every continuous equilibrium price depends on value and supply through one linear mix only. If the market need clear only with probability one, the conjecture is false: there is a continuous price with Bayes beliefs that depends on more than the mix, and in fact one that stays as close to the value as one likes. Some published papers define equilibrium in this second way; Grossman and Stiglitz (1980) and Pálvölgyi, Venter and Yang ask for all states. We did not read the definition in the printed article. The author's online appendix, where the conjecture is printed, states no definition of its own. Its argument that every continuous equilibrium price is strictly monotone in the supply uses clearing in each state.
-
-*What it means for prices and markets.* The result is about how much a price can tell. If two states have the same mix of value and supply, a good asset in large supply and a worse one in small supply, the price must be the same in both, and nobody can tell them apart from the price. This limits what a market can reveal, even to those who know the whole model. A very rough price does not escape this limit if the market clears in every state. It can if clearing may fail in states of probability zero; then the limit on what the price tells disappears altogether.
-
-*An example with invented figures.* A share is worth $10$ euros on average, with a standard deviation of $1$. The supply is $5$ on average, with a standard deviation of $2$. The errors of the private signals have the variance $\frac{1}{2}$, and the traders have the risk tolerance $1$. The mix is then $2v-z$. The linear equilibrium of this market has the price $\frac{1}{4}\left((2v-z)+10+\frac{1}{2}(2v-z+5)\right)$. If the share is worth $10$ euros and the supply is $4$, the price is $9.125$ euros. If the share is worth $11$ euros and the supply is $6$, the mix is $16$ again, and the price is $9.125$ euros again. The theorem says that every continuous equilibrium price of this market, with clearing in every state, has to be the same in these two states.
-
-*The exact theorem.* Setting. v lies in an open interval V, z in an open interval Z, (v, z) has a positive density on V x Z. Investor i has risk tolerance tau_i (bounded), signal s_i = v + e_i, e_i normal with variance sigma_i^2, and a = int tau_i / sigma_i^2 di is positive and finite. Exact law of large numbers: total demand at (p, v) is D(p, v) = int E[X_i(v + e_i, p)] di. The map (i, s, p) -> X_i(s, p) is jointly measurable. X_i(s, p) is optimal under Bayes' rule for almost every (s, p) with respect to the joint law of (s_i, P). P(v, z) is continuous.
-
-(A) If D(P(v, z), v) = z in every state, then P = g(av - z) with g continuous and strictly monotone on aV - Z.
-
-(B) If D(P(v, z), v) = z only with probability one, this fails: in the normal model with all parameters 1 there is a continuous equilibrium price that is not a function of v - z.
-
-*Close to the value everywhere.* Lean checks this in the normal model with all parameters 1; the general statement below is a paper proof. (v, z) has a continuous positive density f on the plane. A continuum of CARA investors with bounded risk tolerances tau_i, T = int tau_i > 0, sees s_i = v + e_i, e_i normal with one variance sigma^2; exact law of large numbers. Equilibrium: a price P(v, z) and measurable demands X_i(s, p), optimal under Bayes' rule for almost every (s, P), with int X_i(v + e_i, P) di = z for almost every (v, z). Then for every delta > 0 there is an equilibrium with P continuous and |P - v| <= delta in every state.
-
-*Demands.* In every equilibrium of this kind, not only this one: If P is continuous and P - v is bounded, then no demand function is continuous in the price at any price, not even after changing it on a null set. Paper proof only.
-
-*What it does not say.* In the second case the trades are the same as in the linear equilibrium. The price differs, and it tells more: within a range of mixes, investors learn that the value is one of three numbers. With a finer construction the price is within any chosen distance of the value in every state. Nobody could trade such an equilibrium: the demand of each investor would have to jump arbitrarily close to every price. The states in which the market does not clear have probability zero, but they lie everywhere. So these prices are not equilibria under the author's draft definition.
-
-*Lean.* Lean checks both claims ([Main.lean](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main.lean), standard axioms only). First part: with a continuum of investors with any positive risk tolerances and error variances, V and Z open intervals, and clearing in every state, a continuous price is g(av - z) with g continuous and strictly monotone (breonDrish_true_of_clearing_everywhere); the linear equilibrium meets these assumptions (instance_A). Second part: in the normal model with all parameters 1, for every distance delta there is a continuous equilibrium price within delta of the value that clears with probability one and does not depend on v - z alone (breonDrish_false_of_clearing_ae). On paper only: the nearness theorem for general densities and unequal risk tolerances, the statement on demand functions, the corollary for the normal model, and closed interval ends. No human referee has examined the results. The earlier files [PriceMix.lean](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PriceMix.lean) and [Main_v2.lean](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/Main_v2.lean) check smaller steps.
-
-*Known before.* The model, Proposition 2.2 and the plan of the proof are from the article and its appendix: demand is linear in the signal, so the clearing of the market shows the mix, and continuity does the rest. Pálvölgyi and Venter (draft of November 2015) build equilibria with prices that are not continuous, and write that they have no uniqueness result for continuous prices in the model with very many traders. A draft of April 2014, Proposition A.17, already stated that every continuous price is of the generalized linear form; the later Online Appendix added the condition and printed the statement without it as a conjecture. For the first part we claim no priority beyond a proof under the draft's definition. Pálvölgyi, Venter and Yang (30 October 2023, page 32) write that they have no uniqueness result for continuous prices in the model with very many traders. Under their definition the first part of our result gives it. Their Theorem 5 (page 30) already gives discontinuous equilibria close to full revelation in the Grossman and Stiglitz model.
-
-*How we searched.* On 26 December 2026 we read the titles of the $74$ citing works that Semantic Scholar lists. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Not opened was the printed article (we read the Online Appendix and a draft of 2014). We opened the draft of Pálvölgyi, Venter and Yang of 30 October 2023. Further searches on 28 December 2026 (Zenodo, arXiv, Semantic Scholar citing works, Crossref, web; OpenAlex refused) found no earlier proof or counterexample.
-
-*The proof.* Both sides are written out in [PROOF-BOTH-SIDES.md](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF-BOTH-SIDES.md); the earlier pointwise version is in [PROOF.md](proofs/open-problems-solved/breon-drish-2015-cantor-price-functions/PROOF.md). AI sessions that had no part in the proofs checked them. No human referee has examined them. Lean proves the second part by a construction different from the one written in PROOF-BOTH-SIDES.md.
-
 ## Problem 170: A leak within a group can cost the sender less than a leak to one person
 
 *Who asked.* Nika Haghtalab, Mingda Qiao and Kunhe Yang, Leakage-Robust Bayesian Persuasion, EC 2025 ([10.1145/3736252.3742660](https://doi.org/10.1145/3736252.3742660)). We quote the version [arXiv:2411.16624v2](https://arxiv.org/abs/2411.16624). Section 5, on open problems, says on page 20:
@@ -6562,6 +7094,316 @@ In the model, a risky asset takes values in $\lbrace -\sigma_v, +\sigma_v \rbrac
 
 *The proof.* Written out in `PROOF.md`, with status and second-search logs in `STATUS_CHECK.md` and `SECOND_SEARCH.md`, and independent statement check (`PASS_AS_PART`) recorded in `verification_record.json`. No human referee has examined it.
 
+## Problem 196: Risk-averse market with asymmetric information: CMMV dynamics for all equilibria (Q1)
+
+*Who asked.* Bernard De Meyer and Gaëtan Fournier, *Price dynamics on a risk-averse market with asymmetric information*, `arXiv:1701.03341v1` (12 Jan 2017; local PDF dated October 31, 2021), Section 10 (*Conclusion*), PDF page 33:
+
+"This naturally raises two questions: do we have the same asymptotic for any sequence of equilibria in our game? And will this dynamic appear for more general price based mechanism? We conjecture a positive answer to both questions but are presently unable to prove it."
+
+*The answer.* Part only (Q1 of Q1-Q2). Yes for Q1: under A1 and the corrected A2 (strictly increasing $H$ rather than strictly positive), every admissible Nash equilibrium $(\sigma, \tau)$ of the full repeated game $G_n(\mu)$ induces the exact same joint law of $(L, u_1, \dots, u_n, p_1, \dots, p_n)$ as a reduced equilibrium of $\overline{G}_n(\mu)$, and Player 2 plays the pure strategy almost surely on the equilibrium path. Strict positivity of every order sequence is proved internally rather than assumed. Consequently, Theorems 35 and 39 of De Meyer and Fournier (2017) for reduced equilibria imply the same CMMV asymptotic (under the equivalent martingale measure, with the historical law converging to $y \cdot P$) for every sequence of admissible Nash equilibria. Q2 (*"more general price based mechanism"*) has no formal definition or axioms in the paper and remains open.
+
+*What it means for prices and markets.* In the risk-averse repeated asymmetric-information game, strategic price deviations and randomization by the market maker cannot produce a different long-run price dynamic than the reduced equilibria studied by the authors. On the equilibrium path, prices behave as pure functions of the order history, confirming Remark 2 (p. 5) of the paper on path (and the unproved repetition in Lan Sun's thesis, HAL `tel-01816041`, p. 11).
+
+*The exact theorem.* For every $n \ge 1$, every distribution $\mu$ on $[0, 1]$ with a strictly positive $C^1$ density (A1), every strictly increasing, strictly convex $C^2$ function $H : \mathbb{R} \to \mathbb{R}$ with $\epsilon < H'(x) < K$ for all $x$ (corrected A2), and every Nash equilibrium $(\sigma, \tau)$ of $G_n(\mu)$ satisfying `FixedOrderInt τ` (finite price mean in every round against every fixed order sequence), there exists a reduced equilibrium $(\sigma^*, p^*)$ of $\overline{G}_n(\mu)$ with the exact same joint law `gameLaw μ σ τ = gameLaw μ (embedRed1 σ*) (embedPure p*)` and on-path pure pricing almost surely (`finiteNEquivalence`). Furthermore, conditioned strictly on the non-circular reduced-equilibrium hypothesis `Theorems35And39Hyp` (stating the authors' own Theorems 35 and 39 for reduced equilibria only), every sequence of admissible Nash equilibria satisfies the same CMMV finite-dimensional-distribution limit under both the historical law and the equivalent martingale measure (`q1LimitTheorem`). An explicit $n = 1$ Nash equilibrium (`nonvacuous_n1`) proves non-vacuity of the hypotheses.
+
+*What it does not say.* Q2 (*"more general price based mechanism"*) is not formalized and remains open. In addition, Theorems 35 and 39 for reduced equilibria are cited as the openly named hypothesis `Theorems35And39Hyp` rather than proved from scratch in Lean. Finally, the standing admissibility condition `FixedOrderInt` (which is proved to imply `OnPathInt` and integrability of `totalGain` and `H ∘ totalGain`) rules out infinite-mean price strategies.
+
+*Lean.* The standalone file is [Q1Complete.lean](proofs/open-problems-solved/demeyer-fournier-2017-risk-averse-cmmv-all-equilibria/Q1Complete.lean) (7487 lines, `import Mathlib`, 0 errors). The main theorems to read are `DeMeyerFournierQ1.finiteNEquivalence`, `DeMeyerFournierQ1.step5_order_pos_prob`, `DeMeyerFournierQ1.q1LimitTheorem`, and `DeMeyerFournierQ1.nonvacuous_n1`. Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms; all 15 `#print axioms` checks report strictly `[propext, Classical.choice, Quot.sound]`.
+
+*Known before.* De Meyer (2010, *Games and Economic Behavior*, `10.1016/j.geb.2010.01.011`) proved the all-equilibria CMMV asymptotic in the risk-neutral (zero-sum) case. De Meyer and Fournier (2017) proved the reduced-game theory and CMMV limit for reduced equilibria only.
+
+*How we searched.* Independent second prior-answer search refreshed on 26 December 2026 across arXiv, Crossref, Games and Economic Behavior (ISSN `0899-8256`), OpenCitations, HAL, Zenodo, DataCite (excluding arXiv client), frequent-depositor harvests, `lefttosolve2/open-math-agents`, and authors' webpages (`VERDICT: YES`, no prior answer found).
+
+*The proof.* An independent AI reader checked `Q1Complete.lean` against the printed Q1 wording (`STATEMENT_CHECK_Q1COMPLETE.md`, `VERDICT: YES`, confirming no smuggled `hpos`, with the disclosed A2 typo fix `StrictMono H`, `FixedOrderInt` admissibility, and non-circular `Theorems35And39Hyp`). No independent human referee has examined it.
+
+## Problem 197: No-short, no-borrowing finite-variation arbitrage: zero quadratic variation and finite p-variation (p > 1) do not suffice
+
+*Who asked.* Jani Lukkarinen and Mikko S. Pakkanen, *Arbitrage without borrowing or short selling?*, *Mathematics and Financial Economics* 11(3), 263-274 (2017), `arXiv:1604.07690v2` (2 Oct 2016), Section 2, Open Question 2.14, PDF page 7:
+
+"When $S$ is a general positive, continuous process (not necessarily a semimartingale), under which conditions on $S$ is arbitrage without borrowing or short selling excluded in the context of strategies of finite variation?"
+
+*The answer.* Part only (partial negative answer, not a full characterization). Neither zero quadratic variation ($[S]_t \equiv 0$) nor finite $p$-variation for every $p > 1$ suffices to exclude finite-variation arbitrage without borrowing or short selling. On $[0, 1]$, an explicit deterministic, continuous, strictly positive price process $S$ ($S(t) \ge 1$) admits a non-negative, non-borrowing strategy $\phi$ of exact total variation $TV_{[0,1]}(\phi) = 2$ whose proper Riemann-Stieltjes wealth integral satisfies $V(0) = 0$ and $V(1) = 1$. A full characterization for general non-deterministic processes remains open.
+
+*What it means for prices and markets.* For continuous semimartingales, zero quadratic variation excludes arbitrage without borrowing or short selling. Outside the semimartingale class, that boundary fails: a continuous positive path can have zero quadratic variation and finite $p$-variation for all $p > 1$ and still allow bounded-turnover finite-variation arbitrage from zero initial wealth.
+
+*The exact theorem.* Set $t_k = 1/(2k - 1)$ and $s_k = 1/(2k)$ for $k \ge 1$, and define piecewise-linear $S : \mathbb{R} \to \mathbb{R}$ with $S(0) = 1$, $S(s_k) = 1$, and $S(t_k) = 1 + 2/k$. With $C_k = 2/(k(k+1))$ and $a_k = C_{k+1}$, set $\phi(t) = a_k$ on $[s_k, t_k)$ and $0$ elsewhere, and $\psi(t) = 0$ on $[s_k, t_k)$, $C_{k+1}$ on $[t_{k+1}, s_k)$, $0$ at $0$, and $1$ at $1$. Then $V(t) = \phi(t) S(t) + \psi(t)$ satisfies $V(0) = 0$, $V(1) = 1$, $TV_{[0,1]}(\phi) = 2$, and `HasRiemannStieltjesIntegral phi S 0 t (V t)` for every $t \in [0, 1]$.
+
+*What it does not say.* This is a partial negative result refuting zero quadratic variation and finite $p$-variation ($p > 1$) as sufficient conditions. It does not characterize general non-deterministic, non-anticipating positive continuous processes. In addition, `Main.lean` proves `summable_osc_sq` and `summable_osc_rpow` directly, but does not separately formalize the partition-level bound deducing zero quadratic variation and finite $p$-variation from those sums, nor the on-paper Gronwall sufficiency theorem for finite total variation.
+
+*Lean.* The counterexample file is [Main.lean](proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean) (1,951 lines, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings; 129/129 declarations strictly on `[propext, Classical.choice, Quot.sound]`). Upgraded in Edition v53.75 with companion [Main_suff.lean](proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main_suff.lean) (commit `c472a4fa0`, 897 lines, 45,053 bytes, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings; 10/10 checked declarations strictly on `[propext, Classical.choice, Quot.sound]`), proving deterministic Gronwall bounded-variation sufficiency (`no_arbitrage_of_bounded_variation`, taking `ContinuousOn (varFn S)`, `ContinuousOn V`, and uniform floor `m <= S t` directly as hypotheses) and a sharp sequence-level `c = 1` turnover phase transition (`phase_transition_iff`).
+
+*Known before.* Lukkarinen and Pakkanen (2017, `arXiv:1604.07690v2`) proved that zero quadratic variation excludes arbitrage without borrowing or short selling for continuous semimartingales, while positive quadratic variation permits it under perfect foresight (Theorem 2.7).
+
+*How we searched.* Independent second prior-answer search performed on 26 December 2026 across arXiv, OpenCitations v2 (0 citations with live control), OpenAlex (0 citations), Zenodo API, DataCite API (title, authors, `relatedIdentifiers`, 2025-2026 topic queries, and all 15 frequent depositors), SSRN, and GitHub `lefttosolve2/open-math-agents` (`VERDICT: YES`, no prior answer found).
+
+*The proof.* An independent AI reader checked the upgraded continuous-time `Main.lean` against Open Question 2.14 (`STATEMENT_CHECK.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 199: Dealer value-function regularity (Part)
+
+**Source:** Alexander Barzykin, Philippe Bergault, and Olivier Gueant, *Algorithmic market making in dealer markets with hedging and market impact*, *Mathematical Finance* 33(1), 41-79 (2023), `arXiv:2106.06974v6`, Section 2.2, p. 21 (`10.1111/mafi.12367`).
+
+**Whole or part:** part.
+
+*The question.* Under the printed Section 2.2 assumptions, is the dealer value function `theta : [0, T] x Q -> R` (the unique continuous viscosity solution of `(HJ)` from Theorem 2) (a) semi-convex, (b) semi-concave, (c) differentiable, or (d) `C^1` on `[0, T) x Q`?
+
+*The answer.* Part only (not a full formal or paper-complete disproof of the Section 2.2 PDE statement). In Lean 4.36 + Mathlib, `uBarrier(q) = -(2/3)|q|^(3/2)` solves the stationary, deterministic, zero-impact ODE `(u')^2 - |q| = 0` everywhere on `R` and fails semi-convexity on `[-1, 1]`, while `uAbs(c, q) = c|q|` (`c > 0`) fails semi-concavity on `[-1, 1]`, differentiability at `0`, and `C^1` regularity on `R`. Full finite-horizon `(HJ)` with `k > 0`, `lambda_0 > 0`, and nonlocal jump integral `J[u]` remains numerical (`exp1b` and `exp2`, with monotone Lax-Friedrichs `exp4` at `N = 200..1600` confirming the smooth-baseline sonic-point artifact).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity/Main.lean) (305 lines, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Re-Check of commit `366653b74`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 200: Instant arbitrage in the presence of jumps (Part)
+
+**Source:** Ioannis Karatzas and Constantinos Kardaras, *The numeraire portfolio in semimartingale financial models*, *Finance and Stochastics* 11(4), 447-493 (2007), `arXiv:0803.1877`, Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877) (`10.1007/s00780-007-0047-3`).
+
+**Whole or part:** part.
+
+*The question.* In the presence of jumps, can one construct an instant arbitrage on `[0, epsilon]`, i.e., a non-constant wealth process that never falls below its initial capital?
+
+*The answer.* Part only. On paper, for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds `c_-, c_+ > 0`, a predictable survival-cone bound and Doleans-Dade uniqueness force `W_t = 1` a.s. (no zero-cushion instant arbitrage). Pure Lean 4.36 checks the discrete `Int`/`Nat` algebraic skeleton (`jump_survival_cone`, `sharp_two_sided_iff`, `no_instant_arbitrage_two_sided`, `discrete_gronwall_envelope`, `unbounded_two_sided_kills_any_cushion`, and four nonvacuous witnesses). Continuous-time stochastic calculus, non-quasi-left-continuous semimartingales with predictable jumps or singular characteristics, vanishing jump sizes, and multidimensional markets (`d > 1`) remain open.
+
+Further results, proved on paper; several of them are also checked in Lean. The answer is not always. There is a market whose price only jumps, in which the candidate for the growth-optimal strategy cannot be integrated from time 0 and yet there is no instant arbitrage. In a family of such markets, where the upward jumps are not identically zero and the tail of the log gain falls by no more than a fixed factor when its argument is doubled, instant arbitrage exists exactly when the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss. Without that regularity the rule fails. In any market, if the gains of the candidate strategy at jumps are bounded, instant arbitrage exists. (Version v53.124 withdrew this statement because of a gap in its first proof; v53.125 restores it with a repaired proof.) Theorems 1, 2 and 4 are checked in Lean without added assumptions: the marked Poisson market is constructed and its compensation formula proved. Lean proves that there is a market of this kind without instant arbitrage in which the candidate strategy cannot be integrated; that instant arbitrage exists, and the candidate cannot be integrated, whenever the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss; and that there is a law with infinite mean log gain for which this also happens. The Lean proofs of the second and third differ from the written ones in how the arbitrage strategy is built. The result for general markets with bounded gains, and the statement that the condition is exact in the regular family, are not checked in Lean. The file uses the natural filtration and writes the gains as a finite sum over jumps. The file is [Theorems124.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Theorems124.lean). The examples are for the filtration of the jumps and use jumps whose intensity is unbounded near time 0. The book of the authors from 2021 was not opened. Statements and proofs: [PROOF-GENERAL.md](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/PROOF-GENERAL.md).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean) (391 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 283/283 OpenCitations). No independent human referee has examined it.
+
+## Problem 201: Free one-sided limit order book Brownian limit conjecture (Part)
+
+**Source:** Peter Lakner, Josh Reed, and Florian Simatos, *Scaling limit of a limit order book model via the regenerative characterization of Levy trees*, *Stochastic Systems* 7(2), 342-373 (2017), `arXiv:1312.2340v3`, Section 6, pp. 48-49 (`10.1287/stsy.2017.0005`).
+
+**Whole or part:** part.
+
+*The question.* When orders can be placed on the negative half-line and there is no market maker, does the price process converge to an unreflected Brownian motion `W_tilde` and the measure-valued book to constant density `1/E(J)` on `[I_t, W_tilde_t]` with `I_t = inf_{[0,t]} W_tilde`?
+
+*The answer.* Part only. Pure Lean 4.36 formalizes the discrete/combinatorial core for every empty-book convention satisfying `conv s <= s.pastInf` (`pinnedInf`, matching the paper's p. 49 collapse remark, and `drop1Inf`, with counterexamples `witness_lastPrice_not_covered` and `witness_reset0_not_covered`), convention-independent pathwise Skorokhod coupling, standalone `2^n`-scaled finite-horizon expectation identities, the abstract Portmanteau contradiction lemma, and eight concrete witnesses. The continuous-time Poissonization, Donsker, Levy, Skorokhod `J_1`/vague-topology, and Gaussian Portmanteau bridge remains on paper, and the five other empty-book conventions are tested numerically only.
+
+*Further results, on paper.* The paper does not say where the price is put when the book is empty, and the answer depends on that rule. For every step law of the paper's Theorem 2.1 and every rule under which the empty-book price drifts at a steady rate c per refill, the price converges to alpha (E J (B - m) + c m), where B is a standard Brownian motion, m its running minimum and alpha the square root of twice the arrival rate, and the book keeps constant density. The limit is a Brownian motion only when c equals the mean step E J, and then the conjecture holds in full. If the empty-book price is the past infimum of the price, or stays at the last removed order, this happens only for special step laws; if the price returns to a fixed level, for none. These limit theorems are proved on paper and are not checked in Lean. Statements and proofs: [PROOF-GENERAL.md](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/PROOF-GENERAL.md).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) (855 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard kernel axioms only).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 202: Three-period dynamic trading inequalities and equilibrium counterexamples (Part)
+
+**Source:** Giovanni Cespa and Xavier Vives, *Dynamic Trading and Asset Prices: Keynes vs. Hayek*, *Review of Economic Studies* 79(2), 539-580 (2012), DOI `10.1093/restud/rdr040`.
+
+**Whole or part:** part.
+
+*The question.* In the three-period (`N = 3`) linear equilibrium of Cespa and Vives (2012), do `a_1 > 0`, `alpha_P1 > 0`, `rho_1 >= rho_2 > 1`, and `lambda_2 > 0` hold universally across admissible parameters, and does a linear equilibrium always exist?
+
+*The answer.* Part only. For the strictly interior tuple `(tau_v, tau_u, tau^1, tau^2, tau^3, tau_delta, gamma, beta) = (1000, 1/500, 1/3, 1/100, 250, 1/3, 250, 4/5)` on the compact box `[-482/100000, -481/100000] x [26322/100000, 26323/100000] x [1667329/100000, 1667331/100000]`, `Main.lean` certifies `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, period-3 IVT existence (`intermediate_value_Icc`) with `df_3 > 0`, strict Poincare-Miranda edge signs for `G2_tilde` and `G1`, and strict positivity of all 10 second-order conditions and denominators (including corrected `detM = detK / detS1` in `[3679, 3683]` and `h1_11 = (s11_t * k22 - s12_t * k21) / detK` in `[495.17, 495.19]`). On the Round-2/3 flagship counterexamples `lambda_2 > 0`; a separate Round-1 numerical witness (`lam2_lt_0_multi_eq2`, `lambda_2 approx -0.0009035`) passes direct eq. (A.46) checks in Python. The 2D Poincare-Miranda theorem itself, `a_3` continuity, the eq. (A.46) derivation, and global `N = 3` existence remain outside Lean.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) (1,735 lines, Lean 4.36 + Mathlib, commit `5d56e65c3`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`). Companion [Main_ivt.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main_ivt.lean) (added in v53.78, commit `95c8dc48b`, 5,612 lines, 829,321 bytes, 5/5 audited main theorems strictly `[propext, Classical.choice, Quot.sound]`) proves via exact-rational nested `intermediate_value_Icc` over `R` two distinct positive linear equilibria strictly inside Footnote 23's exact simulation box `(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`: `refutes_restud2012_rho1_ge_rho2_fn23` (`rho_1 < rho_2`, `alpha_{P1} < alpha_{E1}`), `refutes_restud2012_uniqueness_fn23` (`a_1' < a_1`, `a_2' < a_2`, all `lambda_n' > 0`, `rho_1' > rho_2' > 1`), and `fn23_multiplicity_and_refutation`. Global `N = 3` existence remains open and `rho_2 >= 1` is not refuted.
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Patch Confirmation of `5d56e65c3` confirming both `detM` and `h1_11` bugs closed, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 203: Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g) (Part)
+
+**Source:** *The Price of Being Right*, internal monograph open problem `OP-2.6` (Law 2g).
+
+**Whole or part:** part.
+
+*The question.* Does the Law 2g sensitivity ratio `Q(omega) = N(omega^2) / (p_0 D(omega^2))` stay strictly positive uniformly for all continuous `epsilon in (0, 10^(-30))` and across the 119 gaps between the 120 certified grid points in `[10^(-30), 0.5]`?
+
+*The answer.* Part only. Using the singular-perturbation rescaling `delta = epsilon^(1/4)`, Lean 4.36 + Mathlib proves exact invariance of `Q(omega)`, equivalence of the Hurwitz inequalities, and asymptotic positivity on `epsilon in (0, 10^(-30)]` under the assumed remainder bound `|rho_k| <= delta`. Outward-rounded overlapping decimal interval arithmetic (with the `rem.copy_negate()` fix for `iv_sinc`/`iv_cos`) certifies `local_min_Q0_5.6e-7` (`256/256 PASS`, `min Q0_lo = 0.1320228`, `min N_rel_margin = 0.0882356`), along with `global_min_Q0_0.5`, `near_0.3`, and `peak_Q0_0.1` (`4/5` critical boxes) and `357/357` discrete interior points. Continuous `all_N_pos` on `boundary_1e-30` (`0/1`; `N_4, N_5` pass continuously while `N_0..N_3` hit `O(delta^12)` Hessian cancellation), continuous `|rho_k| <= delta` on `(0, 10^(-30)]`, and continuous full-`N_k > 0` across all 119 gaps remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) (upgraded in v53.73 to `Main_r4.lean`, 512 lines, Lean 4.36 + Mathlib, commit `4419c46db`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 12/12 theorems strictly `[propext, Classical.choice, Quot.sound]`). Outward-rounded interval certificates upgraded in `results_r4.json` (commit `9db347f7e`) to `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit reproduced at `prec = 420`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Re-Check of `de6df2549`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 204: General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3) (Part)
+
+**Source:** Jaksa Cvitanic, Drazen Prelec, Sonja Radas, and Hrvoje Sikic, *Smooth Truth Serum Mechanisms: Two-Player Characterization, Equilibrium Non-Domination, and Information Sensitivity*, `arXiv:2611.38434v1 [econ.TH]` (28 Nov 2026), Section 7, p. 18 (SSRN `10.2139/ssrn.7762418`).
+
+**Whole or part:** part.
+
+*The question.* "Characterizing `C^1` IC mechanisms in the `m x n` case with `n > 2` is an open problem."
+
+*The answer.* Part only. For binary types (`m = 2`) and all `n = N + 1 >= 3` players (`N >= 2`), `Main.lean` constructs an explicit `C^1`-smooth strictly incentive-compatible truth-serum mechanism whose type-1 penalty has strictly positive `N`-th alternating difference `Delta^N K_1 = (1 + N phi_N(y))(z - x)^2 > 0` for all `z != x` (and bonus-only `N phi_N(y)(z - x)^2 > 0` whenever `y > (N-1)/N` and `z != x`), generalizing `n = 3` and `n = 4` uniformly to all `N >= 2`. Independent gate audit verified nonvacuity in Lean 4.36 via a jointly exchangeable full-support 2-component Bernoulli mixture (explicitly instantiated for `N = 2, 3, 4`). The full `iff` characterization (even for `m = 2, n = 3`) and `m >= 3` remain open; in Lean the mechanism is modeled in symmetric reduced form, `ContDiff R 1` is proved for `phi_N` rather than the composite mechanism, and the reduction from `(N-1)`-peer decomposability to degree-`< N` polynomials is stated in prose.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) (760 lines, 35,496 bytes, Lean 4.36 + Mathlib, commit `02eaa8195`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 25/25 theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 205: Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4) (Part)
+
+**Source:** Konstantinos E. Zachariadis and Yongxin Yang, *The Value of Recombining Bundles in Double Auctions*, `arXiv:2608.06134v4 [econ.GN, cs.GT]` (updated 1 Dec 2026), Online Appendix OA.5.4, p. OA-20.
+
+**Whole or part:** part.
+
+*The question.* Close Gap (i) and the net ex-ante gain reading (N): `E[pi_i(b_i) - pi_i(v_i)] = O(eta^(-2))` in the two-good bundle-recombining double auction without `(log eta)^2` factors or unnecessary Fisher-information assumptions.
+
+*The answer.* Part only. `Main.lean` proves the finite two-good bundle-recombining LP-relaxation parallelogram swap (`lp_parallelogram_swap`), Fourier-Motzkin zonotope lemma (`zonotope_box_lemma`), pointwise four-gap domination and truncated-square bounds, isolated two-seller algebraic helpers, discrete finite-sum (`[Fintype alpha]`) Hellinger/TV/Le Cam and `L^2` expectation-shift inequalities, and scalar wrappers for Fisher-information shift, local smoothly-weighted transport, and Step 1-3 aggregation. Continuous measure theory, Fisher information, LP-IP equivalence (unimodularity), Step 3 same-allocation price-impact constant `C_s`, and rough interior densities (`I_f^{loc} = infinity`, e.g., cusp and Weierstrass, checked empirically in 1D `k`-DA simulations only) remain outside Lean or open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) (929 lines, 48,676 bytes, Lean 4.36 + Mathlib, commit `52973fe8e`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 21/21 checked theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 206: Tightened asymptotic recurrence certificate for SPA with reserve (rho* <= 2000000/3292309) (Part)
+
+**Source:** Zhihao Gavin Tang and Shixin Wang, *Robust Mechanism Design with Anonymous Information*, `arXiv:2602.20429v3` (submitted 24 Feb 2026, updated 5 Nov 2026), Section 6.
+
+**Whole or part:** part.
+
+*The question.* Tighten the worst-case competitive-ratio upper bound `rho* <= 1/1.646 = 1000/1646` (prior Lean certificate `10000/16461`) for robust single-item mechanism design when only the distribution of the second-highest order statistic is known.
+
+*The answer.* Part only. `Main.lean` certifies the exact asymptotic 2-level recurrence `sWeight m + ((m - sWeight m) + t * (1 - sWeight (m + 1) / (m + 1))) / sqrt((m + t)^2 - m) >= 3292309/2000000` (`vCert = 1.6461545`) for all integers `m >= 2` and all real `t >= 0`, with `sWeight m in [0, 1]` and `2000000/3292309 < 10000/16461 < 1000/1646` (`~0.607476394`). This closes 99.25% of the gap from `16461/10000` to the exact 2-level recurrence supremum `v_2* ~ 1.646154911812`. This yields a conditional/candidate upper bound only: the mechanism-to-recurrence definitions are not formalized in Lean, and the analytic proof that the worst-case product prior reduces to the `(m, r = m, k)` adversary family for general `n` remains open (checked numerically only for `n = 3..6` in the parent hunt).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/tang-wang-tight/Main.lean) (242 lines, 11,145 bytes, Lean 4.36 + Mathlib, from `Draft.lean` commit `43c50dff9`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 9/9 theorems strictly `[propext, Classical.choice, Quot.sound]`) and companion [LowerTW.lean](proofs/open-problems-solved/tang-wang-tight/LowerTW.lean) (added in `v53.77`, commit `cb43f6f2d`, 540 lines, 25,949 bytes, `STATEMENT_CHECK = PARTIAL | part`, 20/20 theorems strictly standard axioms; adds `phiN_ge_of_quad`, exact `n = 2, n = 3` closed forms, rational certificates for `n = 3, 4, 5, 10`, monotonicity/dominance of `rhoLow n > 2 - sqrt(2)`, and Poisson inequality).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 207: Self-confirming similarity witnesses in 3x3, 4x4, 5x5, and 6x6 supermodular Prisoner's Dilemmas (Part)
+
+**Source:** So Sasaki, *Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents*, `arXiv:2612.38196v1 [cs.GT]` (23 Dec 2026), pp. 58-59.
+
+**Whole or part:** part.
+
+*The question.* Extend self-confirming similarity equilibrium and excess-cooperation results beyond two-action games to `M >= 3` actions, general non-PD settings, positive noise, learning foundations, and history-dependent play.
+
+*The answer.* Part only (upgraded in Edition v53.75 to gate-verified Round-3 `Main_r3.lean`, commit `f1bb0214e`). In Lean 4.36.0 + Mathlib, `Main.lean` proves exact zero-noise (`tau = 0`), private-seed (`a_0 = b_0 = c_0 = 0`), pure-group self-confirming similarity equilibrium witnesses in strictly dominated, strictly supermodular Prisoner's Dilemmas: `U3` (`3x3`), `U4` (`4x4`, gap `13/280`), `U5` (`5x5`, `alpha_{0,4} = 11/23`, `max_g c_g = 5/16`, gap `61/368 ~ 0.1658`), `U5big` (`5x5`, `alpha_{0,4} = 539185/609489`, `max_g c_g = 43/167`, gap `~ 0.6272 > 1/2`), and `U6big` (`6x6`, `alpha_{0,5} = 1460/1661`, `max_g c_g = 44/211`, gap `~ 0.6705 > 2/3`), with complete continuous-simplex strict global-maximiser certificates over all of `Delta_3`, `Delta_4`, `Delta_5`, and `Delta_6`, plus `bilinear_alpha_gt_one_minus_ratio`. Separately, the exact-rational Python sweep reports `95,313` `5x5`/`6x6` SCSEs and an independently verified `N = 10` bilinear witness (`gap = 106886683/136525585 ~ 0.782906`, normalized population mean action `0.995880`). Positive noise (`tau > 0`), finite-`T` overlap bounds, shared seeds, general `M >= 3` bounds, learning foundation, and history-dependent play remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean) (1,576 lines, 82,384 bytes, Lean 4.36.0 + Mathlib, from `Main_r3.lean` commit `f1bb0214e`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 39/39 Round-2 theorems and 48/48 new Round-3 theorems strictly `[propext, Classical.choice, Quot.sound]` or subsets).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 209: Affiliated-signals `UP_HRB` multi-unit auction uniqueness beyond `2 x 2` (Part)
+
+**Source:** Edward J. Anderson and Pär Holmberg, *Multi-unit auctions with uncertain supply and single-unit demand*, EPRG Working Paper 2310 / CWPE 2339 / IFN WP 1460 (DOI `10.17863/CAM.105498`), Section 2.4, p. 10.
+
+**Whole or part:** part.
+
+*The question.* Prove or refute uniqueness of equilibria in the affiliated-signals uniform-price highest-rejected-bid (`UP_HRB`) multi-unit auction model with uncertain supply.
+
+*The answer.* Part only. For finite discrete signals (formalized over `Q`, proofs valid verbatim over `R`), `Main.lean` proves a sharp structural split: (i) for `n = 2` bidders and any finite `m >= 1` signals (instantiated to `m = 3` with strict `TP_2`) with symmetric positive weak-`TP_2` priors, strictly increasing common values, and `r = P(Q=1) in (0, 1]`, `b*(s) = v(s, s)` is the unique symmetric pure-strategy BNE, while asymmetric tie-free pure BNEs still exist (`((1,5,9),(1,5,9))` and `((1,6,8),(2,4,9))`); (ii) for `n = 3, m = 2`, stochastic supply `Q in {1, 2}`, strictly affiliated de Finetti prior, `r = 1/4`, and weakly increasing common values `exVal3b2s` (`v = (1, 1, 3, 5)`), every `b = (1, b_1)` with `b_1 in [361/77, 491/103]` is an exact symmetric pure-strategy BNE; and (iii) for strictly increasing common values, no strictly increasing (`b_0 < b_1`) symmetric pure-strategy BNE exists whenever `r != 1/2`. Crucial caveat: `exVal3b2s` (`v = (1, 1, 3, 5)`) is only weakly increasing, and the flat tie `v(0,0,0) = v(0,0,1) = 1` is essential to evade `n3_m2_no_inc_sym_bne_of_r_lt_half` at `r = 1/4 < 1/2`.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/affiliated-3x3/Main.lean) (from `Aff3x3.lean`, commit `a4ca8b12d`, 833 lines, 41,003 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 17/17 lemmas and theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
+
+## Problem 210: Correlation-free pure PBE (`N = 2, |S| = 3`) and arbitrary-`N` unanimity cascade (Part)
+
+**Source:** Daniel Luo and Alex Wolitzky, *Folk Theorems for Social Learning*, `arXiv:2611.25280v2` (`econ.TH`, DOI `10.48550/arXiv.2611.25280`), Section 5.
+
+**Whole or part:** part.
+
+*The question.* Analyze joint limits as `delta -> 1` and `N -> infinity` (and fixed `N`) beyond binary signals, and determine when extensive-form correlation can be dropped in favor of correlation-free pure-strategy equilibria.
+
+*The answer.* Part only. `Main.lean` formally verifies the core real-valued Bayesian and incentive-compatibility inequalities for: (i) generic `N = 2, |Theta| = |A| = 2, |S| = 3` strict-MLRP games with uninformative myopic play (`l_2 < r_tilde`), proving exact pooled-signal optimality `V*_2`, stage-difference signs, positive value-of-information gains, and constructive `delta_bar in (0, 1)`; (ii) arbitrary `N >= 2` unanimity cascades with `s* in {1, 2}`, proving positive stage costs and continuation gains, `s* - 1` deterrence, player-`N` myopic separation, and simultaneous `delta_bar in (0, 1)` existence; and (iii) the `N = 3` non-unanimity deviation-profit inequality whenever `l_2 < r_tilde` and `l_0 * l_2^2 > r_tilde`, alongside Section 4 exact rational witnesses. Caveats: minor delay-exponent slip (`d = 2` vs `d = 3`) in `prop3_general_deviation_profit` (qualitatively `exists delta_bar in (0, 1)` and the witness check at `delta = 999/1000` still hold for `d = 3`); no repeated-game PBE wrapper; boundary `r_tilde` and informative myopic play excluded; no `V*_N` attainment or joint-limit scaling rates; Section 4 witnesses disconnected from `BinarySignalGame`; general `|Theta|, |A|, |S|` and non-unanimity fixed `N >= 3` remain open.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/luo-wolitzky-full/Main.lean) (from `FullN2N3.lean`, commit `05b2fe877`, 1,177 lines, 53,375 bytes, Lean 4.36.0 + Mathlib, exit 0, zero errors/warnings/`sorry`, 32/32 theorems strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.
+
+## Problem 212: Discrete/finite-horizon minimax duality core in game-theoretic probability (Part)
+
+**Source:** Rafael Frongillo, *Minimax Duality in Game-Theoretic Probability*, `arXiv:2512.21026v1` [math.PR] (24 December 2025), Section 6.2 (items 1 and 3).
+
+**Whole or part:** part.
+
+*The question.* Extend minimax duality in game-theoretic probability to countably infinite time horizons and infinite outcome spaces such as `[-1, 1]` or `R` under full-support conditions.
+
+*The answer.* Part only (formalizes the discrete, finite-horizon, and real-valued algebraic core of partial results and counterexamples; neither printed open problem in Section 6.2 is solved in full generality). `Main.lean` proves full-support 2-point atom laws on `[-1, 1]` and `R` (fixing a typo in `PROOF_NEW.md` for `0 < |y_0| < 1` where the sharp bound is `min(1/2, 1/(1 + y_0^2))`), a nonvacuous finite-horizon finite-alphabet kernel-pasting strengthening theorem (`theorem_B1_full_support_strengthening`, `theorem_B1_sup_le`), multi-step collapse of unbounded linear gambles on `R`, and the algebraic core of Propositions B2, B3, and B4. Does not formalize Polish-space Borel measure theory, Ionescu-Tulcea extension, one-step minimax duality (Theorem 4.15), or infinite-horizon game-theoretic probability.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/frongillo-gt-full/Main.lean) (from `FrongilloFull.lean`, commit `ab1c1f32e`, 699 lines, 32,426 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 34/34 declarations strictly `[propext, Classical.choice, Quot.sound]`).
+
+*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.
+
+## Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers (Part)
+
+**Source:** Moshe Babaioff, Robert Kleinberg, and Renato Paes Leme, *Optimal Mechanisms for Selling Information*, *EC 2012*, pp. 92-109, DOI `10.1145/2229012.2229024`, `arXiv:1204.5519`, Open Problem 5.1 / Example 5.3.
+
+**Whole or part:** part.
+
+*The question.* Characterize the protocols that extract maximum revenue from uncommitted buyers subject to no positive transfers, and decide whether target revenue `R` is algorithmically decidable for any context `(u, mu)`.
+
+*The answer.* In part. On Example 5.3 the largest revenue that protocols without positive transfers can approach from uncommitted buyers is R* = 1/5 + 9 rho*/5, where rho* is the only nonnegative solution of 27 rho/10 - (9/4) ln(1 + 2 rho/3) = 1/5. Numerically R* = 0.4826981285, above the 7/15 of the authors' Fig. 2 protocol. No finite protocol attains it, and every smaller revenue is attained by one. In closed form R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}). Here W_{-1} is the lower real branch of the Lambert W function.
+
+*The exact theorem.* In namespace BKL53 (Main.lean): example_5_3 (R* is the optimal revenue of Definition 2.4, not attained, every smaller revenue attained), height_bound (for each n the protocols of height at most n stay strictly below R*), reduction (Theorem 2.6, with quitting).
+
+*Lean.* [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) (standard axioms only, no sorry) checks the statements above for all finite protocol trees. Not in Lean: that R* is transcendental (Hermite-Lindemann, on paper); the decimal value (Lean gives 0.47 < R* < 0.5); that the node-by-node value in the file equals the paper's sum over end nodes (checked by reading). Infinite protocols, positive transfers and other contexts are not covered.
+
+*Verification.* The earlier STATEMENT_CHECK.md note on an open step is superseded by Main.lean. No human referee has examined the results.
+
+## Problem 218: Equitable tontines: uniqueness in Conjecture 7 of Milevsky and Salisbury fails without further conditions (Part)
+
+**Source:** Milevsky and Salisbury, arXiv:1610.09384v1, Conjecture 7.
+
+**Whole or part:** part.
+
+*The question.* Is there, up to a constant multiple, at most one vector of share prices that makes a natural tontine with several cohorts equitable?
+
+*The answer.* Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read.
+
+*Further results (v53.126).* The life table can also be taken as a mixture of five Gompertz laws with almost abrupt mass deaths at a few ages, which is no realistic mortality table: with 8 people aged 65 and 2 aged 85 there are two different equitable price vectors. Uniqueness does hold when there are two cohorts of one person each. For a single Gompertz law, as in the authors' examples, the question stays open. Existence is not treated. The journal version (ASTIN Bulletin 46, 2016, doi:10.1017/asb.2016.19) assumes one survival function for everybody, as the arXiv version does. Lean checks the second example and the positive case ([OneTable.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/OneTable.lean)).
+
+*Limits.* The survival law is engineered (a near-step mixture of four logistic laws); its hazard rate is strongly non-monotone, unlike human mortality and unlike the Gompertz examples of the paper. Uniqueness under Gompertz or an increasing hazard rate stays open. The existence part of the conjecture is not addressed. The published version (ASTIN Bulletin 46(3), 2016) was not read; its numbering or wording may differ.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 226: Sequential proportional approval voting keeps a linear proportionality degree for all committee sizes (Part)
+
+**Source:** Skowron, arXiv:1810.08799v2, page 14.
+
+**Whole or part:** part.
+
+*The question.* Can the proportionality degree of sequential proportional approval voting be bounded accurately for all committee sizes k?
+
+*The answer.* In part: answered up to a constant factor. For all 1 ≤ l ≤ k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l ≤ 2.
+
+*Limits.* Only the arXiv version 2 was read. The papers citing the source were mostly not read. No human has reviewed the result.
+
+*Lean.* [Main.lean](proofs/open-problems-solved/skowron-seqpav-proportionality-degree/Main.lean); standard axioms only.
+
+*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
+
+## Problem 233: Bilateral trade with correlated values: a stronger limit for deterministic mechanisms (Part)
+
+**Source:** Dobzinski and Shaulker, arXiv:2308.09964v2, Theorem 5.13 and the introduction.
+
+**Whole or part:** part.
+
+*The question.* A seller and a buyer have values for one good that are drawn from a joint distribution. The authors show that some mechanism that is Bayesian incentive compatible and individually rational always gets at least a fraction 1-1/e of the best expected welfare, and that on some distributions no deterministic one does better than a ratio approaching 1+ln2/2. They leave open how to close the gap between these two bounds.
+
+*The answer.* Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every ε>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-ε. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed.
+
+*What Lean checks.* `BicGap.main` states this for deterministic mechanisms, with the model written out in the same file: for every ε>0 there are a finite joint distribution with a positive optimum on which such mechanisms exist and every one has (1+1/e-ε) times its welfare at most the optimum. No sorry; standard axioms only. Individual rationality is required for every reported pair of values.
+
+*Not formalised.* That lotteries over such mechanisms do no better follows by averaging and is not in Lean. That distributions of this L-shaped family with finite support cannot give a ratio above 1+1/e is also checked in Lean (`BicShared.lshape_upper`), with other mechanisms than in the written proof. The computer scripts are checks, not part of the proof.
+
+*One class of distributions where the new limit is exact.* For one class of finite distributions the new limit is exact. Look only at the value pairs where trade is beneficial (buyer above seller), and suppose that every seller value except the lowest one occurs with only one buyer value. Then some deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with one price paid by the buyer to the seller has an approximation ratio to the optimal welfare of at most 1+1/e, and this cannot be improved, because the examples above belong to the class. Any number of buyer values may be uncertain about the seller. So a larger lower bound needs a seller value above the lowest one that trades beneficially with at least two buyer values. The general gap between 1+1/e and e/(e-1) stays open. Lean checks both the bound of 1+1/e for finite distributions in this class (`BicShared.shared_min_upper`) and that it cannot be improved (`BicShared.shared_min_sharp`); standard axioms only. Written by AI, checked by a second AI agent; no human referee. No priority is claimed. [Lean file](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/BicShared.lean). [The proof in words](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/SHARED_SELLER.md).
+
+*Limits.* Deterministic mechanisms and lotteries over them only. Randomised Bayesian mechanisms are not covered; on these instances they do much better. The instances are L-shaped, so a further improvement needs a different kind of distribution. Ex-post individual rationality is assumed for every reported pair of values.
+
+*Lean.* [BicGap.lean](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/BicGap.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/README.md).
+
+*Verification.* The proofs, the Lean files and the checks were made by AI, with a second AI agent independent of the author. Not peer reviewed. As of 27 December 2026 we found no earlier statement of this bound in arXiv, OpenAlex, Semantic Scholar and web searches, including works that cite the paper. The search is not exhaustive and we have not contacted the authors.
+
+## Problem 243: Do learning bidders find the equilibrium of a first-price auction?
+
+**Source:** M. S. Ahunbay and M. Bichler, arXiv:2401.01185v4.
+
+**Whole or part:** part.
+
+*The question.* Ahunbay and Bichler ask (p. 1): "Under which conditions is the unique equilibrium of this auction learnable?" They also write (p. 6): "our numerical experiments suggest that strict concavity can be weakened to weak concavity" And (p. 63): "we currently only possess experimental results for the setting of a fixed number of competing buyers learning to bid in the auction by repeated play while using no-regret learning algorithms. The sole barrier here is the symmetry assumption"
+
+*The answer.* In part. In a first-price auction the highest bidder wins and pays that bid. Bidders are alike, values independent with a finite mean, and F(x)/x, where F is the distribution of values starting at zero, never increases. This covers every concave F without an atom at zero, the uniform law included.
+
+1. In any play coordinated by a signal unrelated to values, if at almost no value a bidder would gain by one fixed bid instead, all bids are equilibrium bids. Strategies need not be symmetric, increasing or differentiable, and any tie rule is allowed. This confirms the authors' suggestion that weak concavity is enough for uniqueness.
+2. Learners: in the repeated auction, where each bidder sees only the cell of the current value, if the regret in every cell grows more slowly than the number of rounds, then for fine enough value cells and bid grids the average distance of the bids from equilibrium bids is eventually as small as wished. This needs no symmetry. With exponential weights in every cell, using the payoff of every bid, no regret assumption is needed.
+3. For F(x) = x^a on [0,1] with ties split evenly, every such play is the equilibrium if and only if a is at most one. For values uniform on [a,b] the same holds if and only if a = 0.
+
+*What Lean checks vs. what stays on paper.* Lean checks statement 1 (B73.bids_eq_beta), statement 2 as one theorem on the repeated auction (B73R.learning_limsup), its version for exponential weights with full information (B73R.learning_hedge), and statement 3 (B73.unique_iff_le_one, B73.uniform_unique_iff); standard axioms only. The repeated auction in Lean: values drawn afresh and independently each round, bids drawn independently across bidders from a finite grid as a function of the public past and the own value cell, a highest bidder winning by a tie rule that does not use the exact value. In the exponential-weights theorem the learning rate is chosen for the accuracy wanted, so the average regret is small, not shown to tend to zero, and each bidder needs the payoff every bid would have earned. For learners who see only their own payoff, such as Exp3, the regret bound is cited (Bubeck and Cesa-Bianchi, arXiv 1204.5721, Theorem 3.1), not proved in Lean. Files: [repeated/Main.lean](proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/repeated/Main.lean) (statements 1 and 2) and [uniform/Main.lean](proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/uniform/Main.lean) (statement 3).
+
+*What it does not say.* No speed of learning and no distance bound, so the authors' wish for bounds is not met. No reserve price, unlike bidders or all-pay auction. For other distributions the question is largely open. The extra plays in statement 3 are not claimed to be correlated equilibria or to be reached by learners. Averages over rounds, not the bids of each single round. Bids that are correlated across bidders through hidden randomness carried over the rounds are not covered.
+
+*What was known before.* Ahunbay and Bichler: uniqueness for symmetric, normalised, differentiable, increasing strategies with strictly concave F (Theorem 4.9) and for sets of symmetric strictly increasing strategies without a condition on F (Theorem 4.5); bounds for deterministic self-play on grids (Theorem 5.7); Example 4.11 (two bidders, a = 2, checked numerically). Feng, Guruganesh, Liaw, Mehta and Sethi (arXiv 2009.06136) show convergence round by round for two bidders, uniform values and mean-based learners, stronger in that respect than ours.
+
+*How we searched.* On 28 December 2026: web, arXiv, Zenodo, hexagonmath and citing works in Semantic Scholar; six citing works were not opened. We found no earlier proof. Not refereed by a human.
+
 ## Answered earlier by others
 
 Here somebody else had the answer before us, and we found this out only after we had printed ours. The entry names them. We do not count it among the problems that we have solved.
@@ -6637,975 +7479,3 @@ and so the supremum over $N$ and $\gamma$ is $(J-1)\lambda_{\max}/4$. For the ma
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the full text of Deep and Rachev, at Zenodo, and at the web by title, authors and topic. They missed the paper by Liu. A search in the records of DataCite later on the same day found it. Not opened: the thesis of Cordoni, where the conjecture stands too, and the journal text (Annals of Operations Research 336, 2024). OpenAlex, Semantic Scholar and Google Scholar were not used in the second search.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cordoni-multi-asset-threshold/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
-
-## Problem 195: Risk-neutral wisdom of the crowd fails under low CRRA risk aversion
-
-*Who asked.* Pietro Dindo and Filippo Massari, The wisdom of the crowd in dynamic economies, Theoretical Economics 15(4), November 2020, pages 1627 to 1668 ([10.3982/TE3924](https://doi.org/10.3982/TE3924)), Section 4.2, page 1643 (PDF page 17). Section 4.3 (page 1644) refers back to the same restriction for Theorem 2:
-
-"Proposition 6 tells us that, with general preferences, $p^{RN}$ might be less accurate than $p^M$ or even $\pi^{BIP}$ in equilibrium. This eventuality makes it harder for the WOCRN to occur when agents rely on $p^{RN}$ rather than $p^M$. Stronger conditions are needed to prevent the system from entering a dynamics that has long-run heterogeneity but does not deliver an accurate consensus and our proof technique cannot handle this case. In this paper, we focus on the case in which all agents in $\bar{I}$ have CRRA utility with $\gamma^i \gt 1$ and leave the general case for future research."
-
-*The answer.* No. Theorem 2 does not hold for all CRRA risk aversion values in $(0, 1)$. We construct an explicit counterexample inside all hypotheses A1 to A5 of Theorem 2 with two states, three agents (all in $\bar{I}$), identical CRRA risk aversion $\gamma = 1/100$, constant endowments, and common discount factor $\beta = 1/10$. In every competitive equilibrium, the risk-neutral price remains bounded away from the true probability as $\bar{\alpha} \to 0$.
-
-*What it means for prices and markets.* When traders learn naively from risk-neutral Arrow-Debreu prices rather than the wealth-weighted market consensus, low risk aversion can reverse the equilibrium accuracy ranking: risk-neutral prices can be systematically less accurate than the consensus belief. As a result, vanishing reliance on private beliefs does not force prices toward the truth. From the specified endowments, long-run heterogeneity persists and the market stays bounded away from the true distribution, even though from other endowments the same economy can converge to the accurate consensus.
-
-*The exact theorem.* Fix two i.i.d. states $S = \lbrace u, d \rbrace$ with $P(u) = P(d) = 1/2$, three agents $I = \lbrace 1, 2, 3 \rbrace$ with common discount factor $\beta = 1/10$, identical CRRA utility $u(c) = c^{99/100}/(99/100)$ ($\gamma = 1/100$), and constant endowments $w_1 = 10^{-6}$ and $w_2 = w_3 = (1 - 10^{-6})/2$ summing to $1$. Dogmatic beliefs are $\pi^1(u) = 1/10$, $\pi^2(u) = 9/10$, and $\pi^3(u) = 2/5$, with $\hat{I} = \lbrace 1, 2 \rbrace$ relying on $p^{RN}$ at weight $\alpha^1 = \alpha^2 = \bar{\alpha} \in (0, 8 \times 10^{-5}]$ and exogenous Agent 3 ($\alpha^3 = 1$, $\mathrm{BIP} = \lbrace 3 \rbrace$). Then $P \in \mathrm{Conv}(\hat{I})$, all hypotheses A1 to A5 hold (with $\bar{I} = \lbrace 1, 2, 3 \rbrace$), and there exist constants $c' \gt 0$ and $\eta = 2(0.09/32)^2 \gt 0$ independent of $\bar{\alpha}$ such that in every competitive equilibrium,
-
-$$
-P(\liminf_{T \to \infty} \frac{1}{T} \sum_{t=0}^{T-1} d(P, p^{RN}_{t,\bar{\alpha}}) \ge \eta) \ge 1 - \exp(-c'/\bar{\alpha}) \to 1 \quad \text{as } \bar{\alpha} \to 0.
-$$
-
-Hence along every sequence $\bar{\alpha}_n \to 0$ in $(0, 8 \times 10^{-5}]$, the almost-sure convergence conclusion of Theorem 2 fails.
-
-*What it does not say.* The counterexample settles the general extension to $\gamma^i \in (0, 1)$ in the negative at $\gamma = 1/100$. It does not determine the exact threshold value of $\gamma$ between $1/100$ and $1$ above which Theorem 2 holds.
-
-*Lean.* The entry file is [Main.lean](proofs/open-problems-solved/dindo-massari-2020-wocrn-low-rra/Main.lean), wiring `MainCore.lean`, `Bridge.lean`, and `Certificate.lean` (plus `Statement.lean`, `Dynamics.lean`, `Equilibrium.lean`, `Existence.lean`, and `Probability.lean`). The theorems to read are `DindoMassariLowRRA.dindoMassari_2020_full_result` and `DindoMassariLowRRA.ceEconomy_example_nonvacuous`. It has zero `sorry`, zero `native_decide`, and depends only on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
-
-*Known before.* Theorem 2 of Dindo and Massari (2020) proved risk-neutral wisdom of the crowd for CRRA $\gamma^i \ge 1$. Theorem 1 of the same paper treated learning from the wealth-weighted consensus price $p^M$, which does not suffer the same accuracy reversal.
-
-*How we searched.* Checked on 26 December 2026 across OpenAlex (`W2761102845`, 28 of 29 citing works scanned), Semantic Scholar (27 of 27 citing works scanned), Crossref (23 citations), Zenodo API, DataCite API (including `client_id:` queries and all 15 frequent depositors), and Dindo and Massari's 2025 working paper Learning Models from Prices. No earlier resolution was found.
-
-*The proof.* It is written out in [PROOF.md](proofs/open-problems-solved/dindo-massari-2020-wocrn-low-rra/PROOF.md). An AI reader checked the formal statement against the printed text. No independent human referee has examined it.
-
-## Problem 196: Risk-averse market with asymmetric information: CMMV dynamics for all equilibria (Q1)
-
-*Who asked.* Bernard De Meyer and Gaëtan Fournier, *Price dynamics on a risk-averse market with asymmetric information*, `arXiv:1701.03341v1` (12 Jan 2017; local PDF dated October 31, 2021), Section 10 (*Conclusion*), PDF page 33:
-
-"This naturally raises two questions: do we have the same asymptotic for any sequence of equilibria in our game? And will this dynamic appear for more general price based mechanism? We conjecture a positive answer to both questions but are presently unable to prove it."
-
-*The answer.* Part only (Q1 of Q1-Q2). Yes for Q1: under A1 and the corrected A2 (strictly increasing $H$ rather than strictly positive), every admissible Nash equilibrium $(\sigma, \tau)$ of the full repeated game $G_n(\mu)$ induces the exact same joint law of $(L, u_1, \dots, u_n, p_1, \dots, p_n)$ as a reduced equilibrium of $\overline{G}_n(\mu)$, and Player 2 plays the pure strategy almost surely on the equilibrium path. Strict positivity of every order sequence is proved internally rather than assumed. Consequently, Theorems 35 and 39 of De Meyer and Fournier (2017) for reduced equilibria imply the same CMMV asymptotic (under the equivalent martingale measure, with the historical law converging to $y \cdot P$) for every sequence of admissible Nash equilibria. Q2 (*"more general price based mechanism"*) has no formal definition or axioms in the paper and remains open.
-
-*What it means for prices and markets.* In the risk-averse repeated asymmetric-information game, strategic price deviations and randomization by the market maker cannot produce a different long-run price dynamic than the reduced equilibria studied by the authors. On the equilibrium path, prices behave as pure functions of the order history, confirming Remark 2 (p. 5) of the paper on path (and the unproved repetition in Lan Sun's thesis, HAL `tel-01816041`, p. 11).
-
-*The exact theorem.* For every $n \ge 1$, every distribution $\mu$ on $[0, 1]$ with a strictly positive $C^1$ density (A1), every strictly increasing, strictly convex $C^2$ function $H : \mathbb{R} \to \mathbb{R}$ with $\epsilon < H'(x) < K$ for all $x$ (corrected A2), and every Nash equilibrium $(\sigma, \tau)$ of $G_n(\mu)$ satisfying `FixedOrderInt τ` (finite price mean in every round against every fixed order sequence), there exists a reduced equilibrium $(\sigma^*, p^*)$ of $\overline{G}_n(\mu)$ with the exact same joint law `gameLaw μ σ τ = gameLaw μ (embedRed1 σ*) (embedPure p*)` and on-path pure pricing almost surely (`finiteNEquivalence`). Furthermore, conditioned strictly on the non-circular reduced-equilibrium hypothesis `Theorems35And39Hyp` (stating the authors' own Theorems 35 and 39 for reduced equilibria only), every sequence of admissible Nash equilibria satisfies the same CMMV finite-dimensional-distribution limit under both the historical law and the equivalent martingale measure (`q1LimitTheorem`). An explicit $n = 1$ Nash equilibrium (`nonvacuous_n1`) proves non-vacuity of the hypotheses.
-
-*What it does not say.* Q2 (*"more general price based mechanism"*) is not formalized and remains open. In addition, Theorems 35 and 39 for reduced equilibria are cited as the openly named hypothesis `Theorems35And39Hyp` rather than proved from scratch in Lean. Finally, the standing admissibility condition `FixedOrderInt` (which is proved to imply `OnPathInt` and integrability of `totalGain` and `H ∘ totalGain`) rules out infinite-mean price strategies.
-
-*Lean.* The standalone file is [Q1Complete.lean](proofs/open-problems-solved/demeyer-fournier-2017-risk-averse-cmmv-all-equilibria/Q1Complete.lean) (7487 lines, `import Mathlib`, 0 errors). The main theorems to read are `DeMeyerFournierQ1.finiteNEquivalence`, `DeMeyerFournierQ1.step5_order_pos_prob`, `DeMeyerFournierQ1.q1LimitTheorem`, and `DeMeyerFournierQ1.nonvacuous_n1`. Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms; all 15 `#print axioms` checks report strictly `[propext, Classical.choice, Quot.sound]`.
-
-*Known before.* De Meyer (2010, *Games and Economic Behavior*, `10.1016/j.geb.2010.01.011`) proved the all-equilibria CMMV asymptotic in the risk-neutral (zero-sum) case. De Meyer and Fournier (2017) proved the reduced-game theory and CMMV limit for reduced equilibria only.
-
-*How we searched.* Independent second prior-answer search refreshed on 26 December 2026 across arXiv, Crossref, Games and Economic Behavior (ISSN `0899-8256`), OpenCitations, HAL, Zenodo, DataCite (excluding arXiv client), frequent-depositor harvests, `lefttosolve2/open-math-agents`, and authors' webpages (`VERDICT: YES`, no prior answer found).
-
-*The proof.* An independent AI reader checked `Q1Complete.lean` against the printed Q1 wording (`STATEMENT_CHECK_Q1COMPLETE.md`, `VERDICT: YES`, confirming no smuggled `hpos`, with the disclosed A2 typo fix `StrictMono H`, `FixedOrderInt` admissibility, and non-circular `Theorems35And39Hyp`). No independent human referee has examined it.
-
-## Problem 197: No-short, no-borrowing finite-variation arbitrage: zero quadratic variation and finite p-variation (p > 1) do not suffice
-
-*Who asked.* Jani Lukkarinen and Mikko S. Pakkanen, *Arbitrage without borrowing or short selling?*, *Mathematics and Financial Economics* 11(3), 263-274 (2017), `arXiv:1604.07690v2` (2 Oct 2016), Section 2, Open Question 2.14, PDF page 7:
-
-"When $S$ is a general positive, continuous process (not necessarily a semimartingale), under which conditions on $S$ is arbitrage without borrowing or short selling excluded in the context of strategies of finite variation?"
-
-*The answer.* Part only (partial negative answer, not a full characterization). Neither zero quadratic variation ($[S]_t \equiv 0$) nor finite $p$-variation for every $p > 1$ suffices to exclude finite-variation arbitrage without borrowing or short selling. On $[0, 1]$, an explicit deterministic, continuous, strictly positive price process $S$ ($S(t) \ge 1$) admits a non-negative, non-borrowing strategy $\phi$ of exact total variation $TV_{[0,1]}(\phi) = 2$ whose proper Riemann-Stieltjes wealth integral satisfies $V(0) = 0$ and $V(1) = 1$. A full characterization for general non-deterministic processes remains open.
-
-*What it means for prices and markets.* For continuous semimartingales, zero quadratic variation excludes arbitrage without borrowing or short selling. Outside the semimartingale class, that boundary fails: a continuous positive path can have zero quadratic variation and finite $p$-variation for all $p > 1$ and still allow bounded-turnover finite-variation arbitrage from zero initial wealth.
-
-*The exact theorem.* Set $t_k = 1/(2k - 1)$ and $s_k = 1/(2k)$ for $k \ge 1$, and define piecewise-linear $S : \mathbb{R} \to \mathbb{R}$ with $S(0) = 1$, $S(s_k) = 1$, and $S(t_k) = 1 + 2/k$. With $C_k = 2/(k(k+1))$ and $a_k = C_{k+1}$, set $\phi(t) = a_k$ on $[s_k, t_k)$ and $0$ elsewhere, and $\psi(t) = 0$ on $[s_k, t_k)$, $C_{k+1}$ on $[t_{k+1}, s_k)$, $0$ at $0$, and $1$ at $1$. Then $V(t) = \phi(t) S(t) + \psi(t)$ satisfies $V(0) = 0$, $V(1) = 1$, $TV_{[0,1]}(\phi) = 2$, and `HasRiemannStieltjesIntegral phi S 0 t (V t)` for every $t \in [0, 1]$.
-
-*What it does not say.* This is a partial negative result refuting zero quadratic variation and finite $p$-variation ($p > 1$) as sufficient conditions. It does not characterize general non-deterministic, non-anticipating positive continuous processes. In addition, `Main.lean` proves `summable_osc_sq` and `summable_osc_rpow` directly, but does not separately formalize the partition-level bound deducing zero quadratic variation and finite $p$-variation from those sums, nor the on-paper Gronwall sufficiency theorem for finite total variation.
-
-*Lean.* The counterexample file is [Main.lean](proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main.lean) (1,951 lines, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings; 129/129 declarations strictly on `[propext, Classical.choice, Quot.sound]`). Upgraded in Edition v53.75 with companion [Main_suff.lean](proofs/open-problems-solved/lukkarinen-pakkanen-2016-no-short-arbitrage/Main_suff.lean) (commit `c472a4fa0`, 897 lines, 45,053 bytes, Lean 4.36 + Mathlib, exit 0, 0 errors, 0 warnings; 10/10 checked declarations strictly on `[propext, Classical.choice, Quot.sound]`), proving deterministic Gronwall bounded-variation sufficiency (`no_arbitrage_of_bounded_variation`, taking `ContinuousOn (varFn S)`, `ContinuousOn V`, and uniform floor `m <= S t` directly as hypotheses) and a sharp sequence-level `c = 1` turnover phase transition (`phase_transition_iff`).
-
-*Known before.* Lukkarinen and Pakkanen (2017, `arXiv:1604.07690v2`) proved that zero quadratic variation excludes arbitrage without borrowing or short selling for continuous semimartingales, while positive quadratic variation permits it under perfect foresight (Theorem 2.7).
-
-*How we searched.* Independent second prior-answer search performed on 26 December 2026 across arXiv, OpenCitations v2 (0 citations with live control), OpenAlex (0 citations), Zenodo API, DataCite API (title, authors, `relatedIdentifiers`, 2025-2026 topic queries, and all 15 frequent depositors), SSRN, and GitHub `lefttosolve2/open-math-agents` (`VERDICT: YES`, no prior answer found).
-
-*The proof.* An independent AI reader checked the upgraded continuous-time `Main.lean` against Open Question 2.14 (`STATEMENT_CHECK.md`, `VERDICT: YES`). No independent human referee has examined it.
-
-## Problem 198: No polyhedral convex potential for ascending auctions with payment frictions (with convex hull)
-
-*Who asked.* Taihei Oki and Ryosuke Sato, *Ascending Auctions for Combinatorial Markets with Frictions: A Unified Framework via Discrete Convex Analysis*, `arXiv:2604.10563v3` (22 September 2026, accepted at EC'26), Section 6, Problem 6.2, pp. 22-23, evaluated **with the convex hull included in condition (i)**:
-
-"Let $\underline{p}$ be the minimum equilibrium price. Determine whether there exists a polyhedral convex function $L : \mathbb{R}_+^M \to \mathbb{R}_+$ and a direction map $d : \mathbb{R}_+^M \to \mathbb{R}_{++}^M$ satisfying the following for any $p \le \underline{p}$: (i) $\partial L(p) = d_p^{-1} \circ \operatorname{conv}(s - \sum_{i \in N} D_i(p))$ ... (ii) $0 \in \partial L(p) \iff L'(p; X) \ge 0$ for all $X \subseteq M$."
-
-*The answer.* No (whole). Even with the convex hull included in (i), and even without assuming continuity of $d$, non-negativity of $L$, or condition (ii), no polyhedral convex function $L$ and positive direction map $d$ exist in general.
-
-*What it means for prices and markets.* When buyer-specific fees or taxes are separable ($q'_{ij}(p_j) = \alpha_i \beta_j$), Oki and Sato's Theorem 6.4 constructs a polyhedral convex potential driving ascending price adjustments. Once the friction slopes are non-separable, two indifference curves cross at different slopes around an open triangle of constant excess demand, and no constant gradient on that region can satisfy both boundary conditions simultaneously under any positive diagonal rescaling.
-
-*The exact theorem.* On $M = \{1, 2\}$, $s = (1, 1)$, and $N = \{1, 2, 3\}$, set $v_1 = (0, 10, 12, 13)$, $v_2 = (0, 12, 10, 13)$, $v_3 = (0, 10, 10, 15)$ with linear payments $q_{11} = p_1$, $q_{12} = 2p_2$, $q_{21} = 2p_1$, $q_{22} = p_2$, $q_{31} = p_1$, $q_{32} = p_2$. The slopes are non-separable ($\det [[1, 2], [2, 1]] = -3 \ne 0$), and the minimum equilibrium price is $\underline{p} = (10, 10)$. On the open triangle $W = \operatorname{int}\operatorname{conv}\{(2,2), (3, 5/2), (5/2, 3)\} \subset (2, 3)^2$, $E(p) = \{(-1, -1)\}$. Along $C_1 = ((2,2), (3, 5/2))$ (tangent $(2,1)$) and $C_2 = ((2,2), (5/2, 3))$ (tangent $(1,2)$), $E(p)$ equals $\{(-1,-1), (0,-2)\}$ and $\{(-2,0), (-1,-1)\}$. A constant gradient $g = (-a, -b)$ on $W$ must satisfy $b > 0$, $2a - b \le 0$, and $-a + 2b \le 0$; combining these with weights $(1, 2)$ yields $3b \le 0$, a contradiction.
-
-*What it does not say.* This refutes Problem 6.2 for polyhedral convex potential functions $L$. It does not rule out a smooth, non-polyhedral convex potential function.
-
-*Lean.* Upgraded in Edition v53.75 with [Main_r2.lean](proofs/open-problems-solved/oki-sato-frictions-potential/Main_r2.lean) (commit `808a3aca4`, 895 lines, 41,014 bytes, Lean 4.36.0 + Mathlib, exit 0, 0 errors, 0 warnings, zero `sorry`/`admit`/`native_decide`/custom axioms; standard axioms only), proving the complete continuous $\mathbb{R}^2$ disproof (`Continuous.eq_at_10_10_R`, `Continuous.min_eq_price_10_10_R`, `Continuous.excessSupplyR_on_W`, `Continuous.excessSupplyR_on_C1`, `Continuous.excessSupplyR_on_C2`, `Continuous.single_affine_piece_on_W`, `Continuous.no_polyhedral_potential_with_hull_real` via Mathlib `convexHull_pair`). Round-1 pure Lean [Main.lean](proofs/open-problems-solved/oki-sato-frictions-potential/Main.lean) is retained alongside it. Non-polyhedral convex potentials remain open (Round-2 exact rational cyclic-monotonicity Farkas sweep over 2,072 instances and 19,795 cycles found no obstruction).
-
-*Known before.* Oki and Sato (2026, `arXiv:2604.10563v3`) solved the separable case (Theorem 6.4) and left the general case open as Problem 6.2.
-
-*How we searched.* Independent second prior-answer search performed on 26 December 2026 across arXiv (v3 and authors' later 2026 papers), DBLP, Crossref, OpenCitations v2 (0 citations), OpenAlex, Zenodo API, DataCite API (including all 15 frequent depositors), SSRN, and GitHub `lefttosolve2/open-math-agents` (`VERDICT: YES`, no prior answer found).
-
-*The proof.* An independent AI reader audited the counterexample, the 2-row Farkas argument, and `Main.lean` against all printed Problem 6.2 assumptions with the convex hull included (`STATEMENT_CHECK.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 199: Dealer value-function regularity (Part)
-
-**Source:** Alexander Barzykin, Philippe Bergault, and Olivier Gueant, *Algorithmic market making in dealer markets with hedging and market impact*, *Mathematical Finance* 33(1), 41-79 (2023), `arXiv:2106.06974v6`, Section 2.2, p. 21 (`10.1111/mafi.12367`).
-
-**Whole or part:** part.
-
-*The question.* Under the printed Section 2.2 assumptions, is the dealer value function `theta : [0, T] x Q -> R` (the unique continuous viscosity solution of `(HJ)` from Theorem 2) (a) semi-convex, (b) semi-concave, (c) differentiable, or (d) `C^1` on `[0, T) x Q`?
-
-*The answer.* Part only (not a full formal or paper-complete disproof of the Section 2.2 PDE statement). In Lean 4.36 + Mathlib, `uBarrier(q) = -(2/3)|q|^(3/2)` solves the stationary, deterministic, zero-impact ODE `(u')^2 - |q| = 0` everywhere on `R` and fails semi-convexity on `[-1, 1]`, while `uAbs(c, q) = c|q|` (`c > 0`) fails semi-concavity on `[-1, 1]`, differentiability at `0`, and `C^1` regularity on `R`. Full finite-horizon `(HJ)` with `k > 0`, `lambda_0 > 0`, and nonlocal jump integral `J[u]` remains numerical (`exp1b` and `exp2`, with monotone Lax-Friedrichs `exp4` at `N = 200..1600` confirming the smooth-baseline sonic-point artifact).
-
-*Lean.* [Main.lean](proofs/open-problems-solved/barzykin-bergault-gueant-2023-dealer-value-function-regularity/Main.lean) (305 lines, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Re-Check of commit `366653b74`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 200: Instant arbitrage in the presence of jumps (Part)
-
-**Source:** Ioannis Karatzas and Constantinos Kardaras, *The numeraire portfolio in semimartingale financial models*, *Finance and Stochastics* 11(4), 447-493 (2007), `arXiv:0803.1877`, Remark 4.17, p. 475 (Remark 3.17, pp. 26-27, in arXiv 0803.1877) (`10.1007/s00780-007-0047-3`).
-
-**Whole or part:** part.
-
-*The question.* In the presence of jumps, can one construct an instant arbitrage on `[0, epsilon]`, i.e., a non-constant wealth process that never falls below its initial capital?
-
-*The answer.* Part only. On paper, for 1D quasi-left-continuous semimartingales with Lebesgue-dominated characteristics and uniform two-sided jump-support lower bounds `c_-, c_+ > 0`, a predictable survival-cone bound and Doleans-Dade uniqueness force `W_t = 1` a.s. (no zero-cushion instant arbitrage). Pure Lean 4.36 checks the discrete `Int`/`Nat` algebraic skeleton (`jump_survival_cone`, `sharp_two_sided_iff`, `no_instant_arbitrage_two_sided`, `discrete_gronwall_envelope`, `unbounded_two_sided_kills_any_cushion`, and four nonvacuous witnesses). Continuous-time stochastic calculus, non-quasi-left-continuous semimartingales with predictable jumps or singular characteristics, vanishing jump sizes, and multidimensional markets (`d > 1`) remain open.
-
-Further results, proved on paper; several of them are also checked in Lean. The answer is not always. There is a market whose price only jumps, in which the candidate for the growth-optimal strategy cannot be integrated from time 0 and yet there is no instant arbitrage. In a family of such markets, where the upward jumps are not identically zero and the tail of the log gain falls by no more than a fixed factor when its argument is doubled, instant arbitrage exists exactly when the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss. Without that regularity the rule fails. In any market, if the gains of the candidate strategy at jumps are bounded, instant arbitrage exists. (Version v53.124 withdrew this statement because of a gap in its first proof; v53.125 restores it with a repaired proof.) Theorems 1, 2 and 4 are checked in Lean without added assumptions: the marked Poisson market is constructed and its compensation formula proved. Lean proves that there is a market of this kind without instant arbitrage in which the candidate strategy cannot be integrated; that instant arbitrage exists, and the candidate cannot be integrated, whenever the logarithm of the gain has a finite mean and the mean gain exceeds the mean loss; and that there is a law with infinite mean log gain for which this also happens. The Lean proofs of the second and third differ from the written ones in how the arbitrage strategy is built. The result for general markets with bounded gains, and the statement that the condition is exact in the regular family, are not checked in Lean. The file uses the natural filtration and writes the gains as a finite sum over jumps. The file is [Theorems124.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Theorems124.lean). The examples are for the filtration of the jumps and use jumps whose intensity is unbounded near time 0. The book of the authors from 2021 was not opened. Statements and proofs: [PROOF-GENERAL.md](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/PROOF-GENERAL.md).
-
-*Lean.* [Main.lean](proofs/open-problems-solved/karatzas-kardaras-2007-instant-arbitrage-jumps/Main.lean) (391 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard axioms only).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 283/283 OpenCitations). No independent human referee has examined it.
-
----
-
-### Problem 201: Free one-sided limit order book Brownian limit conjecture (Part)
-
-**Source:** Peter Lakner, Josh Reed, and Florian Simatos, *Scaling limit of a limit order book model via the regenerative characterization of Levy trees*, *Stochastic Systems* 7(2), 342-373 (2017), `arXiv:1312.2340v3`, Section 6, pp. 48-49 (`10.1287/stsy.2017.0005`).
-
-**Whole or part:** part.
-
-*The question.* When orders can be placed on the negative half-line and there is no market maker, does the price process converge to an unreflected Brownian motion `W_tilde` and the measure-valued book to constant density `1/E(J)` on `[I_t, W_tilde_t]` with `I_t = inf_{[0,t]} W_tilde`?
-
-*The answer.* Part only. Pure Lean 4.36 formalizes the discrete/combinatorial core for every empty-book convention satisfying `conv s <= s.pastInf` (`pinnedInf`, matching the paper's p. 49 collapse remark, and `drop1Inf`, with counterexamples `witness_lastPrice_not_covered` and `witness_reset0_not_covered`), convention-independent pathwise Skorokhod coupling, standalone `2^n`-scaled finite-horizon expectation identities, the abstract Portmanteau contradiction lemma, and eight concrete witnesses. The continuous-time Poissonization, Donsker, Levy, Skorokhod `J_1`/vague-topology, and Gaussian Portmanteau bridge remains on paper, and the five other empty-book conventions are tested numerically only.
-
-*Further results, on paper.* The paper does not say where the price is put when the book is empty, and the answer depends on that rule. For every step law of the paper's Theorem 2.1 and every rule under which the empty-book price drifts at a steady rate c per refill, the price converges to alpha (E J (B - m) + c m), where B is a standard Brownian motion, m its running minimum and alpha the square root of twice the arrival rate, and the book keeps constant density. The limit is a Brownian motion only when c equals the mean step E J, and then the conjecture holds in full. If the empty-book price is the past infimum of the price, or stays at the last removed order, this happens only for special step laws; if the price returns to a fixed level, for none. These limit theorems are proved on paper and are not checked in Lean. Statements and proofs: [PROOF-GENERAL.md](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/PROOF-GENERAL.md).
-
-*Lean.* [Main.lean](proofs/open-problems-solved/lakner-reed-simatos-2017-free-lob-brownian-limit/Main.lean) (855 lines, pure Lean 4.36, zero Mathlib, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; standard kernel axioms only).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 202: Three-period dynamic trading inequalities and equilibrium counterexamples (Part)
-
-**Source:** Giovanni Cespa and Xavier Vives, *Dynamic Trading and Asset Prices: Keynes vs. Hayek*, *Review of Economic Studies* 79(2), 539-580 (2012), DOI `10.1093/restud/rdr040`.
-
-**Whole or part:** part.
-
-*The question.* In the three-period (`N = 3`) linear equilibrium of Cespa and Vives (2012), do `a_1 > 0`, `alpha_P1 > 0`, `rho_1 >= rho_2 > 1`, and `lambda_2 > 0` hold universally across admissible parameters, and does a linear equilibrium always exist?
-
-*The answer.* Part only. For the strictly interior tuple `(tau_v, tau_u, tau^1, tau^2, tau^3, tau_delta, gamma, beta) = (1000, 1/500, 1/3, 1/100, 250, 1/3, 250, 4/5)` on the compact box `[-482/100000, -481/100000] x [26322/100000, 26323/100000] x [1667329/100000, 1667331/100000]`, `Main.lean` certifies `a_1 < 0`, `alpha_P1 < 0`, `rho_1 < 0 < 1 < rho_2`, period-3 IVT existence (`intermediate_value_Icc`) with `df_3 > 0`, strict Poincare-Miranda edge signs for `G2_tilde` and `G1`, and strict positivity of all 10 second-order conditions and denominators (including corrected `detM = detK / detS1` in `[3679, 3683]` and `h1_11 = (s11_t * k22 - s12_t * k21) / detK` in `[495.17, 495.19]`). On the Round-2/3 flagship counterexamples `lambda_2 > 0`; a separate Round-1 numerical witness (`lam2_lt_0_multi_eq2`, `lambda_2 approx -0.0009035`) passes direct eq. (A.46) checks in Python. The 2D Poincare-Miranda theorem itself, `a_3` continuity, the eq. (A.46) derivation, and global `N = 3` existence remain outside Lean.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main.lean) (1,735 lines, Lean 4.36 + Mathlib, commit `5d56e65c3`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; axioms strictly `[propext, Classical.choice, Quot.sound]`). Companion [Main_ivt.lean](proofs/open-problems-solved/cespa-vives-2012-three-period-rho-inequalities/Main_ivt.lean) (added in v53.78, commit `95c8dc48b`, 5,612 lines, 829,321 bytes, 5/5 audited main theorems strictly `[propext, Classical.choice, Quot.sound]`) proves via exact-rational nested `intermediate_value_Icc` over `R` two distinct positive linear equilibria strictly inside Footnote 23's exact simulation box `(1/10, 2, 1/10, 0, 0, 10, 3, 9/10)`: `refutes_restud2012_rho1_ge_rho2_fn23` (`rho_1 < rho_2`, `alpha_{P1} < alpha_{E1}`), `refutes_restud2012_uniqueness_fn23` (`a_1' < a_1`, `a_2' < a_2`, all `lambda_n' > 0`, `rho_1' > rho_2' > 1`), and `fn23_multiplicity_and_refutation`. Global `N = 3` existence remains open and `rho_2 >= 1` is not refuted.
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Patch Confirmation of `5d56e65c3` confirming both `detM` and `h1_11` bugs closed, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 203: Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g) (Part)
-
-**Source:** *The Price of Being Right*, internal monograph open problem `OP-2.6` (Law 2g).
-
-**Whole or part:** part.
-
-*The question.* Does the Law 2g sensitivity ratio `Q(omega) = N(omega^2) / (p_0 D(omega^2))` stay strictly positive uniformly for all continuous `epsilon in (0, 10^(-30))` and across the 119 gaps between the 120 certified grid points in `[10^(-30), 0.5]`?
-
-*The answer.* Part only. Using the singular-perturbation rescaling `delta = epsilon^(1/4)`, Lean 4.36 + Mathlib proves exact invariance of `Q(omega)`, equivalence of the Hurwitz inequalities, and asymptotic positivity on `epsilon in (0, 10^(-30)]` under the assumed remainder bound `|rho_k| <= delta`. Outward-rounded overlapping decimal interval arithmetic (with the `rem.copy_negate()` fix for `iv_sinc`/`iv_cos`) certifies `local_min_Q0_5.6e-7` (`256/256 PASS`, `min Q0_lo = 0.1320228`, `min N_rel_margin = 0.0882356`), along with `global_min_Q0_0.5`, `near_0.3`, and `peak_Q0_0.1` (`4/5` critical boxes) and `357/357` discrete interior points. Continuous `all_N_pos` on `boundary_1e-30` (`0/1`; `N_4, N_5` pass continuously while `N_0..N_3` hit `O(delta^12)` Hessian cancellation), continuous `|rho_k| <= delta` on `(0, 10^(-30)]`, and continuous full-`N_k > 0` across all 119 gaps remain open.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/op26-law2g-asymp/Main.lean) (upgraded in v53.73 to `Main_r4.lean`, 512 lines, Lean 4.36 + Mathlib, commit `4419c46db`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 12/12 theorems strictly `[propext, Classical.choice, Quot.sound]`). Outward-rounded interval certificates upgraded in `results_r4.json` (commit `9db347f7e`) to `5/5` critical continuous boxes (`68/68` sub-boxes incl. `boundary_1e-30` `1/1` unsplit reproduced at `prec = 420`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Re-Check of `de6df2549`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 204: General-N smooth truth serum with strict N-way matching bonus (m = 2, all n >= 3) (Part)
-
-**Source:** Jaksa Cvitanic, Drazen Prelec, Sonja Radas, and Hrvoje Sikic, *Smooth Truth Serum Mechanisms: Two-Player Characterization, Equilibrium Non-Domination, and Information Sensitivity*, `arXiv:2611.38434v1 [econ.TH]` (28 Nov 2026), Section 7, p. 18 (SSRN `10.2139/ssrn.7762418`).
-
-**Whole or part:** part.
-
-*The question.* "Characterizing `C^1` IC mechanisms in the `m x n` case with `n > 2` is an open problem."
-
-*The answer.* Part only. For binary types (`m = 2`) and all `n = N + 1 >= 3` players (`N >= 2`), `Main.lean` constructs an explicit `C^1`-smooth strictly incentive-compatible truth-serum mechanism whose type-1 penalty has strictly positive `N`-th alternating difference `Delta^N K_1 = (1 + N phi_N(y))(z - x)^2 > 0` for all `z != x` (and bonus-only `N phi_N(y)(z - x)^2 > 0` whenever `y > (N-1)/N` and `z != x`), generalizing `n = 3` and `n = 4` uniformly to all `N >= 2`. Independent gate audit verified nonvacuity in Lean 4.36 via a jointly exchangeable full-support 2-component Bernoulli mixture (explicitly instantiated for `N = 2, 3, 4`). The full `iff` characterization (even for `m = 2, n = 3`) and `m >= 3` remain open; in Lean the mechanism is modeled in symmetric reduced form, `ContDiff R 1` is proved for `phi_N` rather than the composite mechanism, and the reduction from `(N-1)`-peer decomposability to degree-`< N` polynomials is stated in prose.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/cvitanic-gen-n/Main.lean) (760 lines, 35,496 bytes, Lean 4.36 + Mathlib, commit `02eaa8195`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 25/25 theorems strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 205: Two-good bundle-recombining double auction: Gap (i) parallelogram swap and Hellinger-shift bounds (OA.5.4) (Part)
-
-**Source:** Konstantinos E. Zachariadis and Yongxin Yang, *The Value of Recombining Bundles in Double Auctions*, `arXiv:2608.06134v4 [econ.GN, cs.GT]` (updated 1 Dec 2026), Online Appendix OA.5.4, p. OA-20.
-
-**Whole or part:** part.
-
-*The question.* Close Gap (i) and the net ex-ante gain reading (N): `E[pi_i(b_i) - pi_i(v_i)] = O(eta^(-2))` in the two-good bundle-recombining double auction without `(log eta)^2` factors or unnecessary Fisher-information assumptions.
-
-*The answer.* Part only. `Main.lean` proves the finite two-good bundle-recombining LP-relaxation parallelogram swap (`lp_parallelogram_swap`), Fourier-Motzkin zonotope lemma (`zonotope_box_lemma`), pointwise four-gap domination and truncated-square bounds, isolated two-seller algebraic helpers, discrete finite-sum (`[Fintype alpha]`) Hellinger/TV/Le Cam and `L^2` expectation-shift inequalities, and scalar wrappers for Fisher-information shift, local smoothly-weighted transport, and Step 1-3 aggregation. Continuous measure theory, Fisher information, LP-IP equivalence (unimodularity), Step 3 same-allocation price-impact constant `C_s`, and rough interior densities (`I_f^{loc} = infinity`, e.g., cusp and Weierstrass, checked empirically in 1D `k`-DA simulations only) remain outside Lean or open.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/zy-gap-iii/Main.lean) (929 lines, 48,676 bytes, Lean 4.36 + Mathlib, commit `52973fe8e`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 21/21 checked theorems strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 206: Tightened asymptotic recurrence certificate for SPA with reserve (rho* <= 2000000/3292309) (Part)
-
-**Source:** Zhihao Gavin Tang and Shixin Wang, *Robust Mechanism Design with Anonymous Information*, `arXiv:2602.20429v3` (submitted 24 Feb 2026, updated 5 Nov 2026), Section 6.
-
-**Whole or part:** part.
-
-*The question.* Tighten the worst-case competitive-ratio upper bound `rho* <= 1/1.646 = 1000/1646` (prior Lean certificate `10000/16461`) for robust single-item mechanism design when only the distribution of the second-highest order statistic is known.
-
-*The answer.* Part only. `Main.lean` certifies the exact asymptotic 2-level recurrence `sWeight m + ((m - sWeight m) + t * (1 - sWeight (m + 1) / (m + 1))) / sqrt((m + t)^2 - m) >= 3292309/2000000` (`vCert = 1.6461545`) for all integers `m >= 2` and all real `t >= 0`, with `sWeight m in [0, 1]` and `2000000/3292309 < 10000/16461 < 1000/1646` (`~0.607476394`). This closes 99.25% of the gap from `16461/10000` to the exact 2-level recurrence supremum `v_2* ~ 1.646154911812`. This yields a conditional/candidate upper bound only: the mechanism-to-recurrence definitions are not formalized in Lean, and the analytic proof that the worst-case product prior reduces to the `(m, r = m, k)` adversary family for general `n` remains open (checked numerically only for `n = 3..6` in the parent hunt).
-
-*Lean.* [Main.lean](proofs/open-problems-solved/tang-wang-tight/Main.lean) (242 lines, 11,145 bytes, Lean 4.36 + Mathlib, from `Draft.lean` commit `43c50dff9`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 9/9 theorems strictly `[propext, Classical.choice, Quot.sound]`) and companion [LowerTW.lean](proofs/open-problems-solved/tang-wang-tight/LowerTW.lean) (added in `v53.77`, commit `cb43f6f2d`, 540 lines, 25,949 bytes, `STATEMENT_CHECK = PARTIAL | part`, 20/20 theorems strictly standard axioms; adds `phiN_ge_of_quad`, exact `n = 2, n = 3` closed forms, rational certificates for `n = 3, 4, 5, 10`, monotonicity/dominance of `rhoLow n > 2 - sqrt(2)`, and Poisson inequality).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 207: Self-confirming similarity witnesses in 3x3, 4x4, 5x5, and 6x6 supermodular Prisoner's Dilemmas (Part)
-
-**Source:** So Sasaki, *Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents*, `arXiv:2612.38196v1 [cs.GT]` (23 Dec 2026), pp. 58-59.
-
-**Whole or part:** part.
-
-*The question.* Extend self-confirming similarity equilibrium and excess-cooperation results beyond two-action games to `M >= 3` actions, general non-PD settings, positive noise, learning foundations, and history-dependent play.
-
-*The answer.* Part only (upgraded in Edition v53.75 to gate-verified Round-3 `Main_r3.lean`, commit `f1bb0214e`). In Lean 4.36.0 + Mathlib, `Main.lean` proves exact zero-noise (`tau = 0`), private-seed (`a_0 = b_0 = c_0 = 0`), pure-group self-confirming similarity equilibrium witnesses in strictly dominated, strictly supermodular Prisoner's Dilemmas: `U3` (`3x3`), `U4` (`4x4`, gap `13/280`), `U5` (`5x5`, `alpha_{0,4} = 11/23`, `max_g c_g = 5/16`, gap `61/368 ~ 0.1658`), `U5big` (`5x5`, `alpha_{0,4} = 539185/609489`, `max_g c_g = 43/167`, gap `~ 0.6272 > 1/2`), and `U6big` (`6x6`, `alpha_{0,5} = 1460/1661`, `max_g c_g = 44/211`, gap `~ 0.6705 > 2/3`), with complete continuous-simplex strict global-maximiser certificates over all of `Delta_3`, `Delta_4`, `Delta_5`, and `Delta_6`, plus `bilinear_alpha_gt_one_minus_ratio`. Separately, the exact-rational Python sweep reports `95,313` `5x5`/`6x6` SCSEs and an independently verified `N = 10` bilinear witness (`gap = 106886683/136525585 ~ 0.782906`, normalized population mean action `0.995880`). Positive noise (`tau > 0`), finite-`T` overlap bounds, shared seeds, general `M >= 3` bounds, learning foundation, and history-dependent play remain open.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/sasaki-2026-self-confirming-similarity-collusion/Main.lean) (1,576 lines, 82,384 bytes, Lean 4.36.0 + Mathlib, from `Main_r3.lean` commit `f1bb0214e`, exit 0, zero errors/warnings/`sorry`/`admit`/`native_decide`/custom axioms; 39/39 Round-2 theorems and 48/48 new Round-3 theorems strictly `[propext, Classical.choice, Quot.sound]` or subsets).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 208: Halpern, Kehne and Tucker-Foltz: Conjecture 3.2 on the best disclosure is false; buyer surplus is at most 29/168 (Whole)
-
-**Source:** Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, *Can Buyers Reveal for a Better Deal?*, `arXiv:2106.13882v2`, Section 3.2, Conjecture 3.2 (p. 8); Conjecture 3.1 in IJCAI-22.
-
-**Whole or part:** whole (disproof).
-
-*The question.* Does the two-interval disclosure by one buyer and none by the other maximize expected buyer welfare over partitional equilibria?
-
-*The answer.* No. P_A = {[0,1/4],[1/4,1/2],[1/2,1]} with P_B = {[0,1]} gives expected buyer welfare 265/1536 = 11/64 + 1/1536, more than the 11/64 of the conjectured profile. Beyond the conjecture, and as our own result that the paper does not state: over all pairs of finite interval partitions the welfare is at most 29/168, and 29/168 is the supremum. That these interval profiles are equilibria is the argument of the paper and is not in Lean. The symmetric conjecture (IJCAI Conjecture 3.2, arXiv 3.3, value 1/6) is not addressed. Editions before v53.82 wrongly described Conjecture 3.2 as the bound 29/168 and called it open.
-
-*Lean.* [Refutation.lean](proofs/open-problems-solved/disclosure-full-k1/Refutation.lean), [Complete29_168.lean](proofs/open-problems-solved/disclosure-full-k1/Complete29_168.lean), [Main.lean](proofs/open-problems-solved/disclosure-full-k1/Main.lean); standard axioms only.
-
-*Verification.* Statement check and search for an earlier answer by AI. No human referee has examined it.
-
----
-
-### Problem 209: Affiliated-signals `UP_HRB` multi-unit auction uniqueness beyond `2 x 2` (Part)
-
-**Source:** Edward J. Anderson and Pär Holmberg, *Multi-unit auctions with uncertain supply and single-unit demand*, EPRG Working Paper 2310 / CWPE 2339 / IFN WP 1460 (DOI `10.17863/CAM.105498`), Section 2.4, p. 10.
-
-**Whole or part:** part.
-
-*The question.* Prove or refute uniqueness of equilibria in the affiliated-signals uniform-price highest-rejected-bid (`UP_HRB`) multi-unit auction model with uncertain supply.
-
-*The answer.* Part only. For finite discrete signals (formalized over `Q`, proofs valid verbatim over `R`), `Main.lean` proves a sharp structural split: (i) for `n = 2` bidders and any finite `m >= 1` signals (instantiated to `m = 3` with strict `TP_2`) with symmetric positive weak-`TP_2` priors, strictly increasing common values, and `r = P(Q=1) in (0, 1]`, `b*(s) = v(s, s)` is the unique symmetric pure-strategy BNE, while asymmetric tie-free pure BNEs still exist (`((1,5,9),(1,5,9))` and `((1,6,8),(2,4,9))`); (ii) for `n = 3, m = 2`, stochastic supply `Q in {1, 2}`, strictly affiliated de Finetti prior, `r = 1/4`, and weakly increasing common values `exVal3b2s` (`v = (1, 1, 3, 5)`), every `b = (1, b_1)` with `b_1 in [361/77, 491/103]` is an exact symmetric pure-strategy BNE; and (iii) for strictly increasing common values, no strictly increasing (`b_0 < b_1`) symmetric pure-strategy BNE exists whenever `r != 1/2`. Crucial caveat: `exVal3b2s` (`v = (1, 1, 3, 5)`) is only weakly increasing, and the flat tie `v(0,0,0) = v(0,0,1) = 1` is essential to evade `n3_m2_no_inc_sym_bne_of_r_lt_half` at `r = 1/4 < 1/2`.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/affiliated-3x3/Main.lean) (from `Aff3x3.lean`, commit `a4ca8b12d`, 833 lines, 41,003 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 17/17 lemmas and theorems strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 210: Correlation-free pure PBE (`N = 2, |S| = 3`) and arbitrary-`N` unanimity cascade (Part)
-
-**Source:** Daniel Luo and Alex Wolitzky, *Folk Theorems for Social Learning*, `arXiv:2611.25280v2` (`econ.TH`, DOI `10.48550/arXiv.2611.25280`), Section 5.
-
-**Whole or part:** part.
-
-*The question.* Analyze joint limits as `delta -> 1` and `N -> infinity` (and fixed `N`) beyond binary signals, and determine when extensive-form correlation can be dropped in favor of correlation-free pure-strategy equilibria.
-
-*The answer.* Part only. `Main.lean` formally verifies the core real-valued Bayesian and incentive-compatibility inequalities for: (i) generic `N = 2, |Theta| = |A| = 2, |S| = 3` strict-MLRP games with uninformative myopic play (`l_2 < r_tilde`), proving exact pooled-signal optimality `V*_2`, stage-difference signs, positive value-of-information gains, and constructive `delta_bar in (0, 1)`; (ii) arbitrary `N >= 2` unanimity cascades with `s* in {1, 2}`, proving positive stage costs and continuation gains, `s* - 1` deterrence, player-`N` myopic separation, and simultaneous `delta_bar in (0, 1)` existence; and (iii) the `N = 3` non-unanimity deviation-profit inequality whenever `l_2 < r_tilde` and `l_0 * l_2^2 > r_tilde`, alongside Section 4 exact rational witnesses. Caveats: minor delay-exponent slip (`d = 2` vs `d = 3`) in `prop3_general_deviation_profit` (qualitatively `exists delta_bar in (0, 1)` and the witness check at `delta = 999/1000` still hold for `d = 3`); no repeated-game PBE wrapper; boundary `r_tilde` and informative myopic play excluded; no `V*_N` attainment or joint-limit scaling rates; Section 4 witnesses disconnected from `BinarySignalGame`; general `|Theta|, |A|, |S|` and non-unanimity fixed `N >= 3` remain open.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/luo-wolitzky-full/Main.lean) (from `FullN2N3.lean`, commit `05b2fe877`, 1,177 lines, 53,375 bytes, Lean 4.36.0 + Mathlib, exit 0, zero errors/warnings/`sorry`, 32/32 theorems strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.
-
----
-
-### Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers (Part)
-
-**Source:** Moshe Babaioff, Robert Kleinberg, and Renato Paes Leme, *Optimal Mechanisms for Selling Information*, *EC 2012*, pp. 92-109, DOI `10.1145/2229012.2229024`, `arXiv:1204.5519`, Open Problem 5.1 / Example 5.3.
-
-**Whole or part:** part.
-
-*The question.* Characterize the protocols that extract maximum revenue from uncommitted buyers subject to no positive transfers, and decide whether target revenue `R` is algorithmically decidable for any context `(u, mu)`.
-
-*The answer.* In part. On Example 5.3 the largest revenue that protocols without positive transfers can approach from uncommitted buyers is R* = 1/5 + 9 rho*/5, where rho* is the only nonnegative solution of 27 rho/10 - (9/4) ln(1 + 2 rho/3) = 1/5. Numerically R* = 0.4826981285, above the 7/15 of the authors' Fig. 2 protocol. No finite protocol attains it, and every smaller revenue is attained by one. In closed form R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}). Here W_{-1} is the lower real branch of the Lambert W function.
-
-*The exact theorem.* In namespace BKL53 (Main.lean): example_5_3 (R* is the optimal revenue of Definition 2.4, not attained, every smaller revenue attained), height_bound (for each n the protocols of height at most n stay strictly below R*), reduction (Theorem 2.6, with quitting).
-
-*Lean.* [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) (standard axioms only, no sorry) checks the statements above for all finite protocol trees. Not in Lean: that R* is transcendental (Hermite-Lindemann, on paper); the decimal value (Lean gives 0.47 < R* < 0.5); that the node-by-node value in the file equals the paper's sum over end nodes (checked by reading). Infinite protocols, positive transfers and other contexts are not covered.
-
-*Verification.* The earlier STATEMENT_CHECK.md note on an open step is superseded by Main.lean. No human referee has examined the results.
-
----
-
-### Problem 214: Monograph OP-2.5 (P6, M = 3): strict positivity in the full case (Whole)
-
-**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`).
-
-**Whole or part:** whole for the `P6` statement.
-
-*The question.* Is the trace form of conjecture `P6` strictly positive in the full case?
-
-*The answer.* Yes, for the P6 statement: for every 3x3 positive semidefinite matrix a with a12 a13 a23 != 0 and 0 < l3 < l2 < l1 < 1/2, the trace form -2 tr(F P F c a) is positive. Not covered: the other item of the OP-2.5 row (general rho, k = M LMI certificate). The sharper lower bound (1/4)(1/2 - l1) Pi_I is proved in Lean only for a12 a13 a23 <= 0.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean): `OP25.Gate.conjecture_P6_strict`; standard axioms only.
-
-*Verification.* Statement check and search for an earlier answer by AI. No human referee has examined it.
-
----
-
-### Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)
-
-**Source:** Daniel Quint and Marek Weretka, *Slope-Takers in Anonymous Markets*, January 31, 2022 draft (GRAPE WP 64), Section 3.2, p. 10, Idea 1 (published as *AEJ: Microeconomics* 15(4), 306-318, 2023, DOI `10.1257/mic.20220078`; paywalled version not opened).
-
-**Whole or part:** whole.
-
-*The question.* With non-quadratic utility and stochastic endowments, does the price-impact learning model converge to a steady state?
-
-*The answer.* No (refutes Idea 1 as printed in the January 31, 2022 draft). An explicit `I = 3` trader economy (two identical sellers with mean endowment `4`, one buyer with mean endowment `1`) with globally `C^2`, strictly concave utilities (`u''' >= 0` where defined, strictly increasing on `(0, 9.1]`) produces an exact attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` at prices `16` and `22` with log-space `l_inf` contraction factor `<= 4/5` per period from an open neighborhood `N_A union N_B`. Scope caveats: piecewise-quadratic utility is not globally DARA, traders are heterogeneous, and convergence failure is proved on an open neighborhood rather than globally from all `R_+^3`.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) (commit `95c8dc48b`, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors/warnings/`sorry`, standard axioms only).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PASS`) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
-
----
-
-### Problem 211: Nash risk-sharing equilibrium: unique for three agents, not always unique for four or more (Whole)
-
-**Source:** Michail Anthropelos and Constantinos Kardaras, *Equilibrium in Risk-Sharing Games*, *Finance and Stochastics* 21(3):815-865 (2017), DOI `10.1007/s00780-017-0323-9`, `arXiv:1412.4208v3`, Section 3.4, p. 27.
-
-**Whole or part:** whole (upgraded from part to whole in Edition `v53.79`).
-
-*The question.* Is the Nash risk-sharing equilibrium necessarily unique for three or more CARA agents with heterogeneous beliefs?
-
-Answers the uniqueness question left open by Anthropelos and Kardaras (2017): not for every four or more agents. A constructed 4-agent, 3-state example with some very unequal risk tolerances and beliefs has three equilibria. Two and three agents: unique, on any probability space. Four agents with equal risk tolerances: unique. Five or more agents with equal risk tolerances and enough states: not necessarily unique (Lean checks a negative determinant). With the degree theorem as a hypothesis (not formalised), Lean also checks that in these cases some open set of beliefs has at least three equilibria.
-
-*The answer.* No (whole disproof of the uniqueness question for this class, upgraded from part to whole in `v53.79`). `AKDisproofFull.lean` gives a completely self-contained, zero-numerical-gap Lean 4.36.0 proof (`ak_4agent_3state_nonuniqueness`) of three pairwise distinct Nash risk-sharing equilibria (`z2 0 < 0 = z1 0 < z3 0`) satisfying every printed equation of Propositions 3.5-3.6 for an explicit exact-rational, `Z_2`-symmetric 4-agent, 3-state CARA game with `delta = (1/100, 1/100, 97/100, 1/100)`. All `Real.log` bounds are proved from first principles using the elementary `arctanh` series remainder inequality, and the three equilibria are separated on disjoint rational intervals `[21/25, 43/50]`, `{16501/16998}`, and `[3327/1000, 8319/2500]` via `intermediate_value_Icc'`, with zero reliance on degree theory, Poincare-Hopf, or external scripts. Companion `Main.lean` certifies the exact rational equilibrium at `z^(1) = 0` with `q = (8499/25000, 16501/50000, 16501/50000)` and negative restricted Jacobian determinant `det(J_r) ~ -14.730849398077888 < 0`. Theorem 3.2 equates Definition 3.1 Nash equilibria with Propositions 3.5-3.6; the Arrow-Debreu zero-budget condition `E^{Q*}[C*_i] = 0` holds after the trivial constant translation `z -> z + E^{Q*}[C*]` inside `Delta_4` (admitting a pure strictly positive heterogeneous-beliefs realization on 3 states, ratios down to `4.13e-120`); and with three agents the equilibrium is unique (below).
-
-*Where the equilibrium is unique.* For three agents, with any risk tolerances and on any probability space, the equilibrium is unique. With four or more agents and at least three states it need not be: for some risk tolerances and beliefs there are three equilibria. With four agents whose risk tolerances are equal it is unique on any probability space. Equal risk tolerances do not force uniqueness in general: with equal tolerances there are beliefs with at least two equilibria for five or six agents and at least five states, and for seven or more agents and at least four. With three states and five or more agents, and with five or six agents and four states, it is open. For these cases Lean checks an exact equilibrium with a negative Jacobian determinant; that this gives a second equilibrium follows from the degree theorem, and that the equations describe equilibrium is a theorem of Anthropelos and Kardaras; both are cited and not formalised. The proofs for five agents with five states, and for nine or more agents, are in `AKEqualAll.lean`, part of release v1.4.0 of the companion repository (Zenodo DOI 10.5281/zenodo.25693270). Lean now also checks, with the degree theorem as a hypothesis (it is not formalised), that with equal tolerances, in the same cases (seven or more agents and at least four states, five or more agents and at least five), a non-empty open set of beliefs has at least three equilibria, and that for every number of agents from four on, with at least three states, there are risk tolerances with such a set. The file is `AKThreeEquilibria.lean`. It is not shown for the beliefs of the examples that Lean checks. That the equations describe equilibrium is again cited and not formalised. [The argument](proofs/open-problems-solved/ak-4agent-disproof/THREE_EQUILIBRIA.md). Existence is the result of Anthropelos and Kardaras, not ours. That the equations (N1) to (N3) of their Theorem 3.2 (Theorem 4.2 in the published article) are the same as Nash equilibrium is cited from the paper and not formalised. No human has reviewed the results. Lean: [AKN3General.lean](proofs/open-problems-solved/ak-4agent-disproof/AKN3General.lean), [AKEqualFour.lean](proofs/open-problems-solved/ak-4agent-disproof/AKEqualFour.lean), [AKEqualAll.lean](proofs/open-problems-solved/ak-4agent-disproof/AKEqualAll.lean).
-
-*Lean.* [AKDisproofFull.lean](proofs/open-problems-solved/ak-4agent-disproof/AKDisproofFull.lean) (commit `6adaa5125`, 2,805 lines, 197,699 bytes, SHA-256 `60d788fbb55a5e54c4b0e26516112f655df5f69555d827062785233da1a2adee`, Lean 4.36.0 + Mathlib, exit 0 in 2m8s, zero errors/warnings/forbidden tokens, 10/10 checked theorems strictly `[propext, Classical.choice, Quot.sound]`). Companion: [Main.lean](proofs/open-problems-solved/ak-4agent-disproof/Main.lean) (from `AKUniq.lean`, commit `bbbc37296`, 133 lines, 13/13 declarations strictly standard axioms).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, Scoped Upgrade Re-Check on `AKDisproofFull.lean`: `VERDICT: YES | SCOPE: whole`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 18/18 S2 and 23/23 OpenCitations citing works screened). No independent human referee has examined it.
-
----
-
-### Problem 212: Discrete/finite-horizon minimax duality core in game-theoretic probability (Part)
-
-**Source:** Rafael Frongillo, *Minimax Duality in Game-Theoretic Probability*, `arXiv:2512.21026v1` [math.PR] (24 December 2025), Section 6.2 (items 1 and 3).
-
-**Whole or part:** part.
-
-*The question.* Extend minimax duality in game-theoretic probability to countably infinite time horizons and infinite outcome spaces such as `[-1, 1]` or `R` under full-support conditions.
-
-*The answer.* Part only (formalizes the discrete, finite-horizon, and real-valued algebraic core of partial results and counterexamples; neither printed open problem in Section 6.2 is solved in full generality). `Main.lean` proves full-support 2-point atom laws on `[-1, 1]` and `R` (fixing a typo in `PROOF_NEW.md` for `0 < |y_0| < 1` where the sharp bound is `min(1/2, 1/(1 + y_0^2))`), a nonvacuous finite-horizon finite-alphabet kernel-pasting strengthening theorem (`theorem_B1_full_support_strengthening`, `theorem_B1_sup_le`), multi-step collapse of unbounded linear gambles on `R`, and the algebraic core of Propositions B2, B3, and B4. Does not formalize Polish-space Borel measure theory, Ionescu-Tulcea extension, one-step minimax duality (Theorem 4.15), or infinite-horizon game-theoretic probability.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/frongillo-gt-full/Main.lean) (from `FrongilloFull.lean`, commit `ab1c1f32e`, 699 lines, 32,426 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 34/34 declarations strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`, 0 citations). No independent human referee has examined it.
-
----
-
-### Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers (Part)
-
-**Source:** Moshe Babaioff, Robert Kleinberg, and Renato Paes Leme, *Optimal Mechanisms for Selling Information*, *EC 2012*, pp. 92-109, DOI `10.1145/2229012.2229024`, `arXiv:1204.5519`, Open Problem 5.1 / Example 5.3.
-
-**Whole or part:** part.
-
-*The question.* Characterize the protocols that extract maximum revenue from uncommitted buyers subject to no positive transfers, and decide whether target revenue `R` is algorithmically decidable for any context `(u, mu)`.
-
-*The answer.* Part only (exact optimum on Example 5.3; general Open Problem 5.1 remains open). `Main.lean` verifies the height-6 peeling witness (`47/100 > 7/15`) and BKL Fig. 2 baseline (`7/15`) over `Q`, proves existence and uniqueness of `rho* in (3/20, 1/6)` satisfying `exp((9/5) x - 17/9) = x` for `x = 1 + 2 rho* / 3 > 1` (giving `R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285`), and proves the complete convex dual certificate `L_full` / `L_peel` (`dual_root_bound_Lfull: y0 + y1 <= R*`). Ruling out arbitrary randomized early-exit / partial-information leaves inside `T_1`, general characterization, and decidability remain open.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean) (commit `95c8dc48b`, 1,091 lines, 48,732 bytes, Lean 4.36 + Mathlib, 32/32 audited declarations strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`: exact `Q` checks on all 11 ladder rows, 80-digit `mpmath`, Hermite-Lindemann transcendence) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
-
----
-
-### Problem 214: Strict interior `tau > 0` copositivity for Monograph OP-2.5 (`P6`, `M = 3`) (Part)
-
-**Source:** Monograph open problem `OP-2.5` (`P6`, `M = 3`, rank-2 and rank-3 correlation matrices).
-
-**Whole or part:** part.
-
-*The question.* Prove copositivity of the reduced 3x3 symmetric quadratic form `symQuad3` for strictly ordered eigenvalues `0 < lambda_3 < lambda_2 < lambda_1 < 1/2` and rank-2 or rank-3 correlation matrices.
-
-*The answer.* Part only (`tau > 0` unconditionally closed; `tau < 0` remains open). `Main.lean` proves `tau_pos_copositive` across all 8 sign patterns of `(d1, d2, d3)` for `0 < l3 < l2 < l1 < 1/2`, `(r12, r13, r23) in (0, 1]^3`, `detCorr >= 0`, and `v_i >= 0`, closing the `(1, 1, 0)` and `(0, 1, 1)` Schur-minor branches via exact cubic-in-`u` decompositions. The `tau < 0` case (`Pi_Lambda >= 0` and excess bound) remains open.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/op25-p6-copositivity/Main.lean) (from `Main_r5.lean`, commit `01cf1047b`, 3,029 lines, 186,202 bytes, Lean 4.36 + Mathlib, exit 0, zero errors/warnings/`sorry`, 45/45 audited theorems strictly `[propext, Classical.choice, Quot.sound]`).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PARTIAL | SCOPE: part`) and independent second prior-answer search (`SECOND_SEARCH.md`, `VERDICT: YES`). No independent human referee has examined it.
-
----
-
-### Problem 215: Counterexample to learning convergence in Quint and Weretka (2022)
-
-**Source:** Daniel Quint and Marek Weretka, *Slope-Takers in Anonymous Markets*, January 31, 2022 draft (GRAPE WP 64), Section 3.2, p. 10, Idea 1 (published as *AEJ: Microeconomics* 15(4), 306-318, 2023, DOI `10.1257/mic.20220078`; paywalled version not opened).
-
-**Whole or part:** whole.
-
-*The question.* With non-quadratic utility and stochastic endowments, does the price-impact learning model converge to a steady state?
-
-*The answer.* No (refutes Idea 1 as printed in the January 31, 2022 draft). An explicit `I = 3` trader economy (two identical sellers with mean endowment `4`, one buyer with mean endowment `1`) with globally `C^2`, strictly concave utilities (`u''' >= 0` where defined, strictly increasing on `(0, 9.1]`) produces an exact attracting 2-period price-impact learning cycle `A = (3, 3, 6) <-> B = (3, 3, 2)` at prices `16` and `22` with log-space `l_inf` contraction factor `<= 4/5` per period from an open neighborhood `N_A union N_B`. Scope caveats: piecewise-quadratic utility is not globally DARA, traders are heterogeneous, and convergence failure is proved on an open neighborhood rather than globally from all `R_+^3`.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/quint-weretka-2022-learning-cycle/Main.lean) (commit `95c8dc48b`, 1,522 lines, 75,663 bytes, Lean 4.36 + Mathlib, zero errors/warnings/`sorry`, standard axioms only).
-
-*Verification.* Independent statement check (`STATEMENT_CHECK.md`, `VERDICT: PASS`) and independent second prior-answer search (`SECOND_SEARCH.md`: no prior answer found). No independent human referee has examined it.
-
-### Problem 216: Prophet inequality with a random horizon: no constant factor on decreasing hazard rate horizons (Whole)
-
-**Source:** Giambartolomei, Mallmann-Trenn and Saona, arXiv:2407.11752v4, Sections 1.3 and 4.2.
-
-**Whole or part:** whole.
-
-*The question.* Is there no constant-factor approximation by single-threshold rules when the random horizon has a decreasing hazard rate?
-
-*The answer.* Yes, the printed conjecture holds: for every c > 0 there are a horizon with decreasing hazard rate and finite mean, and a value law, such that every single-threshold rule earns less than c times what the prophet earns. Our extension, which the paper does not claim: the same holds for every stopping rule, adaptive or randomised.
-
-*Credit.* The idea of separating scales is from Alijani, Banerjee, Gollapudi, Munagala and Wang (arXiv:2001.06779, App. A.1), who showed unboundedness against all policies for general horizons. Their horizon does not have a decreasing hazard rate, so it does not give this case.
-
-*Limits.* We read arXiv version 4. The ICALP 2025 proceedings text was not read for the check. The value laws in the proofs are discrete. That every randomised stopping time can be written as acceptance probabilities is argued, not formalised.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/dhr-horizon-prophet/Main.lean), [AllRules.lean](proofs/open-problems-solved/dhr-horizon-prophet/AllRules.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 217: Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players (Whole)
-
-**Source:** Hegarty, Martinsson and Wedin, arXiv:1803.00823v1, Section 4, Conjecture 4.2.
-
-**Whole or part:** whole.
-
-*The question.* Is the set of win probability vectors of symmetric, honest n-player tournaments given by the convex hull A*_n, for every n?
-
-*The answer.* No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player.
-
-*Limits.* Only n = 4 is treated, and the set A`4` is not determined. The tournament is given by a table found by computer, without a structural explanation. The source is a preprint; no journal version was found.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 218: Equitable tontines: uniqueness in Conjecture 7 of Milevsky and Salisbury fails without further conditions (Part)
-
-**Source:** Milevsky and Salisbury, arXiv:1610.09384v1, Conjecture 7.
-
-**Whole or part:** part.
-
-*The question.* Is there, up to a constant multiple, at most one vector of share prices that makes a natural tontine with several cohorts equitable?
-
-*The answer.* Not as printed (part: the uniqueness sentence only). With two cohorts there is a smooth survival law and two non-proportional price vectors that both make the natural tontine equitable. The survival law is artificial, with a strongly non-monotone hazard rate, unlike human mortality; uniqueness under Gompertz mortality or an increasing hazard rate stays open. The existence part is not addressed. The published ASTIN Bulletin version was not read.
-
-*Further results (v53.126).* The life table can also be taken as a mixture of five Gompertz laws with almost abrupt mass deaths at a few ages, which is no realistic mortality table: with 8 people aged 65 and 2 aged 85 there are two different equitable price vectors. Uniqueness does hold when there are two cohorts of one person each. For a single Gompertz law, as in the authors' examples, the question stays open. Existence is not treated. The journal version (ASTIN Bulletin 46, 2016, doi:10.1017/asb.2016.19) assumes one survival function for everybody, as the arXiv version does. Lean checks the second example and the positive case ([OneTable.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/OneTable.lean)).
-
-*Limits.* The survival law is engineered (a near-step mixture of four logistic laws); its hazard rate is strongly non-monotone, unlike human mortality and unlike the Gompertz examples of the paper. Uniqueness under Gompertz or an increasing hazard rate stays open. The existence part of the conjecture is not addressed. The published version (ASTIN Bulletin 46(3), 2016) was not read; its numbering or wording may differ.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/milevsky-salisbury-tontine-uniqueness/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 219: Informationally robust auctions: the allocation that Brooks and Du asked for exists for every number of bidders (Whole)
-
-**Source:** Brooks and Du, Econometrica 92(5), 2024, pages 1426 to 1427.
-
-**Whole or part:** whole.
-
-*The question.* Is there an allocation for which the weighted sum of the smallest upward gradients behaves like 1/N for every number N of bidders?
-
-*The answer.* Yes. For every number of bidders there is an explicit feasible allocation whose sum tends to 1/N as the grid parameter k grows. The article had simulations for three bidders. The further step to transfers, which the authors describe as straightforward, is not formalised.
-
-*Limits.* The extension to transfers is the authors' own step and is not formalised. The result adds no economic conclusion beyond what the authors said would follow. The search of citing papers screened titles only.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/brooks-du-allocation-every-n/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 220: A monotonicity conjecture of the 2020 working paper of Brooks and Du is false (Whole)
-
-**Source:** Brooks and Du, working paper "A Strong Minimax Theorem for Informationally-Robust Auction Design", 12 October 2020, Section 5.4.
-
-**Whole or part:** whole.
-
-*The question.* Does a monotone solution always exist for the two programs of the working paper, for all k?
-
-*The answer.* No. With two bidders and k = 2 neither program has a monotone optimal solution. The conjecture is stated in the 2020 working paper only: the published article (Econometrica 92(5), 2024) does not state it.
-
-*Limits.* The proof covers two bidders and k = 2. A version for all large k is not disproved. The conjecture is in the working paper, not a claim of the published article. The search of citing papers screened titles only.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/brooks-du-monotonicity-conjecture/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 221: Core-selecting auctions: under the quadratic payment rule a winner's price can rise faster than the bid (Whole)
-
-**Source:** Abhishek and Hajek, arXiv:1209.2131v1.
-
-**Whole or part:** whole.
-
-*The question.* Does the price paid by a winning buyer under the quadratic core payment rule increase no faster than the buyer's bid?
-
-*The answer.* No. There is a family of auctions in which the price rises k/2 times as fast as the bid; the smallest case has a ratio of 3/2, with 10 winners and 12 losing buyers. The statement is about the quadratic rule with Vickrey reference prices only.
-
-*Limits.* Not refuted: the minimum-revenue core variant, the paper's theorem for star networks and its lower bound. The instance is constructed, not an auction seen in practice. The 2012 conference version and a 2015 thesis of Yu Su were not read, so novelty is not certain.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Main.lean), [Second.lean](proofs/open-problems-solved/abhishek-hajek-quadratic-core/Second.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 222: Collecting processes: the sequence of Conjecture 2.5 of Doumas is decreasing (Whole)
-
-**Source:** Doumas, arXiv:2202.03713v1, Conjecture 2.5 (Statistics and Probability Letters 185, 2022).
-
-**Whole or part:** whole.
-
-*The question.* Is the sequence a_p of Conjecture 2.5 decreasing in p?
-
-*The answer.* Yes, strictly. This is a modest result, and only the monotonicity is new: arXiv:2603.11129 proves that a_p is positive by the same variance identity and calls the monotonicity open.
-
-*Credit.* A. V. Doumas, `arXiv:2603.11129`, proves positivity by the identity that writes a_p as a variance.
-
-*Limits.* The published journal version was not read.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/doumas-conjecture-2-5/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 223: Sequential proportional approval voting: Janson's Conjecture 7.19 on two thresholds is true (Whole)
-
-**Source:** Janson, arXiv:1810.06377v1, pages 38 to 39, Conjecture 7.19 and Problem 7.20.
-
-**Whole or part:** whole.
-
-*The question.* Do the two proportionality thresholds of sequential proportional approval voting for justified representation and for identical ballots both equal l/(l + alpha(S+1-l))?
-
-*The answer.* Yes, for all l and S with 1 ≤ l ≤ S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered.
-
-*Limits.* The papers citing the source were only partly checked. The order of alpha(n) is treated in `Problem 224`.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/janson-conjecture-7-19/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 224: Sequential proportional approval voting: alpha(n) is not o(n), against Janson's conjecture (Whole)
-
-**Source:** Janson, arXiv:1810.06377v1, page 38, Problem 7.16.
-
-**Whole or part:** whole.
-
-*The question.* Is alpha(n) = o(n), as conjectured?
-
-*The answer.* No: alpha(n) is at least n/12 for every n, so it is of exact order n. The exact constant is open.
-
-*A better constant.* The proof for `Problem 226` gives alpha(n) ≥ n/(4 ln 2).
-
-*Limits.* The papers citing the source were only partly read. No human expert has reviewed the result.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/janson-problem-7-16/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 225: Network design on a ring: the potential-optimal price of anarchy comes arbitrarily close to 2 (Whole)
-
-**Source:** Mamageishvili and Mihalák; Mamageishvili, Mihalák and Montemezzani, arXiv:1507.04222, Conjecture 4.3; International Journal of Game Theory 47 (2018), Conjecture 5.3.
-
-**Whole or part:** whole.
-
-*The question.* Are there multicast games on a ring whose potential-optimal price of anarchy is arbitrarily close to 2?
-
-*The answer.* Yes. This is a small result: it proves a statement that the authors had supported numerically.
-
-*Limits.* The construction is not the authors' own, so the limit of their construction stays unproved. The work of Kawase and Makino on general graphs was not read.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/ring-multicast-popoa-two/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 226: Sequential proportional approval voting keeps a linear proportionality degree for all committee sizes (Part)
-
-**Source:** Skowron, arXiv:1810.08799v2, page 14.
-
-**Whole or part:** part.
-
-*The question.* Can the proportionality degree of sequential proportional approval voting be bounded accurately for all committee sizes k?
-
-*The answer.* In part: answered up to a constant factor. For all 1 ≤ l ≤ k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l ≤ 2.
-
-*Limits.* Only the arXiv version 2 was read. The papers citing the source were mostly not read. No human has reviewed the result.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/skowron-seqpav-proportionality-degree/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 227: Plug-in estimation of risk measures: the rate of Proposition 2.5 of Bartl and Tangpi cannot be improved to N^(-1/(2q)) (Whole)
-
-**Source:** Bartl and Tangpi, arXiv:2003.10479v2, after Proposition 2.5 (Mathematics of Operations Research 48(4), 2023).
-
-**Whole or part:** whole.
-
-*The question.* Does Proposition 2.5 hold with the rate N^(-1/(2q)) instead of N^(-1/q)?
-
-*The answer.* No. With no hedging, G = {0}, and bounded F, the plug-in error of a q-regular law-invariant convex risk measure is at most a constant times N^(-min(1/q, 1/2)), and for every q > 1 some q-regular risk measure attains this exponent. The authors pose this as an open question. It is a modest result with a short, elementary proof.
-
-*What Lean checks.* `RiskRate.plugin_rate`, the upper bound; `RiskRate.not_half_rate`, the negative answer; and `RiskRate.rate_sharp`, the matching lower bound for every N of at least 2, with the standard axioms only. The exponent is optimal for the class of q-regular risk measures, not for each of them.
-
-*Not formalised.* The transfer from the interval [0,1) to a general atomless space is not formalised. Neither are the lower bound at N = 1 and for a general function F with two values, nor the regularity of the example for Pareto variables of other scales.
-
-*Limits.* Only G = {0} is treated. The hedged functional of Theorem 2.2 and its deviation inequality are not treated. The search for an earlier answer was not exhaustive.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/bartl-tangpi-plugin-rate/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 228: Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false (Whole)
-
-**Source:** Chen, Giessler, Mamageishvili, Mihalák and Penna, arXiv:1611.04159v4, Section 5, Conjecture 3.
-
-**Whole or part:** whole.
-
-*The question.* For two unrelated machines, is the sequential price of stability equal to 1, that is, is there always a fixed order of the jobs that leads to an optimal schedule?
-
-*The answer.* No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ.
-
-*Limits.* The journal version (Journal of Scheduling 27(4), 2024) was not read. It is known to differ from arXiv version 4: its indexed abstract no longer mentions the linear upper bounds of the part that holds the conjecture. Whether the conjecture is still there, or what became of it, we do not know. Identical and related machines, adaptive orders and the size of the price of stability are not covered.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/spos-two-machines-conjecture-3/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 229: Risk consistency of rating criteria: the two pooling properties are equivalent for S-distortion risk measures (Whole)
-
-**Source:** Guo, Wang, Xia and Yang, arXiv:2506.13435v2, after Theorem 5.
-
-**Whole or part:** whole.
-
-*The question.* Are the pooling properties [S-PE] and [S-PM] equivalent for S-distortion risk measures?
-
-*The answer.* Yes. They are equivalent with no continuity assumption on the distortion function. The same proof gives a characterisation of the distortion functions that have the property, again without continuity. For continuous distortion functions the equivalence is already in Theorem 5 of the paper; what is added is the discontinuous case with two or more scenarios. It is a modest result.
-
-*Limits.* Lean states the conditionally independent sequences in de Finetti form; the passage from the sequences of the paper to that form is not formalised. Losses are taken in [0,1]; the extension to losses in (-∞, 1] is not formalised. The list of citing papers that was searched is probably incomplete.
-
-*Second proof.* `SDist.spe_iff_spm_iff_cond`, in a second file written and checked separately, gives the same equivalence and characterisation for every class of loss sequences that contains the finite mixtures of independent identical ones and consists of exchangeable ones; `SDist.gEx_spe` gives a discontinuous example that has the property. Standard axioms only. That the conditionally independent sequences of the paper form such a class, and that exchangeable laws can be realised on the probability space of the paper, are standard steps that are not formalised. [SDist.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/SDist.lean).
-
-*Lean.* [Main.lean](proofs/open-problems-solved/guo-wang-xia-yang-risk-consistency-pooling/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 230: Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2 (Whole)
-
-**Source:** Roughgarden and Schrijvers, arXiv:1702.03615, Theorem 12, Lemma 20 and Section 7.
-
-**Whole or part:** whole.
-
-*The question.* What is the best constant of deterministic weighted majority when experts report truthfully under the spherical rule? The paper proves at most 2 + √2 and at least 2 + 1/5, and leaves the gap open in Section 7.
-
-*The answer.* It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. A further result answers part of the question of the paper about truthful rules: among symmetric proper rules with a fixed learning rate the best constant of deterministic weighted majority is 1/(1 - m/2), about 3.19, approached as the learning rate tends to zero and with many experts. Asymmetric rules, learning rates that change over time and randomised algorithms remain open.
-
-*The best symmetric rule.* For deterministic weighted majority with multiplicative updates, take the class of symmetric proper scoring rules, normalised to penalty 0 at loss 0 and 1 at loss 1, and a fixed learning rate. Let k = 1 - m/2, where the numbers a and m solve m log(2a) = -(1 + log(1 - a)) and -log(1 - a) - a + m(1 - a) = 1. Lower bound (`SelfishExperts.lower_general`): for every rule of the class, every learning rate in (0,1), every factor below 1/k and every additive constant, there are experts and outcomes on which the number of mistakes exceeds that factor times the loss of one expert plus the constant. Upper bound (second half of `SelfishExperts.exact_constant`): one strictly proper rule makes, at learning rate eta below 1/2, at most (-log(1 - eta)/eta) times the loss of the best expert divided by k, plus log n / (eta k). This factor tends to 1/k as eta tends to zero. Lean also shows 3.18 < 1/k < 3.21; the value 3.1916 is a numerical evaluation of 1/k. [ExactConstant.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/ExactConstant.lean).
-
-*Limits.* Tight only as the number of experts grows: it is a supremum over the number of experts, not the constant for each number. The Lean statement keeps the learning rate fixed over the horizon. Randomised algorithms are not covered. The search for earlier work was not exhaustive. The new result is for symmetric proper rules only. The lower bound needs many experts and is for a fixed learning rate. 1/k is approached as the learning rate tends to zero; it is not shown to be attained at any fixed rate, and the constant of a given rule at a given rate is not determined. Asymmetric rules, time-varying learning rates, randomised algorithms and updates that are not multiplicative are not covered, so the question of the paper about all truthful rules is only partly answered.
-
-*Lean.* [SelfishExperts.lean](proofs/open-problems-solved/roughgarden-schrijvers-spherical-weighted-majority/SelfishExperts.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 231: Risk aggregation: Conjecture 1 of Chen, Liu, Liu and Wang on quantile mixtures is false (Whole)
-
-**Source:** Chen, Liu, Liu and Wang, arXiv:2007.12338v2, Conjecture 1 (Mathematical Finance 32, 421-451; the journal text was not read).
-
-**Whole or part:** whole.
-
-*The question.* Take a law F with a decreasing density and positive weights lambda_1, ..., lambda_n that add to one, and let F^a be the law of aX when X has law F. Is every law of a sum with marginals F^(n lambda_1), ..., F^(n lambda_n) also the law of a sum with all n marginals equal to F? This is form (iii), the weakest form of the conjecture.
-
-*The answer.* Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked). Lean also checks a classification: for a doubly stochastic matrix Lambda and n >= 2, the inclusion of the aggregation set of F in that of Lambda F holds for all tuples F of laws with decreasing densities if and only if Lambda is a permutation matrix. A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed; we have not seen it, cannot tell whether it contains any of these results, and claim no priority.
-
-*What Lean checks.* `QuantileMixture.conjecture_iii_false`: for every n of at least 2 and all positive weights that are not all equal, form (iii) fails for a mixture F of two uniform laws. `QuantileMixture.not_subset` states the condition on F, and `QuantileMixture.F_eq_withDensity` and `QuantileMixture.density_antitone` show that F has a decreasing density. Standard axioms only.
-
-*Not formalised.* The other forms (i) and (ii) and the main statement, each of which implies (iii), are therefore false too; that step is an argument by hand. So are the versions for increasing and for strictly decreasing densities, and an example with uniform laws for n = 2. None of these is in Lean. The paper speaks of random variables on an atomless space and Lean of couplings; that the two give the same laws is standard and not formalised.
-
-*Limits.* The method is elementary: a mixture of two uniform laws and a counting inequality. It does not touch the inequality for Value-at-Risk that the paper proves. The search for an earlier answer was not exhaustive.
-
-*Note and archive.* A short note and the Lean proof are also published as a repository of their own, [quantile-mixture-disproof](https://github.com/sebthedoc/quantile-mixture-disproof), release v1.1.0, which contains the classification, archived at [doi:10.5281/zenodo.25694356](https://doi.org/10.5281/zenodo.25694356).
-
-*Lean.* [QuantileMixture.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/QuantileMixture.lean); the classification is in [Classification.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Classification.lean), [Universal.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Universal.lean) and [Distance.lean](proofs/open-problems-solved/chen-liu-liu-wang-quantile-mixture/Distance.lean); standard axioms only. For n = 2 and all entries of Lambda equal to 1/2 the conclusion of the paper's Proposition 2 fails; for uniform marginals and other matrices Lambda the authors' question remains open, and the classification does not answer it. Proofs and Lean files are by AI; no human referee has examined them.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 232: Risk-taking contests: the lower bound conjectured by Nutz and Zhang on the optimal number of prizes is false as stated (Whole)
-
-**Source:** Nutz and Zhang, arXiv:2102.03417v2, Remark 3.13(b) (SIAM Journal on Financial Mathematics 13(1), 129-146).
-
-**Whole or part:** whole.
-
-*The question.* A designer splits a reward into equal prizes for the best j of n players and wants the performance at the target rank k to be high. With positive drift, does the optimal cut-off j satisfy k <= j <= k*, where k* is the bound that the authors define? They conjecture that it does.
-
-*The answer.* False as stated: at target rank k = 2 with four or more players, when the drift is close enough to the largest that the model allows, one prize does better than two, so k <= j fails. The lower bound k <= j does hold for every k >= 3, and for k = 2 with three players. The result is modest to fair and rests on the equilibrium and the objective as the paper gives them (Proposition 2.3 and Lemma 3.9(ii)).
-
-*What Lean checks.* `Contest.counterexample`: for every n of at least 4 and k = 2, one prize beats two when the drift is close enough to its upper limit. `Contest.lower_bound`: for every k >= 3 below n, each cut-off below k is strictly worse than the cut-off at k. `Contest.three_players`: the case k = 2, n = 3. `Contest.winner_takes_all_optimal`: in one game with n = 4, k = 2, x0 = sigma = 1 and drift 7/50, winner-takes-all beats every other normalised reward. Standard axioms only.
-
-*Not formalised.* Taken from the paper: existence, uniqueness and form of the equilibrium (Proposition 2.3), and the formula for the expected performance (Lemma 3.9(ii)), which is the objective in Lean. Their Proposition 3.12 (j <= k*) is used only to say that winner-takes-all is the optimum for five or more players, not for the refutation. That every normalised monotone reward with last prize zero is a mixture of cut-offs is elementary and not formalised.
-
-*Limits.* Nothing is claimed about where the drift starts to make one prize better than two: it is not proved that two prizes win below any particular value. The remark that both inequalities may be strict is not otherwise treated. The search for an earlier answer was not exhaustive.
-
-*Lean.* [Main.lean](proofs/open-problems-solved/nutz-zhang-contest-cutoff/Main.lean); standard axioms only.
-
-*Verification.* The statement check and the search for an earlier answer were made by AI. No human referee has examined the work.
-
----
-
-### Problem 233: Bilateral trade with correlated values: a stronger limit for deterministic mechanisms (Part)
-
-**Source:** Dobzinski and Shaulker, arXiv:2308.09964v2, Theorem 5.13 and the introduction.
-
-**Whole or part:** part.
-
-*The question.* A seller and a buyer have values for one good that are drawn from a joint distribution. The authors show that some mechanism that is Bayesian incentive compatible and individually rational always gets at least a fraction 1-1/e of the best expected welfare, and that on some distributions no deterministic one does better than a ratio approaching 1+ln2/2. They leave open how to close the gap between these two bounds.
-
-*The answer.* Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every ε>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-ε. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed.
-
-*What Lean checks.* `BicGap.main` states this for deterministic mechanisms, with the model written out in the same file: for every ε>0 there are a finite joint distribution with a positive optimum on which such mechanisms exist and every one has (1+1/e-ε) times its welfare at most the optimum. No sorry; standard axioms only. Individual rationality is required for every reported pair of values.
-
-*Not formalised.* That lotteries over such mechanisms do no better follows by averaging and is not in Lean. That distributions of this L-shaped family with finite support cannot give a ratio above 1+1/e is also checked in Lean (`BicShared.lshape_upper`), with other mechanisms than in the written proof. The computer scripts are checks, not part of the proof.
-
-*One class of distributions where the new limit is exact.* For one class of finite distributions the new limit is exact. Look only at the value pairs where trade is beneficial (buyer above seller), and suppose that every seller value except the lowest one occurs with only one buyer value. Then some deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with one price paid by the buyer to the seller has an approximation ratio to the optimal welfare of at most 1+1/e, and this cannot be improved, because the examples above belong to the class. Any number of buyer values may be uncertain about the seller. So a larger lower bound needs a seller value above the lowest one that trades beneficially with at least two buyer values. The general gap between 1+1/e and e/(e-1) stays open. Lean checks both the bound of 1+1/e for finite distributions in this class (`BicShared.shared_min_upper`) and that it cannot be improved (`BicShared.shared_min_sharp`); standard axioms only. Written by AI, checked by a second AI agent; no human referee. No priority is claimed. [Lean file](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/BicShared.lean). [The proof in words](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/SHARED_SELLER.md).
-
-*Limits.* Deterministic mechanisms and lotteries over them only. Randomised Bayesian mechanisms are not covered; on these instances they do much better. The instances are L-shaped, so a further improvement needs a different kind of distribution. Ex-post individual rationality is assumed for every reported pair of values.
-
-*Lean.* [BicGap.lean](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/BicGap.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/dobzinski-shaulker-bilateral-trade-gap/README.md).
-
-*Verification.* The proofs, the Lean files and the checks were made by AI, with a second AI agent independent of the author. Not peer reviewed. As of 27 December 2026 we found no earlier statement of this bound in arXiv, OpenAlex, Semantic Scholar and web searches, including works that cite the paper. The search is not exhaustive and we have not contacted the authors.
-
----
-
-### Problem 234: Learning by word of mouth: the 4/3 bound conjectured by Jackson, Malladi and McAdams (Whole)
-
-**Source:** Jackson, Malladi and McAdams, arXiv:2608.18283, footnote 19 (Proposition 2); also arXiv:1812.03354, Proposition 4.
-
-**Whole or part:** whole.
-
-*The question.* A message passes along one chain of people and may be dropped or changed on the way. A Bayesian learner is compared with three limited learners who follow simple rules (survival, content, naive). The authors prove that the Bayesian is right at most 3/2 times as often as the best of the three when the chain is longer than one step, and write in a footnote: "We conjecture that the bound is 4/3 for any t > 1."
-
-*The answer.* Yes, the conjecture is true. In the single-chain setting of Proposition 2 of Jackson, Malladi and McAdams (arXiv:2608.18283; also Proposition 4 of arXiv:1812.03354), for every chain length t >= 1 the Bayesian learner's probability of a correct guess is at most 4/3 times that of the best of the three limited learners (survival, content, naive). The constant 4/3 is the best possible at every t (a supremum, approached as the prior tends to 1/2 from above). We are not aware of an earlier proof.
-
-*What Lean checks.* `LearnerRatio.four_thirds`: the bound, also for asymmetric mutation with mu01 + mu10 <= 1. `LearnerRatio.sharp`: for every t >= 1 there are parameters with ratio exactly 2/(1+theta), so 4/3 cannot be lowered. `LearnerRatio.naive_needed`: without the naive learner the bound is false. No sorry; standard axioms only.
-
-*Not formalised.* That the ratio 4/3 is never attained is checked by hand and is not machine-checked.
-
-*Limits.* One chain only, as in Proposition 2. Nothing is claimed about several chains or the thresholds for multiple sources. The naive learner must be among the three.
-
-*Lean.* [LearnerRatio.lean](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/LearnerRatio.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/jackson-malladi-mcadams-learner-ratio/README.md).
-
-*Verification.* The proof and the Lean file were made by AI and read by a second AI agent. No human referee has examined the work. The search for an earlier proof was limited: journal versions behind paywalls and citing papers were not checked systematically. The authors have not been contacted.
-
----
-
-### Problem 235: Is a closed mixture preorder always multi-representable? (Whole)
-
-**Source:** McCarthy, Mikkola and Thomas, arXiv:2102.06898; J. Math. Econ. 97, 102538.
-
-**Whole or part:** whole.
-
-*The question.* The authors study preferences on a mixture space that need not be complete. With the weak topology, a representation by a set of mixture-preserving functions (MR) implies that the graph of the preference is closed (Cl). They write: "For us, it is an open question whether Cl and MR are equivalent."
-
-*The answer.* Every closed mixture preorder has a mixture-preserving multi-representation: for mixture spaces with the weak topology, Cl is equivalent to MR, in any dimension. This answers the question left open by McCarthy, Mikkola and Thomas (arXiv:2102.06898; J. Math. Econ. 97, 102538).
-
-*What Lean checks.* The convex-set form of the statement, with the weak topology given by linear functionals, is verified in Lean 4 / Mathlib using only the standard axioms; the reduction from abstract mixture spaces (Hausner's embedding and affine extension) is standard and not formalised.
-
-*Not formalised.* The reduction from abstract mixture spaces to convex sets (Hausner's embedding and affine extension) is standard and not formalised.
-
-*Limits.* Nothing is claimed about weaker continuity conditions than a closed graph. The publisher's version of the article was not read.
-
-*Lean.* [Mixture.lean](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/Mixture.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/mccarthy-mikkola-thomas-mixture-preorder/README.md).
-
-*Verification.* The proof is short and elementary. We have found no earlier solution, but the literature search was not exhaustive. The proof and the Lean file were made by AI and checked by a second AI agent; no human referee has examined the work.
-
----
-
-### Problem 236: Must a Pareto optimal split of risk minimise a weighted sum of distortion riskmetrics? (Whole)
-
-**Source:** Lauzier, Lin and Wang, Mathematical Finance, 10.1111/mafi.70007; authors' copy dated 10 September 2025, p. 13, after Proposition 3; also arXiv:2302.04034.
-
-**Whole or part:** whole.
-
-*The question.* Agents share a total risk and each measures their part with a signed Choquet functional with distortion function h_i. If all h_i(1) = 0 and an allocation is Pareto optimal, is there a nonzero choice of weights lambda_i >= 0 for which it minimises the weighted sum of the riskmetrics? The authors write: "we do not know whether this holds true for general distortion functions with h_1(1) = ... = h_n(1) = 0".
-
-*The answer.* No, already for two agents. Let (Omega, F, P) be atomless, P(A) = 1/2, X = 1_A. For k = 0..6 let H_1 = (0,0,0,2,1,2,0), H_2 = (0,2,2,1,0,1,0), and for t in [0,1] put h_i(t) = min_k ( H_i[k] + 200 |6t - k| ). Then h_i are Lipschitz (hence of bounded variation), h_i(0) = h_i(1) = 0, and: (1) (X/3, 2X/3) is Pareto optimal in A_2(X) = {(X_1,X_2) in (L^inf)^2 : X_1 + X_2 = X}; its values are (2/3, 2/3). (2) For no lambda in [0,inf)^2 \ {0} does it minimise lambda_1 rho_{h_1}(X_1) + lambda_2 rho_{h_2}(X_2) over A_2(X). We found no published answer (searched 28 December 2026).
-
-*What Lean checks.* `Choquet.counterexample` states the values (2/3, 2/3), Pareto optimality over every bounded measurable allocation, and that for every nonzero lambda >= 0 some allocation is strictly cheaper. `Choquet.lower_bound` is the bound on which it rests and `Choquet.space_exists` shows that the assumptions can be met without atoms. No sorry; standard axioms only.
-
-*Not formalised.* That the distortions have bounded variation (immediate) and the variant with distortions positive inside (0,1) are not in Lean.
-
-*Limits.* h_i are neither monotone nor concave and are contrived (near 0 at the points k/6, of order 100 between them); X is two-valued. Nothing is claimed for continuously distributed X, for monotone, smooth, symmetric or identical distortions, or for n >= 3 agents all taking part. The variant with h_i > 0 on (0,1) (add eta on (0,1), eta < 1/14) is a hand proof, not in Lean, and gives some Pareto optimum, not an explicit one. The typeset journal version was not read. Ghossoub, Ren and Wang (arXiv:2612.25119) study related questions for increasing distortions and constrained allocations; it does not cover this question.
-
-*Lean.* [Choquet.lean](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sum/Choquet.lean); standard axioms only. [Proofs and checks](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sum/README.md).
-
-*Verification.* The proof, the Lean file and the checks were made by AI, with a second AI agent independent of the author. No human referee has examined the work. No priority is claimed: we found no published answer (searched 28 December 2026), and the list of works citing the article was not checked. The authors have not been contacted.
-
----
-
-### Problem 237: More volatility never raises the value of selling when the drift is unknown (Whole)
-
-**Source:** Ekstrom and Vaicenavicius, arXiv 1509.00686v1, Section 5.1, call it an "intuitive conjecture" that the value V should be decreasing in the volatility, and prove it under a condition that fails for normal priors.
-
-**Whole or part:** whole.
-
-*The answer.* Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift X is unknown, independent of W, with any distribution, and the price is all that the seller sees. The best expected price that can be got by selling before a time T never rises when sigma rises. The proof writes the noisier price as the calmer one times an independent martingale and shows that, after a change of measure, the extra noise is only a random draw by the seller, which cannot help. Theorem: for every law of the drift, every starting price s0 > 0, horizon T > 0 and 0 < sigma < sigma', the value at sigma' is at most the value at sigma (values in [0, infinity]).
-
-*What Lean checks.* The theorem above in continuous time, for all stopping times of the price's filtration (both the raw filtration and its usual augmentation, which bracket the source's), with no moment condition on the drift. Standard axioms only (propext, Classical.choice, Quot.sound).
-
-*Not formalised.* The price is taken as the explicit solution s0 exp((X - sigma^2/2) t + sigma W_t); the stochastic differential equation itself is not formalised. The theorem is about any model with a Brownian motion W independent of X; that such a model exists (Wiener's theorem) is assumed, not proved in Lean. Strict decrease is not claimed (it fails in trivial cases), nor any extension (time-dependent volatility, discounting, other utilities).
-
-*Verification.* Lean-checked. Written and checked by AI sessions; no human referee. The question is stated in the 2015 arXiv version; we could not read the 2016 journal version or the authors' Uppsala thesis, and the argument is short, so it may be known. We found no earlier proof. No priority is claimed. [Files](proofs/open-problems-solved/ekstrom-vaicenavicius-volatility-selling/README.md).
-
----
-
-### Problem 238: Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium? (Whole)
-
-**Source:** U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).
-
-**Whole or part:** whole.
-
-*The answer.* No. A single insider can have an equilibrium where the conjecture says none exists. Cetin and Waelbroeck conjectured (published version, eq. (7.33); preprint eq. (5.31), with 'at least') that in their one-period limit order book an equilibrium with unbounded values can exist only if the number N of insiders exceeds the limit of the derivative of E[V | V > x], unless that limit is 1. This is false. With values Pareto(alpha) on [1, infinity) and one insider an equilibrium exists for every alpha > 1 and every noise volume, although the limit is alpha/(alpha - 1) > 1 = N (for example alpha = 3: limit 3/2). Lean 4 checks this, including that the Pareto law meets the article's Assumption 5.1, with standard axioms only. Lean also checks that for 1 < alpha <= 1.0002 there is no equilibrium with two or more insiders.
-
-The authors reach their condition by a formal calculation that assumes the marginal cost function F to be regularly varying. The conjecture as they state it does not assume this, and we have not determined whether F in our equilibrium is regularly varying. So the stated conjecture is disproved; their calculation for regularly varying F is not examined. Lean encodes an equilibrium as symmetric, with a measurable order rule and finite expected cost of every order.
-
-*Further results, not Lean.* The following is not part of the Lean-checked answer. With one insider, a paper proof also covers symmetric atomless values with tails of order v^(-alpha), alpha > 1, which includes Student t. Two or more insiders (computer-assisted, not Lean). Values Pareto on [1, infinity) with tail index alpha, N insiders. (1) With N = 2 an equilibrium exists for every alpha >= 1.84. For alpha between 1.84 and 2 the number of insiders does not exceed alpha/(alpha - 1), where the conjecture rules an equilibrium out: the conjecture also fails with competition between insiders. (2) For every N >= 2 an equilibrium exists for every alpha >= 2.2. (3) At alpha = 1.5 there is no equilibrium for any N >= 2, although alpha/(alpha - 1) = 3: many insiders do not restore it. The statements rest on a paper argument (monotone envelope and Schauder for existence, iterated two-sided bounds for non-existence) and on finite computations: kernel weights in ball arithmetic, sums in double precision with error margins. They are not formalised in Lean, not refereed; checked by a second AI agent with independently written code. Numerics, not proof, put the critical tail index near 1.80 for N = 2 and near 2.07 for large N; which tail indices admit an equilibrium remains open. [Proofs and certificates](proofs/new-results/order-book-equilibrium/README.md). Which tail indices admit an equilibrium with two or more insiders remains open.
-
-*Verification.* Not refereed; checked by a second AI reviewer. We found no earlier proof or counterexample (Zenodo, arXiv, HAL, Crossref, hexagonmath.org, 28 December 2026); the later SSRN revision of the article was not read. [Files](proofs/open-problems-solved/cetin-waelbroeck-competing-insiders/README.md).
-
----
-
-### Problem 239: Is the largest mean wait in the GI/GI/1 queue the constant-service value plus a variance term (Conjecture I of Daley, Kreinin and Trengove)?
-
-**Source:** D. J. Daley, A. Ya. Kreinin and C. D. Trengove (1992), Conjecture I, eq. (10.9a), p. 209.
-
-**Whole or part:** whole.
-
-*The answer.* No. Variability of the service times can add more to the worst mean wait than the conjectured formula allows. Daley, Kreinin and Trengove's Conjecture I (1992, eq. (10.9a), p. 209) says that in the GI/GI/1 queue the largest mean wait, given the first two moments of interarrival and service times, equals the largest mean wait with constant service times plus var S / (2 (1 - rho) E T). This is false. Lean 4 checks, with standard axioms only, that for every 0 < v <= 1e-9 (mean interarrival time 1, interarrival variance v, mean service (1 + v)/5) some service variance gives a supremum that exceeds the conjectured value by at least v^8 / 50.
-
-*What must be read with it.* The mean wait is taken as E sup_n S_n (Loynes). The gap is extremely small: a disproof, not a practical effect. Lean proves the small-v statement by its own, more elementary upper bound. The paper's certified points v = 1/135, 1/150 and 1/1000, its upper-bound steps 0 to 3, the statement for every large enough service variance, the integer-m corollary and the constant 5/128 are not formalised and stay paper proof with interval certificate (checked by an AI reviewer). Not refereed. We claim no priority.
-
-Conjecture I is distinct from Conjecture II (the worst arrival law for constant service), for which a disproof was announced in an unrefereed preprint (Zenodo 25017923), and from the joint two-point conjecture disproved by J. van Leeuwaarden (arXiv:2612.14595). Neither of those is our result.
-
-*Still open.* The sharp bound at general parameters, and whether Conjecture I fails for every v > 0.
-
-*Verification.* Checked by an AI session that had no part in the proof; not refereed. [Files](proofs/open-problems-solved/daley-kreinin-trengove-conjecture-i/README.md).
-
----
-
-### Problem 240: Is the folding score finite for every law-invariant coherent risk measure other than the expectation?
-
-**Source:** Huang and Wang, "Coherent risk measures and uniform integrability", arXiv:2404.03783v3, Remark A.6, p. 28.
-
-**Whole or part:** whole.
-
-*The question.* For a risk measure rho, the folding score s_rho is the largest ratio of rho(|X|) to the larger of |rho(X)| and |rho(-X)|, with 0/0 read as 1. The question is whether it is finite whenever rho is not the expectation.
-
-*The answer.* Yes. For every law-invariant coherent risk measure other than the expectation, the risk of |X| is bounded by a fixed multiple of the larger of the risks of X and of -X.
-
-*What must be read with it.* Lean takes two known facts as named assumptions: Kusuoka's representation of law-invariant coherent risk measures as a supremum of concave distortion measures (the form the authors quote in the remark) and subadditivity. The result is for bounded random variables, as in the appendix. The authors' Theorem 3.1 does much of the work: it bounds E|X| for a single distortion; the step added here is to split X into its positive and negative parts. A sharper constant and an extension to integrable variables are argued on paper only.
-
-*Known before.* The authors' Theorem 3.1 does much of the work; the step added here is to split X into its positive and negative parts. That rho other than the expectation forces a premium over the mean is close to known results on "collapse to the mean". We claim no priority: no earlier solution found (searched 28 December 2026: the authors' copy of the journal version, two citing works listed by Semantic Scholar, mathfinlib, Zenodo, hexagonmath, arXiv, web).
-
-*Verification.* Checked by an AI session that had no part in the proof; it also checked that the assumptions can all hold (NonVacuity.lean). Not refereed. [Files](proofs/open-problems-solved/huang-wang-2024-folding-score-finite/README.md).
-
----
-
-### Problem 241: Does the planner's failure to make social learning efficient extend to every signal law with thin tails?
-
-**Source:** Brandl, Huang and Jain, "On the Inefficiency of Social Learning", arXiv:2602.08812v2, p. 17.
-
-**Whole or part:** whole.
-
-*The question.* The authors write: "We conjecture that our Theorem 1 extends to any signal distribution whose tails at both extremes are no thicker than those of a symmetric tail-regular distribution under which learning is inefficient with full disclosure."
-
-People act one after another on a two-valued state. Each has a private signal. A planner decides what each one sees of the past and may offer transfers that reward or charge an action. Learning is efficient if the expected number of wrong actions is finite.
-
-*The answer.* Yes. Suppose the law of private beliefs puts at most Cq mass within q of either end, and is informative. Then under any disclosure policy and any transfers below 1 in size, either the expected number of wrong actions is infinite, or the limsup of the offered transfers is 1 almost surely. Symmetry and continuity are not needed. This covers Gaussian signals.
-
-*What is checked.* Lean 4 checks the theorem `planner_impossibility` with standard axioms only ([Main.lean](proofs/open-problems-solved/brandl-huang-jain-2026-planner-thin-tails/Main.lean)), and `GateInstance.instance_inefficient` shows that the assumptions can all hold. The model is formalised through the planner's log-likelihood ratio, the social belief and the offered transfer. Checked by an AI session that had no part in the proof; no independent human referee.
-
-*How we searched.* On 28 December 2026: the two versions of the paper, Zenodo, hexagonmath, an arXiv query and one web search. No earlier proof found. Citing works could not be listed. We claim no priority.
-
----
-
-### Problem 242: Is the learning rate with asymmetric signals the slower of the two rates of persistent wrong consensus?
-
-**Source:** Shuo Li Liu, arXiv:2612.00118v1, "Future work", p. 24.
-
-**Whole or part:** whole.
-
-*The question.* The author writes: "Theorem 2 leaves the exact asymmetric rate open. Does the frontier equal the slower of the rates associated with persistent wrong consensus in the two states?"
-
-*The answer.* Yes. Take finitely many signals with full support and different laws in the two states, any prior in (0,1), any discount factor in (0,1) and n of at least 2 investors. Put c(u) = -log of the sum over signals x of P+(x)^(1-u) P-(x)^u. The frontier is the smaller of n max c(u)/(1+(n-1)u) and n max c(1-u)/(1+(n-1)u), with u in [0,1]. On every observation network and in every Nash equilibrium some investor learns no faster than this, and on the complete network every investor learns at exactly this rate. Every sequential equilibrium is a Nash equilibrium. That a sequential equilibrium exists is taken from the paper (Appendix IA.5 and Theorem 2).
-
-*What is checked.* Lean checks both bounds, including the posterior support band (the paper's Lemma 1), which it derives from Nash equilibrium with behavioural strategies. The existence of equilibrium is not checked in Lean. The theorems are `AsymRate.frontier_network`, `AsymRate.frontier_complete` and `AsymRate.frontier` ([Main.lean](proofs/open-problems-solved/liu-2026-asymmetric-learning-rate/Main.lean)). The route is mostly the paper's own, with the optimal tilt in place of one fixed tilt, and the Lean proof replaces several limit arguments by direct bounds. Checked by a second AI agent; not refereed.
-
-*How we searched.* On 28 December 2026: the paper's only version, arXiv, a web search, Zenodo, hexagonmath and OpenCitations. No earlier answer found. Semantic Scholar was not checked. We claim no priority.
-
----
-
-### Problem 243: Do learning bidders find the equilibrium of a first-price auction?
-
-**Source:** M. S. Ahunbay and M. Bichler, arXiv:2401.01185v4.
-
-**Whole or part:** part.
-
-*The question.* Ahunbay and Bichler ask (p. 1): "Under which conditions is the unique equilibrium of this auction learnable?" They also write (p. 6): "our numerical experiments suggest that strict concavity can be weakened to weak concavity" And (p. 63): "we currently only possess experimental results for the setting of a fixed number of competing buyers learning to bid in the auction by repeated play while using no-regret learning algorithms. The sole barrier here is the symmetry assumption"
-
-*The answer.* In part. In a first-price auction the highest bidder wins and pays that bid. Bidders are alike, values independent with a finite mean, and F(x)/x, where F is the distribution of values starting at zero, never increases. This covers every concave F without an atom at zero, the uniform law included.
-
-1. In any play coordinated by a signal unrelated to values, if at almost no value a bidder would gain by one fixed bid instead, all bids are equilibrium bids. Strategies need not be symmetric, increasing or differentiable, and any tie rule is allowed. This confirms the authors' suggestion that weak concavity is enough for uniqueness.
-2. Learners: in the repeated auction, where each bidder sees only the cell of the current value, if the regret in every cell grows more slowly than the number of rounds, then for fine enough value cells and bid grids the average distance of the bids from equilibrium bids is eventually as small as wished. This needs no symmetry. With exponential weights in every cell, using the payoff of every bid, no regret assumption is needed.
-3. For F(x) = x^a on [0,1] with ties split evenly, every such play is the equilibrium if and only if a is at most one. For values uniform on [a,b] the same holds if and only if a = 0.
-
-*What Lean checks vs. what stays on paper.* Lean checks statement 1 (B73.bids_eq_beta), statement 2 as one theorem on the repeated auction (B73R.learning_limsup), its version for exponential weights with full information (B73R.learning_hedge), and statement 3 (B73.unique_iff_le_one, B73.uniform_unique_iff); standard axioms only. The repeated auction in Lean: values drawn afresh and independently each round, bids drawn independently across bidders from a finite grid as a function of the public past and the own value cell, a highest bidder winning by a tie rule that does not use the exact value. In the exponential-weights theorem the learning rate is chosen for the accuracy wanted, so the average regret is small, not shown to tend to zero, and each bidder needs the payoff every bid would have earned. For learners who see only their own payoff, such as Exp3, the regret bound is cited (Bubeck and Cesa-Bianchi, arXiv 1204.5721, Theorem 3.1), not proved in Lean. Files: [repeated/Main.lean](proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/repeated/Main.lean) (statements 1 and 2) and [uniform/Main.lean](proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/uniform/Main.lean) (statement 3).
-
-*What it does not say.* No speed of learning and no distance bound, so the authors' wish for bounds is not met. No reserve price, unlike bidders or all-pay auction. For other distributions the question is largely open. The extra plays in statement 3 are not claimed to be correlated equilibria or to be reached by learners. Averages over rounds, not the bids of each single round. Bids that are correlated across bidders through hidden randomness carried over the rounds are not covered.
-
-*What was known before.* Ahunbay and Bichler: uniqueness for symmetric, normalised, differentiable, increasing strategies with strictly concave F (Theorem 4.9) and for sets of symmetric strictly increasing strategies without a condition on F (Theorem 4.5); bounds for deterministic self-play on grids (Theorem 5.7); Example 4.11 (two bidders, a = 2, checked numerically). Feng, Guruganesh, Liaw, Mehta and Sethi (arXiv 2009.06136) show convergence round by round for two bidders, uniform values and mean-based learners, stronger in that respect than ours.
-
-*How we searched.* On 28 December 2026: web, arXiv, Zenodo, hexagonmath and citing works in Semantic Scholar; six citing works were not opened. We found no earlier proof. Not refereed by a human.
-
----
