@@ -515,6 +515,31 @@ We found no published correction on 28 December 2026; the search was not exhaust
 
 ---
 
+## 18. A finiteness claim that fails: trading costs near zero (`scheinkman-xiong-2003-prop4-finite-derivatives`)
+
+### (a) Published statement
+- J. A. Scheinkman and W. Xiong, "Overconfidence and Speculative Bubbles", Journal of Political Economy 111 (2003), 1183-1219, 10.1086/378531, Proposition 4, pp.1204-1205: "As c → 0, dk*/dc → ∞, but the derivatives of b, q(x), and η(x) are always finite."
+
+### (b) Our result
+The part after "but" does not hold, for any parameter value of the model. Here c is the trading cost, k* the trading barrier, b the bubble at the trading point, q(x) the value of the resale option and η(x) the extra volatility component. At any fixed difference in beliefs x ≤ 0, the derivatives of q(x) and η(x) with respect to c, and also the derivative of b, tend to minus infinity as c goes to zero. For instance, dq(x)/dc = −h(x)/[h(k*) − h(−k*)], where h is the article's function of Proposition 2, and k* tends to 0, so the denominator vanishes. The article's own proof displays dη(x)/dc and says that it is finite as c → 0 (p.1217); the display is correct, but its denominator also goes to zero.
+
+The quantities themselves stay continuous in c. The first half of the sentence, dk*/dc → ∞, is right. We do not dispute the existence of the equilibrium or the direction of the comparative statics, and we have not checked the article's economic conclusion that a transaction tax has a limited effect on the size of the bubble: an infinite slope at c = 0 does not say how large the effect of a given cost is. The clause on p.1206 that the bubble falls "at a limited rate even near c = 0" rests on the same sentence.
+
+A repair: say that the derivatives tend to minus infinity while b, q(x) and η(x) remain continuous at c = 0 (on paper; the continuity and the limits are what Lean checks).
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that for every parameter value and every solution h of Proposition 2 the derivatives of b, q(x) and η(x) tend to minus infinity, are not bounded near c = 0 and have no one-sided value at c = 0 (`SX4.sentence_false`, `SX4.blows_b`, `SX4.blows_q`, `SX4.blows_eta`); that the three quantities are continuous at c = 0; that dk*/dc tends to infinity (`SX4.dkstar_tendsto`); and that such an h exists (`SX4.exists_h`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says. The monotonicity statements of Proposition 4 were not proved.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/scheinkman-xiong-2003-prop4-finite-derivatives/SX4.lean`](proofs/disagreements/scheinkman-xiong-2003-prop4-finite-derivatives/SX4.lean) (SHA-256: `e3e4fb1ed5f4904349d32e110f6ae436082cbadc6dccc093b901cf6a4b7a83a3`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+The text compared is the typeset journal pages in an author's copy. We found no published correction on 28 December 2026; the search was not exhaustive. If our reading of Proposition 4 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.172, 28 December 2026, 20:05 UTC
+
+Edition v53.172: Disagreements page: an eighteenth case, Scheinkman and Xiong (Journal of Political Economy, 2003), Proposition 4, whose clause that certain derivatives are always finite as the trading cost goes to zero does not hold; the rest is not disputed. The page now lists 18 cases; counts of solved problems are unchanged.
+
 ## v53.171, 28 December 2026, 16:21 UTC
 
 Edition v53.171: Disagreements case 17: the Lean file was trimmed to the declarations behind Proposition 1 (ii) and (iii). Three theorems that the page does not claim were removed and the file header was corrected; the case text is unchanged apart from the file's SHA-256.
