@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.157, 28 December 2026, 11:09 UTC
+
+Edition v53.157: Results page: a new section, Strongest results, lists ten results in the project's own ranking, made by AI sessions and not an external assessment; our own results on price correction follow below it. Problem 141 now quotes Theorem 1(iii) of Malamud and Rostek in full and says for which risk aversions and variances the example fails. Counts are unchanged.
+
 ## v53.156, 28 December 2026, 10:49 UTC
 
 Edition v53.156: Correction note, on the site under Correction notes: Theorem 2 of Synthetic Difference-in-Differences (Arkhangelsky and others, 2021), as stated in arXiv version 4 and proved in the journal's online appendix, does not hold when the number of treated units is fixed; the typeset article was not read. Hand proof and simulation, no Lean. It is not a solved open problem, so the solved list and the counts are unchanged.
