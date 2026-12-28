@@ -7,10 +7,10 @@
   <title>Problem 141: With many connected exchanges, price impacts are settled in only one way | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 141: With many connected exchanges, price impacts are settled in only one way">
-  <meta property="og:description" content="A part. The equilibrium is globally unique whenever no trader can trade the same asset in two exchanges. If some traders can, there is at most one equilibrium i">
+  <meta property="og:description" content="Yes: in every market there is at most one equilibrium. A solution need not exist, and demands that are perfectly flat are excluded by the definition.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-141-with-many-connected-exchanges-price-impacts-are-settled-in-only-one-way.html">
-  <meta name="description" content="A part. The equilibrium is globally unique whenever no trader can trade the same asset in two exchanges. If some traders can, there is at most one equilibrium i">
+  <meta name="description" content="Yes: in every market there is at most one equilibrium. A solution need not exist, and demands that are perfectly flat are excluded by the definition.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -252,23 +252,21 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 141</p>
 <h1>Problem 141: With many connected exchanges, price impacts are settled in only one way</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Malamud and Rostek, 2017</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean">Main.lean</a></p>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Malamud and Rostek, 2017</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> When assets trade in many connected exchanges, is there only one equilibrium?</div>
-<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 13: Different markets</a>.</strong> Proves global uniqueness across fragmented exchanges when no trader accesses the same asset in two venues.</div>
+<div class="chapter-box"><strong>Related to <a href="../chapters/markets.html">Chapter 13: Different markets</a>.</strong> Proves that there is at most one equilibrium across fragmented exchanges; a solution need not exist.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Semyon Malamud and Marzena Rostek, Decentralized Exchange, American Economic Review 107(11), 2017, 3320 to 3362 (<a href="https://doi.org/10.1257/aer.20140759">10.1257/aer.20140759</a>). In footnote 18 on page 3335 they write:</p>
 <blockquote class="exact-quote"><p>"While Theorem 1 only establishes the existence of an equilibrium, we conjecture that equilibrium is globally unique. This is true in all of the examples in the paper and is confirmed by extensive numerical simulations."</p></blockquote>
 <p>Risky assets are traded in several exchanges at the same time. Each trader can use some of the exchanges and not the others, and so the exchanges are connected through the traders. Everybody dislikes risk and is large enough to move prices. The <em>price impact</em> of a trader says by how much each price rises if the trader buys one unit more. It depends on how the others react to prices. But how they react depends on their own price impacts. An equilibrium is a set of price impacts that fits together: each trader expects exactly the price impact that the orders of the others produce.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>The conjecture holds for a large part of the model.</p>
-<ul>
-<li><em>If no trader can trade the same asset in two exchanges</em>, the equilibrium is globally unique. The exchanges may be connected in any way, and the traders may differ in their aversion to risk.</li>
-<li><em>If some traders can trade the same asset in two or more exchanges</em>, there is still, in every market of the article, at most one equilibrium in which the price impacts are <em>positive definite</em>. This means that whatever a trader buys or sells, also in several exchanges at once, the prices move against the trader. We do not exclude a further equilibrium in which some combination of orders moves no price.</li>
-</ul></section>
+<p>The conjecture holds. In every market of the article, price impacts that are zero for some combinations of orders included, equation (15), with inverses read as the Moore-Penrose inverses of the article's footnote 13, has at most one solution. So there is never more than one equilibrium in demand schedules that are functions of the prices, the schedules of the article's definition.</p>
+<p>A solution need not exist. With one asset traded in four exchanges and one dealer for each pair of exchanges (risk aversion 1, variance 1; every exchange has three traders) equation (15) has none, although Theorem 1(iii) of the article says that an equilibrium exists. So in such a market there is no equilibrium to be unique, and part (iii) of Theorem 1 does not hold as stated.</p>
+<p>If demands that are perfectly flat for some combination of orders were admitted, which the article's definition (demand strictly downward-sloping in each exchange, given as a function of the prices) excludes, some markets would have a second solution.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>The article compares ways to organize trade: one large exchange, several small ones, or several that are linked by a few traders. It asks how price impact and welfare change from one to the other. Such a comparison speaks about one market against another, and it is clear only if each market has one outcome. If there were two, a market could be liquid or illiquid with the same traders and the same assets, depending on what everybody expects. The theorem excludes this. In the markets it covers, expectations alone cannot make an exchange illiquid in this model: the price impacts follow from who can trade where, how the assets move together and how much the traders dislike risk.</p></section>
 <section class="section-card"><h2>An example with invented figures</h2>
-<p>One asset is traded in two exchanges. Two traders use only the first exchange, two others use only the second, and a fifth trader uses both. The variance of the value is <span class="math-inline">$1$</span>. The aversion to risk is <span class="math-inline">$1$</span> for the four and <span class="math-inline">$2$</span> for the fifth. Then there is an equilibrium in which one unit more moves the price by exactly one euro, for every trader in every exchange that the trader uses. The fifth trader can trade the same asset twice, so this is the second case above, and there is no other equilibrium with positive definite price impacts. One can also see it by computing. Suppose that everybody first expects a price impact of only one cent and trades accordingly. Then the true price impacts are between <span class="math-inline">$29$</span> and <span class="math-inline">$51$</span> cents. If everybody corrects the expectation again and again, all price impacts are within half a cent of one euro after <span class="math-inline">$10$</span> rounds. If everybody first expects <span class="math-inline">$100$</span> euros, they get there too, after <span class="math-inline">$16$</span> rounds. This way of getting there is computed for the example and is not part of the theorem.</p></section>
+<p>One asset is traded in two exchanges. Two traders use only the first exchange, two others use only the second, and a fifth trader uses both. The variance of the value is <span class="math-inline">$1$</span>. The aversion to risk is <span class="math-inline">$1$</span> for the four and <span class="math-inline">$2$</span> for the fifth. Then there is an equilibrium in which one unit more moves the price by exactly one euro, for every trader in every exchange that the trader uses. The fifth trader can trade the same asset twice, so this is the second case above, and there is no other equilibrium. One can also see it by computing. Suppose that everybody first expects a price impact of only one cent and trades accordingly. Then the true price impacts are between <span class="math-inline">$29$</span> and <span class="math-inline">$51$</span> cents. If everybody corrects the expectation again and again, all price impacts are within half a cent of one euro after <span class="math-inline">$10$</span> rounds. If everybody first expects <span class="math-inline">$100$</span> euros, they get there too, after <span class="math-inline">$16$</span> rounds. This way of getting there is computed for the example and is not part of the theorem.</p></section>
 <section class="section-card"><h2>The exact theorems</h2>
 <p>Number the assets in all exchanges, so that the same asset in two exchanges counts twice, and let <span class="math-inline">$N(i)$</span> be those that trader <span class="math-inline">$i$</span> can trade. Let <span class="math-inline">$V_{N(i)}$</span> be the covariance matrix of the assets in <span class="math-inline">$N(i)$</span>, let <span class="math-inline">$\alpha_i\gt0$</span> be the aversion to risk, and let <span class="math-inline">$\Lambda_i$</span> be the matrix of price impacts. By Theorem 1 of the article the price impacts of an equilibrium are the solutions of</p>
 <div class="formula-block"><code>\Lambda_i=\left(\left(\sum_{j\neq i}\left(\alpha_j\bar{V}_{N(j)}+\bar{\Lambda}_j\right)^{-1}\right)^{-1}\right)_{N(i)}\qquad\text{for every trader }i,</code></div>
@@ -277,15 +275,31 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <li><em>First theorem.</em> If every <span class="math-inline">$V_{N(i)}$</span> is positive definite, there is at most one solution. In this case all price impacts of an equilibrium are positive definite, by Theorem 1 of the article, and an equilibrium exists. So there is exactly one.</li>
 <li><em>Second theorem.</em> Let every <span class="math-inline">$V_{N(i)}$</span> be positive semidefinite, and let at least three traders be active in every exchange, as the article assumes throughout. Then there is at most one solution in which every <span class="math-inline">$\Lambda_i$</span> is positive definite.</li>
 </ul>
-<p>The matrix <span class="math-inline">$V_{N(i)}$</span> is positive definite exactly if trader <span class="math-inline">$i$</span> cannot trade the same asset in two exchanges, because the article assumes that no asset can be copied by a combination of the others.</p></section>
+<p>The matrix <span class="math-inline">$V_{N(i)}$</span> is positive definite exactly if trader <span class="math-inline">$i$</span> cannot trade the same asset in two exchanges, because the article assumes that no asset can be copied by a combination of the others.</p>
+<p><em>Third theorem.</em> Let the covariance matrix of the assets be positive definite, let every aversion to risk be above zero and let at least three traders be active in every exchange. Read both inverses as Moore-Penrose inverses, written with a plus sign. Then the equation below has at most one solution with positive semidefinite price impacts, singular ones included.</p>
+<div class="formula-block"><code>\Lambda_i=\left(\left(\sum_{j\neq i}\overline{\left(\alpha_jV_{N(j)}+\Lambda_j\right)^{+}}\right)^{+}\right)_{N(i)}\qquad\text{for every trader }i,</code></div></section>
 <section class="section-card"><h2>What it does not say</h2>
-<p>The conjecture is for all markets of the article, and these include markets where everybody trades one asset in several exchanges. For such markets the article says only that price impacts are positive semidefinite. If one of them is singular, that is, not positive definite, the inverse in the equation needs a reading of its own, and our theorems do not apply. In some markets with many links between the exchanges, our computations came close to such a case. So equilibria with singular price impacts are left open, and the conjecture is not settled as a whole. The theorems are about equilibria with demands that are linear in the price, as in the article.</p></section>
+<p>It does not say that every market has an equilibrium; see the four exchanges above. The theorems are about equilibria with demands that are linear in the price, as in the article.</p></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p>The theorems to read are <code>global_uniqueness</code> and <code>global_uniqueness_singular_V</code> in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean">Main.lean</a>. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no <code>sorry</code>) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean</code>. The file starts from the equation above. That this equation describes the equilibria is Theorem 1 of the article and is not in the file. For each theorem the file also has a market that meets all its conditions. For the second it is the market of the example.</p>
+<p>Lean checks the uniqueness (at least three traders in every exchange, positive definite covariance of the assets, positive risk aversions, positive semidefinite price impacts) and the four-exchange market without a solution, from equation (15), with standard axioms only. Not formalised: that equation (15) describes the equilibria (Theorem 1(i) and (ii) of the article), that inverting a matrix on a trader's exchanges and then filling with zeros is the Moore-Penrose inverse of the filled matrix, the reading of the outer inverse the same way (footnote 13 is stated for the inner one), the second solution with flat demands, and the general existence condition, which are argued on paper only. Checked by a second AI reviewer; not refereed. The theorems to read are <code>global_uniqueness_pseudoinverse</code> and <code>no_solution_four_exchanges</code> in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean">Main.lean</a>. To run it, in the folder <code>proofs/lean</code>: <code>lake exe cache get</code>, then <code>lake env lean ../open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean</code>.</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (1763 lines)</summary><pre><code>import Mathlib.LinearAlgebra.Matrix.PosDef
+<details class="lean-preview"><summary>Preview Lean code (3308 lines)</summary><pre><code>import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# At most one equilibrium, singular price impacts included
+
+The theorem to read is `global_uniqueness_pseudoinverse` near the end of this file: equation (15)
+of Malamud and Rostek (2017, p. 3334), both inverses read as Moore-Penrose inverses (footnote 13),
+has at most one positive semidefinite solution. The definitions it uses are `IsPInv`, `pinv`,
+`assetMap`, `placeCov`, `IsSolution15`, and `lift`, `proj` from the first part.
+The first part of the file is the earlier file on positive definite price impacts, unchanged.
+`example_pseudoinverse_valid` is a market meeting all hypotheses, with singular price impacts.
+`no_solution_four_exchanges` is a market with no solution.
+-/
 
 /-!
 # Malamud &amp; Rostek (2017): Global Uniqueness of Decentralized Exchange Equilibrium (eq. 15)
@@ -349,27 +363,13 @@ lemma real_posDef_smul {A : Matrix n n ℝ} (hA : A.PosDef) {c : ℝ} (hc : 0 &l
     (c • A).PosDef := by
   rw [posDef_iff_dotProduct_mulVec]
   refine ⟨real_smul_isHermitian hA.1 c, fun v hv =&gt; ?_⟩
-  simp only [star_trivial, smul_mulVec, dotProduct_smul, smul_eq_mul]
-  exact mul_pos hc (by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hv)
-
-omit [DecidableEq n] in
-lemma real_posDef_add {A B : Matrix n n ℝ} (hA : A.PosDef) (hB : B.PosDef) :
-    (A + B).PosDef := by
-  rw [posDef_iff_dotProduct_mulVec]
-  refine ⟨hA.1.add hB.1, fun v hv =&gt; ?_⟩
-  simp only [star_trivial, add_mulVec, dotProduct_add]
-  exact add_pos (by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hv)
-    (by simpa only [star_trivial] using hB.dotProduct_mulVec_pos hv)
-
-omit [Fintype n] [DecidableEq n] in
-lemma real_isHermitian_transpose {A : Matrix n n ℝ} (hA : A.IsHermitian) : Aᵀ = A := by
--- ... (1683 more lines on GitHub)</code></pre></details></section>
+-- ... (3228 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>The model, the equation and the existence of an equilibrium are from Malamud and Rostek. They also show uniqueness when everybody trades in one exchange (Proposition 1), and for almost all parameters that no other equilibrium lies close by (Theorem 1). The way of the first proof is known mathematics: maps that preserve an order and grow less than in proportion have at most one fixed point (Thompson 1963, Krasnosel'skii 1964; there is a book by Lemmens and Nussbaum, 2012). In the second case the map can grow in proportion in some directions, and the condition of three traders in every exchange takes care of these.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>On 26 December 2026 we went through the <span class="math-inline">$173$</span> works that OpenCitations lists as citing the article, among them the later papers by Rostek and Yoon, by Glebkin and Malamud, and by Chen and Duffie, by title and author. We found no earlier proof and no counterexample. The survey by Rostek and Yoon in the Journal of Economic Literature (2025) and other papers behind paywalls were not read.</p></section>
+<p>On 26 December 2026 we went through the <span class="math-inline">$173$</span> works that OpenCitations lists as citing the article, among them the later papers by Rostek and Yoon, by Glebkin and Malamud, and by Chen and Duffie, by title and author. We found no earlier proof and no counterexample. The survey by Rostek and Yoon in the Journal of Economic Literature (2025) and other papers behind paywalls were not read. On 28 December 2026 we found no earlier proof and no counterexample to the existence statement (web search, the free survey by Rostek and Yoon, titles of recent citing works, hexagonmath.org); this is not an exhaustive search.</p></section>
 <section class="section-card"><h2>The proof</h2>
-<p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF.md">PROOF.md</a>. An AI session that had no part in the first proof held the formal statement against the printed words. The same session proposed the proof of the second theorem, and another one checked it. No human referee has examined it.</p></section>
+<p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF.md">PROOF.md</a> (positive definite price impacts) and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF-COMPLETE.md">PROOF-COMPLETE.md</a> (all price impacts). AI sessions that had no part in the proofs checked them. No human referee has examined them.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>

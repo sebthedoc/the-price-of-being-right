@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.117, 28 December 2026, 00:29 UTC
+
+Edition v53.117: Problem 141 goes from part to solved: in the model of Malamud and Rostek (2017), equation (15), with inverses read as Moore-Penrose inverses, has at most one solution in every market, so there is never more than one equilibrium in demand schedules that are functions of the prices (Lean-checked from the equation). A solution need not exist, and if perfectly flat demands were admitted, which the article's definition excludes, some markets would have a second one. Counts: 224 solved, 169 in full and 55 in part.
+
 ## v53.116, 28 December 2026, 00:28 UTC
 
 Edition v53.116: Addition to card T2-63: Corollary 2 of Rostek and Yoon (Econometrica 2021) does not hold as stated, in either direction between its statements (ii) and (iii); an ex post equilibrium exists exactly when the inverse covariance matrix is a sum of positive definite blocks, one for each exchange. Lean checks this from the traders' first-order conditions; the step from equilibrium to those conditions is not formalised.
