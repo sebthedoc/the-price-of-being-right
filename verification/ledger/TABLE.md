@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5895 items, 11220 records.
+5896 items, 11221 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 208 |
+| changed | 209 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -27,6 +27,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `165` | Breon-Drish conjecture: true with clearing in every state, false with probability one | proof-read | 2026-12-28 03:33 | claude-sonnet-5-6 | pass | 1 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
 | `200` | Instant arbitrage with jumps, paper-proof addition | proof-read | 2026-12-28 03:48 | claude-sonnet-5-6 | pass | 1 |
+| `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |
