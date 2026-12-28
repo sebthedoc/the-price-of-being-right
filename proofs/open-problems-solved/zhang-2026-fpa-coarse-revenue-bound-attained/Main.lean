@@ -16,6 +16,8 @@ the article's bound. Theorem numbers are those of PROOF-GENERAL.md.
 * Theorem 4: `B59.attained_iff_common`; also `B59.attained_only_if_common` (common marginal).
 * Theorem 5: `B59.guarantee_tendsto_mean` (many buyers).
 * Theorem 6: `B59.reserve_bound`, `B59.reserve_strict`, `B59.reserve_pos` (reserve price).
+* `B59.exists_reserve_equilibrium`: an equilibrium with reserve `r > 0` exists for every prior;
+  `B59.reserve_guarantee_bound`, `B59.reserve_guarantee_strict`: Theorem 6 for the infimum itself.
 * `B59.example_two_bidders`: the guarantee is `1 - 2/e` for two bidders with value 1.
 
 In Theorems 3 and 4 the marginals are only assumed to have no atoms (the article assumes densities).
@@ -9439,6 +9441,442 @@ theorem reserve_pos (hN : 2 ≤ N) (hv : Supported V π) (i : Fin N) (hi : 0 < �
 
 end Reserve
 
+end
+end B59
+
+end
+
+section
+/-! ## A reserve-price equilibrium exists (complements Theorem 6)
+
+In every state a buyer with the highest value bids the second value, or the reserve if that is
+higher; the other buyers mix below, never above their own values, so that lowering the winning bid
+does not pay. -/
+
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped Topology ENNReal
+
+namespace B59
+
+set_option linter.all false
+
+noncomputable section
+
+section ReserveExists
+
+variable {N : ℕ} [NeZero N] (hN : 2 ≤ N)
+
+/-- A buyer with the highest value (the first one). -/
+def topBuyer (v : Fin N → ℝ) : Fin N :=
+  (Finset.univ.filter fun i => v i = top v).min'
+    (Finset.card_pos.1 (card_top_pos v))
+
+lemma topBuyer_spec (v : Fin N → ℝ) : v (topBuyer v) = top v := by
+  have h := Finset.min'_mem (Finset.univ.filter fun i => v i = top v)
+    (Finset.card_pos.1 (card_top_pos v))
+  exact (Finset.mem_filter.1 h).2
+
+lemma topBuyer_le {v : Fin N → ℝ} {i : Fin N} (h : v i = top v) : topBuyer v ≤ i :=
+  Finset.min'_le (Finset.univ.filter fun j => v j = top v) i
+    (by rw [Finset.mem_filter]; exact ⟨Finset.mem_univ i, h⟩)
+
+lemma measurableSet_topBuyer (i : Fin N) : MeasurableSet {v : Fin N → ℝ | topBuyer v = i} := by
+  have e : {v : Fin N → ℝ | topBuyer v = i}
+      = {v | v i = top v} ∩ ⋂ j, {v | v j = top v → i ≤ j} := by
+    ext v
+    simp only [mem_setOf_eq, mem_inter_iff, mem_iInter]
+    constructor
+    · rintro rfl
+      exact ⟨topBuyer_spec v, fun j hj => topBuyer_le hj⟩
+    · rintro ⟨h1, h2⟩
+      refine le_antisymm (topBuyer_le h1) ?_
+      exact h2 _ (topBuyer_spec v)
+  rw [e]
+  have hm : ∀ j : Fin N, MeasurableSet {v : Fin N → ℝ | v j = top v} := fun j =>
+    measurableSet_eq_fun (measurable_pi_apply j) measurable_top
+  refine (hm i).inter (MeasurableSet.iInter fun j => ?_)
+  by_cases h : i ≤ j
+  · simp [h]
+  · have : {v : Fin N → ℝ | v j = top v → i ≤ j} = {v | v j = top v}ᶜ := by
+      ext v; simp [h]
+    rw [this]; exact (hm j).compl
+
+lemma measurable_topBuyer : Measurable (topBuyer : (Fin N → ℝ) → Fin N) :=
+  measurable_to_countable' fun i => measurableSet_topBuyer i
+
+/-- The second value: the highest value of the others. -/
+def second (v : Fin N → ℝ) : ℝ := others (topBuyer v) hN v
+
+lemma measurable_second : Measurable (second hN) := by
+  have h : Measurable fun p : (Fin N → ℝ) × Fin N => others p.2 hN p.1 :=
+    measurable_from_prod_countable_left fun i => measurable_others hN i
+  exact h.comp (measurable_id.prodMk measurable_topBuyer)
+
+/-- The mixed bid at rank `u`. -/
+def mix (v : Fin N → ℝ) (u : ℝ) : ℝ := max (top v - (top v - second hN v) / u) 0
+
+/-- The bids in state `v` at rank `u`, with reserve `r`. -/
+def resBid (r : ℝ) (p : (Fin N → ℝ) × ℝ) (i : Fin N) : ℝ :=
+  if i = topBuyer p.1 then (if r ≤ top p.1 then max (second hN p.1) r else 0)
+  else (if r ≤ second hN p.1 then min (mix hN p.1 p.2) (p.1 i) else 0)
+
+lemma measurable_resBid (r : ℝ) : Measurable (resBid hN r) := by
+  refine measurable_pi_iff.2 fun i => ?_
+  have h1 : Measurable fun p : (Fin N → ℝ) × ℝ => top p.1 := measurable_top.comp measurable_fst
+  have h2 : Measurable fun p : (Fin N → ℝ) × ℝ => second hN p.1 :=
+    (measurable_second hN).comp measurable_fst
+  refine Measurable.ite ?_ ?_ ?_
+  · have : {p : (Fin N → ℝ) × ℝ | i = topBuyer p.1} = Prod.fst ⁻¹' {v | topBuyer v = i} := by
+      ext p; simp [eq_comm]
+    rw [this]; exact measurable_fst (measurableSet_topBuyer i)
+  · exact Measurable.ite (measurableSet_le measurable_const h1) (h2.max measurable_const)
+      measurable_const
+  · refine Measurable.ite (measurableSet_le measurable_const h2) ?_ measurable_const
+    unfold mix
+    exact ((h1.sub ((h1.sub h2).div measurable_snd)).max measurable_const).min
+      ((measurable_pi_apply i).comp measurable_fst)
+
+lemma measurable_payR (r : ℝ) (i : Fin N) :
+    Measurable fun z : (Fin N → ℝ) × (Fin N → ℝ) => payR r i z.1 z.2 := by
+  refine Measurable.ite (measurableSet_le measurable_const
+    ((measurable_pi_apply i).comp measurable_snd)) ?_ measurable_const
+  exact ((measurable_share i).comp measurable_snd).mul
+    (((measurable_pi_apply i).comp measurable_fst).sub
+      ((measurable_pi_apply i).comp measurable_snd))
+
+lemma abs_payR_le {V r : ℝ} {i : Fin N} {v a : Fin N → ℝ} (hv : v i ∈ Icc 0 V)
+    (ha : a i ∈ Icc 0 V) : |payR r i v a| ≤ V := by
+  have hV : 0 ≤ V := hv.1.trans hv.2
+  unfold payR pay
+  split
+  · rw [abs_mul, abs_of_nonneg (share_nonneg _ _)]
+    refine (mul_le_of_le_one_left (abs_nonneg _) (share_le_one _ _)).trans ?_
+    exact abs_le.2 ⟨by linarith [hv.1, ha.2], by linarith [hv.2, ha.1]⟩
+  · simpa using hV
+
+/-- A buyer whose bid is below somebody else's gets nothing. -/
+lemma share_zero_of_lt {a : Fin N → ℝ} {i j : Fin N} (h : a i < a j) : share a i = 0 :=
+  if_neg (h.trans_le (le_top a j)).ne
+
+include hN in
+/-- In every state no fixed bid beats the prescribed bids, averaged over the rank. -/
+lemma state_obey {V r : ℝ} (hr : 0 < r) {v : Fin N → ℝ} (hv : ∀ i, v i ∈ Icc 0 V)
+    (i : Fin N) (d : ℝ) (hd : d ∈ Icc 0 V) :
+    (∀ᵐ u ∂volume.restrict (Ioc (0:ℝ) 1), ∀ j, resBid hN r (v, u) j ∈ Icc 0 V) ∧
+      ∫ u in Ioc (0:ℝ) 1, payR r i v (Function.update (resBid hN r (v, u)) i d)
+        ≤ ∫ u in Ioc (0:ℝ) 1, payR r i v (resBid hN r (v, u)) := by
+  set U := volume.restrict (Ioc (0:ℝ) 1) with hU
+  haveI : IsProbabilityMeasure U := ⟨by simp [hU]⟩
+  set w := topBuyer v with hw
+  set s := second hN v with hs
+  set M := top v with hM
+  have hwM : v w = M := topBuyer_spec v
+  have hsM : s ≤ M := others_le_top hN w v
+  have hs0 : 0 ≤ s := others_nonneg hN w fun j => (hv j).1
+  have hMV : M ≤ V := (top_mem hv).2
+  have hvs : ∀ j, j ≠ w → v j ≤ s := fun j hj => le_others hN hj v
+  have hU1 : ∀ᵐ u ∂U, u ∈ Ioo (0:ℝ) 1 := by
+    rw [hU, ← restrict_Ioo_eq_restrict_Ioc]
+    exact ae_restrict_mem measurableSet_Ioo
+  have hmix : ∀ u ∈ Ioo (0:ℝ) 1, 0 ≤ mix hN v u ∧ mix hN v u ≤ s ∧ (s < M → 0 < s →
+      mix hN v u < s) := by
+    intro u hu
+    have h1 : M - s ≤ (M - s) / u := by
+      rw [le_div_iff₀ hu.1]
+      exact mul_le_of_le_one_right (by linarith) hu.2.le
+    refine ⟨le_max_right _ _, max_le (by rw [← hM, ← hs]; linarith) hs0, fun h h' => ?_⟩
+    refine max_lt ?_ h'
+    have h2 : M - s < (M - s) / u := by
+      rw [lt_div_iff₀ hu.1]
+      exact mul_lt_of_lt_one_right (by linarith) hu.2
+    rw [← hM, ← hs]; linarith
+  have hBw : ∀ u, resBid hN r (v, u) w = if r ≤ M then max s r else 0 := fun u => if_pos rfl
+  have hBo : ∀ u j, j ≠ w → resBid hN r (v, u) j
+      = if r ≤ s then min (mix hN v u) (v j) else 0 := fun u j hj => if_neg hj
+  have hbids : ∀ᵐ u ∂U, ∀ j, resBid hN r (v, u) j ∈ Icc 0 V := by
+    filter_upwards [hU1] with u hu j
+    rcases eq_or_ne j w with rfl | hj
+    · rw [hBw]
+      split
+      · rename_i h
+        exact ⟨hs0.trans (le_max_left _ _), (max_le hsM h).trans hMV⟩
+      · exact ⟨le_rfl, hd.1.trans hd.2⟩
+    · rw [hBo u j hj]
+      split
+      · exact ⟨le_min (hmix u hu).1 (hv j).1, (min_le_right _ _).trans (hv j).2⟩
+      · exact ⟨le_rfl, hd.1.trans hd.2⟩
+  refine ⟨hbids, ?_⟩
+  -- integrability
+  have hBm : Measurable fun u => resBid hN r (v, u) :=
+    (measurable_resBid hN r).comp measurable_prodMk_left
+  have hint : ∀ a : ℝ → Fin N → ℝ, Measurable a → (∀ᵐ u ∂U, a u i ∈ Icc 0 V) →
+      Integrable (fun u => payR r i v (a u)) U := by
+    intro a ha h
+    refine Integrable.of_bound ((measurable_payR r i).comp
+      (measurable_const.prodMk ha)).aestronglyMeasurable V ?_
+    filter_upwards [h] with u hu
+    rw [Real.norm_eq_abs]; exact abs_payR_le (hv i) hu
+  have hupd : Measurable fun u => Function.update (resBid hN r (v, u)) i d := by
+    refine measurable_pi_iff.2 fun j => ?_
+    rcases eq_or_ne j i with rfl | hj
+    · simp only [Function.update_self]; exact measurable_const
+    · simp only [Function.update_of_ne hj]; exact (measurable_pi_apply j).comp hBm
+  have hie : Integrable (fun u => payR r i v (resBid hN r (v, u))) U :=
+    hint _ hBm (by filter_upwards [hbids] with u hu using hu i)
+  have hid : Integrable (fun u => payR r i v (Function.update (resBid hN r (v, u)) i d)) U :=
+    hint _ hupd (ae_of_all _ fun u => by simpa only [Function.update_self] using hd)
+  have hpay : ∀ a : Fin N → ℝ, payR r i v (Function.update a i d)
+      = if r ≤ d then share (Function.update a i d) i * (v i - d) else 0 := fun a => by
+    simp only [payR, pay, Function.update_self]
+  rcases ne_or_eq i w with hiw | hiw
+  · -- a buyer who does not have the chosen highest value
+    have h1 : ∫ u, payR r i v (Function.update (resBid hN r (v, u)) i d) ∂U ≤ 0 := by
+      refine integral_nonpos_of_ae (ae_of_all _ fun u => ?_)
+      beta_reduce
+      rw [hpay]
+      split
+      swap
+      · exact le_rfl
+      rename_i hrd
+      by_cases h : v i - d ≤ 0
+      · exact mul_nonpos_of_nonneg_of_nonpos (share_nonneg _ _) h
+      have h := not_le.1 h
+      have hrM : r ≤ M := by
+        have : v i ≤ M := le_top v i
+        linarith
+      rw [share_zero_of_lt (j := w) (by
+        rw [Function.update_self, Function.update_of_ne hiw.symm, hBw, if_pos hrM]
+        have := hvs i hiw
+        have := le_max_left s r
+        linarith), zero_mul]
+      exact le_rfl
+    have h2 : 0 ≤ ∫ u, payR r i v (resBid hN r (v, u)) ∂U := by
+      refine integral_nonneg_of_ae (ae_of_all _ fun u => ?_)
+      beta_reduce
+      unfold payR pay
+      split
+      swap
+      · exact le_rfl
+      refine mul_nonneg (share_nonneg _ _) (sub_nonneg.2 ?_)
+      rw [hBo u i hiw]
+      split
+      · exact min_le_right _ _
+      · exact (hv i).1
+    exact h1.trans h2
+  -- the chosen buyer with the highest value
+  subst i
+  by_cases hrM : r ≤ M
+  swap
+  · have h0 : ∀ u, payR r w v (resBid hN r (v, u)) = 0 := fun u => by
+      rw [payR, hBw, if_neg hrM, if_neg (not_le.2 hr)]
+    have h1 : ∫ u, payR r w v (Function.update (resBid hN r (v, u)) w d) ∂U ≤ 0 := by
+      refine integral_nonpos_of_ae (ae_of_all _ fun u => ?_)
+      beta_reduce
+      rw [hpay]
+      split
+      · exact mul_nonpos_of_nonneg_of_nonpos (share_nonneg _ _)
+          (by rw [hwM]; linarith [not_le.1 hrM])
+      · exact le_rfl
+    simpa only [h0, integral_zero] using h1
+  set p := max s r with hp
+  have hpM : p ≤ M := max_le hsM hrM
+  have heq : ∫ u, payR r w v (resBid hN r (v, u)) ∂U = M - p := by
+    have : ∀ᵐ u ∂U, payR r w v (resBid hN r (v, u)) = M - p := by
+      filter_upwards [hU1] with u hu
+      have hb : resBid hN r (v, u) w = p := by rw [hBw, if_pos hrM]
+      rw [payR, hb, if_pos (le_max_right s r), pay, hb, hwM]
+      rcases hpM.eq_or_lt with h | h
+      · rw [h, sub_self, mul_zero]
+      have hlt : ∀ j, j ≠ w → resBid hN r (v, u) j < p := by
+        intro j hj
+        rw [hBo u j hj]
+        split
+        · rename_i h'
+          have hps : p = s := max_eq_left h'
+          rw [hps] at h ⊢
+          exact (min_le_left _ _).trans_lt ((hmix u hu).2.2 h (hr.trans_le h'))
+        · exact hr.trans_le (le_max_right _ _)
+      have htop : top (resBid hN r (v, u)) = p := by
+        refine le_antisymm (top_le fun j => ?_) (hb ▸ le_top _ w)
+        rcases eq_or_ne j w with rfl | hj
+        · exact hb.le
+        · exact (hlt j hj).le
+      have hf : (Finset.univ.filter fun j => resBid hN r (v, u) j = p) = {w} := by
+        ext j
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+        refine ⟨fun hj => ?_, fun hj => hj ▸ hb⟩
+        by_contra c
+        exact (hlt j c).ne hj
+      rw [share, hb, htop, if_pos rfl, hf, Finset.card_singleton, Nat.cast_one, inv_one, one_mul]
+    rw [integral_congr_ae this, integral_const, probReal_univ, one_smul]
+  rw [heq]
+  have hconst : ∀ f : ℝ → ℝ, Integrable f U → (∀ᵐ u ∂U, f u ≤ M - p) → ∫ u, f u ∂U ≤ M - p := by
+    intro f hf h
+    have := integral_mono_ae hf (integrable_const (M - p)) h
+    simpa using this
+  rcases lt_or_ge d r with hdr | hdr
+  · refine hconst _ hid (ae_of_all _ fun u => ?_)
+    rw [hpay, if_neg (not_le.2 hdr)]
+    linarith
+  rcases le_or_gt p d with hpd | hpd
+  · refine hconst _ hid (ae_of_all _ fun u => ?_)
+    rw [hpay, if_pos hdr, hwM]
+    rcases le_or_gt d M with h | h
+    · exact (mul_le_of_le_one_left (by linarith) (share_le_one _ _)).trans (by linarith)
+    · exact (mul_nonpos_of_nonneg_of_nonpos (share_nonneg _ _) (by linarith)).trans
+        (by linarith)
+  -- a lower bid: it wins only if the mixed bid is not above it
+  have hrs : r ≤ s := by
+    by_contra h
+    have : p = r := max_eq_right (not_le.1 h).le
+    linarith
+  have hps : p = s := max_eq_left hrs
+  have hds : d < s := hps ▸ hpd
+  have hdM : 0 < M - d := by linarith
+  set a := (M - s) / (M - d) with ha
+  have ha0 : 0 ≤ a := div_nonneg (by linarith) hdM.le
+  have ha1 : a ≤ 1 := (div_le_one hdM).2 (by linarith)
+  obtain ⟨j, hjw, hjs⟩ : ∃ j, j ≠ w ∧ v j = s := by
+    have hne : (Finset.univ.erase w).Nonempty := by
+      haveI : Nontrivial (Fin N) := Fin.nontrivial_iff_two_le.2 hN
+      obtain ⟨j, hj⟩ := exists_ne w
+      exact ⟨j, Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩⟩
+    obtain ⟨j, hj, e⟩ := Finset.exists_mem_eq_sup' hne v
+    exact ⟨j, (Finset.mem_erase.1 hj).1, e.symm⟩
+  have i2 : Integrable ((Iic a).indicator fun _ => M - d) U :=
+    (integrable_const (M - d)).indicator measurableSet_Iic
+  have b := integral_mono_ae hid i2 (by
+    filter_upwards [hU1] with u hu
+    rw [hpay, if_pos hdr, hwM]
+    by_cases h : mix hN v u ≤ d
+    · have hua : u ∈ Iic a := by
+        have h1 : M - (M - s) / u ≤ d := (le_max_left _ _).trans h
+        have h2 : M - d ≤ (M - s) / u := by linarith
+        rw [le_div_iff₀ hu.1] at h2
+        show u ≤ a
+        rw [ha, le_div_iff₀ hdM, mul_comm]
+        exact h2
+      rw [indicator_of_mem hua]
+      exact mul_le_of_le_one_left hdM.le (share_le_one _ _)
+    · have hjb : resBid hN r (v, u) j = mix hN v u := by
+        rw [hBo u j hjw, if_pos hrs, hjs, min_eq_left (hmix u hu).2.1]
+      rw [share_zero_of_lt (j := j) (by
+        rw [Function.update_self, Function.update_of_ne hjw, hjb]
+        exact not_le.1 h), zero_mul]
+      exact indicator_nonneg (fun _ _ => hdM.le) _)
+  have hUa : U.real (Iic a) = a := by
+    rw [hU, measureReal_restrict_apply measurableSet_Iic,
+      show Iic a ∩ Ioc (0:ℝ) 1 = Ioc 0 a by
+        ext u
+        simp only [mem_inter_iff, mem_Iic, mem_Ioc]
+        exact ⟨fun h => ⟨h.2.1, h.1⟩, fun h => ⟨h.2, h.1, h.2.trans ha1⟩⟩,
+      Real.volume_real_Ioc_of_le ha0, sub_zero]
+  rw [integral_indicator_const _ measurableSet_Iic, hUa, smul_eq_mul, ha,
+    div_mul_cancel₀ _ hdM.ne', ← hps] at b
+  exact b
+
+variable {V : ℝ} {π : Measure (Fin N → ℝ)} [IsProbabilityMeasure π]
+
+include hN in
+/-- **An equilibrium with reserve price exists**, for every prior and every reserve `r > 0`. -/
+theorem exists_reserve_equilibrium (hv : Supported V π) {r : ℝ} (hr : 0 < r) :
+    ∃ σ, IsBCCEr r V π σ := by
+  set U := volume.restrict (Ioc (0:ℝ) 1) with hU
+  haveI : IsProbabilityMeasure U := ⟨by simp [hU]⟩
+  set f : (Fin N → ℝ) × ℝ → (Fin N → ℝ) × (Fin N → ℝ) :=
+    fun p => (p.1, resBid hN r p) with hf
+  have hfm : Measurable f := measurable_fst.prodMk (measurable_resBid hN r)
+  have hV : 0 ≤ V := by
+    obtain ⟨v, h⟩ := hv.exists
+    exact (h 0).1.trans (h 0).2
+  have h0V : (0:ℝ) ∈ Icc 0 V := ⟨le_rfl, hV⟩
+  have hbm : MeasurableSet {p : (Fin N → ℝ) × ℝ | ∀ j, resBid hN r p j ∈ Icc 0 V} := by
+    rw [setOf_forall]
+    exact MeasurableSet.iInter fun j =>
+      ((measurable_pi_apply j).comp (measurable_resBid hN r)) measurableSet_Icc
+  have hbids : ∀ᵐ p ∂π.prod U, ∀ j, resBid hN r p j ∈ Icc 0 V := by
+    refine (Measure.ae_prod_iff_ae_ae hbm).2 ?_
+    filter_upwards [hv] with v hvv using (state_obey hN hr hvv 0 0 h0V).1
+  have hzv : ∀ᵐ p ∂π.prod U, ∀ j, p.1 j ∈ Icc 0 V := Measure.quasiMeasurePreserving_fst.ae hv
+  refine ⟨(π.prod U).map f, ?_, ?_, ?_, ?_⟩
+  · exact ⟨by rw [Measure.map_apply hfm MeasurableSet.univ, preimage_univ, measure_univ]⟩
+  · rw [Measure.map_map measurable_fst hfm]
+    exact (measurePreserving_fst (μ := π) (ν := U)).map_eq
+  · refine (ae_map_iff hfm.aemeasurable ?_).2 hbids
+    have : {z : (Fin N → ℝ) × (Fin N → ℝ) | ∀ j, z.2 j ∈ Icc 0 V}
+        = ⋂ j, (fun z => z.2 j) ⁻¹' Icc 0 V := by
+      ext z; simp
+    rw [this]
+    exact MeasurableSet.iInter fun j =>
+      ((measurable_pi_apply j).comp measurable_snd) measurableSet_Icc
+  intro i d hd
+  have hum : Measurable fun z : (Fin N → ℝ) × (Fin N → ℝ) => (z.1, Function.update z.2 i d) := by
+    refine measurable_fst.prodMk (measurable_pi_iff.2 fun j => ?_)
+    rcases eq_or_ne j i with rfl | hj
+    · simp only [Function.update_self]; exact measurable_const
+    · simp only [Function.update_of_ne hj]; exact (measurable_pi_apply j).comp measurable_snd
+  have m1 : Measurable fun z : (Fin N → ℝ) × (Fin N → ℝ) =>
+      payR r i z.1 (Function.update z.2 i d) := (measurable_payR r i).comp hum
+  rw [integral_map hfm.aemeasurable m1.aestronglyMeasurable,
+    integral_map hfm.aemeasurable (measurable_payR r i).aestronglyMeasurable]
+  have i1 : Integrable (fun p => payR r i (f p).1 (Function.update (f p).2 i d)) (π.prod U) := by
+    refine Integrable.of_bound (m1.comp hfm).aestronglyMeasurable V ?_
+    filter_upwards [hzv] with p hp
+    rw [Real.norm_eq_abs]
+    exact abs_payR_le (hp i) (by rw [Function.update_self]; exact hd)
+  have i2 : Integrable (fun p => payR r i (f p).1 (f p).2) (π.prod U) := by
+    refine Integrable.of_bound ((measurable_payR r i).comp hfm).aestronglyMeasurable V ?_
+    filter_upwards [hzv, hbids] with p hp hb
+    rw [Real.norm_eq_abs]
+    exact abs_payR_le (hp i) (hb i)
+  rw [integral_prod _ i1, integral_prod _ i2]
+  refine integral_mono_ae i1.integral_prod_left i2.integral_prod_left ?_
+  filter_upwards [hv] with v hvv
+  exact (state_obey hN hr hvv i d hd).2
+
+/-- The revenue guarantee with reserve price `r`: the infimum of revenue over all equilibria. -/
+def guaranteeR (r V : ℝ) (π : Measure (Fin N → ℝ)) : ℝ :=
+  sInf (revenueR r '' {σ | IsBCCEr r V π σ})
+
+include hN in
+/-- **Theorem 6 for the guarantee itself**: since equilibria exist, the bound of `reserve_bound`
+holds for the infimum of revenue. -/
+theorem reserve_guarantee_bound (hv : Supported V π) {K : ℝ} (hK : 0 < K)
+    (hroot : mN π - N * K = Ry V π K) (hKm : K < mean (avgLaw π)) :
+    ∃ q0, 0 < q0 ∧ q0 < 1 ∧ Phi (avgLaw π) V q0 = K ∧ (∀ q, q0 < q → K < Phi (avgLaw π) V q) ∧
+      -Real.log q0 < N ∧ 0 < sInf (qf (avgLaw π) V '' Ioi q0) ∧ ∀ ε > 0, ∀ᶠ r in 𝓝[>] (0:ℝ),
+        Ry V π K + (1 + -Real.log q0 / N / (1 - -Real.log q0 / N)) * K * r
+          / (N * sInf (qf (avgLaw π) V '' Ioi q0)) - ε * r ≤ guaranteeR r V π := by
+  obtain ⟨q0, h0, h1, h2, h3, h4, h5, h⟩ := reserve_bound hN hv hK hroot hKm
+  refine ⟨q0, h0, h1, h2, h3, h4, h5, fun ε hε => ?_⟩
+  filter_upwards [h ε hε, self_mem_nhdsWithin] with r hr hr0
+  obtain ⟨σ, hσ⟩ := exists_reserve_equilibrium hN hv (show (0:ℝ) < r from hr0)
+  refine le_csInf ⟨_, σ, hσ, rfl⟩ ?_
+  rintro _ ⟨σ', hσ', rfl⟩
+  exact hr σ' hσ'
+
+include hN in
+/-- A small reserve raises the guarantee strictly above `R(K)`. -/
+theorem reserve_guarantee_strict (hv : Supported V π) {K : ℝ} (hK : 0 < K)
+    (hroot : mN π - N * K = Ry V π K) (hKm : K < mean (avgLaw π)) :
+    ∀ᶠ r in 𝓝[>] (0:ℝ), Ry V π K < guaranteeR r V π := by
+  obtain ⟨q0, h0, h1, -, -, hLN, ht0, h⟩ := reserve_guarantee_bound hN hv hK hroot hKm
+  have hNr : (0:ℝ) < N := Nat.cast_pos.2 (by omega)
+  set t := sInf (qf (avgLaw π) V '' Ioi q0)
+  set lam := -Real.log q0 / N / (1 - -Real.log q0 / N) with hlam
+  have hlam0 : 0 ≤ lam := by
+    have a : -Real.log q0 / N < 1 := (div_lt_one hNr).2 hLN
+    exact div_nonneg (div_nonneg (neg_nonneg.2 (Real.log_nonpos h0.le h1.le)) hNr.le)
+      (by linarith)
+  set a := (1 + lam) * K / (N * t) with ha
+  have ha0 : 0 < a := div_pos (mul_pos (by linarith) hK) (mul_pos hNr ht0)
+  filter_upwards [h (a / 2) (half_pos ha0), self_mem_nhdsWithin] with r hr hr0
+  have e : (1 + lam) * K * r / (N * t) = a * r := by rw [ha]; ring
+  rw [e] at hr
+  have := mul_pos ha0 (show (0:ℝ) < r from hr0)
+  linarith
+
+end ReserveExists
 end
 end B59
 

@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.155, 28 December 2026, 08:58 UTC
+
+Edition v53.155: Problem 111 (lowest revenue of a first-price auction with learning bidders, stays whole): Lean now checks that an equilibrium with every positive reserve price exists for every distribution of values, and states the lower bound with a reserve price for the least revenue itself. Not in Lean: the decimals, the table in section 7 of the general proofs and the example with invented figures. Counts are unchanged.
+
 ## v53.154, 28 December 2026, 08:42 UTC
 
 Edition v53.154: Problem 111 (lowest revenue of a first-price auction with learning bidders, stays whole): the general theorems are now checked in Lean, including the exact value under two conditions, when the article's bound is exact and attained (for marginals without atoms), the limit for many buyers and the lower bound with a reserve price. Not in Lean: the decimals, the table in section 7 of the general proofs, the example with invented figures and the existence of an equilibrium with a reserve price. Counts are unchanged.

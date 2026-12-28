@@ -1797,7 +1797,10 @@
     "B59.guarantee_eq_zbound_iff",
     "B59.attained_iff_common",
     "B59.guarantee_tendsto_mean",
-    "B59.reserve_bound"
+    "B59.reserve_bound",
+    "B59.exists_reserve_equilibrium",
+    "B59.reserve_guarantee_bound",
+    "B59.reserve_guarantee_strict"
    ],
     "edition": "v53.31",
     "part": false

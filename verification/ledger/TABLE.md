@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5922 items, 11261 records.
+5922 items, 11262 records.
 
 | State | Items |
 |---|---:|
@@ -23,7 +23,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `107` | Entry 107: losses max(a, b - y h) do not elicit CVaR on the whole line | lean | 2026-12-28 07:18 | claude-sonnet-5-6 | pass | 1 |
-| `111` | Zhang first-price auction: Lean upgrade, Theorems 2-6 | lean | 2026-12-28 10:29 | claude-sonnet-5-6 | pass | 3 |
+| `111` | Zhang first-price auction: existence of a reserve-price equilibrium in Lean | lean | 2026-12-28 10:56 | claude-sonnet-5-6 | pass | 4 |
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
 | `142` | Entry 142: Theorem E.3 in Lean; only Theorem 5.1 assumed | lean | 2026-12-28 07:03 | claude-sonnet-5-6 | pass | 1 |
 | `165` | Entry 165 Breon-Drish conjecture: both claims in Lean | lean | 2026-12-28 04:52 | claude-sonnet-5-6 | pass | 2 |

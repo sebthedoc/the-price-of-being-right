@@ -19,3 +19,6 @@
 'B59.reserve_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'B59.reserve_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'B59.zbound_lt_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B59.exists_reserve_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B59.reserve_guarantee_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B59.reserve_guarantee_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
