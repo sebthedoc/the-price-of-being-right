@@ -3593,23 +3593,12 @@
     "question": "In Babaioff, Kleinberg, and Paes Leme (EC 2012, Open Problem 5.1 / Example 5.3), characterize revenue-maximizing protocols for uncommitted buyers subject to no positive transfers and decide whether target revenue R is algorithmically decidable.",
     "source": "Babaioff, Kleinberg, and Paes Leme",
     "place": "EC 2012, pp. 92-109, DOI 10.1145/2229012.2229024, arXiv:1204.5519, Open Problem 5.1 / Example 5.3",
-    "answer": "Part only (exact optimum on Example 5.3; general Open Problem 5.1 remains open). Main.lean (commit 95c8dc48b, 1,091 lines, 48,732 bytes, Lean 4.36 + Mathlib, 32/32 std axioms) verifies the height-6 peeling witness (R = 47/100 > 7/15) and BKL Fig. 2 baseline (7/15) over Q, proves existence and uniqueness of rho* in (3/20, 1/6) satisfying exp((9/5)x - 17/9) = x for x = 1 + 2*rho*/3 > 1, yielding exact closed-form transcendental limit R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285, and proves the complete convex dual certificate Lfull/Lpeel (dual_root_bound_Lfull: y0 + y1 <= R*). Independent STATEMENT_CHECK verifies all 11 peeling ladder rows (k = 1..500), 80-digit mpmath evaluation, and Hermite-Lindemann transcendence. General characterization, decidability, and ruling out arbitrary randomized early-exit / partial-info leaves inside T_1 remain open.",
+    "answer": "In part: on the authors' Example 5.3 the optimal revenue is found exactly and no finite protocol attains it (Lean). The general question remains open.",
     "theorems": [
-      "BKL53.witness47_valid",
-      "BKL53.witness47_revenue",
-      "BKL53.witness47_gt_bkl",
-      "BKL53.bklFig2_valid",
-      "BKL53.bklFig2_revenue",
-      "BKL53.exists_unique_rhoStar",
-      "BKL53.rhoStar_exp_eq",
-      "BKL53.RStar_bounds",
-      "BKL53.Lpeel_convex_comb",
-      "BKL53.Lpeel_payment_closure_stay",
-      "BKL53.Lpeel_payment_closure_exit",
-      "BKL53.Lfull_early_exit_leaf",
-      "BKL53.Lfull_payment_closure",
-      "BKL53.dual_root_bound_Lfull"
-    ],
+    "BKL53.example_5_3",
+    "BKL53.height_bound",
+    "BKL53.reduction"
+   ],
     "edition": "v53.78",
     "part": true,
     "main": "Main.lean"
@@ -4079,5 +4068,23 @@
    "edition": "v53.128",
    "part": true,
    "main": "Main.lean"
+  },
+  {
+   "name": "ahunbay-bichler-2024-first-price-learnability",
+   "title": "Do learning bidders find the equilibrium of a first-price auction?",
+   "question": "Do learning bidders find the equilibrium of a first-price auction?",
+   "source": "Ahunbay and Bichler",
+   "place": "M. S. Ahunbay and M. Bichler, arXiv:2401.01185v4, pp. 1, 6 and 63.",
+   "answer": "In part: yes if F(x)/x never increases from zero, without assuming alike strategies; no speed of convergence. Checked in Lean, with the model of learning rounds assumed.",
+   "theorems": [
+    "B73.bids_eq_beta",
+    "B73L.theorem_L",
+    "B73L.learners",
+    "B73.unique_iff_le_one",
+    "B73.uniform_unique_iff"
+   ],
+   "edition": "v53.132",
+   "part": true,
+   "main": "learners/Main.lean"
   }
 ]

@@ -1,6 +1,6 @@
 # First-price auctions: when no-regret play must be the equilibrium
 
-Research result; not a solved open problem and not counted as one. Edition v53.131.
+This result is now part of [problem 243](../../open-problems-solved/ahunbay-bichler-2024-first-price-learnability/README.md), listed as solved in part since edition v53.132. The text below is kept as published. Edition v53.131.
 
 In a first-price auction the highest bidder wins and pays that bid. Ahunbay and Bichler asked under which conditions bidders using no-regret learning reach the equilibrium.
 

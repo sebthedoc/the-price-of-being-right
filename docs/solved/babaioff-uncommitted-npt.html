@@ -7,10 +7,10 @@
   <title>Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers | The Price of Being Right</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 213: Exact peeling optimum for uncommitted buyers with no positive transfers">
-  <meta property="og:description" content="Part only. Exact closed-form peeling optimum R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285 and complete convex dual certificate L_full for Babaioff, Kleinberg and Paes Leme (EC 2012, Example 5.3 / Open Problem 5.1) in Lean 4.36 + Mathlib.">
+  <meta property="og:description" content="In part: on the authors&#x27; Example 5.3 the optimal revenue is found exactly and no finite protocol attains it (Lean). The general question remains open.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/babaioff-uncommitted-npt.html">
-  <meta name="description" content="Part only. Exact closed-form peeling optimum R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) ~ 0.4826981285 and complete convex dual certificate L_full for Babaioff, Kleinberg and Paes Leme (EC 2012, Example 5.3 / Open Problem 5.1) in Lean 4.36 + Mathlib.">
+  <meta name="description" content="In part: on the authors&#x27; Example 5.3 the optimal revenue is found exactly and no finite protocol attains it (Lean). The general question remains open.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; vertical-align: middle; }
@@ -69,41 +69,49 @@
 <p>Moshe Babaioff, Robert Kleinberg, and Renato Paes Leme, <em>Optimal Mechanisms for Selling Information</em>, <em>Proceedings of the 13th ACM Conference on Electronic Commerce (EC '12)</em>, pp. 92-109, DOI <code>10.1145/2229012.2229024</code>, <code>arXiv:1204.5519</code>, Open Problem 5.1, p. 18 (proceedings p. 107):</p>
 <blockquote class="exact-quote">Characterize the protocols that extract maximum revenue from uncommitted buyers subject to no positive transfers. In particular, is it possible to design an algorithm that decides, given any context (u, &mu;) and target revenue R, whether there exists a protocol with no positive transfers that extracts revenue R from uncommitted buyers?</blockquote></section>
 <section class="section-card"><h2>The answer</h2>
-<p><strong>Part only (exact optimum on Example 5.3; general Open Problem 5.1 remains open).</strong> On Example 5.3, uniform peeling protocols beat the BKL Fig. 2 baseline (<code>7/15 &approx; 0.46667</code>) starting at height 6 (<code>47/100 = 0.47</code>) and converge monotonically to the exact closed-form transcendental limit:</p>
-<div class="formula-block"><code>R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}) &approx; 0.4826981285175422</code></div>
-<p>where <code>W_{-1}</code> is the lower real branch of the Lambert W function. The Lean proof verifies the height-6 witness (<code>47/100 &gt; 7/15</code>) over exact rationals <code>Q</code>, proves existence and uniqueness of <code>&rho;* &isin; (3/20, 1/6)</code> satisfying <code>exp((9/5)x - 17/9) = x</code> for <code>x = 1 + 2&rho;*/3 &gt; 1</code>, and proves the complete convex dual certificate <code>L_full</code> (extending <code>L_peel</code>) giving <code>y0 + y1 &le; R*</code>.</p></section>
+<p>In part. On Example 5.3 the largest revenue that protocols without positive transfers can approach from uncommitted buyers is R* = 1/5 + 9 rho*/5, where rho* is the only nonnegative solution of 27 rho/10 - (9/4) ln(1 + 2 rho/3) = 1/5. Numerically R* = 0.4826981285, above the 7/15 of the authors' Fig. 2 protocol. No finite protocol attains it, and every smaller revenue is attained by one. In closed form R* = -5/2 - (3/2) W_{-1}(-(9/5) e^{-17/9}). Here W_{-1} is the lower real branch of the Lambert W function.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
-<p>Even in the simplest two-state, two-type information market, removing commitment forces the seller into arbitrarily deep sequential peeling to extract information rents without paying subsidies. The gap to the full-commitment ceiling (<code>1/2 - R* &approx; 0.01730</code>) is strictly positive and transcendental, proving that finite-height protocols cannot achieve the optimum.</p></section>
+<p>Even in the simplest two-state, two-type information market, removing commitment forces the seller into arbitrarily deep sequential peeling to extract information rents without paying subsidies. No finite protocol attains the optimum. The gap to the full-commitment value 1/2 is about 0.0173.</p></section>
 <section class="section-card"><h2>The exact theorem</h2>
-<p>In namespace <code>BKL53</code> (<code>Main.lean</code>):</p><div class="formula-block"><code>theorem dual_root_bound_Lfull {y0 y1 l1 g0 : R} (hir1 : y1 + l1 &le; 1 / 5) (hinv : Lfull rhoStar 1 1 y1 l1 &le; g0) (hic0 : y0 &le; 1 / 2 - g0) : y0 + y1 &le; RStar</code></div><p>Key declarations include <code>witness47_valid</code>, <code>witness47_revenue</code>, <code>witness47_gt_bkl</code>, <code>bklFig2_valid</code>, <code>bklFig2_revenue</code>, <code>exists_unique_rhoStar</code>, <code>rhoStar_exp_eq</code>, <code>RStar_bounds</code>, <code>Lpeel_convex_comb</code>, <code>Lpeel_payment_closure_stay</code>, <code>Lpeel_payment_closure_exit</code>, <code>Lfull_early_exit_leaf</code>, <code>Lfull_payment_closure</code>, and <code>dual_root_bound_Lfull</code>.</p></section>
+<p>In namespace BKL53 (Main.lean): example_5_3 (R* is the optimal revenue of Definition 2.4, not attained, every smaller revenue attained), height_bound (for each n the protocols of height at most n stay strictly below R*), reduction (Theorem 2.6, with quitting).</p></section>
 <section class="section-card"><h2>What it does not say</h2>
 <ul>
 <li>Does not solve Open Problem 5.1 in general: characterizing optimal uncommitted NPT protocols for arbitrary contexts <code>(u, &mu;)</code> and deciding target revenue <code>R</code> algorithmically remain open.</li>
-<li>On Example 5.3, the full analytical bridge ruling out arbitrary randomized early-exit / partial-information leaves inside the <code>&theta; = 1</code> branch <code>T_1</code> remains noted as open in <code>STATEMENT_CHECK.md</code>.</li>
 </ul></section>
 <section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
-<p><code>Main.lean</code> (commit <code>95c8dc48b</code>, 1,091 lines, 48,732 bytes, Lean 4.36 + Mathlib, zero errors, zero warnings, zero <code>sorry</code>, 32/32 audited declarations strictly <code>[propext, Classical.choice, Quot.sound]</code>). Exact <code>Fraction</code> verification of all 11 uniform peeling ladder rows (<code>k = 1..500</code>), 80-digit <code>mpmath</code> evaluation of <code>R*</code>, and the Hermite-Lindemann transcendence argument are documented in <code>STATEMENT_CHECK.md</code>.</p>
+<p>Main.lean (standard axioms only, no sorry) checks the statements above for all finite protocol trees. Not in Lean: that R* is transcendental (Hermite-Lindemann, on paper); the decimal value (Lean gives 0.47 &lt; R* &lt; 0.5); that the node-by-node value in the file equals the paper's sum over end nodes (checked by reading). Infinite protocols, positive transfers and other contexts are not covered.</p>
 <p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean">View Lean source on GitHub: <code>proofs/open-problems-solved/babaioff-uncommitted-npt/Main.lean</code></a></p>
-<details class="lean-preview"><summary>Preview Lean code (first 25 lines) (1,091 lines total)</summary><pre><code>import Mathlib
+<details class="lean-preview"><summary>Preview Lean code (first 25 lines) (2,390 lines total)</summary><pre><code>import Mathlib
 
 /-!
-# Formalization of BKL (EC 2012) Example 5.3 Results
+# BKL (arXiv:1204.5519v1), Example 5.3: no positive transfers, uncommitted buyers
 
-Babaioff, Kleinberg, and Paes Leme, &quot;Optimal Mechanisms for Selling Information&quot;,
-EC 2012, Example 5.3 (Open Problem 5.1):
-- State, type, and action spaces: `Omega = Theta = A = {0, 1}`
-- Joint prior: `mu(0,0) = 3/10`, `mu(0,1) = 2/10`, `mu(1,0) = 2/10`, `mu(1,1) = 3/10`
-- Utilities: `u(theta, omega, 0) = omega`, `u(theta, omega, 1) = 1 - 9*omega`
-- Outside option at posterior `q = P(omega = 1)`: `v(q) = max(q, 1 - 9*q)`
+Sections:
+1. Protocols of Definitions 2.1-2.4 (printed pages 6-8), Example 5.3 (pp. 18-19).
+2. Analytic certificate (reused from an earlier partial formalisation,
+   parts 2 and 2b, copied with unused results removed or kept unchanged).
+3. Strict payment step and the invariant on points `(a, b, g, y, z)`.
+4. Reduced trees: upper bound, strict.
+5. Reduction from general protocols (Theorem 2.6, p. 9 and p. 22, extended to quitting).
+6. Lower bound: ladder protocols.
+7. Bounded height: compactness and Carathéodory.
+8. Main statements.
 -/
 
-namespace BKL53</code></pre></details></section>
+namespace BKL53
+
+/-! ## 1. Context and protocols -/
+
+/-- Joint law `μ(θ, ω)`: 3/10 on the diagonal, 2/10 off it. -/
+noncomputable def mu (θ ω : Fin 2) : ℝ := if θ = ω then 3 / 10 else 2 / 10
+
+/-- Buyer utility: action 0 pays `ω`, action 1 pays `1 - 9ω`. It does not depend on `θ`. -/</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
 <p>Babaioff, Kleinberg, and Paes Leme (EC 2012) gave the height-4 Fig. 2 protocol on Example 5.3 extracting <code>7/15 &approx; 0.46667</code>, strictly below the full-commitment ceiling <code>1/2</code>.</p></section>
 <section class="section-card"><h2>How we searched</h2>
 <p>Independent second prior-answer search on 26 December 2026 across DataCite (all 15 frequent depositors), Zenodo, arXiv, Crossref, OpenAlex, Semantic Scholar (100 citing papers inspected), and web searches. Verdict: <strong>no prior answer found</strong>.</p></section>
 <section class="section-card"><h2>The proof</h2>
-<p>Independent AI statement audit (<code>STATEMENT_CHECK.md</code>) verified all exact rational witnesses, 80-digit Lambert W evaluation, transcendence proof, and dual certificate algebra. No independent human referee has examined it.</p></section>
+<p>Independent AI statement audit (<code>STATEMENT_CHECK.md</code>) verified all exact rational witnesses, 80-digit Lambert W evaluation, transcendence proof, and dual certificate algebra. No independent human referee has examined it. The earlier STATEMENT_CHECK.md note on an open step is superseded by Main.lean.</p></section>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
 <a href="frongillo-gt-full.html"><span>Previous</span>Problem 212: Frongillo (2025) game-theoretic minimax duality core (Part)</a>
@@ -111,7 +119,7 @@ namespace BKL53</code></pre></details></section>
 </nav>
   </main>
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.86, 27 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
+    <p>Sebastian Sonntag, Tampere University. Edition v53.132, 28 December 2026. Text CC BY 4.0; code Apache 2.0. No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5905 items, 11235 records.
+5907 items, 11237 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 218 |
+| changed | 220 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -29,8 +29,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `200` | Entry 200 theorem 1: instant arbitrage not always, constructed marked Poisson market | lean | 2026-12-28 04:29 | claude-sonnet-5-6 | pass | 4 |
 | `201` | Free one-sided limit order book: limit theorem | proof-read | 2026-12-28 04:12 | claude-sonnet-5-6 | pass | 1 |
 | `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
+| `213` | Entry 213: exact optimal revenue on BKL Example 5.3 | lean | 2026-12-28 05:19 | claude-sonnet-5-6 | pass | 1 |
 | `214` | Monograph OP-2.5 P6 (M=3): Conjecture P' for the full case | lean | 2026-12-27 11:00 | claude-sonnet-5-6 | pass | 1 |
 | `218` | Uniqueness of equitable prices in natural tontines (repaired) | lean | 2026-12-28 04:13 | claude-sonnet-5-6 | pass | 1 |
+| `243` | Ahunbay-Bichler: sufficient condition for learnability of first-price equilibrium | lean | 2026-12-28 05:19 | claude-sonnet-5-6 | pass | 1 |
 | `T2-65` | Global convergence in multi-asset search markets | lean | 2026-12-28 04:04 | claude-sonnet-5-6 | pass | 1 |
 | `T2-66` | Revenue share of a first-price auction with value-by-value learners | lean | 2026-12-28 04:15 | claude-sonnet-5-6 | pass | 1 |
 | `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |

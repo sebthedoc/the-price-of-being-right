@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>67</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>66</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (118)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (117)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (67)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (66)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">118 shown</span>
+  <span class="oq-count" id="oq-count">117 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -1057,20 +1057,6 @@
   <p><strong>Status:</strong> Research result, not a solved stated open problem. Checked by a second AI agent; not refereed. Searched on 28 December 2026 (Zenodo, hexagonmath, arXiv): we have not seen this elsewhere. The paper proofs mentioned above are not published with this card. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/epstein-zin-uniqueness/README.md">Lean file and notes</a></p>
   <p><strong>Still open:</strong> This does not show that calibrated values are correct or that numerical methods converge. Solutions that depend on past history are not covered (whenever a solution exists there are many, proof on paper). No formally posed open problem is settled.</p>
 </article>
-<article class="oq-card" data-tier="2" data-search="t2-68 first-price auction no-regret learning equilibrium ahunbay bichler lean">
-  <div class="oq-head">
-    <span class="oq-id">T2-68</span>
-    <span class="oq-badge oq-part">Research result: Lean-checked</span>
-  </div>
-  <h3>First-price auctions: when no-regret play must be the equilibrium</h3>
-  <p class="oq-src"><strong>Source:</strong> M. S. Ahunbay and M. Bichler, arXiv:2401.01185.</p>
-  <p><strong>Already done:</strong> In a first-price auction the highest bidder wins and pays that bid. Ahunbay and Bichler asked under which conditions bidders using no-regret learning reach the equilibrium.</p>
-  <p>We give a sufficient condition for a related static statement, without assuming that bidders use the same strategy. Bidders are alike, values independent with a finite mean, and F(x)/x, where F is the distribution of values starting at zero, never increases. Then in any play coordinated by a signal unrelated to values, if at almost no value a bidder would gain by one fixed bid instead, all bids are equilibrium bids. Strategies need not be symmetric, increasing or differentiable, and any tie rule is allowed. Checked in Lean.</p>
-  <p>For F(x) = x^a on the unit interval the condition is exact. With ties split evenly and at least two bidders, every such play is the equilibrium if and only if a is at most one; when a is larger than one there is another play without regret, coordinated by a signal with two values. Checked in Lean. Ahunbay and Bichler's Example 4.11 is the case of two bidders and a = 2, which they checked numerically.</p>
-  <p>Ahunbay and Bichler proved uniqueness when strategies are symmetric, normalised, differentiable and increasing and F is strictly concave (Theorem 4.9), and for sets of symmetric strictly increasing strategies without a condition on F (Theorem 4.5).</p>
-  <p><strong>Status:</strong> Research result, not a solved stated open problem. Checked by a second AI agent; not refereed. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/first-price-no-regret/README.md">Lean file and notes</a></p>
-  <p><strong>Still open:</strong> This is a partial answer to their question at most: it does not show that any learning algorithm converges, gives no speed, and does not cover reserve prices or unlike bidders. Outside the two cases above (the condition, and the power laws) it says nothing about which distributions give uniqueness. The extra plays are not claimed to be correlated equilibria or to be reached by learners.</p>
-</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1545,7 +1531,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.131, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.132, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

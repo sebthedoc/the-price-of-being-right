@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.132. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 243: Do learning bidders find the equilibrium of a first-price auction?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 243: Do learning bidders find the equilibrium of a first-price auction?">
+  <meta property="og:description" content="In part: yes if F(x)/x never increases from zero, without assuming alike strategies; no speed of convergence. Checked in Lean, with the model of learning rounds assumed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/ahunbay-bichler-2024-first-price-learnability.html">
+  <meta name="description" content="In part: yes if F(x)/x never increases from zero, without assuming alike strategies; no speed of convergence. Checked in Lean, with the model of learning rounds assumed.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 243</p>
+<h1>Problem 243: Do learning bidders find the equilibrium of a first-price auction?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Ahunbay and Bichler, 2024</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/learners/Main.lean"><code>learners/Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/uniform/Main.lean"><code>uniform/Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>M. S. Ahunbay and M. Bichler, arXiv:2401.01185v4.</p>
+<p>Ahunbay and Bichler ask (p. 1): "Under which conditions is the unique equilibrium of this auction learnable?"</p>
+<p>They also write (p. 6): "our numerical experiments suggest that strict concavity can be weakened to weak concavity"</p>
+<p>And (p. 63): "we currently only possess experimental results for the setting of a fixed number of competing buyers learning to bid in the auction by repeated play while using no-regret learning algorithms. The sole barrier here is the symmetry assumption"</p>
+
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>In part. In a first-price auction the highest bidder wins and pays that bid. Bidders are alike, values independent with a finite mean, and F(x)/x, where F is the distribution of values starting at zero, never increases. This covers every concave F without an atom at zero, the uniform law included.</p>
+<ol>
+<li>In any play coordinated by a signal unrelated to values, if at almost no value a bidder would gain by one fixed bid instead, all bids are equilibrium bids. Strategies need not be symmetric, increasing or differentiable, and any tie rule is allowed. This confirms the authors' suggestion that weak concavity is enough for uniqueness.</li>
+<li>Learners: if the regret of each bidder at each value vanishes and values and bid grids become finer, bids come on average close to equilibrium bids. This needs no symmetry.</li>
+<li>For F(x) = x^a on [0,1] with ties split evenly, every such play is the equilibrium if and only if a is at most one. For values uniform on [a,b] the same holds if and only if a = 0.</li>
+</ol>
+</section>
+<section class="section-card"><h2>What Lean checks vs. what stays on paper</h2>
+<p>Lean checks statement 1 (B73.bids_eq_beta), the limit theorem (B73L.theorem_L), that the average of T rounds satisfies its hypothesis (B73L.learners), and statement 3 (B73.unique_iff_le_one, B73.uniform_unique_iff); standard axioms only. The model of the learning rounds is a hypothesis in Lean: the past is the common signal, values are drawn afresh each round and bids are independent given the past. That an algorithm such as Exp3 has vanishing regret is cited (Bubeck and Cesa-Bianchi, arXiv 1204.5721, Theorem 3.1), not proved. Putting these together for learners is done on paper. Files: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/learners/Main.lean">learners/Main.lean</a> (statement 1 and the limit theorem) and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ahunbay-bichler-2024-first-price-learnability/uniform/Main.lean">uniform/Main.lean</a> (statement 3; contains the earlier files).</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>No speed of learning and no distance bound, so the authors' wish for bounds is not met. No reserve price, unlike bidders or all-pay auction. For other distributions the question is largely open. The extra plays in statement 3 are not claimed to be correlated equilibria or to be reached by learners. Averages over rounds, not the bids of each single round.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Ahunbay and Bichler: uniqueness for symmetric, normalised, differentiable, increasing strategies with strictly concave F (Theorem 4.9) and for sets of symmetric strictly increasing strategies without a condition on F (Theorem 4.5); bounds for deterministic self-play on grids (Theorem 5.7); Example 4.11 (two bidders, a = 2, checked numerically). Feng, Guruganesh, Liaw, Mehta and Sethi (arXiv 2009.06136) show convergence round by round for two bidders, uniform values and mean-based learners, stronger in that respect than ours.</p>
+</section>
+<section class="section-card"><h2>How we searched</h2>
+<p>On 28 December 2026: web, arXiv, Zenodo, hexagonmath and citing works in Semantic Scholar; six citing works were not opened. We found no earlier proof. Not refereed by a human.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="liu-2026-asymmetric-learning-rate.html"><span>Previous</span>Problem 242</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.132, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
