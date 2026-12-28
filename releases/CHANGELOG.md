@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.164, 28 December 2026, 15:05 UTC
+
+Edition v53.164: Problem 248 (Cecchin and Dianetti, stays solved in part): a further two-state game without a common charge, where many players again do not end at the minimiser of the potential, with a second proof and Lean file; the paragraph on Cardaliaguet and Delarue now says that their sentence may be meant only for particular games. The convergence of the whole path is on paper only. Counts are unchanged.
+
 ## v53.163, 28 December 2026, 13:34 UTC
 
 Edition v53.163: New problem 250 (Choe and Ramdas), solved in part: for bounded score differences, a test and a running confidence interval for the lagged weak null that use all forecasts together, with a comparison that goes either way depending on how overlapping score differences are correlated. Counts: 236 solved, 183 in full and 53 in part.
