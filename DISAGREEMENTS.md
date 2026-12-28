@@ -665,6 +665,29 @@ We read the published article in an author's copy. We found no published correct
 
 ---
 
+## 24. More connected neighbors who act more often (`galeotti-et-al-network-games-prop5`)
+
+### (a) Published statement
+- A. Galeotti, S. Goyal, M. O. Jackson, F. Vega-Redondo and L. Yariv, "Network Games", Review of Economic Studies 77 (2010), 218-244, 10.1111/j.1467-937X.2009.00570.x, Proposition 5, p.235, for binary network games of substitutes where P dominates P′: "If P dominates P′, then t ≥ t′. However, for the threshold degree type t the probability that a neighbour chooses 1 is lower under P."
+
+### (b) Our result
+The second sentence does not hold as stated. Let action 1 pay g(m), where m is the number of neighbors who choose 1 and g = 4, −1, −2, −21/10, −10, −11, and so on, and let action 0 pay 0. Let all neighbors of a player have one common degree, with a law that does not depend on the player's own degree: under P′ it is 2 or 3 with probabilities 50/57 and 7/57, under P it is 3 or 4 with probabilities 13/20 and 7/20. This meets the article's definitions, and P dominates P′. Each game has one symmetric equilibrium. The threshold rises from 2 to 3, and the probability that a neighbor of the threshold player chooses 1 rises from 10/19 to 13/20.
+
+The article's proof (pp.241-242) argues t ≥ t′ and does not treat the second sentence. The second sentence holds, weakly, if the neighbors' degrees are independent. The class in section 5.1 asks only for negative neighbor affiliation, which allows dependent degrees; the discussion on p.236 notes that such dependence complicates matters but still states the lower probability for the threshold player. The first sentence of the proposition is not disputed here, and neither is Proposition 6, which assumes independence.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** the example, with uniqueness among all symmetric mixed strategies (`NG5.counterexample`), that the second sentence therefore fails (`NG5.prop5_second_sentence_false`), and that it holds under independent neighbor degrees, taking t′ ≤ t as given (`NG5.repaired_independent`). Standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says. The beliefs in Lean are conditional laws; that finite networks produce them is argued on paper only and is not needed for the article's definitions.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/galeotti-et-al-network-games-prop5/NG5.lean`](proofs/disagreements/galeotti-et-al-network-games-prop5/NG5.lean) (SHA-256: `6509c6d31b62a3e76a1044d80a880a4c33f55e586a33dbc88fbd3f8a036453a7`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We read the published journal article. We found no published correction on 28 December 2026: the publisher's article page showed no notice and the Crossref record lists none. The search was not exhaustive. If our reading of Proposition 5 or of its definitions is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.

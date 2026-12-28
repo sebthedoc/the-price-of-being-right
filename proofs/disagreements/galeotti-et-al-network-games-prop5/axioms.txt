@@ -1,0 +1,5 @@
+'NG5.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NG5.unique_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NG5.unique_P'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NG5.prop5_second_sentence_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NG5.repaired_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
