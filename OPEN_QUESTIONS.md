@@ -4,7 +4,7 @@
 
 This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in *The Price of Being Right*. It is structured so that human researchers **or** AI agents can pick any item directly and begin work immediately.
 
-Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 64 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
+Counts in Edition v53.79: **Tier 1:** 8 grand open goals | **Tier 2:** 65 major unsolved problems, partial proofs, and Lean walls | **Tier 3:** 30 specific literature problems from the checked pool | **Tier 4:** 13 empirical, verification, and formalization tasks.
 
 Interactive web version with search and tier filters: [open-questions.html](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html)
 
@@ -529,6 +529,13 @@ These are high-priority unsolved or partially solved problems from our own theor
 - **Source:** D. Duffie, N. Garleanu and L. H. Pedersen (one asset); A.-S. Belanger, G. Giroux and M. Moisan-Poisson, arXiv:1308.2957; A.-S. Belanger and N. Ndoune, arXiv:1411.7991; arXiv:1806.01924, Theorem 3.1 and Lemma C.1.
 - **Already done:** In the search market with several assets and one common pool of buyers (Duffie, Garleanu and Pedersen for one asset; Belanger and coauthors for several), there is exactly one steady state and every starting point leads to it, for all parameters. Lean checks this for the standard matching rate lambda x y, taking existence of solutions as given by standard theory. More general matching rates, including dealers, are proved on paper only. Local stability for several assets was stated in arXiv:1806.01924 (Theorem 3.1); the statement is true, but its printed proof rests on Lemma C.1, which is false (a three-asset counterexample is given). The result here is global. No earlier global proof found (arXiv, HAL, hexagonmath and a further search, 28 December 2026; a limited search). Checked by a second AI agent; not refereed. [Proof and files](proofs/new-results/search-market-global-convergence/README.md)
 - **Still open:** A machine-checked proof for general matching rates; existence of solutions from each starting point is not formalised.
+
+### T2-66. A first-price auction with bidders who have no regret at every own value earns a share of the second highest value
+
+- **Status:** New result, not a solved stated open problem. Lean-checked; checked by a second AI agent; not refereed.
+- **Source:** Related work: L. Zhang, arXiv:2610.24901, Theorem 4; M. S. Ahunbay and M. Bichler, arXiv:2401.01185.
+- **Already done:** In a first-price auction with N bidders whose values are independent draws from one law, suppose that no bidder, at any own value, would have gained by a fixed other bid, and that what the others bid does not depend on the bidder's own value. Then expected revenue is at least (sqrt N - 1)/(sqrt N + 1) times the expected second highest value, for every law with finite mean. The share is 0.17 for two bidders and tends to 1. This answers no question printed by others. The others' bids must be independent of the own value (common signals are covered). The expected highest bid is assumed finite. The constant is probably not sharp. Zhang (arXiv:2610.24901, Theorem 4) already bounds revenue from below for symmetric private values over a larger set of equilibria; that bound is better for concentrated laws but is not a share of the second value. For strictly concave value laws, Ahunbay and Bichler (arXiv:2401.01185) show that the symmetric coarse equilibrium is the ordinary one, which gives much more there. With an average regret of eps the bound loses N (sqrt N - 1) eps. Checked in Lean. Lean checks the bound, its version with average regret and a non-vacuity example. Checked by a second AI agent; not refereed. No earlier statement of this bound found (arXiv, Zenodo, hexagonmath, web search, 28 December 2026). [Proof and files](proofs/new-results/first-price-revenue-share/README.md)
+- **Still open:** Whether the constant is sharp (probably not).
 
 ## Tier 3: Specific open problems from literature (checked pool)
 

@@ -199,7 +199,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>64</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>65</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -213,13 +213,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (115)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (116)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (64)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (65)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">115 shown</span>
+  <span class="oq-count" id="oq-count">116 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -1032,6 +1032,18 @@
   <p><strong>Status:</strong> New result, not a solved stated open problem. No earlier global proof found (arXiv, HAL, hexagonmath and a further search, 28 December 2026; a limited search). Checked by a second AI agent; not refereed. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/search-market-global-convergence/README.md">Proof and files</a></p>
   <p><strong>Still open:</strong> A machine-checked proof for general matching rates; existence of solutions from each starting point is not formalised.</p>
 </article>
+<article class="oq-card" data-tier="2" data-search="t2-66 first-price auction revenue second highest value no regret learners common signals lean">
+  <div class="oq-head">
+    <span class="oq-id">T2-66</span>
+    <span class="oq-badge oq-part">New result: Lean-checked</span>
+  </div>
+  <h3>A first-price auction with bidders who have no regret at every own value earns a share of the second highest value</h3>
+  <p class="oq-src"><strong>Source:</strong> Related work: L. Zhang, arXiv:2610.24901, Theorem 4; M. S. Ahunbay and M. Bichler, arXiv:2401.01185.</p>
+  <p><strong>Already done:</strong> In a first-price auction with N bidders whose values are independent draws from one law, suppose that no bidder, at any own value, would have gained by a fixed other bid, and that what the others bid does not depend on the bidder's own value. Then expected revenue is at least (sqrt N - 1)/(sqrt N + 1) times the expected second highest value, for every law with finite mean. The share is 0.17 for two bidders and tends to 1.</p>
+  <p>This answers no question printed by others. The others' bids must be independent of the own value (common signals are covered). The expected highest bid is assumed finite. The constant is probably not sharp. Zhang (arXiv:2610.24901, Theorem 4) already bounds revenue from below for symmetric private values over a larger set of equilibria; that bound is better for concentrated laws but is not a share of the second value. For strictly concave value laws, Ahunbay and Bichler (arXiv:2401.01185) show that the symmetric coarse equilibrium is the ordinary one, which gives much more there. With an average regret of eps the bound loses N (sqrt N - 1) eps. Checked in Lean. Lean checks the bound, its version with average regret and a non-vacuity example. Checked by a second AI agent; not refereed. No earlier statement of this bound found (arXiv, Zenodo, hexagonmath, web search, 28 December 2026).</p>
+  <p><strong>Status:</strong> New result, not a solved stated open problem. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/first-price-revenue-share/README.md">Proof and files</a></p>
+  <p><strong>Still open:</strong> Whether the constant is sharp (probably not).</p>
+</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1506,7 +1518,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.126, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.127, 27 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 
