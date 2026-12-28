@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.131, 28 December 2026, 03:05 UTC
+
+Edition v53.131: Research result, not a solved problem (card T2-68, first-price auctions): for F(x) = x^a on the unit interval, at least two bidders and ties split evenly, every no-regret play is the equilibrium if and only if a is at most one, checked in Lean. Counts unchanged: 229 solved, 176 in full and 53 in part.
+
 ## v53.130, 28 December 2026, 02:55 UTC
 
 Edition v53.130: Problem 165 (Breon-Drish's conjecture) is now solved in whole: a continuous price depends on one linear mix only if the market clears in every state, and need not if it clears only with probability one, both checked in Lean. Research result, not a solved problem: a sufficient condition under which no-regret play in a first-price auction is the equilibrium (card T2-68). Counts: 229 solved, 176 in full and 53 in part.

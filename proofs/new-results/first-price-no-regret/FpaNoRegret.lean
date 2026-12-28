@@ -4057,3 +4057,1196 @@ theorem uniform_nonvacuous (hk : 1 ≤ k) :
 #print axioms control_common_value
 
 end B73
+/-! # B73d: the condition on the law is sharp
+
+Theorem: `v` continuous and strictly increasing on [0,1], `v 0 ≥ 0`, and
+`v - beta ≤ (1/(k+1) - h) v` for some `h > 0`.  Then, with equal tie splitting, there is a no-regret
+common-signal play (two signals) which is not the usual equilibrium. -/
+namespace B73
+open MeasureTheory Filter Set
+
+structure Gap (k : ℕ) (v : ℝ → ℝ) : Prop where
+  cont : ContinuousOn v (Icc 0 1)
+  mono : StrictMonoOn v (Icc 0 1)
+  v0 : 0 ≤ v 0
+  gap : ∃ h > 0, ∀ t ∈ Ioc (0:ℝ) 1, v t - beta v k t ≤ (1/((k:ℝ)+1) - h) * v t
+
+namespace Sharp
+
+def cl (t : ℝ) : ℝ := max 0 (min t 1)
+lemma cl_cont : Continuous cl := by unfold cl; fun_prop
+lemma cl_mem (t : ℝ) : cl t ∈ Icc (0:ℝ) 1 := ⟨le_max_left _ _, max_le zero_le_one (min_le_right _ _)⟩
+lemma cl_eq {t : ℝ} (h : t ∈ Icc (0:ℝ) 1) : cl t = t := by
+  unfold cl; rw [min_eq_left h.2, max_eq_right h.1]
+lemma cl_mono : Monotone cl := fun a b h => max_le_max le_rfl (min_le_min h le_rfl)
+
+/-- `F a s = ∫_0^s w d(r+a)^k`. -/
+noncomputable def F (k : ℕ) (w : ℝ → ℝ) (a s : ℝ) : ℝ := ∫ r in (0:ℝ)..s, k * (r+a)^(k-1) * w r
+
+/-- The usual bid, written so as to be continuous at 0. -/
+noncomputable def B (k : ℕ) (w : ℝ → ℝ) (s : ℝ) : ℝ := ∫ u in (0:ℝ)..1, k * u^(k-1) * w (s*u)
+
+/-- The best reply in the pooled round: `bl = F / (s+a)^k`. -/
+noncomputable def bl (k : ℕ) (w : ℝ → ℝ) (a s : ℝ) : ℝ := F k w a s / (s+a)^k
+
+variable {k : ℕ} (hk : 1 ≤ k) {w : ℝ → ℝ} (wc : Continuous w) (wm : StrictMonoOn w (Icc 0 1))
+  (w0 : 0 ≤ w 0)
+
+lemma integral_pow' (hk : 1 ≤ k) (a x y : ℝ) :
+    ∫ r in x..y, (k:ℝ) * (r+a)^(k-1) = (y+a)^k - (x+a)^k := by
+  have h : k - 1 + 1 = k := Nat.sub_add_cancel hk
+  have e : ((k - 1 : ℕ):ℝ) + 1 = (k:ℝ) := by exact_mod_cast h
+  have hk0 : (k:ℝ) ≠ 0 := by
+    have : (0:ℝ) < k := by exact_mod_cast hk
+    exact this.ne'
+  rw [intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_comp_add_right (fun r : ℝ => r^(k-1)), integral_pow, h, e,
+    mul_div_cancel₀ _ hk0]
+
+include wc in
+lemma F_cont (a : ℝ) : Continuous (F k w a) := by
+  have : Continuous (fun r : ℝ => (k:ℝ) * (r+a)^(k-1) * w r) := by fun_prop
+  exact intervalIntegral.continuous_primitive (fun x y => this.intervalIntegrable x y) 0
+
+include wc in
+lemma F_sub (a x y : ℝ) : F k w a y - F k w a x = ∫ r in x..y, k * (r+a)^(k-1) * w r := by
+  have hc : Continuous (fun r : ℝ => (k:ℝ) * (r+a)^(k-1) * w r) := by fun_prop
+  exact intervalIntegral.integral_interval_sub_left (hc.intervalIntegrable _ _)
+    (hc.intervalIntegrable _ _)
+
+include hk wc wm in
+/-- Bidding as type `t` is strictly better than as any other type `s`. -/
+lemma best_lt {a s t : ℝ} (ha : 0 ≤ a) (hs : s ∈ Icc (0:ℝ) 1) (ht : t ∈ Icc (0:ℝ) 1) (h : s ≠ t) :
+    w t * (s+a)^k - F k w a s < w t * (t+a)^k - F k w a t := by
+  have hc : Continuous (fun r : ℝ => (k:ℝ) * (r+a)^(k-1) * w r) := by fun_prop
+  have hd : ∀ x y : ℝ, (∫ r in x..y, k * (r+a)^(k-1) * (w r - w t))
+      = (F k w a y - F k w a x) - w t * ((y+a)^k - (x+a)^k) := by
+    intro x y
+    have h2 : Continuous (fun r : ℝ => (k:ℝ) * (r+a)^(k-1) * w t) := by fun_prop
+    simp only [mul_sub]
+    rw [intervalIntegral.integral_sub (hc.intervalIntegrable _ _) (h2.intervalIntegrable _ _),
+      F_sub wc, intervalIntegral.integral_mul_const, integral_pow' hk]
+    ring
+  have hk0 : (0:ℝ) < k := by exact_mod_cast hk
+  have hpos : ∀ r : ℝ, 0 < r → 0 < (k:ℝ) * (r+a)^(k-1) := fun r hr =>
+    mul_pos hk0 (pow_pos (by linarith) _)
+  rcases lt_or_gt_of_ne h with h | h
+  · have hp := intervalIntegral.intervalIntegral_pos_of_pos_on (a := s) (b := t)
+      (f := fun r => k * (r+a)^(k-1) * (w t - w r))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+      (fun r hr => mul_pos (hpos r (lt_of_le_of_lt hs.1 hr.1))
+        (sub_pos.2 (wm ⟨hs.1.trans hr.1.le, hr.2.le.trans ht.2⟩ ht hr.2))) h
+    have e : (∫ r in s..t, k * (r+a)^(k-1) * (w t - w r))
+        = - ∫ r in s..t, k * (r+a)^(k-1) * (w r - w t) := by
+      rw [← intervalIntegral.integral_neg]
+      exact intervalIntegral.integral_congr (fun r _ => by ring)
+    rw [e, hd] at hp
+    linarith
+  · have hp := intervalIntegral.intervalIntegral_pos_of_pos_on (a := t) (b := s)
+      (f := fun r => k * (r+a)^(k-1) * (w r - w t))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+      (fun r hr => mul_pos (hpos r (lt_of_le_of_lt ht.1 hr.1))
+        (sub_pos.2 (wm ht ⟨ht.1.trans hr.1.le, hr.2.le.trans hs.2⟩ hr.1))) h
+    rw [hd] at hp
+    linarith
+
+include hk wc wm in
+lemma best_le {a s t : ℝ} (ha : 0 ≤ a) (hs : s ∈ Icc (0:ℝ) 1) (ht : t ∈ Icc (0:ℝ) 1) :
+    w t * (s+a)^k - F k w a s ≤ w t * (t+a)^k - F k w a t := by
+  rcases eq_or_ne s t with h | h
+  · rw [h]
+  · exact (best_lt hk wc wm ha hs ht h).le
+
+lemma F_zero (a : ℝ) : F k w a 0 = 0 := intervalIntegral.integral_same
+
+include hk wc wm w0 in
+lemma w_nonneg {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : 0 ≤ w t :=
+  w0.trans (wm.monotoneOn ⟨le_rfl, zero_le_one⟩ ht ht.1)
+
+include hk wc wm in
+/-- `F a t ≤ w t ((t+a)^k - a^k)`. -/
+lemma F_le {a t : ℝ} (ha : 0 ≤ a) (ht : t ∈ Icc (0:ℝ) 1) :
+    F k w a t ≤ w t * ((t+a)^k - a^k) := by
+  have := best_le hk wc wm ha (s := 0) ⟨le_rfl, zero_le_one⟩ ht
+  rw [F_zero, zero_add] at this
+  linarith
+
+include hk in
+lemma B_mul (s : ℝ) : s^k * B k w s = F k w 0 s := by
+  have e : s^k * B k w s = s * ∫ u in (0:ℝ)..1, (fun r => k * r^(k-1) * w r) (s*u) := by
+    unfold B
+    rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_congr (fun u _ => ?_)
+    have : s^k = s * s^(k-1) := by rw [← pow_succ', Nat.sub_add_cancel hk]
+    simp only [mul_pow]
+    rw [this]; ring
+  have h := intervalIntegral.mul_integral_comp_mul_left (a := (0:ℝ)) (b := 1)
+    (f := fun r => (k:ℝ) * r^(k-1) * w r) (c := s)
+  rw [e, h, mul_zero, mul_one]
+  simp only [F, add_zero]
+
+include wc in
+lemma B_cont : Continuous (B k w) := by
+  have : Continuous (Function.uncurry fun (s u : ℝ) => (k:ℝ) * u^(k-1) * w (s*u)) := by
+    unfold Function.uncurry; fun_prop
+  exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' this 0 1
+
+include hk in
+lemma B_zero : B k w 0 = w 0 := by
+  unfold B
+  simp only [zero_mul]
+  have := integral_pow' hk 0 0 1
+  simp only [add_zero] at this
+  rw [intervalIntegral.integral_mul_const, this, one_pow, zero_pow (by omega), sub_zero, one_mul]
+
+include hk wc wm in
+lemma B_strict : StrictMonoOn (B k w) (Icc 0 1) := by
+  intro x hx y hy hxy
+  have hk0 : (0:ℝ) < k := by exact_mod_cast hk
+  have hc : ∀ s : ℝ, Continuous (fun u : ℝ => (k:ℝ) * u^(k-1) * w (s*u)) := fun s => by fun_prop
+  have hp := intervalIntegral.intervalIntegral_pos_of_pos_on (a := 0) (b := 1)
+    (f := fun u => k * u^(k-1) * w (y*u) - k * u^(k-1) * w (x*u))
+    (((hc y).sub (hc x)).intervalIntegrable _ _) (fun u hu => by
+      have h1 : x*u ∈ Icc (0:ℝ) 1 :=
+        ⟨mul_nonneg hx.1 hu.1.le, mul_le_one₀ hx.2 hu.1.le hu.2.le⟩
+      have h2 : y*u ∈ Icc (0:ℝ) 1 :=
+        ⟨mul_nonneg hy.1 hu.1.le, mul_le_one₀ hy.2 hu.1.le hu.2.le⟩
+      have := wm h1 h2 (mul_lt_mul_of_pos_right hxy hu.1)
+      rw [← mul_sub]
+      exact mul_pos (mul_pos hk0 (pow_pos hu.1 _)) (sub_pos.2 this)) one_pos
+  rw [intervalIntegral.integral_sub ((hc y).intervalIntegrable _ _)
+    ((hc x).intervalIntegrable _ _)] at hp
+  unfold B; linarith
+
+include hk wc wm w0 in
+lemma B_nonneg {s : ℝ} (hs : s ∈ Icc (0:ℝ) 1) : 0 ≤ B k w s := by
+  have := (B_strict hk wc wm).monotoneOn ⟨le_rfl, zero_le_one⟩ hs hs.1
+  rw [B_zero hk] at this
+  exact w0.trans this
+
+lemma bl_mul {a s : ℝ} (ha : 0 < a) (hs : 0 ≤ s) : bl k w a s * (s+a)^k = F k w a s :=
+  div_mul_cancel₀ _ (pow_ne_zero _ (by linarith : s + a ≠ 0))
+
+include wc in
+lemma bl_cont {a : ℝ} (ha : 0 < a) : ContinuousOn (bl k w a) (Icc 0 1) := by
+  refine ContinuousOn.div (F_cont wc a).continuousOn
+    ((continuous_id.add continuous_const).pow k).continuousOn (fun s hs => ?_)
+  exact pow_ne_zero _ (by have := hs.1; linarith : s + a ≠ 0)
+
+include hk wc wm w0 in
+lemma bl_le {a s : ℝ} (ha : 0 < a) (hs : s ∈ Icc (0:ℝ) 1) : bl k w a s ≤ w s := by
+  have h1 := F_le hk wc wm ha.le hs
+  have h2 : 0 < (s+a)^k := pow_pos (by have := hs.1; linarith) _
+  unfold bl
+  rw [div_le_iff₀ h2]
+  refine h1.trans (mul_le_mul_of_nonneg_left ?_ (w_nonneg hk wc wm w0 hs))
+  have := pow_nonneg ha.le k; linarith
+
+include hk wc wm w0 in
+lemma bl_strict {a : ℝ} (ha : 0 < a) : StrictMonoOn (bl k w a) (Icc 0 1) := by
+  intro x hx y hy hxy
+  have h1 := best_lt hk wc wm ha.le (s := y) (t := x) hy hx hxy.ne'
+  have hx0 : 0 < (x+a)^k := pow_pos (by have := hx.1; linarith) _
+  have hy0 : 0 < (y+a)^k := pow_pos (by have := hy.1; linarith) _
+  have hle := bl_le hk wc wm w0 ha hx
+  have hA : (x+a)^k ≤ (y+a)^k :=
+    pow_le_pow_left₀ (by have := hx.1; linarith) (by linarith) _
+  have e := bl_mul (k := k) (w := w) ha hx.1
+  have h2 : bl k w a x * (y+a)^k < F k w a y := by
+    have := mul_le_mul_of_nonneg_right hle (sub_nonneg.2 hA)
+    nlinarith
+  unfold bl at h2 ⊢
+  exact (lt_div_iff₀ hy0).2 h2
+
+lemma bl_zero (a : ℝ) : bl k w a 0 = 0 := by unfold bl; rw [F_zero, zero_div]
+
+include hk wc wm w0 in
+lemma bl_pos {a s : ℝ} (ha : 0 < a) (hs : s ∈ Ioc (0:ℝ) 1) : 0 < bl k w a s := by
+  have := bl_strict hk wc wm w0 ha ⟨le_rfl, zero_le_one⟩ ⟨hs.1.le, hs.2⟩ hs.1
+  rwa [bl_zero] at this
+
+attribute [local irreducible] F B bl
+
+/-! ### The choice of `δ` and `ε` -/
+
+include hk wc wm in
+/-- Where the pooled round could pay, the usual round loses at least `η`. -/
+lemma loss_bound {δ m : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
+    (hm : ∀ t ∈ Icc δ 1, F k w 0 t > (1-m) * w t * t^k) :
+    ∃ η > 0, ∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc δ 1, F k w 0 s ≤ (1-m) * w t * s^k →
+      η ≤ (w t * t^k - F k w 0 t) - (w t * s^k - F k w 0 s) := by
+  have hFc := F_cont (k := k) wc 0
+  set K : Set (ℝ × ℝ) := (Icc 0 1 ×ˢ Icc δ 1) ∩ {p | F k w 0 p.1 ≤ (1-m) * w p.2 * p.1^k} with hK
+  have Kc : IsCompact K := (isCompact_Icc.prod isCompact_Icc).inter_right
+    (isClosed_le (hFc.comp continuous_fst)
+      ((continuous_const.mul (wc.comp continuous_snd)).mul (continuous_fst.pow k)))
+  have Kne : K.Nonempty := ⟨(0, 1), ⟨⟨le_rfl, zero_le_one⟩, ⟨hδ1, le_rfl⟩⟩, by
+    show F k w 0 0 ≤ (1-m) * w 1 * (0:ℝ)^k
+    rw [F_zero, zero_pow (by omega), mul_zero]⟩
+  have Lc : Continuous (fun p : ℝ × ℝ =>
+      (w p.2 * p.2^k - F k w 0 p.2) - (w p.2 * p.1^k - F k w 0 p.1)) :=
+    (((wc.comp continuous_snd).mul (continuous_snd.pow k)).sub (hFc.comp continuous_snd)).sub
+      (((wc.comp continuous_snd).mul (continuous_fst.pow k)).sub (hFc.comp continuous_fst))
+  obtain ⟨p, hp, hmin⟩ := Kc.exists_isMinOn Kne Lc.continuousOn
+  obtain ⟨⟨hs, ht⟩, hc⟩ := hp
+  have hne : p.1 ≠ p.2 := by
+    intro e
+    have h1 := hm p.2 ht
+    change F k w 0 p.1 ≤ (1-m) * w p.2 * p.1^k at hc
+    rw [e] at hc
+    exact absurd (lt_of_lt_of_le h1 hc) (lt_irrefl _)
+  have ht' : p.2 ∈ Icc (0:ℝ) 1 := ⟨hδ0.le.trans ht.1, ht.2⟩
+  have hlt := best_lt hk wc wm (a := 0) le_rfl hs ht' hne
+  simp only [add_zero] at hlt
+  refine ⟨_, sub_pos.2 hlt, fun s hs' t ht'' hc' => ?_⟩
+  exact hmin (show (s, t) ∈ K from ⟨⟨hs', ht''⟩, hc'⟩)
+
+/-- Expected utility of type `t` from following. -/
+noncomputable def od (k : ℕ) (w : ℝ → ℝ) (δ t : ℝ) : ℝ :=
+  if t < δ then w t * (t+(1-δ))^k - F k w (1-δ) t else w t * ((1-δ)^k/(k+1))
+
+noncomputable def U (k : ℕ) (w : ℝ → ℝ) (δ ε t : ℝ) : ℝ :=
+  (1-ε) * (w t * t^k - F k w 0 t) + ε * od k w δ t
+
+include hk wc wm w0 in
+lemma od_ge {δ t : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (ht : t ∈ Icc (0:ℝ) 1) :
+    w t * ((1-δ)^k/(k+1)) ≤ od k w δ t := by
+  unfold od
+  split
+  · have h1 := best_le hk wc wm (a := 1-δ) (by linarith) (s := 0) ⟨le_rfl, zero_le_one⟩ ht
+    rw [F_zero, zero_add, sub_zero] at h1
+    refine le_trans (mul_le_mul_of_nonneg_left ?_ (w_nonneg hk wc wm w0 ht)) h1
+    refine div_le_self (pow_nonneg (by linarith) _) ?_
+    have : (0:ℝ) ≤ k := Nat.cast_nonneg _
+    linarith
+  · exact le_rfl
+
+include hk wc wm w0 in
+/-- The deviation inequality.  `pu`, `po`: chances to win with bid `d` in the two rounds. -/
+lemma dev_ineq {δ ε η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε0 : 0 < ε) (hε1 : ε ≤ 1/2)
+    (hη : ∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc δ 1, F k w 0 s ≤ (1-(1-δ)^k/(k+1)) * w t * s^k →
+      η ≤ (w t * t^k - F k w 0 t) - (w t * s^k - F k w 0 s))
+    (hεη : ε * w 1 ≤ η/2) {t d pu po : ℝ} (ht : t ∈ Ioo (0:ℝ) 1) (hd : 0 ≤ d) (hdt : d < w t)
+    (pu0 : 0 ≤ pu) (po0 : 0 ≤ po) (po1 : po ≤ 1)
+    (hu : (d < w 0 ∧ pu = 0) ∨ ∃ s ∈ Icc (0:ℝ) 1, B k w s ≤ d ∧ pu ≤ s^k)
+    (ho : ∃ τ' ∈ Icc (0:ℝ) δ, bl k w (1-δ) τ' ≤ d ∧ po ≤ (τ'+(1-δ))^k) :
+    (w t - d) * ((1-ε) * pu + ε * po) ≤ U k w δ ε t := by
+  have hε' : 0 ≤ 1 - ε := by linarith
+  have tI : t ∈ Icc (0:ℝ) 1 := ⟨ht.1.le, ht.2.le⟩
+  have hdw : 0 ≤ w t - d := by linarith
+  have hwt := w_nonneg hk wc wm w0 tI
+  have ha : (0:ℝ) < 1-δ := by linarith
+  -- a cut-off s for the usual round
+  obtain ⟨s, hs, hpu, hsd⟩ : ∃ s ∈ Icc (0:ℝ) 1,
+      (w t - d) * pu ≤ w t * s^k - F k w 0 s ∧ (s = 0 ∨ B k w s ≤ d) := by
+    rcases hu with ⟨_, h⟩ | ⟨s, hs, hb, hp⟩
+    · refine ⟨0, ⟨le_rfl, zero_le_one⟩, ?_, Or.inl rfl⟩
+      rw [h, F_zero, zero_pow (by omega), mul_zero, mul_zero, sub_zero]
+    · refine ⟨s, hs, ?_, Or.inr hb⟩
+      rw [← B_mul hk s]
+      have := mul_le_mul (sub_le_sub_left hb (w t)) hp pu0 (by linarith : 0 ≤ w t - B k w s)
+      linarith [this]
+  have hbest := best_le hk wc wm (a := 0) le_rfl hs tI
+  simp only [add_zero] at hbest
+  have hod := od_ge hk wc wm w0 hδ0 hδ1 tI
+  have hod0 : 0 ≤ od k w δ t :=
+    (mul_nonneg hwt (div_nonneg (pow_nonneg ha.le _) (by positivity))).trans hod
+  have split : (w t - d) * ((1-ε) * pu + ε * po)
+      = (1-ε) * ((w t - d) * pu) + ε * ((w t - d) * po) := by ring
+  rw [split]
+  unfold U
+  rcases lt_or_ge t δ with htd | htd
+  · refine add_le_add (mul_le_mul_of_nonneg_left (hpu.trans hbest) hε')
+      (mul_le_mul_of_nonneg_left ?_ hε0.le)
+    obtain ⟨τ', hτ, hb, hp⟩ := ho
+    have hτ1 : τ' ∈ Icc (0:ℝ) 1 := ⟨hτ.1, hτ.2.trans hδ1.le⟩
+    have h1 := mul_le_mul (sub_le_sub_left hb (w t)) hp po0
+      (by linarith : 0 ≤ w t - bl k w (1-δ) τ')
+    have h2 := best_le hk wc wm ha.le hτ1 tI
+    have h3 := bl_mul (k := k) (w := w) ha hτ.1
+    have h4 : od k w δ t = w t * (t+(1-δ))^k - F k w (1-δ) t := if_pos htd
+    rw [h4]
+    nlinarith
+  · have h4 : od k w δ t = w t * ((1-δ)^k/(k+1)) := if_neg (not_lt.2 htd)
+    have h5 : (w t - d) * po ≤ w t - d := mul_le_of_le_one_right hdw po1
+    by_cases hK : F k w 0 s ≤ (1-(1-δ)^k/(k+1)) * w t * s^k
+    · have hl := hη s hs t ⟨htd, ht.2.le⟩ hK
+      have h6 : ε * ((w t - d) * po) ≤ η/2 := by
+        refine le_trans (mul_le_mul_of_nonneg_left (h5.trans ?_) hε0.le) hεη
+        have := wm.monotoneOn tI ⟨zero_le_one, le_rfl⟩ ht.2.le
+        linarith
+      have hηpos : 0 ≤ η := by
+        have := mul_nonneg hε0.le (w_nonneg hk wc wm w0 (t := 1) ⟨zero_le_one, le_rfl⟩)
+        linarith
+      have h7 : η/2 ≤ (1-ε) * η := by nlinarith
+      have h8 := mul_le_mul_of_nonneg_left hl hε'
+      have h9 := mul_le_mul_of_nonneg_left hpu hε'
+      have := mul_nonneg hε0.le hod0
+      nlinarith
+    · push Not at hK
+      have hsd' : B k w s ≤ d := by
+        rcases hsd with h | h
+        · rw [h, F_zero, zero_pow (by omega), mul_zero] at hK
+          exact absurd hK (lt_irrefl _)
+        · exact h
+      have hs0 : 0 < s^k := by
+        refine lt_of_le_of_ne (pow_nonneg hs.1 _) (fun e => ?_)
+        have h := B_mul (w := w) hk s
+        rw [← e, zero_mul] at h
+        rw [← h, ← e, mul_zero] at hK
+        exact lt_irrefl _ hK
+      have hBs : (1-(1-δ)^k/(k+1)) * w t < B k w s := by
+        rw [← B_mul hk s, mul_comm (s^k)] at hK
+        exact lt_of_mul_lt_mul_right hK hs0.le
+      have h6 : (w t - d) * po ≤ od k w δ t := by
+        rw [h4]; refine h5.trans ?_; linarith
+      exact add_le_add (mul_le_mul_of_nonneg_left (hpu.trans hbest) hε')
+        (mul_le_mul_of_nonneg_left h6 hε0.le)
+
+/-! ## The play -/
+
+/-- Signal `true`: the pooled round. -/
+noncomputable def bid (k : ℕ) (w : ℝ → ℝ) (δ : ℝ) (y : Bool × (ℝ × Unit)) : ℝ :=
+  if y.1 = true then (if cl y.2.1 < δ then bl k w (1-δ) (cl y.2.1) else 0) else B k w (cl y.2.1)
+
+include wc in
+lemma bid_meas {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) : Measurable (bid k w δ) := by
+  have h1 : Measurable (fun y : Bool × (ℝ × Unit) => cl y.2.1) :=
+    cl_cont.measurable.comp (measurable_fst.comp measurable_snd)
+  have h2 : Continuous (fun t => bl k w (1-δ) (cl t)) :=
+    (bl_cont wc (by linarith : (0:ℝ) < 1-δ)).comp_continuous cl_cont cl_mem
+  unfold bid
+  refine Measurable.ite (measurableSet_eq_fun measurable_fst measurable_const) ?_
+    ((B_cont wc).measurable.comp h1)
+  exact Measurable.ite (measurableSet_lt h1 measurable_const)
+    (h2.measurable.comp (measurable_fst.comp measurable_snd)) measurable_const
+
+include hk wc wm w0 in
+lemma bid_nonneg {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (y) : 0 ≤ bid k w δ y := by
+  have ha : (0:ℝ) < 1-δ := by linarith
+  unfold bid
+  split
+  · split
+    · have := (bl_strict hk wc wm w0 ha).monotoneOn ⟨le_rfl, zero_le_one⟩ (cl_mem y.2.1)
+        (cl_mem y.2.1).1
+      rwa [bl_zero] at this
+    · exact le_rfl
+  · exact B_nonneg hk wc wm w0 (cl_mem _)
+
+lemma even_one (b : Fin (k+1) → Bool × (ℝ × Unit) → ℝ) (i : Fin (k+1))
+    (ω : Bool × (Fin (k+1) → ℝ × Unit)) (h : ∀ j, j ≠ i → b j (ω.1, ω.2 j) < b i (ω.1, ω.2 i)) :
+    evenTie b i ω = 1 := by
+  classical
+  have e : Finset.univ.filter (fun i => ∀ j, b j (ω.1, ω.2 j) ≤ b i (ω.1, ω.2 i)) = {i} := by
+    ext l
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · intro hl
+      by_contra hne
+      exact absurd (hl i) (not_le.2 (h l hne))
+    · rintro rfl j
+      rcases eq_or_ne j l with rfl | hj
+      · exact le_rfl
+      · exact (h j hj).le
+  unfold evenTie; dsimp only
+  rw [e, if_pos (Finset.mem_singleton_self i), Finset.card_singleton, Nat.cast_one, inv_one]
+
+lemma even_zero (b : Fin (k+1) → Bool × (ℝ × Unit) → ℝ) (i : Fin (k+1))
+    (ω : Bool × (Fin (k+1) → ℝ × Unit)) (h : ∃ j, b i (ω.1, ω.2 i) < b j (ω.1, ω.2 j)) :
+    evenTie b i ω = 0 := by
+  classical
+  obtain ⟨j, hj⟩ := h
+  unfold evenTie; dsimp only
+  rw [if_neg]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_forall, not_le]
+  exact ⟨j, hj⟩
+
+lemma even_all (b : Fin (k+1) → Bool × (ℝ × Unit) → ℝ) (i : Fin (k+1))
+    (ω : Bool × (Fin (k+1) → ℝ × Unit)) (h : ∀ j, b j (ω.1, ω.2 j) = b i (ω.1, ω.2 i)) :
+    evenTie b i ω = ((k:ℝ)+1)⁻¹ := by
+  classical
+  have e : Finset.univ.filter (fun i => ∀ j, b j (ω.1, ω.2 j) ≤ b i (ω.1, ω.2 i))
+      = Finset.univ := by
+    refine Finset.filter_true_of_mem (fun l _ j => ?_)
+    rw [h j, h l]
+  unfold evenTie; dsimp only
+  rw [e, if_pos (Finset.mem_univ i), Finset.card_univ, Fintype.card_fin]
+  push_cast; rfl
+
+/-! ## Measures -/
+
+noncomputable def σ2 (ε : ℝ) : Measure Bool :=
+  ENNReal.ofReal ε • Measure.dirac true + ENNReal.ofReal (1-ε) • Measure.dirac false
+
+lemma σ2_prob {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : IsProbabilityMeasure (σ2 ε) := by
+  constructor
+  simp only [σ2, Measure.add_apply, _root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_add h0 (by linarith), add_sub_cancel, ENNReal.ofReal_one]
+
+lemma lint_two (ε : ℝ) (m : Measure (Fin (k+1) → ℝ × Unit)) [SFinite m]
+    (f : Bool × (Fin (k+1) → ℝ × Unit) → ℝ≥0∞) (hf : Measurable f) :
+    ∫⁻ ω, f ω ∂((σ2 ε).prod m)
+      = ENNReal.ofReal ε * ∫⁻ x, f (true, x) ∂m
+        + ENNReal.ofReal (1-ε) * ∫⁻ x, f (false, x) ∂m := by
+  have : SFinite (σ2 ε) := by unfold σ2; infer_instance
+  rw [lintegral_prod _ hf.aemeasurable, σ2, lintegral_add_measure, lintegral_smul_measure,
+    lintegral_smul_measure, lintegral_dirac, lintegral_dirac]
+  rfl
+
+noncomputable abbrev ρ1 : Measure Unit := Measure.dirac ()
+
+lemma τ_Ici {δ : ℝ} (h0 : 0 < δ) (h1 : δ ≤ 1) : τ (Ici δ) = ENNReal.ofReal (1-δ) := by
+  unfold τ
+  rw [Measure.restrict_apply measurableSet_Ici]
+  have : Ici δ ∩ Ioo (0:ℝ) 1 = Ico δ 1 := by
+    ext a; simp only [mem_inter_iff, mem_Ici, mem_Ioo, mem_Ico]
+    exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, lt_of_lt_of_le h0 h.1, h.2⟩⟩
+  rw [this, Real.volume_Ico]
+
+lemma π_box (i : Fin (k+1)) {A : Set ℝ} (hA : MeasurableSet A) :
+    ∫⁻ x, ({x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ A}).indicator 1 x ∂(π ρ1 k)
+      = τ A ^ k := by
+  have hm : MeasurableSet {x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ A} := by
+    simp only [setOf_forall]
+    exact MeasurableSet.iInter (fun j => MeasurableSet.iInter (fun _ =>
+      (measurable_fst.comp (measurable_pi_apply j)) hA))
+  rw [lintegral_indicator_one hm, π_others ρ1 i hA]
+
+lemma ae_types (t : ℝ) : ∀ᵐ x ∂(π ρ1 k), ∀ j : Fin (k+1), (x j).1 ∈ Ioo (0:ℝ) 1 ∧ (x j).1 ≠ t := by
+  rw [ae_all_iff]; intro j
+  refine π_ae_coord ρ1 j (P := fun y => y.1 ∈ Ioo (0:ℝ) 1 ∧ y.1 ≠ t)
+    (ν_ae_fst ρ1 (P := fun x => x ∈ Ioo (0:ℝ) 1 ∧ x ≠ t) ?_)
+  have h2 : ∀ᵐ x ∂τ, x ≠ t := by unfold τ; exact ae_restrict_of_ae (Measure.ae_ne volume t)
+  exact τ_ae_mem.and h2
+
+/-- A τ-null set for one coordinate. -/
+lemma ae_not_sub (j : Fin (k+1)) {A : Set ℝ} (hA : (A ∩ Ioo 0 1).Subsingleton) :
+    ∀ᵐ x ∂(π ρ1 k), (x j).1 ∉ A := by
+  refine π_ae_coord ρ1 j (P := fun y => y.1 ∉ A) (ν_ae_fst ρ1 (P := fun x => x ∉ A) ?_)
+  have h0 : τ A = 0 := by
+    unfold τ
+    rw [Measure.restrict_apply' measurableSet_Ioo]
+    exact hA.measure_zero volume
+  exact measure_eq_zero_iff_ae_notMem.1 h0
+
+end Sharp
+
+/-! ## The theorem -/
+
+open Sharp in
+/-- **B73d.**  Under `Gap k v` there is a no-regret common-signal play with equal tie splitting, with a
+two-point signal, in which every bidder differs from `β` with positive probability. -/
+theorem second_equilibrium {k : ℕ} (hk : 1 ≤ k) {v : ℝ → ℝ} (hv : Gap k v) :
+    ∃ (σ : Measure Bool) (_ : IsProbabilityMeasure σ) (G : Play k Bool Unit),
+      (∀ i ω, G.q i ω = evenTie G.B i ω) ∧
+      G.NoRegret σ ρ1 hk v ∧
+      (∀ i, ∀ d : ℝ, 0 ≤ d → ∃ G' : Play k Bool Unit, (∀ i ω, G'.q i ω = evenTie G'.B i ω) ∧
+        (∀ y, G'.B i y = d) ∧ (∀ j, j ≠ i → G'.B j = G.B j) ∧ ∀ᵐ t ∂τ,
+          ENNReal.ofReal (v t) * G'.W σ ρ1 i t + G.Pay σ ρ1 i t
+            ≤ ENNReal.ofReal (v t) * G.W σ ρ1 i t + G'.Pay σ ρ1 i t) ∧
+      (∀ i, 0 < μ σ ρ1 k {ω | G.b i ω ≠ beta v k (ω.2 i).1}) := by
+  have hk0 : (0:ℝ) < k := by exact_mod_cast hk
+  obtain ⟨h, hh, hgap⟩ := hv.gap
+  -- w: v extended by constants
+  set w : ℝ → ℝ := fun t => v (cl t) with hw
+  have wc : Continuous w := hv.cont.comp_continuous cl_cont cl_mem
+  have wv : ∀ t ∈ Icc (0:ℝ) 1, w t = v t := fun t ht => by simp only [hw, cl_eq ht]
+  have wm : StrictMonoOn w (Icc 0 1) := fun a ha b hb hab => by
+    rw [wv a ha, wv b hb]; exact hv.mono ha hb hab
+  have w0 : 0 ≤ w 0 := by rw [wv 0 ⟨le_rfl, zero_le_one⟩]; exact hv.v0
+  have wpos : ∀ t ∈ Ioc (0:ℝ) 1, 0 < w t := fun t ht =>
+    lt_of_le_of_lt w0 (wm ⟨le_rfl, zero_le_one⟩ ⟨ht.1.le, ht.2⟩ ht.1)
+  have betaB : ∀ t ∈ Ioc (0:ℝ) 1, beta v k t = B k w t := by
+    intro t ht
+    have htk : (0:ℝ) < t^k := pow_pos ht.1 _
+    have e : F k w 0 t = (k:ℝ) * ∫ r in Ioo 0 t, r^(k-1) * v r := by
+      unfold F
+      rw [intervalIntegral.integral_of_le ht.1.le, integral_Ioc_eq_integral_Ioo,
+        ← integral_const_mul]
+      refine setIntegral_congr_fun measurableSet_Ioo (fun r hr => ?_)
+      simp only [add_zero]
+      rw [wv r ⟨hr.1.le, hr.2.le.trans ht.2⟩, mul_assoc]
+    have h2 := B_mul (w := w) hk t
+    rw [e] at h2
+    unfold beta
+    rw [div_mul_eq_mul_div, ← h2, mul_div_cancel_left₀ _ htk.ne']
+  -- δ
+  set δ : ℝ := min (1/2) (h/2) with hδ
+  have hδ0 : 0 < δ := lt_min (by norm_num) (by linarith)
+  have hδ1 : δ < 1 := lt_of_le_of_lt (min_le_left _ _) (by norm_num)
+  have ha : (0:ℝ) < 1-δ := by linarith
+  set m : ℝ := (1-δ)^k/(k+1) with hm
+  have hm' : 1/((k:ℝ)+1) - h < m := by
+    have bern := one_add_mul_le_pow (a := -δ) (by linarith) k
+    rw [← sub_eq_add_neg] at bern
+    have hk1 : (0:ℝ) < (k:ℝ)+1 := by positivity
+    have hdh : δ ≤ h/2 := min_le_right _ _
+    rw [hm, lt_div_iff₀ hk1, sub_mul, one_div_mul_cancel hk1.ne']
+    have : (k:ℝ) * δ < h * ((k:ℝ)+1) := by nlinarith
+    nlinarith
+  have hFm : ∀ t ∈ Icc δ 1, F k w 0 t > (1-m) * w t * t^k := by
+    intro t ht
+    have tI : t ∈ Ioc (0:ℝ) 1 := ⟨hδ0.trans_le ht.1, ht.2⟩
+    have h1 := hgap t tI
+    rw [betaB t tI, ← wv t ⟨tI.1.le, tI.2⟩] at h1
+    have h2 : (1/((k:ℝ)+1) - h) * w t < m * w t := mul_lt_mul_of_pos_right hm' (wpos t tI)
+    have h3 : (1-m) * w t < B k w t := by linarith
+    have h4 := mul_lt_mul_of_pos_right h3 (pow_pos tI.1 k)
+    rw [← B_mul hk t, mul_comm (t^k)]
+    exact h4
+  obtain ⟨η, hη0, hη⟩ := loss_bound hk wc wm hδ0 hδ1.le hFm
+  -- ε
+  have w1 : 0 < w 1 := wpos 1 ⟨one_pos, le_rfl⟩
+  set ε : ℝ := min (1/2) (η/(2 * w 1)) with hε
+  have hε0 : 0 < ε := lt_min (by norm_num) (div_pos hη0 (by linarith))
+  have hε1 : ε ≤ 1/2 := min_le_left _ _
+  have hεη : ε * w 1 ≤ η/2 := by
+    have : ε ≤ η/(2 * w 1) := min_le_right _ _
+    rw [le_div_iff₀ (by linarith)] at this
+    linarith
+  have σp : IsProbabilityMeasure (σ2 ε) := σ2_prob hε0.le (by linarith)
+  have hBm := bid_meas (k := k) wc hδ0 hδ1
+  have hB0 := bid_nonneg hk wc wm w0 hδ0 hδ1
+  set G : Play k Bool Unit := mkPlay (fun _ => bid k w δ) (fun _ => hBm) (fun _ => hB0) with hG
+  -- the bids for types in (0,1)
+  have bidF : ∀ x ∈ Ioo (0:ℝ) 1, bid k w δ (false, (x, ())) = B k w x := fun x hx => by
+    simp only [bid, Bool.false_eq_true, if_false, cl_eq ⟨hx.1.le, hx.2.le⟩]
+  have bidT : ∀ x ∈ Ioo (0:ℝ) 1,
+      bid k w δ (true, (x, ())) = if x < δ then bl k w (1-δ) x else 0 := fun x hx => by
+    simp only [bid, if_true, cl_eq ⟨hx.1.le, hx.2.le⟩]
+  have bidF' : ∀ y : ℝ × Unit, y.1 ∈ Ioo (0:ℝ) 1 → bid k w δ (false, y) = B k w y.1 :=
+    fun y hy => bidF y.1 hy
+  have bidT' : ∀ y : ℝ × Unit, y.1 ∈ Ioo (0:ℝ) 1 →
+      bid k w δ (true, y) = if y.1 < δ then bl k w (1-δ) y.1 else 0 := fun y hy => bidT y.1 hy
+  -- win share and payment of type t
+  have qm : ∀ (H : Play k Bool Unit) (i : Fin (k+1)) (t : ℝ) (s : Bool),
+      Measurable (fun x => ENNReal.ofReal (H.q i (upd i t (s, x)))) := fun H i t s =>
+    ((H.hqm i).comp ((upd_meas i).comp
+      (measurable_const.prodMk (measurable_prodMk_left (x := s))))).ennreal_ofReal
+  have WT : ∀ (H : Play k Bool Unit) (i : Fin (k+1)) (t : ℝ), H.W (σ2 ε) ρ1 i t
+      = ENNReal.ofReal ε * ∫⁻ x, ENNReal.ofReal (H.q i (upd i t (true, x))) ∂(π ρ1 k)
+        + ENNReal.ofReal (1-ε) * ∫⁻ x, ENNReal.ofReal (H.q i (upd i t (false, x))) ∂(π ρ1 k) := by
+    intro H i t
+    exact lint_two ε (π ρ1 k) _ (((H.hqm i).comp ((upd_meas i).comp
+      (measurable_prodMk_left (x := t)))).ennreal_ofReal)
+  have PT : ∀ (H : Play k Bool Unit) (i : Fin (k+1)) (t : ℝ), H.Pay (σ2 ε) ρ1 i t
+      = ENNReal.ofReal ε * ∫⁻ x, ENNReal.ofReal
+          (H.q i (upd i t (true, x)) * H.b i (upd i t (true, x))) ∂(π ρ1 k)
+        + ENNReal.ofReal (1-ε) * ∫⁻ x, ENNReal.ofReal
+          (H.q i (upd i t (false, x)) * H.b i (upd i t (false, x))) ∂(π ρ1 k) := by
+    intro H i t
+    exact lint_two ε (π ρ1 k) _ ((((H.hqm i).mul (H.bm i)).comp ((upd_meas i).comp
+      (measurable_prodMk_left (x := t)))).ennreal_ofReal)
+  have follow : ∀ (i : Fin (k+1)), ∀ t ∈ Ioo (0:ℝ) 1, ∃ W P : ℝ, 0 ≤ W ∧ 0 ≤ P ∧
+      G.W (σ2 ε) ρ1 i t = ENNReal.ofReal W ∧ G.Pay (σ2 ε) ρ1 i t = ENNReal.ofReal P ∧
+      v t * W - P = U k w δ ε t := by
+    intro i t ht
+    have tI : t ∈ Icc (0:ℝ) 1 := ⟨ht.1.le, ht.2.le⟩
+    have hself : ∀ (s : Bool) (x : Fin (k+1) → ℝ × Unit),
+        G.b i (upd i t (s, x)) = bid k w δ (s, (t, ())) := fun s x => by
+      show bid k w δ (s, Function.update x i (t, (x i).2) i) = _
+      rw [Function.update_self]
+    have hoth : ∀ (s : Bool) (x : Fin (k+1) → ℝ × Unit) j, j ≠ i →
+        (upd i t (s, x)).2 j = x j := fun s x j hj => by
+      simp [upd, Function.update_of_ne hj]
+    have hBt := B_nonneg hk wc wm w0 tI
+    -- usual round
+    have qF : ∀ᵐ x ∂(π ρ1 k), G.q i (upd i t (false, x))
+        = ({x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ Iic t}).indicator 1 x := by
+      filter_upwards [ae_types t] with x hx
+      have bj : ∀ j, j ≠ i → bid k w δ (false, (upd i t (false, x)).2 j) = B k w (x j).1 :=
+        fun j hj => by rw [hoth false x j hj, bidF' _ (hx j).1]
+      have bi : bid k w δ (false, (upd i t (false, x)).2 i) = B k w t := by
+        show bid k w δ (false, Function.update x i (t, (x i).2) i) = _
+        rw [Function.update_self, bidF' _ (show (t, (x i).2).1 ∈ Ioo (0:ℝ) 1 from ht)]
+      have hjI : ∀ j, (x j).1 ∈ Icc (0:ℝ) 1 := fun j => ⟨(hx j).1.1.le, (hx j).1.2.le⟩
+      by_cases hc : ∀ j, j ≠ i → (x j).1 ∈ Iic t
+      · rw [indicator_of_mem (show x ∈ {x : Fin (k+1) → ℝ × Unit |
+          ∀ j, j ≠ i → (x j).1 ∈ Iic t} from hc), Pi.one_apply]
+        refine even_one _ i _ (fun j hj => ?_)
+        show bid k w δ (false, (upd i t (false, x)).2 j)
+          < bid k w δ (false, (upd i t (false, x)).2 i)
+        rw [bj j hj, bi]
+        exact B_strict hk wc wm (hjI j) tI (lt_of_le_of_ne (hc j hj) (hx j).2)
+      · rw [indicator_of_notMem (show x ∉ {x : Fin (k+1) → ℝ × Unit |
+          ∀ j, j ≠ i → (x j).1 ∈ Iic t} from hc)]
+        push Not at hc
+        obtain ⟨j, hj, hjt⟩ := hc
+        refine even_zero _ i _ ⟨j, ?_⟩
+        show bid k w δ (false, (upd i t (false, x)).2 i)
+          < bid k w δ (false, (upd i t (false, x)).2 j)
+        rw [bj j hj, bi]
+        exact B_strict hk wc wm tI (hjI j) (not_le.1 hjt)
+    have IF : ∫⁻ x, ENNReal.ofReal (G.q i (upd i t (false, x))) ∂(π ρ1 k)
+        = ENNReal.ofReal (t^k) := by
+      have : ∀ᵐ x ∂(π ρ1 k), ENNReal.ofReal (G.q i (upd i t (false, x)))
+          = ({x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ Iic t}).indicator 1 x := by
+        filter_upwards [qF] with x hx
+        rw [hx]
+        by_cases hc : x ∈ {x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ Iic t}
+        · rw [indicator_of_mem hc, indicator_of_mem hc]; simp
+        · rw [indicator_of_notMem hc, indicator_of_notMem hc]; simp
+      rw [lintegral_congr_ae this, π_box i measurableSet_Iic, τ_Iic2 ht.1.le ht.2.le,
+        ENNReal.ofReal_pow ht.1.le]
+    have PF : ∫⁻ x, ENNReal.ofReal
+          (G.q i (upd i t (false, x)) * G.b i (upd i t (false, x))) ∂(π ρ1 k)
+        = ENNReal.ofReal (t^k * B k w t) := by
+      simp only [hself, bidF t ht]
+      simp only [mul_comm _ (B k w t), ENNReal.ofReal_mul hBt]
+      rw [lintegral_const_mul _ (qm G i t false), IF]
+    -- pooled round
+    obtain ⟨Wo, hWo0, IT, hWo⟩ : ∃ Wo : ℝ, 0 ≤ Wo ∧
+        ∫⁻ x, ENNReal.ofReal (G.q i (upd i t (true, x))) ∂(π ρ1 k) = ENNReal.ofReal Wo ∧
+        v t * Wo - Wo * bid k w δ (true, (t, ())) = od k w δ t := by
+      have bi : ∀ x : Fin (k+1) → ℝ × Unit, bid k w δ (true, (upd i t (true, x)).2 i)
+          = if t < δ then bl k w (1-δ) t else 0 := fun x => by
+        show bid k w δ (true, Function.update x i (t, (x i).2) i) = _
+        rw [Function.update_self, bidT' _ (show (t, (x i).2).1 ∈ Ioo (0:ℝ) 1 from ht)]
+      have bj : ∀ (x : Fin (k+1) → ℝ × Unit) j, j ≠ i → (x j).1 ∈ Ioo (0:ℝ) 1 →
+          bid k w δ (true, (upd i t (true, x)).2 j)
+          = if (x j).1 < δ then bl k w (1-δ) (x j).1 else 0 :=
+        fun x j hj hx => by rw [hoth true x j hj, bidT' _ hx]
+      have blpos : ∀ y ∈ Ioo (0:ℝ) 1, 0 < bl k w (1-δ) y := fun y hy =>
+        bl_pos hk wc wm w0 ha ⟨hy.1, hy.2.le⟩
+      by_cases htd : t < δ
+      · have hA : MeasurableSet (Iic t ∪ Ici δ) := measurableSet_Iic.union measurableSet_Ici
+        have q1 : ∀ᵐ x ∂(π ρ1 k), ENNReal.ofReal (G.q i (upd i t (true, x)))
+            = ({x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ Iic t ∪ Ici δ}).indicator
+                1 x := by
+          filter_upwards [ae_types t] with x hx
+          by_cases hc : ∀ j, j ≠ i → (x j).1 ∈ Iic t ∪ Ici δ
+          · rw [indicator_of_mem (show x ∈ {x : Fin (k+1) → ℝ × Unit |
+              ∀ j, j ≠ i → (x j).1 ∈ Iic t ∪ Ici δ} from hc), Pi.one_apply]
+            have : G.q i (upd i t (true, x)) = 1 := by
+              refine even_one _ i _ (fun j hj => ?_)
+              show bid k w δ (true, (upd i t (true, x)).2 j)
+                < bid k w δ (true, (upd i t (true, x)).2 i)
+              rw [bj x j hj (hx j).1, bi, if_pos htd]
+              rcases hc j hj with h1 | h1
+              · have h2 : (x j).1 < t := lt_of_le_of_ne h1 (hx j).2
+                rw [if_pos (h2.trans htd)]
+                exact bl_strict hk wc wm w0 ha ⟨(hx j).1.1.le, (hx j).1.2.le⟩ tI h2
+              · rw [if_neg (not_lt.2 h1)]; exact blpos t ht
+            rw [this, ENNReal.ofReal_one]
+          · rw [indicator_of_notMem (show x ∉ {x : Fin (k+1) → ℝ × Unit |
+              ∀ j, j ≠ i → (x j).1 ∈ Iic t ∪ Ici δ} from hc)]
+            push Not at hc
+            obtain ⟨j, hj, hjt⟩ := hc
+            simp only [mem_union, mem_Iic, mem_Ici, not_or, not_le] at hjt
+            have : G.q i (upd i t (true, x)) = 0 := by
+              refine even_zero _ i _ ⟨j, ?_⟩
+              show bid k w δ (true, (upd i t (true, x)).2 i)
+                < bid k w δ (true, (upd i t (true, x)).2 j)
+              rw [bj x j hj (hx j).1, bi, if_pos htd, if_pos hjt.2]
+              exact bl_strict hk wc wm w0 ha tI ⟨(hx j).1.1.le, (hx j).1.2.le⟩ hjt.1
+            rw [this, ENNReal.ofReal_zero]
+        refine ⟨(t+(1-δ))^k, pow_nonneg (by linarith [ht.1]) _, ?_, ?_⟩
+        · have hd : Disjoint (Iic t) (Ici δ) := Set.disjoint_left.2 (fun a h1 h2 =>
+            absurd (lt_of_le_of_lt h1 htd) (not_lt.2 h2))
+          rw [lintegral_congr_ae q1, π_box i hA, measure_union hd measurableSet_Ici,
+            τ_Iic2 ht.1.le ht.2.le, τ_Ici hδ0 hδ1.le, ← ENNReal.ofReal_add ht.1.le ha.le,
+            ENNReal.ofReal_pow (by linarith [ht.1])]
+        · rw [bidT t ht, if_pos htd, od, if_pos htd, ← wv t tI,
+            ← bl_mul (k := k) (w := w) ha ht.1.le]
+          ring
+      · have hk1 : (0:ℝ) < (k:ℝ)+1 := by positivity
+        have q1 : ∀ᵐ x ∂(π ρ1 k), ENNReal.ofReal (G.q i (upd i t (true, x)))
+            = ENNReal.ofReal (((k:ℝ)+1)⁻¹) *
+              ({x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ Ici δ}).indicator 1 x := by
+          filter_upwards [ae_types t] with x hx
+          by_cases hc : ∀ j, j ≠ i → (x j).1 ∈ Ici δ
+          · rw [indicator_of_mem (show x ∈ {x : Fin (k+1) → ℝ × Unit |
+              ∀ j, j ≠ i → (x j).1 ∈ Ici δ} from hc), Pi.one_apply, mul_one]
+            have : G.q i (upd i t (true, x)) = ((k:ℝ)+1)⁻¹ := by
+              refine even_all _ i _ (fun j => ?_)
+              rcases eq_or_ne j i with rfl | hj
+              · rfl
+              show bid k w δ (true, (upd i t (true, x)).2 j)
+                = bid k w δ (true, (upd i t (true, x)).2 i)
+              rw [bj x j hj (hx j).1, bi, if_neg htd, if_neg (not_lt.2 (hc j hj))]
+            rw [this]
+          · rw [indicator_of_notMem (show x ∉ {x : Fin (k+1) → ℝ × Unit |
+              ∀ j, j ≠ i → (x j).1 ∈ Ici δ} from hc), mul_zero]
+            push Not at hc
+            obtain ⟨j, hj, hjt⟩ := hc
+            have hjt' : (x j).1 < δ := not_le.1 hjt
+            have : G.q i (upd i t (true, x)) = 0 := by
+              refine even_zero _ i _ ⟨j, ?_⟩
+              show bid k w δ (true, (upd i t (true, x)).2 i)
+                < bid k w δ (true, (upd i t (true, x)).2 j)
+              rw [bj x j hj (hx j).1, bi, if_neg htd, if_pos hjt']
+              exact blpos _ (hx j).1
+            rw [this, ENNReal.ofReal_zero]
+        refine ⟨(1-δ)^k/(k+1), div_nonneg (pow_nonneg ha.le _) hk1.le, ?_, ?_⟩
+        · have hm1 : Measurable (fun x => ({x : Fin (k+1) → ℝ × Unit |
+              ∀ j, j ≠ i → (x j).1 ∈ Ici δ}).indicator (1 : (Fin (k+1) → ℝ × Unit) → ℝ≥0∞) x) := by
+            refine measurable_one.indicator ?_
+            simp only [setOf_forall]
+            exact MeasurableSet.iInter (fun j => MeasurableSet.iInter (fun _ =>
+              (measurable_fst.comp (measurable_pi_apply j)) measurableSet_Ici))
+          rw [lintegral_congr_ae q1, lintegral_const_mul _ hm1, π_box i measurableSet_Ici,
+            τ_Ici hδ0 hδ1.le, ← ENNReal.ofReal_pow ha.le,
+            ← ENNReal.ofReal_mul (inv_nonneg.2 hk1.le), inv_mul_eq_div]
+        · rw [bidT t ht, if_neg htd, od, if_neg htd, ← wv t tI]
+          ring
+    have hbT : 0 ≤ bid k w δ (true, (t, ())) := hB0 _
+    have PTr : ∫⁻ x, ENNReal.ofReal
+          (G.q i (upd i t (true, x)) * G.b i (upd i t (true, x))) ∂(π ρ1 k)
+        = ENNReal.ofReal (Wo * bid k w δ (true, (t, ()))) := by
+      simp only [hself]
+      simp only [mul_comm _ (bid k w δ (true, (t, ()))), ENNReal.ofReal_mul hbT]
+      rw [lintegral_const_mul _ (qm G i t true), IT]
+    have hε' : 0 ≤ 1-ε := by linarith
+    have htk : 0 ≤ t^k := pow_nonneg ht.1.le _
+    refine ⟨ε * Wo + (1-ε) * t^k, ε * (Wo * bid k w δ (true, (t, ()))) + (1-ε) * (t^k * B k w t),
+      add_nonneg (mul_nonneg hε0.le hWo0) (mul_nonneg hε' htk),
+      add_nonneg (mul_nonneg hε0.le (mul_nonneg hWo0 hbT)) (mul_nonneg hε' (mul_nonneg htk hBt)),
+      ?_, ?_, ?_⟩
+    · rw [WT G, IT, IF, ← ENNReal.ofReal_mul hε0.le, ← ENNReal.ofReal_mul hε',
+        ← ENNReal.ofReal_add (mul_nonneg hε0.le hWo0) (mul_nonneg hε' htk)]
+    · rw [PT G, PTr, PF, ← ENNReal.ofReal_mul hε0.le, ← ENNReal.ofReal_mul hε',
+        ← ENNReal.ofReal_add (mul_nonneg hε0.le (mul_nonneg hWo0 hbT))
+          (mul_nonneg hε' (mul_nonneg htk hBt))]
+    · unfold U
+      rw [← hWo, ← B_mul hk t, wv t tI]
+      ring
+  -- chance that all others bid below d
+  have Hsplit : ∀ (i : Fin (k+1)) (d : ℝ), ∃ pu po : ℝ, 0 ≤ pu ∧ 0 ≤ po ∧ po ≤ 1 ∧
+      G.H (σ2 ε) ρ1 hk i d = (1-ε) * pu + ε * po ∧
+      ((d < w 0 ∧ pu = 0) ∨ ∃ s ∈ Icc (0:ℝ) 1, B k w s ≤ d ∧ pu ≤ s^k) ∧
+      (0 ≤ d → ∃ τ' ∈ Icc (0:ℝ) δ, bl k w (1-δ) τ' ≤ d ∧ po ≤ (τ'+(1-δ))^k) := by
+    intro i d
+    set E : Bool → Set (Fin (k+1) → ℝ × Unit) := fun s => {x | G.M hk i (s, x) < d} with hE
+    have Em : ∀ s, MeasurableSet (E s) := fun s =>
+      measurableSet_lt ((G.Mm hk i).comp measurable_prodMk_left) measurable_const
+    have eH : G.H (σ2 ε) ρ1 hk i d
+        = (1-ε) * (π ρ1 k).real (E false) + ε * (π ρ1 k).real (E true) := by
+      have hs : MeasurableSet {ω : Bool × (Fin (k+1) → ℝ × Unit) | G.M hk i ω < d} :=
+        measurableSet_lt (G.Mm hk i) measurable_const
+      have h1 : μ (σ2 ε) ρ1 k {ω | G.M hk i ω < d}
+          = ENNReal.ofReal ε * π ρ1 k (E true) + ENNReal.ofReal (1-ε) * π ρ1 k (E false) := by
+        rw [← lintegral_indicator_one hs, μ, lint_two ε (π ρ1 k) _ (measurable_one.indicator hs),
+          ← lintegral_indicator_one (Em true), ← lintegral_indicator_one (Em false)]
+        rfl
+      unfold Play.H
+      rw [Measure.real, h1, ENNReal.toReal_add (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+        (measure_ne_top _ _)) (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)),
+        ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal hε0.le,
+        ENNReal.toReal_ofReal (by linarith : 0 ≤ 1-ε), add_comm]
+      rfl
+    have others : ∀ (s : Bool) (x : Fin (k+1) → ℝ × Unit), x ∈ E s → ∀ j, j ≠ i →
+        bid k w δ (s, x j) < d := fun s x hx j hj =>
+      lt_of_le_of_lt (Finset.le_sup' (fun j => G.b j (s, x))
+        (Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩)) hx
+    have bound : ∀ (s : Bool) (A : Set ℝ) (y : ℝ), MeasurableSet A → τ A = ENNReal.ofReal y →
+        0 ≤ y → (∀ᵐ x ∂(π ρ1 k), x ∈ E s → ∀ j, j ≠ i → (x j).1 ∈ A) →
+        (π ρ1 k).real (E s) ≤ y^k := by
+      intro s A y hA hτ hy h
+      have h1 : π ρ1 k (E s) ≤ π ρ1 k {x | ∀ j, j ≠ i → (x j).1 ∈ A} :=
+        measure_mono_ae h
+      rw [π_others ρ1 i hA, hτ, ← ENNReal.ofReal_pow hy] at h1
+      have := ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
+      rwa [ENNReal.toReal_ofReal (pow_nonneg hy _)] at this
+    refine ⟨(π ρ1 k).real (E false), (π ρ1 k).real (E true), measureReal_nonneg,
+      measureReal_nonneg, measureReal_le_one, eH, ?_, fun hd => ?_⟩
+    · by_cases h0 : d < w 0
+      · refine Or.inl ⟨h0, ?_⟩
+        have : π ρ1 k (E false) = 0 := by
+          refine measure_eq_zero_iff_ae_notMem.2 ?_
+          filter_upwards [ae_types 0] with x hx hc
+          obtain ⟨j, hj⟩ := Play.others_nonempty hk i
+          have h1 := others false x hc j (Finset.mem_erase.1 hj).1
+          rw [bidF' _ (hx j).1] at h1
+          have := B_strict hk wc wm ⟨le_rfl, zero_le_one⟩ ⟨(hx j).1.1.le, (hx j).1.2.le⟩
+            (hx j).1.1
+          rw [B_zero hk] at this
+          linarith
+        rw [Measure.real, this, ENNReal.toReal_zero]
+      refine Or.inr ?_
+      rcases lt_or_ge d (B k w 1) with h1 | h1
+      swap
+      · exact ⟨1, ⟨zero_le_one, le_rfl⟩, h1, by rw [one_pow]; exact measureReal_le_one⟩
+      have hiv : d ∈ Icc (B k w 0) (B k w 1) := by
+        rw [B_zero hk]; exact ⟨not_lt.1 h0, h1.le⟩
+      obtain ⟨s, hs, hsd⟩ := intermediate_value_Icc zero_le_one (B_cont wc).continuousOn hiv
+      refine ⟨s, hs, hsd.le, bound false (Iic s) s measurableSet_Iic (τ_Iic2 hs.1 hs.2) hs.1 ?_⟩
+      filter_upwards [ae_types 0] with x hx hc j hj
+      have h2 := others false x hc j hj
+      rw [bidF' _ (hx j).1, ← hsd] at h2
+      exact ((B_strict hk wc wm).lt_iff_lt ⟨(hx j).1.1.le, (hx j).1.2.le⟩ hs).1 h2 |>.le
+    · rcases lt_or_ge d (bl k w (1-δ) δ) with h1 | h1
+      swap
+      · refine ⟨δ, ⟨hδ0.le, le_rfl⟩, h1, ?_⟩
+        rw [add_sub_cancel, one_pow]; exact measureReal_le_one
+      have hiv : d ∈ Icc (bl k w (1-δ) 0) (bl k w (1-δ) δ) := by
+        rw [bl_zero]; exact ⟨hd, h1.le⟩
+      obtain ⟨s, hs, hsd⟩ := intermediate_value_Icc hδ0.le
+        ((bl_cont wc ha).mono (Icc_subset_Icc le_rfl hδ1.le)) hiv
+      have hs1 : s ∈ Icc (0:ℝ) 1 := ⟨hs.1, hs.2.trans hδ1.le⟩
+      have hy : 0 ≤ s + (1-δ) := by linarith [hs.1]
+      have hdj : Disjoint (Iic s) (Ioi δ) := Set.disjoint_left.2 (fun a h1 h2 =>
+        absurd (lt_of_lt_of_le h2 (le_trans h1 hs.2)) (lt_irrefl _))
+      have hτ : τ (Iic s ∪ Ici δ) ≤ ENNReal.ofReal (s + (1-δ)) := by
+        refine (measure_union_le _ _).trans ?_
+        rw [τ_Iic2 hs1.1 hs1.2, τ_Ici hδ0 hδ1.le, ← ENNReal.ofReal_add hs.1 ha.le]
+      refine ⟨s, hs, hsd.le, ?_⟩
+      have hA : MeasurableSet (Iic s ∪ Ici δ) := measurableSet_Iic.union measurableSet_Ici
+      have h2 : π ρ1 k (E true) ≤ π ρ1 k {x | ∀ j, j ≠ i → (x j).1 ∈ Iic s ∪ Ici δ} := by
+        refine measure_mono_ae ?_
+        filter_upwards [ae_types 0] with x hx
+        intro hc j hj
+        have h3 := others true x hc j hj
+        rw [bidT' _ (hx j).1] at h3
+        by_cases hjd : (x j).1 < δ
+        · rw [if_pos hjd, ← hsd] at h3
+          exact Or.inl (((bl_strict hk wc wm w0 ha).lt_iff_lt
+            ⟨(hx j).1.1.le, (hx j).1.2.le⟩ hs1).1 h3).le
+        · exact Or.inr (not_lt.1 hjd)
+      rw [π_others ρ1 i hA] at h2
+      have h4 := h2.trans (pow_le_pow_left' hτ k)
+      rw [← ENNReal.ofReal_pow hy] at h4
+      have := ENNReal.toReal_mono ENNReal.ofReal_ne_top h4
+      rwa [ENNReal.toReal_ofReal (pow_nonneg hy _)] at this
+  have U0 : ∀ t ∈ Ioo (0:ℝ) 1, ε * (w t * m) ≤ U k w δ ε t := by
+    intro t ht
+    have tI : t ∈ Icc (0:ℝ) 1 := ⟨ht.1.le, ht.2.le⟩
+    have h1 := od_ge hk wc wm w0 hδ0 hδ1 tI
+    have h2 := best_le hk wc wm (a := 0) le_rfl (s := 0) ⟨le_rfl, zero_le_one⟩ tI
+    rw [F_zero] at h2
+    simp only [add_zero, zero_pow (by omega : k ≠ 0), mul_zero, sub_zero] at h2
+    have h3 := mul_le_mul_of_nonneg_left h1 hε0.le
+    have h4 := mul_nonneg (by linarith : 0 ≤ 1-ε) h2
+    unfold U; rw [hm]; linarith
+  -- no regret
+  have NR : G.NoRegret (σ2 ε) ρ1 hk v := by
+    intro i
+    filter_upwards [τ_ae_mem] with t ht d hd hdv
+    have tI : t ∈ Icc (0:ℝ) 1 := ⟨ht.1.le, ht.2.le⟩
+    obtain ⟨W, P, hW0, hP0, eW, eP, eU⟩ := follow i t ht
+    obtain ⟨pu, po, pu0, po0, po1, eH, hu, ho⟩ := Hsplit i d
+    have hdw : d < w t := by rwa [wv t tI]
+    have key := dev_ineq hk wc wm w0 hδ0 hδ1 hε0 hε1 (hm ▸ hη) hεη ht hd hdw pu0 po0 po1 hu (ho hd)
+    rw [← eH, wv t tI, ← eU] at key
+    have h0 : 0 ≤ (v t - d) * G.H (σ2 ε) ρ1 hk i d :=
+      mul_nonneg (by linarith) measureReal_nonneg
+    have hvt : 0 ≤ v t := by linarith
+    rw [eW, eP, ← ENNReal.ofReal_add h0 hP0, ← ENNReal.ofReal_mul hvt]
+    exact ENNReal.ofReal_le_ofReal (by linarith)
+  refine ⟨σ2 ε, σp, G, fun _ _ => rfl, NR, fun i d hd => ?_, fun i => ?_⟩
+  · -- the deviation play
+    set B' : Fin (k+1) → Bool × (ℝ × Unit) → ℝ :=
+      Function.update (fun _ => bid k w δ) i (fun _ => d) with hB'
+    have B'i : B' i = fun _ => d := Function.update_self _ _ _
+    have B'j : ∀ j, j ≠ i → B' j = bid k w δ := fun j hj => Function.update_of_ne hj _ _
+    have B'm : ∀ j, Measurable (B' j) := fun j => by
+      rcases eq_or_ne j i with rfl | hj
+      · rw [B'i]; exact measurable_const
+      · rw [B'j j hj]; exact hBm
+    have B'0 : ∀ j y, 0 ≤ B' j y := fun j y => by
+      rcases eq_or_ne j i with rfl | hj
+      · rw [B'i]; exact hd
+      · rw [B'j j hj]; exact hB0 y
+    set G' : Play k Bool Unit := mkPlay B' B'm B'0 with hG'
+    have G'i : ∀ y, G'.B i y = d := fun y => congrFun B'i y
+    refine ⟨G', fun _ _ => rfl, G'i, fun j hj => B'j j hj, ?_⟩
+    filter_upwards [τ_ae_mem] with t ht
+    have tI : t ∈ Icc (0:ℝ) 1 := ⟨ht.1.le, ht.2.le⟩
+    obtain ⟨W, P, hW0, hP0, eW, eP, eU⟩ := follow i t ht
+    have hvt : 0 < v t := wv t tI ▸ wpos t ⟨ht.1, ht.2.le⟩
+    have P' : G'.Pay (σ2 ε) ρ1 i t = ENNReal.ofReal d * G'.W (σ2 ε) ρ1 i t :=
+      (G.dev_bound (σ2 ε) ρ1 hk G' i d G'i (fun j hj => B'j j hj) t).2
+    have W'fin : G'.W (σ2 ε) ρ1 i t ≠ ∞ := by
+      refine ne_top_of_le_ne_top ENNReal.one_ne_top ?_
+      refine (lintegral_mono (g := fun _ => 1) (fun ω => ?_)).trans (by simp)
+      exact ENNReal.ofReal_le_one.2 (G'.q_le_one i _)
+    set W' : ℝ := (G'.W (σ2 ε) ρ1 i t).toReal with hW'
+    have eW' : G'.W (σ2 ε) ρ1 i t = ENNReal.ofReal W' := (ENNReal.ofReal_toReal W'fin).symm
+    have W'0 : 0 ≤ W' := ENNReal.toReal_nonneg
+    have main : (v t - d) * W' ≤ U k w δ ε t := by
+      rw [← eU]
+      have UW : 0 ≤ v t * W - P := by
+        rw [eU]
+        refine le_trans (mul_nonneg hε0.le (mul_nonneg ?_ ?_)) (U0 t ht)
+        · rw [wv t tI]; exact hvt.le
+        · exact div_nonneg (pow_nonneg ha.le _) (by positivity)
+      rcases le_or_gt (v t) d with hdv | hdv
+      · exact (mul_nonpos_of_nonpos_of_nonneg (by linarith) W'0).trans UW
+      rcases eq_or_lt_of_le hd with hd0 | hd0
+      · -- bid 0: wins only a full tie in the pooled round
+        have qF : ∀ᵐ x ∂(π ρ1 k), ENNReal.ofReal (G'.q i (upd i t (false, x))) = 0 := by
+          filter_upwards [ae_types 0] with x hx
+          obtain ⟨j, hj⟩ := Play.others_nonempty hk i
+          have hji := (Finset.mem_erase.1 hj).1
+          have : G'.q i (upd i t (false, x)) = 0 := by
+            refine even_zero _ i _ ⟨j, ?_⟩
+            have e : (upd i t (false, x)).2 j = x j := by simp [upd, Function.update_of_ne hji]
+            show B' i (false, (upd i t (false, x)).2 i) < B' j (false, (upd i t (false, x)).2 j)
+            rw [B'i, B'j j hji, e, bidF' _ (hx j).1, ← hd0]
+            have := B_strict hk wc wm ⟨le_rfl, zero_le_one⟩ ⟨(hx j).1.1.le, (hx j).1.2.le⟩
+              (hx j).1.1
+            rw [B_zero hk] at this
+            exact lt_of_le_of_lt w0 this
+          rw [this, ENNReal.ofReal_zero]
+        have qT : ∀ᵐ x ∂(π ρ1 k), ENNReal.ofReal (G'.q i (upd i t (true, x)))
+            ≤ ENNReal.ofReal (((k:ℝ)+1)⁻¹) *
+              ({x : Fin (k+1) → ℝ × Unit | ∀ j, j ≠ i → (x j).1 ∈ Ici δ}).indicator 1 x := by
+          filter_upwards [ae_types 0] with x hx
+          have e : ∀ j, j ≠ i → B' j (true, (upd i t (true, x)).2 j)
+              = if (x j).1 < δ then bl k w (1-δ) (x j).1 else 0 := fun j hj => by
+            have e : (upd i t (true, x)).2 j = x j := by simp [upd, Function.update_of_ne hj]
+            rw [B'j j hj, e, bidT' _ (hx j).1]
+          have ei : B' i (true, (upd i t (true, x)).2 i) = 0 := by rw [B'i]; exact hd0.symm
+          by_cases hc : ∀ j, j ≠ i → (x j).1 ∈ Ici δ
+          · rw [indicator_of_mem (show x ∈ {x : Fin (k+1) → ℝ × Unit |
+              ∀ j, j ≠ i → (x j).1 ∈ Ici δ} from hc), Pi.one_apply, mul_one]
+            have : G'.q i (upd i t (true, x)) = ((k:ℝ)+1)⁻¹ := by
+              refine even_all _ i _ (fun j => ?_)
+              rcases eq_or_ne j i with rfl | hj
+              · rfl
+              show B' j (true, (upd i t (true, x)).2 j) = B' i (true, (upd i t (true, x)).2 i)
+              rw [e j hj, ei, if_neg (not_lt.2 (hc j hj))]
+            rw [this]
+          · push Not at hc
+            obtain ⟨j, hj, hjt⟩ := hc
+            have hjt' : (x j).1 < δ := not_le.1 hjt
+            have : G'.q i (upd i t (true, x)) = 0 := by
+              refine even_zero _ i _ ⟨j, ?_⟩
+              show B' i (true, (upd i t (true, x)).2 i) < B' j (true, (upd i t (true, x)).2 j)
+              rw [e j hj, ei, if_pos hjt']
+              exact bl_pos hk wc wm w0 ha ⟨(hx j).1.1, (hx j).1.2.le⟩
+            rw [this, ENNReal.ofReal_zero]; exact zero_le
+        have hm1 : Measurable (fun x => ({x : Fin (k+1) → ℝ × Unit |
+            ∀ j, j ≠ i → (x j).1 ∈ Ici δ}).indicator (1 : (Fin (k+1) → ℝ × Unit) → ℝ≥0∞) x) := by
+          refine measurable_one.indicator ?_
+          simp only [setOf_forall]
+          exact MeasurableSet.iInter (fun j => MeasurableSet.iInter (fun _ =>
+            (measurable_fst.comp (measurable_pi_apply j)) measurableSet_Ici))
+        have hk1 : (0:ℝ) < (k:ℝ)+1 := by positivity
+        have h1 : G'.W (σ2 ε) ρ1 i t ≤ ENNReal.ofReal (ε * m) := by
+          rw [WT G', lintegral_congr_ae qF, lintegral_zero, mul_zero, add_zero,
+            ENNReal.ofReal_mul hε0.le]
+          refine mul_le_mul_right ((lintegral_mono_ae qT).trans_eq ?_) _
+          rw [lintegral_const_mul _ hm1, π_box i measurableSet_Ici, τ_Ici hδ0 hδ1.le,
+            ← ENNReal.ofReal_pow ha.le, ← ENNReal.ofReal_mul (inv_nonneg.2 hk1.le), inv_mul_eq_div]
+        have m0 : 0 ≤ m := div_nonneg (pow_nonneg ha.le _) hk1.le
+        have h2 : W' ≤ ε * m := by
+          have := ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
+          rwa [ENNReal.toReal_ofReal (mul_nonneg hε0.le m0)] at this
+        rw [eU, ← hd0, sub_zero]
+        refine (mul_le_mul_of_nonneg_left h2 hvt.le).trans ?_
+        have := U0 t ht
+        rw [wv t tI] at this
+        linarith
+      · -- positive bid: ties have probability zero
+        have h1 : G'.W (σ2 ε) ρ1 i t ≤ ENNReal.ofReal (G.H (σ2 ε) ρ1 hk i d) := by
+          have hs : MeasurableSet {ω : Bool × (Fin (k+1) → ℝ × Unit) | G.M hk i ω < d} :=
+            measurableSet_lt (G.Mm hk i) measurable_const
+          have hle : ∀ s : Bool, ∀ᵐ x ∂(π ρ1 k), ENNReal.ofReal (G'.q i (upd i t (s, x)))
+              ≤ ({ω : Bool × (Fin (k+1) → ℝ × Unit) | G.M hk i ω < d}).indicator 1 (s, x) := by
+            intro s
+            have hne : ∀ᵐ x ∂(π ρ1 k), ∀ j : Fin (k+1), bid k w δ (s, x j) ≠ d := by
+              rw [ae_all_iff]; intro j
+              have hsub : ({y : ℝ | bid k w δ (s, (y, ())) = d} ∩ Ioo 0 1).Subsingleton := by
+                rintro a ⟨ha1, haI⟩ b ⟨hb1, hbI⟩
+                have aI : a ∈ Icc (0:ℝ) 1 := ⟨haI.1.le, haI.2.le⟩
+                have bI : b ∈ Icc (0:ℝ) 1 := ⟨hbI.1.le, hbI.2.le⟩
+                change bid k w δ (s, (a, ())) = d at ha1
+                change bid k w δ (s, (b, ())) = d at hb1
+                cases s
+                · rw [bidF a haI] at ha1
+                  rw [bidF b hbI, ← ha1] at hb1
+                  exact ((B_strict hk wc wm).injOn bI aI hb1).symm
+                · rw [bidT a haI] at ha1
+                  rw [bidT b hbI] at hb1
+                  have had : a < δ := by
+                    by_contra h; rw [if_neg h] at ha1; linarith
+                  have hbd : b < δ := by
+                    by_contra h; rw [if_neg h] at hb1; linarith
+                  rw [if_pos had] at ha1
+                  rw [if_pos hbd, ← ha1] at hb1
+                  exact ((bl_strict hk wc wm w0 ha).injOn bI aI hb1).symm
+              filter_upwards [ae_not_sub j hsub] with x hx using hx
+            filter_upwards [hne] with x hx
+            by_cases hc : G.M hk i (s, x) < d
+            · rw [indicator_of_mem (show (s, x) ∈ {ω : Bool × (Fin (k+1) → ℝ × Unit) |
+                G.M hk i ω < d} from hc), Pi.one_apply]
+              exact ENNReal.ofReal_le_one.2 (G'.q_le_one i _)
+            have : G'.q i (upd i t (s, x)) = 0 := by
+              obtain ⟨j, hj, hjm⟩ := Finset.exists_mem_eq_sup' (Play.others_nonempty hk i)
+                (fun j => G.b j (s, x))
+              have hji := (Finset.mem_erase.1 hj).1
+              have h1 : d ≤ bid k w δ (s, x j) := by
+                have := not_lt.1 hc
+                unfold Play.M at this
+                rwa [hjm] at this
+              refine even_zero _ i _ ⟨j, ?_⟩
+              have e : (upd i t (s, x)).2 j = x j := by simp [upd, Function.update_of_ne hji]
+              show B' i (s, (upd i t (s, x)).2 i) < B' j (s, (upd i t (s, x)).2 j)
+              rw [B'i, B'j j hji, e]
+              exact lt_of_le_of_ne h1 (hx j).symm
+            rw [this, ENNReal.ofReal_zero]; exact zero_le
+          unfold Play.H
+          rw [ofReal_measureReal, ← lintegral_indicator_one hs, μ,
+            lint_two ε (π ρ1 k) _ (measurable_one.indicator hs), WT G']
+          exact add_le_add (mul_le_mul_right (lintegral_mono_ae (hle true)) _)
+            (mul_le_mul_right (lintegral_mono_ae (hle false)) _)
+        have h2 : W' ≤ G.H (σ2 ε) ρ1 hk i d := by
+          have := ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
+          have h0 : 0 ≤ G.H (σ2 ε) ρ1 hk i d := measureReal_nonneg
+          rwa [ENNReal.toReal_ofReal h0] at this
+        obtain ⟨pu, po, pu0, po0, po1, eH, hu, ho⟩ := Hsplit i d
+        have hdw : d < w t := by rwa [wv t tI]
+        have key := dev_ineq hk wc wm w0 hδ0 hδ1 hε0 hε1 (hm ▸ hη) hεη ht hd hdw pu0 po0 po1 hu
+          (ho hd)
+        rw [← eH, wv t tI, ← eU] at key
+        exact (mul_le_mul_of_nonneg_left h2 (by linarith)).trans key
+    rw [P', eW', eW, eP, ← ENNReal.ofReal_mul hvt.le, ← ENNReal.ofReal_mul hd,
+      ← ENNReal.ofReal_mul hvt.le, ← ENNReal.ofReal_add (mul_nonneg hvt.le W'0) hP0,
+      ← ENNReal.ofReal_add (mul_nonneg hvt.le hW0) (mul_nonneg hd W'0)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    linarith
+  · -- not beta
+    have hs : {ω : Bool × (Fin (k+1) → ℝ × Unit) | ω.1 = true ∧ (ω.2 i).1 ∈ Ioo δ 1}
+        ⊆ {ω | G.b i ω ≠ beta v k (ω.2 i).1} := by
+      rintro ⟨s, x⟩ ⟨hs, hx⟩
+      simp only at hs hx
+      have hxI : (x i).1 ∈ Ioo (0:ℝ) 1 := ⟨hδ0.trans hx.1, hx.2⟩
+      show bid k w δ (s, x i) ≠ beta v k (x i).1
+      rw [hs, bidT' _ hxI, if_neg (not_lt.2 hx.1.le), betaB _ ⟨hxI.1, hxI.2.le⟩]
+      have := B_strict hk wc wm ⟨le_rfl, zero_le_one⟩ ⟨hxI.1.le, hxI.2.le⟩ hxI.1
+      rw [B_zero hk] at this
+      exact (lt_of_le_of_lt w0 this).ne
+    refine lt_of_lt_of_le ?_ (measure_mono hs)
+    have e : {ω : Bool × (Fin (k+1) → ℝ × Unit) | ω.1 = true ∧ (ω.2 i).1 ∈ Ioo δ 1}
+        = {true} ×ˢ (Function.eval i ⁻¹' (Ioo δ 1 ×ˢ univ)) := by
+      ext ω
+      simp only [mem_setOf_eq, mem_prod, mem_singleton_iff, mem_preimage, Function.eval, mem_univ,
+        and_true]
+    have h1 : σ2 ε {true} = ENNReal.ofReal ε := by
+      simp [σ2, Measure.add_apply]
+    have h2 : τ (Ioo δ 1) = ENNReal.ofReal (1-δ) := by
+      unfold τ
+      rw [Measure.restrict_apply measurableSet_Ioo,
+        inter_eq_left.2 (Ioo_subset_Ioo hδ0.le le_rfl), Real.volume_Ioo]
+    have h3 : π ρ1 k (Function.eval i ⁻¹' (Ioo δ 1 ×ˢ univ)) = ENNReal.ofReal (1-δ) := by
+      rw [π, (measurePreserving_eval (fun _ : Fin (k+1) => ν ρ1) i).measure_preimage
+        (measurableSet_Ioo.prod MeasurableSet.univ).nullMeasurableSet, ν, Measure.prod_prod,
+        measure_univ, mul_one, h2]
+    rw [e, μ, Measure.prod_prod, h1, h3]
+    exact ENNReal.mul_pos (ENNReal.ofReal_pos.2 hε0).ne' (ENNReal.ofReal_pos.2 ha).ne'
+
+/-! ## Power laws -/
+
+lemma beta_pow {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c) {t : ℝ} (ht : 0 < t) :
+    beta (fun r => r^c) k t = (k:ℝ)/(k+c) * t^c := by
+  have hk0 : (0:ℝ) < k := by exact_mod_cast hk
+  have hkc : (0:ℝ) < k + c := by linarith
+  have e1 : ∫ r in Ioo 0 t, r^(k-1) * r^c = t^((k:ℝ)+c) / ((k:ℝ)+c) := by
+    have e : ∀ r ∈ Ioo (0:ℝ) t, r^(k-1) * r^c = r^(((k-1 : ℕ):ℝ) + c) := fun r hr => by
+      rw [Real.rpow_add hr.1, Real.rpow_natCast]
+    have h2 : ((k-1 : ℕ):ℝ) + c + 1 = k + c := by
+      have : ((k-1 : ℕ):ℝ) + 1 = k := by exact_mod_cast Nat.sub_add_cancel hk
+      linarith
+    have h3 : (-1:ℝ) < ((k-1 : ℕ):ℝ) + c := by
+      have : (0:ℝ) ≤ ((k-1 : ℕ):ℝ) := Nat.cast_nonneg _
+      linarith
+    rw [setIntegral_congr_fun measurableSet_Ioo e, ← integral_Ioc_eq_integral_Ioo,
+      ← intervalIntegral.integral_of_le ht.le, integral_rpow (Or.inl h3), h2,
+      Real.zero_rpow hkc.ne', sub_zero]
+  unfold beta
+  rw [e1, Real.rpow_add ht, Real.rpow_natCast]
+  have := pow_ne_zero k ht.ne'
+  field_simp
+
+/-- `v t = t^c`, `0 < c < 1` (that is `F x = x^(1/c)`), satisfies `Gap`. -/
+lemma gap_pow {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
+    Gap k (fun t => t^c) := by
+  have hk0 : (0:ℝ) < k := by exact_mod_cast hk
+  refine ⟨(Real.continuous_rpow_const hc0.le).continuousOn,
+    fun a ha b _ hab => Real.rpow_lt_rpow ha.1 hab hc0, by rw [Real.zero_rpow hc0.ne'],
+    1/((k:ℝ)+1) - c/(k+c), ?_, fun t ht => ?_⟩
+  · have h1 : (0:ℝ) < k+c := by linarith
+    have h2 : (0:ℝ) < (k:ℝ)+1 := by linarith
+    rw [gt_iff_lt, sub_pos, div_lt_div_iff₀ h1 h2]
+    nlinarith
+  · rw [beta_pow hk hc0 ht.1]
+    have h1 : (k:ℝ)+c ≠ 0 := by have : (0:ℝ) < k+c := by linarith
+                                exact this.ne'
+    refine le_of_eq ?_
+    field_simp
+    ring
+
+/-- For `c = 1` (the uniform law) there is no such gap. -/
+theorem not_gap_uniform {k : ℕ} (hk : 1 ≤ k) : ¬ Gap k (fun t => t^(1:ℝ)) := by
+  rintro ⟨-, -, -, h, hh, H⟩
+  have h1 := H 1 ⟨one_pos, le_rfl⟩
+  rw [beta_pow hk one_pos one_pos] at h1
+  simp only [Real.one_rpow, mul_one] at h1
+  have hk2 : (0:ℝ) < (k:ℝ)+1 := by positivity
+  have e : 1 - (k:ℝ)/(k+1) = 1/((k:ℝ)+1) := by field_simp; ring
+  linarith
+
+/-- `F x = x^a` with `a > 0`, that is `v t = t^(1/a)`: admissible for `bids_eq_beta` if `a ≤ 1`. -/
+lemma value_pow {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) : Value (fun t => t^(1/a)) := by
+  have hc : 1 ≤ 1/a := (one_le_div ha).2 ha1
+  have hc0 : (0:ℝ) ≤ 1/a := by positivity
+  have cont := Real.continuous_rpow_const hc0
+  refine ⟨cont.measurable, fun t ht => Real.rpow_pos_of_pos ht.1 _, fun x hx y hy hxy => ?_,
+    (cont.integrableOn_Icc (a := (0:ℝ)) (b := 1)).mono_set Ioo_subset_Icc_self⟩
+  have e : ∀ z : ℝ, 0 < z → z^(1/a) / z = z^(1/a - 1) := fun z hz => by
+    rw [Real.rpow_sub hz, Real.rpow_one]
+  simp only [e x hx.1, e y hy.1]
+  exact Real.rpow_le_rpow hx.1.le hxy (by linarith)
+
+open Sharp in
+/-- **Corollary.**  `F x = x^a` on [0,1], `N = k+1 ≥ 2`: every no-regret common-signal play with equal
+tie splitting is the usual equilibrium if and only if `a ≤ 1`. -/
+theorem unique_iff_le_one {k : ℕ} (hk : 1 ≤ k) {a : ℝ} (ha : 0 < a) :
+    (∀ (S R : Type) [MeasurableSpace S] [MeasurableSpace R] (σ : Measure S) (ρ : Measure R)
+        [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ] (G : Play k S R),
+        (∀ i ω, G.q i ω = evenTie G.B i ω) → G.NoRegret σ ρ hk (fun t => t^(1/a)) →
+        ∀ i, ∀ᵐ ω ∂(μ σ ρ k), G.b i ω = beta (fun t => t^(1/a)) k (ω.2 i).1) ↔ a ≤ 1 := by
+  constructor
+  · intro h
+    by_contra hc
+    have hc0 : 0 < 1/a := by positivity
+    have hc1 : 1/a < 1 := (div_lt_one ha).2 (not_le.1 hc)
+    obtain ⟨σ, hσ, G, hq, hR, -, hne⟩ := second_equilibrium hk (gap_pow hk hc0 hc1)
+    have h1 := h Bool Unit σ ρ1 G hq hR 0
+    rw [ae_iff] at h1
+    exact (hne 0).ne' h1
+  · intro ha1 S R _ _ σ ρ _ _ G _ hR
+    exact bids_eq_beta G σ ρ hk (value_pow ha ha1) hR
+
+open Sharp in
+/-- The same with the usual regret condition against every fixed bid with its own equal tie split. -/
+theorem unique_iff_le_one_usual {k : ℕ} (hk : 1 ≤ k) {a : ℝ} (ha : 0 < a) :
+    (∀ (S R : Type) [MeasurableSpace S] [MeasurableSpace R] (σ : Measure S) (ρ : Measure R)
+        [IsProbabilityMeasure σ] [IsProbabilityMeasure ρ] (G : Play k S R),
+        (∀ i ω, G.q i ω = evenTie G.B i ω) →
+        (∀ i, ∀ d : ℝ, 0 ≤ d → ∃ G' : Play k S R, (∀ i ω, G'.q i ω = evenTie G'.B i ω) ∧
+          (∀ y, G'.B i y = d) ∧ (∀ j, j ≠ i → G'.B j = G.B j) ∧ ∀ᵐ t ∂τ,
+            ENNReal.ofReal (t^(1/a)) * G'.W σ ρ i t + G.Pay σ ρ i t
+              ≤ ENNReal.ofReal (t^(1/a)) * G.W σ ρ i t + G'.Pay σ ρ i t) →
+        ∀ i, ∀ᵐ ω ∂(μ σ ρ k), G.b i ω = beta (fun t => t^(1/a)) k (ω.2 i).1) ↔ a ≤ 1 := by
+  constructor
+  · intro h
+    by_contra hc
+    have hc0 : 0 < 1/a := by positivity
+    have hc1 : 1/a < 1 := (div_lt_one ha).2 (not_le.1 hc)
+    obtain ⟨σ, hσ, G, hq, -, hdev, hne⟩ := second_equilibrium hk (gap_pow hk hc0 hc1)
+    have h1 := h Bool Unit σ ρ1 G hq hdev 0
+    rw [ae_iff] at h1
+    exact (hne 0).ne' h1
+  · intro ha1 S R _ _ σ ρ _ _ G _ hdev
+    refine bids_eq_beta_of_deviations G σ ρ hk (value_pow ha ha1) (fun i d hd => ?_)
+    obtain ⟨G', -, h1, h2, h3⟩ := hdev i d hd
+    exact ⟨G', h1, h2, h3⟩
+
+#print axioms second_equilibrium
+#print axioms gap_pow
+#print axioms not_gap_uniform
+#print axioms unique_iff_le_one
+#print axioms unique_iff_le_one_usual
+
+end B73
