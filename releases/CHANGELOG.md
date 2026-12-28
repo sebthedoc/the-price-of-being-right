@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.134, 28 December 2026, 04:26 UTC
+
+Edition v53.134: Problem 200 (stays part): theorems 2 and 4 of the further results on instant arbitrage are now checked in Lean, together with theorem 1. Counts unchanged: 230 solved, 176 in full and 54 in part.
+
 ## v53.133, 28 December 2026, 03:37 UTC
 
 Edition v53.133: Problem 243 (stays part), wording corrected: the repeated first-price auction with learning bidders is now checked in Lean as one theorem, including exponential weights with full information. For learners who see only their own payoff the regret bound is still cited. Counts unchanged: 230 solved, 176 in full and 54 in part.

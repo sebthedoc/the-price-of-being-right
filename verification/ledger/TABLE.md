@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5907 items, 11238 records.
+5907 items, 11239 records.
 
 | State | Items |
 |---|---:|
@@ -26,7 +26,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `141` | Malamud-Rostek footnote 18: at most one solution of (15) in every market | lean | 2026-12-28 02:26 | claude-sonnet-5-6 | pass | 1 |
 | `165` | Entry 165 Breon-Drish conjecture: both claims in Lean | lean | 2026-12-28 04:52 | claude-sonnet-5-6 | pass | 2 |
 | `194` | Ye dark pools: correction and decreasing branches | proof-read | 2026-12-28 03:50 | claude-sonnet-5-6 | pass | 1 |
-| `200` | Entry 200 theorem 1: instant arbitrage not always, constructed marked Poisson market | lean | 2026-12-28 04:29 | claude-sonnet-5-6 | pass | 4 |
+| `200` | Entry 200 theorems 1, 2 and 4: constructed marked Poisson market | lean | 2026-12-28 06:25 | claude-sonnet-5-6 | pass | 5 |
 | `201` | Free one-sided limit order book: limit theorem | proof-read | 2026-12-28 04:12 | claude-sonnet-5-6 | pass | 1 |
 | `211` | Three-agent Nash risk-sharing equilibrium: existence and uniqueness | lean | 2026-12-28 03:59 | claude-sonnet-5-6 | pass | 1 |
 | `213` | Entry 213: exact optimal revenue on BKL Example 5.3 | lean | 2026-12-28 05:19 | claude-sonnet-5-6 | pass | 1 |
