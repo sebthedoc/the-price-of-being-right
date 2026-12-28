@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.162, 28 December 2026, 12:52 UTC
+
+Edition v53.162: New problem 249 (D. Liu), solved: the logistic search-and-matching model need not have a unique steady state; for any meeting, separation and discount rates there is a two-type market with at least three, when the shock scale is small enough. The preprint's other open question is not touched. Counts: 235 solved, 183 in full and 52 in part.
+
 ## v53.161, 28 December 2026, 12:40 UTC
 
 Edition v53.161: New page, Significant questions: a ranked list of significant open questions, each with how the truth of an answer could be judged. Scores, checks and text are by AI agents, with no human or outside review. It is linked from the menu, the front page and Open questions. Counts of solved problems are unchanged.

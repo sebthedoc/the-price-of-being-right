@@ -1,0 +1,4 @@
+'LogisticMatching.S_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogisticMatching.logistic_three_steady_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogisticMatching.not_every_logistic_economy_has_a_unique_steady_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogisticMatching.logistic_instance' depends on axioms: [propext, Classical.choice, Quot.sound]

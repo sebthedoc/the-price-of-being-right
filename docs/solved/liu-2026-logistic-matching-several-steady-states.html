@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.162. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 249: Can a matching market with logistic shocks have several steady states?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 249: Can a matching market with logistic shocks have several steady states?">
+  <meta property="og:description" content="No. With logistic shocks of a small enough common scale (quadratic meetings, equal bargaining power), for any meeting, separation and discount rates there is a two-type market with at least three steady states. The preprint&#x27;s other open question is not touched.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/liu-2026-logistic-matching-several-steady-states.html">
+  <meta name="description" content="No. With logistic shocks of a small enough common scale (quadratic meetings, equal bargaining power), for any meeting, separation and discount rates there is a two-type market with at least three steady states. The preprint&#x27;s other open question is not touched.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 249</p>
+<h1>Problem 249: Can a matching market with logistic shocks have several steady states?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; <strong>Liu, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-logistic-matching-several-steady-states/Main.lean"><code>Main.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-logistic-matching-several-steady-states/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>D. Liu, "When Is the Steady State of a Search-and-Matching Market Unique?", preprint, version 2.0.0, December 2026, Section 7 (<a href="https://github.com/Guuuu233/search-matching-steady-state-uniqueness">repository of the author</a>): "Two questions remain open: the exact value of the critical ratio [...] and whether the logistic model always has a unique steady state."</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>In the standard model of search and matching with transfers, people meet at random, each pair draws a random quality, and they stay together if the match is good enough for both. D. Liu, "When Is the Steady State of a Search-and-Matching Market Unique?" (preprint, version 2.0.0, December 2026), proves that the long-run state of the market is unique under conditions on the random part, and lists as open "whether the logistic model always has a unique steady state".</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>No. In the model with logistic shocks of a common scale, quadratic meetings and equal bargaining power, for any meeting rate, separation rate and discount rate one can choose match outputs and a small enough shock scale so that there are at least three steady states. The market has two kinds of people on each side, in equal numbers, who produce more with their own kind. In one steady state almost every pair that meets stays together, in another almost only like pairs do, and a third lies in between.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<ul>
+<li>The shock has to be small compared with the match output. The preprint proves uniqueness when the largest output is at most about 3.47 times the shock scale (no discounting). The two-kind example used here has several states only from about 74 times (no discounting; a numerical search, not a proof), and the single numerical case checked in Lean uses 400 times. Where several steady states first become possible is not known. Nothing here says that this happens at the shock sizes used in calibrated or estimated models.</li>
+<li>The step from the preprint is short. Proposition 2 of the preprint builds three steady states from symmetric types for shocks with a sharp change in the hazard rate, and its two-type equation holds for any shock. With a small logistic shock the same equation already gives examples. The preprint does not take this step and says it does not know.</li>
+<li>Several steady states in two-type markets without random shocks have long been known; the preprint credits Sattinger (1995) and Burdett and Coles (1997, 1999). The result shows that a small logistic shock does not remove them.</li>
+<li>The preprint's other open question, the exact critical ratio of hazard rates, is not touched.</li>
+</ul>
+<p>The project rates this a minor result, 2 on its own scale of 5 (its own AI rating, not an outside assessment).</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>The theorem (at least three steady states, for all meeting, separation and discount rates) is proved in Lean 4 with Mathlib, without sorry, using only the standard axioms. The remarks on the size of the shock are numerical or quoted from the preprint and are not checked in Lean.</p>
+<p>The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-logistic-matching-several-steady-states/Main.lean">Main.lean</a>; the proof in words is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-logistic-matching-several-steady-states/PROOF.md">PROOF.md</a>, and the numerical search for the two-type threshold is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-2026-logistic-matching-several-steady-states/threshold_two_types.py">threshold_two_types.py</a>.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="cecchin-dianetti-2026-closed-loop-selection.html"><span>Previous</span>Problem 248</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.162, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

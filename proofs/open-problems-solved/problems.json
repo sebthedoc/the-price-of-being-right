@@ -4200,5 +4200,22 @@
    "edition": "v53.159",
    "part": true,
    "main": "Main.lean"
+  },
+  {
+   "name": "liu-2026-logistic-matching-several-steady-states",
+   "title": "Can a matching market with logistic shocks have several steady states?",
+   "question": "Does the logistic search-and-matching model always have a unique steady state?",
+   "source": "D. Liu",
+   "place": "preprint, version 2.0.0, December 2026, Section 7",
+   "answer": "No. With logistic shocks of a small enough common scale (quadratic meetings, equal bargaining power), for any meeting, separation and discount rates there is a two-type market with at least three steady states. The preprint's other open question is not touched.",
+   "theorems": [
+    "LogisticMatching.S_closed",
+    "LogisticMatching.logistic_three_steady_states",
+    "LogisticMatching.not_every_logistic_economy_has_a_unique_steady_state",
+    "LogisticMatching.logistic_instance"
+   ],
+   "edition": "v53.162",
+   "part": false,
+   "main": "Main.lean"
   }
 ]
