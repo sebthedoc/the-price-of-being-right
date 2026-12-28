@@ -1,0 +1,6 @@
+'F10.theoremA30_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F10.ex_not_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F10.ex_policy_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F10.ex2_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F10.ex2_assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F10.ex_assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]

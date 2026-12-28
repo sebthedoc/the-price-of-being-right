@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5931 items, 11273 records.
+5932 items, 11274 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 244 |
+| changed | 245 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -62,6 +62,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
+| `case-F10` | Disagreements: de Castro, Galvao and Nunes (2025), Theorem A.30 | lean | 2026-12-28 17:45 | claude-sonnet-5-6 | pass | 1 |
 | `case-F4` | Disagreements: Awaya and Krishna (2025), Theorem 2(i) | lean | 2026-12-28 17:35 | claude-sonnet-5-6 | pass | 1 |
 | `case-F7` | Disagreements: Finster, Goldberg and Lock (2025), Proposition 4 | lean | 2026-12-28 17:29 | claude-sonnet-5-6 | pass | 1 |
 | `cetin-waelbroeck-competing-insiders` | Cetin-Waelbroeck conjecture disproved, Lean-checked | lean | 2026-12-28 03:31 | claude-sonnet-5-6 | pass | 1 |

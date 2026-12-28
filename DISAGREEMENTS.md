@@ -440,6 +440,31 @@ We found no published correction on 28 December 2026; the search was not exhaust
 
 ---
 
+## 15. Saving under quantile preferences: a closed form with the wrong quantile (`decastro-galvao-nunes-2025-theorem-a30`)
+
+### (a) Published statement
+- L. de Castro, A. F. Galvao and D. Nunes, "Dynamic economics with quantile preferences", Theoretical Economics 20 (2025), 353-425, 10.3982/TE5454, Theorem A.30, p.409: for relative risk aversion gamma > 1, with 0 < Q*_{1-tau}[w|z] <= z~ and beta z~^{1-gamma} < 1, the function vbar(x,z) = (xz)^{1-gamma} [1 + R*(z)]^gamma / (1-gamma) "is a fixed point of the transformation M defined in (21)", with the policy and consumption growth built from R*. Here R* is a series computed from the right-continuous quantile Q*_{1-tau} of the return w.
+
+### (b) Our result
+The statement does not hold as printed. With gamma = 2, discount factor 1/2, tau = 1/4 and returns independent and uniform on [1/3, 23/9], the printed formula gives vbar(1,1) = -4, while the right side of the Bellman equation equals -25/4. The printed policy does not maximise that right side either. In a second example that meets the same hypotheses, the series that defines R* diverges. In the proof, a quantile of a decreasing function is taken at the wrong level, and one inequality used for convergence points the wrong way.
+
+With Q_tau[w|z] in place of Q*_{1-tau}[w|z], and a positive lower bound z0 on Q_tau with beta z0^{1-gamma} < 1 in place of the upper bound, the value function, policy and consumption growth formulas hold; we prove this on paper. The formula with Q_tau is not new: it appears in Daniel Nunes's doctoral thesis at IMPA (October 2022), Theorem 2.2.3, under a differently worded convergence condition that we have not assessed.
+
+What is concerned is Theorem A.30 and what Theorem 4.7 takes from it for gamma > 1. With the corrected formula the conclusions of Theorem 4.7 for gamma > 1 hold (on paper; part 2 with the article's condition beta z~ < 1, where z~ is read as an upper bound on Q_tau, kept in addition to z0). We make no claim about the cases gamma <= 1 or about the general theory of the article.
+
+### (c) What Lean checks vs. what stays on paper
+- **Checked in Lean 4:** that the first example meets the hypotheses, that the printed vbar is not a fixed point and the printed policy does not maximise the right side of the Bellman equation (`F10.theoremA30_false`, `F10.ex_policy_not_optimal`), and that the second example meets the hypotheses and its series diverges (`F10.ex2_assumptions`, `F10.ex2_not_summable`), with the standard axioms only.
+- **Stays on paper:** that the Lean definitions say what the article says; the corrected theorem; the remarks on Theorem 4.7 and on the steps of the proof.
+
+### (d) Lean file & verification paths
+- [`proofs/disagreements/decastro-galvao-nunes-2025-theorem-a30/F10.lean`](proofs/disagreements/decastro-galvao-nunes-2025-theorem-a30/F10.lean) (SHA-256: `64e0f1093c2fdff8d5cb6700977c0450b9619aa84396b56e68f72607603dcb7e`)
+- The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction on 28 December 2026; the search was not exhaustive. The working paper SSRN 4108230 was not opened (SSRN shows a bot check) and is not compared. If our reading of the definitions or of Theorem A.30 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
