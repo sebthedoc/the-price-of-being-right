@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.186, 29 December 2026, 15:39 UTC
+
+Edition v53.186: New problem 255 (Jourdain and Pagès, Gaussian mixture example): in dimension 2 with three equal-weight components, condition (1.7) holds for all epsilon >= 0, (1.5) holds iff epsilon >= 1/24, and (1.6) fails for 0 <= epsilon <= 1/3600 (all matrices strictly positive definite for 0 < epsilon <= 1/3600); all 11 theorems Lean-verified in MIXEX.lean; Section 6 (unshifted convex order) is paper-only; comparison is against arXiv:2410.07958v1 only (JMVA 209 PDF not yet read); counts: 241 solved, 188 in full and 53 in part.
+
 ## v53.185, 29 December 2026, 09:10 UTC
 
 Edition v53.185: New problem 254 (Cardaliaguet and Delarue, two-state criterion): for positive, nonincreasing C^1 cost differences g and split beta = 0 or beta >= 1/2 (or 0 < beta < 1/2 with C^3 g and beta outside E_g), finite value differences converge to the planner's value derivative z in L^1 if and only if z has no jump; sixteen core Lean 4 modules verify the failure chain for beta = 0 or beta > 1/2 and the g(y) = exp(-4y) counterexample end-to-end; counts: 240 solved, 187 in full and 53 in part.

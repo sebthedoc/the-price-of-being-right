@@ -4313,5 +4313,28 @@
     ],
     "edition": "v53.185",
     "main": "JOIN23.lean"
+  },
+  {
+    "name": "jourdain-pages-2024-gaussian-mixture-example",
+    "title": "Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?",
+    "question": "For n >= 2 Gaussian components with weights p_i in (0, 1) summing to 1 and target covariance Sigma in dimension d, does the necessary directional square-root condition (1.7) of Jourdain and Pages (arXiv:2410.07958v1, Theorem 1.1) imply the Gaussian coupling condition (1.5) or the shifted convex order condition (1.6) when n >= 3?",
+    "source": "B. Jourdain and G. Pages",
+    "place": "arXiv:2410.07958v1, Theorem 1.1, p. 3 and remarks on pp. 2 and 8 (JMVA 209 (2025) 105448 PDF not yet read)",
+    "answer": "No: in dimension 2 with three equal-weight components Sigma_i = u_i u_i* + epsilon I and target Sigma = (1/3 + epsilon) I, condition (1.7) holds for every epsilon >= 0, condition (1.5) holds iff epsilon >= 1/24, and condition (1.6) fails for 0 <= epsilon <= 1/3600 (all matrices strictly positive definite for 0 < epsilon <= 1/3600). All 11 theorems are Lean-verified in MIXEX.lean; Section 6 (the unshifted convex order) is paper-only.",
+    "theorems": [
+      "MIXEX.cond17",
+      "MIXEX.cond17_zero",
+      "MIXEX.trace_bound",
+      "MIXEX.trace_bound_zero",
+      "MIXEX.cond15_iff",
+      "MIXEX.cond15_target_iff",
+      "MIXEX.not_cond15",
+      "MIXEX.not_cov_ge",
+      "MIXEX.not_cond16",
+      "MIXEX.not_cond16_zero",
+      "MIXEX.nondegenerate"
+    ],
+    "edition": "v53.186",
+    "main": "MIXEX.lean"
   }
 ]

@@ -1,0 +1,16 @@
+MIXEX.lean (sha256: ac9d9589253d95ff15ea264b52dd73b13cd8fd2276742d45a1b3e68ec69e9350)
+Compiled on M4 via wave216-open-problem/lean_slot.sh
+Exit code: 0 (45s)
+Forbidden token scan (sorry, admit, native_decide, axiom, unsafe, implemented_by, extern): 0 hits in code
+
+'MIXEX.cond17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.cond17_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.trace_bound_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.cond15_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.cond15_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.not_cond15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.not_cov_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.not_cond16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.not_cond16_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIXEX.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]

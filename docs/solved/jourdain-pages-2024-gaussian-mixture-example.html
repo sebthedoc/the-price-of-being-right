@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.186. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 255: Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 255: Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?">
+  <meta property="og:description" content="In dimension 2 with 3 equal-weight components, condition (1.7) holds for all epsilon >= 0, condition (1.5) holds iff epsilon >= 1/24, and condition (1.6) fails for 0 <= epsilon <= 1/3600. Formalized in MIXEX.lean; comparison against arXiv:2410.07958v1 only.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/jourdain-pages-2024-gaussian-mixture-example.html">
+  <meta name="description" content="In dimension 2 with 3 equal-weight components, condition (1.7) holds for all epsilon >= 0, condition (1.5) holds iff epsilon >= 1/24, and condition (1.6) fails for 0 <= epsilon <= 1/3600. Formalized in MIXEX.lean; comparison against arXiv:2410.07958v1 only.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 255</p>
+<h1>Problem 255: Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; Jourdain and Pag&egrave;s, 2024 (arXiv:2410.07958v1) &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/MIXEX.lean"><code>MIXEX.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Benjamin Jourdain and Gilles Pag&egrave;s, Convex comparison of Gaussian mixtures, arXiv:2410.07958v1, Theorem 1.1 (page 3) and remarks on pages 2 and 8. The comparison here is against arXiv:2410.07958v1; the published journal PDF, J. Multivariate Anal. 209 (2025) 105448, has not yet been read. On page 2 the authors write: "Even if we have not been able to exhibit an example where the necessary condition is satisfied but the sufficient condition is not, we believe that the latter is stronger than the former." On page 8 they write: "As a consequence, it is very likely that (1.5) is stronger than (1.7) when n &ge; 3, even if we have not been able to provide an example where (1.7) holds but (1.5) does not in reason of the great flexibility offered by the choice of &Gamma; in this condition".</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>For n &ge; 2, weights p_1, ..., p_n in (0, 1) summing to 1, and d &times; d covariance matrices &Sigma;, &Sigma;_1, ..., &Sigma;_n, Theorem 1.1 shows that the Gaussian coupling condition (1.5) implies the shifted convex order condition (1.6) (for all centred shifts x_i), which implies the directional square-root condition (1.7). Does (1.7) imply (1.5) or (1.6) when n &ge; 3?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>No: (1.7) implies neither (1.5) nor (1.6), even when all covariance matrices are strictly positive definite. Take d = 2, n = 3, p_i = 1/3, unit vectors u_1, u_2, u_3 at angles 0, 120, and 240 degrees, component covariances &Sigma;_i = u_i u_i* + &epsilon; I, and target &Sigma; = (1/3 + &epsilon;) I for &epsilon; &ge; 0. Then: (1) condition (1.7) holds for every &epsilon; &ge; 0; (2) condition (1.5) holds if and only if &epsilon; &ge; 1/24 (in particular it fails for 0 &le; &epsilon; &lt; 1/24); and (3) condition (1.6) fails for 0 &le; &epsilon; &le; 1/3600, witnessed by the triangle gauge f(z) = max_k u_k &middot; z and shifts x_i = &minus;u_i / 4. For 0 &lt; &epsilon; &le; 1/3600, all four matrices &Sigma;, &Sigma;_1, &Sigma;_2, &Sigma;_3 are positive definite.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>Nothing is decided about whether (1.7) implies the unshifted convex order N(0, &Sigma;) &le;_cx &Sigma;_i p_i N(0, &Sigma;_i) when there are three or more components, whether (1.6) holds for 1/3600 &lt; &epsilon; &lt; 1/24 (for &epsilon; &ge; 1/24 it holds by (1.5) and Theorem 1.1), or whether (1.6) implies (1.5). The comparison covers only arXiv:2410.07958v1; the published JMVA 209 (2025) 105448 PDF has not yet been read.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>The single file <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/MIXEX.lean">MIXEX.lean</a> (Lean 4 v4.36.0, Mathlib v4.36.0, import Mathlib only) compiles cleanly on M4 with exit code 0, zero forbidden tokens (no sorry, admit, native_decide, unsafe, implemented_by, extern, or added axiom), and depends only on the three standard axioms [propext, Classical.choice, Quot.sound]. The 11 checked theorems in namespace MIXEX are cond17, cond17_zero, trace_bound, trace_bound_zero, cond15_iff, cond15_target_iff, not_cond15, not_cov_ge, not_cond16, not_cond16_zero, and nondegenerate. Six non-fatal linter warnings remain on lines 273, 274, 282, 310, and 743 (unused simp arguments, unused try, unnecessarySeqFocus).</p>
+<p>Section 6 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/PROOF.md">PROOF.md</a> (the unshifted convex order N(0, &Sigma;) &le;_cx (1/3) &Sigma;_i N(0, &Sigma;_i) for every &epsilon; &ge; 0) is proved on paper only and is not formalized in MIXEX.lean. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed it.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>Jourdain and Pag&egrave;s prove equivalence of (1.5), (1.6), and (1.7) in several cases, including dimension one and commuting matrices (Theorem 1.1). Gu&eacute;ant, Convex order beyond dimension one (arXiv:2610.07404v1), proves that for two components the unshifted order is equivalent to (1.7) and that the coupling condition is then necessary (Theorems 3 and 4, Remark 11), noting that three or more components remain open (page 27). The triangle gauge used in section 5 is a known test function (Gu&eacute;ant, Theorem 1, revisiting Pinelis, Amer. Math. Monthly 133, 2026; not read for this note). No example with (1.7) and without (1.5) or (1.6) was found in arXiv:2410.07958v1, arXiv:2610.07404v1, or the web searches made; the published JMVA 209 (2025) 105448 PDF has not yet been read. If you know an earlier answer, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="cardaliaguet-delarue-2022-two-state-criterion.html"><span>Previous</span>Problem 254</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.186, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
