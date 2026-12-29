@@ -4196,7 +4196,11 @@
     "B93.mflow_mfe",
     "B93.example_mpe_ge",
     "B93.gameB",
-    "ShortProof.main_theorem"
+    "ShortProof.main_theorem",
+    "Lin.Tilt.lin_tilt",
+    "Lin.Tilt.lin_tilt_at",
+    "Lin.Tilt.lin_tilt_uniform",
+    "Lin.Tilt.lin_tilt_neg"
    ],
    "edition": "v53.159",
    "part": true,

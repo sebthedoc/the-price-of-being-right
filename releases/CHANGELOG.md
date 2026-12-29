@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.181, 29 December 2026, 00:41 UTC
+
+Edition v53.181: Problem 248, addition: for the plain linear reward m + y, with y strictly between -1 and 1 and not zero, the average difference of a player's values does not approach what the potential's value function gives, just after the first time the continuum theory can have several outcomes. It is a statement about incentives only. Counts of solved problems are unchanged.
+
 ## v53.180, 28 December 2026, 23:20 UTC
 
 Edition v53.180: Disagreements page: two further cases, Rochet and Tirole (Journal of the European Economic Association, 2003), Proposition 5(2), captive buyers; and Freixas, Parigi and Rochet (Journal of Money, Credit and Banking, 2000), Proposition 6. The page now lists 28 cases; counts of solved problems are unchanged.

@@ -28,3 +28,8 @@ The question has also been answered the other way in print. Pierre Cardaliaguet 
 - [`PROOF-FURTHER-GAME.md`](PROOF-FURTHER-GAME.md)
 - [`MainFurtherGame.lean`](MainFurtherGame.lean)
 - [`axioms-further-game.txt`](axioms-further-game.txt)
+- [`PROOF-LINEAR-REWARD.md`](PROOF-LINEAR-REWARD.md)
+- [`TILT.lean`](TILT.lean)
+- [`LIN.lean`](LIN.lean)
+- [`LINNEW.lean`](LINNEW.lean)
+- [`axioms-linear-reward.txt`](axioms-linear-reward.txt)
