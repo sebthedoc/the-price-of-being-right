@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.193, 29 December 2026, 17:01 UTC
+
+Edition v53.193: New problem 261 (part-solved; Grimmer, Shu, and Wang 2026, arXiv:2612.42935v1, Theorem 1.2): generalized unequal-block 2-outcome composition yields randomized s-composable gradient descent schedules with exponent beta = 129/100 = 1.290 for all K >= 1 (N = K - 1 >= 0, c = 97/100), certified with exact Python fractions.Fraction interval arithmetic in verify_1290.py (zero rounding error), beating log_3(118/29) ≈ 1.277420 by +0.012580; RandGD.lean formalizes the generalized algebraic identities over any real inner product space E, W_2 = 408/169, W_3 = 50883/12500, W_5 = 6659/845, gsw_lt_beta5, beta3_lt_beta5, beta5_gt_1_282 (log_5(6659/845) ≈ 1.282676), and schedLen_eq in Lean 4 with strictly standard axioms; the K >= 1 beta = 1.290 induction and probability/GD semantics are not yet in Lean 4 and the optimal exponent remains open; counts: 247 solved, 189 in full and 58 in part.
+
 ## v53.192, 29 December 2026, 16:47 UTC
 
 Edition v53.192: New problem 260 (part-solved; Jin and Tao 2025, arXiv:2507.18251v2, Section 5): in the identical-goods subclass of personalized bi-valued valuations, JinTaoIdent.lean unconditionally proves monotone EFX + PO existence for n = 2 and all real ratios r_1 >= r_2 > 1, universal PO cap sufficiency (all n, real ratios), universal Lemmas A, B (pointwise), and C (all n, integer ratios), and termination of strict-priority repair R1 > R2 > R3(0,1) > R3(1,0) for n = 2 and integer ratios, with strictly [propext, Classical.choice, Quot.sound]; general n >= 3 and non-identical goods remain open; counts: 246 solved, 189 in full and 57 in part.

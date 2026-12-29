@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.193. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 261: Can randomized gradient descent schedules beat the exponent log_3(118/29)?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 261: Can randomized gradient descent schedules beat the exponent log_3(118/29)?">
+  <meta property="og:description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, exact Python Fraction interval arithmetic certifies beta = 129/100 = 1.290 for all K >= 1, beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. RandGD.lean formalizes the algebraic identities and W_2, W_3, W_5 certificates in Lean 4. The optimal exponent remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/grimmer-shu-wang-randomized-gd-exponent.html">
+  <meta name="description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, exact Python Fraction interval arithmetic certifies beta = 129/100 = 1.290 for all K >= 1, beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. RandGD.lean formalizes the algebraic identities and W_2, W_3, W_5 certificates in Lean 4. The optimal exponent remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 261</p>
+<h1>261. Can randomized gradient descent schedules beat the exponent log_3(118/29)?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.193 &nbsp; &middot; &nbsp; Grimmer, Shu, and Wang, arXiv:2612.42935v1 (26 December 2026) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD.lean">RandGD.lean</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In randomized s-composable stepsize schedules for gradient descent on L-smooth convex functions, Grimmer, Shu, and Wang (arXiv:2612.42935v1, Theorem 1.2) obtain the convergence exponent beta = log_3(118/29) &asymp; 1.277420, improving on the silver rate (1.271553). Can randomized schedules achieve a strictly larger exponent, and what is the optimal exponent?</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Yes, strictly larger. By generalizing the equal-weight 2-outcome composition lemma of arXiv:2612.42935v1 to unequal block weights (w_1, w_2, w_3, w_23) and placing the larger block first, we prove that beta = 129/100 = 1.290 holds for every integer K &ge; 1 (iteration count N = K &minus; 1 &ge; 0).</p>
+<p>More precisely, there exist randomized s-composable schedules r_K of length N = K &minus; 1 with exact deterministic weight W_1 = 1 and W_K = (97/100) K^(129/100) for all K &ge; 2. By Theorem 3.1 of arXiv:2612.42935v1, for every L-smooth convex function f with minimizer x_star and every N &ge; 0, gradient descent with stepsizes sampled from r_(N+1) satisfies E[f(x_N) &minus; f(x_star)] / ((L/2) ||x_0 &minus; x_star||&sup2;) &le; (100/97) (N + 1)^(&minus;1.290) and E[(1/(2L)) ||&nabla;f(x_N)||&sup2;] / (f(x_0) &minus; f(x_star)) &le; (100/97) (N + 1)^(&minus;1.290).</p>
+<p>This improves on Grimmer, Shu, and Wang's log_3(118/29) &asymp; 1.277420 by +0.012580. The optimal exponent itself remains open.</p>
+</section>
+<section class="section-card"><h2>What Lean checks and what Python certifies</h2>
+<p>The Lean 4 module <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD.lean">RandGD.lean</a> compiles with exit code 0 via wave216-open-problem/lean_slot.sh, with zero forbidden keywords and all 20 #print axioms checks strictly in [propext, Classical.choice, Quot.sound] (or [propext, Quot.sound] for schedLen_eq; see <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/axioms.txt">axioms.txt</a>). It formalizes:</p>
+<ul>
+<li>The generalized unequal-block 2-outcome algebraic identities (eq_composition_third_coeff, grad_elim_identity, lemma_3_4_identity, lemma_3_5_identity, four_df_identity, lemma_3_1_sos_identity) and lemma_3_1_nonneg over any real inner product space E.</li>
+<li>Exact rational certificates for W_2 = 408/169 (silver_condition), W_3 = 50883/12500 (P3_valid, P3_W_eq, P3_p_identity), and W_5 = 6659/845 (P5_valid, P5_W_eq, P5_p_identity, P5_a2_eq, P5_q_eq).</li>
+<li>Exponent comparisons gsw_lt_beta5, beta3_lt_beta5, and beta5_gt_1_282 (showing log_5(6659/845) &asymp; 1.282676 beats log_3(118/29) &asymp; 1.277420) and schedule-length recursion schedLen_eq.</li>
+</ul>
+<p>The script <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/verify_1290.py">verify_1290.py</a> certifies with exact Python fractions.Fraction interval arithmetic (zero rounding error) the full strong induction beta = 129/100 = 1.290 for all K &ge; 1 (K = 1, K = 2, 15 explicit cases 3 &le; K &le; 17, 982 transition cases 18 &le; K &le; 999 with a mod-9 split targeting (4/9, 1/9, 4/9) and fixed a_1 = 43/1000, p = 6/25, and 352 exact boxes covering all K &ge; 1000).</p>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>A self-contained summary is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/PROOF.md">PROOF.md</a>. The proof of Lemmas 3.4, 3.5, and 3.1 in arXiv:2612.42935v1 carries no hidden equal-weight assumption. Setting u = w_2/w_1, v = w_3/w_1, and w = w_23/w_1 and choosing h^(1) large and h^(2) small shrinks u and increases the inner-composition curvature constant C (from 3.15 at K = 3 to 15.14 at K = 5), opening room for a strictly higher exponent.</p>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The K &ge; 1 strong-induction certificate for beta = 1.290 is verified by exact Python Fraction arithmetic in verify_1290.py and is not yet formalized in Lean 4. Full probability-space and gradient-descent semantics (including Theorem 3.1 of arXiv:2612.42935v1) are also not yet in Lean 4. Most importantly, the optimal convergence exponent itself remains open (this problem is marked part). Literature searches on 29 December 2026 found only Maxim Divilkovskiy, "Adaptive Gradient Descent Breaks the Silver Rate" (arXiv:2612.38130), which achieves exponent 51/40 = 1.275. The proof, Lean formalization, and independent gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="jin-tao-personalized-bivalued-efx-po.html"><span>Previous</span>Problem 260</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.193, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

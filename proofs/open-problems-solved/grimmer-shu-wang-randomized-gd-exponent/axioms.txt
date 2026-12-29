@@ -1,0 +1,26 @@
+# Lean 4 Axiom Audit: RandGD.lean (Problem 261)
+# Source: swarm6/gate/randomized-gd-1290/lean/RandGD.lean
+# SHA-256: d64ea14d2c3f33f44583359fd40e31703fc142957e1f1a04fcce67a11db0d343
+# Compiled via wave216-open-problem/lean_slot.sh: exit 0 (no sorry, admit, axiom, native_decide, unsafe, implemented_by, or extern).
+# One benign unused-variable warning on hcond8 (line 378), already implied by hcond7, theta > 0, and C > 1.
+
+'RandGD.silver_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P3_W_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P3_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P3_p_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P5_a2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P5_q_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P5_W_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P5_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.P5_p_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.eq_composition_third_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.grad_elim_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.lemma_3_4_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.lemma_3_5_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.four_df_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.lemma_3_1_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.lemma_3_1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.beta5_gt_1_282' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.gsw_lt_beta5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.beta3_lt_beta5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD.schedLen_eq' depends on axioms: [propext, Quot.sound]
