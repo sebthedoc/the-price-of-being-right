@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.205. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 270: What is the minimal 3D Bollobas-Meir TSP constant S_3^{HC}, and is it 2^{7/2}?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 270: What is the minimal 3D Bollobas-Meir TSP constant S_3^{HC}, and is it 2^{7/2}?">
+  <meta property="og:description" content="Solved in part (independently audited, no Lean 4 formalisation yet): Theorem 1 proves S_3^{HC} &lt;= 144 sqrt(2) / pi approx 64.8228, a 26.5% reduction from Gordeev's prior bound 36 sqrt(6) approx 88.1816 (arXiv:2603.22010, Theorem 1.9(a)), via 3-fold ball packing intersected directly with [0,1]^3. Minor erratum fixed (113.004 to 112.997). Enlarged-cube bound 56.4233 at c = 0.12 is numerical only; Question 4.1 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/gordeev-bollobas-meir-3d-tsp.html">
+  <meta name="description" content="Solved in part (independently audited, no Lean 4 formalisation yet): Theorem 1 proves S_3^{HC} &lt;= 144 sqrt(2) / pi approx 64.8228, a 26.5% reduction from Gordeev's prior bound 36 sqrt(6) approx 88.1816 (arXiv:2603.22010, Theorem 1.9(a)), via 3-fold ball packing intersected directly with [0,1]^3. Minor erratum fixed (113.004 to 112.997). Enlarged-cube bound 56.4233 at c = 0.12 is numerical only; Question 4.1 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 270</nav>
+<h1>Problem 270: What is the minimal 3D Bollobas-Meir TSP constant S<sub>3</sub><sup>HC</sup>, and is it 2<sup>7/2</sup>?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.205 &nbsp; &middot; &nbsp; Alexey Gordeev, 2026, arXiv:2611.03403 [math.MG / math.OC], Sec. 4, Question 4.1, p. 6 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/gordeev-bollobas-meir-3d-tsp/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/gordeev-bollobas-meir-3d-tsp/README.md">README.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In &ldquo;Open problems from the Length Optimization event at MDS 2026&rdquo; (collected by Yana Teplitskaya et al., arXiv:2611.03403, November 2026, math.MG / math.OC), Section 4, Question 4.1 (p. 6), Alexey Gordeev asks: &ldquo;What is the minimal C such that for any set of n points X &sub; [0, 1]<sup>3</sup> in the three-dimensional unit cube, there is a tour x<sub>1</sub>, &hellip;, x<sub>n</sub> through these n points with &sum;<sub>i=1</sub><sup>n</sup> |x<sub>i</sub> &minus; x<sub>i+1</sub>|<sup>3</sup> &le; C? Here, x<sub>n+1</sub> = x<sub>1</sub> and |x &minus; y| is the Euclidean distance between x and y. Is C = 2<sup>7/2</sup>?&rdquo; The best published upper bound before this work is S<sub>3</sub><sup>HC</sup> &le; 36&radic;6 &approx; 88.1816 (Gordeev, arXiv:2603.22010, March 2026, Theorem 1.9(a) at t = 1), and the best lower bound is 2<sup>7/2</sup> &approx; 11.3137 (Balogh, Clemen, and Dumitrescu 2024, Theorem 1.3(i)).</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Question 4.1 (whether S<sub>3</sub><sup>HC</sup> = 2<sup>7/2</sup> &approx; 11.3137) remains open. What is proved here is Theorem 1, an elementary analytic upper bound S<sub>3</sub><sup>HC</sup> &le; 144&radic;2 / &pi; &approx; 64.8228, reducing Gordeev&rsquo;s prior bound 36&radic;6 &approx; 88.1816 by 26.5%.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/gordeev-bollobas-meir-3d-tsp/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Theorem 1 (fully proved, elementary analytic proof): S<sub>3</sub><sup>HC</sup> &le; 144&radic;2 / &pi; &approx; 64.8228. For distinct points X &sub; [0, 1]<sup>3</sup> with |X| &ge; 3, let H be a Hamiltonian cycle minimizing S<sub>2</sub>(H) = &sum;<sub>e &isin; H</sub> |e|<sup>2</sup>. By Gordeev&rsquo;s Lemma 4.1 and Proposition 4.3 at t = 1 (arXiv:2603.22010), the full open balls B<sub>|e|/&radic;8</sub>(m<sub>e</sub>) around the edge midpoints form a 3-fold packing in &Ropf;<sup>3</sup>.</li>
+<li>Intersecting these full balls directly with [0, 1]<sup>3</sup> (rather than enclosing half-balls in B<sub>&radic;3/2</sub>(0)) gives &sum;<sub>e &isin; H</sub> Vol(B<sub>|e|/&radic;8</sub>(m<sub>e</sub>) &cap; [0, 1]<sup>3</sup>) &le; 3. Corner-shift monotonicity and rescaling reduce each edge to the box &prod;<sub>i=1</sub><sup>3</sup> [&minus;u<sub>i</sub>, v<sub>i</sub>] with u<sub>1</sub><sup>2</sup> + u<sub>2</sub><sup>2</sup> + u<sub>3</sub><sup>2</sup> = 2 and v<sub>i</sub> &ge; u<sub>i</sub>.</li>
+<li>Two exhaustive cases show Vol(B<sub>r</sub>(m<sub>e</sub>) &cap; [0, 1]<sup>3</sup>) &ge; (1/4) Vol(B<sub>r</sub>(m<sub>e</sub>)): Case 1 (max<sub>i</sub> u<sub>i</sub> &ge; 1) contains an entire quarter-ball (equality at d = (0, 0, 1)); Case 2 (max<sub>i</sub> u<sub>i</sub> &lt; 1) has pairwise disjoint lower spherical caps summing to at most 1/2 and upper caps each below 1/40, leaving at least 17/40 = 0.425 &gt; 1/4. Substituting Vol(B<sub>r</sub>(m<sub>e</sub>)) = (&pi; / (12&radic;2)) |e|<sup>3</sup> gives S<sub>3</sub>(H) &le; 144&radic;2 / &pi; &approx; 64.8228.</li>
+<li>Minor rounding erratum fixed in PROOF.md: Theorem 1.9(b) of arXiv:2603.22010 at k = 3 equals 2e(3 + 1) &middot; 3<sup>3/2</sup> = 112.996854&hellip; &approx; 112.997 (corrected from 113.004 in the working report).</li>
+</ul>
+</section>
+<section class="section-card"><h2>Numerical optimization (not yet formally proved)</h2>
+<ul>
+<li>Intersecting the same 3-fold open-ball packing with the enlarged cube [&minus;c, 1 + c]<sup>3</sup> yields a numerical upper bound of S<sub>3</sub><sup>HC</sup> &le; 56.4233 at c = 0.12 (with worst edge observed at d = (0, 0, 1)). This bound is numerical only and is pending a formal proof that vol(B<sub>1</sub>(0) &cap; {x<sub>1</sub> &ge; &minus;a, x<sub>2</sub> &ge; &minus;b}) is minimized at (d<sub>1</sub>, d<sub>2</sub>) = (0, 0) on the compact disk d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> &le; 1.</li>
+<li>Computational lower-bound search (exact Held-Karp dynamic programming on all 247 subsets of the 8 cube vertices of size 2..8, and continuous hill climbing for n = 3..9) found no point set exceeding 2<sup>7/2</sup> &approx; 11.3137.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Question 4.1 itself: whether S<sub>3</sub><sup>HC</sup> = 2<sup>7/2</sup> &approx; 11.3137.</li>
+<li>Formalizing the Case 1 minimality proof for the enlarged cube at c = 0.12 (to turn 56.4233 into a proved theorem).</li>
+<li>Closing the remaining gap between the lower bound 2<sup>7/2</sup> &approx; 11.3137 and the upper bound 64.8228 (or 56.4233), which likely requires a multi-edge packing inequality specific to &Ropf;<sup>3</sup> beyond Lemma 4.1.</li>
+<li>Lean 4 formalisation of Theorem 1.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/gordeev-tsp/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026: Theorem 1 passed full independent line-by-line audit and Gauss-Legendre numerical verification across 10,000 adversarial pairs with zero errors, while the enlarged-cube bound 56.4233 remains numerical and Question 4.1 remains open) and recorded in <code>verification/ledger/</code> as <code>V-11316</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found no paper containing the 144&radic;2 / &pi; bound or resolving Question 4.1.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="alon-specht-comparison-two-thirds.html"><span>Previous</span>Problem 269</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.205, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

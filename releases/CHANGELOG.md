@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.205, 29 December 2026, 18:16 UTC
+
+Edition v53.205: New problem 270 (solved in part; math.MG / math.OC, Sig 4/5; Alexey Gordeev 2026, arXiv:2611.03403, Sec. 4, Question 4.1, p. 6): Theorem 1 proves S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228, a 26.5% reduction from Gordeev's prior bound 36 sqrt(6) approx 88.1816 (arXiv:2603.22010, Theorem 1.9(a), t = 1), via 3-fold ball packing intersected directly with [0, 1]^3. Minor erratum fixed in PROOF.md (113.004 to 112.997 for Theorem 1.9(b) at k = 3). Enlarged-cube bound 56.4233 at c = 0.12 is numerical only (pending formal Case 1 minimality proof), and Question 4.1 (whether S_3^{HC} = 2^{7/2}) remains open. Independently audited in GATE.md (verdict PARTIAL, ledger V-11316); no Lean 4 formalisation yet; counts: 256 solved, 191 in full and 65 in part.
+
 ## v53.204, 29 December 2026, 18:10 UTC
 
 Edition v53.204: New problem 269 (solved in part; math.PR, Sig 5/5; Gil Alon 2026, arXiv:2610.22151v1 [math.PR], Conjecture 1.5, p. 2): proves the common identity lambda_min(G, [2, 1^{n-2}]) = 2 W(G) - lambda_max(G), Theorem A (Conjecture 1.5 for all weighted graphs on n = 4 with exact equality for ([2,1,1], [2,2]) iff G is a positive scalar multiple of unweighted S_4), and Theorem B (all arbitrarily weighted stars S(w) with tau = [2, 1^{n-2}] and every [n] != sigma >=_dom [2, 1^{n-2}] for all n >= 4 via S_{n-2} density-matrix averaging), plus empirical verification across n = 4..8. Independently audited in GATE.md (verdict PARTIAL, ledger V-11315); no Lean 4 formalisation yet; full Conjecture 1.5 for general weighted graphs on n >= 5 remains open; counts: 255 solved, 191 in full and 64 in part.

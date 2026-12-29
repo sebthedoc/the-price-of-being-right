@@ -4625,5 +4625,19 @@
     "edition": "v53.204",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "gordeev-bollobas-meir-3d-tsp",
+    "title": "What is the minimal 3D Bollobas-Meir TSP constant S_3^{HC}, and is it 2^{7/2}?",
+    "question": "In arXiv:2611.03403 (Section 4, Question 4.1, p. 6), Alexey Gordeev asks for the minimal C such that for any n points X subset [0, 1]^3 there is a tour x_1, ..., x_n with sum_{i=1}^n |x_i - x_{i+1}|^3 <= C, and asks whether C = 2^{7/2}.",
+    "source": "Alexey Gordeev",
+    "place": "arXiv:2611.03403 (November 2026, math.MG / math.OC), Sec. 4, Question 4.1, p. 6",
+    "answer": "In part: independently audited in swarm6/gate/gordeev-tsp/GATE.md (verdict PARTIAL, 29 December 2026; ledger V-11316; no Lean 4 formalisation yet). Theorem 1 proves S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228, a 26.5% reduction from Gordeev's prior bound 36 sqrt(6) approx 88.1816 (arXiv:2603.22010, Theorem 1.9(a), t = 1), via 3-fold packing of full open balls B_{|e|/sqrt(8)}(m_e) intersected directly with [0, 1]^3. Minor rounding erratum in the working report fixed in PROOF.md (Theorem 1.9(b) at k = 3 is 112.997, not 113.004). Enlarged-cube optimization at c = 0.12 gives 56.4233 numerically only (pending formal Case 1 minimality proof on d_1^2 + d_2^2 <= 1). Question 4.1 (whether S_3^{HC} = 2^{7/2} approx 11.3137) remains open.",
+    "theorems": [
+      "paper-only: Theorem 1 (S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 via 3-fold ball packing intersected with [0, 1]^3, improving 36 sqrt(6) by 26.5%)"
+    ],
+    "edition": "v53.205",
+    "main": "PROOF.md",
+    "part": true
   }
 ]
