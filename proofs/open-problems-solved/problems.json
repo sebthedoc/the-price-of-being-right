@@ -4384,5 +4384,24 @@
     "edition": "v53.189",
     "main": "EhsGlobal.lean",
     "part": true
+  },
+  {
+    "name": "panda-pramanik-connected-distinct-l-tops-only",
+    "title": "Are all connected with distinct neighbours domains L-tops-only?",
+    "question": "On a finite set of m >= 3 alternatives and n >= 2 voters, is every minimally rich domain that is connected with distinct neighbours (CDN) necessarily L-tops-only, meaning every unanimous and locally strategy-proof social choice function depends only on the voters' top alternatives?",
+    "source": "Abinash Panda, Anup Pramanik, and Ragini Saxena",
+    "place": "arXiv:2507.00913v3 [econ.TH] (11 Oct 2026), Abstract p. 1, Section 4 p. 15, Section 6 p. 21",
+    "answer": "In part: unconditionally yes for m = 3 and m = 4 alternatives with n = 2 voters. More generally, for n = 2 voters and any m, whenever two distinct top-connected components C_a and C_c are either adjacent or share two common neighbours C_b and C_d with pairwise distinct tops, every unanimous and locally strategy-proof social choice function is constant on C_a x C_c with value in {a, c}. All six theorems are verified in Lean 4 in PandaPramanik.lean with strictly standard axioms. The cases m >= 5 (with n = 2) and n >= 3 remain open.",
+    "theorems": [
+      "PandaPramanik.lemma0_top_entry_left",
+      "PandaPramanik.lemma0_top_entry_right",
+      "PandaPramanik.lemma1_edge_component",
+      "PandaPramanik.lemma2_two_path",
+      "PandaPramanik.corollary_m3_n2",
+      "PandaPramanik.corollary_m4_n2"
+    ],
+    "edition": "v53.190",
+    "main": "PandaPramanik.lean",
+    "part": true
   }
 ]

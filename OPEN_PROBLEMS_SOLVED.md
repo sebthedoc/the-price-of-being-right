@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->243<!--/n--> published open problems in this field (<!--n:solved_full-->189<!--/n--> in full and <!--n:solved_part-->54<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->244<!--/n--> published open problems in this field (<!--n:solved_full-->189<!--/n--> in full and <!--n:solved_part-->55<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -7775,3 +7775,17 @@ Source: R. Amir, I. V. Evstigneev, T. Hens, V. Potapova, and K. R. Schenk-Hoppe,
 *What remains open and caveats.* The long-lived case (rho in (0, 1)) against arbitrary adapted competitors mu_t remains open. Full-text browser checks of PNAS 2021 (e2016514118, to confirm whether D_k depends on market wealth share b_{t,k} vs absolute wealth invested w_{t,k}) and Annals of Operations Research 2026 (10.1007/s10479-023-05689-5) have not yet been done.
 
 *Lean.* [EhsGlobal.lean](proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/EhsGlobal.lean) compiles with exit code 0, zero forbidden tokens, and strictly [propext, Classical.choice, Quot.sound]. Lean verifies the pointwise inequality (pointwise_ineq, pointwise_ineq_strict), endpoint bound, concave dividend corollary (concave_tRatio_bounds, R0_eq_ratio, concave_pointwise_strict), finite-state expected log-drift (concave_expected_log_drift_pos) for finite S and b_k > 0, and a concrete K = 2, S = 2 example. General measurable S, the boundary case b_k = 0, the rho in (0, 1) fix-mix reduction, and Doob martingale convergence are analytic/paper-only. Proofs and scope are in [PROOF.md](proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/PROOF.md). No human expert has reviewed this result.
+
+## Problem 258: Are all connected with distinct neighbours domains L-tops-only?
+
+Status: Part-solved. Edition v53.190.
+
+Source: Abinash Panda, Anup Pramanik, and Ragini Saxena, "Local Strategy-proofness and Dictatorship", arXiv:2507.00913v3 [econ.TH], 11 Oct 2026 (PDF dated 14 Oct 2026), Abstract p. 1, Section 4 p. 15, and Section 6 p. 21.
+
+*The question.* On a finite set of m >= 3 alternatives and n >= 2 voters, is every minimally rich domain that is connected with distinct neighbours (CDN) necessarily L-tops-only, meaning every unanimous and locally strategy-proof social choice function depends only on the voters' top alternatives?
+
+*The answer (in part).* Yes for m = 3 and m = 4 alternatives with n = 2 voters, unconditionally. More generally, for n = 2 voters and any m, whenever two distinct top-connected components C_a and C_c are either adjacent or share two common neighbours C_b and C_d with pairwise distinct tops, every unanimous and locally strategy-proof social choice function is constant on C_a x C_c with value in {a, c}.
+
+*What it does not say.* The general conjecture remains open for m >= 5 alternatives with n = 2 voters (when the top-connected-component adjacency graph has distinct non-adjacent components with fewer than two common neighbours, such as a chordless C_5 or split-TCC domains) and for n >= 3 voters (in particular m = 4, n = 3).
+
+*Lean.* [PandaPramanik.lean](proofs/open-problems-solved/panda-pramanik-connected-distinct-l-tops-only/PandaPramanik.lean) compiles via `wave216-open-problem/lean_slot.sh` with exit code 0, zero forbidden tokens, and strictly [propext, Classical.choice, Quot.sound]. Two minor unused Fin.ext_iff linter warnings appear in simp at lines 880 and 1039. Lean verifies lemma0_top_entry_left, lemma0_top_entry_right, lemma1_edge_component, lemma2_two_path, corollary_m3_n2, and corollary_m4_n2 unconditionally. Proofs are summarized in [PROOF.md](proofs/open-problems-solved/panda-pramanik-connected-distinct-l-tops-only/PROOF.md). The work and gate check were performed by AI agents and a proof assistant. No human expert has reviewed this result.

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5957 items, 11300 records.
+5958 items, 11301 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 270 |
+| changed | 271 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -191,6 +191,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `page:monograph/what-keeps-right/README.md` | The page of Chapter 4 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
 | `page:monograph/who-pays/README.md` | The page of Chapter 10 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:verification/predictions/README.md` | The page on the predictions written before looking | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 9 |
+| `panda-pramanik-connected-distinct-l-tops-only` | Every minimally rich CDN domain on m = 3 or m = 4 alternatives is L-tops-only for n = 2 voters (Problem 258) | lean | 2026-12-29 18:35 | gemini-helium-medium | pass | 1 |
 | `policy-stability-discounting` | Policy-wise stability and long-run discounting, Borel state spaces | proof-read | 2026-12-27 23:33 | claude-sonnet-5-6 | pass | 1 |
 | `pooling-s-distortion` | Guo-Wang-Xia-Yang: [S-PE] iff [S-PM] for S-distortion risk measures, without continuity | lean | 2026-12-27 17:38 | claude-sonnet-5-6 | pass | 2 |
 | `predictions-page/files-16-and-17` | The page of predictions: the words on the sixteenth and seventeenth file, and two half sentences | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |

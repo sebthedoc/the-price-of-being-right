@@ -1,0 +1,12 @@
+# Axiom audit for PandaPramanik.lean (sha256: 00178e7cd2b8befbafe4f2acf52e20cf73227f220c2afd87e6565a6ab1c01727)
+# Command: sh wave216-open-problem/lean_slot.sh swarm6/gate/panda-pramanik/lean/PandaPramanik.lean (exit 0)
+# Keyword scan (sorry, admit, native_decide, axiom, unsafe, implemented_by, extern): 0 forbidden tokens
+# (Only matches for 'axiom' are the six #print axioms lines at lines 1305 to 1310.)
+# Linter warnings: two minor unused Fin.ext_iff in simp at lines 880 and 1039.
+
+PandaPramanik.lemma0_top_entry_left: [propext, Classical.choice, Quot.sound]
+PandaPramanik.lemma0_top_entry_right: [propext, Classical.choice, Quot.sound]
+PandaPramanik.lemma1_edge_component: [propext, Classical.choice, Quot.sound]
+PandaPramanik.lemma2_two_path: [propext, Classical.choice, Quot.sound]
+PandaPramanik.corollary_m3_n2: [propext, Classical.choice, Quot.sound]
+PandaPramanik.corollary_m4_n2: [propext, Classical.choice, Quot.sound]

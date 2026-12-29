@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.190, 29 December 2026, 16:35 UTC
+
+Edition v53.190: New problem 258 (part-solved; Panda, Pramanik, and Saxena 2026, arXiv:2507.00913v3): every minimally rich connected with distinct neighbours (CDN) domain on m = 3 or m = 4 alternatives is L-tops-only for n = 2 voters, unconditionally; PandaPramanik.lean verifies Lemma 0, Lemma 1, the general two-path Lemma 2 for any m, and both n = 2 corollaries with strictly [propext, Classical.choice, Quot.sound]; m >= 5 and n >= 3 remain open; counts: 244 solved, 189 in full and 55 in part.
+
 ## v53.189, 29 December 2026, 16:23 UTC
 
 Edition v53.189: New problem 257 (part-solved; Amir, Evstigneev, Hens, Potapova, and Schenk-Hoppe 2021, EHS endogenous concave dividends): for K >= 2, state space S, and strictly positive, nondecreasing, concave share-dependent dividends D_k(s, b_k) on [0, 1], log R_0(s, b) >= 1 - z(s) pointwise, strictly for b != lambda* with b_k > 0, giving E[log R_0] > 0; EhsGlobal.lean verifies the pointwise inequality, concave corollary, finite-state positive expected drift for b_k > 0, and a concrete K = 2, S = 2 example with strictly [propext, Classical.choice, Quot.sound]; general measurable S, b_k = 0, rho in (0, 1) fix-mix reduction, and Doob martingale convergence are analytic/paper-only; long-lived adapted competitors remain open; PNAS 2021 and AOR 2026 full-text browser checks not yet done; counts: 243 solved, 189 in full and 54 in part.

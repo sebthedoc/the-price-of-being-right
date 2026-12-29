@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.190. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 258: Are all connected with distinct neighbours domains L-tops-only?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 258: Are all connected with distinct neighbours domains L-tops-only?">
+  <meta property="og:description" content="In part: unconditionally yes for m = 3 and m = 4 alternatives with n = 2 voters, plus the general two-path Lemma 2 for any m. All six theorems are verified in Lean 4 in PandaPramanik.lean with strictly standard axioms; m >= 5 and n >= 3 remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/panda-pramanik-connected-distinct-l-tops-only.html">
+  <meta name="description" content="In part: unconditionally yes for m = 3 and m = 4 alternatives with n = 2 voters, plus the general two-path Lemma 2 for any m. All six theorems are verified in Lean 4 in PandaPramanik.lean with strictly standard axioms; m >= 5 and n >= 3 remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 258</p>
+<h1>258. Are all connected with distinct neighbours domains L-tops-only?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.190 &nbsp; &middot; &nbsp; Panda, Pramanik, and Saxena, arXiv:2507.00913v3 (11 Oct 2026), pp. 1, 15, 21 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/panda-pramanik-connected-distinct-l-tops-only/PandaPramanik.lean">PandaPramanik.lean</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>On a finite set of m &ge; 3 alternatives and n &ge; 2 voters, is every minimally rich preference domain that is connected with distinct neighbours (CDN) necessarily L-tops-only, meaning every unanimous and locally strategy-proof social choice function on the domain depends only on the voters' top alternatives?</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Yes for m = 3 and m = 4 alternatives with n = 2 voters, unconditionally. More generally, for n = 2 voters and any m, whenever two distinct top-connected components C_a and C_c are either adjacent or share two common neighbours C_b and C_d with pairwise distinct tops, every unanimous and locally strategy-proof social choice function is constant on C_a &times; C_c with value in {a, c}.</p>
+<p>On m = 4, the six linear orders with a given top alternative form a 6-cycle whose second-ranked alternatives cycle as (b, b, d, d, c, c), so no minimally rich CDN domain can split a top alternative into two disconnected top-connected components. The resulting top-adjacency graph on 4 vertices has minimum degree at least 2 (K_4, K_4 minus an edge, or C_4), so every pair of distinct tops is covered either by the adjacent-component lemma or by the two-path lemma. Together with unanimity on the diagonal, this forces every unanimous and locally strategy-proof social choice function to be tops-only.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>The Lean 4 module <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/panda-pramanik-connected-distinct-l-tops-only/PandaPramanik.lean">PandaPramanik.lean</a> compiles with exit code 0 via wave216-open-problem/lean_slot.sh, has zero forbidden keywords (no sorry, admit, native_decide, axiom, unsafe, implemented_by, or extern), and depends strictly on the three standard axioms [propext, Classical.choice, Quot.sound] (see <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/panda-pramanik-connected-distinct-l-tops-only/axioms.txt">axioms.txt</a>). Two minor unused Fin.ext_iff linter warnings appear in simp at lines 880 and 1039. Lean verifies all six theorems unconditionally:</p>
+<ul>
+<li>Top-entry barriers: lemma0_top_entry_left and lemma0_top_entry_right.</li>
+<li>Adjacent-component theorem: lemma1_edge_component.</li>
+<li>General two-path theorem (any m): lemma2_two_path.</li>
+<li>Complete n = 2 resolutions: corollary_m3_n2 and corollary_m4_n2.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>A self-contained summary of the definitions, lemmas, and corollaries is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/panda-pramanik-connected-distinct-l-tops-only/PROOF.md">PROOF.md</a>. The adjacent-swap rule implies that along any edge inside a top-connected component, the top alternative cannot be swapped, giving the top-entry barrier (Lemma 0). That barrier forces constancy on every adjacent pair of components (Lemma 1) and, via a four-case analysis on the four adjacent products, on every pair sharing two common neighbours of pairwise distinct tops (Lemma 2).</p>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The general conjecture remains open for m &ge; 5 alternatives with n = 2 voters (when the top-connected-component adjacency graph contains pairs of distinct components at distance at least 2 with fewer than 2 common neighbours, such as a chordless C_5 or split-TCC domains) and for n &ge; 3 voters (in particular m = 4, n = 3). The formalization and independent gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="ehs-endogenous-dividends-fixmix.html"><span>Previous</span>Problem 257</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.190, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
