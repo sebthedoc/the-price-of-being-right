@@ -1,0 +1,17 @@
+# Lean 4 Axiom Audit: Thirumulanathan.lean (Problem 259)
+# Source: swarm6/gate/thirumulanathan-3item/lean/Thirumulanathan.lean
+# SHA-256: 2c1ae8a45c642ec91ceb63bfb84c8e3dd7cdfb05b918d0112f7455e4326a538a
+# Compiled via wave216-open-problem/lean_slot.sh: exit 0 (no sorry, admit, native_decide, axiom, unsafe, implemented_by, or extern).
+# Note: revGain_factor and revGain_instance_3_10_bound do not have #print axioms lines in the file; both reside in the same clean file with no forbidden tokens.
+
+'Thirumulanathan.revGain_eq_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.revGain_ge_quarter_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.exists_eps_revGain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.revGain_eventually_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.revGain_instance_3_10_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.revGain_instance_3_10_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.case2a_threshold_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.case2a_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.unif_threshold_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirumulanathan.case2a_unif_three_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]

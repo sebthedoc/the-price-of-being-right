@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5964 items, 11307 records.
+5965 items, 11308 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 277 |
+| changed | 278 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -221,6 +221,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `t260-threshold` | Order book with N>=2 insiders: computer-assisted existence and non-existence | proof-read | 2026-12-28 03:20 | claude-sonnet-5-6 | pass | 1 |
 | `theory-partial-knowledge` | limit on the error when each corrector knows one part | lean | 2026-12-28 09:05 | claude-sonnet-5-6 | pass | 1 |
 | `thirumulanathan-three-item-reduction` | Three-item reduction theorem (finite-menu 2D optimum with exclusion region) and uniform c_2 >= 2 counterexample for arXiv:2608.22371v1 (Problem 259) | proof-read | 2026-12-29 16:44 | gemini-helium-medium | pass | 1 |
+| `thirumulanathan-three-item-reduction-lean` | Lean 4 algebraic and threshold inequalities for Problem 259 (Thirumulanathan.lean) | lean | 2026-12-29 17:32 | gemini-helium-medium | pass | 1 |
 | `tontine-ms-conj7` | Milevsky-Salisbury Conjecture 7 (uniqueness part) is false | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
 | `tournament-hmw-conj42` | Hegarty-Martinsson-Wedin Conjecture 4.2 (A*_n = A_n) is false at n=4 | lean | 2026-12-27 14:00 | claude-sonnet-5-6 | pass | 1 |
 | `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 19 |

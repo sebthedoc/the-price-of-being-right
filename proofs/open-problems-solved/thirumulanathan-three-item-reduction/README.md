@@ -2,7 +2,7 @@
 
 Source: Thirumulanathan D, "On Deterministic Optimal Mechanisms in a Two-Item Setting for Distributions with Nondecreasing Density", arXiv:2608.22371v1 [cs.GT] (August 2026), published in Journal of Mathematical Economics, Vol. 127 (2026), Abstract p. 1, Introduction p. 3, Section 4 p. 22, Conclusion p. 23.
 
-Status: part-solved (Edition v53.191). Analytic/paper proof verified independently and numerically; no Lean 4 formalization yet.
+Status: part-solved (Edition v53.191; Lean 4 addendum v53.197). Self-contained algebraic and threshold inequalities for the necessity counterexample polynomial and Case 2a sharp threshold are formalized in [Thirumulanathan.lean](Thirumulanathan.lean) ([axioms.txt](axioms.txt)); DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b remain analytic.
 
 ## The question
 
@@ -18,11 +18,12 @@ Yes whenever M*_12 has a finite menu |M*_12| < infinity and its exclusion region
 
 ## Scope limits and caveats
 
-- Analytic/paper proof verified independently and numerically (no Lean 4 formalization yet).
+- Lean 4 ([Thirumulanathan.lean](Thirumulanathan.lean), [axioms.txt](axioms.txt)) formalizes the self-contained algebraic and threshold inequalities only: the necessity counterexample polynomial identity (`revGain_eq_branches`), exact evaluation `39899/960000` at `c_2 = 3, c_3 = 10, eps = 1/20` (`revGain_instance_3_10_exact`, `revGain_instance_3_10_pos`), strict positivity for all `c_2 >= 2, c_3 >= 0` (`revGain_ge_quarter_eps`, `exists_eps_revGain_pos`, `revGain_eventually_pos`), and the Case 2a sharp threshold `1 / (P g)` recovering `c_3 >= 3` (`threshold_iff`, `case2a_threshold_ineq`, `case2a_threshold_sharp`, `unif_threshold_eq_three`, `case2a_unif_three_suffices`). All 11 `#print axioms` checks are strictly `[propext, Classical.choice, Quot.sound]`.
+- DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b (`0 < P_12(R_0) < 1/3`) remain analytic and are not formalized in Lean 4.
 - Assumes a finite optimal 2D menu (|M*_12| < infinity) to invoke DDT / Theorem 1 of arXiv:2608.22371.
 - Assumes the exclusion region R_0 does not touch the upper faces z_1 = c_1 + b_1 or z_2 = c_2 + b_2.
 - The constant in Case 2b is finite and rigorous but not sharp (1973.18 vs sharp 3 on Unif[0, 1]^2).
 - Prior-work search (August-December 2026) found no follow-up proof or counterexample beyond the primary paper arXiv:2608.22371.
 
-See [PROOF.md](PROOF.md) for the complete derivation and numerical checks.
+See [PROOF.md](PROOF.md) for the complete derivation and numerical checks, and [Thirumulanathan.lean](Thirumulanathan.lean) ([axioms.txt](axioms.txt)) for the Lean 4 formalization of the algebraic and threshold inequalities.
 No human expert has reviewed this result.

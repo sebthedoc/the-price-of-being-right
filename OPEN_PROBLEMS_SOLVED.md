@@ -7792,7 +7792,7 @@ Source: Abinash Panda, Anup Pramanik, and Ragini Saxena, "Local Strategy-proofne
 
 ## Problem 259: When does a three-item optimal mechanism reduce to selling the high-minimum-valuation item separately?
 
-Status: Part-solved. Edition v53.191.
+Status: Part-solved. Edition v53.191 (Lean 4 addendum v53.197).
 
 Source: Thirumulanathan D, "On Deterministic Optimal Mechanisms in a Two-Item Setting for Distributions with Nondecreasing Density", arXiv:2608.22371v1 [cs.GT] (August 2026), published in Journal of Mathematical Economics, Vol. 127 (2026), Abstract p. 1, Introduction p. 3, Section 4 p. 22, Conclusion p. 23.
 
@@ -7802,7 +7802,7 @@ Source: Thirumulanathan D, "On Deterministic Optimal Mechanisms in a Two-Item Se
 
 *Scope limits and what remains open.* The proof assumes a finite optimal 2D menu (|M*_12| < infinity) and that R_0 does not intersect the upper boundary faces {z_1 = c_1 + b_1} or {z_2 = c_2 + b_2}. The Case 2b constant is not sharp (1973.18 vs sharp 3 on Unif[0,1]^2). Arbitrary infinite-menu 2D optima are not covered.
 
-*Verification.* This is an analytic/paper proof verified independently and numerically (no Lean 4 formalization yet). The full derivation is in [PROOF.md](proofs/open-problems-solved/thirumulanathan-three-item-reduction/PROOF.md) and summary in [README.md](proofs/open-problems-solved/thirumulanathan-three-item-reduction/README.md). A prior-work search (August-December 2026) found no overlapping proof or counterexample. No human expert has reviewed this result.
+*Verification.* [Thirumulanathan.lean](proofs/open-problems-solved/thirumulanathan-three-item-reduction/Thirumulanathan.lean) ([axioms.txt](proofs/open-problems-solved/thirumulanathan-three-item-reduction/axioms.txt), sha256 `2c1ae8a45c642ec91ceb63bfb84c8e3dd7cdfb05b918d0112f7455e4326a538a`, exit 0, zero forbidden tokens, all 11 `#print axioms` checks strictly `[propext, Classical.choice, Quot.sound]`) formalizes the necessity counterexample polynomial (exact value `39899/960000` at `c_2 = 3, c_3 = 10, eps = 1/20`, strict positivity for all `c_2 >= 2, c_3 >= 0`) and the Case 2a sharp threshold `1 / (P g)` (recovering `c_3 >= 3`). DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b remain analytic. The full derivation is in [PROOF.md](proofs/open-problems-solved/thirumulanathan-three-item-reduction/PROOF.md) and summary in [README.md](proofs/open-problems-solved/thirumulanathan-three-item-reduction/README.md). A prior-work search (August-December 2026) found no overlapping proof or counterexample. No human expert has reviewed this result.
 
 ## Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?
 

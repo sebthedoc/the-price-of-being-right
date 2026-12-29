@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.197, 29 December 2026, 17:32 UTC
+
+Edition v53.197: Problem 259 Lean 4 addendum (part-solved; Thirumulanathan D 2026, arXiv:2608.22371v1, J. Math. Econ. 127): added Thirumulanathan.lean and axioms.txt, formally verifying the necessity counterexample polynomial (39899/960000 at c_2 = 3, c_3 = 10, eps = 1/20; strict positivity for all c_2 >= 2, c_3 >= 0) and the Case 2a sharp threshold 1/(P g) (recovering c_3 >= 3); exit 0, all 11 #print axioms strictly [propext, Classical.choice, Quot.sound]. DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b remain analytic; counts: 249 solved, 190 in full and 59 in part.
+
 ## v53.196, 29 December 2026, 17:26 UTC
 
 Edition v53.196: New problem 263 (part-solved; Burlacu, Hager, and Hildebrand 2026, arXiv:2604.04026v1, Section 6.2, Conjecture 6.1, p. 32): proved Proposition 1 (Remark 6.1 via quadrant sign forcing; citation fixed to Corollary 5.14, p. 25), Proposition 2 (sharp linear-in-deviation area bound for ++- and --+ triangles with equality characterization), and Corollary 1 (constant-deviation bound for arbitrary locally finite triangulations, extending Theorem 1.3 beyond parallelogram tilings), with Lean 4 formalization in BhhXy.lean (exit 0, all 11 #print axioms strictly [propext, Classical.choice, Quot.sound]); general Conjecture 6.1 with varying vertex deviations remains open; counts: 249 solved, 190 in full and 59 in part.

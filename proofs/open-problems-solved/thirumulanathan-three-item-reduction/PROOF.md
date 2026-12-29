@@ -2,7 +2,7 @@
 
 Source: Thirumulanathan D, "On Deterministic Optimal Mechanisms in a Two-Item Setting for Distributions with Nondecreasing Density", arXiv:2608.22371v1 [cs.GT] (August 2026), published in Journal of Mathematical Economics, Vol. 127 (2026).
 
-Verification status: analytic/paper proof verified independently and numerically (no Lean 4 formalization yet).
+Verification status: part-solved (Edition v53.191; Lean 4 addendum v53.197). [Thirumulanathan.lean](Thirumulanathan.lean) ([axioms.txt](axioms.txt)) formally verifies the self-contained algebraic and threshold inequalities for the necessity counterexample polynomial and Case 2a sharp threshold (exit 0, all 11 `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`). DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b remain analytic.
 
 ## Setup
 
@@ -120,4 +120,4 @@ As eps -> 0^+, the linear term +eps dominates, so Menu B strictly beats Menu A f
 1. Finite-menu assumption: the proof applies Theorem 1 of arXiv:2608.22371 (DDT Theorem 3), which requires |M*_12| < infinity. Arbitrary infinite-menu optimal 2D mechanisms are not covered.
 2. Upper-face exclusion condition (c): R_0 is assumed not to intersect {z_1 = c_1 + b_1} or {z_2 = c_2 + b_2}.
 3. Non-sharp constant in Case 2b: the explicit bound is finite and rigorous, though not sharp (on Unif[0, 1]^2 with delta = (4 - sqrt(2)) / 6, Case 2b yields 1973.18 compared to Case 2a's sharp 3).
-4. Formalization: this is an analytic/paper proof verified independently and numerically; there is no Lean 4 formalization yet.
+4. Formalization: [Thirumulanathan.lean](Thirumulanathan.lean) ([axioms.txt](axioms.txt), sha256 `2c1ae8a45c642ec91ceb63bfb84c8e3dd7cdfb05b918d0112f7455e4326a538a`, exit 0, zero forbidden tokens, all 11 `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`) formalizes the necessity counterexample polynomial (`revGain_eq_branches`, exact value `39899/960000` at `c_2 = 3, c_3 = 10, eps = 1/20`, strict positivity for all `c_2 >= 2, c_3 >= 0`) and the Case 2a sharp threshold `1 / (P g)` (recovering `c_3 >= 3`). Note that `revGain_factor` and `revGain_instance_3_10_bound` do not carry `#print axioms` lines in the file; both reside in the same clean file with no forbidden tokens. DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b (`0 < P_12(R_0) < 1/3`) remain analytic.
