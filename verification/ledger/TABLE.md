@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5986 items, 11329 records.
+5987 items, 11330 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 292 |
+| changed | 293 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -213,6 +213,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `predictions-page/files-28-to-41` | The page of predictions: the words on the twenty-eighth to the forty-first file | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-42-to-45-and-house` | The page of predictions: the forty-second to the forty-fifth file, and a count of our own on British trusts | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-46-and-47-and-outcomes` | The page of predictions: the last two files, and what became of twenty-two forecasts | source-check | 2026-12-25 23:02 | claude-opus-5-6 | pass | 2 |
+| `purbhoo-negative-correlation-spanning-forests` | Purbhoo (2026) Conjecture 1.1: unconditional Theta = 4/3 bound for uniform random spanning forests (Problem 283) | proof-read | 2026-12-29 19:26 | gemini-helium-medium | pass | 1 |
 | `questions-list` | Ranked list of significant questions (public page) | proof-read | 2026-12-28 14:36 | claude-sonnet-5-6 | pass | 1 |
 | `radner-two-equilibria` | Two Radner equilibria: diff check of the publishable proof | proof-read | 2026-12-27 23:37 | claude-sonnet-5-6 | pass | 1 |
 | `ring-multicast-conj43` | Ring multicast games have POPoA arbitrarily close to 2 | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
