@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.214, 29 December 2026, 18:47 UTC
+
+Edition v53.214: New problem 278 (solved in part; math.CO / math.NT, Sig 5/5; Guo-Niu Han 2026, arXiv:2612.26228v3, Section 5.1, Conjectures 5.1 and 5.2, p. 16): exact block-linearity identity s(m*2^a + r) = s(2^a - r)*s(m) + s(r)*s(m + 1) and explicit null vector v_0 = -2, v_l = -1, v_{2l} = 1, v_{3l} = 1 prove the sufficiency direction det(s(i + j + 2^a))_{0<=i,j<=3*2^a} = 0 of Conjecture 5.2 for all a >= 0. Independent Berlekamp-Massey checks confirm Conjecture 5.1 up to n = 6,000 (unique zero n = 4) and Conjecture 5.2 for a = 1..4 up to n = 1,500 (unique zeros 7, 13, 25, 49) mod 10^9+7 and 10^9+9; Z/2^512Z 2-adic valuation profile reproduced for k = 1..65. Necessity directions remain open. Independently audited in GATE.md (verdict PARTIAL, ledger V-11325); minor Section 3.3 Schur-complement prose fix applied in PROOF.md; no Lean 4 formalisation yet; counts: 264 solved, 192 in full and 72 in part.
+
 ## v53.213, 29 December 2026, 18:42 UTC
 
 Edition v53.213: New problem 277 (solved in part; math.CO, Sig 4/5; Jhon Jader Mira-Albanes 2026, arXiv:2612.29742v1, Section 6, Conjecture 6.6, p. 24): proves real-rootedness of A_bar(G; x, -1) for three infinite families (private-edge even-cycle graphs including unicyclic graphs and cacti via unit-modulus Hermitian matrix H, all K_n via Re((x+i)^n) with roots cot((2j-1)pi/(2n)), and all K_{a,b} via bivariate EGF e^{x(u+v)} cos^2(sqrt(uv)) and cosh^2(sqrt(z)) in LP^+), plus C_4 Branden SOS identities and Remark 6.7 multivariate non-realizability observation. General Conjecture 6.6 remains open. Independently audited in GATE.md (verdict PARTIAL, ledger V-11324); minor odd-cycle phrasing note applied in PROOF.md; no Lean 4 formalisation yet; counts: 263 solved, 192 in full and 71 in part.

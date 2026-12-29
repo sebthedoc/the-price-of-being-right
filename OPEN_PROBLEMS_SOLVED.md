@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->263<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->71<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->264<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->72<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8031,3 +8031,17 @@ Source: Jhon Jader Mira-Albanes, "On matching polynomials and matching matrices 
 *Verification.* Independently audited in `swarm6/gate/mira-albanes/GATE.md` (verdict PARTIAL, 29 December 2026) and recorded in `verification/ledger/` as `V-11324`. The minor odd-cycle phrasing note from `GATE.md` is applied cleanly in `PROOF.md`. No Lean 4 formalisation yet.
 
 *Files.* [PROOF.md](proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/PROOF.md), [README.md](proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/README.md).
+
+### 278. When do the shifted Hankel determinants of Stern's diatomic sequence vanish? (part)
+
+Source: Guo-Niu Han, "Nonvanishing of the Hankel determinants of Stern's diatomic sequence", arXiv:2612.26228v3 (`math.NT`, 21 Dec 2026; internal date line December 19, 2026), Section 5.1, Conjectures 5.1 and 5.2, p. 16.
+
+*Answer.* In part (independently audited, verdict PARTIAL, ledger V-11325). The sufficiency direction of Conjecture 5.2 is proved for all a >= 0, and extended computational checks pass independent audit; the necessity directions of Conjectures 5.1 and 5.2 remain open.
+
+*What is proved.* (1) Block-linearity lemma: for all integers m >= 0, a >= 0, and 0 <= r <= 2^a, s(m * 2^a + r) = s(2^a - r) * s(m) + s(r) * s(m + 1). (2) Sufficiency direction of Conjecture 5.2: for every a >= 0 and l = 2^a, the nonzero vector v of length 3l + 1 with v_0 = -2, v_l = -1, v_{2l} = 1, v_{3l} = 1 (all other entries 0) satisfies M_a * v = 0, so det(s(i + j + 2^a))_{0<=i,j<=3*2^a} = 0. (3) Independent Berlekamp-Massey verification (cross-checked against Gaussian elimination mod p for p in {3, 5, 7, 10^9 + 7}, n <= 60): Conjecture 5.1 holds up to n = 6,000 mod 10^9 + 7 and 10^9 + 9 with unique zero n = 4; Conjecture 5.2 for a = 1..4 holds up to n = 1,500 mod both primes with unique zeros 7, 13, 25, 49 (extending Han's check from n <= 1,000). (4) Exact 2-adic valuation profile d(n) = v_2(H_n(G)) - (n - 2) reproduced over Z/2^512Z for k = 1..65 (n = 4..261), with conditional Schur-complement interpretation verified in exact rationals for k = 1..12 (applying the minor Section 3.3 prose fix: d0 = 2 alone implies d1 >= 2, and d1 >= 3 when b is also odd; integrality of T = S/2 over Z_2 is not proved for all k).
+
+*What remains open.* The necessity ("only if") directions of Conjecture 5.1 (H_n(G) != 0 for all n == 0, 1 (mod 4) with n >= 5) and Conjecture 5.2 (for all a >= 0) remain open.
+
+*Verification.* Independently audited in `swarm6/gate/han-stern/GATE.md` (verdict PARTIAL, 29 December 2026) and recorded in `verification/ledger/` as `V-11325`. The minor Section 3.3 Schur-complement prose fix from `GATE.md` is applied cleanly in `PROOF.md`. No Lean 4 formalisation yet.
+
+*Files.* [PROOF.md](proofs/open-problems-solved/han-stern-shifted-hankel-nonvanishing/PROOF.md), [README.md](proofs/open-problems-solved/han-stern-shifted-hankel-nonvanishing/README.md).

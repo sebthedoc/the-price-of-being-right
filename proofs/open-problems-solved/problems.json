@@ -4747,5 +4747,21 @@
     "edition": "v53.213",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "han-stern-shifted-hankel-nonvanishing",
+    "title": "When do the shifted Hankel determinants of Stern's diatomic sequence vanish?",
+    "question": "In arXiv:2612.26228v3 [math.NT] (21 Dec 2026), Section 5.1, p. 16, Guo-Niu Han conjectures that det(s(i+j+1))_{0<=i,j<=n-1} != 0 for all n >= 1 with n != 4 (Conjecture 5.1), and more generally for a >= 0 and l = 2^a that det(s(i+j+l))_{0<=i,j<=n-1} = 0 if and only if n = 3*2^a + 1 (Conjecture 5.2).",
+    "source": "Guo-Niu Han",
+    "place": "arXiv:2612.26228v3 [math.NT] (21 Dec 2026), Section 5.1, Conjectures 5.1 and 5.2, p. 16",
+    "answer": "In part (independently audited in swarm6/gate/han-stern/GATE.md, verdict PARTIAL, 29 December 2026; ledger V-11325; no Lean 4 formalisation yet). Proves the sufficiency direction of Conjecture 5.2 for all a >= 0 (l = 2^a) via the block-linearity lemma s(m*2^a + r) = s(2^a - r)*s(m) + s(r)*s(m + 1) and the explicit null vector v_0 = -2, v_l = -1, v_{2l} = 1, v_{3l} = 1 giving det(s(i + j + 2^a))_{0<=i,j<=3*2^a} = 0. Independently reproduces Berlekamp-Massey verification of Conjecture 5.1 up to n = 6,000 mod 10^9+7 and 10^9+9 (unique zero n = 4), Conjecture 5.2 for a = 1..4 up to n = 1,500 mod both primes (unique zeros 7, 13, 25, 49), and the Z/2^512Z 2-adic valuation profile d(n) = v_2(H_n(G)) - (n - 2) for k = 1..65 (with the Section 3.3 Schur-complement prose fix: d0 = 2 alone implies d1 >= 2, and d1 >= 3 when b is odd; integrality of T = S/2 over Z_2 is verified for k = 1..12 but not proved for all k). The necessity directions of Conjectures 5.1 and 5.2 for n = 0, 1 (mod 4) remain open.",
+    "theorems": [
+      "paper-only: Block-linearity lemma s(m*2^a + r) = s(2^a - r)*s(m) + s(r)*s(m + 1) for all m >= 0, a >= 0, 0 <= r <= 2^a",
+      "paper-only: Sufficiency direction of Conjecture 5.2: explicit null vector v_0 = -2, v_l = -1, v_{2l} = 1, v_{3l} = 1 gives det(s(i + j + 2^a))_{0<=i,j<=3*2^a} = 0 for all a >= 0",
+      "paper-only: Extended Berlekamp-Massey verification (n <= 6,000 for Conjecture 5.1; n <= 1,500 for Conjecture 5.2, a = 1..4) and Z/2^512Z 2-adic valuation profile (k = 1..65)"
+    ],
+    "edition": "v53.214",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

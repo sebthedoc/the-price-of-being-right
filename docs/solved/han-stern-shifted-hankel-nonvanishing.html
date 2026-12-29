@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.214. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 278: When do the shifted Hankel determinants of Stern's diatomic sequence vanish?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 278: When do the shifted Hankel determinants of Stern's diatomic sequence vanish?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PARTIAL, ledger V-11325, no Lean 4 formalisation yet): exact block-linearity proof of the sufficiency direction of Han's Conjecture 5.2 (arXiv:2612.26228v3) for all a >= 0, Berlekamp-Massey verification of Conjecture 5.1 up to n = 6,000 and Conjecture 5.2 (a = 1..4) up to n = 1,500, and Z/2^512Z 2-adic valuation profile for k = 1..65; necessity directions remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/han-stern-shifted-hankel-nonvanishing.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PARTIAL, ledger V-11325, no Lean 4 formalisation yet): exact block-linearity proof of the sufficiency direction of Han's Conjecture 5.2 (arXiv:2612.26228v3) for all a >= 0, Berlekamp-Massey verification of Conjecture 5.1 up to n = 6,000 and Conjecture 5.2 (a = 1..4) up to n = 1,500, and Z/2^512Z 2-adic valuation profile for k = 1..65; necessity directions remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 278</nav>
+<h1>Problem 278: When do the shifted Hankel determinants of Stern&rsquo;s diatomic sequence vanish? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Guo-Niu Han (2026) &middot; <code>math.CO</code> / <code>math.NT</code> &middot; Sig 5/5 &middot; Edition v53.214 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/han-stern-shifted-hankel-nonvanishing/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/han-stern-shifted-hankel-nonvanishing/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Nonvanishing of the Hankel determinants of Stern&rsquo;s diatomic sequence&rdquo; (<a href="https://arxiv.org/abs/2612.26228">arXiv:2612.26228v3</a>, updated 21 December 2026, Section 5.1, p. 16), Guo-Niu Han states two conjectures for Stern&rsquo;s diatomic sequence s(0) = 0, s(1) = 1, s(2n) = s(n), s(2n + 1) = s(n) + s(n + 1):</p>
+<ul>
+<li>Conjecture 5.1: for every n &ge; 1 with n &ne; 4, the shifted Hankel determinant det(s(i + j + 1))<sub>0&le;i,j&le;n&minus;1</sub> is nonzero.</li>
+<li>Conjecture 5.2: for every a &ge; 0, l = 2<sup>a</sup>, and n &ge; 1, the Hankel determinant det(s(i + j + l))<sub>0&le;i,j&le;n&minus;1</sub> is zero if and only if n = 3 &middot; 2<sup>a</sup> + 1.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The full writeup is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/han-stern-shifted-hankel-nonvanishing/PROOF.md">PROOF.md</a>. The sufficiency direction of Conjecture 5.2 is proved for all a &ge; 0, and extended computational checks passed independent audit:</p>
+<ul>
+<li>Block-linearity lemma (proved by induction on a): for all integers m &ge; 0, a &ge; 0, and 0 &le; r &le; 2<sup>a</sup>, s(m &middot; 2<sup>a</sup> + r) = s(2<sup>a</sup> &minus; r) s(m) + s(r) s(m + 1).</li>
+<li>Sufficiency direction of Conjecture 5.2 (all a &ge; 0): for l = 2<sup>a</sup>, the nonzero vector v of length 3l + 1 with v<sub>0</sub> = &minus;2, v<sub>l</sub> = &minus;1, v<sub>2l</sub> = 1, v<sub>3l</sub> = 1 (and all other entries 0) satisfies (M<sub>a</sub> v)<sub>j</sub> = s(l &minus; r) f(q) + s(r) f(q + 1) = 0 for every 0 &le; j = ql + r &le; 3l, where M<sub>a</sub> = (s(i + j + l))<sub>0&le;i,j&le;3l</sub> and f(0) = f(1) = f(2) = f(3) = 0. Hence det(s(i + j + 2<sup>a</sup>))<sub>0&le;i,j&le;3&middot;2<sup>a</sup></sub> = 0 for all a &ge; 0.</li>
+<li>Extended Berlekamp-Massey verification (cross-checked against Gaussian elimination mod p for p &isin; {3, 5, 7, 10<sup>9</sup> + 7}, n &le; 60): Conjecture 5.1 holds unconditionally as integers up to n = 6,000 (unique zero n = 4) modulo both 10<sup>9</sup> + 7 and 10<sup>9</sup> + 9; Conjecture 5.2 for a = 1, 2, 3, 4 holds up to n = 1,500 modulo both primes with unique zeros 7, 13, 25, 49 respectively (extending Han&rsquo;s check from n &le; 1,000).</li>
+<li>Exact 2-adic valuation profile: for d(n) = v<sub>2</sub>(H<sub>n</sub>(G)) &minus; (n &minus; 2), pairs (d<sub>0</sub>, d<sub>1</sub>) = (d(4k), d(4k + 1)) computed over Z/2<sup>512</sup>Z for k = 1..65 confirm d<sub>1</sub> = 2 at k = 1 (with H<sub>4</sub>(G) = 0 mod 2<sup>512</sup>), max(d<sub>0</sub>, d<sub>1</sub>) &ge; 6 at k &isin; {4, 12, 15, 47, 49, 51, 54, 65}, and min(d<sub>0</sub>, d<sub>1</sub>) &le; 2 for all k = 2..65. Every pair in k = 2..65 satisfies d<sub>0</sub> = 1 &hArr; d<sub>1</sub> = 1, d<sub>0</sub> = 2 &rArr; d<sub>1</sub> &ge; 3, and d<sub>0</sub> &ge; 3 &rArr; d<sub>1</sub> = 2.</li>
+<li>Conditional Schur-complement interpretation (with minor precision fix from GATE.md applied in PROOF.md): assuming T = S/2 is symmetric over Z<sub>2</sub> (verified in exact rationals for k = 1..12, not proved for all k) with T<sub>00</sub> = 2a, T<sub>01</sub> = 2b, T<sub>11</sub> = c, T<sub>02</sub> = d (c, d odd), we have d<sub>0</sub> = 1 + v<sub>2</sub>(a) and d<sub>1</sub> = 1 + v<sub>2</sub>(ac &minus; 2b<sup>2</sup>). Here d<sub>0</sub> = 2 alone implies d<sub>1</sub> &ge; 2, and d<sub>1</sub> &ge; 3 when b is also odd.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The necessity (&ldquo;only if&rdquo;) directions of Conjecture 5.1 (H<sub>n</sub>(G) &ne; 0 for all n &equiv; 0, 1 (mod 4) with n &ge; 5) and Conjecture 5.2 (for all a &ge; 0) remain open. Integrality of the halved Schur complement T = S/2 over Z<sub>2</sub> for all k is also not yet proved.</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/han-stern/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11325</code>.</li>
+<li>Source statements in arXiv:2612.26228v3 (Section 5.1, p. 16) checked verbatim; neither the sufficiency proof of Conjecture 5.2 nor the 2-adic Schur-complement dichotomy appears in the paper.</li>
+<li>Block-linearity lemma verified exhaustively for a = 0..6, m = 0..24, 0 &le; r &le; 2<sup>a</sup>; null-vector identity verified in exact integers for a = 0..7 and all 0 &le; j &le; 3 &middot; 2<sup>a</sup>.</li>
+<li>Berlekamp-Massey checks (n &le; 6,000 for Conjecture 5.1; n &le; 1,500 for Conjecture 5.2, a = 1..4) and the Z/2<sup>512</sup>Z 2-adic valuation profile (k = 1..65) independently reproduced.</li>
+<li>Minor prose fix from <code>GATE.md</code> (Section 3.3: d<sub>0</sub> = 2 alone implies d<sub>1</sub> &ge; 2, and d<sub>1</sub> &ge; 3 when b is odd) applied cleanly in <code>PROOF.md</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="mira-albanes-tanh-matching-real-rooted.html"><span>Previous</span>Problem 277</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.214, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

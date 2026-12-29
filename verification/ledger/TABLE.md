@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5981 items, 11324 records.
+5982 items, 11325 records.
 
 | State | Items |
 |---|---:|
@@ -14,7 +14,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 289 |
-| repair | 18 |
+| repair | 19 |
 | failed | 3 |
 | open | 34 |
 
@@ -3026,6 +3026,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `alon-specht-comparison-two-thirds` | Partial theorems for Alon spectral comparison Conjecture 1.5 on Specht modules (arXiv:2610.22151v1, Problem 269) | proof-read | 2026-12-29 18:10 | gemini-helium-medium | partial | 1 |
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `gordeev-bollobas-meir-3d-tsp` | Theorem 1 upper bound S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 for Gordeev 3D Bollobas-Meir TSP (arXiv:2611.03403, Problem 270) | proof-read | 2026-12-29 18:16 | gemini-helium-medium | partial | 1 |
+| `han-stern-shifted-hankel-nonvanishing` | Han (2026) Conjectures 5.1 and 5.2 (arXiv:2612.26228v3, Sec. 5.1): sufficiency proof of Conjecture 5.2 for all a >= 0 and computational checks (Problem 278) | proof-read | 2026-12-29 18:47 | gemini-helium-medium | partial | 1 |
 | `hoang-raschel-cone-vanishing-drift` | Vanishing-drift cone survival conjecture (arXiv:2612.30979v1): Theorem A (product orthants) and Theorem B (Weyl chambers A_{n-1}, B_n, D_n) (Problem 272) | proof-read | 2026-12-29 18:25 | gemini-helium-medium | partial | 1 |
 | `krieg-bernstein-width-randomized-opt` | Bernstein-width randomized optimization lower bound (arXiv:2611.37642v1, Conjecture 1.4): n^{-1/2} lower bound for l_p balls (Theorem 1 and Corollary 2) (Problem 274) | proof-read | 2026-12-29 18:31 | gemini-helium-medium | partial | 1 |
 | `mira-albanes-tanh-matching-real-rooted` | Real-rootedness of the averaged matching polynomial A_bar(G; x, -1) (arXiv:2612.29742v1, Conjecture 6.6): three infinite families and C_4 Branden SOS identities (Problem 277) | proof-read | 2026-12-29 18:42 | gemini-helium-medium | partial | 1 |
