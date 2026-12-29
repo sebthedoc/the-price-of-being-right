@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.191. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 259: When does a three-item optimal mechanism reduce to selling the high-minimum-valuation item separately?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 259: When does a three-item optimal mechanism reduce to selling the high-minimum-valuation item separately?">
+  <meta property="og:description" content="In part: analytic proof (no Lean 4 formalization yet) showing that for finite-menu 2D optima with an exclusion region R_0 not meeting the upper faces, selling item 3 at c_3 is optimal for high c_3, plus a sharp Case 2a bound recovering Theorem 8 (c_3 >= 3) and an exact uniform counterexample showing c_1 = 0, c_2 >= 2 fails for all c_3 >= 0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/thirumulanathan-three-item-reduction.html">
+  <meta name="description" content="In part: analytic proof (no Lean 4 formalization yet) showing that for finite-menu 2D optima with an exclusion region R_0 not meeting the upper faces, selling item 3 at c_3 is optimal for high c_3, plus a sharp Case 2a bound recovering Theorem 8 (c_3 >= 3) and an exact uniform counterexample showing c_1 = 0, c_2 >= 2 fails for all c_3 >= 0.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 259</p>
+<h1>259. When does a three-item optimal mechanism reduce to selling the high-minimum-valuation item separately?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.191 &nbsp; &middot; &nbsp; Thirumulanathan D, arXiv:2608.22371v1 (August 2026), J. Math. Econ. 127, pp. 1, 3, 22, 23 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/thirumulanathan-three-item-reduction/PROOF.md">PROOF.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>Three heterogeneous items are sold to a single buyer with independent additive valuations z_i drawn from densities f_i(z_i) = g_i(z_i - c_i) on [c_i, c_i + b_i], where c_i &ge; 0, b_i &gt; 0, and each g_i is strictly positive, nondecreasing, and continuously differentiable. Thirumulanathan (arXiv:2608.22371v1) conjectured that when c_1 and c_2 are low and c_3 is high, an optimal mechanism sells item 3 at its minimum valuation c_3 and offers the optimal two-item mechanism M*_12 for items 1 and 2.</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Yes under the finite-menu optimal menu framework (|M*_12| &lt; &infin;, DDT / Theorem 1) whenever the origin allocation region R_0 containing (c_1, c_2) satisfies q*_12 = (0, 0), positive probability P_12(R_0) &gt; 0, and does not intersect the upper boundary faces {z_1 = c_1 + b_1} or {z_2 = c_2 + b_2}. Every non-origin region R_k satisfies the 3D optimality condition for all c_3 &ge; 0, including randomized allocations. For R_0:</p>
+<ul>
+<li>Case 2a (sharp branch): if P_12(R_0) &ge; 1/3, the product mechanism is optimal for all c_3 &ge; 1 / (P_12(R_0) g_3(0)). For Unif[0,1]&sup2; &times; Unif[c_3, c_3+1], where P_12(Z_12) = 1/3 and g_3(0) = 1, this recovers Theorem 8 (c_3 &ge; 3).</li>
+<li>Case 2b (general branch): for any P_12(R_0) &gt; 0, the product mechanism is optimal for all c_3 &gt; (1 / g_3(0)) max(16 / (m delta&sup2;), 1024 / (81 m&sup3; delta^6)), where m = g_1(0) g_2(0) &gt; 0 and [c_1, c_1 + delta] &times; [c_2, c_2 + delta] is contained in R_0.</li>
+</ul>
+<p>We also prove by an exact closed-form polynomial revenue calculation that the hypothesis that both c_1 and c_2 are low is necessary in the uniform setting: for Unif[0,1] &times; Unif[c_2, c_2+1] &times; Unif[c_3, c_3+1] with c_1 = 0 and c_2 &ge; 2 (where M*_12 sells item 2 at c_2), bundling items 2 and 3 with a small markup &epsilon; &isin; (0, 1/2) strictly beats selling item 3 at c_3 for every c_3 &ge; 0.</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<p>This is an analytic/paper proof verified independently and numerically; there is no Lean 4 formalization yet. Every step of the DDT signed-measure decomposition, Step 1, Case 2a, Case 2b, and the exact counterexample polynomial was checked independently against arXiv:2608.22371v1 and numerically in Python (including Monte Carlo confirmation at c_2 = 3, c_3 = 10, &epsilon; = 0.05). A prior-work search covering August to December 2026 found no overlapping proof or counterexample.</p>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>The full proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/thirumulanathan-three-item-reduction/PROOF.md">PROOF.md</a>. Decomposing the 3D DDT signed measure along z_3 splits each region integral into A_k(u) + B_k(u) + C_k(u). For non-origin regions, B_k = 0, 2D optimality yields A_k &le; 0, and monotonicity in z_3 yields C_k &le; 0 for all c_3 &ge; 0. For the origin region R_0, normalizing u(c_1, c_2, c_3 + b_3) = 0 and using the upper-face exclusion condition reduces the inequality to comparing a negative interior weight &minus;3 f_12 v with the point mass w(c_1, c_2) and the bottom-face term &minus;c_3 g_3(0)(w &minus; v).</p>
+</section>
+<section class="section-card"><h2>Scope limits and what remains open</h2>
+<ul>
+<li>Finite-menu assumption: the proof invokes DDT / Theorem 1 and therefore requires |M*_12| &lt; &infin;. Arbitrary infinite-menu optimal 2D mechanisms are not covered.</li>
+<li>Upper-face exclusion: R_0 is assumed not to intersect {z_1 = c_1 + b_1} or {z_2 = c_2 + b_2}.</li>
+<li>Non-sharp constant in Case 2b: the explicit bound is finite and rigorous but not sharp (on Unif[0,1]&sup2; with delta = (4 &minus; &radic;2)/6, it yields 1973.18 compared to Case 2a's sharp 3).</li>
+<li>Formalization: no Lean 4 formalization yet.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="panda-pramanik-connected-distinct-l-tops-only.html"><span>Previous</span>Problem 258</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.191, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

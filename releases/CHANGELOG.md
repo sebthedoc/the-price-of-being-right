@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.191, 29 December 2026, 16:44 UTC
+
+Edition v53.191: New problem 259 (part-solved; Thirumulanathan D 2026, arXiv:2608.22371v1, J. Math. Econ. 127): analytic/paper proof (no Lean 4 formalization yet) of the three-item reduction conjecture for finite optimal 2D menus with an exclusion region R_0 not meeting the upper boundary faces; Case 2a gives the sharp threshold c_3 >= 1/(P_12(R_0) g_3(0)), recovering Theorem 8 (c_3 >= 3 on Unif[0,1]^2 x Unif[c_3, c_3+1]); Case 2b gives a finite non-sharp bound for any P_12(R_0) > 0; an exact closed-form counterexample shows c_1 = 0, c_2 >= 2 in the uniform setting fails for all c_3 >= 0; counts: 245 solved, 189 in full and 56 in part.
+
 ## v53.190, 29 December 2026, 16:35 UTC
 
 Edition v53.190: New problem 258 (part-solved; Panda, Pramanik, and Saxena 2026, arXiv:2507.00913v3): every minimally rich connected with distinct neighbours (CDN) domain on m = 3 or m = 4 alternatives is L-tops-only for n = 2 voters, unconditionally; PandaPramanik.lean verifies Lemma 0, Lemma 1, the general two-path Lemma 2 for any m, and both n = 2 corollaries with strictly [propext, Classical.choice, Quot.sound]; m >= 5 and n >= 3 remain open; counts: 244 solved, 189 in full and 55 in part.
