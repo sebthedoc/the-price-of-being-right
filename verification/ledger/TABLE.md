@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5983 items, 11326 records.
+5984 items, 11327 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 289 |
+| changed | 290 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -51,6 +51,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |
 | `T2-68` | First-price auction: F=x^a, unique no-regret play iff a<=1 (research result) | lean | 2026-12-28 05:04 | claude-sonnet-5-6 | pass | 2 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
+| `adnan-wang-bipartite-ore-strong-edge-coloring` | Adnan and Wang (2026) Conjecture 1.1: min(Delta_A, Delta_B) <= 3 for all Ore-degrees theta >= 9 (using Huang, Yu, Zhou 2017) (Problem 280) | proof-read | 2026-12-29 18:59 | gemini-helium-medium | pass | 1 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |
 | `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-equal-tolerance-multiplicity` | AK CARA game: equal tolerances do not force uniqueness for n=5..8; (4,3) multiplicity with max delta 0.5045688 | source-check | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |

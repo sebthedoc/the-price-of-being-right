@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.216. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 280: Does every bipartite graph satisfy chi'_s(G) &lt;= floor(theta(G)^2 / 4)?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 280: Does every bipartite graph satisfy chi'_s(G) &lt;= floor(theta(G)^2 / 4)?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11327, no Lean 4 formalisation yet): closes min(Delta_A, Delta_B) &lt;= 3 for all Ore-degrees theta &gt;= 9 via Huang, Yu, and Zhou (2017) Theorem 1.5, plus balanced C_8 blow-up extremizers attaining floor(theta^2 / 4) for all theta &gt;= 4. General conjecture remains open for min(Delta_A, Delta_B) &gt;= 4.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/adnan-wang-bipartite-ore-strong-edge-coloring.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11327, no Lean 4 formalisation yet): closes min(Delta_A, Delta_B) &lt;= 3 for all Ore-degrees theta &gt;= 9 via Huang, Yu, and Zhou (2017) Theorem 1.5, plus balanced C_8 blow-up extremizers attaining floor(theta^2 / 4) for all theta &gt;= 4. General conjecture remains open for min(Delta_A, Delta_B) &gt;= 4.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 280</nav>
+<h1>Problem 280: Does every bipartite graph satisfy chi&prime;<sub>s</sub>(G) &le; &lfloor;&theta;(G)<sup>2</sup>/4&rfloor;? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Eshal Adnan and Runze Wang (2026) &middot; <code>math.CO</code> &middot; Sig 5/5 &middot; Edition v53.216 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Strong edge coloring of bipartite graphs with restricted Ore-degree&rdquo; (<a href="https://arxiv.org/abs/2612.15484">arXiv:2612.15484v1</a>, 9 December 2026, Section 1, p. 2), Eshal Adnan and Runze Wang state Conjecture 1.1:</p>
+<p>Every bipartite graph G satisfies chi&prime;<sub>s</sub>(G) &le; &lfloor;&theta;(G)<sup>2</sup>/4&rfloor;, where &theta;(G) = max<sub>uv &isin; E(G)</sub> (d<sub>G</sub>(u) + d<sub>G</sub>(v)) is the Ore-degree (and 0 if G is edgeless).</p>
+<p>Known bounds recorded in the paper include &theta; &le; 4 (Lemma 3.1), &theta; = 5 (Wu and Lin 2008), &theta; = 6 (Nakprasit and Nakprasit 2015), fractional and asymptotic bounds (Theorem 1.2), and S<sub>1,1,3</sub>-free bipartite graphs (Theorem 1.3 and Lemma 3.2). In addition, Lucas Daniel Flowers&rsquo; Palomar entry <code>PALOMAR-2026-12-19-000048</code> formalizes in Lean 4 / Mathlib (without external graph-coloring assumptions) the cases min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 2 for all &theta; and the side-degree &le; 3 cases including &theta; &isin; {7, 8}.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The full proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Partial theorem (min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 3 for all &theta; &ge; 9): assuming WLOG &Delta;<sub>A</sub>(G) &le; 3 and removing isolated vertices, set k = &lfloor;&theta;<sup>2</sup>/4&rfloor;, t = &lfloor;k/3&rfloor;, B<sub>big</sub> = {v &isin; B : d<sub>G</sub>(v) &ge; t + 1}, and H = G &minus; B<sub>big</sub>. Because H is induced, strong-coloring conflicts among edges of H match those in G. By Theorem 1.5 of Huang, Yu, and Zhou (2017, <a href="https://arxiv.org/abs/1806.07017">arXiv:1806.07017</a>, <em>Discrete Math.</em> 340(5):1143&ndash;1149), &chi;&prime;<sub>s</sub>(H) &le; 3t &le; k. Any edge uv &isin; E(G) with d<sub>G</sub>(u) = a and d<sub>G</sub>(v) = b conflicts with at most c(a, b, &theta;) = (a &minus; 1)(&theta; &minus; a) + (b &minus; 1)(&theta; &minus; b) other edges in all of G. Greedy reinsertion of edges incident to B<sub>big</sub> succeeds for &theta; = 9 (max c = 19 &le; k &minus; 1 = 19) and &theta; = 10 (c = 8 &le; 24), while B<sub>big</sub> is empty for &theta; = 11 (t + 1 = 11) and all &theta; &ge; 12 (&theta;<sup>2</sup>/4 &ge; 3&theta; implies t &ge; &theta;). This closes &theta; &isin; {9, 10, 11} and all &theta; &ge; 12, completing min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 3 for every &theta; &ge; 0 alongside prior work and Flowers&rsquo; <code>PALOMAR-2026-12-19-000048</code>.</li>
+<li>Balanced C<sub>8</sub> blow-up extremal family: for every &theta; &ge; 4, writing &theta; = 4q + r with r &isin; {0, 1, 2, 3}, explicit balanced and near-balanced blow-ups of C<sub>8</sub> attain &chi;&prime;<sub>s</sub>(G) = &chi;&prime;<sub>s,f</sub>(G) = &lfloor;&theta;<sup>2</sup>/4&rfloor; (paired opposite edge groups E<sub>i</sub> and E<sub>i+4</sub>). For &theta; &ge; 5 these graphs contain an induced S<sub>1,1,3</sub>, placing them outside Theorem 1.3. Verified in Python for &theta; &isin; {4, &hellip;, 49}.</li>
+<li>Computational search: over 130,000 bipartite graphs tested (56,789 mixed generator + exact DSATUR backtracking, 75,000 deep search in &Delta;<sub>A</sub>, &Delta;<sub>B</sub> &ge; 4 and &delta; &ge; 2, 215 2-switch hill-climbing restarts, and weighted blow-up LP/MILP tests) with 0 counterexamples found.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>General Conjecture 1.1 remains open whenever min(&Delta;<sub>A</sub>(G), &Delta;<sub>B</sub>(G)) &ge; 4 (which forces &theta; &ge; 7; for &theta; = 7, any minimal counterexample also satisfies &delta;(G) &ge; 2 and contains an induced S<sub>1,1,3</sub>).</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/adnan-wang/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11327</code>.</li>
+<li>Primary source <code>arXiv:2612.15484v1</code> (pp. 1&ndash;4, 7, 10&ndash;11) and external dependency Huang, Yu, and Zhou (2017) Theorem 1.5 (<code>arXiv:1806.07017</code>, pp. 1&ndash;2) verified verbatim; no minimum-degree, girth, connectivity, or exceptional-graph hypotheses exist on Theorem 1.5.</li>
+<li>Note on dependency: unlike Flowers&rsquo; assumption-free Lean 4 proof for &theta; &isin; {7, 8}, the &theta; &ge; 9 argument relies on Huang, Yu, and Zhou (2017) Theorem 1.5. No Lean 4 formalisation of the &theta; &ge; 9 proof exists yet.</li>
+<li>Conflict-degree arithmetic verified independently in Python for &theta; = 2..24; balanced C<sub>8</sub> blow-ups verified for &theta; = 4..49.</li>
+<li>Palomar entry <code>PALOMAR-2026-12-19-000048</code> confirmed via web search (full registry text showing the exact excluded set {5, 9, 10, 11} was not fetched directly during the gate audit).</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="acevedo-gtz-nesterenko-singular-value.html"><span>Previous</span>Problem 279</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.216, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->265<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->73<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->266<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->74<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8059,3 +8059,17 @@ Source: Acevedo, Blekherman, Debus, Lee, and Riener, "Eigenvalues of locally pos
 *Verification.* Independently audited in `swarm6/gate/acevedo-gtz/GATE.md` (verdict PARTIAL, 29 December 2026) and recorded in `verification/ledger/` as `V-11326`. All three minor cleanups from `GATE.md` Section 5 are applied cleanly in `PROOF.md`. No Lean 4 formalisation yet.
 
 *Files.* [PROOF.md](proofs/open-problems-solved/acevedo-gtz-nesterenko-singular-value/PROOF.md), [README.md](proofs/open-problems-solved/acevedo-gtz-nesterenko-singular-value/README.md).
+
+### 280. Does every bipartite graph satisfy chi'_s(G) <= floor(theta(G)^2 / 4)? (part)
+
+Source: Eshal Adnan and Runze Wang, "Strong edge coloring of bipartite graphs with restricted Ore-degree", arXiv:2612.15484v1 (`math.CO`, 9 Dec 2026), Section 1, Conjecture 1.1, p. 2.
+
+*Answer.* In part (independently audited, verdict PASS, ledger V-11327). Closes `min(Delta_A, Delta_B) <= 3` for all Ore-degrees `theta >= 9` (covering `theta in {9, 10, 11}` and all `theta >= 12`), completing `min(Delta_A, Delta_B) <= 3` for every `theta >= 0` alongside prior work and Lucas Daniel Flowers' self-contained Lean 4 / Mathlib formalization `PALOMAR-2026-12-19-000048` (`theta in {7, 8}`). General Conjecture 1.1 remains open for `min(Delta_A, Delta_B) >= 4` (`theta >= 7`).
+
+*Proof summary.* Assuming WLOG `Delta_A(G) <= 3` and removing isolated vertices, set `k = floor(theta^2 / 4)`, `t = floor(k / 3)`, `B_big = {v in B : d_G(v) >= t + 1}`, and `H = G - B_big`. Since `H` is induced, conflicts among edges of `H` match those in `G`. By Huang, Yu, and Zhou (2017, `arXiv:1806.07017`, *Discrete Math.* 340(5):1143-1149) Theorem 1.5, `chi'_s(H) <= 3t <= k`. Each edge `uv` with `d_G(u) = a`, `d_G(v) = b` conflicts with at most `c(a, b, theta) = (a - 1)(theta - a) + (b - 1)(theta - b)` other edges in all of `G`. Greedy reinsertion of edges incident to `B_big` succeeds for `theta = 9` (max `c = 19 <= 19`) and `theta = 10` (`c = 8 <= 24`), while `B_big` is empty for `theta = 11` (`t + 1 = 11`) and all `theta >= 12` (`theta^2 / 4 >= 3*theta` implies `t >= theta`). Balanced `C_8` blow-ups attain `chi'_s = chi'_{s,f} = floor(theta^2 / 4)` for all `theta >= 4` (verified for `theta = 4..49`), and over 130,000 bipartite graphs were tested with 0 counterexamples.
+
+*What remains open.* General Conjecture 1.1 whenever `min(Delta_A(G), Delta_B(G)) >= 4` (`theta >= 7`).
+
+*Verification.* Independently audited in `swarm6/gate/adnan-wang/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11327`. Unlike Flowers' assumption-free Lean 4 proof for `theta in {7, 8}`, the `theta >= 9` argument relies on Huang, Yu, and Zhou (2017) Theorem 1.5. No Lean 4 formalisation yet.
+
+*Files.* [PROOF.md](proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/PROOF.md), [README.md](proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/README.md).

@@ -68,7 +68,19 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
-    <article class="release-entry" id="v53-215">
+        <article class="release-entry">
+      <div class="release-head">
+        <div class="release-title">
+          <h2>v53.216</h2>
+          <time datetime="2026-12-29T18:59:00Z">29 December 2026, 18:59 UTC</time>
+        </div>
+        <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
+      </div>
+      <p class="release-body">New problem 280 (solved in part; math.CO, Sig 5/5; Eshal Adnan and Runze Wang 2026, arXiv:2612.15484v1, Conjecture 1.1, p. 2): closes min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 3 for all Ore-degrees &theta; &ge; 9 (covering &theta; &isin; {9, 10, 11} and all &theta; &ge; 12) via induced deletion of B<sub>big</sub>, Theorem 1.5 of Huang, Yu, and Zhou (2017, arXiv:1806.07017, Discrete Math. 340(5):1143&ndash;1149), and greedy reinsertion. Together with prior bounds and Lucas Daniel Flowers&rsquo; self-contained Lean 4 / Mathlib formalization PALOMAR-2026-12-19-000048 (&theta; &isin; {7, 8}), this completes min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 3 for every &theta; &ge; 0. Also exhibits a balanced C<sub>8</sub> blow-up extremal family attaining &lfloor;&theta;<sup>2</sup>/4&rfloor; for all &theta; &ge; 4 (verified for &theta; = 4..49) and tests 130k+ bipartite graphs with 0 counterexamples. General Conjecture 1.1 remains open for min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &ge; 4; independently audited in GATE.md (verdict PASS, ledger V-11327); no Lean 4 formalisation yet.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.216.md">Release notes</a><span>&middot;</span><a href="solved/adnan-wang-bipartite-ore-strong-edge-coloring.html">Problem 280</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/PROOF.md">PROOF.md</a></p>
+    </article>
+
+<article class="release-entry" id="v53-215">
       <div class="release-head">
         <div class="release-title">
           <h2>v53.215</h2>
@@ -3763,7 +3775,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.215, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.216, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>
