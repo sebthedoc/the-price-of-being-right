@@ -4700,5 +4700,21 @@
     "edition": "v53.210",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "kizilkaya-etal-percentile-distortion-gap",
+    "title": "Can the percentile distortion gaps for general and weighted-tournament rules be closed?",
+    "question": "In arXiv:2612.20914v1 [cs.GT] (13 Dec 2026), Section 8, p. 24, Kizilkaya, Kalayci, Kempe, and Micha ask whether the gap between the general randomized lower bound 5 - 2 alpha (Theorem 7) and the weighted-tournament bound 3 + 2 / floor(1 / (1 - alpha)) (Theorem 8) can be resolved, and leave open the finite-m median distortion (alpha = 1/2) gap between 4 - 3/m (odd m) / 4 - 4/m (even m) and 4 - 1/m.",
+    "source": "Fatih Erdem Kizilkaya, Yusuf Hakan Kalayci, David Kempe, and Evi Micha",
+    "place": "arXiv:2612.20914v1 [cs.GT] (13 Dec 2026), Section 8, p. 24",
+    "answer": "In part: independently audited in swarm6/gate/kizilkaya-dist/GATE.md (verdict PASS, 29 December 2026; ledger V-11322; no Lean 4 formalisation yet). Result A introduces the Self-Bonus ABC game V_self(G), valid for all n, all alpha in [1/2, 1), and all ties (under Theorem 1's zero-cost metric scaling convention), closing the m = 3 median distortion gap [3, 11/3] exactly to 3 with a 3-line proof (upper bound unconditionally for every n; lower bound 3 in the worst-case sense over n). Exhaustive LP checks give max V_self = 10/3 across all 729 labeled m = 4 oriented digraphs and max V_self = 7/2 across all 1,024 m = 5 tournaments (extended during the gate audit to all 59,049 labeled m = 5 oriented digraphs with ties). Result B proves V_self(Clone(T_k)) >= 4 - 2/m with exact LP equality 4 - 2/m for k = 3, 5, 7, 9, 11 and 3 + 2/s for Clone(C_s) at s = 3, 4, 5, 6, plus the dual bound 4 - 3 sum b_k^2 <= 4 - 3/m when supp(b) is a subset of U(G). Result C defines the 6-candidate lottery p_6 achieving distortion <= 11/3 on E_{3^t} for all t >= 2 and all alpha in [1/2, 2/3) (exact 10/3 on E_9 by MILP, strictly below Theorem 8's 11/3 lower bound). Result D verifies Theorem 7's Fig. 3 metric matches Lemmas 10 and 11 simultaneously on all candidates for m = 3..7. General V_self <= 4 - 2/m, the asymptotic gap [5 - 2 alpha, 3 + 2 / floor(1 / (1 - alpha))], and the median gap for m >= 6 remain open.",
+    "theorems": [
+      "paper-only: Result A (Self-Bonus ABC game V_self(G) closes m = 3 median distortion gap [3, 11/3] to 3; exhaustive max V_self = 10/3 for m = 4 and 7/2 for m = 5)",
+      "paper-only: Result B (Clone(T_k) lower bound 4 - 2/m, Clone(C_s) values 3 + 2/s, dual bound 4 - 3 sum b_k^2 <= 4 - 3/m)",
+      "paper-only: Result C (6-candidate lottery p_6 achieves distortion <= 11/3 on E_{3^t} for all t >= 2 and alpha in [1/2, 2/3); exact 10/3 on E_9)"
+    ],
+    "edition": "v53.211",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

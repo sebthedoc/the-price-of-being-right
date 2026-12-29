@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.211. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 275: Can the percentile distortion gaps for general and weighted-tournament rules be closed?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 275: Can the percentile distortion gaps for general and weighted-tournament rules be closed?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, no Lean 4 formalisation yet): Self-Bonus ABC game closes the m = 3 median distortion gap [3, 11/3] exactly to 3, yields exact bounds 10/3 (m = 4, all 729 digraphs) and 7/2 (m = 5, all 1,024 tournaments and all 59,049 digraphs with ties), and the 6-candidate lottery p_6 achieves distortion <= 11/3 on E_{3^t} (exact 10/3 on E_9). General V_self <= 4 - 2/m and asymptotic/median gaps for m >= 6 remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/kizilkaya-etal-percentile-distortion-gap.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, no Lean 4 formalisation yet): Self-Bonus ABC game closes the m = 3 median distortion gap [3, 11/3] exactly to 3, yields exact bounds 10/3 (m = 4, all 729 digraphs) and 7/2 (m = 5, all 1,024 tournaments and all 59,049 digraphs with ties), and the 6-candidate lottery p_6 achieves distortion <= 11/3 on E_{3^t} (exact 10/3 on E_9). General V_self <= 4 - 2/m and asymptotic/median gaps for m >= 6 remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 275</nav>
+<h1>Problem 275: Can the percentile distortion gaps for general and weighted-tournament rules be closed? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Fatih Erdem Kizilkaya, Yusuf Hakan Kalayci, David Kempe, and Evi Micha (2026) &middot; <code>cs.GT</code> &middot; Sig 4/5 &middot; Edition v53.211 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kizilkaya-etal-percentile-distortion-gap/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kizilkaya-etal-percentile-distortion-gap/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;The Percentile Distortion of Asymmetric Maximal Lotteries and the Surprising Equivalence to the Caccetta-Haggkvist Conjecture&rdquo; (<a href="https://arxiv.org/abs/2612.20914">arXiv:2612.20914v1</a>, submitted 13 December 2026, Section 8, p. 24), Kizilkaya, Kalayci, Kempe, and Micha ask:</p>
+<blockquote><p>Can the gap between the lower bound of 5 &minus; 2&alpha; on the distortion of arbitrary randomized voting rules and the bound of 3 + 2 / &lfloor;1 / (1 &minus; &alpha;)&rfloor; for weighted tournament rules be resolved? Is there a genuine gap between the two classes of rules between &alpha; = 1 &minus; 1/s?</p></blockquote>
+<p>For median distortion (&alpha; = 1/2) with finitely many candidates m, Theorem 7 and Corollary 4 give the lower bound 4 &minus; 3/m (odd m) and 4 &minus; 4/m (even m), while Corollary 3 gives the upper bound 4 &minus; 1/m for ABC<sub>1/2</sub>-Maximal Lotteries.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kizilkaya-etal-percentile-distortion-gap/PROOF.md">PROOF.md</a>. Four verified results narrow the finite-m median gap and separate general rules from Theorem 8&rsquo;s nested-cycle family:</p>
+<ul>
+<li>Result A (Self-Bonus ABC game V<sub>self</sub>): retaining cost<sub>d</sub><sup>&alpha;</sup>(j) = 1 for the optimal candidate j itself yields the valid LP upper bound V<sub>self</sub>(G) = min<sub>a &isin; &Delta;<sub>U(G)</sub></sub> max<sub>j &isin; V</sub> [3 + 2 &sum;<sub>(j,i)&isin;E</sub> a<sub>i</sub> &minus; 2 a<sub>j</sub>] for all n, all &alpha; &isin; [1/2, 1), and all ties (under the same degenerate zero-cost metric scaling convention as Theorem 1 of arXiv:2612.20914v1). A 3-line proof closes the m = 3 median gap [3, 11/3] exactly to 3 (the upper bound 3 holds unconditionally for every n; the lower bound 3 holds in the worst-case sense over n, such as n divisible by 3 by Theorem 7). Exhaustive LP checks give max V<sub>self</sub> = 10/3 across all 729 labeled m = 4 oriented digraphs (vs 11/3 for V<sub>ABC</sub> and 15/4 paper bound), and max V<sub>self</sub> = 7/2 across all 1,024 m = 5 tournaments (extended during the gate audit to all 59,049 labeled m = 5 oriented digraphs with ties: 42,881 have a source with V<sub>self</sub> = 3, and all 16,168 no-source digraphs satisfy V<sub>self</sub> &le; 7/2).</li>
+<li>Result B (Clone(T<sub>k</sub>), Clone(C<sub>s</sub>), and dual bound): adding one dominated clone x<sub>y</sub> per vertex y of a regular tournament T<sub>k</sub> gives m = 2k, U = T<sub>k</sub>, and V<sub>self</sub>(Clone(T<sub>k</sub>)) &ge; 4 &minus; 2/m, with exact LP equality V<sub>self</sub> = V<sub>ABC</sub> = 4 &minus; 2/m for k = 3, 5, 7, 9, 11. Similarly, Clone(C<sub>s</sub>) gives V<sub>self</sub> = V<sub>ABC</sub> = 3 + 2/s for s = 3, 4, 5, 6. When Bob&rsquo;s minimax strategy b is supported on U(G), playing a = b yields V<sub>self</sub>(G) &le; 4 &minus; 3 &sum;<sub>k</sub> b<sub>k</sub><sup>2</sup> &le; 4 &minus; 3/m.</li>
+<li>Result C (6-candidate lottery p<sub>6</sub> on E<sub>3<sup>t</sup></sub>): for all t &ge; 2 and all &alpha; &isin; [1/2, 2/3), the uniform lottery p<sub>6</sub> on {0<sup>t</sup>, 02<sup>t&minus;1</sup>, 1<sup>t</sup>, 10<sup>t&minus;1</sup>, 2<sup>t</sup>, 21<sup>t&minus;1</sup>} achieves distortion &le; 11/3 (strictly below both 5 &minus; 2(3/5) = 3.8 and Theorem 8&rsquo;s weighted-tournament lower bound 4 &minus; 3/3<sup>t</sup> &rarr; 4). On E<sub>9</sub> (t = 2), exact MILP verification across all three symmetry representatives c* &isin; {00, 01, 02} gives maximum distortion 10/3, strictly below Theorem 8&rsquo;s 11/3.</li>
+<li>Result D (cyclic metric tightness): Theorem 7&rsquo;s Fig. 3 metric achieves cost 1 on c<sub>m</sub>, cost 5 on all t = m &minus; &lfloor;&alpha;m + 1&rfloor; candidates &alpha;-defeated by c<sub>m</sub>, and cost 3 on all remaining candidates, verified for m = 3, 4, 5, 6, 7 and &alpha; &isin; {1/2, 3/5, 2/3, 3/4}.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Proving or disproving the general bound V<sub>self</sub>(G) &le; 4 &minus; 2/m for all m-vertex oriented digraphs (or tournaments).</li>
+<li>Resolving the asymptotic gap [5 &minus; 2&alpha;, 3 + 2 / &lfloor;1 / (1 &minus; &alpha;)&rfloor;] between arbitrary randomized voting rules and weighted tournament rules.</li>
+<li>Closing the median (&alpha; = 1/2) finite-m gap [4 &minus; 4/m, 4 &minus; 1/m] (even m) and [4 &minus; 3/m, 4 &minus; 1/m] (odd m) for m &ge; 6.</li>
+<li>Lean 4 formalisation of Result A (m = 3 exact theorem) and Result C (p<sub>6</sub> bound on E<sub>3<sup>t</sup></sub>).</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/kizilkaya-dist/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11322</code>.</li>
+<li>Two minor non-blocking wording notes from the gate audit are incorporated here and in <code>PROOF.md</code>: for m = 3, the lower bound of 3 holds in the worst-case sense over n (while the upper bound 3 holds unconditionally for every n); and degenerate zero-cost metrics follow the same scaling convention as Theorem 1 in arXiv:2612.20914v1.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found only arXiv:2612.20914v1 with no follow-up resolution.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="krieg-bernstein-width-randomized-opt.html"><span>Previous</span>Problem 274</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.211, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
