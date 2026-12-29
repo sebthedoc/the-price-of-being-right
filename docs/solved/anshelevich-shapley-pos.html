@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.233. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 297: Undirected Shapley network design Price of Stability lower bound (5-chord gadget p5_34543)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 297: Undirected Shapley network design Price of Stability lower bound (5-chord gadget p5_34543)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11344, certify_34543.py included, no Lean 4 formalisation yet): raises the lower bound on the Price of Stability of general multi-source undirected Shapley network design games to sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396235... via the alternating-coverage 5-chord gadget p5_34543.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/anshelevich-shapley-pos.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11344, certify_34543.py included, no Lean 4 formalisation yet): raises the lower bound on the Price of Stability of general multi-source undirected Shapley network design games to sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396235... via the alternating-coverage 5-chord gadget p5_34543.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 297</nav>
+<h1>Problem 297: Undirected Shapley network design Price of Stability lower bound (5-chord gadget p5_34543)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; cs.GT / econ.TH &middot; Sig 5/5 &middot; Edition v53.233 (29 December 2026) &middot; Audited, verdict PASS, ledger V-11344 &middot; Zero-float certificate included; no Lean 4 formalisation yet</p>
+<section class="section-card"><h2>The question</h2>
+<p>In general multi-source undirected Shapley network design games (Anshelevich, Dasgupta, Kleinberg, Tardos, Wexler, and Roughgarden 2004/2008), how large can the Price of Stability (PoS) be? The published peer-reviewed constant lower bound was 348 / 155 = 2.245161290323... (Bilo, Caragiannis, Fanelli, and Monaco 2010/2013; re-confirmed in Mamageishvili, arXiv:2612.09624v1, 6 Dec 2026). In December 2026, Tanaka (hexagon:2612.03959v1) and tomato414941/truth-mines (TruthMines/Results/ShapleyNetworkDesignPoS, commit 1ff5b838c9bf, 29 Dec 2026) formalized a Lean 4 lower bound of 39,745,444 / 17,025,863 = 2.334415823738... (with finite game posGame 8 1 exceeding 7/3). Our prior 4-chord gadget p4_3443 reached 9,005,268,423 / 3,817,609,580 = 2.358876211485...</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete report and exact zero-float verification script are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/anshelevich-shapley-pos/PROOF.md">PROOF.md</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/anshelevich-shapley-pos/certify_34543.py">certify_34543.py</a>. Scaling the macro-gadget to 10 vertices and 14 macro-edges with m = 9 floor segments, p = 5 chords (0,3), (1,5), (2,7), (4,8), (6,9) of lengths (3, 4, 5, 4, 3) (alternating floor coverage (1, 2, 3, 2, 3, 2, 3, 2, 1)), unconditional external load threshold H = 3, and series subdivision parameter k = 6 yields:</p>
+<ul>
+<li>Asymptotic supremum lower bound: sup PoS &ge; 8,220,618,327 / 3,430,544,777 = 2.396301130396235... at the exact LP-optimal boundary vector (x<sub>0</sub>, &alpha;<sub>0</sub>) over common denominator D<sub>0</sub> = 4,545,338,014, backed by an exact 14-multiplier strictly positive rational Farkas dual LP optimality certificate.</li>
+<li>Strict interior rational witness (x<sub>1</sub>, &alpha;<sub>1</sub>) over D<sub>1</sub> = 10,000: asymptotic ratio 18,061 / 7,552 = 2.391551906780..., with simultaneous nonnegativity at x<sub>0</sub> and strict positivity at x<sub>1</sub> across all 391/391 proper chord profiles at h = 0, 786/786 pairs at h = 1, 786/786 pairs at h = 2, and 786/786 unconditional external pairs at h = 3 (plus monotonicity for h &ge; 4).</li>
+<li>Explicit finite-depth lower bounds at &epsilon; = 1, k = 6: PoS(G(3, 1)) &ge; 9,262,256,431 / 3,906,250,000 = 2.371137646336 (already exceeding 348/155, 7/3, 39,745,444/17,025,863, and 9,005,268,423/3,817,609,580) and PoS(G(5, 1)) &ge; 3,647,351,899,074,529 / 1,525,878,906,250,000 = 2.390328540577...</li>
+<li>Comparison: beats 348/155 by +0.1511398401, 7/3 by +0.0629677971, 39,745,444/17,025,863 by +0.0618853067, and the prior 4-chord gadget p4_3443 by +0.0374249189.</li>
+<li>Audit note on chord confinement: for p = 5 and k = 6, bounding |Ext<sub>q<sub>1</sub></sub>| &le; 5 across the k &minus; 1 = 5 other series gadgets yields the exact sufficient guard y<sub>r</sub> / (6 &alpha;) &lt; 5/30 = 1/6 = 0.166666... (equivalently y<sub>r</sub> &lt; &alpha;), sharper than the looser p = 4 threshold 5/24 printed in PROOF.md Section 4 and certify_34543.py. Both certified rational endpoints satisfy the true 1/6 bound with large margin (max 0.126311 at x<sub>0</sub> and 0.126225 at x<sub>1</sub>).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The general O(1) upper bound conjecture for undirected Shapley network design games remains open. Porting the exact p5_34543 rational certificate into Lean 4 (TruthMines/Results/ShapleyNetworkDesignPoS) also remains open.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/anshelevich-pos-v2/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11344</code>. Structural transfer was audited line by line against all 8 Lean 4 modules of TruthMines/Results/ShapleyNetworkDesignPoS plus TruthMines/Core/GameTheory/ShapleyNetworkDesign.lean (commit 1ff5b838c9bf of tomato414941/truth-mines). Unmodified <code>certify_34543.py</code> and an independent scratch verifier using only Python <code>fractions.Fraction</code>, 2520-scaled pure integer arithmetic, and a 14-multiplier rational Farkas dual confirmed every claim with zero floating-point operations. No Lean 4 formalisation of p5_34543 exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="ffhr-shortest-prediction-interval.html"><span>Previous</span>&larr; 296. Fissler-Frongillo-Hlavinova-Rudloff shortest prediction interval (exhaustive and expected-C<sup>2</sup> selective non-elicitability)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.233, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

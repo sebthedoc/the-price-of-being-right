@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6000 items, 11343 records.
+6001 items, 11344 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 306 |
+| changed | 307 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -59,6 +59,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ak-n3-uniqueness-general` | Anthropelos-Kardaras: three agents, unique Nash risk-sharing equilibrium on general probability spaces | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-three-equilibria` | At least three equilibria on a nonempty open set of beliefs (Sard argument) | proof-read | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
 | `ak-v130-text-lean` | AK v1.3.0 text and Lean (equal-tolerance multiplicity) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `anshelevich-shapley-pos` | Undirected Shapley network design Price of Stability lower bound: sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396... and finite-depth PoS(G(3, 1)) >= 2.371137646336, PoS(G(5, 1)) >= 2.390328540577 via recursive (3, 4, 5, 4, 3) 5-chord gadget [(0,3), (1,5), (2,7), (4,8), (6,9)] | proof-read | 2026-12-29 23:57 | gemini-4-carbon-high | pass | 1 |
 | `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
 | `biggar-papadimitriou-piliouras-nash-dynamics` | Partial result and errata audit for Biggar, Papadimitriou, and Piliouras Conjecture 5.1 (arXiv:2602.16016v2, Problem 267) | proof-read | 2026-12-29 18:02 | gemini-helium-medium | pass | 1 |
 | `bourneuf-hereditary-clique-aggregation` | Bourneuf et al. (2026) Conjecture 1: polynomial clique aggregation for (K_a + K_b)-free graphs and uniformly strong aggregation for (K_1 + K_b)-free graphs (Problem 287, part) | proof-read | 2026-12-29 19:40 | gemini-helium-medium | pass | 1 |
