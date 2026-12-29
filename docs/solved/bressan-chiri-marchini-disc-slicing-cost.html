@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.207. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 271: Does the disc maximize the optimal slicing cost in R^2?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 271: Does the disc maximize the optimal slicing cost in R^2?">
+  <meta property="og:description" content="Solved in part (independently audited, no Lean 4 formalisation yet): sharp concave L^2/L^1 inequality proves Conjecture 5.1 of arXiv:2609.36133 for all bounded open convex sets with diam(G)/diam(D) &gt;= pi/(1 + log 4) = 1.3165151394 (3/2 sharper than the draft bound 1.9747727092), plus Reuleaux triangle upper bounds V(R) &lt;= 0.8699782220 (analytic admissibility) and V(R) &lt;= 0.8226257201 (numerical admissibility), strictly below V(D) = 0.897548281215.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/bressan-chiri-marchini-disc-slicing-cost.html">
+  <meta name="description" content="Solved in part (independently audited, no Lean 4 formalisation yet): sharp concave L^2/L^1 inequality proves Conjecture 5.1 of arXiv:2609.36133 for all bounded open convex sets with diam(G)/diam(D) &gt;= pi/(1 + log 4) = 1.3165151394 (3/2 sharper than the draft bound 1.9747727092), plus Reuleaux triangle upper bounds V(R) &lt;= 0.8699782220 (analytic admissibility) and V(R) &lt;= 0.8226257201 (numerical admissibility), strictly below V(D) = 0.897548281215.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 271</nav>
+<h1>Problem 271: Does the disc maximize the optimal slicing cost in &Ropf;<sup>2</sup>? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Alberto Bressan, Maria Teresa Chiri, and Elsa M. Marchini (2026) &middot; <code>math.OC</code> &middot; Sig 4/5 &middot; Edition v53.207 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/bressan-chiri-marchini-disc-slicing-cost/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/bressan-chiri-marchini-disc-slicing-cost/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;On the Value Function for a Class of Set Motion Problems&rdquo; (<a href="https://arxiv.org/abs/2609.36133">arXiv:2609.36133</a>, submitted 28 September 2026, Section 5, Conjecture 5.1, p. 15; companion paper <a href="https://arxiv.org/abs/2609.36149">arXiv:2609.36149</a>), Alberto Bressan, Maria Teresa Chiri, and Elsa M. Marchini state:</p>
+<blockquote><p>Conjecture 5.1 (slicing conjecture). Among all bounded open sets G &sub; &Ropf;<sup>2</sup> with unit area, the disc has the maximum slicing cost. More precisely, calling V(G) the minimum slicing cost of the set G and V(D) the minimum slicing cost of a disc D with unit area, we conjecture that V(G) &le; V(D) = (2 / (3&radic;&pi;)) (1 + log 4), where equality is achieved if and only if G is a disc.</p></blockquote>
+<p>For unit area, V(D) = 0.897548281215 and diam(D) = 2 / &radic;&pi; = 1.128379167096. For arbitrary area T = L<sup>2</sup>(G), scaling gives V(G) &le; T<sup>3/2</sup> (2 / (3&radic;&pi;)) (1 + log 4). This problem is distinct from Bourgain&rsquo;s slicing conjecture in convex geometry.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/bressan-chiri-marchini-disc-slicing-cost/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Convex diameter bound theorem (fully proved, elementary analytic proof): For every bounded open convex set G &sub; &Ropf;<sup>2</sup> with area T = L<sup>2</sup>(G) &gt; 0 and diameter d = diam(G), straight-line slicing perpendicular to a diameter achieves V(G) &le; (4 / (3d)) T<sup>2</sup>.</li>
+<li>Sharp concave L<sup>2</sup>/L<sup>1</sup> inequality: Every non-negative concave function l on [a, b] satisfies &int;<sub>a</sub><sup>b</sup> l(s)<sup>2</sup> ds &le; (4 / (3(b &minus; a))) (&int;<sub>a</sub><sup>b</sup> l(s) ds)<sup>2</sup>, with equality if and only if l is a non-negative multiple of a tent function &tau;<sub>t</sub>. The proof decomposes piecewise-linear interpolants l<sub>m</sub> into non-negative combinations of unit-integral tent functions (each with L<sup>2</sup> norm squared 4/3), applies Minkowski&rsquo;s inequality in L<sup>2</sup>[0, 1], and passes to the limit by dominated convergence (using l(s) &le; 2 l((a+b)/2) and l(a+) = l(b&minus;) = 0).</li>
+<li>Diameter threshold: Conjecture 5.1 holds for every bounded open convex set G with diam(G) / diam(D) &ge; &pi; / (1 + log 4) = 1.3165151394 (strict inequality for &gt;). For unit area, this is diam(G) &ge; 2&radic;&pi; / (1 + log 4) = 1.4855282565 (for example, every unit-area rectangle with aspect ratio L/W &ge; 1.569750). This improves the commented-out draft bound 3&pi; / (2(1 + log 4)) = 1.9747727092 (written as 1.98 d<sub>B</sub>) in eradicost-24.tex by an exact factor of 3/2.</li>
+<li>Reuleaux triangle upper bounds (strictly below V(D) = 0.897548281215): Slicing one congruent half R<sub>left</sub> from a 2&pi;/3 corner to the symmetry segment CN and reflecting yields two verified strict bounds. Pure straight chords (c<sub>&theta;</sub> = 0, p = 3.0) give V(R) &le; 0.8699782220 (&minus;0.02757006 below V(D)), with an analytic convexity proof of admissibility. Outward-bowed circular arcs (c<sub>&theta;</sub> = &pi;/3, p = 2.5, r = 3.0) give V(R) &le; 0.8226257201 at N = 10000 (0.8226256702 at N = 2000; &minus;0.0749226 below V(D), min_dA = +5.613 &times; 10<sup>&minus;10</sup>), with numerical admissibility verification.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Additional diagnostics (no counterexample found)</h2>
+<ul>
+<li>Punctured disc scaling: For D<sub>1</sub> \ B<sub>&rho;</sub>(0), bending straight cuts into V-shapes saves length of order &rho;<sup>3/2</sup>, dominating the O(&rho;<sup>2</sup>) area-rescaling increase as &rho; &rarr; 0.</li>
+<li>Intersected disc arcs: Smooth Fourier perturbations r(&theta;) = 1 + &epsilon; cos(k(&theta; &minus; &phi;)) show strictly negative O(&epsilon;<sup>2</sup>) coefficients for all tested modes, and regular n-gons (n = 4, 5, 6, 8, 12, 20, 40) all lie strictly below V(D).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Full Conjecture 5.1 across general bounded open sets G &sub; &Ropf;<sup>2</sup> with finite perimeter.</li>
+<li>Bounded open convex sets in the remaining diameter range 1 &lt; diam(G) / diam(D) &lt; &pi; / (1 + log 4) = 1.3165151394.</li>
+<li>Analytic admissibility proof for the outward-bowed Reuleaux circular-arc family (c<sub>&theta;</sub> = &pi;/3, p = 2.5, r = 3.0), and an analytic second-variation theorem around the disc.</li>
+<li>Lean 4 formalisation of the concave L<sup>2</sup>/L<sup>1</sup> inequality and diameter bound theorem.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/bressan-slicing/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026: all source citations verified verbatim against arXiv:2609.36133, novelty confirmed against both active and commented TeX, tent-function + Minkowski proof verified line by line and on adversarial concave functions, and both Reuleaux triangle bounds independently verified) and recorded in <code>verification/ledger/</code> as <code>V-11318</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found no proof, disproof, counterexample, or follow-up for arXiv:2609.36133 or arXiv:2609.36149.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="gordeev-bollobas-meir-3d-tsp.html"><span>Previous</span>Problem 270</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.207, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5974 items, 11317 records.
+5975 items, 11318 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 285 |
+| changed | 286 |
 | repair | 15 |
 | failed | 3 |
 | open | 34 |
@@ -61,6 +61,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
 | `biggar-papadimitriou-piliouras-nash-dynamics` | Partial result and errata audit for Biggar, Papadimitriou, and Piliouras Conjecture 5.1 (arXiv:2602.16016v2, Problem 267) | proof-read | 2026-12-29 18:02 | gemini-helium-medium | pass | 1 |
 | `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
+| `bressan-chiri-marchini-disc-slicing-cost` | Disc slicing conjecture (arXiv:2609.36133): improved convex diameter bound and Reuleaux triangle upper bound (Problem 271) | proof-read | 2026-12-29 18:22 | gemini-helium-medium | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `burlacu-hager-hildebrand-continuous-triangulation-xy` | BHH Conjecture 6.1 partial results: Remark 6.1 proof, Proposition 2 linear bound, Corollary 1 constant-deviation bound (Problem 263) | lean | 2026-12-29 17:26 | gemini-helium-medium | pass | 1 |
