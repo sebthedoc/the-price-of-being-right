@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.223. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 287: Is every strict hereditary graph class polynomially clique-aggregating?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 287: Is every strict hereditary graph class polynomially clique-aggregating?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11334, no Lean 4 formalisation yet): proves polynomial clique aggregation for (K_a + K_b)-free graphs and uniformly strong aggregation for (K_1 + K_b)-free graphs, outside all frameworks in arXiv:2612.27179v1 when max(a, b) >= 3.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/bourneuf-hereditary-clique-aggregation.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11334, no Lean 4 formalisation yet): proves polynomial clique aggregation for (K_a + K_b)-free graphs and uniformly strong aggregation for (K_1 + K_b)-free graphs, outside all frameworks in arXiv:2612.27179v1 when max(a, b) >= 3.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 287</nav>
+<h1>Problem 287: Is every strict hereditary graph class polynomially clique-aggregating? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Romain Bourneuf, Alex Crane, Dylan McKellips, Blair D. Sullivan, and Stephan Thomasse (2026) &middot; <code>math.CO</code> &middot; Sig 5/5 &middot; Edition v53.223 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/bourneuf-hereditary-clique-aggregation/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/bourneuf-hereditary-clique-aggregation/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Clique Aggregation in Hereditary Graph Classes&rdquo; (<a href="https://arxiv.org/abs/2612.27179">arXiv:2612.27179v1</a>, 16 December 2026, Conjecture 1), Romain Bourneuf, Alex Crane, Dylan McKellips, Blair D. Sullivan, and Stephan Thomasse conjecture that every strict hereditary graph class is polynomially aggregating: for every fixed &epsilon; &gt; 0, every n-vertex graph in the class admits a collection of polynomially many &epsilon;-dense induced subgraphs covering every clique.</p>
+<p>The paper establishes a general n<sup>O<sub>C,&epsilon;</sub>(log log n)</sup> upper bound for strict hereditary classes and proves polynomial aggregation for three frameworks: bounded VC-dimension classes, dense Erdos-Hajnal (DEH) classes (including SEH, co-comparability, forest-free, and H-induced-minor-free classes), and comparability graphs.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>Complete self-contained proofs are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/bourneuf-hereditary-clique-aggregation/PROOF.md">PROOF.md</a>.</p>
+<ul>
+<li>Lemma (Kovari-Sos-Turan bound between disjoint cliques): for integers 1 &le; a &le; b, any (K<sub>a</sub> + K<sub>b</sub>)-free graph G, and any two disjoint M-cliques K, L, the number of non-edges between K and L is at most (b &minus; 1)<sup>1/a</sup> M<sup>2 &minus; 1/a</sup> + (a &minus; 1) M. (Editorial note: the original internal report had a minor non-fatal parenthetical typo writing &lsquo;x &lt; a&rsquo; where continuity and convexity on R require &lsquo;x &lt; a &minus; 1&rsquo;; all inequalities are unaffected and PROOF.md uses the corrected domain.)</li>
+<li>Theorem 1 (polynomial aggregation for (K<sub>a</sub> + K<sub>b</sub>)-free graphs): for all integers 1 &le; a &le; b and every &epsilon; &isin; (0, 1), every n-vertex (K<sub>a</sub> + K<sub>b</sub>)-free graph admits an &epsilon;-aggregator of size and construction time n<sup>O<sub>a,b</sub>(&epsilon;<sup>&minus;(a+1)</sup>)</sup>, obtained by greedily taking a maximal disjoint packing of M-cliques and splitting on the packing size s &le; 8/&epsilon; versus s &gt; 8/&epsilon;.</li>
+<li>Theorem 2 (uniformly strong aggregation for (K<sub>1</sub> + K<sub>b</sub>)-free graphs): for every integer b &ge; 1 and every &epsilon; &isin; (0, 1), every n-vertex (K<sub>1</sub> + K<sub>b</sub>)-free graph admits a uniformly strong &epsilon;-aggregator (and hence polynomial snaring) of size and construction time n<sup>O(b/&epsilon;<sup>2</sup>)</sup>, splitting at s &le; 4/&epsilon; versus s &gt; 4/&epsilon;.</li>
+<li>Outside all paper frameworks: whenever max(a, b) &ge; 3, the class of (K<sub>a</sub> + K<sub>b</sub>)-free graphs contains all triangle-free graphs, so it has unbounded VC-dimension, fails the DEH property (and hence SEH and the balanced-separator condition), is not contained in comparability graphs (contains C<sub>5</sub>), and is not contained in co-comparability graphs (which satisfy DEH). In particular, (K<sub>1</sub> + K<sub>3</sub>)-free (co-claw-free) graphs sit outside every framework in arXiv:2612.27179v1.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Conjecture 1 of arXiv:2612.27179v1 remains open for general strict hereditary graph classes. A natural next target beyond (K<sub>a</sub> + K<sub>b</sub>)-free graphs is the class of rK<sub>t</sub>-free graphs for r &ge; 3. No Lean 4 formalisation exists yet for Theorems 1 and 2.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/bourneuf-clique/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11334</code>. Verbatim definitions, Conjecture 1, and novelty exclusions were checked directly against the arXiv source archive of arXiv:2612.27179v1. All key inequalities in the Lemma, Theorem 1, and Theorem 2 were independently checked numerically in Python for a &isin; {1, 2, 3, 4}, b &isin; {a, a + 1, a + 3}, and &epsilon; &isin; {0.99, 0.5, 0.2, 0.1, 0.01}. One minor non-fatal prose typo was flagged in the original report&rsquo;s Lemma parenthetical (&lsquo;x &lt; a&rsquo; should be &lsquo;x &lt; a &minus; 1&rsquo; for convexity on R); the original report was kept unaltered and PROOF.md notes and fixes the domain.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="kotsireas-liu-winterhof-ternary-legendre-pairs.html"><span>Previous</span>&larr; 286. Does a ternary Legendre pair of length 38 exist, and does every admissible length l &equiv; &minus;1 (mod 3) admit one?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.223, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
