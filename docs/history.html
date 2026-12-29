@@ -68,6 +68,19 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-194">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.194</h2>
+          <span class="release-time">29 December 2026, 17:12 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+        </div>
+      </div>
+      <p class="release-body">New problem 262 (solved in full; Sepp and Rakhmonov 2026, arXiv:2611.32791v1, Section 4.2, Conjecture 4.5): in the rough log-normal stochastic volatility model with quadratic drift and fractional kernel for 0 &lt; H &lt; 1/2, if beta &gt; kappa_2 then E^Q[S_T] &lt; S_0 for every T &gt; 0. Together with Theorem 4.3, this gives the exact necessary and sufficient condition kappa_2 &ge; beta for true Q-martingality. This is an analytic stochastic-analysis proof independently verified line by line in the gate review (no Lean 4 formalization yet); counts: 248 solved, 190 in full and 58 in part.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.194.md">Release notes</a><span>&middot;</span><a href="solved/sepp-rakhmonov-rough-sv-martingale-converse.html">Problem 262</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
+    </article>
     <article class="release-entry" id="v53-193">
       <div class="release-head">
         <div class="release-title-group">
@@ -3500,7 +3513,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.193, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.194, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

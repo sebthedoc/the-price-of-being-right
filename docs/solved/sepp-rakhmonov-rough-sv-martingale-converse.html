@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.194. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 262: In rough log-normal stochastic volatility with quadratic drift, does positive correlation above kappa_2 force strict local martingality?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 262: In rough log-normal stochastic volatility with quadratic drift, does positive correlation above kappa_2 force strict local martingality?">
+  <meta property="og:description" content="Solved in full (analytic stochastic-analysis proof, no Lean 4 formalization yet): Conjecture 4.5 of Sepp and Rakhmonov (arXiv:2611.32791v1) holds for every H in (0, 1/2), every T > 0, and every admissible parameter vector with beta > kappa_2.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/sepp-rakhmonov-rough-sv-martingale-converse.html">
+  <meta name="description" content="Solved in full (analytic stochastic-analysis proof, no Lean 4 formalization yet): Conjecture 4.5 of Sepp and Rakhmonov (arXiv:2611.32791v1) holds for every H in (0, 1/2), every T > 0, and every admissible parameter vector with beta > kappa_2.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 262</nav>
+<h1>Problem 262: In rough log-normal stochastic volatility with quadratic drift, does positive correlation above kappa_2 force strict local martingality?</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &nbsp; Edition v53.194 &nbsp; &middot; &nbsp; Sepp and Rakhmonov, 2026, arXiv:2611.32791v1, Section 4.2, Conjecture 4.5 (p. 12) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/sepp-rakhmonov-rough-sv-martingale-converse/PROOF.md">PROOF.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In the rough log-normal stochastic volatility model with quadratic drift of Sepp and Rakhmonov (arXiv:2611.32791v1, equations (1)-(4)), the volatility solves a Volterra equation driven by the fractional kernel K(t) = t^(H - 1/2) / Gamma(H + 1/2) with 0 &lt; H &lt; 1/2 and parameters sigma_0 &gt; 0, theta &gt; 0, kappa_1 &ge; 0, kappa_2 &ge; 0, beta &isin; R, and epsilon &gt; 0. Theorem 4.3 proves that S is a true Q-martingale on [0, T] for every T &gt; 0 whenever kappa_2 &ge; beta. Conjecture 4.5 (p. 12) asks the converse: for 0 &lt; H &lt; 1/2, if beta &gt; kappa_2, does E^Q[S_T] &lt; S_0 hold for every T &gt; 0?</p>
+</section>
+<section class="section-card"><h2>The answer (in full)</h2>
+<p>Yes. Conjecture 4.5 holds for every H &isin; (0, 1/2), every T &gt; 0, and every admissible parameter vector of model (1) with beta &gt; kappa_2. Together with Theorem 4.3 of arXiv:2611.32791v1, this gives the exact necessary and sufficient condition kappa_2 &ge; beta for the discounted asset price S to be a true Q-martingale on [0, T] for every T &gt; 0.</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<p>This is an analytic stochastic-analysis proof independently verified line by line in the gate review (GATE.md, verdict PASS, 29 December 2026). There is no Lean 4 formalization yet, because the stochastic Fubini theorem, Girsanov's theorem, and the Dambis-Dubins-Schwarz theorem are beyond current Mathlib. The algebraic Beta identity, the equivalence of the two expressions for v_0, and the threshold conditions (M1)-(M2) were also checked numerically in Python across H &isin; {0.05, 0.10, 0.25, 0.30, 0.45} to machine precision. A prior-work search through 29 December 2026 found no published follow-up resolving Conjecture 4.5.</p>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>The complete proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/sepp-rakhmonov-rough-sv-martingale-converse/PROOF.md">PROOF.md</a>. Rather than constructing an auxiliary exploding process or differentiating the singular kernel K(t), the proof argues by contradiction:</p>
+<ul>
+<li>Step 1 (tilted equation): Assuming E^Q[S_T] = S_0 for some T &gt; 0 implies S is a true Q-martingale on [0, T], so the share measure dQ_hat / dQ = S_T / S_0 is equivalent to Q on F_T and adds +beta sigma&sup2; to the volatility drift, leaving quadratic coefficient q = beta &minus; kappa_2 &gt; 0. A deterministic Girsanov shift lambda = max(0, &minus;c_1 / vartheta) eliminates any negative linear drift.</li>
+<li>Step 2 (resolvent inversion): Applying the first-kind Riemann-Liouville resolvent L(ds) = s^(&minus;alpha) ds / Gamma(1 &minus; alpha) with alpha = H + 1/2 &isin; (1/2, 1), stopping times tau_n for integers n &gt; sigma_0, and Veraar's (2012) stochastic Fubini theorem inverts the Volterra equation simultaneously on [0, T].</li>
+<li>Step 3 (time change and Cauchy-Schwarz): Representing the local martingale part via a Dambis-Dubins-Schwarz Brownian motion W_v (Revuz and Yor, Theorem V.1.6), integrating in time, and applying Cauchy-Schwarz yields a deterministic integral inequality relating sqrt(V_u) and int_0^u (q V_t + vartheta W_{V_t}) dt, where V_t = int_0^t sigma_s&sup2; ds.</li>
+<li>Step 4-5 (Riccati contradiction): On an explicit positive-probability event E_1 &cap; E_2 defined solely in terms of W, the integrated variance V is forced to cross v_* by t_2 = T/2 and satisfy F'(u) &ge; A (B + F(u))&sup2; on [3T/4, T] with A B (T/4) &gt; 1, where F(u) = int_{T/2}^u V_t dt, contradicting F(T) &lt; &infin;.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Scope notes</h2>
+<ul>
+<li>Admissible parameters: matches model (1) of arXiv:2611.32791v1, in particular sigma_0 &gt; 0 and epsilon &gt; 0.</li>
+<li>Independence from Conjecture 2.3: only non-negativity sigma_t &ge; 0 and path continuity on [0, T] from Theorem 2.2 are used; Conjecture 2.3 (strict positivity of sigma_t) remains separate.</li>
+<li>Formalization: no Lean 4 formalization yet.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="grimmer-shu-wang-randomized-gd-exponent.html"><span>Previous</span>Problem 261</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.194, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

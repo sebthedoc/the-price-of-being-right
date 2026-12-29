@@ -4471,5 +4471,21 @@
     "edition": "v53.193",
     "main": "RandGD.lean",
     "part": true
+  },
+  {
+    "name": "sepp-rakhmonov-rough-sv-martingale-converse",
+    "title": "In rough log-normal stochastic volatility with quadratic drift, does positive correlation above kappa_2 force strict local martingality?",
+    "question": "For the fractional kernel K(t) = t^(H - 1/2) / Gamma(H + 1/2) with 0 < H < 1/2 and the admissible parameters of model (1) (sigma_0 > 0, theta > 0, kappa_1 >= 0, kappa_2 >= 0, beta in R, epsilon > 0), if beta > kappa_2, does E^Q[S_T] < S_0 hold for every T > 0?",
+    "source": "Sepp and Rakhmonov",
+    "place": "arXiv:2611.32791v1 [q-fin.MF] (24 November 2026), Section 4.2, Conjecture 4.5, p. 12",
+    "answer": "Yes (in full): analytic stochastic-analysis proof independently verified line by line in the gate review (no Lean 4 formalization yet). Conjecture 4.5 holds for every H in (0, 1/2), every T > 0, and every admissible parameter vector with beta > kappa_2. Together with Theorem 4.3 (kappa_2 >= beta), this gives the exact necessary and sufficient condition for true Q-martingality of S on [0, T] for all T > 0.",
+    "theorems": [
+      "paper-only: Conjecture 4.5 (full proof for all H in (0, 1/2), T > 0, beta > kappa_2)",
+      "paper-only: Riemann-Liouville resolvent inversion (E1)",
+      "paper-only: DDS + Cauchy-Schwarz inequality (E3)",
+      "paper-only: Riccati blow-up contradiction on E_1 cap E_2"
+    ],
+    "edition": "v53.194",
+    "main": "PROOF.md"
   }
 ]

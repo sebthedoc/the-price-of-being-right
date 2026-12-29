@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.194, 29 December 2026, 17:12 UTC
+
+Edition v53.194: New problem 262 (solved in full; Sepp and Rakhmonov 2026, arXiv:2611.32791v1, Section 4.2, Conjecture 4.5): in the rough log-normal stochastic volatility model with quadratic drift and fractional kernel K(t) = t^(H - 1/2) / Gamma(H + 1/2) for 0 < H < 1/2, if beta > kappa_2 then E^Q[S_T] < S_0 for every T > 0, completing the exact necessary and sufficient condition kappa_2 >= beta for true Q-martingality; analytic stochastic-analysis proof independently verified line by line in GATE.md (no Lean 4 formalization yet); counts: 248 solved, 190 in full and 58 in part.
+
 ## v53.193, 29 December 2026, 17:01 UTC
 
 Edition v53.193: New problem 261 (part-solved; Grimmer, Shu, and Wang 2026, arXiv:2612.42935v1, Theorem 1.2): generalized unequal-block 2-outcome composition yields randomized s-composable gradient descent schedules with exponent beta = 129/100 = 1.290 for all K >= 1 (N = K - 1 >= 0, c = 97/100), certified with exact Python fractions.Fraction interval arithmetic in verify_1290.py (zero rounding error), beating log_3(118/29) ≈ 1.277420 by +0.012580; RandGD.lean formalizes the generalized algebraic identities over any real inner product space E, W_2 = 408/169, W_3 = 50883/12500, W_5 = 6659/845, gsw_lt_beta5, beta3_lt_beta5, beta5_gt_1_282 (log_5(6659/845) ≈ 1.282676), and schedLen_eq in Lean 4 with strictly standard axioms; the K >= 1 beta = 1.290 induction and probability/GD semantics are not yet in Lean 4 and the optimal exponent remains open; counts: 247 solved, 189 in full and 58 in part.
