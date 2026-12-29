@@ -1,8 +1,8 @@
-# Zero-free disk for the bipartite matching moment generating function at k = 4
+# Zero-free disk for the bipartite matching moment generating function for k = 4, 5, 6, and 7
 
 Source: Johan Wästlund, "Moment generating functions in combinatorial optimization: Bipartite matching", arXiv:2602.07563 [math.PR, cs.DM] (7 February 2026), Section 4.2, Conjecture 11 (`C:zeroFree`).
 
-Status: solved in part (Edition v53.198). This proof resolves Conjecture 11 completely for k = 4 and all integers m, n >= 4 (in fact on the closed disk |t| <= mn/4). Wästlund proves Conjecture 11 only for k <= 3 (Proposition `P:zeroFree3`). All cases k >= 5 remain open. No Lean 4 formalisation yet.
+Status: solved in part (Edition v53.199; initial k = 4 proof published in v53.198). This proof resolves Conjecture 11 completely for k = 4, 5, 6, and 7 and all integers m, n >= k (in fact on the closed disk |t| <= mn/k). Wästlund proves Conjecture 11 only for k <= 3 (Proposition `P:zeroFree3`). All cases k >= 8 remain open. No Lean 4 formalisation yet.
 
 ## Statement
 
@@ -23,21 +23,31 @@ Janson's approximating function (Section 4.3) is J_{k,m,n}(t) = Q_{k-1,m,n}(t) /
 
 Conjecture 11 (`C:zeroFree`): F_{k,m,n}(t) has no complex zeros in the open disk |t| < mn/k.
 
-Theorem (k = 4). For all integers m, n >= 4, the moment generating function F_{4,m,n}(t) has no complex zeros in the closed disk |t| <= mn/4.
+Theorem (k = 4, 5, 6, 7). For each k in {4, 5, 6, 7} and all integers m, n >= k, the moment generating function F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k.
 
-## Proof
+## Common setup
 
-Write F_{4,m,n}(t) and J_{4,m,n}(t) over the common denominator
+Write F_{k,m,n}(t) and J_{k,m,n}(t) over the common denominator
 
-prod_{i,j >= 0, i+j < 4} ((m - i)(n - j) - (4 - i - j) t),
+prod_{i,j >= 0, i+j < k} ((m - i)(n - j) - (k - i - j) t),
 
 so that Janson's numerator is
 
-P_{J,4,m,n}(t) = prod_{i,j >= 0, i+j < 3} ((m - i)(n - j) - (3 - i - j) t).
+P_{J,k,m,n}(t) = prod_{i,j >= 0, i+j < k-1} ((m - i)(n - j) - (k - 1 - i - j) t),
 
-Since cancellations between numerator and denominator can only remove zeros, it suffices to show that P_{4,m,n}(t) has no complex zeros in |t| <= mn/4.
+and the difference polynomial is D_k(t) = P_{k,m,n}(t) - P_{J,k,m,n}(t). Since cancellations between numerator and denominator can only remove zeros, it suffices to show that P_{k,m,n}(t) has no complex zeros in |t| <= mn/k.
 
-### Step 1: Exact symbolic identity for D_4(t) = P_{4,m,n}(t) - P_{J,4,m,n}(t)
+Substitute t = (T / k) s with T = mn, so the closed disk |t| <= mn/k becomes the closed unit disk |s| <= 1, and divide both polynomials by T^{k(k-1)/2}. Set u = 1/m, v = 1/n, sigma = u + v, and tau = uv. Every factor of P_{J,k}((T/k) s) / T^{k(k-1)/2} has the form (1 - i u)(1 - j v) - ((k - 1 - i - j)/k) s with 0 <= i + j < k - 1. For all real m, n >= k, every such factor has positive constant term strictly larger than the modulus of its s-coefficient, so all zeros of P_{J,k}((T/k) s) are real and strictly greater than 1. On |s| = 1, each factor is minimized in modulus at s = 1, yielding both a monotone exact lower bound L_k(m_0, n_0) <= |P_{J,k}(s)| and a monotone exact distortion upper bound Dist_k(m_0, n_0) >= |P_{J,k,inf}(s) / P_{J,k}(s)| for all real m >= m_0, n >= n_0.
+
+To certify without floating point that a real polynomial p(s) of degree d has no complex zeros in the closed unit disk |s| <= 1, define p_0 = p and recursively set
+
+p_{r+1}(s) = p_r(0) p_r(s) - p_r(d_r) s^{d_r} p_r(1/s),
+
+dividing out the positive integer gcd of the coefficients at each step. If |p_r(0)| > |p_r(d_r)| holds for every r = 0, ..., d - 1, then p_d is a nonzero constant. Backward induction via Rouche's theorem on |s| = 1 implies that each p_r has no zeros on |s| = 1 and the same number of zeros in |s| < 1 as p_{r+1}, namely zero.
+
+## Part A: Proof for k = 4 and all integers m, n >= 4
+
+### Step A.1: Exact symbolic identity for D_4(t)
 
 Computing the recursion symbolically in Z[m, n, t] with exact linear factor cancellation yields a 76-term polynomial P_{4,m,n}(t) and a 23-term difference polynomial
 
@@ -50,30 +60,22 @@ where, with S = m + n and T = mn:
 - c_4 = -44 T + 28 S + 8,
 - c_5 = 22.
 
-This generalizes Wästlund's k = 3 identity P_{3,m,n}(t) - P_{J,3,m,n}(t) = -t^2. (Minor typo noted in arXiv:2602.07563: in the proof of Proposition `P:zeroFree3`, the t^3 term of P_J(t) is printed as +2t^3 rather than -2t^3; this does not affect the k = 4 proof.)
+This generalizes Wästlund's k = 3 identity P_{3,m,n}(t) - P_{J,3,m,n}(t) = -t^2. (Minor typo noted in arXiv:2602.07563: in the proof of Proposition `P:zeroFree3`, the t^3 term of P_J(t) is printed as +2t^3 rather than -2t^3; this does not affect the proofs.)
 
-### Step 2: Exact rational Rouche tail bound on 10 regions (real m, n >= 4)
+### Step A.2: Exact rational Rouche tail bound on 10 regions (real m, n >= 4)
 
-Substitute t = (T / 4) s, so the closed disk |t| <= mn/4 becomes |s| <= 1, and divide both polynomials by T^6. Setting u = 1/m, v = 1/n, sigma = u + v, and tau = uv:
+For k = 4,
 
-P_{J,4}((T/4) s) / T^6 = (1 - (3/4) s)(1 - (1/2) s - u)(1 - (1/2) s - v)((1 - 2u) - (1/4) s)((1 - u)(1 - v) - (1/4) s)((1 - 2v) - (1/4) s).
+P_{J,4}((T/4) s) / T^6 = (1 - (3/4) s)(1 - (1/2) s - u)(1 - (1/2) s - v)((1 - 2u) - (1/4) s)((1 - u)(1 - v) - (1/4) s)((1 - 2v) - (1/4) s),
 
-For all real m, n >= 4 (so 0 < u, v <= 1/4), every factor has the form a - b s with a > b > 0. Therefore all six zeros of P_{J,4}((T/4) s) are real and strictly greater than 1 (the smallest is 4/3, the next two are 2(1 - u) >= 3/2 and 2(1 - v) >= 3/2, and the remaining three are 4(1 - 2u) >= 2, 4(1 - 2v) >= 2, and 4(1 - u)(1 - v) >= 9/4). On the unit circle |s| = 1, each factor is minimized in modulus at s = 1, giving
-
-|P_{J,4}((T/4) s)| / T^6 >= L(u, v) = (1/4)(1/2 - u)(1/2 - v)(3/4 - 2u)((1 - u)(1 - v) - 1/4)(3/4 - 2v) > 0,
-
-which is strictly decreasing in both u and v on (0, 1/4]^2.
-
-For the difference D_4((T/4) s) / T^6 = sum_{r=2}^5 d_r s^r:
+with lower bound L(u, v) = (1/4)(1/2 - u)(1/2 - v)(3/4 - 2u)((1 - u)(1 - v) - 1/4)(3/4 - 2v) > 0 on |s| = 1. For D_4((T/4) s) / T^6 = sum_{r=2}^5 d_r s^r:
 
 - d_2 = (1/16) tau (-6 + 13 sigma - 8 sigma^2 - 8 tau + 14 sigma tau - 8 tau^2),
 - d_3 = (1/64) tau (28 - 37 sigma + 12 sigma^2 - 7 tau + 4 sigma tau - 8 tau^2),
 - d_4 = (1/256) tau (-44 + 28 sigma + 8 tau),
 - d_5 = (22/1024) tau.
 
-On any tail region m >= m_0, n >= n_0, setting sigma_0 = 1/m_0 + 1/n_0 and tau_0 = 1/(m_0 n_0) and applying the term-by-term triangle inequality sum |a_{p,q}| sigma_0^p tau_0^q yields an explicit rational upper bound U(m_0, n_0) >= sum_{r=2}^5 |d_r| >= |D_4((T/4) s)| / T^6 for all |s| = 1, while L(m_0, n_0) <= P_{J,4}(T/4) / T^6.
-
-In exact rational arithmetic (no floating point), U(m_0, n_0) < L(m_0, n_0) holds on all 10 regions (and symmetrically with m and n swapped):
+Applying the term-by-term triangle inequality sum |a_{p,q}| sigma_0^p tau_0^q yields an explicit rational upper bound U(m_0, n_0) >= sum_{r=2}^5 |d_r| >= |D_4((T/4) s)| / T^6 for all |s| = 1 and real m >= m_0, n >= n_0. In exact rational arithmetic, U(m_0, n_0) < L(m_0, n_0) holds on all 10 regions (and symmetrically with m and n swapped):
 
 | Region (m >= m_0, n >= n_0) | Upper bound U(m_0, n_0) / L(m_0, n_0) |
 |---|---|
@@ -88,36 +90,64 @@ In exact rational arithmetic (no floating point), U(m_0, n_0) < L(m_0, n_0) hold
 | (5, 57) | <= 0.988927 |
 | (4, 129) | <= 0.999518 |
 
-By Rouche's theorem on |s| = 1 and symmetry in (m, n), P_{4,m,n}(t) has no complex zeros in the closed disk |t| <= mn/4 for all real (m, n) in these 10 regions and their transposes.
+By Rouche's theorem on |s| = 1 and symmetry in (m, n), P_{4,m,n}(t) has no complex zeros in |t| <= mn/4 for all real (m, n) in these 10 regions and their transposes.
 
-### Step 3: Exact integer Schur-Cohn certification on the 256 remaining integer pairs
+### Step A.3: Exact integer Schur-Cohn certification on the 256 remaining integer pairs
 
-The complement of the 10 regions and their transposes among integers 4 <= m <= n consists of exactly 256 pairs:
+The complement among integers 4 <= m <= n consists of exactly 256 pairs: m = 4 (4 <= n <= 128), m = 5 (5 <= n <= 56), m = 6 (6 <= n <= 34), m = 7 (7 <= n <= 25), m = 8 (8 <= n <= 20), m = 9 (9 <= n <= 17), m = 10 (10 <= n <= 14), m = 11 (11 <= n <= 13), and (m, n) = (12, 12). All 256 / 256 pairs pass the exact integer Schur-Cohn reduction on p(s) = P_{4,m,n}((mn/4) s).
 
-- m = 4: 4 <= n <= 128 (125 pairs)
-- m = 5: 5 <= n <= 56 (52 pairs)
-- m = 6: 6 <= n <= 34 (29 pairs)
-- m = 7: 7 <= n <= 25 (19 pairs)
-- m = 8: 8 <= n <= 20 (13 pairs)
-- m = 9: 9 <= n <= 17 (9 pairs)
-- m = 10: 10 <= n <= 14 (5 pairs)
-- m = 11: 11 <= n <= 13 (3 pairs)
-- m = 12: n = 12 (1 pair)
+## Part B: Proofs for k = 5, 6, and 7 and all integers m, n >= k
 
-To certify without floating point that a real polynomial p(s) of degree d has no complex zeros in the closed unit disk |s| <= 1, define p_0 = p and recursively set
+For each k in {5, 6, 7}, the proof executes five exact, floating-point-free steps using only Python 3 standard library integer arithmetic and `fractions.Fraction` (including exact exponential and binary search for Sturm bound selection):
 
-p_{r+1}(s) = p_r(0) p_r(s) - p_r(d_r) s^{d_r} p_r(1/s),
+1. Exact symbolic computation of L_{i,j} over Z[m, n, t] from Theorem `T:matchingRecursion`. This verifies that no (m - r) or (n - r) denominators remain, that the denominator matches Q_{k,m,n}(t), that the boundary factor prod_{i+j=k-1}(m-i)(n-j) divides the numerator cleanly, and that D_k(m, n, t) = P_{k,m,n}(t) - P_{J,k,m,n}(t) converts symmetrically to D_k(s; sigma, tau) with nonnegative (u, v) exponents.
+2. Exact cross-check of (P_{J,k} + D_k) * boundary / Q_k against direct numeric exact-rational L_{i,j} recursion at four (m, n) pairs times four rational values s in {0, 1/2, -1, 1/3}.
+3. Exact integer Chebyshev-Sturm certification of |l_{a,b}(s) / P_{J,k,inf}(s)| < C_{a,b} on |s| = 1 for all leading monomials sigma^a tau^b with b >= 1 and a + 2b <= d_lead. Writing H_C(x) = C^2 |P_{J,k,inf}(e^{i theta})|^2 - |l_{a,b}(e^{i theta})|^2 in Chebyshev polynomials T_d(x) (x = cos theta), strict positivity on [-1, 1] is certified by H_C(-1) > 0, H_C(1) > 0, and Sturm sign-variation difference V(-1) - V(1) = 0 after square-free reduction, using sign-preserving pseudo-remainders (lc(b)^2 scaling per step).
+4. Exact monotone `Fraction` Rouche bounds: a rectangular/diagonal bound ub_rect(m_0, n_0) < 1 covering all real m >= m_0, n >= n_0 (combining the Sturm bounds on leading terms via Dist_k(m_0, n_0) with the triangle inequality on remaining terms via L_k(m_0, n_0)), plus fixed-m exact Sturm tail bounds for k <= m < M_0 (substituting sigma = 1/m + v, tau = v/m and bounding leading v^p terms against P_{J,k}(s; m, inf)) sharpened by taking the minimum with the earliest n where ub_rect(m, n) < 1.
+5. Exact integer Schur-Cohn certification (sanity-checked on 8 test polynomials with roots inside, on, and outside |s| = 1) on every remaining integer pair (m, n) with k <= m < M_0 and m <= n < n_hi(m).
 
-dividing out the positive integer gcd of the coefficients at each step. If |p_r(0)| > |p_r(d_r)| holds for every r = 0, ..., d - 1, then p_d is a nonzero constant. Backward induction via Rouche's theorem on |s| = 1 implies that each p_r has no zeros on |s| = 1 and the same number of zeros in |s| < 1 as p_{r+1}, namely zero.
+### Summary table (independent gate runs)
 
-Applying this exact integer Schur-Cohn reduction to p(s) = P_{4,m,n}((mn/4) s) (cleared to primitive integer coefficients) passes all inequalities |p_r(0)| > |p_r(d_r)| for all 256 / 256 pairs.
+| k | deg P | D_k terms (Z[m,n,t]) | D_k terms (sigma,tau,s) | Sturm bounds (d_lead) | Diagonal M_0 (ratio) | Remaining integer pairs | Schur-Cohn time | Total time |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 6 | 23 | 13 | triangle (10 regions) | 13 (0.777144) | 256 / 256 | 0.15 s | <1 s |
+| 5 | 10 | 163 | 98 | 4 (d_lead = 4) | 20 (0.998202) | 996 / 996 | 0.33 s | 0.39 s |
+| 6 | 15 | 685 | 385 | 9 (d_lead = 6) | 38 (0.936049) | 4,827 / 4,827 | 7.34 s | 7.97 s |
+| 7 | 21 | 2,140 | 1,160 | 25 (d_lead = 10) | 50 (0.891330) | 5,857 / 5,857 | 48.93 s | 70.74 s |
 
-By symmetry of F_{4,m,n}(t) in m and n, F_{4,m,n}(t) has no complex zeros in |t| <= mn/4 for all integers m, n >= 4. QED.
+### Details for k = 5 (all integers m, n >= 5)
+
+- Symbolic D_5: 163 terms in Z[m, n, t], 98 terms in (sigma, tau, s), s-degrees 2..9, min b = 1, max(a + b) = 6, deg P = 10.
+- Exact rational cross-check at (5, 5), (5, 305), (10, 79), (21, 42) times s in {0, 1/2, -1, 1/3}: PASS.
+- Exact Sturm bounds (d_lead = 4): C_(0,1) = 9, C_(1,1) = 111, C_(2,1) = 527, C_(0,2) = 248.
+- Including C_(0,2) = 248 and applying ub_rect for fixed m tightens the diagonal threshold from the source report's M_0 = 22 (1,275 pairs) to M_0 = 20 (ratio 0.998202, 996 pairs). Fixed-m bounds for m = 5..9 match the source report identically: m = 5: n >= 306 (0.99657), m = 6: n >= 181 (0.99089), m = 7: n >= 133 (0.98504), m = 8: n >= 107 (0.98372), m = 9: n >= 91 (0.98984).
+- Exact integer Schur-Cohn: 996 / 996 PASS in 0.33 s (total runtime 0.39 s).
+
+### Details for k = 6 (all integers m, n >= 6)
+
+- Symbolic D_6: 685 terms in Z[m, n, t], 385 terms in (sigma, tau, s), s-degrees 2..14, min b = 1, max(a + b) = 10, deg P = 15.
+- Exact rational cross-check at (6, 6), (6, 960), (15, 197), (37, 113) times s in {0, 1/2, -1, 1/3}: PASS.
+- Exact Sturm bounds (d_lead = 6, 9 terms): C_(0,1) = 19, C_(1,1) = 505, C_(2,1) = 5875, C_(0,2) = 1419, C_(3,1) = 39099, C_(1,2) = 32268 (and C_(4,1) = 163749, C_(2,2) = 314344, C_(0,3) = 43445 in the source report).
+- Diagonal threshold: M_0 = 38 (ratio 0.936049).
+- Fixed-m bounds (max_vp = 2) for m = 6..12, 15 match the source report identically (m = 6: n >= 961, m = 7: n >= 587, m = 8: n >= 436, m = 9: n >= 355, m = 10: n >= 304, m = 11: n >= 270, m = 12: n >= 245, m = 15: n >= 198). Taking the minimum with ub_rect(m, n) < 1 reduces the remaining corner from the source report's 6,187 pairs to 4,827 pairs (for example, m = 20: n >= 108, m = 30: n >= 50, m = 37: n >= 39).
+- Exact integer Schur-Cohn: 4,827 / 4,827 PASS in 7.34 s (total runtime 7.97 s).
+
+### Details for k = 7 (all integers m, n >= 7)
+
+- Symbolic D_7: 2,140 terms in Z[m, n, t], 1,160 terms in (sigma, tau, s), s-degrees 2..20, min b = 1, max(a + b) = 15, deg P = 21.
+- Exact rational cross-check at (7, 7), (7, 753), (20, 186), (49, 49) times s in {0, 1/2, -1, 1/3}: PASS.
+- Exact Sturm bounds (d_lead = 10, 25 terms): first six are C_(0,1) = 35, C_(1,1) = 1675, C_(2,1) = 37270, C_(0,2) = 5647, C_(3,1) = 503216, C_(1,2) = 247439.
+- Diagonal threshold: M_0 = 50 (ratio 0.891330).
+- Fixed-m bounds (max_vp = 4, sharpened with ub_rect(m, n) < 1) match the source report identically across all reported values (m = 7: n >= 754, m = 8: n >= 511, m = 9: n >= 403, m = 10: n >= 342, m = 11: n >= 303, m = 12: n >= 275, m = 20: n >= 187, m = 30: n >= 103, m = 40: n >= 63, m = 47: n >= 52, m = 48: n >= 51, m = 49: n >= 50), leaving exactly 5,857 integer pairs.
+- Exact integer Schur-Cohn: 5,857 / 5,857 PASS in 48.93 s (total runtime 70.74 s).
+
+By symmetry of F_{k,m,n}(t) in m and n, for each k in {4, 5, 6, 7}, F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k for all integers m, n >= k. QED.
 
 ## Independent verification and scope
 
-- Source check: arXiv:2602.07563 LaTeX source (`Moments1.tex`) verified directly in gate review (`swarm6/gate/wastlund-k4/GATE.md`, verdict PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; k = 4 is not mentioned.
-- Prior-work search: searches covering February to December 2026 found no follow-up paper or Zenodo entry proving Conjecture 11 for k = 4.
-- Independent exact re-verification (no floating point): an independent script using sparse multivariate polynomials over Z[m, n, t] and `fractions.Fraction` re-verified Steps 1, 2, and 3 from scratch (all 10 ratios matched to 6 decimal places; all 256/256 Schur-Cohn checks passed; cross-checked P_{4,m,n}/Q_{4,m,n} against direct numeric exact-rational recursion at (4,4), (4,5), (4,128), (5,5), (5,56), (6,34), (10,14), (12,12) and t in {0, 1, 2, 1/3}).
-- Scope limits: no Lean 4 formalisation yet. Cases k >= 5 remain open (`part`). Numerical explorations for k = 5..8 in the source report were outside the gate scope and are not claimed here.
+- Source check: arXiv:2602.07563 LaTeX source (`Moments1.tex`) verified directly in gate review (`swarm6/gate/wastlund-k4/GATE.md`, verdict PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; k = 4, 5, 6, 7 are not proved there.
+- Prior-work search: searches covering February to December 2026 found no follow-up paper or Zenodo entry proving Conjecture 11 for k >= 4.
+- Independent exact re-verification for k = 4 (no floating point): `swarm6/gate/wastlund-k4/GATE.md` (verdict PASS, 29 December 2026) re-verified Steps A.1, A.2, and A.3 from scratch over Z[m, n, t] and `fractions.Fraction` (all 10 ratios matched to 6 decimal places; 256 / 256 Schur-Cohn checks passed; cross-checked against direct numeric exact-rational recursion at eight test pairs).
+- Independent exact re-verification for k = 5, 6, and 7 (no floating point): `swarm6/gate/wastlund-k4/GATE-k567.md` (verdict PASS for k = 5, k = 6, and k = 7, 29 December 2026) re-implemented the entire five-step pipeline from scratch in Python 3 standard library integer and `Fraction` arithmetic (zero floating point anywhere, including Sturm bound selection), certifying 996 / 996 (k = 5), 4,827 / 4,827 (k = 6), and 5,857 / 5,857 (k = 7) remaining integer pairs. Errors found in the source report's proofs for k = 5, 6, and 7: none.
+- Scope limits: no Lean 4 formalisation yet. Cases k >= 8 remain open (`part`). Numerical explorations for k = 8 and cumulant checks for Conjecture 10 in the source report were outside the gate scope and are not claimed here.
 - No human expert has reviewed this result.

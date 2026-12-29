@@ -68,6 +68,19 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-199">
+      <div class="release-head">
+        <div class="release-title-group">
+          <h2>v53.199</h2>
+          <span class="release-time">29 December 2026, 17:47 UTC</span>
+        </div>
+        <div class="release-tags">
+          <span class="rtag rtag-open">Open problems</span>
+        </div>
+      </div>
+      <p class="release-body">Problem 264 upgrade (part-solved; Johan W&auml;stlund 2026, arXiv:2602.07563, Section 4.2, Conjecture 11): extends the exact floating-point-free proof from k = 4 to k = 5, 6, and 7, proving that F_{k,m,n}(t) has no complex zeros in the closed disk |t| &le; mn/k for all integers m, n &ge; k via exact symbolic D_k(t), exact integer Chebyshev-Sturm ratio bounds, monotone exact Fraction Rouch&eacute; tails, and exact integer Schur-Cohn certification (k = 4: 256 pairs; k = 5: 996 pairs; k = 6: 4,827 pairs; k = 7: 5,857 pairs). Independently re-verified without floating point; W&auml;stlund proves k &le; 3 only, no Lean 4 formalisation yet, and k &ge; 8 remains open. Counts: 250 solved, 190 in full and 60 in part.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.199.md">Release notes</a><span>&middot;</span><a href="solved/wastlund-bipartite-matching-mgf-zeros.html">Problem 264</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
+    </article>
     <article class="release-entry" id="v53-198">
       <div class="release-head">
         <div class="release-title-group">
@@ -3568,7 +3581,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.198, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.199, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

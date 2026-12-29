@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.199, 29 December 2026, 17:47 UTC
+
+Edition v53.199: Problem 264 upgrade (part-solved; Johan Wästlund 2026, arXiv:2602.07563, Section 4.2, Conjecture 11): extends the exact floating-point-free proof from k = 4 (v53.198) to k = 5, 6, and 7, showing F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k for all integers m, n >= k (k = 4: 256 pairs; k = 5: M_0 = 20, 996 pairs; k = 6: M_0 = 38, 4,827 pairs; k = 7: M_0 = 50, 5,857 pairs). Independently re-verified without floating point in GATE-k567.md (verdict PASS, ledger wastlund-bipartite-matching-mgf-zeros-k567); Wästlund proves k <= 3 only, no Lean 4 formalisation yet, and k >= 8 remains open; counts: 250 solved, 190 in full and 60 in part.
+
 ## v53.198, 29 December 2026, 17:38 UTC
 
 Edition v53.198: New problem 264 (part-solved; Johan Wästlund 2026, arXiv:2602.07563, Section 4.2, Conjecture 11): proved completely for k = 4 and all integers m, n >= 4 (zero-free closed disk |t| <= mn/4) via exact symbolic D_4(t) in Z[m, n, t], exact rational Rouche bounds on 10 tail regions, and 256/256 exact integer Schur-Cohn checks. Independently re-verified without floating point in GATE.md (verdict PASS, ledger V-11309); Wästlund proves k <= 3 only, no Lean 4 formalisation yet, and k >= 5 remains open; counts: 250 solved, 190 in full and 60 in part.
