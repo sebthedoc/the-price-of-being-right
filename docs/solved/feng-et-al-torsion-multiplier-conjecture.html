@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.217. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 281: Is every prime p | n with p not dividing v a torsion multiplier of an abelian (v, k, lambda) difference set?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 281: Is every prime p | n with p not dividing v a torsion multiplier of an abelian (v, k, lambda) difference set?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11328, no Lean 4 formalisation yet): proves Theorem A (decomposition-group and self-conjugacy criterion without assuming gcd(v, n) = 1), applies it to McFc(q=5, d=1, m=2) (147350, 121945, 100920), covers 459/1047 quadruples (434 outside SMT), and verifies the minimal classical counterexample (765, 192, 48). General Conjecture 7.1 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/feng-et-al-torsion-multiplier-conjecture.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11328, no Lean 4 formalisation yet): proves Theorem A (decomposition-group and self-conjugacy criterion without assuming gcd(v, n) = 1), applies it to McFc(q=5, d=1, m=2) (147350, 121945, 100920), covers 459/1047 quadruples (434 outside SMT), and verifies the minimal classical counterexample (765, 192, 48). General Conjecture 7.1 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 281</nav>
+<h1>Problem 281: Is every prime p | n with p &nmid; v a torsion multiplier of an abelian (v, k, &lambda;) difference set? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Tao Feng, Lihong Kang, Lukas K&ouml;lsch, Bernhard Schmidt, and Qing Xiang (2026) &middot; <code>math.CO</code> &middot; Sig 5/5 &middot; Edition v53.217 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/feng-et-al-torsion-multiplier-conjecture/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/feng-et-al-torsion-multiplier-conjecture/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Counterexamples to the multiplier conjecture for abelian difference sets&rdquo; (<a href="https://arxiv.org/abs/2612.09665">arXiv:2612.09665v2</a>, updated 11 December 2026, Section 7, p. 12), Feng, Kang, K&ouml;lsch, Schmidt, and Xiang state Conjecture 7.1 (Torsion Multiplier Conjecture):</p>
+<p>Let D be a (v, k, &lambda;) difference set in an abelian group G, let n = k &minus; &lambda;, and let p be a prime with p | n and p &nmid; v. Then D<sup>(p)</sup> = U D for some torsion unit U of Q[G].</p>
+<p>By Theorem 7.4 of the paper, when gcd(v, n) = 1 every torsion multiplier is a classical multiplier. The five new families introduced in <code>arXiv:2612.09665v2</code> (McF, McFc, Sp, Spc, Had) are the first known abelian difference sets with gcd(v, n) &gt; 1 and a prime p | n, p &nmid; v.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The full proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/feng-et-al-torsion-multiplier-conjecture/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Theorem A (decomposition-group and self-conjugacy criterion, no gcd(v, n) = 1 assumption): let e = exp(G), and for each prime q &ne; p dividing n let e<sub>q</sub> be the largest divisor of e coprime to q. If every prime q &ne; p dividing n satisfies either (i) q<sup>j</sup> &equiv; &minus;1 (mod e<sub>q</sub>) for some j &ge; 0, or (ii) p &equiv; q<sup>j</sup> (mod e<sub>q</sub>) for some j &ge; 0, then p is a torsion multiplier of D. In particular, if n is self-conjugate modulo exp(G), every prime p | n with p &nmid; v is a torsion multiplier of D. The proof applies Proposition 7.2(c) of <code>arXiv:2612.09665v2</code> together with Frobenius action and total ramification in cyclotomic subextensions Q(&zeta;<sub>w</sub>)/Q(&zeta;<sub>w<sub>q</sub></sub>).</li>
+<li>Application to McFc(q=5, d=1, m=2): for (v, k, &lambda;) = (147350, 121945, 100920) in G = Z<sub>5</sub><sup>2</sup> &times; Z<sub>5894</sub> (exp(G) = 29470, n = 21025 = 5<sup>2</sup> &middot; 29<sup>2</sup>, p = 29), Theorem 6.2 shows p = 29 is not a classical multiplier and n<sub>1</sub> = 841 &le; &lambda; = 100920 puts it outside the Second Multiplier Theorem. Since e<sub>5</sub> = 5894 = 2 &middot; 7 &middot; 421 and 5<sup>105</sup> &equiv; &minus;1 (mod 5894), Theorem A proves unconditionally that p = 29 is a torsion multiplier of every (147350, 121945, 100920) difference set in any abelian group of exponent 29470.</li>
+<li>Coverage benchmark (v &le; 5000, k &le; v/2, gcd(v, n) &gt; 1, p | n, p &nmid; v): out of 1047 feasible (v, k, &lambda;, p) tuples, the First Multiplier Theorem covers 11 (1.1%), the Second Multiplier Theorem covers 48 (4.6%), Corollary 7.5 covers 217 (20.7%), and Theorem A covers 459 (43.8%) even at worst-case exponent e = v, including 434 (41.5%) where the Second Multiplier Theorem does not apply. The mutually exclusive split across all 459 tuples is: 90 satisfy condition (i) only, 207 satisfy condition (ii) only, 147 satisfy both (i) and (ii), and 15 are genuinely mixed.</li>
+<li>Minimal classical-multiplier counterexample (765, 192, 48): constructed and verified directly in G = Z<sub>3</sub><sup>2</sup> &times; Z<sub>85</sub> (n = 144, gcd(v, n) = 9, p = 2), confirming intersection sizes {32, 48, 64, 80}, coefficients of U in {&minus;1/9, 0, 1/9, 2/9}, and exact group-ring relation U<sup>5</sup> = 1.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>General Conjecture 7.1 remains open. A counterexample requires a difference set D with gcd(v, n) &gt; 1, a prime p | n not dividing v, another prime q | n dividing v, and a character &chi; of G for which &sigma;<sub>p</sub> does not fix the q-part of the ideal (&chi;(D)) in Z[&zeta;<sub>ord(&chi;)</sub>]. For 33 of 34 sampled Feng et al. parameter sets with v &lt; 10<sup>12</sup>, Theorem A does not apply (those families satisfy Conjecture 7.1 through Proposition 7.6 instead).</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/feng-multiplier/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11328</code>.</li>
+<li>Both minor non-substantive errata noted in <code>GATE.md</code> are corrected in <code>PROOF.md</code>: the Case (i) restriction notation <code>c|<sub>Q(&zeta;<sub>w<sub>q</sub></sub>)</sub> = (&sigma;<sub>q</sub>|<sub>Q(&zeta;<sub>w<sub>q</sub></sub>)</sub>)<sup>j</sup></code>, and the mutually exclusive counts (90, 207, 147, 15) across all 459 Theorem A tuples.</li>
+<li>Primary source <code>arXiv:2612.09665v2</code> (Conjecture 7.1, Lemma 6.1, Propositions 7.2, 7.3, 7.6, Theorem 7.4, Corollary 7.5, Remark 7.7, Table 2, Remark 6.5) verified verbatim; Theorem A and its Corollary audited line by line; <code>McFc(q=5, d=1, m=2)</code> and the 459/1047 benchmark reproduced independently in Python.</li>
+<li>Not re-run during the gate audit: direct construction of (765, 192, 48) E and U<sup>5</sup> = 1, the Paley/twin-prime/Singer scripts, and the 33/34 sampled Feng et al. parameters with v &lt; 10<sup>12</sup> (cited paper values match Table 2, Remark 6.5, and p. 14). No Lean 4 formalisation yet.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="adnan-wang-bipartite-ore-strong-edge-coloring.html"><span>Previous</span>Problem 280</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.217, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

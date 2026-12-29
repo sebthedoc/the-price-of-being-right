@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5984 items, 11327 records.
+5985 items, 11328 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 290 |
+| changed | 291 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -149,6 +149,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/what-keeps-right/4.B` | Free entry leaves an error of twice the capacity cost (Section 4.3.6), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/what-keeps-right/4.E` | An error that everybody sees pays by its speed (Section 4.3.13), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `fardeau-g71` | Fardeau (JET 2024) appendix G.7.1 non-existence result is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `feng-et-al-torsion-multiplier-conjecture` | Feng et al. (2026) Conjecture 7.1: Theorem A (decomposition-group and self-conjugacy criterion for torsion multipliers) and McFc(q=5, d=1, m=2) application (Problem 281) | proof-read | 2026-12-29 19:09 | gemini-helium-medium | pass | 1 |
 | `grimmer-shu-wang-randomized-gd-exponent` | Randomized s-composable GD schedules with exponent beta = 129/100 = 1.290 for all K >= 1 (Problem 261) | lean | 2026-12-29 17:01 | gemini-helium-medium | pass | 1 |
 | `grimmer-shu-wang-randomized-gd-exponent-lean1290` | Lean 4 full K >= 1 beta = 129/100 = 1.290 strong-induction certificate for Problem 261 (RandGD1290.lean) | lean | 2026-12-29 17:17 | gemini-helium-medium | pass | 1 |
 | `gs-paving-pricing` | Dynamic item prices for paving rank buyers with disjoint bases | proof-read | 2026-12-27 22:58 | claude-sonnet-5-6 | pass | 1 |
