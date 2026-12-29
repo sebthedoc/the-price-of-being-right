@@ -4685,5 +4685,20 @@
     "edition": "v53.209",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "krieg-bernstein-width-randomized-opt",
+    "title": "Does the n^{-1/2} Bernstein-width lower bound hold for randomized optimization?",
+    "question": "In arXiv:2611.37642v1 [math.OC] (27 Nov 2026), Section 1, Conjecture 1.4, p. 3, David Krieg asks whether there are absolute constants c > 0 and C in N such that for every nonempty, convex and symmetric class F subset B(D) and all n in N, e_n^{ran}(S, F) >= (c / sqrt(n)) b_{Cn}(F).",
+    "source": "David Krieg",
+    "place": "arXiv:2611.37642v1 [math.OC] (27 Nov 2026), Section 1, Conjecture 1.4, p. 3",
+    "answer": "In part: independently audited in swarm6/gate/krieg-bernstein/GATE.md (verdict PARTIAL, 29 December 2026; ledger V-11321; no Lean 4 formalisation yet). Replacing Krieg's uniform-times-scale prior (which stalls at 1/n) with an isotropic Gaussian two-point prior at delta = 1/(2 sqrt(n)) proves Theorem 1 (uniform c/sqrt(n) lower bound under Lambda^{all} for B_p^d with 1 <= p <= 2, d >= 4n; explicit 1/(600 sqrt(n)) for p = 2, n >= 20, d >= 2n; and c_p/sqrt(n) for every fixed p > 2, d >= 4n) and Corollary 2 via Lemma 2.5 for any convex symmetric class containing a lambda-scaled 8n-dim l_p-ball or 4n-dim Euclidean ball (lambda/(1200 sqrt(2n)) for p = 2, n >= 10), noting classical linear sketching and statistical testing lower-bound context. All four minor notation/algebra fixes from GATE.md are applied in PROOF.md. General Conjecture 1.4 for arbitrary convex symmetric classes via Bernstein widths (and uniform constants as p -> inf) remains open.",
+    "theorems": [
+      "paper-only: Theorem 1 (sharp n^{-1/2} adaptive randomized lower bound under Lambda^{all} for l_p balls: uniform c/sqrt(n) for 1 <= p <= 2, d >= 4n; explicit 1/(600 sqrt(n)) for p = 2, n >= 20, d >= 2n; c_p/sqrt(n) for fixed p > 2, d >= 4n)",
+      "paper-only: Corollary 2 (matching n^{-1/2} lower bound for e_n^{ran}(S, F) via Lemma 2.5 when F contains a lambda-scaled 8n-dim l_p-ball or 4n-dim Euclidean ball)"
+    ],
+    "edition": "v53.210",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

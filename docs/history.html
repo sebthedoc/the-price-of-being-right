@@ -68,6 +68,17 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-210">
+      <div class="release-head">
+        <div class="release-title">
+          <h2>v53.210</h2>
+          <span class="release-date">29 December 2026, 18:31 UTC</span>
+        </div>
+        <span class="pill pill-open">Open problems</span>
+      </div>
+      <p class="release-body">New problem 274 (solved in part; math.OC, Sig 5/5; David Krieg 2026, arXiv:2611.37642v1, Section 1, Conjecture 1.4, p. 3): replacing Krieg&rsquo;s uniform-times-scale prior (which stalls at 1/n) with an isotropic Gaussian two-point prior at &delta; = 1/(2&radic;n) proves the sharp n<sup>&minus;1/2</sup> adaptive randomized lower bound under &Lambda;<sup>all</sup> for l<sub>p</sub> balls uniformly over 1 &le; p &le; 2 (d &ge; 4n), explicit 1/(600&radic;n) for p = 2, n &ge; 20, d &ge; 2n, and c<sub>p</sub>/&radic;n for every fixed p &gt; 2 (d &ge; 4n). Corollary 2 transfers this via Lemma 2.5 to e<sub>n</sub><sup>ran</sup>(S, F) for any convex symmetric class containing a &lambda;-scaled 8n-dim l<sub>p</sub>-ball or 4n-dim Euclidean ball (&lambda;/(1200&radic;(2n)) for p = 2, n &ge; 10), noting classical linear sketching and statistical testing lower-bound context. General Conjecture 1.4 via Bernstein widths (and uniform constants as p &rarr; &infin;) remains open. Independently audited in GATE.md (verdict PARTIAL, ledger V-11321); four minor notation fixes applied in PROOF.md; no Lean 4 formalisation yet.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.210.md">Release notes</a><span>&middot;</span><a href="solved/krieg-bernstein-width-randomized-opt.html">Problem 274</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/krieg-bernstein-width-randomized-opt/PROOF.md">PROOF.md</a></p>
+    </article>
     <article class="release-entry" id="v53-209">
       <div class="release-head">
         <div class="release-title">
@@ -3697,7 +3708,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.209, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.210, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

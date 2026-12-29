@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.210. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 274: Does the n^{-1/2} Bernstein-width lower bound hold for randomized optimization?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 274: Does the n^{-1/2} Bernstein-width lower bound hold for randomized optimization?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PARTIAL, no Lean 4 formalisation yet): proves the sharp n^{-1/2} adaptive randomized lower bound under Lambda^{all} for l_p balls uniformly over 1 <= p <= 2 (explicit 1/(600 sqrt(n)) for p = 2, n >= 20, d >= 2n) and for every fixed p > 2, plus Corollary 2 via Lemma 2.5 of arXiv:2611.37642v1. General Conjecture 1.4 via Bernstein widths remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/krieg-bernstein-width-randomized-opt.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PARTIAL, no Lean 4 formalisation yet): proves the sharp n^{-1/2} adaptive randomized lower bound under Lambda^{all} for l_p balls uniformly over 1 <= p <= 2 (explicit 1/(600 sqrt(n)) for p = 2, n >= 20, d >= 2n) and for every fixed p > 2, plus Corollary 2 via Lemma 2.5 of arXiv:2611.37642v1. General Conjecture 1.4 via Bernstein widths remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 274</nav>
+<h1>Problem 274: Does the n<sup>&minus;1/2</sup> Bernstein-width lower bound hold for randomized optimization? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">David Krieg (2026) &middot; <code>math.OC</code> &middot; Sig 5/5 &middot; Edition v53.210 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/krieg-bernstein-width-randomized-opt/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/krieg-bernstein-width-randomized-opt/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Randomized versus deterministic optimization for convex and symmetric input classes&rdquo; (<a href="https://arxiv.org/abs/2611.37642">arXiv:2611.37642v1</a>, submitted 27 November 2026, Section 1, p. 3), David Krieg poses:</p>
+<blockquote><p>Conjecture 1.4. There are absolute constants c &gt; 0 and C &isin; &#8469; such that for every nonempty, convex and symmetric class F &sube; B(D) and all n &isin; &#8469;, e<sub>n</sub><sup>ran</sup>(S, F) &ge; (c / &radic;n) b<sub>Cn</sub>(F).</p></blockquote>
+<p>Here S(f) = sup<sub>x &isin; D</sub> f(x), e<sub>n</sub><sup>ran</sup>(S, F) is the minimal worst-case expected error of measurable randomized algorithms using n function evaluations, and b<sub>k</sub>(F) is the k-th Bernstein width of F in B(D). Theorem 1.3 proves the weaker rate (c<sub>0</sub> / (4n)) b<sub>4n&minus;1</sub>(F) with c<sub>0</sub> = 1/175 for n &ge; 50, while Remark 5.8(2) shows that n<sup>&minus;1/2</sup> cannot be improved.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/krieg-bernstein-width-randomized-opt/PROOF.md">PROOF.md</a>. Replacing Krieg&rsquo;s uniform-times-scale prior (which stalls at 1/n by Remark 4.4) with an isotropic Gaussian two-point prior P<sub>1</sub> = N(0, &alpha;<sup>2</sup> I<sub>d</sub>) and P<sub>2</sub> = N(0, &alpha;<sup>2</sup>(1+&delta;)<sup>2</sup> I<sub>d</sub>) at &delta; = 1/(2&radic;n) proves:</p>
+<ul>
+<li>Theorem 1(a) (uniform for 1 &le; p &le; 2): there exist absolute constants c &gt; 0 and n<sub>0</sub> such that for all p &isin; [1, 2], n &ge; n<sub>0</sub>, and d &ge; 4n, e<sub>n</sub><sup>ran</sup>(&Vert;&middot;&Vert;<sub>p</sub>, B<sub>p</sub><sup>d</sup>, &Lambda;<sup>all</sup>) &ge; c / &radic;n. For p = 2, n &ge; 20, and d &ge; 2n, the explicit bound 1 / (600&radic;n) holds.</li>
+<li>Theorem 1(b) (fixed p &gt; 2): for every fixed p &isin; (2, &infin;), there exist c<sub>p</sub> &gt; 0 and n<sub>0</sub>(p) such that for all n &ge; n<sub>0</sub>(p) and d &ge; 4n, e<sub>n</sub><sup>ran</sup>(&Vert;&middot;&Vert;<sub>p</sub>, B<sub>p</sub><sup>d</sup>, &Lambda;<sup>all</sup>) &ge; c<sub>p</sub> / &radic;n.</li>
+<li>Corollary 2 (optimization of S via Lemma 2.5): any nonempty convex symmetric class F &sube; B(D) containing a &lambda;-scaled 8n-dimensional l<sub>p</sub>-ball (with &Vert;f<sub>&xi;</sub>&Vert;<sub>&infin;</sub> = &Vert;&xi;&Vert;<sub>p</sub>) satisfies e<sub>n</sub><sup>ran</sup>(S, F) &ge; e<sub>n</sub><sup>ran</sup>(S, F, &Lambda;<sup>all</sup>) &ge; (c / (2&radic;(2n))) &lambda; for 1 &le; p &le; 2 (and similarly with c<sub>p</sub> for fixed p &gt; 2). For a 4n-dimensional Euclidean section (p = 2, n &ge; 10), this gives &lambda; / (1200&radic;(2n)).</li>
+<li>Literature context: classical linear sketching and statistical testing lower bounds (e.g., Indyk-Woodruff, Li-Woodruff 2013, Andoni-Nguyen-Polyanskiy-Wu 2013, and two-Gaussian variance testing) already yield &Omega;(n<sup>&minus;1/2</sup>) error bounds for (1 + &epsilon;) approximation of l<sub>2</sub> and l<sub>p</sub> norms from n linear measurements. The l<sub>p</sub> result is therefore a verified specialization showing why Krieg&rsquo;s uniform-times-scale prior hits 1/n while an isotropic Gaussian pair reaches n<sup>&minus;1/2</sup>.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Conjecture 1.4 in full generality for arbitrary nonempty convex symmetric classes F &sube; B(D) via Bernstein widths b<sub>Cn</sub>(F).</li>
+<li>Uniform constants as p &rarr; &infin;, where the Dvoretzky dimension of B<sub>p</sub><sup>d</sup> shrinks toward log d (the isotropic Gaussian pair alone yields only O(1/log n) &middot; M(B<sub>&infin;</sub><sup>d</sup>) for B<sub>&infin;</sub><sup>2n</sup>).</li>
+<li>Lean 4 formalisation of Theorem 1 and Corollary 2.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/krieg-bernstein/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026: Theorem 1 and Corollary 2 are mathematically sound and numerically verified; Conjecture 1.4 remains open) and recorded in <code>verification/ledger/</code> as <code>V-11321</code>.</li>
+<li>Four minor non-fatal notation and algebra fixes from the gate audit are applied cleanly in <code>PROOF.md</code>: writing a<sub>y</sub>/&alpha; and W<sub>y</sub> instead of a<sub>y/&alpha;</sub> and W<sub>y/&alpha;</sub> (and a<sub>y</sub>/&alpha; + w in Case 3); exact KL derivative &minus;t<sup>2</sup>(5 + 6t + 2t<sup>2</sup>)/(1 + t)<sup>3</sup> &le; 0; retaining the factor (1 + &delta;) in Case 1 &alpha;; and using the one-sided positive deviation (X &minus; EX)<sub>+</sub> for C<sub>0</sub> = 2.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found only arXiv:2611.37642v1 with no proof, counterexample, or revision.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="zou-omwu-optimal-dimension-exponent.html"><span>Previous</span>Problem 273</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.210, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
