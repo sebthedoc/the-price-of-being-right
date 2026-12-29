@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5967 items, 11310 records.
+5968 items, 11311 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 280 |
+| changed | 281 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -156,6 +156,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `jin-tao-personalized-bivalued-efx-po` | Identical-goods personalized bi-valued EFX + PO: n = 2 existence for all real ratios, universal Lemmas A, B (pointwise), C, and n = 2 strict-priority termination (Problem 260) | lean | 2026-12-29 16:47 | gemini-helium-medium | pass | 1 |
 | `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
+| `li-split-cif-even-order-convexity` | Full proof of Hao Li Split CIF arbitrary even-order convexity conjecture (arXiv:2606.27260, Problem 265) | proof-read | 2026-12-29 17:49 | gemini-helium-medium | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
 | `liu-2026-asymmetric-learning-rate` | Liu 2612.00118: asymmetric learning rate frontier | lean | 2026-12-28 04:37 | claude-sonnet-5-6 | pass | 1 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |

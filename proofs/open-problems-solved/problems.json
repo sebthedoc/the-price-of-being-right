@@ -4540,5 +4540,21 @@
     "edition": "v53.199",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "li-split-cif-even-order-convexity",
+    "title": "Does the w-optimization of the Split CIF have arbitrary even-order convexity?",
+    "question": "Let P1d, P1i, P2d, P2i be real symmetric n x n positive semidefinite matrices with P1d + P1i > 0 and P2d + P2i > 0. For w in [0, 1], define P1(w) = P1d/w + P1i, P2(w) = P2d/(1 - w) + P2i, and P(w) = (P1(w)^{-1} + P2(w)^{-1})^{-1} (with one-sided limits at 0 and 1). Do d^{2k}/dw^{2k} ln det(P(w)) >= 0 (Eq. (7a)) and d^{2k}/dw^{2k} tr{P(w)} >= 0 (Eq. (7b)) hold for every integer k >= 1?",
+    "source": "Hao Li",
+    "place": "arXiv:2606.27260v1 [math.OC] (25 June 2026), Section 2.2, Eqs. (7a) and (7b)",
+    "answer": "Yes (in full): analytic and matrix-theory proof independently audited line by line and verified to 60-70 digit mpmath precision in swarm6/gate/li-split-cif/GATE.md (verdict PASS, 29 December 2026; no Lean 4 formalisation yet). Both Eqs. (7a) and (7b) hold for every integer k >= 1 and all real symmetric PSD matrices P1d, P1i, P2d, P2i with P1d + P1i > 0 and P2d + P2i > 0, along with the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) >= 0 (and d^{2k}/dw^{2k} tr{W P(w)} >= 0 for every W >= 0). When all four matrices are strictly positive definite, all inequalities are strict. Because P(w) is a rational function bounded on (0, 1), one-sided derivatives at w = 0 and w = 1 also satisfy Eqs. (7a) and (7b) by continuity.",
+    "theorems": [
+      "paper-only: Eq. (7a) d^{2k}/dw^{2k} ln det(P(w)) >= 0 for all k >= 1 (full PSD hypotheses, strict for PD)",
+      "paper-only: Eq. (7b) d^{2k}/dw^{2k} tr{P(w)} >= 0 for all k >= 1 (full PSD hypotheses, strict for PD)",
+      "paper-only: stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) >= 0 for all k >= 1 (full PSD hypotheses, strict for PD)",
+      "paper-only: symmetric linearization H, Schur-complement interlacing alpha_j < gamma_j and beta_j < delta_j, and explicit PSD partial fraction expansion (D)"
+    ],
+    "edition": "v53.200",
+    "main": "PROOF.md"
   }
 ]

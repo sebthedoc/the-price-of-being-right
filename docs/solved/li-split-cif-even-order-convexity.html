@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.200. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 265: Does the w-optimization of the Split CIF have arbitrary even-order convexity?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 265: Does the w-optimization of the Split CIF have arbitrary even-order convexity?">
+  <meta property="og:description" content="Solved in full (analytic and matrix-theory proof, no Lean 4 formalisation yet): both Eqs. (7a) and (7b) of Hao Li (arXiv:2606.27260) hold for every integer k &ge; 1 and all PSD matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, plus the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) &ge; 0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/li-split-cif-even-order-convexity.html">
+  <meta name="description" content="Solved in full (analytic and matrix-theory proof, no Lean 4 formalisation yet): both Eqs. (7a) and (7b) of Hao Li (arXiv:2606.27260) hold for every integer k &ge; 1 and all PSD matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, plus the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) &ge; 0.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 265</nav>
+<h1>Problem 265: Does the w-optimization of the Split CIF have arbitrary even-order convexity?</h1>
+<p class="problem-meta"><span class="badge badge-whole">whole</span> &nbsp; Edition v53.200 &nbsp; &middot; &nbsp; Hao Li, 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/README.md">README.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In &ldquo;Conjecture About Arbitrary Even-Order Convexity of w-Optimization of the Split CIF&rdquo; (arXiv:2606.27260v1 [math.OC], 25 June 2026), Hao Li considers real symmetric n &times; n positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, and defines P1(w) = P1d/w + P1i, P2(w) = P2d/(1 &minus; w) + P2i, and P(w) = (P1(w)<sup>&minus;1</sup> + P2(w)<sup>&minus;1</sup>)<sup>&minus;1</sup> for w &isin; [0, 1] (with one-sided limits at 0 and 1). Section 2.2 conjectures that for every integer k &ge; 1, d<sup>2k</sup>/dw<sup>2k</sup> ln det(P(w)) &ge; 0 (Eq. (7a)) and d<sup>2k</sup>/dw<sup>2k</sup> tr{P(w)} &ge; 0 (Eq. (7b)). The paper proves these only in the Kalman filter case (P1d = P2d = 0) and standard covariance intersection (P1i = P2i = 0).</p>
+</section>
+<section class="section-card"><h2>The answer (in full)</h2>
+<p>Yes, both Eqs. (7a) and (7b) hold in full for every integer k &ge; 1, every w &isin; (0, 1) (and by continuity for one-sided derivatives at 0 and 1), and all real symmetric positive semidefinite matrices P1d, P1i, P2d, P2i satisfying P1d + P1i &gt; 0 and P2d + P2i &gt; 0. In fact, the stronger Loewner matrix convexity d<sup>2k</sup>/dw<sup>2k</sup> P(w) &ge; 0 holds for every k &ge; 1 (so d<sup>2k</sup>/dw<sup>2k</sup> tr{W P(w)} &ge; 0 for every W &ge; 0). When all four matrices are strictly positive definite, all three inequalities are strict.</p>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>The complete self-contained proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/PROOF.md">PROOF.md</a>. It reduces first to strictly positive definite matrices and then uses only elementary matrix theory:</p>
+<ul>
+<li>Rewrite P(w) = P1_tilde(w) M(w)<sup>&minus;1</sup> P2_tilde(w) with linear P1_tilde, P2_tilde and quadratic M(w) = &minus;Q<sup>1/2</sup> L(w) Q<sup>1/2</sup>, where Q = P1i + P2i &gt; 0 and L(w) = w<sup>2</sup> I &minus; w S &minus; A.</li>
+<li>Linearize L(w) by the real symmetric 2n &times; 2n block matrix H = [[0, A<sup>1/2</sup>], [A<sup>1/2</sup>, S]]. Schur complements and Sylvester&rsquo;s law of inertia show H has n real eigenvalues &minus;&alpha;<sub>j</sub> &lt; 0 and n real eigenvalues 1 + &beta;<sub>j</sub> &gt; 1 (counted with multiplicity).</li>
+<li>For Eq. (7a), comparing M(&minus;t) &lt; (1 + t) P1_tilde(&minus;t) for t &gt; 0 yields strict interlacing &alpha;<sub>j</sub> &lt; &gamma;<sub>j</sub> and (by w &rarr; 1 &minus; w symmetry) &beta;<sub>j</sub> &lt; &delta;<sub>j</sub> against the roots of det P1_tilde and det P2_tilde, making every term in d<sup>2k</sup>/dw<sup>2k</sup> ln det P(w) strictly positive.</li>
+<li>For Eq. (7b) and Loewner convexity, the resolvent of H and H<sup>&minus;1</sup> yield an exact partial fraction expansion P(w) = P<sub>&infin;</sub> + &sum; R<sub>j</sub>/(w + &alpha;<sub>j</sub>) + &sum; S<sub>l</sub>/(1 + &beta;<sub>l</sub> &minus; w) with nonzero rank-1 positive semidefinite matrices R<sub>j</sub>, S<sub>l</sub>. Differentiating 2k times produces a positive sum of positive semidefinite matrices.</li>
+<li>Extend to general positive semidefinite matrices via &epsilon;-perturbations and Cauchy&rsquo;s integral formula on a compact disk around any w<sub>0</sub> &isin; (0, 1).</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>This is an analytic and matrix-theory proof independently audited line by line in <code>swarm6/gate/li-split-cif/GATE.md</code> (verdict PASS, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11311</code>.</li>
+<li>Independently verified in 60-digit mpmath across 17 positive definite cases (5 repeated-eigenvalue cases and 12 random cases for n = 1, 2, 3, 4) for orders 2k = 2, 4, 6, 8, 10: max relative error against independent numerical differentiation was &le; 4.127e-59 for ln det P(w) and &le; 1.202e-58 for tr{P(w)}.</li>
+<li>Independently verified in 70-digit mpmath via 64-point Cauchy contour integration across 9 PSD and rank-deficient cases (n = 2, 3, ranks 1 and 2) for orders 2k = 2, 4, 6, 8, 10: all passed (min values &ge; &minus;2.261e-52).</li>
+<li>No Lean 4 formalisation exists yet. Because the PD case uses only real symmetric spectral theory, Sylvester&rsquo;s law of inertia, Schur complements, polynomial division, and elementary derivatives, it is a clean candidate for future Lean 4 formalisation.</li>
+<li>Prior-work searches on 29 December 2026 across arXiv, Google Scholar, and Zenodo found no earlier proof or counterexample beyond arXiv:2606.27260v1.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="wastlund-bipartite-matching-mgf-zeros.html"><span>Previous</span>Problem 264</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.200, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

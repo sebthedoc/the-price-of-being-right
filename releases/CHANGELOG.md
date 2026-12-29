@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.200, 29 December 2026, 17:49 UTC
+
+Edition v53.200: New problem 265 (solved in full; Hao Li 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b)): proved both Eqs. (7a) and (7b) for every integer k >= 1 and all real symmetric positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i > 0 and P2d + P2i > 0, plus the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) >= 0 (strict when all four matrices are strictly positive definite). Analytic and matrix-theory proof via symmetric linearization, Sylvester's law of inertia, Schur-complement interlacing, explicit PSD partial fractions, and Cauchy-integral continuity extension; independently audited line by line and verified to 60-70 digit mpmath precision in GATE.md (verdict PASS, ledger V-11311). No Lean 4 formalisation yet; counts: 251 solved, 191 in full and 60 in part.
+
 ## v53.199, 29 December 2026, 17:47 UTC
 
 Edition v53.199: Problem 264 upgrade (part-solved; Johan Wästlund 2026, arXiv:2602.07563, Section 4.2, Conjecture 11): extends the exact floating-point-free proof from k = 4 (v53.198) to k = 5, 6, and 7, showing F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k for all integers m, n >= k (k = 4: 256 pairs; k = 5: M_0 = 20, 996 pairs; k = 6: M_0 = 38, 4,827 pairs; k = 7: M_0 = 50, 5,857 pairs). Independently re-verified without floating point in GATE-k567.md (verdict PASS, ledger wastlund-bipartite-matching-mgf-zeros-k567); Wästlund proves k <= 3 only, no Lean 4 formalisation yet, and k >= 8 remains open; counts: 250 solved, 190 in full and 60 in part.
