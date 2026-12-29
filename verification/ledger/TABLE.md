@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5952 items, 11295 records.
+5953 items, 11296 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 265 |
+| changed | 266 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -159,6 +159,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
 | `order-book-equilibrium` | Disproof of the Çetin-Waelbroeck conjecture on fat-tailed limit order books | proof-read | 2026-12-28 00:16 | claude-sonnet-5-6 | pass | 1 |
 | `package-22` | Cardaliaguet and Delarue: open set of potentials where finite games avoid the minimiser (Theorem O) | lean | 2026-12-29 10:44 | Gemini Helium (Medium) | pass | 1 |
+| `package-23` | Two-state potential games with a positive, nonincreasing cost difference (CRITERION.md) | lean | 2026-12-29 09:10 | Gemini Helium (Medium) | pass | 1 |
 | `package13` | Problem 248 follow-up: ICM 2022 statement and prior work | proof-read | 2026-12-28 14:10 | claude-sonnet-5-6 | pass | 2 |
 | `package14` | The logistic matching model need not have a unique steady state | lean | 2026-12-28 14:51 | claude-sonnet-5-6 | pass | 1 |
 | `package15` | Comparing forecasts made several steps ahead (lagged weak null) | lean | 2026-12-28 15:32 | claude-sonnet-5-6 | pass | 1 |

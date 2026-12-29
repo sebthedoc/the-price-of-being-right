@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.185. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 254: When do finite two-state potential games follow the planner?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 254: When do finite two-state potential games follow the planner?">
+  <meta property="og:description" content="For positive, nonincreasing C^1 cost differences g and cost split beta = 0 or beta >= 1/2 (or 0 < beta < 1/2 with C^3 g and beta outside an explicit set E_g), finite value differences converge to the planner's value derivative z in L^1 if and only if z has no jump. Core failure chain for beta = 0 or beta > 1/2 and g(y) = exp(-4y) is Lean-verified.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/cardaliaguet-delarue-2022-two-state-criterion.html">
+  <meta name="description" content="For positive, nonincreasing C^1 cost differences g and cost split beta = 0 or beta >= 1/2 (or 0 < beta < 1/2 with C^3 g and beta outside an explicit set E_g), finite value differences converge to the planner's value derivative z in L^1 if and only if z has no jump. Core failure chain for beta = 0 or beta > 1/2 and g(y) = exp(-4y) is Lean-verified.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 254</p>
+<h1>Problem 254: When do finite two-state potential games follow the planner?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; Cardaliaguet and Delarue, 2022 &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-two-state-criterion/JOIN23.lean"><code>JOIN23.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-two-state-criterion/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Pierre Cardaliaguet and François Delarue, Selected topics in mean field games, Proceedings of the International Congress of Mathematicians 2022 (DOI 10.4171/ICM2022/17), section 4.3, page 3691. They ask whether the solutions selected by taking the large-N limit in the finite game are minimisers of the control problem, writing "The answer is yes." for two states and "The same result remains open when |E| &ge; 3." This entry is a companion to <a href="cardaliaguet-delarue-2022-selection.html">Problem 252</a> and <a href="cardaliaguet-delarue-2022-open-set.html">Problem 253</a>.</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>For two-state potential games with a positive, nonincreasing, C^1 cost difference g and a split beta &ge; 0 of the cost between the two states, when do the finite games' value differences p_N converge in L^1((0, T) &times; (0, 1)) to the planner's value derivative z?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>Under the hypotheses of Theorem 1, p_N converges to z in L^1((0, T) &times; (0, 1)) if and only if z has no jump there. When beta = 0 or beta &ge; 1/2, this holds for every positive, nonincreasing C^1 cost difference g. When 0 &lt; beta &lt; 1/2, failure is proved for g in C^3 with beta outside an explicit set E_g in (0, 1/2) (empty for constant g, finite for real analytic g, and able to contain an interval for C^infinity g). For g(y) = exp(&minus;4y) and the mean-zero split beta = 1/2, the planner's solution is smooth up to horizon exp(3/2) and has a shock beyond it at share 27/32; for every horizon T &gt; exp(3/2), the finite games fail to converge to the planner, and along every subsequence the deterministic mean field equilibrium paths they select fail to minimise the planner's cost on a set of horizons and initial shares of positive measure (Theorem 4). If g is allowed to change sign, the equivalence fails (Propositions R and S).</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>Nothing is claimed about diffusions, open-loop equilibria, common noise, running costs, potentials of several variables, or positive cost differences that are not monotone. The exclusion of E_g for 0 &lt; beta &lt; 1/2 is sufficient for the direct proof and is not claimed to be necessary for a single g. Theorems 3 and 4 (ii) make statements over horizons and initial shares together, not for each horizon separately. Earlier finite-state theorems cited by the survey (Cecchin, Dai Pra, Fischer and Pelino, arXiv:1810.05492; Bayraktar and Zhang, arXiv:1908.06207) treat particular linear symmetric costs that change sign and are not contradicted.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>Sixteen Lean 4 modules in the published folder (EX23, EXIT, EXITD, FIN, GENG, JOIN23, LIM, LIMD, MZ, MZPLAN, PLAN, PLAN2, PLAN3, PLANU, SEC58, SHARP3) compile cleanly on M4 with exit code 0, zero forbidden tokens (no sorry, admit, native_decide, unsafe, implemented_by, extern, or added axiom), and depend only on the three standard axioms [propext, Classical.choice, Quot.sound]. End-to-end verified theorems include <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-two-state-criterion/JOIN23.lean">JOIN.no_convergence</a> and JOIN.no_convergence_game (Theorem 1 (b) for beta = 0 or beta &gt; 1/2), <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-two-state-criterion/EX23.lean">EX.two_minimisers</a>, EX.no_convergence_0T, EX.ge_data, EX.ge_two_minimisers, and EX.ge_no_convergence (the g(y) = exp(&minus;4y) counterexample for T &gt; exp(3/2), beta = 0 or beta &gt; 1/2), FIN.exists_sys through FIN.nash_reduced, PLAN.value_formula, PLAN.lemma6 through PLAN.birth_window, SHARP.lemma13, SHARP.no_convergence, and SEC58.moving_window_bound / SEC58.caseA_no_convergence / SEC58.caseB_no_convergence (conditional on explicit finite-side hypotheses).</p>
+<p>Two auxiliary files from the gate directory were excluded from publication because they are not verified on M4: L12B.lean (blocked by missing L12.lean) and LIMF.lean (exit code 1 on M4 due to 4 elaboration errors on lines 189, 321, 375, and 380; not imported by the core criterion chain). Paper-only results (not Lean-verified on M4) are Theorem 1 (a), Theorem 1 (b) at beta = 1/2, distributional failure in Theorem 1 (b), E_g finiteness for real analytic g and the C^infinity interval example, the d-state corollary, Theorem 2, Theorem 3, Proposition R, Proposition S and its RK4 numerics, Theorem 4, Proposition P, Lemma 12, and all section 6 numerics. The full manuscript and status list are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-two-state-criterion/PROOF.md">PROOF.md</a>. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed it.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>To our knowledge (literature search of 29 December 2026), earlier proofs that finite Markov-feedback games select the planner's minimiser in two-state models treat linear, symmetric costs where the only discontinuity is a standing one (Cecchin, Dai Pra, Fischer and Pelino, arXiv:1810.05492; Bayraktar and Zhang, arXiv:1908.06207). Related works cited in PROOF.md include Cecchin and Delarue (arXiv:2005.12153), Daudin, Jackson and Seeger (arXiv:2612.15559), Cecchin and Dianetti (arXiv:2602.14842), Delarue and Foguen Tchuendom (arXiv:1808.09137), Hajek and Livesay (arXiv:1903.05788), and Gomes, Velho and Wolfram (arXiv:1403.4217, arXiv:1409.6220). M. Livesay's 2018 Illinois M.S. thesis could not be read due to HTTP 403 on the repository pages and was not checked. If you know an earlier answer, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="cardaliaguet-delarue-2022-open-set.html"><span>Previous</span>Problem 253</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.185, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+=== PLAN ===
+'PLAN.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.weak_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.zval_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.jump_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.lemma6y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.uval_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.isMin_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.zval_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.zval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== SHARP3 ===
+'SHARP.sign_of_lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHARP.no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHARP.lemma13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHARP.no_convergence_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== EXIT ===
+'Exit.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.uval_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.game_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.exit_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== MZ ===
+'MZ.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.Sys.boundP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.values_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.values_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== PLAN2 ===
+'PLAN.test_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.test_only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.lemmaF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.lemma11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.jump_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== EXITD ===
+'Exit.potentialD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.game_boundD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.exit_main_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== PLAN3 ===
+'PLAN.diss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.rh_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.diss_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PLAN.birth_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== GENG ===
+'Exit.sol_nashG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.nash_uniqueG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.reduceG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.lower_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.lower_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== FIN ===
+'FIN.exists_sys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.eq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.eq3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma4_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma4_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma4_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma4_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.lemma4_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.identity4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.Qd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.r_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.large_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.red_nash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FIN.nash_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== SEC58 ===
+'SEC58.moving_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SEC58.caseA_no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SEC58.caseB_no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== MZPLAN ===
+'Exit.plan_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.plan_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.Gstep_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exit.Gsm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== LIM ===
+'LIM.cc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.Fc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.state_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.lam_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.nash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.theoremE_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.solN_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.lam_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.lemmaH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.theoremE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIM.nash_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== PLANU ===
+'PLAN.value_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== LIMD ===
+'LIMD.M4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIMD.M5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIMD.D_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIMD.D_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIMD.z_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== JOIN23 ===
+'JOIN.no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JOIN.no_convergence_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== EX23 ===
+'EX.two_minimisers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EX.no_convergence_0T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EX.ge_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EX.ge_two_minimisers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EX.ge_no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0

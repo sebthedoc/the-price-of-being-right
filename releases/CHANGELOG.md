@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.185, 29 December 2026, 09:10 UTC
+
+Edition v53.185: New problem 254 (Cardaliaguet and Delarue, two-state criterion): for positive, nonincreasing C^1 cost differences g and split beta = 0 or beta >= 1/2 (or 0 < beta < 1/2 with C^3 g and beta outside E_g), finite value differences converge to the planner's value derivative z in L^1 if and only if z has no jump; sixteen core Lean 4 modules verify the failure chain for beta = 0 or beta > 1/2 and the g(y) = exp(-4y) counterexample end-to-end; counts: 240 solved, 187 in full and 53 in part.
+
 ## v53.184, 29 December 2026, 08:44 UTC
 
 Edition v53.184: New problem 253 (Cardaliaguet and Delarue, Theorem O): for every number of states from two upwards there is a C^1-open set of potentials where closed-loop finite potential games stay away from every minimiser of the control problem, with a single player-count threshold for all potentials in the set; counts: 239 solved, 186 in full and 53 in part.
