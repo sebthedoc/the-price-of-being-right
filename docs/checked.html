@@ -51,7 +51,7 @@
 <li>Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.</li>
 <li>A part of the theory is checked by the proof assistant Lean: 75,918 lines in 136 files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.</li>
 <li>Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.</li>
-<li>A public ledger has 11,323 records on 5,980 items. Of the records, 387 say that something failed, and 2,449 say that it passed with changes. In 3,898 of them nobody wrote down which AI model did the check.</li>
+<li>A public ledger has 11,324 records on 5,981 items. Of the records, 387 say that something failed, and 2,449 say that it passed with changes. In 3,898 of them nobody wrote down which AI model did the check.</li>
 <li>Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.</li>
 <li>None of the results that we add has passed a test on market data.</li>
 </ul>
@@ -125,7 +125,7 @@
 <tbody>
 <tr><td><code>pass</code></td><td><span class="phone-label">Meaning: </span>Nothing that must be changed was found.</td><td><span class="phone-label">Records: </span>8,301</td></tr>
 <tr><td><code>pass-with-changes</code></td><td><span class="phone-label">Meaning: </span>The result holds, but the statement, the proof or the wording needs a repair.</td><td><span class="phone-label">Records: </span>2,449</td></tr>
-<tr><td><code>partial</code></td><td><span class="phone-label">Meaning: </span>Only a part was checked, or could be decided.</td><td><span class="phone-label">Records: </span>186</td></tr>
+<tr><td><code>partial</code></td><td><span class="phone-label">Meaning: </span>Only a part was checked, or could be decided.</td><td><span class="phone-label">Records: </span>187</td></tr>
 <tr><td><code>fail</code></td><td><span class="phone-label">Meaning: </span>The item is false, not proved or not usable as it stands.</td><td><span class="phone-label">Records: </span>387</td></tr>
 </tbody>
 </table></div>
@@ -207,13 +207,13 @@
 <p>The <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a> is a file to which records are added, one for each check. It says what was checked, when, how, by which model if that was written down, with what verdict, and in which version of the text. The same content stands as a <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/TABLE.md">table</a>. Records are not edited afterwards. There has been one exception, on 25 December 2026: one statement in each of thirteen records was reworded, and no verdict was changed (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">account</a>). It was begun on 25 December 2026, and 5,767 of its records were entered afterwards from older reports. That is why so many lack a model: the old reports did not name it, and we do not guess.</p>
 <h3 id="one-verification-for-each-result">One verification for each result</h3>
 <p>Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.</p>
-<p>Many records have no fingerprint: 4,328 of the 11,323, nearly all of them entered from older reports. So for 1,817 items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: 1,702 have no fingerprint in the records that decide their state, and for another 115 the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and 2,810 items count as verified. Of all the gaps in the ledger we regard this as the most serious.</p>
+<p>Many records have no fingerprint: 4,328 of the 11,324, nearly all of them entered from older reports. So for 1,817 items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: 1,702 have no fingerprint in the records that decide their state, and for another 115 the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and 2,810 items count as verified. Of all the gaps in the ledger we regard this as the most serious.</p>
 <p>The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.</p>
 <h3 id="kinds-of-check">Kinds of check</h3>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Kind</th><th>What was done</th><th>Records</th><th>Of these failed</th></tr></thead>
 <tbody>
-<tr><td><code>proof-read</code></td><td><span class="phone-label">What was done: </span>A proof or a text was read by a session that did not write it.</td><td><span class="phone-label">Records: </span>6,730</td><td><span class="phone-label">Of these failed: </span>288</td></tr>
+<tr><td><code>proof-read</code></td><td><span class="phone-label">What was done: </span>A proof or a text was read by a session that did not write it.</td><td><span class="phone-label">Records: </span>6,731</td><td><span class="phone-label">Of these failed: </span>288</td></tr>
 <tr><td><code>own-derivation</code></td><td><span class="phone-label">What was done: </span>The reader derived the result again.</td><td><span class="phone-label">Records: </span>1,168</td><td><span class="phone-label">Of these failed: </span>49</td></tr>
 <tr><td><code>source-check</code></td><td><span class="phone-label">What was done: </span>A sentence was compared with its source, inside or outside the project.</td><td><span class="phone-label">Records: </span>2,202</td><td><span class="phone-label">Of these failed: </span>21</td></tr>
 <tr><td><code>program-run</code></td><td><span class="phone-label">What was done: </span>A program was run, or its saved run was entered.</td><td><span class="phone-label">Records: </span>437</td><td><span class="phone-label">Of these failed: </span>8</td></tr>
@@ -234,7 +234,7 @@
 <tr><td><code>repaired, wording only</code></td><td><span class="phone-label">Meaning: </span>The words were changed as asked.</td><td><span class="phone-label">Items: </span>131</td></tr>
 <tr><td><code>repaired, not read again</code></td><td><span class="phone-label">Meaning: </span>The change is in the text, and nobody has read it.</td><td><span class="phone-label">Items: </span>23</td></tr>
 <tr><td><code>changed</code></td><td><span class="phone-label">Meaning: </span>The item passed, and its text or program is no longer the same.</td><td><span class="phone-label">Items: </span>289</td></tr>
-<tr><td><code>repair</code></td><td><span class="phone-label">Meaning: </span>A change was asked for and has not been followed up.</td><td><span class="phone-label">Items: </span>17</td></tr>
+<tr><td><code>repair</code></td><td><span class="phone-label">Meaning: </span>A change was asked for and has not been followed up.</td><td><span class="phone-label">Items: </span>18</td></tr>
 <tr><td><code>open</code></td><td><span class="phone-label">Meaning: </span>The fault is still there, or nobody has found out.</td><td><span class="phone-label">Items: </span>34</td></tr>
 <tr><td><code>failed</code></td><td><span class="phone-label">Meaning: </span>A bad verdict that has not been followed up.</td><td><span class="phone-label">Items: </span>3</td></tr>
 <tr><td><code>withdrawn</code></td><td><span class="phone-label">Meaning: </span>The item was given up.</td><td><span class="phone-label">Items: </span>28</td></tr>
@@ -334,7 +334,7 @@
 <h2 id="what-is-not-done-and-what-can-go-wrong">What is not done and what can go wrong</h2>
 <ul>
 <li><em>No human referee.</em> No independent person has examined the proofs. Against this we can only make examination easy and invite it.</li>
-<li><em>Shared blind spots.</em> Writers and readers are mostly models of one family. Own derivations, counterexamples, programs and Lean help, but they were made by such models too. Only 61 records name a reader from another family. More readings by other models, and by people, would be worth more than further readings by the same one.</li>
+<li><em>Shared blind spots.</em> Writers and readers are mostly models of one family. Own derivations, counterexamples, programs and Lean help, but they were made by such models too. Only 62 records name a reader from another family. More readings by other models, and by people, would be worth more than further readings by the same one.</li>
 <li><em>Most of the theory is not in Lean.</em> The theorems in continuous time, which are the heart of it, rest on prose.</li>
 <li><em>A pass can be wrong.</em> Statements that had been read were later found to be false. More such errors are probably still there.</li>
 <li><em>Speed.</em> Editions follow each other within hours. That shortens the life of a known error, and it lets new ones out. The false theorem told above stood in five editions, for thirteen and a half hours.</li>
@@ -381,7 +381,7 @@ make verify-g1 PYTHON="$PWD/.venv/bin/python -B"</code></pre>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.212, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.213, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

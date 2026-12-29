@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.213, 29 December 2026, 18:42 UTC
+
+Edition v53.213: New problem 277 (solved in part; math.CO, Sig 4/5; Jhon Jader Mira-Albanes 2026, arXiv:2612.29742v1, Section 6, Conjecture 6.6, p. 24): proves real-rootedness of A_bar(G; x, -1) for three infinite families (private-edge even-cycle graphs including unicyclic graphs and cacti via unit-modulus Hermitian matrix H, all K_n via Re((x+i)^n) with roots cot((2j-1)pi/(2n)), and all K_{a,b} via bivariate EGF e^{x(u+v)} cos^2(sqrt(uv)) and cosh^2(sqrt(z)) in LP^+), plus C_4 Branden SOS identities and Remark 6.7 multivariate non-realizability observation. General Conjecture 6.6 remains open. Independently audited in GATE.md (verdict PARTIAL, ledger V-11324); minor odd-cycle phrasing note applied in PROOF.md; no Lean 4 formalisation yet; counts: 263 solved, 192 in full and 71 in part.
+
 ## v53.212, 29 December 2026, 18:41 UTC
 
 Edition v53.212: New problem 276 (solved in full, disproof; math.AG / math.CO, Sig 4/5; Liu, Wei, and Xu 2026, arXiv:2612.38730v1, Conjecture 1.1, p. 3): Conjecture 1.1 on mixed Lorentzianity of Witten r-spin polynomials is false at r = 6. Counterexample 1 (r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), l = 0, kappa_0 = 5) fails for all s >= 595 with det(G_s) = 25(594 - s)/(1296 s) < 0 and explicit orthogonal positive pair at s = 595; Counterexample 2 (r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), l = 0, kappa_0 = 6) fails for all s >= 714 (s_crit = 102009/143). Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted in the tested range. Independently audited in GATE.md (verdict PASS, ledger V-11323); exact verifier included; no Lean 4 formalisation yet; counts: 262 solved, 192 in full and 70 in part.

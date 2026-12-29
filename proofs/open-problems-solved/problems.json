@@ -4730,5 +4730,22 @@
     ],
     "edition": "v53.212",
     "main": "PROOF.md"
+  },
+  {
+    "name": "mira-albanes-tanh-matching-real-rooted",
+    "title": "Does the averaged matching polynomial A_bar(G; x, -1) have only real roots?",
+    "question": "In arXiv:2612.29742v1 [math.CO] (17 Dec 2026), Section 6, Conjecture 6.6, p. 24, Jhon Jader Mira-Albanes conjectures that for every graph G, the polynomial A_bar(G; x, -1) has only real roots.",
+    "source": "Jhon Jader Mira-Albanes",
+    "place": "arXiv:2612.29742v1 [math.CO] (17 Dec 2026), Section 6, Conjecture 6.6, p. 24",
+    "answer": "In part (independently audited in swarm6/gate/mira-albanes/GATE.md, verdict PARTIAL, 29 December 2026; ledger V-11324; no Lean 4 formalisation yet). Proved for three infinite families: (1) all graphs in which every even cycle has a private edge (including all unicyclic graphs and all cacti), via explicit unit-modulus Hermitian matrix H with det(x I_n - H) = A_bar(G; x, -1); (2) all complete graphs K_n, via EGF e^{xt} cos(t) giving A_bar(K_n; x, -1) = Re((x + i)^n) with distinct real roots cot((2j - 1) pi / (2n)), j = 1..n; (3) all complete bipartite graphs K_{a,b}, via bivariate EGF e^{x(u+v)} cos^2(sqrt(uv)) and the LP^+ multiplier sequence from cosh^2(sqrt(z)) applied to the reversed Laguerre polynomial. Also proves C_4 Branden SOS identities for Delta_12 P and Delta_13 P and shows no real skew-symmetric matrix reproduces the multivariate vertex-weighted polynomial of C_4 (Remark 6.7). Supporting search (not independently re-run in the gate audit) found 0 counterexamples across 58 named and 10,856 random graphs. General Conjecture 6.6 remains open.",
+    "theorems": [
+      "paper-only: Family 1 (graphs where every even cycle has a private edge, including unicyclic graphs and cacti): explicit unit-modulus Hermitian H with det(xI - H) = A_bar(G; x, -1)",
+      "paper-only: Family 2 (all complete graphs K_n): A_bar(K_n; x, -1) = Re((x + i)^n) with roots cot((2j - 1) pi / (2n)), j = 1..n",
+      "paper-only: Family 3 (all complete bipartite graphs K_{a,b}): real-rooted for all a, b >= 0 via cos^2(sqrt(uv)) EGF and cosh^2(sqrt(z)) in LP^+",
+      "paper-only: C_4 Branden SOS identities for Delta_12 P and Delta_13 P, and Remark 6.7 multivariate non-realizability on C_4"
+    ],
+    "edition": "v53.213",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

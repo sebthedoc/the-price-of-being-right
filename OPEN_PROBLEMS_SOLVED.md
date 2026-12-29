@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->262<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->70<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->263<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->71<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8017,3 +8017,17 @@ Source: Kefeng Liu, Kaige Wei, and Hao Xu, "Two conjectures on Lorentzian polyno
 *Verification.* Independently audited in `swarm6/gate/liu-wei-xu/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11323`. Exact Python verifier in `proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py`; no Lean 4 formalisation yet.
 
 *Files.* [PROOF.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/PROOF.md), [verify_counterexample.py](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py), [README.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/README.md).
+
+### 277. Does the averaged matching polynomial A_bar(G; x, -1) have only real roots? (part)
+
+Source: Jhon Jader Mira-Albanes, "On matching polynomials and matching matrices of graphs", arXiv:2612.29742v1 (`math.CO`, 17 Dec 2026), Section 6, Conjecture 6.6, p. 24.
+
+*Answer.* In part (independently audited, verdict PARTIAL, ledger V-11324). Three infinite families and two C_4 structural results are proved; general Conjecture 6.6 remains open.
+
+*What is proved.* (1) Family 1: every graph in which each even cycle has a private edge (including all unicyclic graphs and all cacti) satisfies Conjecture 6.6, via an explicit unit-modulus Hermitian matrix H with det(x I_n - H) = A_bar(G; x, -1). (2) Family 2: all complete graphs K_n satisfy A_bar(K_n; x, -1) = Re((x + i)^n) with distinct real roots cot((2j - 1) pi / (2n)), j = 1, ..., n. (3) Family 3: all complete bipartite graphs K_{a,b} have bivariate EGF e^{x(u+v)} cos^2(sqrt(uv)); writing A_bar(K_{a,b}; x, -1) = x^{b-a} q(x^2) for a <= b and applying the LP^+ multiplier sequence from cosh^2(sqrt(z)) to the reversed Laguerre polynomial proves real-rootedness for all a, b >= 0. (4) Exact C_4 Branden sum-of-squares identities for Delta_{12} P and Delta_{13} P, plus the C_4 observation on the multivariate version of Remark 6.7 (no real skew-symmetric matrix matches the vertex-weighted polynomial of C_4). Supporting computational evidence (not independently re-run in the gate audit) found 0 counterexamples across 58 named graphs and 10,856 random connected graphs (plus structured families and L-BFGS-B adversarial stability checks).
+
+*What remains open.* Conjecture 6.6 of arXiv:2612.29742v1 remains open in full generality for graphs whose even cycles share edges arbitrarily.
+
+*Verification.* Independently audited in `swarm6/gate/mira-albanes/GATE.md` (verdict PARTIAL, 29 December 2026) and recorded in `verification/ledger/` as `V-11324`. The minor odd-cycle phrasing note from `GATE.md` is applied cleanly in `PROOF.md`. No Lean 4 formalisation yet.
+
+*Files.* [PROOF.md](proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/PROOF.md), [README.md](proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/README.md).

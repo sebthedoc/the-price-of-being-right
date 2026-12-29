@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.213. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 277: Does the averaged matching polynomial A_bar(G; x, -1) have only real roots?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 277: Does the averaged matching polynomial A_bar(G; x, -1) have only real roots?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PARTIAL, ledger V-11324, no Lean 4 formalisation yet): Conjecture 6.6 of Mira-Albanes (arXiv:2612.29742v1) is proved for three infinite families (private-edge even-cycle graphs including unicyclic graphs and cacti, complete graphs K_n, and complete bipartite graphs K_{a,b}), plus C_4 Branden SOS identities and a Remark 6.7 observation; general Conjecture 6.6 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/mira-albanes-tanh-matching-real-rooted.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PARTIAL, ledger V-11324, no Lean 4 formalisation yet): Conjecture 6.6 of Mira-Albanes (arXiv:2612.29742v1) is proved for three infinite families (private-edge even-cycle graphs including unicyclic graphs and cacti, complete graphs K_n, and complete bipartite graphs K_{a,b}), plus C_4 Branden SOS identities and a Remark 6.7 observation; general Conjecture 6.6 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 277</nav>
+<h1>Problem 277: Does the averaged matching polynomial A&#772;(G; x, &minus;1) have only real roots? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Jhon Jader Mira-Albanes (2026) &middot; <code>math.CO</code> &middot; Sig 4/5 &middot; Edition v53.213 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;On matching polynomials and matching matrices of graphs&rdquo; (<a href="https://arxiv.org/abs/2612.29742">arXiv:2612.29742v1</a>, submitted 17 December 2026, Section 6, Conjecture 6.6, p. 24), Jhon Jader Mira-Albanes conjectures: &ldquo;For every graph G, the polynomial A&#772;(G; x, &minus;1) has only real roots.&rdquo; By Theorem 6.3 (p. 22), A&#772;(G; x, &minus;1) equals the cycle-matching polynomial F<sub>cyc</sub>(G; x, &minus;1, z<sup>*</sup>(&minus;1)) with z<sub>k</sub><sup>*</sup> = 0 for odd k and z<sub>2m</sub><sup>*</sup>(&minus;1) = &minus;2 T<sub>2m&minus;1</sub>/(2m&minus;1)! for even k (so z<sub>4</sub><sup>*</sup>(&minus;1) = &minus;2/3, z<sub>6</sub><sup>*</sup>(&minus;1) = &minus;4/15, z<sub>8</sub><sup>*</sup>(&minus;1) = &minus;34/315), where T<sub>2m&minus;1</sub> &gt; 0 are the tangent numbers from tanh x = &Sigma; t<sub>N</sub> x<sup>N</sup>.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete writeup is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mira-albanes-tanh-matching-real-rooted/PROOF.md">PROOF.md</a>. Three infinite families and two C<sub>4</sub> structural results are proved and independently audited:</p>
+<ul>
+<li>Family 1 (graphs where every even cycle has a private edge, including all unicyclic graphs and all cacti): fix any vertex labelling &lambda; of G and define a unit-modulus Hermitian matrix H with H<sub>uv</sub> = i exp(i &theta;<sub>Z</sub>) on the private edge e<sub>Z</sub> of each even cycle Z of length 2m (where cos(&theta;<sub>Z</sub>) = (&minus;1)<sup>m + invo<sub>&lambda;</sub>(Z)</sup> T<sub>2m&minus;1</sub>/(2m&minus;1)!; this lies in (&minus;1, 1) since T<sub>2m&minus;1</sub>/(2m&minus;1)! &lt; tan(1) &minus; 1 &lt; 0.56 for m &ge; 2) and H<sub>uv</sub> = i on all other edges. In the determinant expansion of det(x I<sub>n</sub> &minus; H), every matching edge contributes &minus;1, every even cycle Z contributes z<sub>2m</sub><sup>*</sup>(&minus;1), and every odd cycle C of length k cancels via (&minus;1)<sup>invo<sub>&lambda;</sub>(C)</sup> (i<sup>k</sup> + (&minus;i)<sup>k</sup>) = 0. Hence A&#772;(G; x, &minus;1) = det(x I<sub>n</sub> &minus; H) is real-rooted.</li>
+<li>Family 2 (all complete graphs K<sub>n</sub>): each k-subset supports (k&minus;1)!/2 undirected k-cycles, giving exponential generating function e<sup>xt</sup> cos(t) = (e<sup>(x+i)t</sup> + e<sup>(x&minus;i)t</sup>)/2. Thus A&#772;(K<sub>n</sub>; x, &minus;1) = Re((x + i)<sup>n</sup>), which has n distinct real roots cot((2j &minus; 1)&pi;/(2n)) for j = 1, ..., n.</li>
+<li>Family 3 (all complete bipartite graphs K<sub>a,b</sub>): the bivariate exponential generating function is e<sup>x(u+v)</sup> cos<sup>2</sup>(&radic;(uv)). Writing A&#772;(K<sub>a,b</sub>; x, &minus;1) = x<sup>b&minus;a</sup> q(x<sup>2</sup>) for a &le; b, the coefficients of the reversed polynomial q&#771;(t) are obtained from the reversed Laguerre polynomial p&#771;(t) by the positive sequence &gamma;<sub>k</sub> whose EGF is cosh<sup>2</sup>(&radic;z) = &Pi;<sub>j&ge;1</sub> (1 + 4z/((2j&minus;1)<sup>2</sup>&pi;<sup>2</sup>))<sup>2</sup> &isin; LP<sup>+</sup>. By the Polya-Schur theorem and Descartes&rsquo; rule of signs, q(y) has all a roots real and strictly positive, so A&#772;(K<sub>a,b</sub>; x, &minus;1) is real-rooted for all a, b &ge; 0.</li>
+<li>C<sub>4</sub> Branden sum-of-squares identities and Remark 6.7 observation: exact multivariate algebra gives &Delta;<sub>12</sub> P = (a<sub>1</sub>(x<sub>3</sub>x<sub>4</sub> &minus; a<sub>3</sub><sup>2</sup>) + (1/3)a<sub>2</sub>a<sub>3</sub>a<sub>4</sub>)<sup>2</sup> + (8/9)a<sub>2</sub><sup>2</sup>a<sub>3</sub><sup>2</sup>a<sub>4</sub><sup>2</sup> &ge; 0 and &Delta;<sub>13</sub> P = (a<sub>1</sub>a<sub>2</sub>x<sub>4</sub> + (1/3)a<sub>3</sub>a<sub>4</sub>x<sub>2</sub>)<sup>2</sup> + (8/9)a<sub>3</sub><sup>2</sup>a<sub>4</sub><sup>2</sup>x<sub>2</sub><sup>2</sup> &ge; 0. On the multivariate version of Remark 6.7, no real skew-symmetric matrix matches the vertex-weighted polynomial of C<sub>4</sub> (matching the x<sub>i</sub>x<sub>j</sub> terms forces a<sub>i</sub><sup>2</sup> = 1 and constant term in {0, 4}, not 4/3), whereas opposite weights a<sub>1</sub> = a<sub>3</sub> = &radic;(1 + 1/&radic;3) and a<sub>2</sub> = a<sub>4</sub> = &radic;(1 &minus; 1/&radic;3) match the univariate polynomial.</li>
+<li>Supporting computational search (not independently re-run in the gate audit): 0 counterexamples across 58 named graphs and 10,856 random connected graphs (7,583 general on 8 to 11 vertices and 3,273 bipartite), plus structured families and L-BFGS-B adversarial stability checks.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Conjecture 6.6 of arXiv:2612.29742v1 remains open in full generality for graphs whose even cycles share edges arbitrarily. The paper verifies connected graphs with at most 7 vertices and graphs with no even cycles (Corollary 6.5); none of the three infinite-family real-rootedness proofs above appears in arXiv:2612.29742v1 or follow-ups found as of 29 December 2026.</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/mira-albanes/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11324</code>.</li>
+<li>All three infinite-family proofs, the C<sub>4</sub> Branden SOS identities, and the C<sub>4</sub> Remark 6.7 observation passed independent mathematical and exact computational audit (Faddeev-LeVerrier checks up to error 5.35e&minus;15, exact rational checks for K<sub>1</sub>..K<sub>6</sub> and K<sub>a,b</sub> with a + b &le; 9, and exact Sturm sequence checks for 1 &le; a &le; b &le; 5).</li>
+<li>The minor odd-cycle phrasing note from <code>GATE.md</code> (including the factor (&minus;1)<sup>invo<sub>&lambda;</sub>(C)</sup>) is applied cleanly in <code>PROOF.md</code>.</li>
+<li>The large-scale counterexample searches (58 named graphs, 10,856 random graphs, structured families, and L-BFGS-B tests) were not independently re-run in the gate audit.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+</ul>
+<p>The proofs and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="liu-wei-xu-witten-mixed-lorentzianity.html"><span>Previous</span>Problem 276</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.213, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
