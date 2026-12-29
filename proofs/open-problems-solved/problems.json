@@ -4359,5 +4359,30 @@
     ],
     "edition": "v53.188",
     "main": "WavesComplete.lean"
+  },
+  {
+    "name": "ehs-endogenous-dividends-fixmix",
+    "title": "Do fix-mix strategies outperform all competitors under endogenous concave dividends?",
+    "question": "In the long-lived Evstigneev-Hens-Schenk-Hoppe (EHS) asset market model with i.i.d. states, investment rate rho in [0, 1), and strictly positive, nondecreasing, concave endogenous dividend functions D_k(s, b_k) depending on aggregate market wealth share b_k, does the fixed-point fix-mix strategy lambda* survive and dominate other strategies?",
+    "source": "R. Amir, I. V. Evstigneev, T. Hens, V. Potapova, and K. R. Schenk-Hoppe",
+    "place": "PNAS 118(26), e2016514118 (June 2021), section Model and Results",
+    "answer": "In part: for every K >= 2, state space S, and strictly positive, nondecreasing, concave share-dependent dividend family D_k(s, .) on [0, 1], the short-lived growth factor satisfies log R_0(s, b) >= 1 - z(s) pointwise, strictly for b != lambda* with b_k > 0, giving E[log R_0(s, b)] > 0. Analytically, this implies a.s. survival against all adapted competitors for rho = 0 and a.s. survival and dominance against all fix-mix competitors for rho in [0, 1). EhsGlobal.lean verifies the pointwise inequality, concave dividend corollary, and finite-state positive expected drift for b_k > 0. The long-lived case rho in (0, 1) against arbitrary adapted competitors remains open. Full-text browser checks of PNAS 2021 (share vs absolute wealth) and AOR 2026 (s10479-023-05689-5) have not yet been done.",
+    "theorems": [
+      "EhsGlobal.core_log_ineq",
+      "EhsGlobal.core_log_ineq_strict",
+      "EhsGlobal.endpoint_bound",
+      "EhsGlobal.endpoint_bound_strict_of_alpha_eq_one",
+      "EhsGlobal.endpoint_bound_strict_of_alpha_ne_one",
+      "EhsGlobal.pointwise_ineq",
+      "EhsGlobal.pointwise_ineq_strict",
+      "EhsGlobal.concave_tRatio_bounds",
+      "EhsGlobal.R0_eq_ratio",
+      "EhsGlobal.concave_pointwise_strict",
+      "EhsGlobal.concave_expected_log_drift_pos",
+      "EhsGlobal.example_expected_log_drift_pos"
+    ],
+    "edition": "v53.189",
+    "main": "EhsGlobal.lean",
+    "part": true
   }
 ]

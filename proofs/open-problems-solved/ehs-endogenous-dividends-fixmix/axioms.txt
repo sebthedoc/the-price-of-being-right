@@ -1,0 +1,16 @@
+# Axiom audit for EhsGlobal.lean (sha256: 9670a559405c40725eeade4cc6ea7796f64f4a01ac184c9143fd654a72bb6484)
+# Command: sh wave216-open-problem/lean_slot.sh swarm6/gate/ehs-endogenous/lean/EhsGlobal.lean (exit 0)
+# Keyword scan (sorry, admit, native_decide, axiom, unsafe, implemented_by, extern): 0 matches
+
+EhsGlobal.core_log_ineq: [propext, Classical.choice, Quot.sound]
+EhsGlobal.core_log_ineq_strict: [propext, Classical.choice, Quot.sound]
+EhsGlobal.endpoint_bound: [propext, Classical.choice, Quot.sound]
+EhsGlobal.endpoint_bound_strict_of_alpha_eq_one: [propext, Classical.choice, Quot.sound]
+EhsGlobal.endpoint_bound_strict_of_alpha_ne_one: [propext, Classical.choice, Quot.sound]
+EhsGlobal.pointwise_ineq: [propext, Classical.choice, Quot.sound]
+EhsGlobal.pointwise_ineq_strict: [propext, Classical.choice, Quot.sound]
+EhsGlobal.concave_tRatio_bounds: [propext, Classical.choice, Quot.sound]
+EhsGlobal.R0_eq_ratio: [propext, Classical.choice, Quot.sound]
+EhsGlobal.concave_pointwise_strict: [propext, Classical.choice, Quot.sound]
+EhsGlobal.concave_expected_log_drift_pos: [propext, Classical.choice, Quot.sound]
+EhsGlobal.example_expected_log_drift_pos: [propext, Classical.choice, Quot.sound]

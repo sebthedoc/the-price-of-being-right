@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.189. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 257: Do fix-mix strategies outperform all competitors under endogenous concave dividends?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 257: Do fix-mix strategies outperform all competitors under endogenous concave dividends?">
+  <meta property="og:description" content="In part: for every number of assets K >= 2, finite or measurable state space S, and strictly positive, nondecreasing, concave share-dependent dividends D_k(s, b_k), the short-lived growth factor satisfies log R_0(s, b) >= 1 - z(s) pointwise, strictly for b != lambda*, yielding E[log R_0] > 0. Pointwise inequality and finite-state expected drift for b_k > 0 are Lean-verified; the long-lived adapted-competitor case remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/ehs-endogenous-dividends-fixmix.html">
+  <meta name="description" content="In part: for every number of assets K >= 2, finite or measurable state space S, and strictly positive, nondecreasing, concave share-dependent dividends D_k(s, b_k), the short-lived growth factor satisfies log R_0(s, b) >= 1 - z(s) pointwise, strictly for b != lambda*, yielding E[log R_0] > 0. Pointwise inequality and finite-state expected drift for b_k > 0 are Lean-verified; the long-lived adapted-competitor case remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 257</p>
+<h1>Problem 257: Do fix-mix strategies outperform all competitors under endogenous concave dividends?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; Amir, Evstigneev, Hens, Potapova, and Schenk-Hoppe, 2021 &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/EhsGlobal.lean"><code>EhsGlobal.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>R. Amir, I. V. Evstigneev, T. Hens, V. Potapova, and K. R. Schenk-Hoppe, Evolution in pecunia, PNAS 118(26), e2016514118 (June 2021), PMC8255991, doi:10.1073/pnas.2016514118. In the section Model and Results, the authors conjecture that in i.i.d. environments fix-mix strategies typically outperform all other strategies, noting that a proof is not available at that point.</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>In the long-lived Evstigneev-Hens-Schenk-Hoppe (EHS) asset market model with i.i.d. states, investment rate rho in [0, 1), and strictly positive, nondecreasing, concave endogenous dividend functions D_k(s, b_k) depending on aggregate market wealth share b_k, does the fixed-point fix-mix strategy lambda* (satisfying lambda*_k = E[d_rel_k(s, lambda*)]) survive and dominate other strategies?</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>For every number of assets K &ge; 2, every state space S, and every family of strictly positive, nondecreasing, concave functions y &rarr; D_k(s, y) on [0, 1] (differentiability and strict monotonicity are not required), let d_k(s) = d_rel_k(s, lambda*), x_k = b_k / lambda*_k, and z(s) = sum_k d_k(s) x_k. For every aggregate portfolio b in Delta^K with b_k &gt; 0, the short-lived one-step growth factor R_0(s, b) satisfies the pointwise lower bound log R_0(s, b) &ge; 1 &minus; z(s), with strict inequality whenever b &ne; lambda*. Taking expectations using E[d_k(s)] = lambda*_k gives E[log R_0(s, b)] &gt; 0 for all b &ne; lambda*.</p>
+<p>Analytically, this yields almost sure survival of lambda* against every adapted competitor when rho = 0 (short-lived assets), and almost sure survival and dominance against every constant fix-mix competitor when rho in [0, 1). The long-lived case rho in (0, 1) against arbitrary adapted competitors remains open.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>The Lean 4 module <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/EhsGlobal.lean">EhsGlobal.lean</a> compiles with exit code 0 via wave216-open-problem/lean_slot.sh, has zero forbidden keywords (no sorry, admit, native_decide, axiom, unsafe, implemented_by, or extern), and depends strictly on the three standard axioms [propext, Classical.choice, Quot.sound] (see <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/axioms.txt">axioms.txt</a>). Lean verifies:</p>
+<ul>
+<li>Core inequality: core_log_ineq and core_log_ineq_strict.</li>
+<li>Endpoint bound: endpoint_bound, endpoint_bound_strict_of_alpha_eq_one, and endpoint_bound_strict_of_alpha_ne_one.</li>
+<li>Main pointwise inequality: pointwise_ineq and pointwise_ineq_strict.</li>
+<li>Concave dividend corollary and finite-state positive expected drift (for finite S, finite K, and b_k &gt; 0): concave_tRatio_bounds, R0_eq_ratio, concave_pointwise_strict, and concave_expected_log_drift_pos.</li>
+<li>Concrete non-vacuous example (K = 2, S = 2, state-dependent dividends): example_expected_log_drift_pos.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Analytic / paper-only</h2>
+<p>The following parts are analytic only and are not formalized in Lean: extension of the expectation step to general measurable state spaces S, the boundary case b_k = 0 (giving +infinity), the rho in (0, 1) fix-mix reduction R_rho = 1 + gamma_t (R_0 &minus; 1) with gamma_t in (0, 1], and the Doob martingale convergence argument yielding almost sure survival and dominance. The full analytic proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ehs-endogenous-dividends-fixmix/PROOF.md">PROOF.md</a>.</p>
+</section>
+<section class="section-card"><h2>What remains open and caveats</h2>
+<p>Long-lived assets (rho in (0, 1)) against arbitrary adapted competitors mu_t remain open because the next-period aggregate share b_{t+1} depends on mu_{t+1} and does not collapse to the scalar convex combination used for fix-mix competitors.</p>
+<p>Two full-text literature checks remain open before any external publication claim: a browser check of Amir et al. (PNAS 2021, e2016514118) to confirm whether D_k is written strictly as a function of market wealth share b_{t,k} in [0, 1] or of absolute wealth invested w_{t,k}, and a browser check of Evstigneev, Tokaeva, Vanaei, and Zhitlukhin (Annals of Operations Research 367, 461-481, 2026; online November 2023, doi:10.1007/s10479-023-05689-5) to confirm it does not already prove this survival or dominance result for the same long-lived concave endogenous-dividend model. Related work includes Evstigneev, Hens, and Vanaei (Journal of Bioeconomics 25, 117-143, 2023) and Zhitlukhin (arXiv:2101.09777, 2021). The work and gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="cardaliaguet-delarue-2022-travelling-waves.html"><span>Previous</span>Problem 256</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.189, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

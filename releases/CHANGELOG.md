@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.189, 29 December 2026, 16:23 UTC
+
+Edition v53.189: New problem 257 (part-solved; Amir, Evstigneev, Hens, Potapova, and Schenk-Hoppe 2021, EHS endogenous concave dividends): for K >= 2, state space S, and strictly positive, nondecreasing, concave share-dependent dividends D_k(s, b_k) on [0, 1], log R_0(s, b) >= 1 - z(s) pointwise, strictly for b != lambda* with b_k > 0, giving E[log R_0] > 0; EhsGlobal.lean verifies the pointwise inequality, concave corollary, finite-state positive expected drift for b_k > 0, and a concrete K = 2, S = 2 example with strictly [propext, Classical.choice, Quot.sound]; general measurable S, b_k = 0, rho in (0, 1) fix-mix reduction, and Doob martingale convergence are analytic/paper-only; long-lived adapted competitors remain open; PNAS 2021 and AOR 2026 full-text browser checks not yet done; counts: 243 solved, 189 in full and 54 in part.
+
 ## v53.188, 29 December 2026, 16:15 UTC
 
 Edition v53.188: New problem 256 (Cardaliaguet and Delarue, travelling waves and selection in two-state potential games): under Assumption G(T) and beta >= 0, finite two-state Markov-feedback potential games converge to a limit with finitely many fronts moving at the unique travelling wave speed spd = p_l S; Waves.lean, WavesExist.lean, and WavesComplete.lean verify section 6.2 Lemmas 3 and 4, section 3 speed identity, and comparison on Z on M4; Theorems 1 to 5, corollaries, Lemmas 1, 2, 5, 6, 7, finite-interval comparison, and sections 7 to 8 are paper-only (blind-audited, zero serious errors); Livesay (2018) cleared; Hou and LeFloch (1994) not opened; counts: 242 solved, 189 in full and 53 in part.
