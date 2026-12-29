@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.224, 29 December 2026, 19:53 UTC
+
+Edition v53.224: New problem 288 (solved in full; disproof; math.OC, Sig 4/5; Vitali Pirau and Roland Hildebrand 2026, arXiv:2612.13010v1, Theorem 2 eq. (12) and Section 4.1 p. 14): exact analytic disproof of Chares's conjecture for the scaled universal barrier kappa(p) U_p on the 3D p-norm cone P_{p,2} for every p in (1, inf) \ {2}. The script verify_chares.py interval-certifies p = 3/2, w = (5, 4, 0), h = (1, 1, 0) with R in [0.75146793514537, 0.75534508824955] > 3/4 (p = 3 and 4 return INCONCLUSIVE at n_left = 2400). A separate prior disproof in the literature concerned the 3D power cone, a different cone from P_{p,2}. Audited in GATE.md (verdict PASS, ledger V-11335; no Lean 4 yet); counts: 274 solved (194 in full, 80 in part; 277 entries, 28 disagreements unchanged). [Release notes](RELEASE_NOTES_v53.224.md)
+
 ## v53.223, 29 December 2026, 19:40 UTC
 
 Edition v53.223: New problem 287 (solved in part; math.CO, Sig 5/5; Romain Bourneuf, Alex Crane, Dylan McKellips, Blair D. Sullivan, and Stephan Thomasse 2026, arXiv:2612.27179v1, Conjecture 1): proves polynomial clique aggregation for (K_a + K_b)-free graphs (Theorem 1) and uniformly strong aggregation for (K_1 + K_b)-free graphs (Theorem 2), outside all frameworks in arXiv:2612.27179v1 when max(a, b) >= 3. Audited in GATE.md (verdict PASS, ledger V-11334; no Lean 4 yet); minor prose typo in original report Lemma parenthetical (x < a -> x < a - 1) corrected in PROOF.md. Conjecture 1 remains open; counts: 273 solved (193 in full, 80 in part; 276 entries, 28 disagreements unchanged). [Release notes](RELEASE_NOTES_v53.223.md)

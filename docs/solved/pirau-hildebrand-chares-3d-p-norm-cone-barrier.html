@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.224. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 288: Is Chares's scaled universal barrier self-concordant on the 3D p-norm cone?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 288: Is Chares's scaled universal barrier self-concordant on the 3D p-norm cone?">
+  <meta property="og:description" content="Solved in full (disproof, independently audited, verdict PASS, ledger V-11335, no Lean 4 formalisation yet): Chares's conjecture for the scaled universal barrier kappa(p) U_p on the 3D p-norm cone P_{p,2} is false for every p in (1, inf) \ {2}, with an interval-certified counterexample at p = 3/2.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html">
+  <meta name="description" content="Solved in full (disproof, independently audited, verdict PASS, ledger V-11335, no Lean 4 formalisation yet): Chares's conjecture for the scaled universal barrier kappa(p) U_p on the 3D p-norm cone P_{p,2} is false for every p in (1, inf) \ {2}, with an interval-certified counterexample at p = 3/2.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 288</nav>
+<h1>Problem 288: Is Chares&rsquo;s scaled universal barrier self-concordant on the 3D p-norm cone? <span class="badge badge-whole">whole</span></h1>
+<p class="problem-meta">Vitali Pirau and Roland Hildebrand, &ldquo;Improving the lower bound on the barrier parameter&rdquo;, <a href="https://arxiv.org/abs/2612.13010">arXiv:2612.13010v1</a> (math.OC, 8 December 2026), Theorem 2 (eq. (12), p. 12) and Section 4.1 (p. 14). Significance 4/5. Audited in <code>swarm6/gate/pirau-chares/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026; ledger <code>V-11335</code>).</p>
+<section class="section-card"><h2>The open question</h2>
+<p>In Section 4.1 (p. 14) of <a href="https://arxiv.org/abs/2612.13010">arXiv:2612.13010v1</a>, Pirau and Hildebrand state Chares&rsquo;s conjecture for the 3-dimensional p-norm cone P<sub>p,2</sub> = &#123;(t, x<sub>1</sub>, x<sub>2</sub>) &isin; R &times; R<sup>2</sup> : t &ge; (|x<sub>1</sub>|<sup>p</sup> + |x<sub>2</sub>|<sup>p</sup>)<sup>1/p</sup>&#125;. Letting U<sub>p</sub> denote the unscaled universal barrier of P<sub>p,2</sub> with logarithmic homogeneity U<sub>p</sub>(&lambda; t, &lambda; x) = U<sub>p</sub>(t, x) &minus; 3 log &lambda;, Chares proposed the scaled function &kappa;(p) U<sub>p</sub> where &kappa;(p) = p/(2p &minus; 1) for 1 &lt; p &le; 2 and &kappa;(p) = p/(p + 1) for 2 &le; p &lt; &infin;, matching the Theorem 2 lower bound b<sub>p</sub> = 3 &kappa;(p). The conjecture asks whether &kappa;(p) U<sub>p</sub> is self-concordant on P<sub>p,2</sub>.</p>
+<p>A separate prior disproof in the literature refuted Chares&rsquo;s conjecture for the 3-dimensional power cone, which is a different cone from P<sub>p,2</sub>. Paper arXiv:2612.13010v1 (8 December 2026) presents Chares&rsquo;s conjecture on P<sub>p,2</sub> as open.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete analytic disproof and numerical scripts are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier/PROOF.md">PROOF.md</a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier/verify_chares.py">verify_chares.py</a>, and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier/verify_independent.py">verify_independent.py</a>.</p>
+<ul>
+<li>Exact analytic disproof for every p &isin; (1, &infin;) \ &#123;2&#125;: reducing U<sub>p</sub> on the slice x<sub>2</sub> = 0 to the 1D integral G<sub>p</sub>(s) = &int;<sub>0</sub><sup>1</sup> f<sub>q</sub>(w) (w + s(1 &minus; w))<sup>&minus;3</sup> dw in null coordinates (where 1/p + 1/q = 1, &alpha; = 1/q = 1 &minus; 1/p, f<sub>q</sub>(w) = (1 &minus; |2w &minus; 1|<sup>q</sup>)<sup>&alpha;</sup>), we decompose G<sub>p</sub>(s) = A<sub>p</sub> s<sup>&minus;a</sup> + H<sub>p</sub>(s) using the exact two-order comparison kernel g<sub>q</sub>(w) = (2q)<sup>&alpha;</sup> w<sup>&alpha;</sup> (1 &minus; w)<sup>1 &minus; &alpha;</sup> with a = 1 + 1/p &isin; (1, 2).</li>
+<li>Strict sign of &Delta;<sub>q</sub> = f<sub>q</sub> &minus; g<sub>q</sub> on (0, 1): Bernoulli&rsquo;s inequality shows &Delta;<sub>q</sub>(w) &gt; 0 for 1 &lt; p &lt; 2 and &Delta;<sub>q</sub>(w) &lt; 0 for 2 &lt; p &lt; &infin; (while &Delta;<sub>2</sub> = 0 identically).</li>
+<li>Dominated convergence gives lim<sub>s &rarr; 0<sup>+</sup></sub> H<sub>p</sub>(s) = B<sub>p</sub> (finite, with the same strict sign as &Delta;<sub>q</sub>) and lim<sub>s &rarr; 0<sup>+</sup></sub> s<sup>k</sup> H<sub>p</sub><sup>(k)</sup>(s) = 0 for all k &ge; 1.</li>
+<li>Asymptotic violation of R<sub>p</sub><sup>+</sup> &le; &kappa;(p): with &epsilon;<sub>p</sub> = B<sub>p</sub>/A<sub>p</sub> and b = 2 &minus; 1/p, for 2 &lt; p &lt; &infin; we obtain R<sub>p</sub><sup>+</sup>(s) = (1/a)(1 &minus; (a<sup>2</sup> &minus; 1) &epsilon;<sub>p</sub> s<sup>a</sup> + o(s<sup>a</sup>)) &gt; &kappa;(p) as s &rarr; 0<sup>+</sup>; for 1 &lt; p &lt; 2 we obtain R<sub>p</sub><sup>+</sup>(S) = (1/b)(1 + (a(a<sup>2</sup> &minus; 1)/b) &epsilon;<sub>p</sub> S<sup>&minus;a</sup> + o(S<sup>&minus;a</sup>)) &gt; &kappa;(p) as S &rarr; +&infin;.</li>
+<li>Interval-certified counterexample at p = 3/2 (verify_chares.py, mpmath.iv, 50 digits): at q = 3, &kappa;(3/2) = 3/4, w = (5, 4, 0), h = (1, 1, 0), we obtain D<sup>2</sup> U<sub>3/2</sub> &isin; [0.0680976410687, 0.0681320820706], D<sup>3</sup> U<sub>3/2</sub> &isin; [&minus;0.0308887833384, &minus;0.0308327821257], and R<sub>3/2</sub>(w, h) &isin; [0.75146793514537, 0.75534508824955], so R<sub>3/2</sub> &minus; 3/4 &ge; +0.001467935145 &gt; 0. At p = 3 and p = 4 with n<sub>left</sub> = 2400, verify_chares.py returns INCONCLUSIVE (intervals straddle &kappa;).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Theorem 2 of arXiv:2612.13010v1 proves the necessary lower bound &nu;<sub>opt</sub>(P<sub>p,2</sub>) &ge; b<sub>p</sub> = 3 &kappa;(p). This disproof rules out self-concordance of &kappa;(p) U<sub>p</sub> for every p &isin; (1, &infin;) \ &#123;2&#125;, but does not determine whether some other barrier (or a larger multiple of U<sub>p</sub>) achieves &nu;<sub>opt</sub>(P<sub>p,2</sub>) = b<sub>p</sub>. No Lean 4 formalisation exists yet.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/pirau-chares/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11335</code>. Verbatim definitions, Theorem 2, and Chares&rsquo;s conjecture were checked directly against the LaTeX source of arXiv:2612.13010v1. Both <code>verify_chares.py</code> (interval certification at p = 3/2; p = 3 and p = 4 return INCONCLUSIVE at n<sub>left</sub> = 2400) and <code>verify_independent.py</code> (50-digit mpmath finite differences vs analytic moments, agreeing to better than 2 &times; 10<sup>&minus;13</sup>; p = 2 yields R = 2/3 to 1.6 &times; 10<sup>&minus;13</sup>) were executed independently, along with an independent 2D quadrature check matching the 1D integral to 15 digits.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="bourneuf-hereditary-clique-aggregation.html"><span>Previous</span>&larr; 287. Is every strict hereditary graph class polynomially clique-aggregating?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.224, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
