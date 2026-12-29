@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5979 items, 11322 records.
+5980 items, 11323 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 288 |
+| changed | 289 |
 | repair | 17 |
 | failed | 3 |
 | open | 34 |
@@ -164,6 +164,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `li-split-cif-even-order-convexity` | Full proof of Hao Li Split CIF arbitrary even-order convexity conjecture (arXiv:2606.27260, Problem 265) | proof-read | 2026-12-29 17:49 | gemini-helium-medium | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
 | `liu-2026-asymmetric-learning-rate` | Liu 2612.00118: asymmetric learning rate frontier | lean | 2026-12-28 04:37 | claude-sonnet-5-6 | pass | 1 |
+| `liu-wei-xu-witten-mixed-lorentzianity` | Mixed Lorentzianity for Witten r-spin numbers (arXiv:2612.38730v1, Conjecture 1.1): full disproof at r = 6 for all s >= 595 (CE1) and all s >= 714 (CE2) (Problem 276) | proof-read | 2026-12-29 18:41 | gemini-helium-medium | pass | 1 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |

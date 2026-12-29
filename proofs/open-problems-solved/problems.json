@@ -4716,5 +4716,19 @@
     "edition": "v53.211",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "liu-wei-xu-witten-mixed-lorentzianity",
+    "title": "Is the mixed (psi, kappa, lambda) Witten r-spin polynomial Lorentzian for all s, l >= 0?",
+    "question": "In arXiv:2612.38730v1 [math.AG] (cross-listed math.CO, 23 Dec 2026), Conjecture 1.1, p. 3, Liu, Wei, and Xu conjecture that the generating polynomial F_{g,a;s,l}^{(r)}(x_1, ..., x_n, y_1, ..., y_s, z_1, ..., z_l) of mixed intersection numbers of Witten's r-spin class with psi-, kappa-, and Hodge classes is Lorentzian for all s, l >= 0.",
+    "source": "Kefeng Liu, Kaige Wei, and Hao Xu",
+    "place": "arXiv:2612.38730v1 [math.AG] (23 Dec 2026), Conjecture 1.1, p. 3",
+    "answer": "No (full disproof, independently audited in swarm6/gate/liu-wei-xu/GATE.md, verdict PASS, 29 December 2026; ledger V-11323; no Lean 4 formalisation yet). Counterexample 1: r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), c = 2, d = 2, l = 0, kappa_0 = 5 breaks Lorentzianity for every integer s >= 595, with exact reduced Gram determinant det(G_s) = 25(594 - s)/(1296 s) < 0 (det(G_594) = 0, det(G_595) = -5/154224) and explicit orthogonal positive pair e_0 = (1,0,0), w = (13487/21417, 1, -10710/7139) giving q(e_0,e_0) = 27 and q(w,w) = 5/257004 at s = 595. Counterexample 2: r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), c = 3, d = 2, l = 0, kappa_0 = 6 breaks for every s >= 714 (s_crit = 102009/143, det(G_713) = 30625/449087328 > 0, det(G_714) = -5425/42830208 < 0, minor(0,1) = -1190105/46656 < 0). Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted in the tested range (1,585 lists, 1,874 Hessians, 0 counterexamples).",
+    "theorems": [
+      "paper-only: Counterexample 1 (r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), l = 0, kappa_0 = 5): det(G_s) = 25(594 - s)/(1296 s) < 0 for all s >= 595; explicit orthogonal positive pair at s = 595",
+      "paper-only: Counterexample 2 (r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), l = 0, kappa_0 = 6): s_crit = 102009/143; fails for all s >= 714"
+    ],
+    "edition": "v53.212",
+    "main": "PROOF.md"
   }
 ]

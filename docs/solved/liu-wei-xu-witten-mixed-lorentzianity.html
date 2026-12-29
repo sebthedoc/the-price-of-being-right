@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.212. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 276: Is the mixed (psi, kappa, lambda) Witten r-spin polynomial Lorentzian for all s, l &ge; 0?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 276: Is the mixed (psi, kappa, lambda) Witten r-spin polynomial Lorentzian for all s, l >= 0?">
+  <meta property="og:description" content="Solved in full (disproof, independently audited, verdict PASS, no Lean 4 formalisation yet): Conjecture 1.1 of Liu, Wei, and Xu (arXiv:2612.38730v1) fails for all s >= 595 at r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), l = 0, kappa_0 = 5, and for all s >= 714 at r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), l = 0, kappa_0 = 6.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/liu-wei-xu-witten-mixed-lorentzianity.html">
+  <meta name="description" content="Solved in full (disproof, independently audited, verdict PASS, no Lean 4 formalisation yet): Conjecture 1.1 of Liu, Wei, and Xu (arXiv:2612.38730v1) fails for all s >= 595 at r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), l = 0, kappa_0 = 5, and for all s >= 714 at r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), l = 0, kappa_0 = 6.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 276</nav>
+<h1>Problem 276: Is the mixed (psi, kappa, lambda) Witten r-spin polynomial Lorentzian for all s, l &ge; 0? <span class="badge badge-whole">whole</span></h1>
+<p class="problem-meta">Kefeng Liu, Kaige Wei, and Hao Xu (2026) &middot; <code>math.AG</code> / <code>math.CO</code> &middot; Sig 4/5 &middot; Edition v53.212 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py">verify_counterexample.py</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Two conjectures on Lorentzian polynomial and balancing inequality for Witten r-spin numbers&rdquo; (<a href="https://arxiv.org/abs/2612.38730">arXiv:2612.38730v1</a>, submitted 23 December 2026, Conjecture 1.1, p. 3), Liu, Wei, and Xu conjecture that for every spin order r &ge; 2, genus g, markings a = (a<sub>1</sub>, ..., a<sub>n</sub>), and all integers s, l &ge; 0, the mixed generating polynomial F<sub>g,a;s,l</sub><sup>(r)</sup>(x<sub>1</sub>, ..., x<sub>n</sub>, y<sub>1</sub>, ..., y<sub>s</sub>, z<sub>1</sub>, ..., z<sub>l</sub>) of Witten r-spin intersection numbers with psi-, kappa-, and Hodge classes is Lorentzian.</p>
+</section>
+<section class="section-card"><h2>What is proved (full disproof)</h2>
+<p>Conjecture 1.1 is false. The complete writeup is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/PROOF.md">PROOF.md</a>, with standalone exact verifier <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py">verify_counterexample.py</a> (Python 3 stdlib, exact <code>fractions.Fraction</code> arithmetic). Both counterexamples occur at r = 6, the smallest spin order left open by Theorem 6.1(3) (which proves Conjecture 1.1 for 2 &le; r &le; 5 in genera 0 and 1):</p>
+<ul>
+<li>Counterexample 1 (primary): r = 6, g = 0, n = 7, a = (2, 2, 2, 2, 2, 2, 4), c = 2, d = 2, l = 0, &kappa;<sub>0</sub> = 2g &minus; 2 + n = 5. The eight exact intersection numbers against W<sup>6</sup><sub>0,7</sub>(a) are 1/3, 5/6, 1/2, 7/36, 20/9, 25/18, 235/36, and 25/36. Under the nonnegative linear specialization x<sub>1</sub> = ... = x<sub>6</sub> = u/5, x<sub>7</sub> = v/5, y<sub>1</sub> = ... = y<sub>s</sub> = w/s, the 3 &times; 3 reduced Gram matrix G<sub>s</sub> of &kappa;<sub>0</sub><sup>2&minus;s</sup> H<sub>s</sub> has entries G<sub>s</sub>[0][0] = 27, G<sub>s</sub>[0][1] = 3, G<sub>s</sub>[0][2] = 40/3, G<sub>s</sub>[1][1] = 7/36, G<sub>s</sub>[1][2] = 25/18, and G<sub>s</sub>[2][2] = 235/36 &minus; 55/(18 s). Its exact determinant is det(G<sub>s</sub>) = 25(594 &minus; s)/(1296 s). For every integer s &ge; 595, det(G<sub>s</sub>) &lt; 0 (det(G<sub>594</sub>) = 0, det(G<sub>595</sub>) = &minus;5/154224), G<sub>s</sub>[0][0] = 27 &gt; 0, and the leading 2 &times; 2 minor is &minus;15/4 &lt; 0, so G<sub>s</sub> has signature (2, 1). By Cauchy interlacing (or Sylvester&rsquo;s law of inertia), the full (7 + s) &times; (7 + s) Hessian has at least two positive eigenvalues. Explicitly, at s = 595 the vectors e<sub>0</sub> = (1, 0, 0) and w = (13487/21417, 1, &minus;10710/7139) satisfy q(e<sub>0</sub>, e<sub>0</sub>) = 27 &gt; 0, q(e<sub>0</sub>, w) = 0, and q(w, w) = 5/257004 &gt; 0.</li>
+<li>Counterexample 2: r = 6, g = 0, n = 8, a = (1, 3, 3, 3, 3, 3, 3, 3), c = 3, d = 2, l = 0, &kappa;<sub>0</sub> = 2g &minus; 2 + n = 6. The analogous 3 &times; 3 reduced Gram matrix has critical threshold s<sub>crit</sub> = 102009/143 (approximately 713.349650), with det(G<sub>713</sub>) = 30625/449087328 &gt; 0, det(G<sub>714</sub>) = &minus;5425/42830208 &lt; 0, and leading 2 &times; 2 minor &minus;1190105/46656 &lt; 0, so F<sub>0,a;s,0</sub><sup>(6)</sup> fails Lorentzianity for every integer s &ge; 714.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Scope note</h2>
+<p>Both counterexamples use mixed (psi, kappa) polynomials with l = 0 and large s, outside the finite checks in Section 11 of arXiv:2612.38730v1 (which cover mixed integrals only for n &le; 5). Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted across our tested range (1,585 admissible lists, 1,874 Hessians, 0 counterexamples).</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/liu-wei-xu/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11323</code>.</li>
+<li>All eight exact intersection numbers for Counterexample 1 and all eight for Counterexample 2 were independently derived via Clebsch-Gordan invariant counting, PPZ Theorem 2, and genus-0 TRR.</li>
+<li>The scaling convention &kappa;<sub>0</sub> = 2g &minus; 2 + n and the explicit rank-2 positive certificate at s = 595 were independently re-verified by the gate reviewer.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+</ul>
+<p>The disproof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="kizilkaya-etal-percentile-distortion-gap.html"><span>Previous</span>Problem 275</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.212, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

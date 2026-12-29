@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->261<!--/n--> published open problems in this field (<!--n:solved_full-->191<!--/n--> in full and <!--n:solved_part-->70<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->262<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->70<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8005,3 +8005,15 @@ Source: Fatih Erdem Kizilkaya, Yusuf Hakan Kalayci, David Kempe, and Evi Micha, 
 *What remains open.* General `V_self(G) <= 4 - 2/m` for all `m`, the asymptotic gap `[5 - 2 alpha, 3 + 2 / floor(1 / (1 - alpha))]`, and the median (`alpha = 1/2`) finite-`m` gap `[4 - 4/m, 4 - 1/m]` (even `m`) / `[4 - 3/m, 4 - 1/m]` (odd `m`) for `m >= 6`.
 
 *Verification.* Independently audited in `swarm6/gate/kizilkaya-dist/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11322`. No Lean 4 formalisation yet. Proof: [`proofs/open-problems-solved/kizilkaya-etal-percentile-distortion-gap/PROOF.md`](proofs/open-problems-solved/kizilkaya-etal-percentile-distortion-gap/PROOF.md).
+
+### 276. Is the mixed (psi, kappa, lambda) Witten r-spin polynomial Lorentzian for all s, l >= 0?
+
+Source: Kefeng Liu, Kaige Wei, and Hao Xu, "Two conjectures on Lorentzian polynomial and balancing inequality for Witten r-spin numbers", arXiv:2612.38730v1 (submitted 23 Dec 2026), Conjecture 1.1, p. 3.
+
+*Answer.* No (solved in full, disproof). Conjecture 1.1 fails for every integer s >= 595 in Counterexample 1 and every integer s >= 714 in Counterexample 2.
+
+*What is proved.* Counterexample 1 sets r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), c = 2, d = 2, l = 0, kappa_0 = 5. Evaluating the scaled Hessian on the nonnegative specialization x_1 = ... = x_6 = u/5, x_7 = v/5, y_1 = ... = y_s = w/s yields a 3 x 3 reduced Gram matrix with exact determinant det(G_s) = 25(594 - s)/(1296 s), giving det(G_594) = 0 and det(G_595) = -5/154224 < 0. Since G_s[0][0] = 27 > 0 and the leading 2 x 2 minor is -15/4 < 0, G_s has signature (2, 1) for every s >= 595; by Cauchy interlacing the full (7 + s) x (7 + s) Hessian has at least two positive eigenvalues. At s = 595, e_0 = (1,0,0) and w = (13487/21417, 1, -10710/7139) form an explicit orthogonal positive pair with q(e_0,e_0) = 27 and q(w,w) = 5/257004. Counterexample 2 sets r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), c = 3, d = 2, l = 0, kappa_0 = 6, with s_crit = 102009/143, det(G_713) = 30625/449087328 > 0, det(G_714) = -5425/42830208 < 0, and minor(0,1) = -1190105/46656 < 0. Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted across the tested range (1,585 lists, 1,874 Hessians, 0 counterexamples).
+
+*Verification.* Independently audited in `swarm6/gate/liu-wei-xu/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11323`. Exact Python verifier in `proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py`; no Lean 4 formalisation yet.
+
+*Files.* [PROOF.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/PROOF.md), [verify_counterexample.py](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py), [README.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/README.md).
