@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.163. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 252: Do games with many players select the cheapest outcome when there are three or more states?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 252: Do games with many players select the cheapest outcome when there are three or more states?">
+  <meta property="og:description" content="No, not in general, on our reading of the finite game: for every number of states from two upwards there are potential games in which many players do not reach the outcome with the best group-wide score. The two natural versions of the cost are treated with two different costs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/cardaliaguet-delarue-2022-selection.html">
+  <meta name="description" content="No, not in general, on our reading of the finite game: for every number of states from two upwards there are potential games in which many players do not reach the outcome with the best group-wide score. The two natural versions of the cost are treated with two different costs.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 252</p>
+<h1>Problem 252: Do games with many players select the cheapest outcome when there are three or more states?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; <strong>Cardaliaguet and Delarue, 2022</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/MZFINAL.lean"><code>MZFINAL.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Pierre Cardaliaguet and François Delarue, Selected topics in mean field games, Proceedings of the International Congress of Mathematicians 2022, section 4.3, page 3691. They ask whether the solutions that are selected by taking the large-N limit in the finite game are also minimisers of the control problem. For two states they write "The answer is yes." and continue: "The same result remains open when |E| ≥ 3."</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>In a potential game the whole crowd has a single group-wide score, and a continuum theory can have several outcomes, one of which has the best score. Do many real players end up there?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>Not in general, for any number d of states from two upwards. The survey does not write out the finite game for a finite state space, so this rests on our reading of it: each of the N players sees the state of all players, pays for switching effort, and pays a final cost that depends on the player's own state and on the shares of the other players. A potential fixes such a cost only up to a term that is the same in all states, and the finite game does notice that term. For the version with average zero over the states, there is a potential cost, analytic and steep, for which, when at least half of the players start in state 0, the best outcome keeps at least 44 percent of that starting share there, while for all large numbers of players the game empties that state to below 30 percent of its starting share by the middle of the time span, with probability close to one. For the other natural version, where the cost is zero in all states but one, a different and moderate cost does the opposite: the best outcome empties state 0 almost completely, while in the game at least 37 percent of all players stay there with probability at least 0.999, when at least four in five started there and there are more than a million players. In both cases the players' incentives to switch also stay away from what the best outcome predicts.</p>
+</section>
+<section class="section-card"><h2>Two states</h2>
+<p>The survey's "The answer is yes." follows a mention of results proved for particular games and may be meant only for those. Those results (Cecchin, Dai Pra, Fischer and Pelino, arXiv:1810.05492; Bayraktar and Zhang, arXiv:1908.06207; Delarue and Foguen Tchuendom, arXiv:1808.09137) are not contradicted. Read as a statement about every potential two-state game, the sentence is too broad. Problem 248 reaches the same conclusion with different games.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>Nothing about open-loop play, diffusions or common noise; the open-loop conjecture of Daudin, Jackson and Seeger (arXiv:2612.15559) is not touched. No limit of the finite game is identified. The first cost is very steep and grows with the number of states, and the states other than 0 play identical roles, so the example is in essence a two-state one. The two versions of the cost are treated with two different costs.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>For the first cost Lean checks that the equilibrium equations of the finite game have exactly one solution, the stated bounds on the players' values, the minimising share of the control problem and its derivative, and the probability bound on the players' share at each time in the second half. For the second cost it checks existence and uniqueness of the solution, the share that stays, the least cost, that the minimising paths end with almost nobody in state 0, and the value bounds. On paper only: that solutions of the equilibrium equations are exactly the equilibria of the game, that the equations for the probabilities give the law of the players' states, and a few uniqueness and exactness statements listed in the proof. The main statements are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/MZFINAL.lean">MZFINAL.lean</a> (theorem MZ.main) and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/THMB.lean">THMB.lean</a> (theorem COUNT.theoremB); the proofs are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/PROOF.md">PROOF.md</a>. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed it.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>For two states, finite games were proved to select the minimiser for particular linear symmetric costs (the works above). That a finite number of players can behave differently from a continuum is well known. We found no earlier example with any number of states in which this selection fails for a potential game; the search, on 29 December 2026, was not exhaustive. M. Livesay's thesis (University of Illinois, 2018) on related two-state games could not be read and was not checked. If you know an earlier answer, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="jiang-guntuboyina-2021-npmle-uniqueness.html"><span>Previous</span>Problem 251</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.183, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

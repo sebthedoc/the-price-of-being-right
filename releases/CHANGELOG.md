@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.183, 29 December 2026, 04:33 UTC
+
+Edition v53.183: New problem 252 (Cardaliaguet and Delarue): games with many players need not select the cheapest outcome with three or more states, on our reading of the finite game, with two different costs for the two versions of the cost; counts: 238 solved, 185 in full and 53 in part.
+
 ## v53.182, 29 December 2026, 02:47 UTC
 
 Edition v53.182: New problem 251 (Jiang and Guntuboyina): the best estimate of a spread of regression rules need not be unique under a full column rank design; counts: 237 solved, 184 in full and 53 in part. Also a partial result, not counted as solved, on the open questions page: preferred habitat with very risk-averse arbitrageurs (Vayanos and Vila), proofs on paper with one core statement checked in Lean.
