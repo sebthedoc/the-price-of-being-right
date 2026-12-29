@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5975 items, 11318 records.
+5976 items, 11319 records.
 
 | State | Items |
 |---|---:|
@@ -14,7 +14,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 286 |
-| repair | 15 |
+| repair | 16 |
 | failed | 3 |
 | open | 34 |
 
@@ -3023,6 +3023,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `alon-specht-comparison-two-thirds` | Partial theorems for Alon spectral comparison Conjecture 1.5 on Specht modules (arXiv:2610.22151v1, Problem 269) | proof-read | 2026-12-29 18:10 | gemini-helium-medium | partial | 1 |
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `gordeev-bollobas-meir-3d-tsp` | Theorem 1 upper bound S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 for Gordeev 3D Bollobas-Meir TSP (arXiv:2611.03403, Problem 270) | proof-read | 2026-12-29 18:16 | gemini-helium-medium | partial | 1 |
+| `hoang-raschel-cone-vanishing-drift` | Vanishing-drift cone survival conjecture (arXiv:2612.30979v1): Theorem A (product orthants) and Theorem B (Weyl chambers A_{n-1}, B_n, D_n) (Problem 272) | proof-read | 2026-12-29 18:25 | gemini-helium-medium | partial | 1 |
 | `monograph/chapter-4/as-an-introduction` | Chapter 4, What keeps prices right, read cold as an introduction to its subject | proof-read | 2026-12-25 16:51 | claude-opus-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |

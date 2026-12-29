@@ -68,6 +68,17 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-208">
+      <div class="release-head">
+        <div class="release-title">
+          <h2>v53.208</h2>
+          <span class="release-date">29 December 2026, 18:25 UTC</span>
+        </div>
+        <span class="pill pill-open">Open problems</span>
+      </div>
+      <p class="release-body">New problem 272 (solved in part; math.PR, Sig 4/5; Viet Hung Hoang and Kilian Raschel 2026, arXiv:2612.30979v1, Section 1, p. 3, eq. (3)): Theorem A proves Conjecture (3) for product orthants (0, &infin;)<sup>d</sup> (arbitrary d &ge; 1) with independent integer-valued coordinates and no small-step restriction, via Wiener-Hopf factorization and the Dirichlet integral identity &kappa;<sub>d,d</sub> c<sub>d</sub><sup>2</sup> = 2<sup>d</sup>. Theorem B derives the vanishing-drift survival asymptotic matching Conjecture (3) for Weyl chambers A<sub>n&minus;1</sub>, B<sub>n</sub>, D<sub>n</sub> (all n &ge; 2) with synchronous {&minus;1, +1}<sup>n</sup> walks via exact determinantal martingale formulas and Mehta/Laguerre-Selberg integrals (citing Lecouvey-Lesigne-Peigne 2012, Cor. 7.4.3 and Despax 2018 for the underlying alternating-sum survival formula and conditioned-walk context), with 80-digit mpmath checks for B<sub>3</sub>, B<sub>4</sub>, and D<sub>4</sub>. General normal convex cones, correlated covariances, and non-product step distributions remain open. Independently audited in GATE.md (verdict PARTIAL, ledger V-11319); no Lean 4 formalisation yet.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.208.md">Release notes</a><span>&middot;</span><a href="solved/hoang-raschel-cone-vanishing-drift.html">Problem 272</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hoang-raschel-cone-vanishing-drift/PROOF.md">PROOF.md</a></p>
+    </article>
     <article class="release-entry" id="v53-207">
       <div class="release-head">
         <div>
@@ -3675,7 +3686,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.207, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.208, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

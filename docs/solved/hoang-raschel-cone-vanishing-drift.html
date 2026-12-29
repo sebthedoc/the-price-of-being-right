@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.208. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 272: Does the vanishing-drift survival asymptotic hold in general cones?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 272: Does the vanishing-drift survival asymptotic hold in general cones?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PARTIAL, no Lean 4 formalisation yet): proves Conjecture (3) of arXiv:2612.30979v1 for product orthants (0, inf)^d with arbitrary independent integer-valued steps (Theorem A) and Weyl chambers A_{n-1}, B_n, D_n with synchronous {-1, +1}^n walks for all n &gt;= 2 (Theorem B), with 80-digit mpmath checks. General normal convex cones, correlated covariances, and non-product steps remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/hoang-raschel-cone-vanishing-drift.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PARTIAL, no Lean 4 formalisation yet): proves Conjecture (3) of arXiv:2612.30979v1 for product orthants (0, inf)^d with arbitrary independent integer-valued steps (Theorem A) and Weyl chambers A_{n-1}, B_n, D_n with synchronous {-1, +1}^n walks for all n &gt;= 2 (Theorem B), with 80-digit mpmath checks. General normal convex cones, correlated covariances, and non-product steps remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 272</nav>
+<h1>Problem 272: Does the vanishing-drift survival asymptotic hold in general cones? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Viet Hung Hoang and Kilian Raschel (2026) &middot; <code>math.PR</code> &middot; Sig 4/5 &middot; Edition v53.208 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hoang-raschel-cone-vanishing-drift/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hoang-raschel-cone-vanishing-drift/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Survival probabilities for random walks in cones: the vanishing-drift regime&rdquo; (<a href="https://arxiv.org/abs/2612.30979">arXiv:2612.30979v1</a>, submitted 18 December 2026, Section 1, p. 3, eq. (3)), Viet Hung Hoang and Kilian Raschel conjecture:</p>
+<blockquote><p>Conjecture. Denote &kappa;<sub>d,p</sub> = 2<sup>1&minus;p</sup> &pi;<sup>d/2</sup> / &Gamma;(p + d/2). Under the above assumptions, for every fixed x &in; C &cap; &Zopf;<sup>d</sup>, we have P<sub>x</sub>(&tau; = &infin;) ~ &kappa;<sub>d,p</sub> |d|<sup>p</sup> V(x) h(d / |d|). (3)</p></blockquote>
+<p>Here C &sub; &Ropf;<sup>d</sup> (d &ge; 2) is an open normal convex cone, the family of random walks has drift d(t) = tm + o(t) with m in the interior of C and covariance &Sigma;<sub>t</sub> = &Sigma; + O(t), h = u &comp; A with A&Sigma;A<sup>&top;</sup> = I<sub>d</sub> and &int;<sub>&Theta;</sub> &varphi;<sub>1</sub>(&omega;)<sup>2</sup> d&omega; = 1, and V is the unique positive discrete harmonic function of the limiting centered walk killed outside C normalized by V(&lfloor;rx&rfloor;) ~ h(rx).</p>
+<p>In the same paper, Proposition 15 (p. 26) proves the Brownian analogue for general cones via Garbit and Raschel (2014), and Theorem 1 (p. 4) proves the discrete conjecture for small-step random walks in the quarter plane (d = 2).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained write-up is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hoang-raschel-cone-vanishing-drift/PROOF.md">PROOF.md</a>. Two elementary partial theorems are proved in arbitrary dimension:</p>
+<ul>
+<li>Theorem A (product orthants (0, &infin;)<sup>d</sup>, arbitrary d &ge; 1, no small-step restriction): For random walks on &Zopf;<sup>d</sup> with independent integer-valued coordinates having drift d<sub>i</sub>(t) = tm<sub>i</sub> + o(t) (m<sub>i</sub> &gt; 0), variance &sigma;<sub>i</sub><sup>2</sup> + O(t), irreducible centered limit, and E<sub>t</sub>[S<sub>&tau;<sub>+</sub></sub>] &rarr; E<sub>0</sub>[S<sub>&tau;<sub>+</sub></sub>], Wiener-Hopf factorization combined with the compound geometric infimum representation and the exact Dirichlet integral identity &kappa;<sub>d,d</sub> c<sub>d</sub><sup>2</sup> = 2<sup>d</sup> proves Conjecture (3) without any small-step assumption.</li>
+<li>Theorem B (Weyl chambers A<sub>n&minus;1</sub>, B<sub>n</sub>, D<sub>n</sub>, all n &ge; 2, synchronous {&minus;1, +1}<sup>n</sup> walks): For independent coordinates with P<sub>t</sub>(&xi;<sup>(i)</sup> = +1) = (1 + d<sub>i</sub>(t))/2 and same-parity starting points x &in; W &cap; &Zopf;<sup>n</sup>, exact determinantal martingale formulas yield the infinite survival probabilities for all n &ge; 2. Expanding by Cauchy-Binet and matching against the Mehta and Laguerre-Selberg integrals proves Conjecture (3) with exact rational constants &kappa;<sub>n,p</sub> c<sub>W</sub><sup>2</sup>: 1 / &prod;<sub>k=1</sub><sup>n&minus;1</sup> k! (type A<sub>n&minus;1</sub>), 2<sup>n</sup> / &prod;<sub>k=0</sub><sup>n&minus;1</sup> (2k+1)! (type B<sub>n</sub>), and 2<sup>n&minus;1</sup> / &prod;<sub>k=0</sub><sup>n&minus;1</sup> (2k)! (type D<sub>n</sub>). Note that for type B<sub>2</sub> this gives 4 / (1! &middot; 3!) = 2/3, matching Section 5 of arXiv:2612.30979v1.</li>
+<li>Prior-art context for Theorem B: The underlying exact alternating-sum survival formula in Weyl chambers is a known instance of Lecouvey, Lesigne, and Peigne (2012, Proc. Lond. Math. Soc. 104(2):323&minus;358, Cor. 7.4.3), and the convergence of conditioned transition probabilities as drift vanishes is studied in Despax (2018, Markov Process. Relat. Fields 24(5):733&minus;758); both are cited in arXiv:2612.30979v1. Neither paper nor arXiv:2612.30979v1 explicitly derives the vanishing-drift survival asymptotic matching Conjecture (3) with the exact Brownian constant &kappa;<sub>n,p</sub> for all n &ge; 2.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Numerical verification</h2>
+<ul>
+<li>All 11 entries of the &kappa;<sub>d,p</sub> table match 2<sup>1&minus;p</sup> &pi;<sup>d/2</sup> / &Gamma;(p + d/2) to machine precision (max error 1.78 &times; 10<sup>&minus;15</sup>), and all four infinite-family identities hold for d = 1..5 and n = 2..4 (max relative error &le; 1.92 &times; 10<sup>&minus;16</sup>).</li>
+<li>Non-skip-free 1D walk with jumps {&minus;2, &minus;1, 1, 2} confirms harmonicity error &lt; 10<sup>&minus;12</sup> and survival ratios converging to 1 at t = 10<sup>&minus;4</sup> (0.999939 to 0.999690 across x = 1..6).</li>
+<li>Independent checks for Weyl chambers A<sub>n&minus;1</sub>, B<sub>n</sub>, D<sub>n</sub> (n = 2, 3, 4) confirm discrete harmonicity errors &le; 1.11 &times; 10<sup>&minus;16</sup>, boundary vanishing, and convergence to 1, including 80-digit mpmath checks at t = 0.001 for B<sub>3</sub> (0.99104484), B<sub>4</sub> (0.98708990), and D<sub>4</sub> (0.98827675).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>General normal convex cones C &sub; &Ropf;<sup>d</sup> (d &ge; 2) beyond product orthants and the classical Weyl chambers A<sub>n&minus;1</sub>, B<sub>n</sub>, D<sub>n</sub>.</li>
+<li>Non-symmetric or correlated covariance matrices &Sigma;.</li>
+<li>General non-product increment distributions (beyond small-step planar walks in Theorem 1 of arXiv:2612.30979v1).</li>
+<li>Lean 4 formalisation of Theorems A and B.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/hoang-raschel/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026: Theorems A and B pass with zero mathematical errors while the general conjecture remains open as reported) and recorded in <code>verification/ledger/</code> as <code>V-11319</code>.</li>
+<li>Three minor notation/exposition notes from the gate audit (explicit event <code>&tau;<sub>&minus;</sub><sup>w</sup> &lt; &infin;</code> in Theorem A, Laguerre-Selberg weight convention note in Section 2, and order-t<sup>p</sup> expansion wording in Theorem B) are incorporated in <code>PROOF.md</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found no resolution or follow-up to arXiv:2612.30979v1.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="bressan-chiri-marchini-disc-slicing-cost.html"><span>Previous</span>Problem 271</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.208, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
