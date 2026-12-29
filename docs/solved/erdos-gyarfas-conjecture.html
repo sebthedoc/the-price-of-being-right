@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.231. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 295: Erdos-Gyarfas conjecture (tightened logarithmic girth bound under linear degree deficit)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 295: Erdos-Gyarfas conjecture (tightened logarithmic girth bound under linear degree deficit)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11342, no Lean 4 formalisation yet): under the linear degree-deficit hypothesis Z(G) <= n / 200 of Ma arXiv:2612.42014v1 Theorem 1.4(ii), tightens the explicit girth threshold from 5000 log log n to 720 log log n (6.94x) for a power-of-two cycle, 1010 log log n for [t^7, t^8], and 1300 log log n for [t^9, t^10], with a > n / 400 short-cycle edge-transversal corollary.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/erdos-gyarfas-conjecture.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11342, no Lean 4 formalisation yet): under the linear degree-deficit hypothesis Z(G) <= n / 200 of Ma arXiv:2612.42014v1 Theorem 1.4(ii), tightens the explicit girth threshold from 5000 log log n to 720 log log n (6.94x) for a power-of-two cycle, 1010 log log n for [t^7, t^8], and 1300 log log n for [t^9, t^10], with a > n / 400 short-cycle edge-transversal corollary.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 295</nav>
+<h1>Problem 295: Erdos-Gyarfas conjecture (tightened logarithmic girth bound under linear degree deficit)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; math.CO &middot; Sig 5/5 &middot; Edition v53.231 (29 December 2026) &middot; Audited, verdict PASS, ledger V-11342 &middot; No Lean 4 formalisation yet</p>
+<section class="section-card"><h2>The question</h2>
+<p>Erdos and Gyarfas (1995; published by P. Erdos, Discrete Math. 165-166 (1997), 227-231) conjectured that every finite simple graph of minimum degree at least 3 contains a simple cycle of length 2<sup>k</sup> for some integer k &ge; 2. In December 2026, two works settled the constant-girth regime at Z(G) = 0 or under sublinear degree deficit: RA fangtang (hexagon:2612.07229v1, Zenodo 10.5281/zenodo.25596411, 24 Dec 2026; minimal core girth at least 487 under sublinear defect b(W) &le; |W| / (100 log<sub>2</sub>(2|W|)), with a 12-module, 11,652-line zero-sorry Lean 4 + Mathlib proof) and F. Ma (arXiv:2612.42014v1, Theorem 1.4(i), 25 Dec 2026; sublinear defect Z(G) &le; n / (100 (1 + log log(en)))). In the linear degree-deficit regime Z(G) = &sum;<sub>v</sub> (3 &minus; d<sub>G</sub>(v))<sub>+</sub> &le; n / 200, Ma's Theorem 1.4(ii) requires girth g &ge; 5000 log log n. For small orders and f(k), December 2026 Zenodo deposits record M. Devine (10.5281/zenodo.25637305, 25 Dec 2026, updating 10.5281/zenodo.25376671, order n &le; 71), A. Voskresenskii (10.5281/zenodo.25640356, 25 Dec 2026, f(5) &le; 378 and f(6) &le; 8980), and C. Kwok (10.5281/zenodo.25749060, 29 Dec 2026, Lean 4 formalization and certificates for modular cubic Cayley graphs). The unrestricted conjecture remains open.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof, literature audit, and exact C search summary are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/erdos-gyarfas-conjecture/PROOF.md">PROOF.md</a>.</p>
+<ul>
+<li>Regime distinction: for &delta;(G) &ge; 3 (Z(G) = 0) or sublinear defect (b(W) &le; |W| / (100 log<sub>2</sub>(2|W|)) in hexagon:2612.07229v1 Theorem 1.2 or Z(G) &le; n / (100 (1 + log log(en))) in Ma Theorem 1.4(i)), both works yield a constant girth g<sub>0</sub> independent of n (smaller than 720 log log n once n &gt; exp(exp(g<sub>0</sub> / 720))). Neither applies in the linear degree-deficit regime Z(G) &le; n / 200, where the 200-round peeling budget in Lemma 2.1(d) of hexagon:2612.07229v1 multiplies initial defect by 2<sup>201</sup>. Section 2 also distinguishes hexagon:2612.04340v1 (RA fangtang, 19 Dec 2026, treewidth &le; 4 sharp bounds 16 and 32, no girth-deficit theorem) from hexagon:2612.07229v1, alongside J. Klaise (10.5281/zenodo.25327729, 19 Dec 2026) for the cubic planar case.</li>
+<li>Section 3 Theorem, part (a) (6.94x tightening under Z(G) &le; n / 200): there exists an absolute integer n<sub>0</sub> such that for every finite simple graph G of order n &ge; n<sub>0</sub>, girth g &ge; 720 log log n, and Z(G) &le; n / 200, setting t = log |V(H)| for a minimum-order nonempty induced subgraph H with Z(H) &le; |V(H)| (0.005 + 0.001 / log(e |V(H)|)) yields 3g / 10 &le; t &le; log n and a simple cycle of length 2<sup>j</sup> with 200 w<sup>2</sup> &le; 2<sup>j</sup> &lt; 400 w<sup>2</sup>, where w = &lceil;1.2 &times; 10<sup>5</sup> t<sup>3</sup>&rceil; + 2. This tightens Ma's 5000 log log n threshold by 5000 / 720 = 125 / 18 = 6.944..., uniformly for log t &ge; 1365.</li>
+<li>Short-cycle edge-transversal corollary (tightening Ma Corollary 6.1): in any n-vertex counterexample to the Erdos-Gyarfas conjecture with &delta;(G) &ge; 3 and n &ge; n<sub>0</sub>, every edge set meeting all cycles of length &lt; 720 log log n has size &gt; n / 400.</li>
+<li>Section 3 Theorem, part (b): if g &ge; 1010 log log n and Z(G) &le; n / 200, then [t<sup>7</sup>, t<sup>8</sup>] &cap; 2Z &sube; L(G), using (r<sub>1</sub>, r<sub>2</sub>, R<sub>0</sub>) = (&lceil;67.7 log t&rceil;, &lceil;57.5 log t&rceil;, &lceil;251 log t&rceil;) and w = &lceil;1.2 &times; 10<sup>5</sup> t<sup>3</sup>&rceil; + 2, uniformly for log t &ge; 30.</li>
+<li>Section 3 Theorem, part (c): if g &ge; 1300 log log n and Z(G) &le; n / 200, then [t<sup>9</sup>, t<sup>10</sup>] &cap; 2Z &sube; L(G), tightening Ma's 5000 log log n for [t<sup>9</sup>, t<sup>10</sup>] by 50 / 13 = 3.846..., using (r<sub>1</sub>, r<sub>2</sub>, R<sub>0</sub>) = (&lceil;83.3 log t&rceil;, &lceil;78.4 log t&rceil;, &lceil;324 log t&rceil;), uniformly for log t &ge; 18.</li>
+<li>Exact C search (Section 4): rooted bitmask DFS checker (eg_search.c) across 36,675 structured and random cubic and cubic bipartite graphs at order n = 24..100 (including 575 generalized Petersen, 725 3-regular circulant, 3,994 4-regular circulant, 9,715 dihedral cubic bipartite, 17,978 random cubic, and 3,688 random cubic bipartite graphs). Zero counterexamples found; every tested graph contained a cycle of length 4, 8, or 16.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The unrestricted Erdos-Gyarfas conjecture remains open for general finite simple graphs of minimum degree at least 3. In the linear degree-deficit regime, Ma's open question whether a fixed girth g<sub>*</sub> independent of n and a linear deficit bound Z(G) &le; &epsilon; |V(G)| suffice remains open. No Lean 4 formalisation of Section 3 exists yet.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/erdos-gyarfas-1995/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11342</code>. Primary sources arXiv:2612.42014v1 (Fuhong Ma, 25 Dec 2026, PDF and 1,446-line LaTeX source Large_Girth_Fixed.tex), hexagon:2612.07229v1 (RA fangtang, 24 Dec 2026, 948-line main.tex, Zenodo 10.5281/zenodo.25596411), and hexagon:2612.04340v1 (RA fangtang, 19 Dec 2026, 791-line main.tex, Zenodo 10.5281/zenodo.25418997) were checked verbatim. All finite-t inequalities of parts (a), (b), and (c) were verified in 80-digit arbitrary-precision Python Decimal arithmetic. Catalog searches across arXiv, Hexagon Math, Zenodo, DataCite, and Palomar through 30 December 2026 confirm no tighter explicit logarithmic girth constant exists under the linear degree-deficit hypothesis Z(G) &le; n / 200. No Lean 4 formalisation exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="total-coloring-conjecture.html"><span>Previous</span>&larr; 294. Total Coloring Conjecture (discharging bound for 7 &le; &Delta; &le; 12)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.231, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

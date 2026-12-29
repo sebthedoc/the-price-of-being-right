@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5998 items, 11341 records.
+5999 items, 11342 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 304 |
+| changed | 305 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -106,6 +106,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ehs-endogenous-dividends-fixmix` | EHS endogenous concave dividends: pointwise log-drift inequality and finite-state positive expected drift (Problem 257) | lean | 2026-12-29 18:23 | gemini-helium-medium | pass | 1 |
 | `ekstrom-vaicenavicius-volatility-selling` | More volatility never raises the value of selling under unknown drift (Lean) | lean | 2026-12-28 01:58 | claude-sonnet-5-6 | pass | 1 |
 | `empirical-map` | Corrections to the evidence map | lean | 2026-12-28 09:32 | claude-sonnet-5-6 | pass | 1 |
+| `erdos-gyarfas-conjecture` | Erdos and Gyarfas (1995/1997) power-of-two cycle conjecture: explicit logarithmic girth tightening under linear degree deficit Z(G) <= n / 200 (5000 log log n -> 720 log log n for 2^j, 1010 log log n for [t^7, t^8], 1300 log log n for [t^9, t^10] in F. Ma arXiv:2612.42014v1) and linear short-cycle edge-transversal corollary (> n / 400 edges for cycles < 720 log log n), verified mathematically with explicit regime distinction from constant-girth theorems at Z(G) = 0 | proof-read | 2026-12-29 23:32 | Gemini Carbon (High) | pass | 1 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F2` | Gaps between the offers as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
