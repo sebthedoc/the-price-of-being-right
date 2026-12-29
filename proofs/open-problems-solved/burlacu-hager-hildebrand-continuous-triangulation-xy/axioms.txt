@@ -1,0 +1,16 @@
+# BhhXy.lean axiom audit
+# sha256: 5ca0e050dc06010687672532791ebe2a7738fcbaafc831a08fb2755eaeff6d9d
+# Verified via: sh wave216-open-problem/lean_slot.sh swarm6/gate/bhh-triangulation/lean/BhhXy.lean
+# Exit code: 0 (duration 17s, zero errors)
+
+BhhXy.det2_sq_eq_areaSq4: [propext, Classical.choice, Quot.sound]
+BhhXy.case1_exact_identity: [propext, Classical.choice, Quot.sound]
+BhhXy.case2_exact_identity: [propext, Classical.choice, Quot.sound]
+BhhXy.prop2_plus_plus_minus: [propext, Classical.choice, Quot.sound]
+BhhXy.prop2_minus_minus_plus: [propext, Classical.choice, Quot.sound]
+BhhXy.prop2_plus_plus_minus_eq_iff: [propext, Classical.choice, Quot.sound]
+BhhXy.prop2_equality_witness: [propext, Classical.choice, Quot.sound]
+BhhXy.corollary1_const_dev: [propext, Classical.choice, Quot.sound]
+BhhXy.lhh_sign_forced: [propext, Classical.choice, Quot.sound]
+BhhXy.lhh_same_quadrant: [propext, Classical.choice, Quot.sound]
+BhhXy.lhh_all_neighbors_same_quadrant: [propext, Classical.choice, Quot.sound]

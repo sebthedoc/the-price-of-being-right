@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.196, 29 December 2026, 17:26 UTC
+
+Edition v53.196: New problem 263 (part-solved; Burlacu, Hager, and Hildebrand 2026, arXiv:2604.04026v1, Section 6.2, Conjecture 6.1, p. 32): proved Proposition 1 (Remark 6.1 via quadrant sign forcing; citation fixed to Corollary 5.14, p. 25), Proposition 2 (sharp linear-in-deviation area bound for ++- and --+ triangles with equality characterization), and Corollary 1 (constant-deviation bound for arbitrary locally finite triangulations, extending Theorem 1.3 beyond parallelogram tilings), with Lean 4 formalization in BhhXy.lean (exit 0, all 11 #print axioms strictly [propext, Classical.choice, Quot.sound]); general Conjecture 6.1 with varying vertex deviations remains open; counts: 249 solved, 190 in full and 59 in part.
+
 ## v53.195, 29 December 2026, 17:17 UTC
 
 Edition v53.195: Problem 261 Lean 4 upgrade (part-solved; Grimmer, Shu, and Wang 2026, arXiv:2612.42935v1, Theorem 1.2): added RandGD1290.lean, formally verifying the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 directly in Lean 4 + Mathlib (certificate_1290_all; exit 0 in 1m50s, all 5 #print axioms strictly [propext, Classical.choice, Quot.sound]). Existing RandGD.lean and verify_1290.py remain unchanged; probability/GD semantics remain analytic and the optimal exponent remains open; counts: 248 solved, 190 in full and 58 in part.

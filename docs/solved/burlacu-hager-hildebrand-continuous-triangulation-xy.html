@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.196. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 263: For arbitrary continuous piecewise linear epsilon-approximations of xy on R^2, must triangle density satisfy delta(T) &ge; sqrt(3)/(8*epsilon)?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 263: For arbitrary continuous piecewise linear epsilon-approximations of xy on R^2, must triangle density satisfy delta(T) &ge; sqrt(3)/(8*epsilon)?">
+  <meta property="og:description" content="Solved in part (Lean 4 verified): Remark 6.1, a sharp linear-in-deviation area bound for ++- and --+ triangles with equality characterization, and the constant-deviation bound for arbitrary locally finite triangulations are proved. General Conjecture 6.1 with varying vertex deviations remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/burlacu-hager-hildebrand-continuous-triangulation-xy.html">
+  <meta name="description" content="Solved in part (Lean 4 verified): Remark 6.1, a sharp linear-in-deviation area bound for ++- and --+ triangles with equality characterization, and the constant-deviation bound for arbitrary locally finite triangulations are proved. General Conjecture 6.1 with varying vertex deviations remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 263</nav>
+<h1>Problem 263: For arbitrary continuous piecewise linear epsilon-approximations of xy on R^2, must triangle density satisfy delta(T) &ge; sqrt(3)/(8*epsilon)?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.196 &nbsp; &middot; &nbsp; Burlacu, Hager, and Hildebrand, 2026, arXiv:2604.04026v1, Section 6.2, Conjecture 6.1 (p. 32) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/burlacu-hager-hildebrand-continuous-triangulation-xy/BhhXy.lean">BhhXy.lean</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/burlacu-hager-hildebrand-continuous-triangulation-xy/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/burlacu-hager-hildebrand-continuous-triangulation-xy/axioms.txt">axioms.txt</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>Let T be any locally finite triangulation of R^2 and let f be a continuous piecewise linear epsilon-approximation of F(x, y) = xy with respect to T. Must the triangle density satisfy delta(T) &ge; sqrt(3)/(8*epsilon)?</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>General Conjecture 6.1 for arbitrary locally finite triangulations with varying vertex deviations remains open. Three new partial results are proved here, with their algebraic and sign-forcing cores verified in Lean 4:</p>
+<ul>
+<li>Proposition 1 (proof of Remark 6.1, p. 32): no locally finite triangulation of R^2 with a continuous piecewise linear epsilon-approximation of xy can consist exclusively of optimal general triangles of area 32*sqrt(3)*epsilon/9. By Theorem 1.1 (p. 5) and Corollary 5.14 (p. 25) of arXiv:2604.04026v1, every such triangle has vertex deviations (-1, 7/9, 7/9) (LHH) or (1, -7/9, -7/9) (HLL) after scaling epsilon = 1. A quadrant sign argument replaces the unfinished hyperbola-intersection sketch in Remark 6.1.</li>
+<li>Proposition 2 (sharp linear-in-deviation bound for ++- and --+ triangles): for any triangle with vertex deviations d_1, d_2, d_3 in [-epsilon, epsilon] and edge products k_12 &ge; 0, k_13 &ge; 0, k_23 &le; 0, Area(T) &le; (8*epsilon - 2*d_1 + d_2 + d_3)/sqrt(3), with equality if and only if d_1 = d_2 = d_3 = epsilon/3, k_12 = k_13 = 8*epsilon/3, and k_23 = -16*epsilon/3. The symmetric bound holds for --+ triangles.</li>
+<li>Corollary 1 (constant-deviation bound for arbitrary locally finite triangulations): extending Theorem 1.3 (pp. 6, 30-31) from parallelogram tilings to arbitrary locally finite triangulations, if d(v) = Delta in [-epsilon, epsilon] is constant across all vertices, every triangle satisfies Area(T) &le; 8*epsilon/sqrt(3), so delta(T) &ge; sqrt(3)/(8*epsilon).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What Lean 4 checks and what remains open</h2>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/burlacu-hager-hildebrand-continuous-triangulation-xy/BhhXy.lean">BhhXy.lean</a> compiles with exit code 0 via <code>wave216-open-problem/lean_slot.sh</code>, with zero forbidden tokens and all 11 <code>#print axioms</code> declarations strictly in <code>[propext, Classical.choice, Quot.sound]</code>: <code>det2_sq_eq_areaSq4</code>, <code>case1_exact_identity</code>, <code>case2_exact_identity</code>, <code>prop2_plus_plus_minus</code>, <code>prop2_minus_minus_plus</code>, <code>prop2_plus_plus_minus_eq_iff</code>, <code>prop2_equality_witness</code>, <code>corollary1_const_dev</code>, <code>lhh_sign_forced</code>, <code>lhh_same_quadrant</code>, and <code>lhh_all_neighbors_same_quadrant</code>.</p>
+<p>Not yet in Lean 4: the final topological step of Proposition 1 (an interior vertex of a locally finite triangulation of R^2 cannot have all neighbors strictly inside a single open quadrant Q_1 or Q_3, plus the symmetric HLL case), the density limit step of Corollary 1, the prose Corollary 2 for balanced sign patterns with varying deviations, and the coordinate-ray counting identity. General Conjecture 6.1 with arbitrary varying vertex deviations remains open.</p>
+<p>Citation note: the preprint's Remark 6.1 refers to "Theorem 5.14"; the actual heading on p. 25 of arXiv:2604.04026v1 is Corollary 5.14, which is used here.</p>
+</section>
+<section class="section-card"><h2>Literature check</h2>
+<p>Web searches on 29 December 2026 found only arXiv:2604.04026v1 (5 April 2026) and the authors' companion GitHub repository, with no April to December 2026 follow-up proof or counterexample to Conjecture 6.1. The proof and independent gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="sepp-rakhmonov-rough-sv-martingale-converse.html"><span>Previous</span>Problem 262</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.196, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

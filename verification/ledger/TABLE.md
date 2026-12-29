@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5963 items, 11306 records.
+5964 items, 11307 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 276 |
+| changed | 277 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -62,6 +62,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
+| `burlacu-hager-hildebrand-continuous-triangulation-xy` | BHH Conjecture 6.1 partial results: Remark 6.1 proof, Proposition 2 linear bound, Corollary 1 constant-deviation bound (Problem 263) | lean | 2026-12-29 17:26 | gemini-helium-medium | pass | 1 |
 | `case-A23` | Disagreements: Liu, He and Xie (2025), Proposition 1 | lean | 2026-12-28 18:21 | claude-sonnet-5-6 | pass | 2 |
 | `case-ATH2` | Disagreements: Athey (2002), Proposition 2(i), necessity of log-supermodularity | lean | 2026-12-28 22:17 | claude-sonnet-5-6 | pass | 1 |
 | `case-BCKM4` | Disagreements: Budish, Che, Kojima and Milgrom (2013), Corollary 4 | lean | 2026-12-28 22:18 | claude-sonnet-5-6 | pass | 1 |
