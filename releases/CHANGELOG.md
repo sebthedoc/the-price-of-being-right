@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.188, 29 December 2026, 16:15 UTC
+
+Edition v53.188: New problem 256 (Cardaliaguet and Delarue, travelling waves and selection in two-state potential games): under Assumption G(T) and beta >= 0, finite two-state Markov-feedback potential games converge to a limit with finitely many fronts moving at the unique travelling wave speed spd = p_l S; Waves.lean, WavesExist.lean, and WavesComplete.lean verify section 6.2 Lemmas 3 and 4, section 3 speed identity, and comparison on Z on M4; Theorems 1 to 5, corollaries, Lemmas 1, 2, 5, 6, 7, finite-interval comparison, and sections 7 to 8 are paper-only (blind-audited, zero serious errors); Livesay (2018) cleared; Hou and LeFloch (1994) not opened; counts: 242 solved, 189 in full and 53 in part.
+
 ## v53.186, 29 December 2026, 15:39 UTC
 
 Edition v53.186: New problem 255 (Jourdain and Pagès, Gaussian mixture example): in dimension 2 with three equal-weight components, condition (1.7) holds for all epsilon >= 0, (1.5) holds iff epsilon >= 1/24, and (1.6) fails for 0 <= epsilon <= 1/3600 (all matrices strictly positive definite for 0 < epsilon <= 1/3600); all 11 theorems Lean-verified in MIXEX.lean; Section 6 (unshifted convex order) is paper-only; comparison is against arXiv:2410.07958v1 only (JMVA 209 PDF not yet read); counts: 241 solved, 188 in full and 53 in part.

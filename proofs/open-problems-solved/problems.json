@@ -4336,5 +4336,28 @@
     ],
     "edition": "v53.186",
     "main": "MIXEX.lean"
+  },
+  {
+    "name": "cardaliaguet-delarue-2022-travelling-waves",
+    "title": "Which equilibrium do finite two-state potential games select after a shock?",
+    "question": "For two-state potential games with a positive, nonincreasing C^2 cost difference g satisfying Assumption G(T) and a split beta >= 0 of the cost between the two states, which mean field equilibrium does the sequence of finite Markov-feedback games select after the planner's characteristics have folded, and how fast do the resulting fronts move?",
+    "source": "P. Cardaliaguet and F. Delarue",
+    "place": "Proceedings of the ICM 2022, section 4.3, page 3691",
+    "answer": "For every beta >= 0 the whole sequence of finite games converges in L^1(0,1), uniformly in t in [0,T], to a limit with finitely many fronts moving at the unique travelling wave speed spd = p_l S of a scalar lattice equation. Three Lean 4 modules (Waves.lean, WavesExist.lean, WavesComplete.lean) verify section 6.2 Lemmas 3 and 4, the section 3 speed identity, and the comparison principle on Z; Theorems 1 to 5, corollaries, Lemmas 1, 2, 5, 6, 7, the finite-interval comparison principle, and sections 7 to 8 are paper-only (blind-audited with zero serious errors). Livesay (2018) was read and cleared; Hou and LeFloch (1994) background PDF was not opened.",
+    "theorems": [
+      "FamaWavesComplete.exists_wave",
+      "FamaWaves.IsWave.speed_unique",
+      "FamaWavesComplete.speed_mono_general",
+      "FamaWavesComplete.speed_lipschitz_states",
+      "FamaWaves.IsWave.speed_bound_k",
+      "FamaWaves.IsWave.speed_gt_pr",
+      "FamaWavesComplete.speed_lt_pl",
+      "FamaWaves.IsWave.speed_identity",
+      "FamaWaves.IsWave.speed_sub_mean_sign",
+      "FamaWaves.comparison_int",
+      "FamaWaves.comparison_psi"
+    ],
+    "edition": "v53.188",
+    "main": "WavesComplete.lean"
   }
 ]

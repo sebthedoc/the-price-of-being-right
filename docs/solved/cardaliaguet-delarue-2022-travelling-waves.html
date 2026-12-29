@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.188. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 256: Which equilibrium do finite two-state potential games select after a shock?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 256: Which equilibrium do finite two-state potential games select after a shock?">
+  <meta property="og:description" content="Under Assumption G(T) and for every cost split beta >= 0, finite two-state Markov-feedback potential games converge to a limit with finitely many fronts moving at the unique travelling wave speed of a scalar lattice equation. Section 6.2 travelling waves (Lemmas 3 and 4) and the section 3 speed identity are Lean-verified; Theorems 1 to 5 and sections 7 to 8 are paper-only.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/cardaliaguet-delarue-2022-travelling-waves.html">
+  <meta name="description" content="Under Assumption G(T) and for every cost split beta >= 0, finite two-state Markov-feedback potential games converge to a limit with finitely many fronts moving at the unique travelling wave speed of a scalar lattice equation. Section 6.2 travelling waves (Lemmas 3 and 4) and the section 3 speed identity are Lean-verified; Theorems 1 to 5 and sections 7 to 8 are paper-only.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 256</p>
+<h1>Problem 256: Which equilibrium do finite two-state potential games select after a shock?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; Cardaliaguet and Delarue, 2022 &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/WavesComplete.lean"><code>WavesComplete.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Pierre Cardaliaguet and Fran&ccedil;ois Delarue, Selected topics in mean field games, Proceedings of the International Congress of Mathematicians 2022 (DOI 10.4171/ICM2022/17), section 4.3, page 3691. They ask which equilibria of a potential finite-state mean field game the game with finitely many players selects, writing &ldquo;The answer is yes. The same result remains open when |E| &ge; 3.&rdquo; This entry is a companion to <a href="cardaliaguet-delarue-2022-selection.html">Problem 252</a>, <a href="cardaliaguet-delarue-2022-open-set.html">Problem 253</a>, and <a href="cardaliaguet-delarue-2022-two-state-criterion.html">Problem 254</a>.</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>For two-state potential games with a positive, nonincreasing C^2 cost difference g satisfying Assumption G(T) and a split beta &ge; 0 of the cost between the two states, which mean field equilibrium does the sequence of finite Markov-feedback games select after the planner&rsquo;s characteristics have folded, and how fast do the resulting fronts move?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>For every beta &ge; 0 the whole sequence of finite games converges in L^1(0,1), uniformly in t in [0,T], to pi(t,x) = P(t, y(t,x)) (Theorem 1). The limit has finitely many fronts, born at folds, merging when they meet, and leaving at the end of the share interval x = 1. Between event times each front obeys x&prime; = x spd(P(t,yL), P(t,yR), k(t,yL,yR)), where spd = p_l S is the unique speed of a travelling wave for the scalar lattice equation (T) and k(t,yL,yR) = beta (1 + t g(yL)/2)(1 + t g(yR)/2). The wave speed satisfies the identity spd = (p_l + p_r)/2 + (2k &minus; 1)(J/2) E with 0 &lt; E &lt; 1, so spd &minus; (p_l + p_r)/2 has the sign of k &minus; 1/2. The limit equals the planner&rsquo;s solution exactly when k = 1/2 on every jump of the planner between event times (Theorem 2). For real analytic one-hump costs that continue to the half line, no value of beta yields k = 1/2 identically (Theorem 3); for C^infinity costs with 0 &lt; beta &lt; 1/2, an explicit smooth exception exists with k = 1/2 along the entire life of the jump (Theorem 4).</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>Nothing is claimed about diffusions, open-loop equilibria, common noise, running costs, potentials of several variables, or cost differences that change sign or are not monotone. The earlier linear symmetric sign-changing cases cited by Cardaliaguet and Delarue (Cecchin, Dai Pra, Fischer and Pelino, arXiv:1810.05492; Bayraktar and Zhang, arXiv:1908.06207) are not covered and are not contradicted. No claim is made about values or paths at a front itself.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>Three Lean 4 modules in the published folder (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/Waves.lean">Waves.lean</a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/WavesExist.lean">WavesExist.lean</a>, and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/WavesComplete.lean">WavesComplete.lean</a>) compile cleanly on M4 with exit code 0, zero forbidden keywords in code (no sorry, admit, native_decide, axiom, unsafe, implemented_by, or extern), and depend strictly on the three standard axioms [propext, Classical.choice, Quot.sound] (see <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/axioms.txt">axioms.txt</a>). Lean verifies section 6.2 Lemmas 3 and 4 (exists_wave, speed_unique, speed_mono_general, homog, speed_lipschitz_states, speed_bound_k, speed_gt_pr, speed_lt_pl), the section 3 speed identity (speed_identity, speed_sub_mean_sign), and the comparison principle on Z (psi_monotone_left, psi_eq_lattice, psi_not_monotone_without_floor, comparison_int, comparison_psi).</p>
+<p>Paper-only (not Lean-verified on M4): Theorems 1 to 5, corollaries (a) to (g), Assumption F, the one-fold corollary, Lemmas 1, 2, 5, 6, and 7, the finite-interval variant of the comparison principle (i0 &lt; i &le; i1), section 2 (Facts 1 to 11 from companion Problem 254), section 7 (examples and numerics), and section 8 (affine profile monotonicity). These paper-only sections were blind-audited by an AI referee with zero serious errors found (eight minor exposition gaps and implicit steps noted). The full manuscript is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-travelling-waves/PROOF.md">PROOF.md</a>. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed the split text or the post-MAIN9 changes.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>To our knowledge (literature search of 29 December 2026), no earlier theorem gives the limit of finite Markov-feedback games after a shock by a front speed depending on both end shares. For k = 0 with a fixed left state on a half line, travelling waves, the logarithmic mean speed, and uniform attraction were proved by Polterovich and Henkin (Matekon, Fall 1989; Russian original 1988). Castro, LeFloch, Mu&ntilde;oz-Ruiz and Par&eacute;s (J. Comput. Phys. 227, 2008) study extra measures on shocks in limits of nonconservative schemes. M. Livesay&rsquo;s 2018 Illinois M.S. thesis (Analysis of non-unique solutions in mean field games) has been read in full and cleared with zero overlap with Problems 252, 253, 254, and 256. The background paper T. Hou and P. LeFloch, Why nonconservative schemes converge to wrong solutions: error analysis, Math. Comp. 62 (1994) 497-530, was not opened. If you know an earlier answer, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="jourdain-pages-2024-gaussian-mixture-example.html"><span>Previous</span>Problem 255</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.188, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
