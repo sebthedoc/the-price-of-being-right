@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.182, 29 December 2026, 02:47 UTC
+
+Edition v53.182: New problem 251 (Jiang and Guntuboyina): the best estimate of a spread of regression rules need not be unique under a full column rank design; counts: 237 solved, 184 in full and 53 in part. Also a partial result, not counted as solved, on the open questions page: preferred habitat with very risk-averse arbitrageurs (Vayanos and Vila), proofs on paper with one core statement checked in Lean.
+
 ## v53.181, 29 December 2026, 00:41 UTC
 
 Edition v53.181: Problem 248, addition: for the plain linear reward m + y, with y strictly between -1 and 1 and not zero, the average difference of a player's values does not approach what the potential's value function gives, just after the first time the continuum theory can have several outcomes. It is a statement about incentives only. Counts of solved problems are unchanged.

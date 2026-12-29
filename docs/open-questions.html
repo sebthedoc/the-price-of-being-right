@@ -202,7 +202,7 @@
 
 <div class="oq-stats" aria-label="Open problem counts by tier">
   <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
-  <div class="oq-stat"><strong>66</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>67</strong><span>Tier 2: Major / walls</span></div>
   <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
   <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
 </div>
@@ -216,13 +216,13 @@
 </nav>
 
 <div class="oq-filter" role="region" aria-label="Filter open questions">
-  <button class="oq-btn active" type="button" data-filter="all">All (117)</button>
+  <button class="oq-btn active" type="button" data-filter="all">All (118)</button>
   <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
-  <button class="oq-btn" type="button" data-filter="2">Tier 2 (66)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (67)</button>
   <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
   <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
   <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
-  <span class="oq-count" id="oq-count">117 shown</span>
+  <span class="oq-count" id="oq-count">118 shown</span>
 </div>
 
 <section id="tier-1" class="oq-section" data-section="1">
@@ -1060,6 +1060,20 @@
   <p><strong>Status:</strong> Research result, not a solved stated open problem. Checked by a second AI agent; not refereed. Searched on 28 December 2026 (Zenodo, hexagonmath, arXiv): we have not seen this elsewhere. The paper proofs mentioned above are not published with this card. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/new-results/epstein-zin-uniqueness/README.md">Lean file and notes</a></p>
   <p><strong>Still open:</strong> This does not show that calibrated values are correct or that numerical methods converge. Solutions that depend on past history are not covered (whenever a solution exists there are many, proof on paper). No formally posed open problem is settled.</p>
 </article>
+<article class="oq-card" data-tier="2" data-search="t2-68 very cautious traders and bond purchases: does each purchase stay in its own part of the market? vayanos vila preferred habitat quantitative easing localization partial">
+  <div class="oq-head">
+    <span class="oq-id">T2-68</span>
+    <span class="oq-badge oq-part">Part: paper proof</span>
+  </div>
+  <h3>Very cautious traders and bond purchases: does each purchase stay in its own part of the market?</h3>
+  <p><strong>Source:</strong> Dimitri Vayanos and Jean-Luc Vila, A preferred-habitat model of the term structure of interest rates, Econometrica 89(1), 2021, page 100: "We expect full localization when there is a large number of demand factors and arbitrageurs are highly risk-averse." And: "Extending the full localization result for the effects of demand shocks requires extending our solutions to a large number of demand factors and is left for future work."</p>
+  <p><em>The question.</em> When a central bank buys bonds of one maturity, say ten years, do interest rates move mainly near ten years, or everywhere? In this model the answer depends on traders who link the maturities. The authors expected that when these traders become very unwilling to take risk, and demand comes from many separate sources, each purchase mainly moves its own part of the market.</p>
+  <p><em>What is shown, in part.</em> Take the limit of very high risk aversion. With a fixed number of demand sources, and a demand slope that does not increase with maturity, a change in demand of one sign at one maturity still moves yields at almost every other maturity. This is shown for the solutions constructed in the proof, not for all solutions of the model. Now let the number of sources grow afterwards, in one special family with exponential demand slope, exponential source shapes and no longest maturity. A regular demand change that leaves the very shortest maturity alone then ends up moving only the maturities it hits, in an average (mean-square) sense: here the expectation is right. Some other demand changes do not do so, and for a purchase at a single maturity the largest effect need not stay at that maturity.</p>
+  <p><em>A related ordering.</em> Walker Ray, Michael Droste and Yuriy Gorodnichenko, Unbundling quantitative easing, Journal of Political Economy 132(9), 2024, page 3150, state "a version of the localization hypothesis" as display (29): at high risk aversion, short demand shocks have relatively larger effects on short maturities and long ones on long maturities, maturity by maturity. With two demand factors of the shapes in their equations (30) and (31), with their parameter values 0.5, 0.2 and 0.1, there are solutions for all large risk aversion where the effect of the long factor relative to the short one is smaller at 20 years than at 10. So the display does not always hold. It is stated as a hypothesis, not as a theorem. Their appendix uses an averaged version of the ordering, which this example does not test. The model has several solutions, and that this one is reached by raising risk aversion continuously from zero is seen only numerically. Their empirical results and their calibration at finite risk aversion are not affected.</p>
+  <p><em>What it does not say.</em> No published theorem is contradicted and no data are tested. Nothing is shown about all solutions of the model, other factor shapes, a longest maturity, or the other order of the two limits. The case of one demand source was already treated by Vayanos and Vila (their Lemma A.2).</p>
+  <p><em>Proof and Lean.</em> The proofs are on paper, in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-partial/vayanos-vila-2021-localization/PROOF.md">PROOF.md</a>. The failure of display (29) also uses a computation with guaranteed error bounds, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-partial/vayanos-vila-2021-localization/habitat_check.py">habitat_check.py</a>. Lean checks only the core of the growing-number statement, as facts about a space of square-integrable functions: the formula for the response, the bound and the limit for regular changes, and the existence of a change whose responses grow without bound. It checks nothing about the model at finite risk aversion, the fixed-number statement or the ordering. The file is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-partial/vayanos-vila-2021-localization/HAB.lean">HAB.lean</a>. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed it. If you know an earlier answer or find an error, please tell us with the exact reference.</p>
+  <p><strong>Status:</strong> Partial result; not counted as a solved problem. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-partial/vayanos-vila-2021-localization/README.md">Proofs and files</a>.</p>
+</article>
 </section>
 
 <section id="tier-3" class="oq-section" data-section="3">
@@ -1536,7 +1550,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.181, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.182, 28 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 

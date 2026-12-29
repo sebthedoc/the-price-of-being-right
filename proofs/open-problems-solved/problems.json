@@ -4241,5 +4241,24 @@
    "edition": "v53.163",
    "part": true,
    "main": "Main.lean"
+  },
+  {
+   "name": "jiang-guntuboyina-2021-npmle-uniqueness",
+   "title": "Is the best estimate of a spread of regression rules unique?",
+   "question": "Is the NPMLE unique when the design matrix is of full column rank?",
+   "source": "H. Jiang and A. Guntuboyina",
+   "place": "arXiv:2108.09816, version 2, page 4 and section 5.2",
+   "answer": "No, not in general. For every rule with two or more parts there is a design in general position, with all results equal to one particular value, for which infinitely many spreads are equally good. Whether the best spread is unique for almost every set of results remains open for general designs.",
+   "theorems": [
+    "MIXGEN.general_position_not_unique",
+    "MIXGEN.two_rows_not_unique",
+    "MIXGEN.two_maximisers",
+    "MIXREG.full_rank_not_unique",
+    "MIXREG.two_maximisers",
+    "MIXREG.full_rank_distinct_rows_not_unique",
+    "MIXREG.two_maximisers_distinct_rows"
+   ],
+   "edition": "v53.182",
+   "main": "MIXGEN.lean"
   }
 ]

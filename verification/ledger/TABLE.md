@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5948 items, 11291 records.
+5950 items, 11293 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 261 |
+| changed | 263 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -164,6 +164,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `package16` | Problem 248 addition: game without a common charge | lean | 2026-12-28 17:02 | claude-sonnet-5-6 | pass | 1 |
 | `package17` | Package 17 (Q-012): swap regret and prices under logit demand | lean | 2026-12-28 22:00 | claude-sonnet-5-6 | pass | 1 |
 | `package18` | Addition to problem 248: linear reward m + y, value differences do not follow the potential | lean | 2026-12-29 02:39 | claude-sonnet-5-6 | pass | 1 |
+| `package19` | Preferred habitat with very risk-averse arbitrageurs | lean | 2026-12-29 04:42 | claude-sonnet-5-6 | pass | 1 |
+| `package20` | Jiang and Guntuboyina: uniqueness of the NPMLE with a full column rank design | lean | 2026-12-29 04:39 | claude-sonnet-5-6 | pass | 1 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `page:docs/open-science.html` | The page on open science, long version: the parts on our own process | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |

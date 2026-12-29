@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.163. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 251: Is the best estimate of a spread of regression rules unique?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 251: Is the best estimate of a spread of regression rules unique?">
+  <meta property="og:description" content="No, not in general. For every rule with two or more parts there is a design in general position, with all results equal to one particular value, for which infinitely many spreads are equally good. Whether the best spread is unique for almost every set of results remains open for general designs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/jiang-guntuboyina-2021-npmle-uniqueness.html">
+  <meta name="description" content="No, not in general. For every rule with two or more parts there is a design in general position, with all results equal to one particular value, for which infinitely many spreads are equally good. Whether the best spread is unique for almost every set of results remains open for general designs.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.exact-quote {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent, #1d4e89);
+  background: var(--accent-soft, #eef4fa);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink, #17202e);
+}
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.lean-preview {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+}
+.lean-preview summary {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent, #1d4e89);
+}
+.lean-preview pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border, #dfe4ea);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+.formula-block {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg, #faf9f7);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.math-inline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 251</p>
+<h1>Problem 251: Is the best estimate of a spread of regression rules unique?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; <strong>Jiang and Guntuboyina, 2021</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jiang-guntuboyina-2021-npmle-uniqueness/MIXGEN.lean"><code>MIXGEN.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jiang-guntuboyina-2021-npmle-uniqueness/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Hansheng Jiang and Adityanand Guntuboyina, A nonparametric maximum likelihood approach to mixture of regression, <a href="https://arxiv.org/abs/2108.09816">arXiv:2108.09816</a>, version 2, page 4: "We do not know if Ĝ will be unique if X is of full column rank." The question is repeated in section 5.2: "We do not know if Ĝ is unique when the design matrix X is of full column rank."</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>Suppose each person follows their own linear rule, and we see each input and result, with noise of known size. A standard method estimates how the rules are spread across people by picking the spread that makes the results most likely. When the inputs vary enough to tell all parts of a rule apart (full column rank), is only one spread best?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>No, not in general. For every rule with two or more parts there is a design with one more observation than parts, in general position (any set of as many inputs as there are parts is independent), with all results equal to one particular value, for which two different spreads, and so infinitely many, are equally good. In some other designs this happens for a whole range of results: with the four inputs (1,0), (-1,0), (0,1), (0,-1) and no limit on the rules there are infinitely many best spreads whenever the first two results add to more than 2 in size and so do the last two (noise size 1). For another class of designs, with no input all zero and no limit on the rules, the best spread is unique except for results of probability zero. The class is: the inputs that are multiples of one vector, together with that vector and all other inputs being linearly independent.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>Whether the best spread is unique for almost every set of results remains open for general designs, for example for inputs in general position. The results in the general position examples are special values that noisy data would hit with probability zero. None of the examples has a constant input (an intercept), the usual case in regression. Nothing is said about consistency, about unknown noise size, or about how often or how far estimates differ in practice. The authors' theorems are not affected: a best spread exists, and the fitted values are unique in every example.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>Lean checks the examples with infinitely many best spreads: the four-row example with all results equal to 3 (and the same likelihood written with inputs (1,0), (1,0), (0,1), (0,1) and results -3, 3, -3, 3), over the plane and over a square, and the general position design with rows the unit vectors and minus their sum, for every number of parts from two upwards, for some common result between 0 and 1, over all spreads and over a cube. The noise size is 1. The statement about a whole range of results and the uniqueness theorem are proved on paper only. The files are <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jiang-guntuboyina-2021-npmle-uniqueness/MIXGEN.lean">MIXGEN.lean</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jiang-guntuboyina-2021-npmle-uniqueness/MIXREG.lean">MIXREG.lean</a>; the proofs are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jiang-guntuboyina-2021-npmle-uniqueness/PROOF.md">PROOF.md</a>. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed it.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>The source shows that without full column rank the best spread is never unique. The method of the uniqueness theorem is due to Haiyang Wang (arXiv:2609.23903, not refereed). We found no earlier answer to the question; the search, on 29 December 2026, was not exhaustive. If you know one, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="choe-ramdas-comparing-forecasters-lagged-weak-null.html"><span>Previous</span>Problem 250</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.182, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
