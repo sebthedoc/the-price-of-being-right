@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.209. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 273: What are the optimal dimension-dependent convergence exponents for OMWU?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 273: What are the optimal dimension-dependent convergence exponents for OMWU?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, no Lean 4 formalisation yet): sharpens the explicit general-dimension best-iterate convergence exponent in arXiv:2612.26146v2 to 3 * 57^{-k(m,n)} via shortened clean scale L = R^{19}, alternating schedule R_{i+1} = L_i^3 = R_i^{57}, exact variable count s = mn + 1, and horizon cutoff L_{k-1}, cutting the asymptotic constant from 276.6 to log_2(57) = 5.833 (47.4x). Tightening p_3 in [1/28, 1/3] and closing 2^{-O(d^2 log d)} vs 2^{-Omega(d)} remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/zou-omwu-optimal-dimension-exponent.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, no Lean 4 formalisation yet): sharpens the explicit general-dimension best-iterate convergence exponent in arXiv:2612.26146v2 to 3 * 57^{-k(m,n)} via shortened clean scale L = R^{19}, alternating schedule R_{i+1} = L_i^3 = R_i^{57}, exact variable count s = mn + 1, and horizon cutoff L_{k-1}, cutting the asymptotic constant from 276.6 to log_2(57) = 5.833 (47.4x). Tightening p_3 in [1/28, 1/3] and closing 2^{-O(d^2 log d)} vs 2^{-Omega(d)} remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 273</nav>
+<h1>Problem 273: What are the optimal dimension-dependent convergence exponents for OMWU? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Zhen Zou (2026) &middot; <code>cs.GT</code> &middot; Sig 4/5 &middot; Edition v53.209 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zou-omwu-optimal-dimension-exponent/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zou-omwu-optimal-dimension-exponent/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Dimension-Dependent Best-Iterate Convergence of Optimistic Multiplicative Weights&rdquo; (<a href="https://arxiv.org/abs/2612.26146">arXiv:2612.26146v2</a>, updated 17 December 2026, Section 6, p. 13, <code>sections/sec_blocks_upper.tex</code>), Zhen Zou asks:</p>
+<blockquote><p>Open Questions. What are the optimal exponents? For three actions we know only that 1/28 &le; p<sub>3</sub><sup>all</sup> &le; p<sub>3</sub><sup>int</sup> &le; 1/3. Neither equality of the two exponents nor optimality of 1/3 is established. For d &ge; 4, the asymptotic gap between 2<sup>&minus;O(d<sup>2</sup> log d)</sup> and 2<sup>&minus;&Omega;(d)</sup> remains open. The coordinate obstruction in Proposition 1 limits a proof technique and does not determine the dependence on d.</p></blockquote>
+<p>For fixed 0 &lt; &eta; &le; 1/320, repeated uniform initialization, and payoff matrices A &in; [&minus;1, 1]<sup>d&times;d</sup>, arXiv:2612.26146v2 establishes p<sub>2</sub><sup>all</sup> = p<sub>2</sub><sup>int</sup> = 1/2, 1/28 &le; p<sub>3</sub><sup>all</sup> &le; p<sub>3</sub><sup>int</sup> &le; 1/3, and 2<sup>&minus;O(d<sup>2</sup> log d)</sup> &le; p<sub>d</sub><sup>all</sup> &le; p<sub>d</sub><sup>int</sup> &le; 2<sup>&minus;&Omega;(d)</sup> for d &ge; 4 (with Theorem 3 giving exponent 20<sup>&minus;K</sup>, K = 2 &lceil;8 D<sup>2</sup> log<sub>2</sub>(2D)&rceil;, D = m + n).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained write-up is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zou-omwu-optimal-dimension-exponent/PROOF.md">PROOF.md</a>. Theorem A sharpens the explicit general-dimension convergence exponent in Theorem 3 of arXiv:2612.26146v2 without changing the clean-scale mechanism or prefactor order (D/&eta;)<sup>O(1)</sup>:</p>
+<ul>
+<li>For m, n &ge; 1, D = m + n, s = mn + 1, and H<sub>0</sub> = max(2(D+1)(D!)<sup>2</sup>, D<sup>4</sup> D! D<sup>6D</sup>), let k(m, n) be the least positive integer k satisfying C(k(2D+1) + s, s) &middot; (2 + k + k log<sub>2</sub>(H<sub>0</sub>)) &lt; 2<sup>k</sup>. Then for every A &in; [&minus;1, 1]<sup>m&times;n</sup>, fixed 0 &lt; &eta; &le; 1/4, and integer T &ge; 1, min<sub>1 &le; t &le; T</sub> G(p<sub>t</sub>, q<sub>t</sub>) &le; (D/&eta;)<sup>O(1)</sup> T<sup>&minus;3 &middot; 57<sup>&minus;k(m,n)</sup></sup>.</li>
+<li>Shortened clean scale: reduces the interval length in Lemma C.6 (<code>lem:app-clean</code>) from L = R<sup>20</sup> to L = R<sup>19</sup> with N = R<sup>16</sup>; all preceding lemmas C.1&minus;C.5 hold verbatim with strict slack.</li>
+<li>Alternating schedule: replaces the skipped-scale growth factor 20<sup>2</sup> = 400 with L<sub>i</sub> = R<sub>i</sub><sup>19</sup>, R<sub>i+1</sub> = L<sub>i</sub><sup>3</sup> = R<sub>i</sub><sup>57</sup> (0 &le; i &lt; k), yielding &rho;<sub>i+1</sub> &le; &rho;<sub>i</sub><sup>5/2</sup> and alternating-sum ratio at most (1/10)<sup>5/6</sup> = 0.14678 &lt; 1/4.</li>
+<li>Exact variable count and horizon cutoff: uses s = mn + 1 formal variables (with zero hidden variables), the exact binomial monomial count C(k(2D+1) + s, s), and stops at L<sub>k&minus;1</sub> = R<sub>0</sub><sup>57<sup>k</sup>/3</sup> &le; T.</li>
+<li>Asymptotic improvement: for d &times; d games, p<sub>d</sub><sup>all</sup> &ge; 3 &middot; 57<sup>&minus;k(d,d)</sup> = 2<sup>&minus;(log<sub>2</sub>(57) + o(1)) d<sup>2</sup> log<sub>2</sub> d</sup>, slashing the leading constant in front of d<sup>2</sup> log<sub>2</sub> d from 32 log<sub>2</sub>(400) = 276.603 down to log<sub>2</sub>(57) = 5.833 (a 47.4x improvement; and log<sub>2</sub>(38) = 5.248 as &beta; &rarr; 2<sup>+</sup> with an &epsilon;-dependent threshold).</li>
+</ul>
+</section>
+<section class="section-card"><h2>Numerical verification</h2>
+<p>Independent Python checks (using <code>math.comb</code> for d &le; 50 and <code>math.lgamma</code> binary search for d = 200 and larger) confirm every value of log<sub>2</sub>(1/p<sub>d</sub><sup>all</sup>):</p>
+<ul>
+<li>d = 3: Zou 8929.1 bits (k = 1033) vs Theorem A 552.5 bits (k = 95), 16.2x reduction.</li>
+<li>d = 4: Zou 17702.6 bits (k = 2048) vs Theorem A 937.5 bits (k = 161), 18.9x reduction.</li>
+<li>d = 10: Zou 147213.5 bits (k = 17031) vs Theorem A 6076.3 bits (k = 1042), 24.2x reduction.</li>
+<li>d = 50: Zou 5285795.9 bits (k = 611509) vs Theorem A 186400.1 bits (k = 31957), 28.4x reduction.</li>
+<li>d = 200: k = 599835 and bits / (d<sup>2</sup> log<sub>2</sub> d) = 11.4431, decreasing monotonically toward log<sub>2</sub>(57) = 5.8329 (versus Zou&rsquo;s 276.6034).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Tightening the three-action exponents p<sub>3</sub><sup>all</sup> and p<sub>3</sub><sup>int</sup> within [1/28, 1/3], and determining whether they are equal or whether 1/3 is optimal.</li>
+<li>Closing the asymptotic gap between 2<sup>&minus;O(d<sup>2</sup> log d)</sup> and 2<sup>&minus;&Omega;(d)</sup> for all d &ge; 4.</li>
+<li>Improving the upper bound on p<sub>d</sub><sup>int</sup> below 1/3 for d &isin; {4, 5, 6, 7, 8, 9}.</li>
+<li>Lean 4 formalisation of Theorem A.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/zou-omwu/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026: Theorem A is mathematically valid, genuinely absent from arXiv:2612.26146v2, and numerically verified to every reported digit) and recorded in <code>verification/ledger/</code> as <code>V-11320</code>.</li>
+<li>Three minor non-blocking editorial notes from the gate audit (Appendix C lemma numbering shift, consistent 0-based indexing for &rho;<sub>i</sub>, and even-integer rounding in the &beta; &rarr; 2<sup>+</sup> remark) are applied cleanly in <code>PROOF.md</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found no resolution or competing proof for arXiv:2612.26146v2.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="hoang-raschel-cone-vanishing-drift.html"><span>Previous</span>Problem 272</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.209, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

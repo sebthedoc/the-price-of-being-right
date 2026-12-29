@@ -4670,5 +4670,20 @@
     "edition": "v53.208",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "zou-omwu-optimal-dimension-exponent",
+    "title": "What are the optimal dimension-dependent convergence exponents for OMWU?",
+    "question": "In arXiv:2612.26146v2 [cs.GT] (updated 17 Dec 2026), Section 6, p. 13, Zhen Zou asks for the optimal dimension-dependent best-iterate convergence exponents p_d^{all} and p_d^{int} of optimistic multiplicative weights update (OMWU) in d x d zero-sum games from repeated uniform initialization: tightening 1/28 <= p_3^{all} <= p_3^{int} <= 1/3 for three actions and closing the asymptotic gap between 2^{-O(d^2 log d)} and 2^{-Omega(d)} for d >= 4.",
+    "source": "Zhen Zou",
+    "place": "arXiv:2612.26146v2 [cs.GT] (updated 17 Dec 2026), Section 6, p. 13 (sections/sec_blocks_upper.tex)",
+    "answer": "In part: independently audited in swarm6/gate/zou-omwu/GATE.md (verdict PASS, 29 December 2026; ledger V-11320; no Lean 4 formalisation yet). Theorem A sharpens the explicit general-dimension lower bound of Theorem 3 in arXiv:2612.26146v2 to 3 * 57^{-k(m,n)} via shortened clean scale L = R^{19} (with N = R^{16}), alternating schedule L_i = R_i^{19}, R_{i+1} = L_i^3 = R_i^{57}, exact formal variable count s = mn + 1 with binomial monomial count binom(k(2D+1)+s, s), and horizon cutoff at L_{k-1} <= T. This cuts log_2(1/p_d^{all}) by 16.2x at d = 3, 18.9x at d = 4, and 28.4x at d = 50, and lowers the asymptotic constant in front of d^2 log_2 d from 32 log_2(400) = 276.603 to log_2(57) = 5.833 (47.4x improvement; log_2(38) = 5.248 as beta -> 2^+). Tightening p_3^{all}, p_3^{int} in [1/28, 1/3] and closing 2^{-O(d^2 log d)} vs 2^{-Omega(d)} for d >= 4 remain open.",
+    "theorems": [
+      "paper-only: Theorem A (explicit OMWU best-iterate rate min_{1 <= t <= T} G(p_t, q_t) <= (D/eta)^{O(1)} T^{-3 * 57^{-k(m,n)}} with s = mn + 1, L = R^{19}, R_{i+1} = L_i^3 = R_i^{57}, and horizon cutoff L_{k-1} <= T)",
+      "paper-only: Asymptotic exponent improvement p_d^{all} >= 2^{-(log_2(57) + o(1)) d^2 log_2 d}, reducing the leading constant from 276.603 to 5.833 (47.4x)"
+    ],
+    "edition": "v53.209",
+    "main": "PROOF.md",
+    "part": true
   }
 ]
