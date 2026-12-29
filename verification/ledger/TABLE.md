@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5997 items, 11340 records.
+5998 items, 11341 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 303 |
+| changed | 304 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -242,6 +242,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `thirumulanathan-three-item-reduction` | Three-item reduction theorem (finite-menu 2D optimum with exclusion region) and uniform c_2 >= 2 counterexample for arXiv:2608.22371v1 (Problem 259) | proof-read | 2026-12-29 16:44 | gemini-helium-medium | pass | 1 |
 | `thirumulanathan-three-item-reduction-lean` | Lean 4 algebraic and threshold inequalities for Problem 259 (Thirumulanathan.lean) | lean | 2026-12-29 17:32 | gemini-helium-medium | pass | 1 |
 | `tontine-ms-conj7` | Milevsky-Salisbury Conjecture 7 (uniqueness part) is false | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
+| `total-coloring-conjecture` | Behzad (1965) / Vizing (1968) Total Coloring Conjecture: Section 3 discharging bound for 7 <= D <= 12 (Delta(G) <= D, mad(G) < min(5, (6D - 6)/(D + 1)) => chi''(G) <= D + 2; in particular D = 7, mad(G) < 9/2 => chi''(G) <= 9) (Problem 294, part) | proof-read | 2026-12-29 23:15 | Gemini Carbon (High) | pass | 1 |
 | `tournament-hmw-conj42` | Hegarty-Martinsson-Wedin Conjecture 4.2 (A*_n = A_n) is false at n=4 | lean | 2026-12-27 14:00 | claude-sonnet-5-6 | pass | 1 |
 | `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 19 |
 | `v43.0/editor/pages/docs-how-wrong` | Edition v43.0, new words, place pages/docs-how-wrong | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 17 |

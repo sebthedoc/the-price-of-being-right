@@ -4993,5 +4993,22 @@
     "edition": "v53.229",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "total-coloring-conjecture",
+    "title": "Total Coloring Conjecture (discharging bound for 7 <= Delta <= 12)",
+    "question": "Does every finite simple graph G satisfy chi''(G) <= Delta(G) + 2?",
+    "source": "M. Behzad (1965); V. G. Vizing (1968); recent reference analyzed: E. Zhu, R. Su, and C. Liu (2026)",
+    "place": "Ph.D. thesis, Michigan State Univ. (1965); Russian Math. Surveys 23 (1968), no. 6, 125-141; arXiv:2612.22113v2 (28 Dec 2026)",
+    "answer": "In part (independently audited in swarm6/gate/total-coloring-1965/GATE.md, verdict PASS, 30 December 2026; ledger V-11341; no Lean 4 formalisation yet). For every integer 7 <= D <= 12 and every finite simple graph G with Delta(G) <= D, mad(G) < min(5, (6D - 6)/(D + 1)) implies chi''(G) <= D + 2; in particular, for D = 7, mad(G) < 9/2 = 4.5 implies chi''(G) <= 9 (compared to the classical Borodin-Kostochka-Woodall / Woodall threshold sqrt(14) = 3.7417). For D = 8, 9, 10, 11, 12, the thresholds are 14/3, 24/5, 54/11, 5, and 5 (versus sqrt(2D) = 4.0000, 4.2426, 4.4721, 4.6904, 4.8990). For all D >= 13, the bound is strictly superseded by O. V. Borodin, A. V. Kostochka, and D. R. Woodall (J. Combin. Theory Ser. B 71 (1997), 184-204) and D. R. Woodall (Discrete Math. 310 (2010), 1167-1171), who prove chi''(G) <= ch''(G) <= D + 1 < D + 2 for loopless multigraphs with mad(G) <= sqrt(2D) (and sqrt(26) = 5.0990 > 5 at D = 13), and by S. Isobe, X. Zhou, and T. Nishizeki (Combinatorica 27 (2007), 167-182) for 4-degenerate graphs with Delta(G) >= 19. For D = 7, {G : Delta(G) <= 7, mad(G) < 9/2} strictly contains {G : Delta(G) <= 7, mad(G) < 4} and is incomparable with the class of 3-degenerate graphs with Delta(G) <= 7. The unrestricted conjecture remains open for general simple graphs at Delta = 7 and bounded intermediate degrees 7 <= Delta < Delta_0 (where Delta_0 is the large constant of Chen, Folz, and Shan, arXiv:2612.22204v2, 18 Dec 2026).",
+    "theorems": [
+      "paper-only: Section 3 Theorem (for 7 <= D <= 12, Delta(G) <= D and mad(G) < min(5, (6D - 6)/(D + 1)) imply chi''(G) <= D + 2; D = 7 gives mad(G) < 9/2 => chi''(G) <= 9)",
+      "paper-only: Lemma A (edge-and-vertex reducibility) and Lemma B (light-neighborhood reducibility)",
+      "paper-only: Discharging rules R1 and R2 with exact identity t_3 - t_4 = m/12 > 0 and D = 7 sharpness witness (mad(G) = 9/2)",
+      "paper-only: Section 2 analysis of arXiv:2612.22113v2 (Zhu, Su, and Liu, 28 Dec 2026) at r = 7 and Section 4.3 observation at n_3(v) = 5"
+    ],
+    "edition": "v53.230",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

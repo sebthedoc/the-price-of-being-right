@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.230. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 294: Total Coloring Conjecture (discharging bound for 7 &le; &Delta; &le; 12)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 294: Total Coloring Conjecture (discharging bound for 7 <= Delta <= 12)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11341, no Lean 4 formalisation yet): for integer 7 <= D <= 12, Delta(G) <= D and mad(G) < min(5, (6D - 6)/(D + 1)) imply chi''(G) <= D + 2 (D = 7 gives mad(G) < 9/2 vs sqrt(14) = 3.7417; superseded for D >= 13 by Borodin-Kostochka-Woodall 1997, Woodall 2010, and Isobe-Zhou-Nishizeki 2007).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/total-coloring-conjecture.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11341, no Lean 4 formalisation yet): for integer 7 <= D <= 12, Delta(G) <= D and mad(G) < min(5, (6D - 6)/(D + 1)) imply chi''(G) <= D + 2 (D = 7 gives mad(G) < 9/2 vs sqrt(14) = 3.7417; superseded for D >= 13 by Borodin-Kostochka-Woodall 1997, Woodall 2010, and Isobe-Zhou-Nishizeki 2007).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 294</nav>
+<h1>Problem 294: Total Coloring Conjecture (discharging bound for 7 &le; &Delta; &le; 12)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; math.CO &middot; Sig 5/5 &middot; Edition v53.230 (29 December 2026) &middot; Audited, verdict PASS, ledger V-11341 &middot; No Lean 4 formalisation yet</p>
+<section class="section-card"><h2>The question</h2>
+<p>Behzad (Ph.D. thesis, Michigan State University, 1965) and Vizing (Russian Math. Surveys 23 (1968), no. 6, 125-141) conjectured that every finite simple graph G satisfies &chi;&Prime;(G) &le; &Delta;(G) + 2, where &chi;&Prime;(G) is the total chromatic number and &Delta;(G) is the maximum degree. As of 29 December 2026, the conjecture is settled for &Delta; &le; 6 (Wu and Peng, Hexagon 2612.00547v2; Zhu, Su, and Liu, arXiv:2612.22113v2, 28 Dec 2026), for sufficiently large &Delta; &ge; &Delta;<sub>0</sub> (Chen, Folz, and Shan, arXiv:2612.22204v2, 18 Dec 2026), and for all planar graphs. The general case at &Delta; = 7 and bounded intermediate degrees 7 &le; &Delta; &lt; &Delta;<sub>0</sub> remains open.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof and literature analysis are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/total-coloring-conjecture/PROOF.md">PROOF.md</a>.</p>
+<ul>
+<li>Section 3 Theorem (discharging bound scoped to 7 &le; D &le; 12): for every integer 7 &le; D &le; 12 and every finite simple graph G with &Delta;(G) &le; D, if mad(G) &lt; min(5, (6D &minus; 6)/(D + 1)), then &chi;&Prime;(G) &le; D + 2. In particular, at D = 7, mad(G) &lt; 9/2 = 4.5 implies &chi;&Prime;(G) &le; 9, compared with the classical threshold &radic;14 = 3.7417. For D = 8, 9, 10, 11, 12, the thresholds are 14/3, 24/5, 54/11, 5, and 5 (versus &radic;(2D) = 4.0000, 4.2426, 4.4721, 4.6904, and 4.8990).</li>
+<li>Scope and classical supersession for D &ge; 13: for all D &ge; 13, this bound is strictly superseded by O. V. Borodin, A. V. Kostochka, and D. R. Woodall (J. Combin. Theory Ser. B 71 (1997), 184-204) and D. R. Woodall (Discrete Math. 310 (2010), 1167-1171), who prove that every loopless multigraph with &Delta;(G) &le; D (D &ge; 3, D &ne; 5) and mad(G) &le; &radic;(2D) satisfies the stronger list-total bound &chi;&Prime;(G) &le; ch&Prime;(G) &le; D + 1 &lt; D + 2 (with &radic;26 = 5.0990 &gt; 5 at D = 13). Moreover, mad(G) &lt; 5 implies 4-degeneracy, and S. Isobe, X. Zhou, and T. Nishizeki (Combinatorica 27 (2007), 167-182) prove &chi;&Prime;(G) = &Delta;(G) + 1 for 4-degenerate graphs whenever &Delta;(G) &ge; 19.</li>
+<li>Class comparison at D = 7: {G : &Delta;(G) &le; 7, mad(G) &lt; 9/2} strictly contains {G : &Delta;(G) &le; 7, mad(G) &lt; 4} and is incomparable with the class of 3-degenerate graphs with &Delta;(G) &le; 7 (witnessed by K<sub>5</sub> in one direction, since mad(K<sub>5</sub>) = 4 &lt; 9/2 and &delta;(K<sub>5</sub>) = 4 &gt; 3, and by an 11-vertex, 27-edge 3-degenerate graph G<sub>11</sub> with &Delta;(G<sub>11</sub>) = 7 and mad(G<sub>11</sub>) = 54/11 &gt; 9/2 in the other). It contains graphs of arbitrary genus, arbitrarily many triangles and K<sub>4</sub> subgraphs, and copies of K<sub>5</sub>.</li>
+<li>Proof ingredients: Lemma A (edge-and-vertex reducibility), Lemma B (light-neighborhood reducibility for (D &minus; 1)-vertices and D-vertices with n<sub>3</sub>(v) &ge; 1), discharging rules R1 and R2 with exact identity t<sub>3</sub> &minus; t<sub>4</sub> = m / 12 &gt; 0, and a 16-vertex D = 7 discharging-sharpness witness with exact mad(G) = 9/2.</li>
+<li>Section 2 analysis of Zhu, Su, and Liu (arXiv:2612.22113v2, 28 Dec 2026) for r = 7: documents the K<sub>5</sub> packing obstruction (deficit 1/6) and cubic explosion violation at p = 4, the remaining degree profile at p = 5, and the open residual 5-edge-coloring question on (3, 4)-graphs. Section 4.3 notes a structural forcing property at n<sub>3</sub>(v) = 5 in minimal D = 7 counterexamples.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The unrestricted Total Coloring Conjecture remains open for general simple graphs at &Delta; = 7 and bounded intermediate degrees 7 &le; &Delta; &lt; &Delta;<sub>0</sub>. Open follow-ups include the fixed-vertex-coloring 5-edge-coloring extension lemma for (3, 4)-graphs, eliminating the K<sub>5</sub> component in Proposition 3.3 of arXiv:2612.22113v2 at r = 7, forbidding a 7-vertex with five 3-neighbors to push the D = 7 mad threshold toward 44/9, and formalizing Section 3 in Lean 4.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/total-coloring-1965/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11341</code>. Primary sources arXiv:2612.22113v2 (Zhu, Su, and Liu, 28 Dec 2026), arXiv:2612.22204v2 (Chen, Folz, and Shan, 18 Dec 2026), arXiv:2612.41669v1 (Su and Zhu, 25 Dec 2026), and December 2026 degree-7 preprints by Wu and Peng (Zenodo 24991722, 25060687, 25060775; Hexagon 2612.00446v3, 2612.00491v1, 2612.00547v2) were checked verbatim. Independent computational verification checked exact rational discharging across D = 7..40, 2456/2456 adversarial Lemma B(2) recoloring simulations, exact mad(G) = 9/2 across all 65,535 nonempty subgraphs of the 16-vertex D = 7 sharpness witness, and 14,592 residual 5-edge-coloring instances (0 counterexamples). No Lean 4 formalisation exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="rota-basis-conjecture.html"><span>Previous</span>&larr; 293. Rota's basis conjecture (one full-circuit valuation-1 singular basis extension in odd ranks)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.230, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
