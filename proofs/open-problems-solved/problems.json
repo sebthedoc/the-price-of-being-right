@@ -4942,5 +4942,22 @@
     "edition": "v53.226",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "puccetti-wang-bounded-unimodal-cm",
+    "title": "Necessary and sufficient conditions for complete mixability of bounded unimodal distributions (n = 3)",
+    "question": "In arXiv:1512.03232 (Giovanni Puccetti and Ruodu Wang, Statistical Science 30(4):485-517, 2015, Section 5, Open Question (i), PDF p. 32), the authors ask for necessary and sufficient conditions for complete mixability of homogeneous bounded unimodal distributions.",
+    "source": "Giovanni Puccetti and Ruodu Wang",
+    "place": "Statistical Science 30(4):485-517 (2015), arXiv:1512.03232, Section 5, Open Question (i), PDF p. 32",
+    "answer": "In part (independently audited in swarm6/gate/puccetti-wang-cm/GATE.md, verdict PASS, 29 December 2026; ledger V-11338; no Lean 4 formalisation yet). At n = 3, proves Lemma 1 and Corollary 1 (universal continuous piecewise-linear 3-variable dual witness Phi_{a,b,L} : R -> [-1, 2] satisfying sum Phi_{a,b,L}(v_i) >= 0 on {sum v_i = 0} for all 0 < a <= b, L > 0), exhibits three exact rational interior-mean non-3-CM counterexamples F_1 = (1/2)U([0,1])+(1/2)U([13/20,3/4]), F_2 = (3/5)U([0,1])+(2/5)U([13/20,3/4]), and the strictly positive continuous unimodal density f_3(x) = 1/2 + (1/2)tri(x; 7/10, 1/10) (all satisfying Wang 2015 shifted norm inequalities N_3, answering negatively at n = 3 Open Question (1) of Shmalo Zenodo 24237598), proves Theorem 2 (F_{p,m} = (1-p)U([0,1]) + p delta_m is 3-CM iff m = 1/2, p <= 1/3, or p = 1, with Corollary 1 tight at p = 1/3), and proves Proposition 3 (constructive logarithmic sufficient condition 2p ln((3 mu - s)/(3 mu - t)) <= (1 - p)(t - s) for 3-CM of (1-p)U([0,1]) + p U([s,t]) when p in (0, 1/3), 3 mu - t > 0, and 3 mu - s <= 1). Exact rational verification script copied alongside PROOF.md as verify_exact.py. Full characterization of general bounded unimodal complete mixability remains open.",
+    "theorems": [
+      "paper-only: Lemma 1 and Corollary 1 (universal 3-variable piecewise-linear dual witness Phi_{a,b,L})",
+      "paper-only: Exact rational interior-mean non-3-CM certificates F_1, F_2, and f_3 (satisfying N_3)",
+      "paper-only: Theorem 2 (exact iff 3-CM characterization of (1-p)U([0,1]) + p delta_m)",
+      "paper-only: Proposition 3 (constructive logarithmic sufficient condition for (1-p)U([0,1]) + p U([s,t]))"
+    ],
+    "edition": "v53.227",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

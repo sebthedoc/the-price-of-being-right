@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.227. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 291: Complete mixability of bounded unimodal distributions (n = 3)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 291: Complete mixability of bounded unimodal distributions (n = 3)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11338, no Lean 4 formalisation yet): universal 3-variable dual witness, interior-mean non-3-CM unimodal densities, and exact 3-CM iff for (1-p)U([0,1])+p delta_m.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/puccetti-wang-bounded-unimodal-cm.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11338, no Lean 4 formalisation yet): universal 3-variable dual witness, interior-mean non-3-CM unimodal densities, and exact 3-CM iff for (1-p)U([0,1])+p delta_m.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 291</nav>
+<h1>Problem 291: Complete mixability of bounded unimodal distributions (n = 3) <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Giovanni Puccetti and Ruodu Wang, &ldquo;Extremal Dependence Concepts&rdquo;, Statistical Science 30(4):485&ndash;517, 2015, arXiv:1512.03232 (q-fin / math.PR), Section 5, Open Question (i) (PDF p. 32) &middot; Edition v53.227 &middot; Significance 5/5</p>
+<section class="section-card"><h2>The question</h2>
+<p>Section 5(i) states that even in the homogeneous case, necessary and sufficient conditions for complete mixability of bounded unimodal distributions remain a long-standing open problem. On [0, 1], Proposition 3.4 gives only the mean condition 1/n &le; &mu; &le; 1 &minus; 1/n (the norm inequality in Proposition 3.4(b) is trivial for identical marginals when n &ge; 2).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/PROOF.md">PROOF.md</a>, with the exact rational verification script in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/verify_exact.py">verify_exact.py</a>.</p>
+<ul>
+<li>Lemma 1 and Corollary 1 (universal 3-variable dual witness): for all 0 &lt; a &le; b and L &gt; 0, the continuous piecewise-linear function &Phi;<sub>a,b,L</sub> : R &rarr; [&minus;1, 2] satisfies &Phi;<sub>a,b,L</sub>(v<sub>1</sub>) + &Phi;<sub>a,b,L</sub>(v<sub>2</sub>) + &Phi;<sub>a,b,L</sub>(v<sub>3</sub>) &ge; 0 whenever v<sub>1</sub> + v<sub>2</sub> + v<sub>3</sub> = 0. Consequently, any 3-CM random variable X with finite mean &mu; satisfies E[&Phi;<sub>a,b,L</sub>(X &minus; &mu;)] &ge; 0 and E[&Phi;<sub>a,b,L</sub>(&mu; &minus; X)] &ge; 0.</li>
+<li>Exact interior-mean non-3-CM counterexamples: F<sub>1</sub> = (1/2) U([0, 1]) + (1/2) U([13/20, 3/4]) (&mu; = 3/5), F<sub>2</sub> = (3/5) U([0, 1]) + (2/5) U([13/20, 3/4]) (&mu; = 29/50), and the strictly positive continuous piecewise-linear unimodal density f<sub>3</sub>(x) = 1/2 + (1/2) tri(x; 7/10, 1/10) (&mu; = 3/5). All three have interior means in (1/3, 2/3) and satisfy Wang&rsquo;s (2015) shifted norm inequalities N<sub>3</sub> (verified for F<sub>3</sub> via 24 strictly positive degree-3 Bernstein coefficients &ge; 1/200), and each is certified non-3-CM by exact rational evaluations of &Phi;<sub>a,b,L</sub> (&minus;6467/28000, &minus;33/160, &minus;451/9000, and &minus;19/120).</li>
+<li>Theorem 2 (exact iff characterization): for p &isin; [0, 1] and m &isin; [0, 1], the Khintchine-unimodal mixture F<sub>p,m</sub> = (1 &minus; p) U([0, 1]) + p &delta;<sub>m</sub> is 3-CM if and only if m = 1/2, p &le; 1/3, or p = 1. At p = 1/3, E[&Phi;<sub>a,a,0+</sub>(X &minus; &mu;)] = 0 identically for all m &isin; (1/2, 1].</li>
+<li>Proposition 3 (constructive sufficient condition): for F = (1 &minus; p) U([0, 1]) + p U([s, t]) with 0 &le; s &lt; t &le; 1, p &isin; (0, 1/3), 3&mu; &minus; t &gt; 0, and 3&mu; &minus; s &le; 1, the inequality 2p ln((3&mu; &minus; s)/(3&mu; &minus; t)) &le; (1 &minus; p)(t &minus; s) implies that F is 3-CM.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Full necessary and sufficient conditions for general bounded unimodal distributions remain open. Closing the gap between Corollary 1 and Proposition 3 for (1 &minus; p) U([0, 1]) + p U([s, t]), testing whether the two-parameter subfamily &Phi;<sub>a,a,&mu;&minus;2a</sub> is already sufficient for that family, and generalizing Lemma 1 to n &ge; 4 remain open directions. No Lean 4 formalisation exists yet.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/puccetti-wang-cm/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11338</code>. Source statements from arXiv:1512.03232 were verified verbatim. Literature and novelty were audited against Wang&ndash;Wang (2011), Puccetti&ndash;Wang&ndash;Wang (2012, 2013), Bernard&ndash;Jiang&ndash;Wang (2014), Wang (2015), Puccetti&ndash;Wang (2015a), Boulden (Dec 2026), Denewade (Dec 2026), and Shmalo (Nov 2026). Lemma 1 was checked across 9000 exact rational polyhedral vertex triples (global minimum 0). Note: prior work by Shmalo (Nov 2026, Zenodo 24432236) gave a degree-4 unimodal counterexample at the boundary mean &mu; = 1/3 violating N<sub>3</sub>, whereas F<sub>1</sub>, F<sub>2</sub>, and f<sub>3</sub> operate at interior means and satisfy N<sub>3</sub>, answering negatively at n = 3 Open Question (1) of Shmalo (Zenodo 24237598). Minor non-fatal table note: row (w = 0.15, m = 0.60) in Section 5 prints p<sub>step</sub> = 0.4203 where A and B already overlap (already scoped by line 93).</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="wang-uniform-convex-body-complete-mixability.html"><span>Previous</span>&larr; 290. Is a uniform distribution on every convex body C in R<sup>d</sup> necessarily (d + 1)-completely mixable?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.227, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

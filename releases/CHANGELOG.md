@@ -2,6 +2,9 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.227 (29 December 2026, 21:23 UTC)
+- Problem 291 (`part`, `q-fin`/`math.PR`, Sig 5/5): `puccetti-wang-bounded-unimodal-cm` (Giovanni Puccetti and Ruodu Wang, Statistical Science 30(4):485-517, 2015, arXiv:1512.03232, Section 5, Open Question (i)). Lemma 1 universal 3-variable dual witness `Phi_{a,b,L}`, exact rational interior-mean non-3-CM counterexamples `F_1, F_2, f_3` (all satisfying Wang 2015 shifted norm inequalities `N_3`), Theorem 2 exact iff for `(1 - p) U([0, 1]) + p delta_m`, and Proposition 3 constructive sufficient condition for `(1 - p) U([0, 1]) + p U([s, t])`. Audited in `GATE.md` (verdict `PASS`, ledger `V-11338`); `verify_exact.py` included; no Lean 4 yet. Counts: 280 entries = 277 solved (194 whole, 83 part) + 2 earlier + 1 withdrawn; 28 disagreements unchanged.
+
 ## v53.226 (29 December 2026, 20:14 UTC)
 - Problem 290 (`part`, `q-fin`/`math.PR`, Sig 5/5): `wang-uniform-convex-body-complete-mixability` (Ruodu Wang, Probability Surveys 12:13-32, 2015, arXiv:1411.6190, Section 2.5, Open Problem 5). New non-centrally-symmetric 3-CM planar convex body families via a Slice-Coupling Theorem (Corollary 1: trapezoids, parallel-midline pentagons, parallel-midline hexagons; Corollary 2: curved non-symmetric concave-width family with `r >= 1/3`, sharply `r >= 1 - 1/(3 mu)`). Audited in `GATE.md` (verdict `PASS`, ledger `V-11337`); no Lean 4 yet. Counts: 279 entries = 276 solved (194 whole, 82 part) + 2 earlier + 1 withdrawn; 28 disagreements unchanged.
 
