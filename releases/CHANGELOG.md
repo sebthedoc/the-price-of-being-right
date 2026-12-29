@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.204, 29 December 2026, 18:10 UTC
+
+Edition v53.204: New problem 269 (solved in part; math.PR, Sig 5/5; Gil Alon 2026, arXiv:2610.22151v1 [math.PR], Conjecture 1.5, p. 2): proves the common identity lambda_min(G, [2, 1^{n-2}]) = 2 W(G) - lambda_max(G), Theorem A (Conjecture 1.5 for all weighted graphs on n = 4 with exact equality for ([2,1,1], [2,2]) iff G is a positive scalar multiple of unweighted S_4), and Theorem B (all arbitrarily weighted stars S(w) with tau = [2, 1^{n-2}] and every [n] != sigma >=_dom [2, 1^{n-2}] for all n >= 4 via S_{n-2} density-matrix averaging), plus empirical verification across n = 4..8. Independently audited in GATE.md (verdict PARTIAL, ledger V-11315); no Lean 4 formalisation yet; full Conjecture 1.5 for general weighted graphs on n >= 5 remains open; counts: 255 solved, 191 in full and 64 in part.
+
 ## v53.203, 29 December 2026, 18:06 UTC
 
 Edition v53.203: New problem 268 (solved in part; Vincent Conitzer 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1): proves component-level payment constancy (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), exact 2x2 counterexample at |O|=3 with zero outside option (welfare 12 vs 11, gap 1/4), discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance yielding an O((m+n)mn) algorithm for k=2, |O|=2 (Theorem 2). Draft Theorem 1(b) and 4-value binary CSP reduction retracted by Gate before publication; general k >= 2, |O| >= 3 remains open. Independently audited in GATE.md (PASS, ledger V-11314); no Lean 4 formalisation yet.

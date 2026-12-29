@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.204. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 269: Does the spectral comparison constant on Specht modules satisfy C(tau, sigma) &ge; 2/3?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 269: Does the spectral comparison constant on Specht modules satisfy C(tau, sigma) &ge; 2/3?">
+  <meta property="og:description" content="Solved in part (independently audited, no Lean 4 formalisation yet): proves Alon's Conjecture 1.5 for all weighted graphs on n = 4 with exact equality iff G is a positive scalar multiple of S_4 (Theorem A), and for all arbitrarily weighted stars with tau = [2, 1^{n-2}] and all [n] != sigma >=_dom [2, 1^{n-2}] for all n >= 4 via S_{n-2} density-matrix averaging (Theorem B), plus empirical checks across n = 4..8. Full Conjecture 1.5 for general weighted graphs on n >= 5 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/alon-specht-comparison-two-thirds.html">
+  <meta name="description" content="Solved in part (independently audited, no Lean 4 formalisation yet): proves Alon's Conjecture 1.5 for all weighted graphs on n = 4 with exact equality iff G is a positive scalar multiple of S_4 (Theorem A), and for all arbitrarily weighted stars with tau = [2, 1^{n-2}] and all [n] != sigma >=_dom [2, 1^{n-2}] for all n >= 4 via S_{n-2} density-matrix averaging (Theorem B), plus empirical checks across n = 4..8. Full Conjecture 1.5 for general weighted graphs on n >= 5 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 269</nav>
+<h1>Problem 269: Does the spectral comparison constant on Specht modules satisfy C(&tau;, &sigma;) &ge; 2/3?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.204 &nbsp; &middot; &nbsp; Gil Alon, 2026, arXiv:2610.22151v1 [math.PR], Conjecture 1.5, p. 2 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/alon-specht-comparison-two-thirds/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/alon-specht-comparison-two-thirds/README.md">README.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In &ldquo;Spectral comparison on Specht modules and mixing of the interchange process&rdquo; (arXiv:2610.22151v1 [math.PR], 15 Oct 2026, 27 pp.), Gil Alon defines the interchange-process Laplacian L(G, &nu;) = &rho;<sub>&nu;</sub>(&sum;<sub>i&lt;j</sub> w<sub>ij</sub> (id &minus; (ij))) on the Specht module V<sub>&nu;</sub> for a weighted graph G = ([n], w), and the spectral comparison constant C(&tau;, &sigma;) = inf<sub>G : &lambda;<sub>min</sub>(G, &sigma;) &gt; 0</sub> &lambda;<sub>min</sub>(G, &tau;) / &lambda;<sub>min</sub>(G, &sigma;). Conjecture 1.5 (Section 1, p. 2; restated Section 4, p. 10) states: &ldquo;For all [n] &ne; &sigma; &ge;<sub>dom</sub> &tau;, we have C(&tau;, &sigma;) &ge; 2/3.&rdquo; By Alon&rsquo;s Theorem 1.8, Conjecture 1.5 implies Oliveira&rsquo;s conjecture (Conjecture 1.6) on the mixing time of the interchange process, t<sub>mix</sub>(G) &le; A (log n) / &gamma; for every connected weighted graph G on n &ge; 2 vertices.</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Full Conjecture 1.5 remains open for general weighted graphs on n &ge; 5. What is proved here are two new exact, self-contained partial theorems not covered by arXiv:2610.22151v1 (whose Theorem 4.4 covers quasi-complete graphs including unweighted stars, but not general n = 4 weighted graphs or non-uniformly weighted stars): a complete resolution for all weighted graphs on n = 4 with exact equality characterization (Theorem A), and a complete resolution for all arbitrarily weighted stars with &tau; = [2, 1<sup>n&minus;2</sup>] and every [n] &ne; &sigma; &ge;<sub>dom</sub> [2, 1<sup>n&minus;2</sup>] for all n &ge; 4 (Theorem B).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proofs and numerical verification summary are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/alon-specht-comparison-two-thirds/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Common preliminary identity: Since [2, 1<sup>n&minus;2</sup>] is conjugate to [n&minus;1, 1], &rho;<sub>[2, 1<sup>n&minus;2</sup>]</sub> &cong; sgn &otimes; &rho;<sub>[n&minus;1, 1]</sub>, giving &lambda;<sub>min</sub>(G, [2, 1<sup>n&minus;2</sup>]) = 2 W(G) &minus; &lambda;<sub>max</sub>(G), where W(G) = &sum;<sub>i&lt;j</sub> w<sub>ij</sub> and &lambda;<sub>max</sub>(G) is the largest eigenvalue of the ordinary weighted graph Laplacian L(G).</li>
+<li>Theorem A (all weighted graphs on n = 4): Conjecture 1.5 holds for every weighted graph G on n = 4 vertices with nonnegative edge weights and all partitions [4] &ne; &sigma; &ge;<sub>dom</sub> &tau;. For the unique pair ([2, 1, 1], [2, 2]) not covered by Caputo-Liggett-Richthammer or the sign representation, the proof uses the exact quotient formula &lambda;<sub>min</sub>(G, [2, 2]) = W &minus; R (via S<sub>4</sub>/V<sub>4</sub> &cong; S<sub>3</sub>), a star reduction preserving opposite-pair weight sums, and a Schur-complement plus cubic analysis. Exact equality &lambda;<sub>min</sub>(G, [2, 1, 1]) = (2/3) &lambda;<sub>min</sub>(G, [2, 2]) &gt; 0 holds if and only if G is a positive scalar multiple of the unweighted star S<sub>4</sub>.</li>
+<li>Theorem B (all arbitrarily weighted stars, &tau; = [2, 1<sup>n&minus;2</sup>], all n &ge; 4): For every n &ge; 4, every weighted star S(w) on [n] with arbitrary nonnegative leaf weights w<sub>1</sub>, &hellip;, w<sub>n&minus;1</sub> &ge; 0, and every partition [n] &ne; &sigma; &ge;<sub>dom</sub> [2, 1<sup>n&minus;2</sup>], &lambda;<sub>min</sub>(S(w), [2, 1<sup>n&minus;2</sup>]) &ge; (2/3) &lambda;<sub>min</sub>(S(w), &sigma;). Proved by combining the Schur-complement bound &lambda;<sub>min</sub>(S(w), [2, 1<sup>n&minus;2</sup>]) &ge; W &minus; w<sub>max</sub> with S<sub>n&minus;2</sub> density-matrix averaging of a +1 eigenvector of &rho;<sub>&sigma;</sub>((n&minus;1, n)) in Young&rsquo;s orthogonal form (two exhaustive tableau cases: removable horizontal domino, or two removable single boxes in distinct rows and columns).</li>
+<li>Empirical verification across n = 4..8: Random weighted graph sampling and Nelder-Mead optimization for all non-trivial, non-Aldous pairs at n = 4, 5, 6 and selected pairs at n = 7, 8 found no ratio below 2/3, alongside independent numerical verification of both theorems (and exact S<sub>n&minus;2</sub> averaging up to n = 12).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Full Conjecture 1.5 for general weighted graphs on n &ge; 5.</li>
+<li>Extending Theorem B&rsquo;s S<sub>n&minus;2</sub> density-matrix averaging to arbitrary weighted trees or to &tau; = [2, 1<sup>n&minus;2</sup>] on general weighted graphs.</li>
+<li>Characterizing non-star minimizers such as n = 5, ([3, 1, 1], [3, 2]), where numerical search reached 0.798491 (strictly below 4/5).</li>
+<li>Lean 4 formalisation of Theorem A and Theorem B.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/alon-specht/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026: both Theorem A and Theorem B passed full independent line-by-line audit and standalone Python verification with zero errors, while Conjecture 1.5 itself remains open) and recorded in <code>verification/ledger/</code> as <code>V-11315</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found no follow-up proving Theorem A or Theorem B beyond arXiv:2610.22151v1.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="conitzer-optimal-deterministic-sbb.html"><span>Previous</span>Problem 268</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.204, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

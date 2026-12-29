@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5971 items, 11314 records.
+5972 items, 11315 records.
 
 | State | Items |
 |---|---:|
@@ -14,7 +14,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 284 |
-| repair | 13 |
+| repair | 14 |
 | failed | 3 |
 | open | 34 |
 
@@ -3018,6 +3018,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `alon-specht-comparison-two-thirds` | Partial theorems for Alon spectral comparison Conjecture 1.5 on Specht modules (arXiv:2610.22151v1, Problem 269) | proof-read | 2026-12-29 18:10 | gemini-helium-medium | partial | 1 |
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `monograph/chapter-4/as-an-introduction` | Chapter 4, What keeps prices right, read cold as an introduction to its subject | proof-read | 2026-12-25 16:51 | claude-opus-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
