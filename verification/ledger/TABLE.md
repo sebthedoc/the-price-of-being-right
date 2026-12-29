@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5995 items, 11338 records.
+5996 items, 11339 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 301 |
+| changed | 302 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -161,6 +161,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `jin-tao-personalized-bivalued-efx-po` | Identical-goods personalized bi-valued EFX + PO: n = 2 existence for all real ratios, universal Lemmas A, B (pointwise), C, and n = 2 strict-priority termination (Problem 260) | lean | 2026-12-29 16:47 | gemini-helium-medium | pass | 1 |
+| `kislitsyn-fredman-linial-one-third-two-thirds` | Kislitsyn-Fredman-Linial (1968) 1/3-2/3 conjecture: certificate-free exponential tightening of Theorem 1.3 of Aires, Chan, Pak, Panova (arXiv:2609.30888v2) for all D >= 2, with transparent disclosure of December 2026 Hexagon Math computer-assisted preprints (hexagon:2612.01981, 2612.02085, 2612.03278) (Problem 292, part) | proof-read | 2026-12-29 22:07 | Gemini Carbon (High) | pass | 1 |
 | `kizilkaya-etal-percentile-distortion-gap` | Percentile distortion gaps (arXiv:2612.20914v1, Sec. 8): Self-Bonus ABC game closes m = 3 median gap to 3 and p_6 achieves <= 11/3 on E_{3^t} (Problem 275) | proof-read | 2026-12-29 18:36 | gemini-helium-medium | pass | 1 |
 | `kotsireas-liu-winterhof-ternary-legendre-pairs` | Kotsireas, Liu, and Winterhof (2026) Conjecture 10: explicit length-38 TLP and BH(6, 78) (Problem 286, part) | proof-read | 2026-12-29 19:36 | gemini-helium-medium | pass | 1 |
 | `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |

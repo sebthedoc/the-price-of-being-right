@@ -8,7 +8,7 @@ This page describes how a result of the project gets from a question to a publis
 - Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.
 - A part of the theory is checked by the proof assistant Lean: <!--n:lean_lines-->75,918<!--/n--> lines in <!--n:lean_files-->136<!--/n--> files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.
 - Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.
-- A public ledger has <!--n:ledger_records-->11,338<!--/n--> records on <!--n:ledger_items-->5,995<!--/n--> items. Of the records, <!--n:ck_fail-->387<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,449<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,898<!--/n--> of them nobody wrote down which AI model did the check.
+- A public ledger has <!--n:ledger_records-->11,339<!--/n--> records on <!--n:ledger_items-->5,996<!--/n--> items. Of the records, <!--n:ck_fail-->387<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,449<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,898<!--/n--> of them nobody wrote down which AI model did the check.
 - Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.
 - None of the results that we add has passed a test on market data.
 
@@ -91,7 +91,7 @@ A reading ends with one of four verdicts.
 
 | Verdict | Meaning | Records |
 |---|---|---:|
-| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->8,313<!--/n--> |
+| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->8,314<!--/n--> |
 | `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,449<!--/n--> |
 | `partial` | Only a part was checked, or could be decided. | <!--n:ck_partial-->189<!--/n--> |
 | `fail` | The item is false, not proved or not usable as it stands. | <!--n:ck_fail-->387<!--/n--> |
@@ -201,7 +201,7 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
 
-Many records have no fingerprint: <!--n:ck_unmarked-->4,328<!--/n--> of the <!--n:ledger_records-->11,338<!--/n-->, nearly all of them entered from older reports. So for <!--n:ck_state_nowhere-->1,817<!--/n--> items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: <!--n:ck_unmarked_verified-->1,702<!--/n--> have no fingerprint in the records that decide their state, and for another <!--n:ck_private_verified-->115<!--/n--> the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and <!--n:ledger_verified-->2,810<!--/n--> items count as verified. Of all the gaps in the ledger we regard this as the most serious.
+Many records have no fingerprint: <!--n:ck_unmarked-->4,328<!--/n--> of the <!--n:ledger_records-->11,339<!--/n-->, nearly all of them entered from older reports. So for <!--n:ck_state_nowhere-->1,817<!--/n--> items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: <!--n:ck_unmarked_verified-->1,702<!--/n--> have no fingerprint in the records that decide their state, and for another <!--n:ck_private_verified-->115<!--/n--> the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and <!--n:ledger_verified-->2,810<!--/n--> items count as verified. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 

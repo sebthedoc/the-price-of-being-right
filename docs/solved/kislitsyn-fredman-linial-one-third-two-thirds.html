@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.228. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 292: Kislitsyn&ndash;Fredman&ndash;Linial 1/3&ndash;2/3 conjecture (certificate-free exponential small-range upgrade)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 292: Kislitsyn-Fredman-Linial 1/3-2/3 conjecture (certificate-free exponential small-range upgrade)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11339, no Lean 4 formalisation yet): elementary, certificate-free exponential tightening of Theorem 1.3 of arXiv:2609.30888v2 for all D >= 2, with transparent disclosure of December 2026 Hexagon Math computer-assisted preprints.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/kislitsyn-fredman-linial-one-third-two-thirds.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11339, no Lean 4 formalisation yet): elementary, certificate-free exponential tightening of Theorem 1.3 of arXiv:2609.30888v2 for all D >= 2, with transparent disclosure of December 2026 Hexagon Math computer-assisted preprints.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 292</nav>
+<h1>Problem 292: Kislitsyn&ndash;Fredman&ndash;Linial 1/3&ndash;2/3 conjecture (certificate-free exponential small-range upgrade) <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">S. S. Kislitsyn (1968), M. L. Fredman (1976), N. Linial (1984); benchmark theorem upgraded: M. Aires, S. H. Chan, I. Pak, and G. Panova, arXiv:2609.30888v2 (28 Oct 2026), Theorem 1.3 (math.CO / math.PR) &middot; Edition v53.228 &middot; Significance 5/5</p>
+<section class="section-card"><h2>The question</h2>
+<p>The 1968 Kislitsyn&ndash;Fredman&ndash;Linial 1/3&ndash;2/3 conjecture asks whether every finite nonchain poset P contains two elements x, y such that P[f(x) &lt; f(y)] lies in [1/3, 2/3] for a uniformly random linear extension f of P, i.e., &delta;(P) &ge; 1/3.</p>
+<p>As of 29 December 2026, the literature status is split. On peer-reviewed journals and arXiv alone, arXiv:2609.30888v2 remains the strongest general lower bound (&delta;(P) &ge; C<sub>BFT</sub> + &epsilon;, where C<sub>BFT</sub> = (5 &minus; &radic;5)/10 &approx; 0.2763932). On Hexagon Math, three December 2026 preprints present a computer-assisted proof of the full conjecture: M. Bai and S. H. Chan (hexagon:2612.01981v2/v3, 14 Dec 2026), S. Heilman (hexagon:2612.02085v1/v2, 14 Dec 2026), and M. Aires, M. Bai, S. H. Chan, and S. Heilman (hexagon:2612.03278v1, 17 Dec 2026, Lean 4.19.0 across 638 modules using 11,102 <code>native_decide</code> certificates and Kahn&ndash;Saks 1984 log-concavity as sole external mathematical hypothesis, proving &delta;(P) &gt; 1/3 + 11/30000 for non-pagodas and &delta;(P) &ge; 1/3 for all finite nonchain posets). Section 1.4 of hexagon:2612.03278v1 notes that finding a human-comprehensible, certificate-free proof remains open.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kislitsyn-fredman-linial-one-third-two-thirds/PROOF.md">PROOF.md</a>, with the verification script in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kislitsyn-fredman-linial-one-third-two-thirds/verify_theorem13_upgrade.py">verify_theorem13_upgrade.py</a>. The result is presented strictly as an elementary, certificate-free exponential tightening of Theorem 1.3 of arXiv:2609.30888v2, not as an improvement over the computer-assisted general bound of hexagon:2612.03278v1.</p>
+<ul>
+<li>Main theorem (all D &ge; 2): for every finite nonchain poset P with range &pi;(P) &le; D, &delta;(P) &gt; C<sub>BFT</sub> + &eta;&prime;<sub>D</sub>, where M<sub>D</sub> = 2<sup>2D&minus;2</sup> + C(2D&minus;2, D&minus;1) &minus; 1 and &eta;&prime;<sub>D</sub> = 1 / (33(D + 1)M<sub>D</sub>) &gt; 1 / (66(D + 1)4<sup>D&minus;1</sup>). This replaces the super-exponential bound (D + 1)<sup>&minus;3(D+1)</sup>/12 of arXiv:2609.30888v2 with pure exponential decay &Omega;(D<sup>&minus;1</sup>4<sup>&minus;D</sup>).</li>
+<li>Numerical comparison: at D = 2, &eta;<sub>D</sub> improves from 4.234&times;10<sup>&minus;6</sup> to 2.020&times;10<sup>&minus;3</sup> (factor 4.77&times;10<sup>2</sup>); at D = 7 (first open thinness case after Peczarski 2008), from 1.765&times;10<sup>&minus;23</sup> to 7.547&times;10<sup>&minus;7</sup> (factor 4.28&times;10<sup>16</sup>); at D = 20, from 4.178&times;10<sup>&minus;85</sup> to 4.651&times;10<sup>&minus;15</sup> (factor 1.11&times;10<sup>70</sup>).</li>
+<li>Step 1 (sharp minimal-element displacement): replaces q<sub>2</sub> in eq. (4.4) with M &ge; d<sub>1</sub> &ge; 1/(D + 1) via a minimal-element shift &phi; (attained with equality on C<sub>1</sub> + C<sub>D</sub>).</li>
+<li>Step 2 (localized middle-event bound): replaces q<sub>3</sub> in Lemma 3.2(iii) with P[f(y) &lt; f(w) &lt; f(x)] &ge; 1/(4(D + 1)M<sub>D</sub>) via conditioning on y &lt; x (p &gt; 1/4), deleting w from P<sub>1</sub>, insertion injection E(R&prime;<sub>1</sub>) &rarr; E(Q<sub>1</sub>), and a localized block-shift &psi; : E(R<sub>1</sub>) &rarr; E(R&prime;<sub>1</sub>). A remark establishes the sharper worst-case fiber bound |&psi;<sup>&minus;1</sup>(h)| &le; 2<sup>2D&minus;4</sup> &le; M<sub>D</sub> (attained at D = 2, 3).</li>
+<li>Step 3 (chord refinement and Case C): sharpens the Case D denominator on s &isin; [0.9, 1] from 5 + 3&radic;5 to 8.17903&hellip; &lt; 8.2 (giving 4 &times; 8.2 &lt; 33), excludes Case C for all D &ge; 3 via Lemma 2.3 (C<sub>BFT</sub> + &eta;&prime;<sub>3</sub> &lt; 67/242), and closes D = 2 Case C via a self-contained degree-saturation automorphism argument giving &delta;(P; x, y) = 1/2.</li>
+<li>Step 4 (completion): combines Lemma 4.1 and Lemma 4.2 of arXiv:2609.30888v2 with Step 1 to obtain &delta;(P) &ge; C<sub>BFT</sub> + 1/(6(D + 1)) &gt; C<sub>BFT</sub> + &eta;&prime;<sub>D</sub>, contradiction.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>A human-comprehensible, certificate-free proof of the full 1/3&ndash;2/3 conjecture remains open. Within the framework of arXiv:2609.30888v2, quantifying the width threshold K in Theorem 1.4 and the range threshold L(K, 1/6) in Theorem 1.5, pushing on D = 7, and formalizing Steps 1 and 2 in Lean 4 remain open directions. No Lean 4 formalisation exists yet.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/kislitsyn-1968/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11339</code>. All definitions, lemmas, and equations of arXiv:2609.30888v2 were checked verbatim against the PDF and LaTeX source (<code>KSBFT_v12.tex</code>). Literature was audited through 29 December 2026 across arXiv, Hexagon Math, Zenodo, and Palomar. The author script <code>verify_theorem13_upgrade.py</code> exited with code 0; independent exhaustive testing covered 388 posets on n = 3..5 (306 connected, 7,146 triples), extremal chain-interleaving gadgets attaining fiber size 2<sup>2D&minus;4</sup> at D = 2, 3, and 3,760 stress-test triples on n = 6..8 (zero failures across 10,909 total triples).</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="puccetti-wang-bounded-unimodal-cm.html"><span>Previous</span>&larr; 291. Complete mixability of bounded unimodal distributions (n = 3)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.228, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

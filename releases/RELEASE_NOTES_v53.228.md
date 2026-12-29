@@ -1,0 +1,18 @@
+# Release notes: v53.228
+
+Date: 29 December 2026, 22:07 UTC
+
+Problem 292 (`part`, `math.CO`/`math.PR`, Sig 5/5): `kislitsyn-fredman-linial-one-third-two-thirds`.
+Source: S. S. Kislitsyn (Sibirsk. Mat. Zh. 9, 1968, 553-558), M. L. Fredman (Theoret. Comput. Sci. 1, 1976, 355-361), N. Linial (SIAM J. Comput. 13, 1984, 795-801); benchmark theorem upgraded: M. Aires, S. H. Chan, I. Pak, and G. Panova, "Breaking the Infinite Barrier in the 1/3-2/3 Conjecture", `arXiv:2609.30888v2` (28 Oct 2026), Theorem 1.3.
+
+- Literature disclosure (29 December 2026): on peer-reviewed journals and arXiv alone, `arXiv:2609.30888v2` remains the strongest general lower bound (`delta(P) >= C_BFT + eps`). On Hexagon Math, three December 2026 preprints (`hexagon:2612.01981v2/v3`, `hexagon:2612.02085v1/v2`, and `hexagon:2612.03278v1` in Lean 4.19.0 across 638 modules using 11,102 `native_decide` certificates and Kahn-Saks 1984 log-concavity as sole external mathematical hypothesis) present a computer-assisted proof of `delta(P) >= 1/3` and `delta(P) > 1/3 + 11/30000` for non-pagodas, explicitly noting in Section 1.4 that a human-comprehensible, certificate-free proof remains open. This result is presented strictly as an elementary, certificate-free exponential tightening of Theorem 1.3 of `arXiv:2609.30888v2`, not as an improvement over `hexagon:2612.03278v1`.
+- Main theorem (all `D >= 2`): for every finite nonchain poset P with range `pi(P) <= D`, `delta(P) > C_BFT + eta_D'`, where `C_BFT = (5 - sqrt(5))/10`, `M_D = 2^(2D - 2) + binom(2D - 2, D - 1) - 1`, and `eta_D' = 1 / (33 (D + 1) M_D) > 1 / (66 (D + 1) 4^(D - 1))`. Replaces the super-exponential bound `(D + 1)^(-3(D + 1)) / 12` with pure exponential decay `Omega(D^(-1) 4^(-D))` (at `D = 2`: `4.234e-6` to `2.020e-3`; at `D = 7`: `1.765e-23` to `7.547e-7`; at `D = 20`: `4.178e-85` to `4.651e-15`).
+- Proof structure: Step 1 replaces `q_2` in eq. (4.4) with `M >= d_1 >= 1 / (D + 1)` via a minimal-element shift (attained on `C_1 + C_D`); Step 2 replaces `q_3` in Lemma 3.2(iii) with `P[f(y) < f(w) < f(x)] >= 1 / (4 (D + 1) M_D)` via conditioning on `y < x` (`p > 1/4`), deleting `w`, insertion injection, and localized block-shift (plus sharper worst-case fiber remark `|psi^(-1)(h)| <= 2^(2D - 4) <= M_D`); Step 3 tightens the Case D chord denominator on `[0.9, 1]` to `8.17903... < 8.2` and closes Case C for all `D >= 2` (Lemma 2.3 for `D >= 3`, degree-saturation automorphism argument giving `delta(P; x, y) = 1/2` for `D = 2`); Step 4 completes via Lemmas 4.1 and 4.2.
+- Verification: independently audited in `swarm6/gate/kislitsyn-1968/GATE.md` (verdict `PASS`, 30 December 2026) and recorded in `verification/ledger/` as `V-11339`. Verification script copied alongside `PROOF.md` as `verify_theorem13_upgrade.py`. Exhaustive independent testing covered 388 posets on `n = 3..5`, extremal gadgets at `D = 2, 3, 4`, and 3,760 stress-test triples on `n = 6..8` (zero failures across 10,909 total triples). No Lean 4 formalisation yet.
+- Counts: 281 entries = 278 solved open problems (194 in full, 84 in part) + 2 earlier + 1 withdrawn; 28 disagreements unchanged.
+
+Links:
+- [Problem 292 page](https://sebthedoc.github.io/the-price-of-being-right/solved/kislitsyn-fredman-linial-one-third-two-thirds.html)
+- [PROOF.md](../proofs/open-problems-solved/kislitsyn-fredman-linial-one-third-two-thirds/PROOF.md)
+- [verify_theorem13_upgrade.py](../proofs/open-problems-solved/kislitsyn-fredman-linial-one-third-two-thirds/verify_theorem13_upgrade.py)
+- [README.md](../proofs/open-problems-solved/kislitsyn-fredman-linial-one-third-two-thirds/README.md)
