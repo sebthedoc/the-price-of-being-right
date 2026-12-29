@@ -121,3 +121,16 @@ EXIT_CODE=0
 'EX.ge_two_minimisers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EX.ge_no_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT_CODE=0
+=== L12 ===
+'L12.lemma12i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L12.lemma12i_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L12.P_eq_zval' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== L12B ===
+'L12.lemma12ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+=== LIMF ===
+'LIMF.D_ii'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIMF.D_iii'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LIMF.theoremF' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0

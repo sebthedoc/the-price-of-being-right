@@ -1004,22 +1004,18 @@ for almost every (t,x), for shares. The smoothness is C^1, except C^3 in Theorem
 
 ## 9. What is verified in Lean
 
-Core Lean chain verified end-to-end on M4 (16 modules, exit code 0, zero forbidden tokens, strictly `[propext, Classical.choice, Quot.sound]`, recorded in `axioms.txt` in this folder):
+Lean chain verified end-to-end on M4 (19 modules, exit code 0, zero forbidden tokens, strictly `[propext, Classical.choice, Quot.sound]`, recorded in `axioms.txt` in this folder):
 
 - `FIN.lean`: finite system existence, signs, equations (2) and (3), Lemmas 2, 3, 4, identity (4), bounds, and reduction (`FIN.exists_sys`, `FIN.signs`, `FIN.eq2`, `FIN.eq3`, `FIN.lemma2`, `FIN.lemma3`, `FIN.lemma4_data`, `FIN.lemma4_e`, `FIN.lemma4_f`, `FIN.lemma4_c`, `FIN.lemma4_abs`, `FIN.identity4`, `FIN.Qd_bound`, `FIN.r_bounds`, `FIN.large_eventually`, `FIN.red_nash`, `FIN.nash_reduced`).
 - `GENG.lean`, `EXIT.lean`, `EXITD.lean`, `MZ.lean`, `MZPLAN.lean`: reused package-21 dependencies for uniqueness, d-state reduction, and planner comparisons.
 - `PLANU.lean`, `PLAN.lean`, `PLAN2.lean`, `PLAN3.lean`: planner value formula (`PLAN.value_formula`), structure and weak equation (Lemmas 6, 7, `PLAN.jump_window`, `PLAN.weak_eq`), fold test, birth fibre, jump size (Lemmas F, 10, 11), and Lemma 8 dissipation lower bound and birth window.
+- `L12.lean`, `L12B.lean`: Lemma 12 (i) and (ii) (`L12.lemma12i`, `L12.lemma12i_p`, `L12.P_eq_zval`, `L12.lemma12ii`), added in v53.187.
 - `SHARP3.lean`: Lemma 13 two balances and abstract contradiction mechanism (`SHARP.sign_of_lemma3`, `SHARP.lemma13`, `SHARP.no_convergence`, `SHARP.no_convergence_lip`).
 - `SEC58.lean`: section 5.8 (`0 < beta < 1/2`) conditional on explicit finite-side hypotheses (`SEC58.moving_window_bound`, `SEC58.caseA_no_convergence`, `SEC58.caseB_no_convergence`).
 - `JOIN23.lean`: Theorem 1 (b) for `beta = 0` or `beta > 1/2` end-to-end (`JOIN.no_convergence`, `JOIN.no_convergence_game`).
 - `EX23.lean`: `g(y) = exp(-4y)` counterexample for `T > exp(3/2)` and `beta = 0` or `beta > 1/2` (`EX.two_minimisers`, `EX.no_convergence_0T`, `EX.ge_data`, `EX.ge_two_minimisers`, `EX.ge_no_convergence`).
-- `LIM.lean`, `LIMD.lean`: limit-side modules (`LIM.theoremE`, `LIM.theoremE_game`, `LIM.nash_value`, `LIM.nash_exists`, `LIMD.M4`, `LIMD.M5`, `LIMD.D_ii`, `LIMD.D_iii`, `LIMD.z_cont`).
+- `LIM.lean`, `LIMD.lean`, `LIMF.lean`: limit-side modules (`LIM.theoremE`, `LIM.theoremE_game`, `LIM.nash_value`, `LIM.nash_exists`, `LIMD.M4`, `LIMD.M5`, `LIMD.D_ii`, `LIMD.D_iii`, `LIMD.z_cont`, `LIMF.D_ii'`, `LIMF.D_iii'`, `LIMF.theoremF`; `LIMF.lean` added in v53.187).
 
-Excluded from this published folder (not verified on M4):
-
-- `L12B.lean`: blocked on M4 by missing `L12.lean`.
-- `LIMF.lean`: auxiliary limit-side file, exit code 1 on M4 due to 4 elaboration errors (lines 189, 321, 375, 380), not imported by the core criterion chain.
-
-Paper-only (not Lean-verified on M4): Theorem 1 (a), Theorem 1 (b) at `beta = 1/2`, distributional failure in Theorem 1 (b), `E_g` finiteness for real analytic `g` and the `C^oo` interval example, Corollary (d-state equivalence), Theorem 2, Theorem 3, Proposition R, Proposition S and its RK4 numerics, Theorem 4, Proposition P, Lemma 12, and all section 6 numerics.
+Paper-only (not Lean-verified on M4): Theorem 1 (a), Theorem 1 (b) at `beta = 1/2`, distributional failure in Theorem 1 (b), `E_g` finiteness for real analytic `g` and the `C^oo` interval example, Corollary (d-state equivalence), Theorem 2, Theorem 3, Proposition R, Proposition S and its RK4 numerics, Theorem 4, Proposition P, and all section 6 numerics.
 
 Prior work note: M. Livesay (2018 Illinois M.S. thesis) could not be read due to HTTP 403 on the repository pages and was not checked.
