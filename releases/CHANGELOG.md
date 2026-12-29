@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.184, 29 December 2026, 08:44 UTC
+
+Edition v53.184: New problem 253 (Cardaliaguet and Delarue, Theorem O): for every number of states from two upwards there is a C^1-open set of potentials where closed-loop finite potential games stay away from every minimiser of the control problem, with a single player-count threshold for all potentials in the set; counts: 239 solved, 186 in full and 53 in part.
+
 ## v53.183, 29 December 2026, 04:33 UTC
 
 Edition v53.183: New problem 252 (Cardaliaguet and Delarue): games with many players need not select the cheapest outcome with three or more states, on our reading of the finite game, with two different costs for the two versions of the cost; counts: 238 solved, 185 in full and 53 in part.

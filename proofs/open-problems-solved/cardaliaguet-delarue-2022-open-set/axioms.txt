@@ -1,0 +1,4 @@
+'OPEN.theoremO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPEN.theoremO_consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPEN.hypotheses_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPEN.pot_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

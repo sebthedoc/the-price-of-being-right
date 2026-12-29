@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.184. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 253: Is failure of selection in finite potential games restricted to isolated potentials?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 253: Is failure of selection in finite potential games restricted to isolated potentials?">
+  <meta property="og:description" content="No, on our reading of the finite game: for every number of states d >= 2 there is a C^1-open set of potentials for which finite games avoid every minimiser of the control problem, with one player-count threshold for all potentials in the set.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/cardaliaguet-delarue-2022-open-set.html">
+  <meta name="description" content="No, on our reading of the finite game: for every number of states d >= 2 there is a C^1-open set of potentials for which finite games avoid every minimiser of the control problem, with one player-count threshold for all potentials in the set.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 253</p>
+<h1>Problem 253: Is failure of selection in finite potential games restricted to isolated potentials?</h1>
+<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; Cardaliaguet and Delarue, 2022 &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/OPENMAIN.lean"><code>OPENMAIN.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Source</h2>
+<p>Pierre Cardaliaguet and François Delarue, Selected topics in mean field games, Proceedings of the International Congress of Mathematicians 2022 (DOI 10.4171/ICM2022/17), section 4.3, page 3691. They ask whether the solutions selected by taking the large-N limit in the finite game are minimisers of the control problem, writing "The answer is yes." for two states and "The same result remains open when |E| &ge; 3." This entry is a companion to <a href="cardaliaguet-delarue-2022-selection.html">Problem 252</a> and keeps the mean-zero representative of the gradient.</p>
+</section>
+<section class="section-card"><h2>The question</h2>
+<p>Problem 252 constructed a single potential cost (for each number of states d &ge; 2) where finite games stay away from every minimiser of the control problem. Is that failure tied to one special potential, or does it persist across an open set of potentials?</p>
+</section>
+<section class="section-card"><h2>The answer</h2>
+<p>No, on our reading of the finite game. For every number of states d &ge; 2 and every parameter A &ge; exp(300 d), take a smooth nonincreasing base cost g on [0, 1] equal to A on [0, 1/(4A)] and 1 on [1/(2A), 1] with |g'| &le; 8 A&sup2;, and let Phi0(mu) = G(mu_0) where G' = g. Define O as the set of all C&sup1; potentials Phi = Phi0 + psi on the simplex whose mean-zero gradient F stays within 1/200 of the mean-zero gradient F0 of Phi0 in every coordinate. Theorem O gives a single threshold N0(d, A) such that for every Phi in O and every N &ge; N0: the game has a unique Markov perfect equilibrium up to null sets of times; from any initial state with at least N (ln A)/A players in each target state, the final share of state 0 is below M/(2AN) &lt; 1/(2A) with probability at least 1 &minus; 2 exp(&minus;14 d M/A), while the player value differences satisfy V_state0 &minus; V_statej &ge; 1.9 at the start; every minimising flow of the control problem from mu_0 &ge; 1/2 ends with mu_0(T) &ge; 0.34 mu_0 &ge; 0.17; and for mu_0 &ge; 0.55 the finite-difference value difference (step 1/20) is below 0.87, and when psi is C&sup2; with second derivative below 1 in absolute value along simplex directions, the directional derivative difference is below 0.9. Consequently, from every start with share at least 1/2 in state 0 and at least (ln A)/A in each target, no limit point of the empirical flows is a minimiser. For d &ge; 3 the set O contains potentials such as Phi0 + b mu_1 mu_2 (0 &lt; b &lt; 1/200) that do not depend on mu_0 alone, and polynomials are C&sup1;-dense in O.</p>
+</section>
+<section class="section-card"><h2>Two states</h2>
+<p>Read as a statement about every potential two-state game, the survey's "The answer is yes." is contradicted by Problem 252 and by Theorem O with d = 2. The finite-state theorems cited by the survey (Cecchin, Dai Pra, Fischer and Pelino, arXiv:1810.05492; Bayraktar and Zhang, arXiv:1908.06207) treat particular linear symmetric costs and are not contradicted.</p>
+</section>
+<section class="section-card"><h2>What it does not say</h2>
+<p>The parameter A &ge; exp(300 d) is very large and the potentials are very steep, with a flat region near mu_0 = 0; the costs of Problem 252 are not covered. Nothing is claimed about diffusions, open-loop games, common noise, priority, or running costs. Starts with share of state 0 below 1/2 or below (ln A)/A in some target are excluded, and the final-share bound does not cover intermediate times. No explicit threshold N0 is stated beyond the paper-only conditions in sections O4 and O6.</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>In <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/OPENMAIN.lean">OPENMAIN.lean</a> (Lean 4.36.0, Mathlib), namespace OPEN, four theorems are verified: OPEN.theoremO, OPEN.theoremO_consequence, OPEN.hypotheses_met, and OPEN.pot_mul. All 15 Lean modules compile cleanly (exit 0) and depend only on the three standard axioms [propext, Classical.choice, Quot.sound], with no sorry, no admit, no native_decide, and no added axiom. On paper only: equivalence between Markov perfect equilibria and solutions of the Nash system, that the forward-equation solution is the law of the players' states, that no limit point of the empirical flows is a minimiser, existence of admissible starting states, openness of O and of the second-derivative condition, existence of smooth g, and explicit N0. Differences in hypotheses (nonincreasing Lipschitz g rather than smooth, C&sup1;/C&sup2; extensions to R^d, D&sup2; psi[w,w] &le; 1 without absolute value, square-integrable planner rates, existence of M0) are listed in section O7 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/PROOF.md">PROOF.md</a>. The work was done and checked by AI agents and a proof assistant. No human expert has reviewed it.</p>
+</section>
+<section class="section-card"><h2>What was known before</h2>
+<p>To our knowledge (literature search of 29 December 2026), no earlier work proves, for any number of states, that closed-loop finite games stay away from the planner's minimiser for every potential in an open set. Related works cited in section O9 of PROOF.md include Cecchin, Dai Pra, Fischer and Pelino (arXiv:1810.05492), Bayraktar and Zhang (arXiv:1908.06207), Cecchin and Delarue (arXiv:2005.12153), Daudin, Jackson and Seeger (arXiv:2612.15559), Cecchin and Dianetti (arXiv:2602.14842), Delarue and Tchuendom (arXiv:1808.09137), Hajek and Livesay (arXiv:1903.05788), Pelino's 2019 thesis, and Gomes, Velho and Wolfram (arXiv:1403.4217, 1409.6220). The search was made for the claims of earlier drafts and was not aimed at open sets as such; its citation lists were incomplete, and a 2018 thesis of M. Livesay on two-state games could not be read and was not checked. If you know an earlier answer, please tell us with the exact reference.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="cardaliaguet-delarue-2022-selection.html"><span>Previous</span>Problem 252</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.184, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
