@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.201, 29 December 2026, 17:53 UTC
+
+Edition v53.201: New problem 266 (solved in part; Dmitriy Kunisky 2026, arXiv:2605.02023, Conjectures 3.1 and 4.1): proves Theorem A (coplanar optimality for Conjecture 4.1 for all d >= 2, n >= 1, alpha in [0, pi/2], settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices, with exact n = 2 equality cases) and Theorem B (pointwise small-alpha second-order optimality for all d >= 3, n >= 2, with the analogous Gaussian small-t expansion for Conjecture 3.1). Analytic proofs independently audited line by line in GATE.md (verdict PASS, ledger V-11312); residual 1-digit typo -3.073812 corrected to -3.073872 in PROOF.md. No Lean 4 formalisation yet; general Conjectures 3.1 and 4.1 remain open; counts: 252 solved, 191 in full and 61 in part.
+
 ## v53.200, 29 December 2026, 17:49 UTC
 
 Edition v53.200: New problem 265 (solved in full; Hao Li 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b)): proved both Eqs. (7a) and (7b) for every integer k >= 1 and all real symmetric positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i > 0 and P2d + P2i > 0, plus the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) >= 0 (strict when all four matrices are strictly positive definite). Analytic and matrix-theory proof via symmetric linearization, Sylvester's law of inertia, Schur-complement interlacing, explicit PSD partial fractions, and Cauchy-integral continuity extension; independently audited line by line and verified to 60-70 digit mpmath precision in GATE.md (verdict PASS, ledger V-11311). No Lean 4 formalisation yet; counts: 251 solved, 191 in full and 60 in part.

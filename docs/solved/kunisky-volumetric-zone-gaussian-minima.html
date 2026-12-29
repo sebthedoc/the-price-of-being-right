@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.201. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 266: Does the equally spaced coplanar configuration maximize the union measure of n spherical zones?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 266: Does the equally spaced coplanar configuration maximize the union measure of n spherical zones?">
+  <meta property="og:description" content="Solved in part (analytic proof independently audited, no Lean 4 formalisation yet): Theorem A proves Kunisky's Conjecture 4.1 (arXiv:2605.02023) for all coplanar configurations (settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices) and Theorem B proves pointwise small-alpha second-order optimality for all d &ge; 3, n &ge; 2. General Conjectures 3.1 and 4.1 remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/kunisky-volumetric-zone-gaussian-minima.html">
+  <meta name="description" content="Solved in part (analytic proof independently audited, no Lean 4 formalisation yet): Theorem A proves Kunisky's Conjecture 4.1 (arXiv:2605.02023) for all coplanar configurations (settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices) and Theorem B proves pointwise small-alpha second-order optimality for all d &ge; 3, n &ge; 2. General Conjectures 3.1 and 4.1 remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 266</nav>
+<h1>Problem 266: Does the equally spaced coplanar configuration maximize the union measure of n spherical zones?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.201 &nbsp; &middot; &nbsp; Dmitriy Kunisky, 2026, arXiv:2605.02023, Conjectures 3.1 and 4.1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kunisky-volumetric-zone-gaussian-minima/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kunisky-volumetric-zone-gaussian-minima/README.md">README.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In &ldquo;A revision of Litvak&rsquo;s conjecture on Gaussian minima and a volumetric zone conjecture&rdquo; (arXiv:2605.02023 [math.PR], 3 May 2026), Dmitriy Kunisky asks two related questions. Conjecture 4.1 (the volumetric zone conjecture) asks whether, for every d &ge; 2, n &ge; 1, &alpha; &isin; [0, &pi;/2], and unit vectors u<sub>1</sub>, &hellip;, u<sub>n</sub> &isin; S<sup>d&minus;1</sup>, the normalized surface measure of the union of spherical zones Z(u<sub>j</sub>, &alpha;) = {v &isin; S<sup>d&minus;1</sup> : |&langle;v, u<sub>j</sub>&rangle;| &le; sin(&alpha;)} is maximized by the equally spaced coplanar configuration v<sub>j</sub> = (cos((j &minus; 1)&pi;/n), sin((j &minus; 1)&pi;/n), 0, &hellip;, 0). Conjecture 3.1 asks whether P[M(&Sigma;<sup>cos</sup>) &ge; t] &le; P[M(&Sigma;) &ge; t] for every n &times; n correlation matrix &Sigma; and every t &ge; 0, where M(&Sigma;) = min<sub>i</sub> |g<sub>i</sub>| for g ~ N(0, &Sigma;) and &Sigma;<sup>cos</sup><sub>ij</sub> = cos(&pi;(i &minus; j)/n). Theorem 4.2 shows that Conjecture 4.1 implies Conjecture 3.1.</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Two partial results are proved unconditionally, while both general conjectures remain open. Theorem A proves Conjecture 4.1 for all coplanar configurations (all d &ge; 2, n &ge; 1, &alpha; &isin; [0, &pi;/2]), settling Conjecture 4.1 for d = 2 (all n, &alpha;), for &alpha; &ge; &pi;/(2n) (all d, n), and for n = 2 (all d &ge; 2, &alpha; &isin; [0, &pi;/2], with exact three-regime equality cases), and settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices (all n &ge; 1, t &ge; 0). Theorem B proves pointwise small-&alpha; second-order optimality for Conjecture 4.1 for all d &ge; 3 and n &ge; 2, with the analogous Gaussian small-t expansion for Conjecture 3.1 (d = n &ge; 3).</p>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>The complete self-contained proofs are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kunisky-volumetric-zone-gaussian-minima/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Theorem A (coplanar optimality): Reduce to R<sup>2</sup> &times; {0}<sup>d&minus;2</sup> by rotational invariance. For d = 2, identify antipodal points on RP<sup>1</sup> = R/(&pi;Z), where any union of n arcs of length 2&alpha; has length at most min(&pi;, 2n&alpha;). For d &ge; 3, decompose w ~ &sigma;<sub>d&minus;1</sub> as (r x, &radic;(1 &minus; r<sup>2</sup>) y) with independent r<sup>2</sup> ~ Beta(1, (d&minus;2)/2), x ~ &sigma;<sub>1</sub>, y ~ &sigma;<sub>d&minus;3</sub>, and apply the d = 2 bound pointwise in r with effective angle &beta;<sub>r</sub> = min(&pi;/2, arcsin(sin(&alpha;)/r)). This also yields a closed-form formula for v<sub>1</sub>, &hellip;, v<sub>n</sub> at d = 4, 0 &le; &alpha; &le; &pi;/(2n), and the exact three-regime equality characterization for n = 2.</li>
+<li>Theorem B (pointwise small-&alpha; second-order optimality): Coincident/antipodal pairs lose at first order &Theta;(s) (s = sin(&alpha;)). For pairwise linearly independent vectors, define the plane-level excess &phi;<sub>P</sub> on all of S<sup>d&minus;1</sup> for each distinct spanned 2-plane P. Outside the triple-intersection set E<sub>s</sub> (which has measure O(s<sup>3</sup>)), the exact identity &phi;(w) = &sum;<sub>P</sub> &phi;<sub>P</sub>(w) holds. Radial projection onto each P and dominated convergence yield the exact second-order overlap constant ((d &minus; 2)/&pi;) &sum;<sub>P</sub> &sum;<sub>r</sub> cot(&delta;<sub>P,r</sub>/2). Strict convexity of cot(x/2), strict monotonicity of g(x) = 2 cot(&pi;/(2x))/(x &minus; 1) on [2, &infin;), and pair counting &sum;<sub>P</sub> C(k<sub>P</sub>, 2) = C(n, 2) prove that this constant is strictly minimized uniquely by the equally spaced coplanar configuration (up to orthogonal equivalence and individual sign flips).</li>
+<li>Gaussian small-t remark: For d = n &ge; 3, the same calculation under the standard Gaussian measure replaces (n &minus; 2)/&pi; by 1/&pi;, giving P[M(&Sigma;) &le; t] = n&radic;(2/&pi;) t &minus; (t<sup>2</sup>/&pi;) &sum;<sub>P</sub> &sum;<sub>r</sub> cot(&delta;<sub>P,r</sub>/2) + o(t<sup>2</sup>), with the residual 1-digit typo in the source report corrected (&minus;4(1 + &radic;2)/&pi; = &minus;3.073872).</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Analytic proofs independently audited line by line in <code>.rct-incoming/gate-m5-kunisky-volumetric/GATE.md</code> (verdict PASS, 29 December 2026) after verifying all three requested repairs, and recorded in <code>verification/ledger/</code> as <code>V-11312</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Still open: uniformity of &alpha;<sub>0</sub> over (S<sup>d&minus;1</sup>)<sup>n</sup> in Theorem B, and global optimality for intermediate &alpha; &isin; (0, &pi;/(2n)) with d &ge; 3 and n &ge; 3. Both general Conjectures 3.1 and 4.1 remain open, so this entry is recorded as solved in part.</li>
+<li>Prior-work searches covering May to December 2026 found no subsequent proof or counterexample resolving the coplanar case, the small-&alpha; second-order theorem, or either conjecture beyond arXiv:2605.02023.</li>
+</ul>
+<p>The proofs and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="li-split-cif-even-order-convexity.html"><span>Previous</span>Problem 265</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.201, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

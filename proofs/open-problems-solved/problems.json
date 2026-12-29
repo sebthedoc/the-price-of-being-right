@@ -4556,5 +4556,23 @@
     ],
     "edition": "v53.200",
     "main": "PROOF.md"
+  },
+  {
+    "name": "kunisky-volumetric-zone-gaussian-minima",
+    "title": "Does the equally spaced coplanar configuration maximize the union measure of n spherical zones (and minimize Gaussian minima survival probability)?",
+    "question": "In arXiv:2605.02023 (3 May 2026), Dmitriy Kunisky asks (Conjecture 4.1) whether for all d >= 2, n >= 1, alpha in [0, pi/2], and unit vectors u_1, ..., u_n in S^{d-1}, the normalized surface measure of the union of spherical zones Z(u_j, alpha) = {v in S^{d-1} : |<v, u_j>| <= sin(alpha)} is maximized by the equally spaced coplanar configuration v_j = (cos((j-1)pi/n), sin((j-1)pi/n), 0, ..., 0). Conjecture 3.1 asks whether P[M(Sigma^cos) >= t] <= P[M(Sigma) >= t] for every n x n correlation matrix Sigma and t >= 0, where M(Sigma) = min_i |g_i| for g ~ N(0, Sigma) and Sigma^cos_{ij} = cos(pi(i-j)/n).",
+    "source": "Dmitriy Kunisky",
+    "place": "arXiv:2605.02023 [math.PR] (3 May 2026), Conjecture 3.1 (conj:main) and Conjecture 4.1 (conj:volumetric-zone)",
+    "answer": "In part: analytic proofs independently audited line by line in .rct-incoming/gate-m5-kunisky-volumetric/GATE.md (verdict PASS, 29 December 2026; ledger V-11312; no Lean 4 formalisation yet). Theorem A proves Conjecture 4.1 for all coplanar configurations (all d >= 2, n >= 1, alpha in [0, pi/2]), settling Conjecture 4.1 for d = 2 (all n, alpha), alpha >= pi/(2n) (all d, n), and n = 2 (all d >= 2, alpha in [0, pi/2], with exact three-regime equality cases), and settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices (all n >= 1, t >= 0). Theorem B proves pointwise small-alpha second-order optimality for Conjecture 4.1 (all d >= 3, n >= 2), with the analogous Gaussian small-t expansion for Conjecture 3.1 (d = n >= 3). General Conjectures 3.1 and 4.1 remain open (uniformity of alpha_0 and intermediate alpha in (0, pi/(2n)) with d >= 3, n >= 3).",
+    "theorems": [
+      "paper-only: Theorem A (coplanar optimality for Conjecture 4.1, all d >= 2, n >= 1, alpha in [0, pi/2], with exact n = 2 equality cases)",
+      "paper-only: Corollary (Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices, all n >= 1, t >= 0)",
+      "paper-only: closed-form formula for d = 4 and 0 <= alpha <= pi/(2n)",
+      "paper-only: Theorem B (pointwise small-alpha second-order optimality for Conjecture 4.1, all d >= 3, n >= 2, with exact second-order constant)",
+      "paper-only: Gaussian small-t second-order expansion for Conjecture 3.1 (all d = n >= 3)"
+    ],
+    "edition": "v53.201",
+    "main": "PROOF.md",
+    "part": true
   }
 ]
