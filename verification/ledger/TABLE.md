@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5985 items, 11328 records.
+5986 items, 11329 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 291 |
+| changed | 292 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -312,6 +312,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `wastlund-bipartite-matching-mgf-zeros` | Proof of Wastlund Conjecture 11 for k = 4 and all integers m, n >= 4 (Problem 264) | proof-read | 2026-12-29 17:38 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k567` | Proof of Wastlund Conjecture 11 for k = 5, 6, and 7 and all integers m, n >= k (Problem 264) | proof-read | 2026-12-29 17:47 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k8` | Proof of Wastlund Conjecture 11 for k = 8 and all integers m, n >= 8 (Problem 264) | proof-read | 2026-12-29 18:20 | gemini-helium-medium | pass | 1 |
+| `zhan-longest-path-cycle-intersection` | Zhan (2026) Conjecture 1 for k = 8: /V(P) cap V(C)/ >= 8 for all k-connected graphs with k >= 8 (Problem 282) | proof-read | 2026-12-29 19:14 | gemini-helium-medium | pass | 1 |
 | `zou-omwu-optimal-dimension-exponent` | OMWU fixed-dimension polynomial rate (arXiv:2612.26146v2): sharpened exponent 3 * 57^{-k(m,n)} (Problem 273) | proof-read | 2026-12-29 18:28 | gemini-helium-medium | pass | 1 |
 
 ## failed

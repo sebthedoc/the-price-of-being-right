@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->267<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->75<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->268<!--/n--> published open problems in this field (<!--n:solved_full-->192<!--/n--> in full and <!--n:solved_part-->76<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8085,3 +8085,15 @@ Source: Tao Feng, Lihong Kang, Lukas Kolsch, Bernhard Schmidt, and Qing Xiang, "
 *Verification.* Independently audited in `swarm6/gate/feng-multiplier/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11328`. Both minor non-substantive errata from `GATE.md` are corrected cleanly in `PROOF.md`: (a) Case (i) restriction notation `c|_{Q(zeta_{w_q})} = (sigma_q|_{Q(zeta_{w_q})})^j`, and (b) exact mutually exclusive counts (90, 207, 147, 15) across all 459 Theorem A tuples. No Lean 4 formalisation yet.
 
 *Files.* [PROOF.md](proofs/open-problems-solved/feng-et-al-torsion-multiplier-conjecture/PROOF.md), [README.md](proofs/open-problems-solved/feng-et-al-torsion-multiplier-conjecture/README.md).
+
+### 282. Do a longest path and a longest cycle in a k-connected graph always share at least k vertices? (in part)
+
+Source: Xingzhi Zhan, "Intersection of a longest path and a longest cycle in a k-connected graph", arXiv:2612.14683v1 (8 December 2026), Section 1, Conjecture 1, p. 1.
+
+*Question.* Let k >= 2 be an integer. A detour (longest path P) and a cummerbund (longest cycle C) in a k-connected graph always have at least k common vertices (|V(P) cap V(C)| >= k).
+
+*Answer (in part).* Proves |V(P) cap V(C)| >= 8 for every k-connected finite simple graph with k >= 8, settling Conjecture 1 for k = 8 and advancing Zhan's proved range from 2 <= k <= 7 to 2 <= k <= 8. (Zhan mentions without proof on p. 2 that the same ideas extend to k = 8.) All 39/39 dihedral orbits (360/360 unoriented labeled cyclic orders) of the contracted 4-regular multigraph H at t = 7 are ruled out: 27 ordinary partition orbits (227/360 orders), 2 single-step two-family |A| = 2 orbits (28/360 orders), 3 two-part valid split orbits (28/360 orders), and 7 unoccupied-forcing orbits (77/360 orders) closed by 202/202 exact integer Farkas dual certificates. For 6 of the 7 Farkas orbits (70/360 orders), unoccupied-forcing uses Zhan's two-family separation lemma with verify_zero_cross_between_sets asserted in verify_t7_all39.py (including 0125643_14 Step 2). For 0124365_7 (7/360 orders), a shortest-path Subcase 1a/1b lemma on Q between int(Z0) and int(S1) closes the forcing step. Conjecture 1 remains open for k >= 9.
+
+*Verification.* Independently audited in `swarm6/gate/zhan-lp/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11329`. Standalone execution of `verify_t7_all39.py` (standard library only, zero floating point) exited 0 and checked all 39/39 orbits and 202/202 exact integer Farkas certificates. No Lean 4 formalisation yet.
+
+*Files.* [PROOF.md](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/PROOF.md), [README.md](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/README.md), [verify_t7_all39.py](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/verify_t7_all39.py), [t7_certs.py](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/t7_certs.py).

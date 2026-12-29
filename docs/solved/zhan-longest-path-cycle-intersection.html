@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.218. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 282: Do a longest path and a longest cycle in a k-connected graph always share at least k vertices?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 282: Do a longest path and a longest cycle in a k-connected graph always share at least k vertices?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11329, no Lean 4 formalisation yet): proves |V(P) cap V(C)| &gt;= 8 for all k-connected graphs with k &gt;= 8, settling Conjecture 1 of arXiv:2612.14683v1 for k = 8 via all 39/39 dihedral orbits (360/360 orders) and 202/202 exact integer Farkas dual certificates. Conjecture 1 remains open for k &gt;= 9.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/zhan-longest-path-cycle-intersection.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11329, no Lean 4 formalisation yet): proves |V(P) cap V(C)| &gt;= 8 for all k-connected graphs with k &gt;= 8, settling Conjecture 1 of arXiv:2612.14683v1 for k = 8 via all 39/39 dihedral orbits (360/360 orders) and 202/202 exact integer Farkas dual certificates. Conjecture 1 remains open for k &gt;= 9.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 282</nav>
+<h1>Problem 282: Do a longest path and a longest cycle in a k-connected graph always share at least k vertices? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Xingzhi Zhan (2026) &middot; <code>math.CO</code> &middot; Sig 4/5 &middot; Edition v53.218 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/README.md">README.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/verify_t7_all39.py">verify_t7_all39.py</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/t7_certs.py">t7_certs.py</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Intersection of a longest path and a longest cycle in a k-connected graph&rdquo; (<a href="https://arxiv.org/abs/2612.14683">arXiv:2612.14683v1</a>, 8 December 2026, Section 1, p. 1), Xingzhi Zhan states Conjecture 1:</p>
+<p>Let k &ge; 2 be an integer. A detour (longest path P) and a cummerbund (longest cycle C) in a k-connected graph always have at least k common vertices, i.e., |V(P) &cap; V(C)| &ge; k.</p>
+<p>Theorem 1 of <code>arXiv:2612.14683v1</code> (p. 2) proves Conjecture 1 for 2 &le; k &le; 7. On p. 2, Zhan also mentions without proof that the same ideas yield a more involved proof for k = 8 and that k = 9 admits a computer-assisted proof.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The full write-up is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/PROOF.md">PROOF.md</a>, with standalone exact-integer verification in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/verify_t7_all39.py">verify_t7_all39.py</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhan-longest-path-cycle-intersection/t7_certs.py">t7_certs.py</a>:</p>
+<ul>
+<li>For every integer k &ge; 8 and every k-connected finite simple graph G, every longest path P and every longest cycle C satisfy |V(P) &cap; V(C)| &ge; 8. This settles Conjecture 1 for k = 8 and advances the proved range from 2 &le; k &le; 7 to 2 &le; k &le; 8.</li>
+<li>Exhaustive ruling-out of all 39/39 dihedral orbits (360/360 unoriented labeled cyclic orders) of the contracted 4-regular multigraph H at t = 7: 27 ordinary partition orbits (227/360 orders) via Exchange 1 and Exchange 2, 2 single-step two-family |A| = 2 orbits (28/360 orders), 3 two-part valid split orbits (28/360 orders), and 7 unoccupied-forcing orbits (77/360 orders) closed by 202/202 exact integer Farkas dual certificates.</li>
+<li>For 6 of the 7 Farkas orbits (70/360 orders), unoccupied-forcing uses Zhan&rsquo;s two-family separation lemma with <code>verify_zero_cross_between_sets</code> asserted in <code>verify_t7_all39.py</code> (including <code>0125643_14</code> Step 2).</li>
+<li>For the remaining orbit <code>0124365_7</code> (7/360 orders), a shortest-path Subcase 1a/1b lemma on Q between int(Z<sub>0</sub>) and int(S<sub>1</sub>) closes the forcing step cleanly without extra assumptions.</li>
+<li>Zero floating-point arithmetic and zero third-party packages are used in the verifier, which exits with code 0.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Conjecture 1 remains open for all k &ge; 9. At t = 8 there are 202 dihedral orbits (2520 labeled orders), of which 116 pass the ordinary partition and 86 fail (concentrated in orbits with 3 to 5 single edges per color).</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/zhan-lp/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11329</code>.</li>
+<li>Conjecture 1 verified verbatim against <code>arXiv:2612.14683v1</code> (Section 1, p. 1). All 39 dihedral orbits cover all 360 unoriented labeled cyclic orders.</li>
+<li>Independent execution of <code>verify_t7_all39.py</code> exited 0 and confirmed all 202/202 exact integer Farkas certificates valid with 0 errors (<code>cge9</code> used 0 times). Both fixes from the initial audit (two-family separation assertions for the 6 Farkas orbits and the Subcase 1a/1b lemma for <code>0124365_7</code>) were verified line by line.</li>
+<li>No Lean 4 formalisation yet.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="feng-et-al-torsion-multiplier-conjecture.html"><span>Previous</span>Problem 281</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.218, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
