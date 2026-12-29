@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.198, 29 December 2026, 17:38 UTC
+
+Edition v53.198: New problem 264 (part-solved; Johan Wästlund 2026, arXiv:2602.07563, Section 4.2, Conjecture 11): proved completely for k = 4 and all integers m, n >= 4 (zero-free closed disk |t| <= mn/4) via exact symbolic D_4(t) in Z[m, n, t], exact rational Rouche bounds on 10 tail regions, and 256/256 exact integer Schur-Cohn checks. Independently re-verified without floating point in GATE.md (verdict PASS, ledger V-11309); Wästlund proves k <= 3 only, no Lean 4 formalisation yet, and k >= 5 remains open; counts: 250 solved, 190 in full and 60 in part.
+
 ## v53.197, 29 December 2026, 17:32 UTC
 
 Edition v53.197: Problem 259 Lean 4 addendum (part-solved; Thirumulanathan D 2026, arXiv:2608.22371v1, J. Math. Econ. 127): added Thirumulanathan.lean and axioms.txt, formally verifying the necessity counterexample polynomial (39899/960000 at c_2 = 3, c_3 = 10, eps = 1/20; strict positivity for all c_2 >= 2, c_3 >= 0) and the Case 2a sharp threshold 1/(P g) (recovering c_3 >= 3); exit 0, all 11 #print axioms strictly [propext, Classical.choice, Quot.sound]. DDT Theorem 1, measure-theoretic integration, convexity arguments, and Case 2b remain analytic; counts: 249 solved, 190 in full and 59 in part.

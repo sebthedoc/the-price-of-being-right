@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5965 items, 11308 records.
+5966 items, 11309 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 278 |
+| changed | 279 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -300,6 +300,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 | `v53.6/editor/release-note` | Description of v53.6, corrected after the release | numbers | 2026-12-26 00:11 | claude-opus-5-6 | pass | 2 |
 | `volatility-selling` | Value of selling under unknown drift is non-increasing in volatility | proof-read | 2026-12-27 23:22 | claude-sonnet-5-6 | pass | 1 |
+| `wastlund-bipartite-matching-mgf-zeros` | Proof of Wastlund Conjecture 11 for k = 4 and all integers m, n >= 4 (Problem 264) | proof-read | 2026-12-29 17:38 | gemini-helium-medium | pass | 1 |
 
 ## failed
 

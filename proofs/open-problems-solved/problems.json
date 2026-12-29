@@ -4523,5 +4523,21 @@
     "edition": "v53.196",
     "main": "BhhXy.lean",
     "part": true
+  },
+  {
+    "name": "wastlund-bipartite-matching-mgf-zeros",
+    "title": "Does the bipartite matching moment generating function F_{k,m,n}(t) have no complex zeros in the open disk |t| < mn/k?",
+    "question": "Let F_{k,m,n}(t) be the moment generating function of the minimum-weight k-matching in a complete bipartite graph K_{m,n} with i.i.d. Exp(1) edge weights. Conjecture 11 asks whether F_{k,m,n}(t) has no complex zeros in the open disk |t| < mn/k for all integers 1 <= k <= m, n.",
+    "source": "Johan Wästlund",
+    "place": "arXiv:2602.07563 [math.PR, cs.DM] (7 February 2026), Section 4.2, Conjecture 11 (C:zeroFree)",
+    "answer": "In part: proved completely for k = 4 and all integers m, n >= 4, in fact on the closed disk |t| <= mn/4 (strictly stronger than the open disk |t| < mn/4). The proof computes the exact symbolic difference D_4(t) = P_{4,m,n}(t) - P_{J,4,m,n}(t) in Z[m, n, t], establishes exact rational Rouche bounds on 10 tail regions covering all real m, n >= 4 outside 256 integer pairs (up to symmetry), and certifies zero-freeness in |s| <= 1 for all 256/256 remaining integer pairs by exact integer Schur-Cohn reduction. Independently re-verified without floating point in GATE.md (verdict PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; cases k >= 5 remain open, and there is no Lean 4 formalisation yet.",
+    "theorems": [
+      "exact symbolic identity: D_4(t) = P_{4,m,n}(t) - P_{J,4,m,n}(t) = t^2 (c_2 + c_3 t + c_4 t^2 + c_5 t^3) in Z[m, n, t]",
+      "exact rational Rouche tail bounds on 10 regions covering all real m, n >= 4 outside 256 integer pairs (up to symmetry)",
+      "exact integer Schur-Cohn certification for all 256/256 remaining integer pairs 4 <= m <= n in |s| <= 1"
+    ],
+    "edition": "v53.198",
+    "main": "PROOF.md",
+    "part": true
   }
 ]
