@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.232. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 296: Fissler-Frongillo-Hlavinova-Rudloff shortest prediction interval (exhaustive and expected-C^2 selective non-elicitability)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 296: Fissler-Frongillo-Hlavinova-Rudloff shortest prediction interval (exhaustive and expected-C^2 selective non-elicitability)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11343, no Lean 4 formalisation yet): unconditional exhaustive non-elicitability and expected-C^2 selective non-elicitability of the shortest alpha-prediction interval SI_alpha for all alpha in (0, 1) on M_+^{C^infty}, M_{inc,cont}, and M_{alpha,inc}, resolving the exhaustive and expected-C^2 selective parts of Remark 4.17 of Fissler, Frongillo, Hlavinova, and Rudloff (Electron. J. Statist. 15(1), 2021, arXiv:1910.07912v2).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/ffhr-shortest-prediction-interval.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11343, no Lean 4 formalisation yet): unconditional exhaustive non-elicitability and expected-C^2 selective non-elicitability of the shortest alpha-prediction interval SI_alpha for all alpha in (0, 1) on M_+^{C^infty}, M_{inc,cont}, and M_{alpha,inc}, resolving the exhaustive and expected-C^2 selective parts of Remark 4.17 of Fissler, Frongillo, Hlavinova, and Rudloff (Electron. J. Statist. 15(1), 2021, arXiv:1910.07912v2).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 296</nav>
+<h1>Problem 296: Fissler-Frongillo-Hlavinova-Rudloff shortest prediction interval (exhaustive and expected-C<sup>2</sup> selective non-elicitability)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; q-fin.RM / math.ST &middot; Sig 4/5 &middot; Edition v53.232 (29 December 2026) &middot; Audited, verdict PASS, ledger V-11343 &middot; No Lean 4 formalisation yet</p>
+<section class="section-card"><h2>The question</h2>
+<p>In Section 4.4, Remark 4.17 (p. 27) of "Forecast evaluation of quantiles, prediction intervals, and other set-valued functionals" (Electron. J. Statist. 15(1), 1034-1084, 2021; doi:10.1214/21-EJS1808; arXiv:1910.07912v2), T. Fissler, R. Frongillo, J. Hlavinova, and B. Rudloff leave open the elicitability of the shortest &alpha;-prediction interval functional SI<sub>&alpha;</sub> on the class M<sub>&alpha;,inc</sub>, conjecturing a negative result. They compare this with Brehmer and Gneiting (Bernoulli 27(3), 1993-2010, 2021; arXiv:2007.05709v2, Condition 3.7 and Theorem 3.8), who also leave open the elicitability of SI<sub>&alpha;</sub> on classes of distributions with strictly positive Lebesgue densities.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof, literature audit, and pure-stdlib verification summary are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ffhr-shortest-prediction-interval/PROOF.md">PROOF.md</a>. Let M<sub>+</sub><sup>C<sup>&infin;</sup></sup> denote the convex class of Borel probability distributions on R admitting a strictly positive, bounded, infinitely differentiable Lebesgue density with all moments finite, so M<sub>+</sub><sup>C<sup>&infin;</sup></sup> &sub; M<sub>inc,cont</sub> &sub; M<sub>&alpha;,inc</sub> for all &alpha; &isin; (0, 1].</p>
+<ul>
+<li>Theorem 1 (unconditional exhaustive non-elicitability): for every &alpha; &isin; (0, 1), SI<sub>&alpha;</sub> is not exhaustively elicitable (with M-finite scores) on M<sub>+</sub><sup>C<sup>&infin;</sup></sup>, and hence not on M<sub>inc,cont</sub> or M<sub>&alpha;,inc</sub>. No smoothness or regularity assumption is required. The proof constructs a C<sup>&infin;</sup> flat-topped symmetric density f(x) = c exp(&minus;h(|x| &minus; R)) with h(t) = t exp(&minus;1/t) 1{t &gt; 0}, R = I<sub>tail</sub> (1 + &alpha;) / (1 &minus; &alpha;), and SI<sub>&alpha;</sub>(F) = {[a, a + L] : a &isin; [&minus;R, R &minus; L]}, pairs it with a matched Gaussian witness G = N(0, &sigma;<sup>2</sup>) satisfying SI<sub>&alpha;</sub>(G) = {[&minus;L/2, L/2]} &subneq; SI<sub>&alpha;</sub>(F), and applies selective CxLS* on M<sub>cont</sub> (Proposition 2(a); Brehmer and Gneiting 2021, Proposition 3.4(ii), p. 1999) together with Theorem 3.5 of Fissler et al. (2021).</li>
+<li>Theorem 2 (expected-C<sup>2</sup> selective non-elicitability): for every &alpha; &isin; (0, 1), there is no expected-C<sup>2</sup> strictly M-consistent selective scoring function for SI<sub>&alpha;</sub> on M<sub>+</sub><sup>C<sup>&infin;</sup></sup>, M<sub>inc,cont</sub>, or M<sub>&alpha;,inc</sub>. This assumes only that the expected score (a, b) &rarr; E<sub>F</sub>[S(a, b; Y)] is C<sup>2</sup> on U<sub>o</sub> = {(a, b) : a &lt; b}, not that S(a, b; y) itself is differentiable (thus ruling out all Winkler-type kinked scores with C<sup>2</sup> expectation). The proof proves C<sup>2</sup> regularity of the directional derivative L(a, b)[h], local invariance SI<sub>&alpha;</sub>(F<sub>t</sub>) = {(a<sub>0</sub>, b<sub>0</sub>)} under smooth perturbations in V<sub>0</sub>, C<sup>1</sup> regularity via an invertible 2 &times; 2 smooth matrix M(a, b), Clairaut cancellation over the five linearly independent functionals (&int;<sub>a</sub><sup>b</sup> h, h(a), h(b), h'(a), h'(b)), connectedness of U<sub>o</sub>, and a strict consistency contradiction.</li>
+<li>Propositions 1 and 2 (structural properties of M<sub>&alpha;,inc</sub>): M<sub>1/2,inc</sub> is not closed under convex combinations (exact rational counterexample), the witness F<sub>0</sub> in Theorem 4.16(i) violates (4.1) for every &alpha; &isin; (0, 1), and the optimal interval length len(SI<sub>&alpha;</sub>(F<sub>&lambda;</sub>)) is right-continuous at &lambda; = 0+ on M<sub>&alpha;,inc</sub> &cap; M<sub>cont</sub>.</li>
+<li>Propositions 3 and 4 (positive subclass and fiber-wise elicitability): on the symmetric strictly unimodal subclass M<sub>sym,uni</sub> of M<sub>inc,cont</sub>, SI<sub>&alpha;</sub>(F) = ET<sub>&alpha;</sub>(F) and is selectively elicitable via the Winkler score (with finite first moment) or bounded-g quantile scores (with no moment condition); strict unimodality is necessary (cf. Brehmer and Gneiting 2021, Section 3.3, p. 1998), as shown by the flat-topped symmetric density F of Theorem 1 with exact Winkler score gap (1 &minus; &alpha;)/(8 c) = I<sub>tail</sub>/2 = 0.844681995193463 &gt; 0. For any fixed left endpoint a &isin; R, the upper endpoint b = &Gamma;<sub>&alpha;</sub>(F)(a) is fiber-wise elicitable on {F &isin; M<sub>inc,cont</sub> : F(a) &lt; 1 &minus; &alpha;} without moment assumptions (distinguished from conditional elicitability in the sense of Emmer, Kratz, and Tasche 2015 and Fissler and Ziegel 2016; already proved in Fissler et al. 2021, Proposition A.1(ii) and Remark A.2, p. 36).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Unrestricted selective non-elicitability of SI<sub>&alpha;</sub> on M<sub>&alpha;,inc</sub> and M<sub>+</sub><sup>C<sup>&infin;</sup></sup> for arbitrary measurable (non-expected-C<sup>2</sup>) scoring functions remains open. Theorem 2 uses local Osband/Clairaut cancellation on smooth perturbations and does not rule out pathological selective scores whose expectations fail to be C<sup>2</sup> on U<sub>o</sub>. No Lean 4 formalisation exists yet.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/ffhr-shortest-interval/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11343</code>. Primary sources arXiv:1910.07912v2 (Fissler, Frongillo, Hlavinova, and Rudloff, EJS 15(1), 2021, PDF and LaTeX source) and arXiv:2007.05709v2 (Brehmer and Gneiting, Bernoulli 27(3), 2021, LaTeX source) were verified verbatim. Live literature searches through 30 December 2026 across arXiv API, OpenAlex (45 works citing FFHR 2021; 49 citing Brehmer and Gneiting 2021), Zenodo API, DataCite API, Palomar Registry, and Hexagon Math confirmed that Remark 4.17 remains open in the literature. All 7 pure-stdlib verification checks (exact fractions.Fraction arithmetic, 60- and 80-digit Decimal quadrature, C<sub>c</sub><sup>&infin;</sup> bump perturbations, and exact rational determinant verification of the 5 &times; 5 Clairaut matrix) passed with exit code 0. No Lean 4 formalisation exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="erdos-gyarfas-conjecture.html"><span>Previous</span>&larr; 295. Erdos-Gyarfas conjecture (tightened logarithmic girth bound under linear degree deficit)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.232, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
