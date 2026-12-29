@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.203. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 268: Can an optimal deterministic strongly budget-balanced mechanism be found in polynomial time?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 268: Can an optimal deterministic strongly budget-balanced mechanism be found in polynomial time?">
+  <meta property="og:description" content="Solved in part (independently audited, no Lean 4 formalisation yet): proves component-level payment constancy (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), exact sharpness counterexample at |O|=3 even with a zero outside option (welfare 12 vs 11, gap 1/4), discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance with an O((m+n)mn) algorithm (Theorem 2). General k >= 2, |O| >= 3 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/conitzer-optimal-deterministic-sbb.html">
+  <meta name="description" content="Solved in part (independently audited, no Lean 4 formalisation yet): proves component-level payment constancy (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), exact sharpness counterexample at |O|=3 even with a zero outside option (welfare 12 vs 11, gap 1/4), discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance with an O((m+n)mn) algorithm (Theorem 2). General k >= 2, |O| >= 3 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 268</nav>
+<h1>Problem 268: Can an optimal deterministic strongly budget-balanced mechanism be found in polynomial time?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.203 &nbsp; &middot; &nbsp; Vincent Conitzer, 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/README.md">README.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In &ldquo;Open problem: Computing the optimal deterministic budget-balanced mechanism&rdquo; (arXiv:2610.08795v1 [cs.GT], submitted 1 June 2026; originally prepared for the Fall 2015 Simons Institute program), Vincent Conitzer asks (Section 1, p. 1): given a constant-size set of agents {1, &hellip;, k}, finite explicitly enumerated type sets &Theta;<sub>i</sub> with a joint prior P, a finite set of outcomes O, and rational utilities u<sub>i</sub> : &Theta;<sub>i</sub> &times; O &rarr; Q, &ldquo;Can an optimal (in terms of maximizing expected social welfare) deterministic ex-post individually rational, dominant-strategy incentive compatible (i.e., strategy-proof), strongly budget balanced mechanism be found in polynomial time?&rdquo;</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>The full open problem remains open for general k &ge; 2, |O| &ge; 3. What is proved here is a complete structural characterization and an exact O((m + n) m n) polynomial-time algorithm for the two-agent binary-outcome case (k = 2, |O| = 2) with arbitrary rational utilities and arbitrary nonnegative joint priors, together with a sharp counterexample showing that the unique-price-per-outcome property fails already at |O| = 3 even with a zero outside option.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proofs, counterexamples, and exact verification summary are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Lemma 1 (Component-level payment constancy): For any k = 2 deterministic ex-post IR, DSIC, SBB mechanism (f, p) and any outcome o &isin; O, p(i, j) is constant on every connected component of f<sup>&minus;1</sup>(o) in the row-and-column adjacency graph of &Theta;<sub>1</sub> &times; &Theta;<sub>2</sub>.</li>
+<li>Theorem 1 (Unique price per outcome for k = 2, |O| = 2): For arbitrary rational utilities u<sub>1</sub>, u<sub>2</sub>, the payment p(i, j) depends only on the chosen outcome f(i, j); that is, there exist q<sub>0</sub>, q<sub>1</sub> &isin; Q with p(i, j) = q<sub>f(i,j)</sub> for all (i, j).</li>
+<li>Sharpness counterexample (k = 2, |O| = 3, zero outside option, 2&times;2 uniform prior): Unique price per outcome fails strictly already at |O| = 3 even when outcome 0 is a zero outside option. For u<sub>1</sub> = [[0, 1, 5], [0, &minus;1, &minus;4]] and u<sub>2</sub> = [[0, 0, &minus;4], [0, 3, 4]], the general mechanism f = [[1, 2], [0, 1]], p = [[0, 1], [0, 1]] achieves total welfare 12 (expected welfare 3), whereas the unique best single-price-per-outcome mechanism over all 3<sup>4</sup> = 81 allocations achieves total welfare 11 (expected welfare 11/4), an exact strict expected welfare gap of 1/4.</li>
+<li>Corollary 1 (Discrete Hagerty-Rogerson theorem): For k = 2, |O| = 2 with a zero outside option, an optimal deterministic ex-post IR, DSIC, SBB mechanism is either trivial (f = 0, p = 0) or a single fixed posted price, computable in O((m + n) m n) time.</li>
+<li>Theorem 2 (Exact 6-pattern dominance and algorithm): For k = 2, |O| = 2 with arbitrary rational utilities and arbitrary nonnegative joint priors, six canonical monotone patterns pointwise dominate every DSIC allocation (including all tie-breaking cases) in welfare and IR slack. Evaluating those six patterns across the O(m + n) critical values and open intervals of &delta; = p<sub>1</sub> &minus; p<sub>0</sub> with exact interval-intersection IR checks computes the global optimum in O((m + n) m n) time, verified with exact <code>fractions.Fraction</code> arithmetic against exhaustive brute force over all 2<sup>9</sup> = 512 allocations (360 trials, 0 mismatches).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>The general problem for k &ge; 2 and |O| &ge; 3 (where payment variables cannot be collapsed to a single price per outcome even with a zero outside option).</li>
+<li>Whether an NP-hardness reduction exists inside the buyer-seller subclass (u<sub>1</sub> &ge; 0, u<sub>2</sub> &le; 0, u<sub>1</sub>(&middot;, 0) = u<sub>2</sub>(&middot;, 0) = 0), which avoids the constant-payment dictator bypass found in our MIS gadget experiments.</li>
+<li>Lean 4 formalisation of Lemma 1, Theorem 1, Corollary 1, and Theorem 2.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/conitzer-sbb/GATE.md</code> (verdict PASS, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11314</code>.</li>
+<li>Retraction note: An earlier draft&rsquo;s Theorem 1(b) (claiming unique price per outcome for k = 2, |O| = 3 with a zero outside option) and its resulting 4-value binary CSP reduction were caught and retracted by independent Gate review before publication.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Literature searches as of 29 December 2026 found no v2 revision, resolution, or follow-up paper to arXiv:2610.08795v1.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="biggar-papadimitriou-piliouras-nash-dynamics.html"><span>Previous</span>Problem 267</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.203, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

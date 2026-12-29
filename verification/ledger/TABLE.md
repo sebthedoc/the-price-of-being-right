@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5970 items, 11313 records.
+5971 items, 11314 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 283 |
+| changed | 284 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -91,6 +91,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chen-liu-liu-wang-quantile-mixture` | Quantile mixtures: inclusion holds on M_D iff Lambda is a permutation; universal marginal | lean | 2026-12-27 19:49 | claude-sonnet-5-6 | pass | 2 |
 | `condorcet-b` | Condorcet: k candidates suffice for up to 2^(k+1)-3 voters | proof-read | 2026-12-28 03:21 | claude-sonnet-5-6 | pass | 1 |
 | `condorcet-winning-sets` | Condorcet winning sets of size 3 for at most 13 voters | proof-read | 2026-12-27 23:32 | claude-sonnet-5-6 | pass | 1 |
+| `conitzer-optimal-deterministic-sbb` | Partial structural characterization and O((m+n)mn) algorithm for Conitzer optimal deterministic SBB mechanisms (arXiv:2610.08795v1, Problem 268) | proof-read | 2026-12-29 18:06 | gemini-helium-medium | pass | 1 |
 | `daley-kreinin-trengove-conjecture-i` | Daley-Kreinin-Trengove conjecture I disproved (Lean) | lean | 2026-12-28 03:46 | claude-sonnet-5-6 | pass | 1 |
 | `devanur-88` | Problem 88: acute angles necessary on arcs in ri M; log-partition costs; printed condition not necessary outside M | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |

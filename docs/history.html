@@ -68,6 +68,17 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+    <article class="release-entry" id="v53-203">
+      <div class="release-head">
+        <div>
+          <h2>v53.203</h2>
+          <p class="release-date">29 December 2026, 18:06 UTC</p>
+        </div>
+        <div class="release-tags"><span class="cat-pill cat-open">Open problems</span></div>
+      </div>
+      <p class="release-body">New problem 268 (solved in part; Vincent Conitzer 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1): proves component-level payment constancy for k=2 (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), an exact 2x2 sharpness counterexample at |O|=3 with a zero outside option (welfare 12 vs 11 over all 81 allocations, expected gap 1/4), a discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance yielding an O((m+n)mn) algorithm for k=2, |O|=2 with arbitrary rational utilities and nonnegative priors (Theorem 2). The draft Theorem 1(b) and 4-value binary CSP reduction were caught and retracted by Gate review before publication; general k &ge; 2, |O| &ge; 3 remains open. Independently audited in GATE.md (verdict PASS, ledger V-11314); no Lean 4 formalisation yet.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.203.md">Release notes</a><span>&middot;</span><a href="solved/conitzer-optimal-deterministic-sbb.html">Problem 268</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a></p>
+    </article>
     <article class="release-entry" id="v53-202">
       <div class="release-head">
         <div class="release-title-group">
@@ -3620,7 +3631,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.202, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.203, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

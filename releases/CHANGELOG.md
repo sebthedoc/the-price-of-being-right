@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.203, 29 December 2026, 18:06 UTC
+
+Edition v53.203: New problem 268 (solved in part; Vincent Conitzer 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1): proves component-level payment constancy (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), exact 2x2 counterexample at |O|=3 with zero outside option (welfare 12 vs 11, gap 1/4), discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance yielding an O((m+n)mn) algorithm for k=2, |O|=2 (Theorem 2). Draft Theorem 1(b) and 4-value binary CSP reduction retracted by Gate before publication; general k >= 2, |O| >= 3 remains open. Independently audited in GATE.md (PASS, ledger V-11314); no Lean 4 formalisation yet.
+
 ## v53.202, 29 December 2026, 18:02 UTC
 
 Edition v53.202: New problem 267 (solved in part; Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras 2026, arXiv:2602.16016v2 [cs.GT], Conjecture 5.1 / Conjecture 6.1): Theorem A proves PPAD = CLS via ITER on a rounded simplex grid without Nash stationarity, continuity, exact convergence, finite-step stopping, or grid preservation, and Corollary A1 extends this to continuous-time Lipschitz flows with explicit simplex projection. Verified gaps and repairs in Theorems 4.4 and 5.3 (including the p. 12 triangle-inequality slip and non-overlapping ball simplification) are documented. Independently audited line by line in GATE.md (verdict PASS, ledger V-11313); no Lean 4 formalisation yet, and Conjecture 5.1 itself (PPAD = P without a locally tractable Lyapunov function) remains open; counts: 253 solved, 191 in full and 62 in part.
