@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5969 items, 11312 records.
+5970 items, 11313 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 282 |
+| changed | 283 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -59,6 +59,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ak-three-equilibria` | At least three equilibria on a nonempty open set of beliefs (Sard argument) | proof-read | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
 | `ak-v130-text-lean` | AK v1.3.0 text and Lean (equal-tolerance multiplicity) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
+| `biggar-papadimitriou-piliouras-nash-dynamics` | Partial result and errata audit for Biggar, Papadimitriou, and Piliouras Conjecture 5.1 (arXiv:2602.16016v2, Problem 267) | proof-read | 2026-12-29 18:02 | gemini-helium-medium | pass | 1 |
 | `brandl-huang-jain-2026-planner-thin-tails` | Brandl-Huang-Jain planner conjecture (thinner tails) | lean | 2026-12-28 04:36 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-allocation` | Brooks-Du 2024 sec. 6.3: an allocation with value 1/N exists for every N | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |
 | `brooksdu-monotonicity` | Brooks-Du 2020 working paper: monotonicity conjecture is false | lean | 2026-12-27 15:00 | claude-sonnet-5-6 | pass | 1 |

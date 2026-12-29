@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.202. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 267: Does a locally tractable Nash-convergent dynamic for every game imply P = PPAD?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 267: Does a locally tractable Nash-convergent dynamic for every game imply P = PPAD?">
+  <meta property="og:description" content="Solved in part (independently audited, no Lean 4 formalisation yet): Theorem A proves PPAD = CLS via ITER on a rounded simplex grid without Nash stationarity, continuity, exact convergence, finite-step stopping, or grid preservation; Corollary A1 extends this to continuous-time Lipschitz flows with explicit simplex projection. Verified gaps and repairs in arXiv:2602.16016v2 Theorems 4.4 and 5.3 are documented. Conjecture 5.1 itself (PPAD = P without a locally tractable Lyapunov function) remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/biggar-papadimitriou-piliouras-nash-dynamics.html">
+  <meta name="description" content="Solved in part (independently audited, no Lean 4 formalisation yet): Theorem A proves PPAD = CLS via ITER on a rounded simplex grid without Nash stationarity, continuity, exact convergence, finite-step stopping, or grid preservation; Corollary A1 extends this to continuous-time Lipschitz flows with explicit simplex projection. Verified gaps and repairs in arXiv:2602.16016v2 Theorems 4.4 and 5.3 are documented. Conjecture 5.1 itself (PPAD = P without a locally tractable Lyapunov function) remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 267</nav>
+<h1>Problem 267: Does a locally tractable Nash-convergent dynamic for every game imply P = PPAD?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.202 &nbsp; &middot; &nbsp; Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras, 2026, arXiv:2602.16016v2 [cs.GT], Conjecture 5.1 / Conjecture 6.1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/biggar-papadimitriou-piliouras-nash-dynamics/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/biggar-papadimitriou-piliouras-nash-dynamics/README.md">README.md</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>In &ldquo;On the Complexity of Learning Nash Equilibria&rdquo; (arXiv:2602.16016v2 [cs.GT], v1 submitted 17 February 2026, v2 revised 15 April 2026), Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras formulate Conjecture 5.1 (Section 5, printed p. 9, PDF p. 10; restated as Conjecture 6.1, Section 6, printed p. 13, PDF p. 14): &ldquo;If a locally tractable Nash-convergent dynamic exists for every game, then P = PPAD.&rdquo; Here local tractability means that for any given game, the displacement &phi;(x) (or vector field for a continuous-time dynamic) can be computed at any mixed strategy profile x in time polynomial in the description of the game. Earlier in the paper, Theorem 4.4 gives a Lyapunov impossibility result concluding PPAD = CLS under strong discreteness, finite-step termination, and unstated Nash-stationarity hypotheses.</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Conjecture 5.1 itself remains open: this entry does not prove that a locally tractable Nash-convergent dynamic without a locally tractable Lyapunov function implies PPAD = P. What is proved here is a robust strengthening of the Lyapunov impossibility theorem (Theorem A) together with its continuous-time flow corollary (Corollary A1), plus verified gaps and repairs in arXiv:2602.16016v2 (Theorems 4.4 and 5.3, and the non-overlapping ball simplification).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete self-contained proofs and errata audit are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/biggar-papadimitriou-piliouras-nash-dynamics/PROOF.md">PROOF.md</a>:</p>
+<ul>
+<li>Theorem A (Robust Lyapunov Impossibility Theorem): Suppose there exist polynomial-time computable functions f<sub>G</sub>: X<sub>G</sub> &rarr; X<sub>G</sub> and L<sub>G</sub>: X<sub>G</sub> &rarr; [0, 1] (approximable in polynomial time to any inverse-exponential additive accuracy) and polynomials p, q such that for every two-player game G of size m, L<sub>G</sub>(f<sub>G</sub>(x)) &le; L<sub>G</sub>(x) &minus; 2<sup>&minus;p(m)</sup> whenever reg<sub>G</sub>(x) &gt; &epsilon; = 1/r(m), and L<sub>G</sub> is 2<sup>q(m)</sup>-Lipschitz in &ell;<sub>&infin;</sub>. Rounding f<sub>G</sub>(x) to a rational simplex grid X<sub>G,&delta;</sub> with s(m) = p(m) + q(m) + 2, M = 2<sup>s(m)</sup>, &delta; = 1/M, and defining an integer potential V(x) = &lfloor;K(1 &minus; L&#771;<sub>G</sub>(x))&rfloor; with K = 2<sup>p(m)+3</sup> gives a polynomial-time many-one reduction from &epsilon;-Nash to ITER, proving PPAD &sube; PLS and hence PPAD = CLS (via [FGHS21]). No Nash-stationarity, continuity of f<sub>G</sub>, exact Nash convergence, finite-step stopping, or finite-precision grid preservation is required.</li>
+<li>Corollary A1 (Continuous-time flow version): Extends Theorem A to Lipschitz vector fields v<sub>G</sub> with flow &phi;<sub>G</sub>(x, t) and C<sup>1</sup> Lyapunov functions L<sub>G</sub> (both explicitly required to be approximable in polynomial time to any inverse-exponential additive accuracy). Using a step size &eta; = 2<sup>&minus;t<sub>0</sub>(m)</sup>, a tightened flow error bound 2<sup>&minus;p(m)&minus;t<sub>0</sub>(m)&minus;b<sub>0</sub>(m)&minus;3</sup>/&radic;(|S<sub>1</sub>|+|S<sub>2</sub>|), and exact polynomial-time Euclidean projection &Pi;<sub>X<sub>G</sub></sub> onto the closed convex simplex product X<sub>G</sub> = &Delta;<sub>|S<sub>1</sub>|</sub> &times; &Delta;<sub>|S<sub>2</sub>|</sub>, non-expansiveness gives a valid map f<sub>G</sub>: X<sub>G</sub> &rarr; X<sub>G</sub> satisfying Theorem A, yielding PPAD = CLS.</li>
+<li>Verified gaps and repairs in Theorem 4.4 (printed pp. 8&ndash;9): Documents the unstated Nash-stationarity hypothesis (the proof assumes type (B+), not type (B)), the overly strong discreteness and finite-step termination requirements, the monotonicity reversal between Definition 2.1(B) and Section 4.4, and the missing parenthesis typo in [2<sup>2&pi;(|G|+1</sup>]. All of these are removed by Theorem A.</li>
+<li>Verified gaps and repairs in Theorem 5.3 (printed pp. 10&ndash;12): Documents the triangle-inequality slip on printed p. 12, where the 2&gamma;<sup>2</sup> approximate-cycle step error is dropped, giving an O(&gamma; poly(|G|)) bound on the distance from T to the line through &phi;(q<sub>i</sub>) and q<sub>i+1</sub> rather than &gamma;<sup>2</sup> poly(|G|). Both fixes work: setting &gamma; = 2<sup>&minus;3|G|</sup>, or using compactness to pick a &delta;-approximate cycle with &delta; = &gamma;<sup>4</sup>. Also documents the exact simplification &Phi;(x) = &epsilon;<sub>i</sub> T + (1 &minus; &epsilon;<sub>i</sub>) &phi;(q) inside non-overlapping balls B<sub>q</sub> (noting the sign typo on printed p. 12) and minor reference/notation slips (Lemma 5.1 vs 5.2, &ldquo;between x and y&rdquo; vs &ldquo;between y and z&rdquo;, and poly(|G|) vs 1/poly(|G|)).</li>
+<li>Remark on the Proving Game (Section 4.3): In the non-overlapping ball regime, the repaired bound and simplification imply via Conley&rsquo;s theorem that Alice&rsquo;s winning dynamic &Phi; is uniformly Nash-convergent of type (B) (not type (B+), since stationarity is not enforced at other equilibria T&prime; &ne; T). The overlapping-ball case (merged spheres S<sub>i</sub>, printed p. 11) is left unproved in arXiv:2602.16016v2.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<ul>
+<li>Conjecture 5.1 (and Conjecture 6.1) itself: proving or refuting that a locally tractable Nash-convergent dynamic for every game implies PPAD = P without assuming a locally tractable Lyapunov function.</li>
+<li>A Lyapunov-augmented Proving Game establishing online consistency of L(q<sub>t</sub>) against black-box queries, and the overlapping-ball regime of Theorem 5.3.</li>
+<li>Lean 4 formalisation of Theorem A (the discrete rounding and ITER reduction).</li>
+</ul>
+</section>
+<section class="section-card"><h2>Verification status and scope notes</h2>
+<ul>
+<li>Independently audited line by line in <code>swarm6/gate/bpp-nash/GATE.md</code> (verdict PASS, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11313</code>.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+<li>Web searches covering April to December 2026 across arXiv, Zenodo, Palomar Registry, and GitHub found no proof, counterexample, v3 revision, or Lean formalization of Conjecture 5.1 or Conjecture 6.1.</li>
+</ul>
+<p>The report and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="kunisky-volumetric-zone-gaussian-minima.html"><span>Previous</span>Problem 266</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.202, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

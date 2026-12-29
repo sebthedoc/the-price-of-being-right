@@ -4574,5 +4574,22 @@
     "edition": "v53.201",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "biggar-papadimitriou-piliouras-nash-dynamics",
+    "title": "Does a locally tractable Nash-convergent dynamic for every game imply P = PPAD?",
+    "question": "In arXiv:2602.16016v2 [cs.GT] (v1 submitted 17 February 2026, v2 revised 15 April 2026), Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras ask (Conjecture 5.1, Section 5, printed p. 9 / PDF p. 10; restated as Conjecture 6.1, Section 6, printed p. 13 / PDF p. 14) whether the existence of a locally tractable Nash-convergent dynamic for every game implies P = PPAD.",
+    "source": "Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras",
+    "place": "arXiv:2602.16016v2 [cs.GT] (15 April 2026), Section 5 Conjecture 5.1 (printed p. 9 / PDF p. 10) and Section 6 Conjecture 6.1 (printed p. 13 / PDF p. 14)",
+    "answer": "In part: independently audited line by line in swarm6/gate/bpp-nash/GATE.md (verdict PASS, 29 December 2026; ledger V-11313; no Lean 4 formalisation yet). Theorem A proves PPAD = CLS via ITER on a rounded simplex grid from polynomial-time computable f_G and L_G with quantitative descent off epsilon-Nash and l_inf-Lipschitzness, without Nash stationarity, continuity of f_G, exact Nash convergence, finite-step stopping, or finite-precision grid preservation. Corollary A1 extends Theorem A to continuous-time Lipschitz vector fields with flow phi_G(x, t) and C^1 Lyapunov functions L_G (both explicitly approximable in polynomial time to any inverse-exponential additive accuracy) using exact Euclidean projection onto the simplex product. Verified gaps and repairs in arXiv:2602.16016v2 Theorems 4.4 and 5.3 (including the p. 12 triangle-inequality slip and non-overlapping B_q simplification upgrading Phi to type (B) via Conley's theorem) are documented. Conjecture 5.1 itself (PPAD = P without a locally tractable Lyapunov function) remains open.",
+    "theorems": [
+      "paper-only: Theorem A (Robust Lyapunov Impossibility Theorem: PPAD = CLS via ITER on rounded simplex grid without Nash stationarity, continuity, exact convergence, finite-step stopping, or grid preservation)",
+      "paper-only: Corollary A1 (continuous-time Lipschitz vector fields with explicit simplex projection and tightened error bound yielding PPAD = CLS)",
+      "paper-only: verified gaps and repairs in arXiv:2602.16016v2 Theorem 4.4 (printed pp. 8-9) and Theorem 5.3 (printed p. 12 triangle-inequality slip with fixes gamma = 2^{-3|G|} and delta = gamma^4)",
+      "paper-only: Remark 4.3 (non-overlapping B_q simplification Phi(x) = epsilon_i T + (1 - epsilon_i) phi(q) and Conley-theorem upgrade to type (B))"
+    ],
+    "edition": "v53.202",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

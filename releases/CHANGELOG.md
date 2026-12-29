@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.202, 29 December 2026, 18:02 UTC
+
+Edition v53.202: New problem 267 (solved in part; Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras 2026, arXiv:2602.16016v2 [cs.GT], Conjecture 5.1 / Conjecture 6.1): Theorem A proves PPAD = CLS via ITER on a rounded simplex grid without Nash stationarity, continuity, exact convergence, finite-step stopping, or grid preservation, and Corollary A1 extends this to continuous-time Lipschitz flows with explicit simplex projection. Verified gaps and repairs in Theorems 4.4 and 5.3 (including the p. 12 triangle-inequality slip and non-overlapping ball simplification) are documented. Independently audited line by line in GATE.md (verdict PASS, ledger V-11313); no Lean 4 formalisation yet, and Conjecture 5.1 itself (PPAD = P without a locally tractable Lyapunov function) remains open; counts: 253 solved, 191 in full and 62 in part.
+
 ## v53.201, 29 December 2026, 17:53 UTC
 
 Edition v53.201: New problem 266 (solved in part; Dmitriy Kunisky 2026, arXiv:2605.02023, Conjectures 3.1 and 4.1): proves Theorem A (coplanar optimality for Conjecture 4.1 for all d >= 2, n >= 1, alpha in [0, pi/2], settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices, with exact n = 2 equality cases) and Theorem B (pointwise small-alpha second-order optimality for all d >= 3, n >= 2, with the analogous Gaussian small-t expansion for Conjecture 3.1). Analytic proofs independently audited line by line in GATE.md (verdict PASS, ledger V-11312); residual 1-digit typo -3.073812 corrected to -3.073872 in PROOF.md. No Lean 4 formalisation yet; general Conjectures 3.1 and 4.1 remain open; counts: 252 solved, 191 in full and 61 in part.
