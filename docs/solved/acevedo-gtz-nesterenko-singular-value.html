@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.215. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 279: Does every k-by-n orthonormal-row matrix have a k-by-k submatrix with smallest singular value at least 1/sqrt(n)?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 279: Does every k-by-n orthonormal-row matrix have a k-by-k submatrix with smallest singular value at least 1/sqrt(n)?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PARTIAL, ledger V-11326, no Lean 4 formalisation yet): rank-1 coupled proof (Theorem 1) for all 1 <= k < n when dim(U cap E_S) >= k - 1, and one-step whitening bounds (Proposition 2) giving sigma_min >= sqrt(5/56) (+19.52%) for (8, 3) and >= 1/sqrt(14) (+10.19%) for (8, 4). Full Conjecture 3.24 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/acevedo-gtz-nesterenko-singular-value.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PARTIAL, ledger V-11326, no Lean 4 formalisation yet): rank-1 coupled proof (Theorem 1) for all 1 <= k < n when dim(U cap E_S) >= k - 1, and one-step whitening bounds (Proposition 2) giving sigma_min >= sqrt(5/56) (+19.52%) for (8, 3) and >= 1/sqrt(14) (+10.19%) for (8, 4). Full Conjecture 3.24 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 279</nav>
+<h1>Problem 279: Does every k-by-n orthonormal-row matrix have a k-by-k submatrix with smallest singular value at least 1/sqrt(n)? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Acevedo, Blekherman, Debus, Lee, and Riener (2026) &middot; <code>math.OC</code> / <code>math.NA</code> &middot; Sig 5/5 &middot; Edition v53.215 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/acevedo-gtz-nesterenko-singular-value/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/acevedo-gtz-nesterenko-singular-value/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ Conjecture&rdquo; (<a href="https://arxiv.org/abs/2612.26932">arXiv:2612.26932v1</a>, 16 December 2026, Section 3.2, p. 20), Acevedo, Blekherman, Debus, Lee, and Riener state Conjecture 3.24 ([Nes23], Formulations 2, 3):</p>
+<p>Let 1 &le; k &lt; n. If A is an arbitrary k &times; n matrix with orthonormal rows, then there is a k &times; k submatrix of A whose k-th singular value is at least 1/sqrt(n). Equivalently, if U is a k-dimensional subspace of R<sup>n</sup>, then there is a k-dimensional coordinate plane E such that the largest principal angle between U and E is at most arccos(1/sqrt(n)).</p>
+<p>Table 2 (p. 23) of the paper records the known cases: (n, 1) and (n, n &minus; 1); (4, 2); (n, 2) and (n, n &minus; 2) ([SP26]); (6, 3) (Theorem 3.30); and (7, 3) and (7, 4) (Theorem 3.31). The smallest open cases are (8, 3) (dual (8, 5)) and (8, 4).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The full writeup with all Gate cleanups applied is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/acevedo-gtz-nesterenko-singular-value/PROOF.md">PROOF.md</a>. Neither result below appears in arXiv:2612.26932v1:</p>
+<ul>
+<li>Theorem 1 (rank-1 coupled subspaces, all 1 &le; k &lt; n): Conjecture 3.24 holds for every k-dimensional subspace U of R<sup>n</sup> with dim(U &cap; E<sub>S</sub>) &ge; k &minus; 1 for some k-element coordinate subset S. When A<sub>S</sub> is singular, a 3-line block-diagonal argument using the (k, k &minus; 1) and (n &minus; k, 1) cases yields &lambda;<sub>min</sub>(A<sub>J</sub> A<sub>J</sub><sup>T</sup>) &ge; min(1/k, 1/(n &minus; k)) &ge; 1/n. When A<sub>S</sub> is invertible, A<sub>S</sub><sup>&minus;1</sup> A = [I<sub>k</sub>, u v<sup>T</sup>]; dispatching u = 0 or v = 0 immediately (J = S, &lambda;<sub>min</sub> = 1), Case 1 (&Vert;v&Vert;<sub>2</sub><sup>2</sup> &le; n &minus; 1) takes J = S, and Case 2 (&Vert;v&Vert;<sub>2</sub><sup>2</sup> &gt; n &minus; 1) takes a single swap J = (S \ {i*}) &cup; {j*} whose off-block reduces to a 2 &times; 2 symmetric matrix M with det((n &minus; 1)I<sub>2</sub> &minus; M) = (n &minus; p)(n &minus; s) &minus; (n &minus; 1)pq &ge; n(n &minus; p &minus; s) &ge; 0. This family includes the exact two-block tight extremizers for every 1 &le; k &lt; n.</li>
+<li>Proposition 2 (one-step whitening bounds): if Conjecture 3.24 holds for (n &minus; 1, k) with 1 &le; k &lt; n &minus; 1, deleting a column of minimum squared norm and whitening gives &sigma;<sub>min</sub>(A<sub>J</sub>) &ge; sqrt((n &minus; k)/(n(n &minus; 1))) unconditionally. Applied to Theorem 3.31 of arXiv:2612.26932v1, this gives &sigma;<sub>min</sub>(A<sub>J</sub>) &ge; sqrt(5/56) &approx; 0.298807 (+19.52% over the classical max-volume bound 1/4 = 0.250000) for (8, 3), and &sigma;<sub>min</sub>(A<sub>J</sub>) &ge; 1/sqrt(14) &approx; 0.267261 (+10.19% over the classical max-volume bound 1/sqrt(17) &approx; 0.242536) for (8, 4). Moreover, any counterexample for (8, 3) or (8, 4) must satisfy 1/8 &lt; &Vert;a<sub>j</sub>&Vert;<sub>2</sub><sup>2</sup> &lt; 7/8 for all j = 1, &hellip;, 8 (for (8, 3), the upper bound uses (7, 2) from [SP26] alongside Theorem 3.31; for (8, 4), both bounds follow from Theorem 3.31).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Full Conjecture 3.24 remains open. The smallest open cases are (8, 3) (dual (8, 5)) and (8, 4), where a gap remains between sqrt(5/56) &approx; 0.298807 and 1/sqrt(8) &approx; 0.353553 for (8, 3), and between 1/sqrt(14) &approx; 0.267261 and 1/sqrt(8) for (8, 4).</p>
+</section>
+<section class="section-card"><h2>Verification status</h2>
+<ul>
+<li>Independently audited in <code>swarm6/gate/acevedo-gtz/GATE.md</code> (verdict <code>PARTIAL</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11326</code>.</li>
+<li>Source text in arXiv:2612.26932v1 (Section 3.2 p. 20, Theorems 3.30 and 3.31 pp. 22&ndash;23, Table 2 p. 23) verified verbatim; overlap search across 2,292 extracted lines confirmed neither Theorem 1 nor Proposition 2 appears in the paper.</li>
+<li>All three minor cleanups from <code>GATE.md</code> Section 5 applied in <code>PROOF.md</code>: (a) replaced the singular-case parenthetical equivalence with the 3-line block-diagonal argument and noted the R<sup>6</sup> counterexample U = span{e<sub>1</sub> &minus; e<sub>3</sub>, e<sub>2</sub> &minus; e<sub>3</sub>, e<sub>4</sub> + e<sub>5</sub>} (all 6 invertible 3-subsets give rank 2); (b) dispatched u = 0 or v = 0 before normalizing &Vert;u&Vert;<sub>2</sub> = 1; (c) cited [SP26] for (7, 2) alongside Theorem 3.31 in Proposition 2&rsquo;s upper bound for (8, 3).</li>
+<li>Theorem 1 verified in exact <code>fractions.Fraction</code> arithmetic on tight cases (4, 2), (6, 3), (7, 3), (8, 3), (8, 4), (9, 3), and (10, 4), across 500 random swap-branch trials (max eigenvalue error 2.220e-15, max determinant error 7.105e-14, 0 violations), and on edge cases k = 1 and k = n &minus; 1.</li>
+<li>No Lean 4 formalisation exists yet.</li>
+</ul>
+<p>The proof and independent gate check were performed by AI agents; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="han-stern-shifted-hankel-nonvanishing.html"><span>Previous</span>Problem 278</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.215, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5982 items, 11325 records.
+5983 items, 11326 records.
 
 | State | Items |
 |---|---:|
@@ -14,7 +14,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 289 |
-| repair | 19 |
+| repair | 20 |
 | failed | 3 |
 | open | 34 |
 
@@ -3023,6 +3023,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `acevedo-gtz-nesterenko-singular-value` | Acevedo et al. (2026) Conjecture 3.24 (GTZ): rank-1 coupled partial proof and one-step whitening bounds for (8,3) and (8,4) (Problem 279) | proof-read | 2026-12-29 18:49 | gemini-helium-medium | partial | 1 |
 | `alon-specht-comparison-two-thirds` | Partial theorems for Alon spectral comparison Conjecture 1.5 on Specht modules (arXiv:2610.22151v1, Problem 269) | proof-read | 2026-12-29 18:10 | gemini-helium-medium | partial | 1 |
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `gordeev-bollobas-meir-3d-tsp` | Theorem 1 upper bound S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 for Gordeev 3D Bollobas-Meir TSP (arXiv:2611.03403, Problem 270) | proof-read | 2026-12-29 18:16 | gemini-helium-medium | partial | 1 |
