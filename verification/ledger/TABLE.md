@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5988 items, 11331 records.
+5989 items, 11332 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 294 |
+| changed | 295 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -171,6 +171,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
+| `muhammad-joseph-rpd-state-costs` | Muhammad and Joseph (2026) Theorem 1: lambda <= (T - R)/n and lambda_3 = lambda_alt (Problem 285, part) | proof-read | 2026-12-29 19:33 | gemini-helium-medium | pass | 1 |
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
 | `order-book-equilibrium` | Disproof of the Çetin-Waelbroeck conjecture on fat-tailed limit order books | proof-read | 2026-12-28 00:16 | claude-sonnet-5-6 | pass | 1 |
 | `package-22` | Cardaliaguet and Delarue: open set of potentials where finite games avoid the minimiser (Theorem O) | lean | 2026-12-29 10:44 | Gemini Helium (Medium) | pass | 1 |

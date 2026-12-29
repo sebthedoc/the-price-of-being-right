@@ -4852,5 +4852,20 @@
     ],
     "edition": "v53.220",
     "main": "PROOF.md"
+  },
+  {
+    "name": "muhammad-joseph-rpd-state-costs",
+    "title": "Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner's Dilemma with state costs?",
+    "question": "In arXiv:2611.36033v1 [cs.GT] (26 November 2026), Section 5, p. 7, Omar Muhammad and Amrit Mahendra Joseph conjecture for Prisoner's Dilemma payoffs T > R > P > S with 2R > T + S in the regular regime 2P <= R + S that lambda_3 = lambda_alt (for semi-perfect equilibrium, SPE) and lambda_4 = max{lambda_2, lambda_alt} (for Nash equilibrium, NE) for finite Moore machines of arbitrary size.",
+    "source": "Omar Muhammad and Amrit Mahendra Joseph",
+    "place": "arXiv:2611.36033v1 [cs.GT] (26 November 2026), Section 5, p. 7",
+    "answer": "In part (independently audited in swarm6/gate/muhammad-rpd/GATE.md, verdict PASS, 29 December 2026; ledger V-11332; no Lean 4 formalisation yet). Proves the first conjecture affirmatively and unconditionally: every non-defection SPE at state cost lambda > 0 with machine size n >= 2 satisfies the universal bound lambda <= (T - R)/n (without even requiring 2P <= R + S). In the regular regime 2P <= R + S (where T > R guarantees 2P <= R + S < T + S, so T + S <= 2P is vacuous), this yields lambda_3 = lambda_alt = (T - R)/2. The elementary proof reduces the eventual joint cycle to a single n-cycle on {(C, D), (D, C)} with 1 <= c <= d, introduces a cyclic potential Phi : Z/nZ -> R maximized at k^* = i^* + 1, rules out w[j^*] = C at j^* = off(i^*) via Lemma 2, and constructs an explicit (L - 1)-state state-merging Moore machine M' yielding s * lambda <= (T - R)/L and L * s >= n. Verified across 5,000 exact fractions.Fraction simulations (seed 20261229) with 0 failures. The second conjecture (lambda_4 = max{lambda_2, lambda_alt} for NE) remains open.",
+    "theorems": [
+      "paper-only: Theorem 1 (universal bound lambda <= (T - R)/n for every non-defection SPE of size n >= 2 at lambda > 0, without assuming 2P <= R + S)",
+      "paper-only: Corollary (lambda_3 = lambda_alt = (T - R)/2 in the regular regime 2P <= R + S; lambda_4 = max{lambda_2, lambda_alt} remains open)"
+    ],
+    "edition": "v53.221",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

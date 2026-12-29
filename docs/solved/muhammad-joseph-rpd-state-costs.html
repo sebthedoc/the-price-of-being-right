@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.221. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 285: Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner&rsquo;s Dilemma with state costs?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 285: Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner's Dilemma with state costs?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11332, no Lean 4 formalisation yet): proves lambda <= (T - R)/n for all non-defection SPE of size n >= 2 and lambda_3 = lambda_alt in the regular regime 2P <= R + S; lambda_4 remains open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/muhammad-joseph-rpd-state-costs.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11332, no Lean 4 formalisation yet): proves lambda <= (T - R)/n for all non-defection SPE of size n >= 2 and lambda_3 = lambda_alt in the regular regime 2P <= R + S; lambda_4 remains open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 285</nav>
+<h1>Problem 285: Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner&rsquo;s Dilemma with state costs? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Omar Muhammad and Amrit Mahendra Joseph (2026) &middot; <code>cs.GT</code> &middot; Sig 4/5 &middot; Edition v53.221 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;Equilibrium Thresholds in the Repeated Prisoner&rsquo;s Dilemma with State Costs&rdquo; (<a href="https://arxiv.org/abs/2611.36033">arXiv:2611.36033v1</a>, 26 November 2026, Section 5, p. 7), Omar Muhammad and Amrit Mahendra Joseph study finite Moore machines playing the infinitely repeated Prisoner&rsquo;s Dilemma with payoffs T &gt; R &gt; P &gt; S and 2R &gt; T + S, where utility is long-run average payoff minus &lambda; |M<sub>i</sub>|.</p>
+<p>Defining &lambda;<sub>3</sub> = sup{&lambda; &ge; 0 : an SPE yields v &ne; (P, P)}, &lambda;<sub>4</sub> = sup{&lambda; &ge; 0 : an NE yields v &ne; (P, P)}, and &lambda;<sub>alt</sub> = min{(T &minus; R)/2, (T + S)/2 &minus; P}, they conjecture that in the regular regime 2P &le; R + S both &lambda;<sub>3</sub> = &lambda;<sub>alt</sub> and &lambda;<sub>4</sub> = max{&lambda;<sub>2</sub>, &lambda;<sub>alt</sub>} hold for machines of arbitrary finite size. Prior literature (Zenodo record 24980910, Henry Chan Jung, 9 December 2026) explicitly leaves both threshold equalities open.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof of the first conjecture is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/PROOF.md">PROOF.md</a>. For all Prisoner&rsquo;s Dilemma payoffs T &gt; R &gt; P &gt; S with 2R &gt; T + S, every non-defection semi-perfect equilibrium (SPE) at state cost &lambda; &gt; 0 with machine size n &ge; 2 satisfies the universal bound &lambda; &le; (T &minus; R) / n, without even requiring 2P &le; R + S. Consequently, in the regular regime 2P &le; R + S (where T &gt; R implies 2P &le; R + S &lt; T + S, so T + S &le; 2P is vacuous), &lambda;<sub>3</sub> = &lambda;<sub>alt</sub> = (T &minus; R) / 2 holds unconditionally.</p>
+<ul>
+<li>Single n-cycle reduction: by Proposition 6, the eventual joint cycle lies in {(C, D), (D, C)}. Deleting any unvisited state would strictly reduce cost, so both machines step through single n-cycles with complementary actions and counts c + d = n (c, d &ge; 1). Swapping players if needed gives c &le; d, so S &lt; v<sub>2</sub> &le; (T + S)/2 &lt; R &lt; T.</li>
+<li>Cyclic potential: setting a(k) = T &minus; v<sub>2</sub> if w[k] = C and S &minus; v<sub>2</sub> if w[k] = D, the sum over Z/nZ vanishes, giving a well-defined cyclic potential &Phi; : Z/nZ &rarr; R with &Phi;(k + 1) &minus; &Phi;(k) = a(k). Choosing k* maximizing &Phi; and i* = k* &minus; 1 mod n forces w[i*] = C.</li>
+<li>Excluding w[j*] = C: for j* = off(i*), the shortcut cycle C<sub>short</sub> of length L<sub>short</sub> = 1 + dist(j*, i*) has shifted payoff sum W(C<sub>short</sub>) = &Phi;(i* + 1) &minus; &Phi;(j*) &minus; (T &minus; R). If w[j*] = C, then &Phi;(i* + 1) &minus; &Phi;(j*) &ge; T &minus; v<sub>2</sub> gives W(C<sub>short</sub>) &ge; R &minus; v<sub>2</sub> &gt; 0, contradicting Lemma 2. Thus w[j*] = D.</li>
+<li>State-merging Moore machine M&prime;: merging the responses to i* and j* into a single state q* produces a valid Moore machine M&prime; of size L &minus; 1 = n &minus; s (where s = n + 1 &minus; L) following C<sub>short</sub> with zero transient and average payoff at least v<sub>2</sub> &minus; (T &minus; R)/L.</li>
+<li>Universal bound: applying Definition 2 at a continuation where M<sub>1</sub> is in state i* gives s &lambda; &le; (T &minus; R)/L. Because L s &minus; n = (L &minus; 1)(n &minus; L) &ge; 0, we obtain &lambda; &le; (T &minus; R)/(L s) &le; (T &minus; R)/n. Since n &ge; 2, this gives &lambda;<sub>3</sub> &le; (T &minus; R)/2 = &lambda;<sub>alt</sub> in the regular regime, matching Proposition 8.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The second conjecture, &lambda;<sub>4</sub> = max{&lambda;<sub>2</sub>, &lambda;<sub>alt</sub>} for Nash equilibrium (NE) in the regular regime 2P &le; R + S, remains open analytically. The main remaining case is equilibria with introductory states or non-{(C, D), (D, C)} cycles where the merger state i* is not forced to be visited on a continuation equilibrium. Computational searches reported in PROOF.md found zero counterexamples.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/muhammad-rpd/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11332</code>. An independent Python script using exact <code>fractions.Fraction</code> arithmetic tested 5,000 adversarial Moore-machine instances (seed 20261229, including n = 2, c = 1, L = 2, L = n, negative S, and 3,080 non-regular payoff matrices) and passed 5,000 / 5,000 with zero failures. No Lean 4 formalisation yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="hashemi-finite-free-stam-spectrum.html"><span>Previous</span>&larr; 284. Is the Jacobian E<sub>n</sub> of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2<sup>&minus;k/2</sup>?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.221, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

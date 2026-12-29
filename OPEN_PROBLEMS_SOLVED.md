@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->270<!--/n--> published open problems in this field (<!--n:solved_full-->193<!--/n--> in full and <!--n:solved_part-->77<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->271<!--/n--> published open problems in this field (<!--n:solved_full-->193<!--/n--> in full and <!--n:solved_part-->78<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8121,3 +8121,16 @@ Source: Baran Hashemi, "Spectral Structure in Finite Free Information Inequaliti
 *Verification.* Independently audited in `swarm6/gate/hashemi-stam/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11331`. An independent Python script verified the exact `fractions.Fraction` polynomial identities and checked the matrix identities in 130-digit `mpmath` for n = 2..10 to `10^{-130}` (max|Q^T Q - I| = 2.93e-130, max|E_n - E_n^T| = 1.92e-130, max|Q^T E_n Q - diag(2^{-k/2})| = 2.70e-130, max|e_0 - (1/sqrt(n)) 1| = 1.01e-130). No Lean 4 formalisation yet.
 
 *Files.* [PROOF.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/PROOF.md), [README.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/README.md).
+
+
+### 285. Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner's Dilemma with state costs? (in part)
+
+Source: Omar Muhammad and Amrit Mahendra Joseph, "Equilibrium Thresholds in the Repeated Prisoner's Dilemma with State Costs", arXiv:2611.36033v1 (26 November 2026), Section 5, p. 7.
+
+*Question.* For Prisoner's Dilemma payoffs T > R > P > S with 2R > T + S, let lambda_3 = sup{lambda >= 0 : an SPE yields v != (P, P)}, lambda_4 = sup{lambda >= 0 : an NE yields v != (P, P)}, and lambda_alt = min{(T - R)/2, (T + S)/2 - P}. Muhammad and Joseph conjecture that in the regular regime 2P <= R + S, both lambda_3 = lambda_alt and lambda_4 = max{lambda_2, lambda_alt} hold for finite Moore machines of arbitrary size.
+
+*Answer.* In part. Proves the first conjecture affirmatively and unconditionally: every non-defection SPE at state cost lambda > 0 with machine size n >= 2 satisfies the universal bound lambda <= (T - R)/n (without even requiring 2P <= R + S). In the regular regime 2P <= R + S (where T > R implies 2P <= R + S < T + S, so T + S <= 2P is vacuous), this gives lambda_3 = lambda_alt = (T - R)/2. The elementary proof reduces the eventual joint cycle to a single n-cycle on {(C, D), (D, C)} with 1 <= c <= d, builds a cyclic potential Phi : Z/nZ -> R maximized at k^* = i^* + 1, rules out w[j^*] = C at j^* = off(i^*) via Lemma 2, and constructs an explicit (L - 1)-state state-merging Moore machine M' yielding s * lambda <= (T - R)/L and L * s >= n. The second conjecture (lambda_4 = max{lambda_2, lambda_alt} for NE) remains open.
+
+*Verification.* Independently audited in `swarm6/gate/muhammad-rpd/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11332`. An independent Python script using exact `fractions.Fraction` arithmetic verified 5,000 adversarial Moore-machine simulations (seed 20261229, including n = 2, c = 1, L = 2, L = n, negative S, and 3,080 non-regular payoff matrices) with 0 failures. Prior literature check: Zenodo 24980910 (Henry Chan Jung, 9 December 2026) leaves threshold equalities for arbitrary finite machines open. No Lean 4 formalisation yet.
+
+*Files.* [PROOF.md](proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/PROOF.md), [README.md](proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/README.md).
