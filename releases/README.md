@@ -4,6 +4,7 @@ One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.m
 
 | Edition | Note | DOI of the edition |
 |---|---|---|
+| `v53.220` | 29 Dec 2026 | [RELEASE_NOTES_v53.220.md](RELEASE_NOTES_v53.220.md) | Problem 284 (`whole`, `math.PR`, Sig 5/5): Hashemi `arXiv:2604.11922v2` Conjecture 4.1 & Remark 4.2 (270 solved: 193 whole, 77 part) |
 | `v53.219` | [note](RELEASE_NOTES_v53.219.md) | not archived: no GitHub release, so no DOI |
 | `v53.218` | [note](RELEASE_NOTES_v53.218.md) | not archived: no GitHub release, so no DOI |
 | `v53.217` | [note](RELEASE_NOTES_v53.217.md) | not archived: no GitHub release, so no DOI |

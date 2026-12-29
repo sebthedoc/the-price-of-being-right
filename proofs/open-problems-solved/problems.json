@@ -4838,5 +4838,19 @@
     "edition": "v53.219",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "hashemi-finite-free-stam-spectrum",
+    "title": "Is the Jacobian E_n of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2^{-k/2}?",
+    "question": "In arXiv:2604.11922v2 [math.PR] (15 May 2026), Section 4.1, p. 8, Baran Hashemi conjectures (Conjecture 4.1) that for n >= 3 the Jacobian E_n := (partial Omega_{boxplus_n}(., h) / partial alpha)|_{alpha = h} at the normalized sorted roots h of the degree-n probabilists' Hermite polynomial He_n has singular values {2^{-k/2} : k = 1, ..., n-1} on W = 1^perp, independent of n, with singular value 1 on Span(1), and separately conjectures (Remark 4.2) that E_n is symmetric.",
+    "source": "Baran Hashemi",
+    "place": "arXiv:2604.11922v2 [math.PR] (15 May 2026), Conjecture 4.1 and Remark 4.2, p. 8",
+    "answer": "Yes, in full (independently audited in swarm6/gate/hashemi-stam/GATE.md, verdict PASS, 29 December 2026; ledger V-11331; no Lean 4 formalisation yet). Proves both Conjecture 4.1 and Remark 4.2 for all integers n >= 2 (hence all n >= 3): by scale invariance to monic probabilists' Hermite polynomials He_n(x), the differential operator identity (f boxplus_n He_n)(x) = exp(-D^2/2) f(x), the generating-function action exp(-D^2/2) He_m(x) = 2^{m/2} He_m(x/sqrt(2)), implicit differentiation with Lagrange interpolation, and exact n-point Gauss-Hermite quadrature, the vectors (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) (m = n - 1 - k, e_0 = (1/sqrt(n)) 1) form an orthonormal eigenbasis of E_n with eigenvalues 2^{-k/2} for k = 0, ..., n-1. Thus E_n is symmetric positive definite and E_n|_W has both eigenvalues and singular values exactly {2^{-k/2} : k = 1, ..., n-1}, independent of n. Corollaries 4.4, 4.5, and 4.8 hold unconditionally; verified to 10^{-130} in 130-digit mpmath (plus exact Fraction identities) for n = 2..10. The subcritical p-Stam conjectures for p in (1, 2) (Conjectures 5.1, 5.2, and 6.2) are separate open problems.",
+    "theorems": [
+      "paper-only: Theorem (orthonormal eigenbasis (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) of E_n with e_0 = (1/sqrt(n)) 1 and eigenvalues 2^{-k/2}, k = 0..n-1, for all n >= 2)",
+      "paper-only: Conjecture 4.1 and Remark 4.2 (E_n is symmetric positive definite; eigenvalues and singular values of E_n|_W are both {2^{-k/2} : k = 1..n-1}, independent of n; Corollaries 4.4, 4.5, and 4.8 unconditional)"
+    ],
+    "edition": "v53.220",
+    "main": "PROOF.md"
   }
 ]
