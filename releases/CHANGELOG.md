@@ -2,6 +2,9 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.226 (29 December 2026, 20:14 UTC)
+- Problem 290 (`part`, `q-fin`/`math.PR`, Sig 5/5): `wang-uniform-convex-body-complete-mixability` (Ruodu Wang, Probability Surveys 12:13-32, 2015, arXiv:1411.6190, Section 2.5, Open Problem 5). New non-centrally-symmetric 3-CM planar convex body families via a Slice-Coupling Theorem (Corollary 1: trapezoids, parallel-midline pentagons, parallel-midline hexagons; Corollary 2: curved non-symmetric concave-width family with `r >= 1/3`, sharply `r >= 1 - 1/(3 mu)`). Audited in `GATE.md` (verdict `PASS`, ledger `V-11337`); no Lean 4 yet. Counts: 279 entries = 276 solved (194 whole, 82 part) + 2 earlier + 1 withdrawn; 28 disagreements unchanged.
+
 ## v53.225, 29 December 2026, 19:56 UTC
 
 Edition v53.225: New problem 289 (solved in part; math.CO/math.PR, Sig 5/5; Behzad Mehrdad 2026, arXiv:2611.02191v1, Conjecture 1.1 p. 2): Theorem A proves G(d) >= sqrt(D(d)) exp(-8 n log n) >= sqrt(D(d)) exp(-16 n log(2 + M/n)) for p_0 := min_{i != j} 2 w_{ij}*(1 - w_{ij}*) >= 200 (log n) / sqrt(n) (n >= 50,318,499), removing both the extra log n factor of Theorem 1.2 and the 1/delta factor of Theorem 1.3 (Theorem 9.7) down to M of order n^{3/2} log n. Minor cosmetic PDF-extraction remark noted (LaTeX source line 552 puts prod_v (1 + d_v) in the denominator; Theorem A itself is unaffected). Audited in GATE.md (verdict PASS, ledger V-11336; no Lean 4 yet); counts: 275 solved (194 in full, 81 in part; 278 entries, 28 disagreements unchanged). [Release notes](RELEASE_NOTES_v53.225.md)

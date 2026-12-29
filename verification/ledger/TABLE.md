@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5993 items, 11336 records.
+5994 items, 11337 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 299 |
+| changed | 300 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -316,6 +316,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 | `v53.6/editor/release-note` | Description of v53.6, corrected after the release | numbers | 2026-12-26 00:11 | claude-opus-5-6 | pass | 2 |
 | `volatility-selling` | Value of selling under unknown drift is non-increasing in volatility | proof-read | 2026-12-27 23:22 | claude-sonnet-5-6 | pass | 1 |
+| `wang-uniform-convex-body-complete-mixability` | Wang (2015) Open Problem 5 (d = 2, n = 3): new non-centrally-symmetric 3-CM planar convex body families (Problem 290, part) | proof-read | 2026-12-29 20:14 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros` | Proof of Wastlund Conjecture 11 for k = 4 and all integers m, n >= 4 (Problem 264) | proof-read | 2026-12-29 17:38 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k567` | Proof of Wastlund Conjecture 11 for k = 5, 6, and 7 and all integers m, n >= k (Problem 264) | proof-read | 2026-12-29 17:47 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k8` | Proof of Wastlund Conjecture 11 for k = 8 and all integers m, n >= 8 (Problem 264) | proof-read | 2026-12-29 18:20 | gemini-helium-medium | pass | 1 |

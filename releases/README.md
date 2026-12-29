@@ -357,3 +357,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 | `RELEASE_NOTES_v*.md` | `release-notes/RELEASE_NOTES_v*.md` |
 
 *`main` starts from a single consolidated public commit chain. Prior development history and internal working files are preserved in a private archive and are not part of the public repository.*
+- [RELEASE_NOTES_v53.226.md](RELEASE_NOTES_v53.226.md) (29 December 2026): Problem 290 (`wang-uniform-convex-body-complete-mixability`, `part`, `q-fin`/`math.PR`, Sig 5/5, ledger `V-11337`).

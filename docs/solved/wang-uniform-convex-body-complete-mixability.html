@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.226. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 290: Complete mixability of uniform distributions on planar convex bodies (d = 2, n = 3)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 290: Complete mixability of uniform distributions on planar convex bodies (d = 2, n = 3)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11337, no Lean 4 formalisation yet): new non-centrally-symmetric 3-CM planar convex body families for Wang's 2015 Open Problem 5.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/wang-uniform-convex-body-complete-mixability.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11337, no Lean 4 formalisation yet): new non-centrally-symmetric 3-CM planar convex body families for Wang's 2015 Open Problem 5.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 290</nav>
+<h1>Problem 290: Complete mixability of uniform distributions on planar convex bodies (d = 2, n = 3) <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Ruodu Wang, &ldquo;Current Open Questions in Complete Mixability&rdquo;, Probability Surveys 12:13&ndash;32, 2015, arXiv:1411.6190 (q-fin / math.PR), Section 2.5, Open Problem 5 (p. 16) &middot; Edition v53.226 &middot; Significance 5/5</p>
+<section class="section-card"><h2>The question</h2>
+<p>Open Problem 5 asks whether a uniform distribution on a convex set C &sub; R<sup>d</sup> is necessarily n-completely mixable (n-CM) for all n &ge; d + 1 (equivalently, (d + 1)-CM). Recent preprints by Boulden (December 2026) cover centrally symmetric planar bodies and small neighborhoods of triangles and parallelograms, and Shmalo (December 2026) proves a linear bound n &ge; C d. Non-symmetric planar convex bodies (d = 2, n = 3) far from triangles and centrally symmetric sets remain the smallest open frontier.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof and numerical experiments are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/wang-uniform-convex-body-complete-mixability/PROOF.md">PROOF.md</a>.</p>
+<ul>
+<li>Slice-Coupling Theorem: let C &sub; R<sup>2</sup> be a compact convex body affinely equivalent to {(x, y) : 0 &le; y &le; 1, |x| &le; (1/2) w(y)}, where w : [0, 1] &rarr; [0, &infin;) is continuous, concave, and non-increasing with w(0) = 1. If w satisfies the triangle-inequality condition (T): w(y<sub>1</sub>) &le; w(y<sub>2</sub>) + w(y<sub>3</sub>) for all 0 &le; y<sub>1</sub> &le; y<sub>2</sub> &le; y<sub>3</sub> &le; 1 with y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> = 3&mu; (where &mu; = E[Y]), then Uniform(C) is 3-CM.</li>
+<li>Corollary 1 (piecewise-linear family): Uniform(A(T<sub>c,r</sub>)) is 3-CM for all c &isin; [0, 1), r &isin; [0, 1], and invertible affine maps A : R<sup>2</sup> &rarr; R<sup>2</sup>, via the exact algebraic identity d &minus; s(3&mu; &minus; 2c) = (s(1 &minus; d) + d(1 &minus; s)(2 &minus; s &minus; sd)) / (2 &minus; sd) &ge; 0 (with d = 1 &minus; c, s = 1 &minus; r). This covers every trapezoid in R<sup>2</sup> (c = 0, r &isin; (0, 1)), every convex pentagon formed by gluing a triangle along one side of a parallelogram with apex on the parallel midline (c &isin; (0, 1), r = 0), and every convex hexagon formed by gluing a trapezoid to a parallelogram along a shared base with parallel midlines (c &isin; (0, 1), r &isin; (0, 1)).</li>
+<li>Corollary 2 (infinite-dimensional curved family): Uniform(A(C)) is 3-CM for any continuous, concave, non-increasing profile w with w(0) = 1 and w(1) = r &ge; 1/3 (more sharply, r &ge; 1 &minus; 1/(3&mu;)), and every invertible affine map A.</li>
+<li>Numerical hunt: no counterexample was found across 230+ extreme and random asymmetric planar convex bodies (clipped-cell lattice LP gap drops to machine precision zero for n<sub>grid</sub> &ge; 16).</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>General non-symmetric planar convex bodies not covered by Corollaries 1 and 2 (such as the regular pentagon, half-disk, and arbitrary convex polygons) remain open for n = 3. The 1D slice-coupling method fails for non-monotone profiles such as the diamond (tent) and is borderline for the half-disk. Higher dimensions (d &ge; 3, truncated simplices) also remain open. No Lean 4 formalisation exists yet.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/wang-cm/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11337</code>. Source statements from arXiv:1411.6190 were verified verbatim. The Slice-Coupling Theorem (marginal concave density, conditional uniform 3-JM, Kuratowski&ndash;Ryll-Nardzewski measurable selection, marginal verification, and affine invariance), Corollary 1 (exact rational verification over 110 grid points and 500 &times; 501 floating-point grid, geometric bullets including parallel-midline hypotheses), and Corollary 2 were all audited line-by-line. Both wording defects from the earlier review were resolved before publication.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="mehrdad-graphs-vs-loopless-digraphs.html"><span>Previous</span>&larr; 289. Does G(d) &ge; &radic;D(d) exp(&minus;C n log(2 + M/n)) hold for every graphical degree sequence?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.226, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
