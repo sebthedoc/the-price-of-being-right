@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5992 items, 11335 records.
+5993 items, 11336 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 298 |
+| changed | 299 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -171,6 +171,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `liu-2026-asymmetric-learning-rate` | Liu 2612.00118: asymmetric learning rate frontier | lean | 2026-12-28 04:37 | claude-sonnet-5-6 | pass | 1 |
 | `liu-wei-xu-witten-mixed-lorentzianity` | Mixed Lorentzianity for Witten r-spin numbers (arXiv:2612.38730v1, Conjecture 1.1): full disproof at r = 6 for all s >= 595 (CE1) and all s >= 714 (CE2) (Problem 276) | proof-read | 2026-12-29 18:41 | gemini-helium-medium | pass | 1 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
+| `mehrdad-graphs-vs-loopless-digraphs` | Mehrdad (2026) Conjecture 1.1: Theorem A removes both log n and 1/delta in the intermediate regime p_0 >= 200 (log n)/sqrt(n) (Problem 289, part) | proof-read | 2026-12-29 19:56 | gemini-helium-medium | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
 | `muhammad-joseph-rpd-state-costs` | Muhammad and Joseph (2026) Theorem 1: lambda <= (T - R)/n and lambda_3 = lambda_alt (Problem 285, part) | proof-read | 2026-12-29 19:33 | gemini-helium-medium | pass | 1 |
