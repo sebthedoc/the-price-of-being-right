@@ -360,3 +360,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 - [RELEASE_NOTES_v53.226.md](RELEASE_NOTES_v53.226.md) (29 December 2026): Problem 290 (`wang-uniform-convex-body-complete-mixability`, `part`, `q-fin`/`math.PR`, Sig 5/5, ledger `V-11337`).
 - [RELEASE_NOTES_v53.227.md](RELEASE_NOTES_v53.227.md) (29 December 2026): Problem 291 (`puccetti-wang-bounded-unimodal-cm`, `part`, `q-fin`/`math.PR`, Sig 5/5, ledger `V-11338`).
 - [RELEASE_NOTES_v53.228.md](RELEASE_NOTES_v53.228.md) (29 December 2026): Problem 292 (`kislitsyn-fredman-linial-one-third-two-thirds`, `part`, `math.CO`/`math.PR`, Sig 5/5, ledger `V-11339`).
+- [RELEASE_NOTES_v53.229.md](RELEASE_NOTES_v53.229.md) (29 December 2026): Problem 293 (`rota-basis-conjecture`, `part`, `math.CO`, Sig 5/5, ledger `V-11340`).

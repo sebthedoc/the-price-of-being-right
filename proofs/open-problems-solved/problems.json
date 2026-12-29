@@ -4976,5 +4976,22 @@
     "edition": "v53.228",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "rota-basis-conjecture",
+    "title": "Rota's basis conjecture (one full-circuit valuation-1 singular basis extension in odd ranks)",
+    "question": "Can any n labelled bases of a rank-n matroid be partitioned into n disjoint transversal bases?",
+    "source": "G.-C. Rota (1989); R. Huang and G.-C. Rota (1994); primary reference extended: E. Ercan (2026)",
+    "place": "Discrete Math. 128 (1994), 225-236; arXiv:2612.11180v1 (7 Dec 2026), Section 14",
+    "answer": "In part (independently audited in swarm6/gate/rota-1989/GATE.md, verdict PASS, 30 December 2026; ledger V-11340; no Lean 4 formalisation yet). Theorem 1 extends Ercan's Section 14 pivot argument (arXiv:2612.11180v1, Lemma 14.3 and Proposition 14.4) over a characteristic-zero field K and a discrete valuation ring (A, m_A) with uniformizer pi and residue field k = A / m_A of characteristic 2 to tuples in which B_2, ..., B_n lie in GL_n(A), one basis B_1 lies in M_n(A) with v_pi(det B_1) = 1, and every element of B_1 lies in the unique mod-2 circuit of B_1 (full-support right kernel w of B_1 mod m_A). Compared with arXiv:2612.11180v1 and arXiv:2612.11136v1 (Theorem 33), Theorem 1 is new in (i) every covered composite odd rank n = m + 1 with AT(m) != 0 (unconditionally all composite odd n <= 121, such as n = 9, 15, 21, 25, ..., 121, and infinitely many composite odd n = q + 2 for odd primes q == 1 mod 3), even for totally unimodular prefixes B_2, ..., B_n; and (ii) every covered prime odd rank n = p when B_2, ..., B_p lie in GL_p(A) at residue characteristic 2 without good reduction at p. Lemma 2 gives an explicit integral representation of rank-n whirls W^n with det(R) = 2 and det(B) in {-1, +1} for every spanning tree B of W_n. Corollary 3 is framed strictly as an illustrative alternative proof for whirls with t in {0, 1, n - 1, n} copies of R, since whirls and their parallel extensions are transversal (Oxley, Matroid Theory, 2nd ed., Section 8.4; Matthews 1977) and hence strongly base-orderable, already resolved unconditionally by Davies and McDiarmid (1976, Theorem 2) and Wild (1994). Section 4 proves a Laplace obstruction showing that B_1[supp(phi), supp(w)] cannot be identically zero for any valuation-1 matrix B_1 in M_n(A). Rota's basis conjecture itself remains open in general.",
+    "theorems": [
+      "paper-only: Theorem 1 (valuation-1 singular basis extension of Ercan arXiv:2612.11180v1 Section 14 at residue characteristic 2)",
+      "paper-only: Lemma 2 (integral representation of rank-n whirls W^n with det(R) = 2 and spanning trees det +-1)",
+      "paper-only: Corollary 3 (illustrative alternative proof for whirls with t in {0, 1, n - 1, n}; already resolved by Davies-McDiarmid 1976 and Wild 1994)",
+      "paper-only: Section 4 (Laplace obstruction: B_1[supp(phi), supp(w)] != 0 for valuation-1 matrices)"
+    ],
+    "edition": "v53.229",
+    "main": "PROOF.md",
+    "part": true
   }
 ]

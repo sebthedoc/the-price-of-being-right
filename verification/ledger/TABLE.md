@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5996 items, 11339 records.
+5997 items, 11340 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 302 |
+| changed | 303 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -227,6 +227,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ring-multicast-conj43` | Ring multicast games have POPoA arbitrarily close to 2 | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `rostek-yoon-cor2` | Rostek-Yoon Corollary 2 fails in both directions; inverse covariance condition | lean | 2026-12-28 02:24 | claude-sonnet-5-6 | pass | 1 |
 | `rostek-yoon-exchange-design` | No symmetric linear equilibrium with three assets and uncontingent schedules (Rostek-Yoon Theorem 2) | lean | 2026-12-28 01:07 | unrecorded | pass | 1 |
+| `rota-basis-conjecture` | Rota (1989) / Huang-Rota (1994) basis conjecture: Theorem 1 (one full-circuit valuation-1 singular basis extension of Ercan arXiv:2612.11180v1 in odd ranks), Lemma 2 (integral whirl representation), Corollary 3 (illustrative whirl proof), and Section 4 (Laplace obstruction for valuation-1 matrices) (Problem 293, part) | proof-read | 2026-12-29 22:36 | Gemini Carbon (High) | pass | 1 |
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `sdid-jackknife` | SDID jackknife interval, Theorem 2 with few treated units | own-derivation | 2026-12-28 12:48 | claude-sonnet-5-6 | pass | 1 |

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.229. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 293: Rota's basis conjecture (one full-circuit valuation-1 singular basis extension in odd ranks)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 293: Rota's basis conjecture (one full-circuit valuation-1 singular basis extension in odd ranks)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11340, no Lean 4 formalisation yet): valuation-1 singular basis extension of Ercan arXiv:2612.11180v1 Section 14 at residue characteristic 2, Lemma 2 integral whirl representation, Corollary 3 illustrative whirl proof alongside Davies-McDiarmid 1976 / Wild 1994, and Section 4 Laplace obstruction.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/rota-basis-conjecture.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11340, no Lean 4 formalisation yet): valuation-1 singular basis extension of Ercan arXiv:2612.11180v1 Section 14 at residue characteristic 2, Lemma 2 integral whirl representation, Corollary 3 illustrative whirl proof alongside Davies-McDiarmid 1976 / Wild 1994, and Section 4 Laplace obstruction.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 293</nav>
+<h1>Problem 293: Rota's basis conjecture (one full-circuit valuation-1 singular basis extension in odd ranks) <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">G.-C. Rota (1989); R. Huang and G.-C. Rota, Discrete Math. 128 (1994), 225-236; primary reference extended: E. Ercan, arXiv:2612.11180v1 (7 Dec 2026), Section 14 (math.CO) &middot; Edition v53.229 &middot; Significance 5/5</p>
+<section class="section-card"><h2>The question</h2>
+<p>Rota's basis conjecture (1989; R. Huang and G.-C. Rota, Discrete Math. 128 (1994), 225-236) asks whether any n labelled bases of a rank-n matroid can be partitioned into n disjoint transversal bases. After 37 years, the conjecture remains open in general, including for vector spaces over characteristic zero in odd ranks n &ge; 5.</p>
+<p>E. Ercan (arXiv:2612.11180v1, Theorem 14.1 and Corollary 14.6) proves the conjecture for all regular matroids of rank n = m + 1 when m &ge; 2 is even and the ordinary Alon-Tarsi count AT(m) is nonzero (unconditionally all odd n &le; 121 and n &isin; {q, q + 2} for odd primes q), using common good reduction at p = 2 so all n input bases lie in GL<sub>n</sub>(Z<sub>(2)</sub>). In a companion paper (arXiv:2612.11136v1, Section 6, Theorem 33), Ercan covers prime rank n = p when p &minus; 1 bases have determinants prime to p, while Corollary 24 covers only q&prime; &minus; 1 rows in composite odd rank n (for example 6 &lt; 8 rows for n = 9 and 12 &lt; 14 rows for n = 15).</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/rota-basis-conjecture/PROOF.md">PROOF.md</a>.</p>
+<ul>
+<li>Theorem 1 (one full-circuit valuation-1 singular basis extension): extends Ercan's Section 14 pivot argument (Lemma 14.3 and Proposition 14.4) over a characteristic-zero field K and a discrete valuation ring (A, m<sub>A</sub>) with uniformizer &pi; and residue field k = A / m<sub>A</sub> of characteristic 2 to tuples in which B<sub>2</sub>, ..., B<sub>n</sub> lie in GL<sub>n</sub>(A), one basis B<sub>1</sub> lies in M<sub>n</sub>(A) with v<sub>&pi;</sub>(det B<sub>1</sub>) = 1, and every element of B<sub>1</sub> lies in the unique mod-2 circuit of B<sub>1</sub> (full-support right kernel w of B<sub>1</sub> mod m<sub>A</sub>). Dual functionals &pi; f<sub>1</sub><sup>a</sup> are rows of (&pi; / det B<sub>1</sub>) adj(B<sub>1</sub>), reducing modulo m<sub>A</sub> to c w<sub>a</sub> &phi; with c w<sub>a</sub> &isin; k* for general characteristic-2 residue fields k.</li>
+<li>Scope and novelty relative to arXiv:2612.11180v1 and arXiv:2612.11136v1 (Theorem 33): Theorem 1 is new in (i) every covered composite odd rank n = m + 1 with AT(m) &ne; 0 (unconditionally all composite odd n &le; 121, such as n = 9, 15, 21, 25, ..., 121, and infinitely many composite odd n = q + 2 for odd primes q &equiv; 1 mod 3), even for totally unimodular prefixes B<sub>2</sub>, ..., B<sub>n</sub>; and (ii) every covered prime odd rank n = p when B<sub>2</sub>, ..., B<sub>p</sub> lie in GL<sub>p</sub>(A) at residue characteristic 2 without good reduction at p.</li>
+<li>Lemma 2 (integral representation of rank-n whirls W<sup>n</sup>): defines vectors in Z<sup>n</sup> representing W<sup>n</sup> over Q (and every field of characteristic &ne; 2) with det(R) = 2 for the rim basis R and det(B) &isin; {&minus;1, +1} for every spanning tree B of the wheel graph W<sub>n</sub>.</li>
+<li>Corollary 3 (illustrative alternative proof for whirls): applies Theorem 1 and Lemma 2 to rank-n whirls W<sup>n</sup> and their parallel extensions for t &isin; {0, 1, n &minus; 1, n} copies of R. Because every whirl W<sup>n</sup> and all its parallel extensions are transversal (Oxley, Matroid Theory, 2nd ed., Section 8.4; Matthews 1977) and hence strongly base-orderable (Brualdi 1971; Mason 1972; Ingleton and Piff 1973), Rota's basis conjecture for whirls is already resolved unconditionally by Davies and McDiarmid (1976, Theorem 2) and Wild (1994). Corollary 3 is retained strictly as an illustrative alternative proof, not as a new resolution of whirls.</li>
+<li>Section 4 (Laplace obstruction): for any matrix B<sub>1</sub> &isin; M<sub>n</sub>(A) with v<sub>&pi;</sub>(det B<sub>1</sub>) = 1, letting I = supp(&phi;) and S<sub>1</sub> = supp(w), the submatrix B<sub>1</sub>[I, S<sub>1</sub>] cannot be identically zero.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>Rota's basis conjecture itself remains open in general (including for general vector spaces over characteristic zero in odd ranks n &ge; 5). Open follow-ups include removing hypothesis 3 (full support of w) from Theorem 1, applying Theorem 1 and Lemma 2 to non-strongly-base-orderable signed-graphic extensions such as M(K<sub>n+1</sub>) augmented by R in composite odd rank n = 9 and non-unimodular tuples in GL<sub>n</sub>(Z<sub>(2)</sub>), and formalizing Theorem 1, Lemma 2, and the Section 4 Laplace obstruction in Lean 4.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/rota-1989/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11340</code>. Both arXiv:2612.11180v1 (Lemma 14.3, Proposition 14.4, Corollary 14.6, Theorem 2.2) and companion paper arXiv:2612.11136v1 (Corollary 24, Theorem 33) were checked verbatim. Literature was audited through 29 December 2026 across arXiv API, Hexagon Math, Zenodo, and Palomar Registry. Independent computational verification checked Lemma 2 for n = 2..6, whirl transversality for n = 3..6, strong base-orderability of W<sup>4</sup> (2116/2116 pairs), and constructive end-to-end Theorem 1 instances over Q (n = 3, 5, 9) and over K = Q(&omega;), k = F<sub>4</sub>. No Lean 4 formalisation exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="kislitsyn-fredman-linial-one-third-two-thirds.html"><span>Previous</span>&larr; 292. Kislitsyn-Fredman-Linial 1/3-2/3 conjecture (certificate-free exponential small-range upgrade)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.229, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
