@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.222. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 286: Does a ternary Legendre pair of length 38 exist, and does every admissible length l &equiv; &minus;1 (mod 3) admit one?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 286: Does a ternary Legendre pair of length 38 exist, and does every admissible length l = -1 (mod 3) admit one?">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11333, Lean 4 kernel-verified Tlp38.lean): explicit length-38 ternary Legendre pair and BH(6, 78) matrix verified exactly in Z[xi_6]. General Conjecture 10 remains open starting at l = 47.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/kotsireas-liu-winterhof-ternary-legendre-pairs.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11333, Lean 4 kernel-verified Tlp38.lean): explicit length-38 ternary Legendre pair and BH(6, 78) matrix verified exactly in Z[xi_6]. General Conjecture 10 remains open starting at l = 47.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 286</nav>
+<h1>Problem 286: Does a ternary Legendre pair of length 38 exist, and does every admissible length l &equiv; &minus;1 (mod 3) admit one? <span class="badge badge-part">part</span></h1>
+<p class="problem-meta">Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof (2026) &middot; <code>math.CO</code> &middot; Sig 4/5 &middot; Edition v53.222 &middot; Lean 4 verified (<code>Tlp38.lean</code>) &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/Tlp38.lean">Tlp38.lean</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/README.md">README.md</a></p>
+<section class="section-card"><h2>Original question</h2>
+<p>In &ldquo;k-ary Legendre pairs&rdquo; (<a href="https://arxiv.org/abs/2611.31067">arXiv:2611.31067v1</a>, 23 November 2026, Conjecture 10, p. 13), Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof conjecture that ternary Legendre pairs (pairs of length-l sequences over {1, &xi;<sub>3</sub>, &xi;<sub>3</sub><sup>2</sup>} with PAF(A, s) + PAF(B, s) = &minus;2 for all 1 &le; s &le; l &minus; 1) exist for every admissible length l &equiv; &minus;1 (mod 3).</p>
+<p>Their paper resolves all admissible lengths l &le; 32, leaving l = 35 and l = 38 as the smallest open cases. Prior to this work, Zenodo record 10.5281/zenodo.24526883 (E.-J. Moreno-Mejia and H. Jimenez-Hernandez, 25 November 2026) resolved lengths 35, 41, and 44, leaving length 38 open.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>This entry constructs and verifies an explicit ternary Legendre pair of length 38, found in 164.29 s on one M4 core by a Galois-canonicalized 2-compression meet-in-the-middle solver (<code>mitm_u19_v2.c</code>, seed 777), together with the resulting Butson-Hadamard matrix BH(6, 78). Full details are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/PROOF.md">PROOF.md</a>.</p>
+<pre><code>A = 11222112120002202101022110010212021001
+B = 11101120001201220202220201011021120221</code></pre>
+<ul>
+<li>Exact lengths and compositions: both A and B have length 38 over {0, 1, 2} with symbol counts (12, 13, 13), so both sums equal &minus;1 in Z[&xi;<sub>3</sub>] (normalized as in Theorem 4).</li>
+<li>Exact periodic autocorrelation: for every lag s = 1..37, (N<sub>0</sub>(s), N<sub>1</sub>(s), N<sub>2</sub>(s)) = (24, 26, 26) and PAF(A, s) + PAF(B, s) = &minus;2 identically in Z[&xi;<sub>3</sub>] (and independently in Z[&xi;<sub>6</sub>]). At lag s = 0, PAF(A, 0) + PAF(B, 0) = 76.</li>
+<li>Half-frequency class (Theorem 8): Q<sub>A</sub> = Q<sub>B</sub> = 13 and PSD(A, 19) = PSD(B, 19) = 39, so Q<sub>A</sub> + Q<sub>B</sub> = 26 and PSD(A, 19) + PSD(B, 19) = 78.</li>
+<li>Explicit Butson-Hadamard matrix BH(6, 78): Theorem 5 Part I and Corollary 6 (pp. 7&ndash;8) produce an order-78 matrix H with entries in {&xi;<sub>6</sub><sup>0</sup>, &hellip;, &xi;<sub>6</sub><sup>5</sup>} satisfying H H* = 78 I<sub>78</sub> exactly across all 6,084 entries in Z[&xi;<sub>6</sub>].</li>
+<li>Pure Lean 4 kernel proof: <code>Tlp38.lean</code> (sha256 <code>e90d0407a87a8fecc3922395cdf93f401ab49377a85df5a4a67ea1148f2c921d</code>) compiles with exit code 0 in 4.965 s using no <code>sorry</code>, no <code>native_decide</code>, and no extra axioms, proving <code>tlp38_verified</code>.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>General Conjecture 10 of arXiv:2611.31067v1 remains open for all admissible lengths l &equiv; &minus;1 (mod 3). Combining l &le; 32 (arXiv:2611.31067v1), l &isin; {35, 41, 44} (Zenodo 24526883), and l = 38 (proved here), the smallest remaining open admissible lengths are l = 47 (odd) and l = 50 (even).</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/kotsireas-tlp/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11333</code>. Both the exact zero-floating-point gate verifier (<code>gate_verify_tlp38.py</code>, checking all 6,084 entries of H H* = 78 I<sub>78</sub> in Z[&xi;<sub>6</sub>]) and the pure Lean 4 proof (<code>Tlp38.lean</code>) pass with zero errors. The author verifier (<code>verify_tlp38.py</code>) additionally checks floating-point PSD values (max |PSD(A, s) + PSD(B, s) &minus; 78| = 7.532e-13).</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="muhammad-joseph-rpd-state-costs.html"><span>Previous</span>&larr; 285. Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner&rsquo;s Dilemma with state costs?</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.222, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

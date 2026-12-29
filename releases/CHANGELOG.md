@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.222, 29 December 2026, 19:36 UTC
+
+Edition v53.222: New problem 286 (solved in part; math.CO, Sig 4/5; Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof 2026, arXiv:2611.31067v1, Conjecture 10, p. 13): explicit length-38 ternary Legendre pair (found in 164.29 s on one M4 core by mitm_u19_v2.c, seed 777), exact compositions (12, 13, 13), difference counts (24, 26, 26), PAF(A, s) + PAF(B, s) = -2 in Z[xi_3] for all s = 1..37, and explicit Butson-Hadamard matrix BH(6, 78) satisfying H H* = 78 I_78 across all 6,084 entries in Z[xi_6]. Verified in pure Lean 4 (Tlp38.lean, zero sorry/native_decide/extra axioms) and audited in GATE.md (verdict PASS, ledger V-11333). Credits Zenodo 24526883 for lengths 35, 41, and 44. General Conjecture 10 remains open starting at l = 47; counts: 272 solved, 193 in full and 79 in part.
+
 ## v53.221, 29 December 2026, 19:33 UTC
 
 Edition v53.221: New problem 285 (solved in part; cs.GT, Sig 4/5; Omar Muhammad and Amrit Mahendra Joseph 2026, arXiv:2611.36033v1, Section 5, p. 7): proves the universal bound lambda <= (T - R)/n for every non-defection SPE of size n >= 2 at lambda > 0 (without requiring 2P <= R + S), and consequently lambda_3 = lambda_alt = (T - R)/2 in the regular regime 2P <= R + S (where T > R implies 2P <= R + S < T + S, so T + S <= 2P is vacuous). The elementary proof uses a cyclic potential on Z/nZ and an explicit (L - 1)-state state-merging Moore machine M'. Independently audited in GATE.md (verdict PASS, ledger V-11332; 5,000 exact Fraction simulations, 0 failures); no Lean 4 formalisation yet. The second conjecture (lambda_4 = max{lambda_2, lambda_alt} for NE) remains open; counts: 271 solved, 193 in full and 78 in part.
