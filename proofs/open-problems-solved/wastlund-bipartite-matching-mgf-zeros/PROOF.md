@@ -1,8 +1,8 @@
-# Zero-free disk for the bipartite matching moment generating function for k = 4, 5, 6, and 7
+# Zero-free disk for the bipartite matching moment generating function for k = 4, 5, 6, 7, and 8
 
 Source: Johan Wästlund, "Moment generating functions in combinatorial optimization: Bipartite matching", arXiv:2602.07563 [math.PR, cs.DM] (7 February 2026), Section 4.2, Conjecture 11 (`C:zeroFree`).
 
-Status: solved in part (Edition v53.199; initial k = 4 proof published in v53.198). This proof resolves Conjecture 11 completely for k = 4, 5, 6, and 7 and all integers m, n >= k (in fact on the closed disk |t| <= mn/k). Wästlund proves Conjecture 11 only for k <= 3 (Proposition `P:zeroFree3`). All cases k >= 8 remain open. No Lean 4 formalisation yet.
+Status: solved in part (Edition v53.206; k = 4 in v53.198, k = 5, 6, 7 in v53.199). This proof resolves Conjecture 11 completely for k = 4, 5, 6, 7, and 8 and all integers m, n >= k (in fact on the closed disk |t| <= mn/k). Wästlund proves Conjecture 11 only for k <= 3 (Proposition `P:zeroFree3`). All cases k >= 9 remain open. No Lean 4 formalisation yet.
 
 ## Statement
 
@@ -23,7 +23,7 @@ Janson's approximating function (Section 4.3) is J_{k,m,n}(t) = Q_{k-1,m,n}(t) /
 
 Conjecture 11 (`C:zeroFree`): F_{k,m,n}(t) has no complex zeros in the open disk |t| < mn/k.
 
-Theorem (k = 4, 5, 6, 7). For each k in {4, 5, 6, 7} and all integers m, n >= k, the moment generating function F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k.
+Theorem (k = 4, 5, 6, 7, 8). For each k in {4, 5, 6, 7, 8} and all integers m, n >= k, the moment generating function F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k.
 
 ## Common setup
 
@@ -96,9 +96,9 @@ By Rouche's theorem on |s| = 1 and symmetry in (m, n), P_{4,m,n}(t) has no compl
 
 The complement among integers 4 <= m <= n consists of exactly 256 pairs: m = 4 (4 <= n <= 128), m = 5 (5 <= n <= 56), m = 6 (6 <= n <= 34), m = 7 (7 <= n <= 25), m = 8 (8 <= n <= 20), m = 9 (9 <= n <= 17), m = 10 (10 <= n <= 14), m = 11 (11 <= n <= 13), and (m, n) = (12, 12). All 256 / 256 pairs pass the exact integer Schur-Cohn reduction on p(s) = P_{4,m,n}((mn/4) s).
 
-## Part B: Proofs for k = 5, 6, and 7 and all integers m, n >= k
+## Part B: Proofs for k = 5, 6, 7, and 8 and all integers m, n >= k
 
-For each k in {5, 6, 7}, the proof executes five exact, floating-point-free steps using only Python 3 standard library integer arithmetic and `fractions.Fraction` (including exact exponential and binary search for Sturm bound selection):
+For each k in {5, 6, 7, 8}, the proof executes five exact, floating-point-free steps using only Python 3 standard library integer arithmetic and `fractions.Fraction` (including exact exponential and binary search for Sturm bound selection):
 
 1. Exact symbolic computation of L_{i,j} over Z[m, n, t] from Theorem `T:matchingRecursion`. This verifies that no (m - r) or (n - r) denominators remain, that the denominator matches Q_{k,m,n}(t), that the boundary factor prod_{i+j=k-1}(m-i)(n-j) divides the numerator cleanly, and that D_k(m, n, t) = P_{k,m,n}(t) - P_{J,k,m,n}(t) converts symmetrically to D_k(s; sigma, tau) with nonnegative (u, v) exponents.
 2. Exact cross-check of (P_{J,k} + D_k) * boundary / Q_k against direct numeric exact-rational L_{i,j} recursion at four (m, n) pairs times four rational values s in {0, 1/2, -1, 1/3}.
@@ -114,6 +114,7 @@ For each k in {5, 6, 7}, the proof executes five exact, floating-point-free step
 | 5 | 10 | 163 | 98 | 4 (d_lead = 4) | 20 (0.998202) | 996 / 996 | 0.33 s | 0.39 s |
 | 6 | 15 | 685 | 385 | 9 (d_lead = 6) | 38 (0.936049) | 4,827 / 4,827 | 7.34 s | 7.97 s |
 | 7 | 21 | 2,140 | 1,160 | 25 (d_lead = 10) | 50 (0.891330) | 5,857 / 5,857 | 48.93 s | 70.74 s |
+| 8 | 28 | 5,516 | 2,926 | 49 (d_lead = 14) | 73 (0.955227) | 10,499 / 10,499 | 93.68 s | 219.70 s |
 
 ### Details for k = 5 (all integers m, n >= 5)
 
@@ -141,13 +142,23 @@ For each k in {5, 6, 7}, the proof executes five exact, floating-point-free step
 - Fixed-m bounds (max_vp = 4, sharpened with ub_rect(m, n) < 1) match the source report identically across all reported values (m = 7: n >= 754, m = 8: n >= 511, m = 9: n >= 403, m = 10: n >= 342, m = 11: n >= 303, m = 12: n >= 275, m = 20: n >= 187, m = 30: n >= 103, m = 40: n >= 63, m = 47: n >= 52, m = 48: n >= 51, m = 49: n >= 50), leaving exactly 5,857 integer pairs.
 - Exact integer Schur-Cohn: 5,857 / 5,857 PASS in 48.93 s (total runtime 70.74 s).
 
-By symmetry of F_{k,m,n}(t) in m and n, for each k in {4, 5, 6, 7}, F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k for all integers m, n >= k. QED.
+### Details for k = 8 (all integers m, n >= 8)
+
+- Symbolic D_8: 5,516 terms in Z[m, n, t], 2,926 terms in (sigma, tau, s), s-degrees 2..27, min b = 1, max(a + b) = 21, deg P = 28 (1.16 s). No (m - r) or (n - r) denominators remain for r = 0..7.
+- Exact rational cross-check at (8, 8), (8, 912), (20, 258), (72, 73) times s in {0, 1/2, -1, 1/3}: PASS.
+- Exact Sturm bounds (d_lead = 14, 49 terms, 30.70 s): first six are C_(0,1) = 58, C_(1,1) = 4532, C_(2,1) = 169297, C_(0,2) = 17813, C_(3,1) = 3952847, C_(1,2) = 1316159. Each is 1 smaller than the source report's conservative bound (59, 4533, 169298, 17814, 3952848, 1316160).
+- Diagonal threshold: M_0 = 73 (exact ratio 0.955227, tighter than the source report's 0.957356).
+- Fixed-m bounds (max_vp = 6, m = 8..72, 93.90 s on 4 workers, sharpened with ub_rect(m, n) < 1): selected thresholds are m = 8: n >= 912 (904 pairs), m = 9: n >= 641, m = 10: n >= 515, m = 11: n >= 442, m = 12: n >= 394, m = 15: n >= 316, m = 20: n >= 259, m = 30: n >= 214, m = 40: n >= 194, m = 45: n >= 149, m = 50: n >= 120, m = 60: n >= 91, m = 70: n >= 76, m = 71: n >= 75, m = 72: n >= 73 (1 pair). The tighter Sturm bounds trim 9 pairs from the source report's 10,508 pairs (for example, (8, 912) and (72, 73) are already covered analytically by the Rouche bound), leaving exactly 10,499 integer pairs.
+- Exact integer Schur-Cohn: 10,499 / 10,499 PASS (293,972 / 293,972 strict inequalities |p_r(0)| > |p_r(d_r)|) in 93.68 s on 4 workers (total wall time 219.70 s on M4).
+
+By symmetry of F_{k,m,n}(t) in m and n, for each k in {4, 5, 6, 7, 8}, F_{k,m,n}(t) has no complex zeros in the closed disk |t| <= mn/k for all integers m, n >= k. QED.
 
 ## Independent verification and scope
 
-- Source check: arXiv:2602.07563 LaTeX source (`Moments1.tex`) verified directly in gate review (`swarm6/gate/wastlund-k4/GATE.md`, verdict PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; k = 4, 5, 6, 7 are not proved there.
+- Source check: arXiv:2602.07563 LaTeX source (`Moments1.tex`) verified directly in gate review (`swarm6/gate/wastlund-k4/GATE.md`, verdict PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; k = 4, 5, 6, 7, 8 are not proved there.
 - Prior-work search: searches covering February to December 2026 found no follow-up paper or Zenodo entry proving Conjecture 11 for k >= 4.
 - Independent exact re-verification for k = 4 (no floating point): `swarm6/gate/wastlund-k4/GATE.md` (verdict PASS, 29 December 2026) re-verified Steps A.1, A.2, and A.3 from scratch over Z[m, n, t] and `fractions.Fraction` (all 10 ratios matched to 6 decimal places; 256 / 256 Schur-Cohn checks passed; cross-checked against direct numeric exact-rational recursion at eight test pairs).
 - Independent exact re-verification for k = 5, 6, and 7 (no floating point): `swarm6/gate/wastlund-k4/GATE-k567.md` (verdict PASS for k = 5, k = 6, and k = 7, 29 December 2026) re-implemented the entire five-step pipeline from scratch in Python 3 standard library integer and `Fraction` arithmetic (zero floating point anywhere, including Sturm bound selection), certifying 996 / 996 (k = 5), 4,827 / 4,827 (k = 6), and 5,857 / 5,857 (k = 7) remaining integer pairs. Errors found in the source report's proofs for k = 5, 6, and 7: none.
-- Scope limits: no Lean 4 formalisation yet. Cases k >= 8 remain open (`part`). Numerical explorations for k = 8 and cumulant checks for Conjecture 10 in the source report were outside the gate scope and are not claimed here.
+- Independent exact re-verification for k = 8 (no floating point): `swarm6/gate/wastlund-k4/GATE-k8.md` (verdict PASS for k = 8, 29 December 2026) re-implemented the entire five-step pipeline from scratch in Python 3 standard library integer and `Fraction` arithmetic (zero floating point anywhere, including Sturm bound selection), certifying 10,499 / 10,499 remaining integer pairs (293,972 / 293,972 strict Schur-Cohn inequalities) in 219.70 s on M4 (max 4 workers). Errors found in the source report's proof for k = 8: none.
+- Scope limits: no Lean 4 formalisation yet. Cases k >= 9 remain open (`part`). Conjecture 10 cumulant checks in the source report were outside the gate scope and are not claimed here.
 - No human expert has reviewed this result.

@@ -4530,14 +4530,15 @@
     "question": "Let F_{k,m,n}(t) be the moment generating function of the minimum-weight k-matching in a complete bipartite graph K_{m,n} with i.i.d. Exp(1) edge weights. Conjecture 11 asks whether F_{k,m,n}(t) has no complex zeros in the open disk |t| < mn/k for all integers 1 <= k <= m, n.",
     "source": "Johan Wästlund",
     "place": "arXiv:2602.07563 [math.PR, cs.DM] (7 February 2026), Section 4.2, Conjecture 11 (C:zeroFree)",
-    "answer": "In part: proved completely for k = 4, 5, 6, and 7 and all integers m, n >= k, in fact on the closed disk |t| <= mn/k (strictly stronger than the open disk |t| < mn/k). For k = 4, the proof computes D_4(t) in Z[m, n, t], establishes exact rational Rouche bounds on 10 tail regions, and certifies 256/256 remaining integer pairs by exact integer Schur-Cohn reduction (GATE.md, PASS). For k = 5, 6, and 7, the proof computes exact symbolic D_k(t) in Z[m, n, t], certifies exact integer Chebyshev-Sturm ratio bounds on leading monomials, establishes monotone exact Fraction rectangular/diagonal and fixed-m Rouche tail bounds, and certifies every remaining integer pair by exact integer Schur-Cohn reduction: k = 5 (M_0 = 20, 996/996 pairs), k = 6 (M_0 = 38, 4,827/4,827 pairs), k = 7 (M_0 = 50, 5,857/5,857 pairs), independently re-verified without floating point in GATE-k567.md (verdict PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; cases k >= 8 remain open, and there is no Lean 4 formalisation yet.",
+    "answer": "In part: proved completely for k = 4, 5, 6, 7, and 8 and all integers m, n >= k, in fact on the closed disk |t| <= mn/k (strictly stronger than the open disk |t| < mn/k). For k = 4, the proof computes D_4(t) in Z[m, n, t], establishes exact rational Rouche bounds on 10 tail regions, and certifies 256/256 remaining integer pairs by exact integer Schur-Cohn reduction (GATE.md, PASS). For k = 5, 6, 7, and 8, the proof computes exact symbolic D_k(t) in Z[m, n, t], certifies exact integer Chebyshev-Sturm ratio bounds on leading monomials, establishes monotone exact Fraction rectangular/diagonal and fixed-m Rouche tail bounds, and certifies every remaining integer pair by exact integer Schur-Cohn reduction: k = 5 (M_0 = 20, 996/996 pairs), k = 6 (M_0 = 38, 4,827/4,827 pairs), k = 7 (M_0 = 50, 5,857/5,857 pairs; GATE-k567.md, PASS), and k = 8 (M_0 = 73, ratio 0.955227, 10,499/10,499 pairs = 293,972/293,972 strict inequalities; GATE-k8.md, PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; cases k >= 9 remain open, and there is no Lean 4 formalisation yet.",
     "theorems": [
       "k = 4: exact symbolic D_4(t) in Z[m, n, t], 10 exact rational Rouche tail regions, and 256/256 exact integer Schur-Cohn checks in |s| <= 1",
       "k = 5: exact symbolic D_5(t) (163 terms), 4 exact Chebyshev-Sturm bounds (d_lead = 4), M_0 = 20, and 996/996 exact integer Schur-Cohn checks",
       "k = 6: exact symbolic D_6(t) (685 terms), 9 exact Chebyshev-Sturm bounds (d_lead = 6), M_0 = 38, and 4,827/4,827 exact integer Schur-Cohn checks",
-      "k = 7: exact symbolic D_7(t) (2,140 terms), 25 exact Chebyshev-Sturm bounds (d_lead = 10), M_0 = 50, and 5,857/5,857 exact integer Schur-Cohn checks"
+      "k = 7: exact symbolic D_7(t) (2,140 terms), 25 exact Chebyshev-Sturm bounds (d_lead = 10), M_0 = 50, and 5,857/5,857 exact integer Schur-Cohn checks",
+      "k = 8: exact symbolic D_8(t) (5,516 terms in Z[m,n,t], 2,926 in (sigma,tau,s)), 49 exact Chebyshev-Sturm bounds (d_lead = 14), M_0 = 73 (0.955227), and 10,499/10,499 exact integer Schur-Cohn checks (293,972/293,972 inequalities)"
     ],
-    "edition": "v53.199",
+    "edition": "v53.206",
     "main": "PROOF.md",
     "part": true
   },
