@@ -4420,5 +4420,27 @@
     "edition": "v53.191",
     "main": "PROOF.md",
     "part": true
+  },
+  {
+    "name": "jin-tao-personalized-bivalued-efx-po",
+    "title": "Does an EFX and PO allocation always exist under personalized bi-valued valuations?",
+    "question": "Under personalized bi-valued additive valuations (where each agent i values every item at either r_i > 1 or 1, with agent-specific ratio r_i), does an allocation that is both envy-free up to any item (EFX) and Pareto optimal (PO) always exist?",
+    "source": "Jin and Tao",
+    "place": "arXiv:2507.18251v2 (October 2025), Section 5",
+    "answer": "In part: in the identical-goods subclass (two item types, large valued at r_i and small valued at 1), JinTaoIdent.lean unconditionally proves monotone EFX + PO existence for n = 2 and all real ratios r_1 >= r_2 > 1, a universal PO cap sufficiency condition (all n, real ratios), universal Lemmas A, B (pointwise normalized-utility inequalities), and C (all n, integer ratios), and termination of strict-priority repair R1 > R2 > R3(0,1) > R3(1,0) for n = 2 and integer ratios, with strictly [propext, Classical.choice, Quot.sound]. General n >= 3 and non-identical goods remain open.",
+    "theorems": [
+      "JinTaoIdent.noR1Cap_implies_PO",
+      "JinTaoIdent.exists_efx_po_ident_n2",
+      "JinTaoIdent.lemma_A",
+      "JinTaoIdent.lemma_B1_R1",
+      "JinTaoIdent.lemma_B2_R2",
+      "JinTaoIdent.lemma_B3_R3",
+      "JinTaoIdent.lemma_C",
+      "JinTaoIdent.prioStep2_terminates",
+      "JinTaoIdent.exampleAlloc_isEFX_isPO"
+    ],
+    "edition": "v53.192",
+    "main": "JinTaoIdent.lean",
+    "part": true
   }
 ]

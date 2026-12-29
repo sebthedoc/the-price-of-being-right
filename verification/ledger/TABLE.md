@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5959 items, 11302 records.
+5960 items, 11303 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 272 |
+| changed | 273 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -150,6 +150,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `jackson-malladi-mcadams-learner-ratio` | The 4/3 conjecture of Jackson, Malladi and McAdams (single chain) | proof-read | 2026-12-27 22:59 | not recorded | pass | 1 |
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
+| `jin-tao-personalized-bivalued-efx-po` | Identical-goods personalized bi-valued EFX + PO: n = 2 existence for all real ratios, universal Lemmas A, B (pointwise), C, and n = 2 strict-priority termination (Problem 260) | lean | 2026-12-29 16:47 | gemini-helium-medium | pass | 1 |
 | `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |

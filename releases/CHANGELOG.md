@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.192, 29 December 2026, 16:47 UTC
+
+Edition v53.192: New problem 260 (part-solved; Jin and Tao 2025, arXiv:2507.18251v2, Section 5): in the identical-goods subclass of personalized bi-valued valuations, JinTaoIdent.lean unconditionally proves monotone EFX + PO existence for n = 2 and all real ratios r_1 >= r_2 > 1, universal PO cap sufficiency (all n, real ratios), universal Lemmas A, B (pointwise), and C (all n, integer ratios), and termination of strict-priority repair R1 > R2 > R3(0,1) > R3(1,0) for n = 2 and integer ratios, with strictly [propext, Classical.choice, Quot.sound]; general n >= 3 and non-identical goods remain open; counts: 246 solved, 189 in full and 57 in part.
+
 ## v53.191, 29 December 2026, 16:44 UTC
 
 Edition v53.191: New problem 259 (part-solved; Thirumulanathan D 2026, arXiv:2608.22371v1, J. Math. Econ. 127): analytic/paper proof (no Lean 4 formalization yet) of the three-item reduction conjecture for finite optimal 2D menus with an exclusion region R_0 not meeting the upper boundary faces; Case 2a gives the sharp threshold c_3 >= 1/(P_12(R_0) g_3(0)), recovering Theorem 8 (c_3 >= 3 on Unif[0,1]^2 x Unif[c_3, c_3+1]); Case 2b gives a finite non-sharp bound for any P_12(R_0) > 0; an exact closed-form counterexample shows c_1 = 0, c_2 >= 2 in the uniform setting fails for all c_3 >= 0; counts: 245 solved, 189 in full and 56 in part.

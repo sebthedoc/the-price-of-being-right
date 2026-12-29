@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.192. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?">
+  <meta property="og:description" content="In part: in the identical-goods subclass, EFX + PO holds unconditionally for n = 2 and all real ratios r_1 >= r_2 > 1, together with universal Lemmas A, B (pointwise), C and n = 2 strict-priority termination in Lean 4. General n >= 3 and non-identical goods remain open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/jin-tao-personalized-bivalued-efx-po.html">
+  <meta name="description" content="In part: in the identical-goods subclass, EFX + PO holds unconditionally for n = 2 and all real ratios r_1 >= r_2 > 1, together with universal Lemmas A, B (pointwise), C and n = 2 strict-priority termination in Lean 4. General n >= 3 and non-identical goods remain open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 260</p>
+<h1>260. Does an EFX and PO allocation always exist under personalized bi-valued valuations?</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.192 &nbsp; &middot; &nbsp; Jin and Tao, arXiv:2507.18251v2 (October 2025), Section 5 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/JinTaoIdent.lean">JinTaoIdent.lean</a></p>
+<section class="section-card"><h2>The question</h2>
+<p>Under personalized bi-valued additive valuations (where each agent i values every item at either r_i &gt; 1 or 1, with agent-specific ratio r_i), does an allocation that is both envy-free up to any item (EFX) and Pareto optimal (PO) always exist?</p>
+</section>
+<section class="section-card"><h2>The answer (in part)</h2>
+<p>Yes in the identical-goods subclass (two item types: n_L large items valued at r_i and n_S small items valued at 1) for n = 2 agents and all real ratios r_1 &ge; r_2 &gt; 1, unconditionally: there always exists a monotone (x_1 &ge; x_2, y_1 &le; y_2) allocation that is both EFX and PO.</p>
+<p>For general n, we also prove a sufficient condition for PO (real ratios) and three universal lemmas (A, B pointwise, and C, for integer ratios r_i &ge; 2) governing a three-rule local-repair procedure (R1, R2, R3). For n = 2 and integer ratios, strict priority R1 &gt; R2 &gt; R3(0,1) &gt; R3(1,0) always terminates in finitely many steps at an EFX + PO allocation.</p>
+<p>This settles a narrow subclass of Jin and Tao's problem. It is not proved in arXiv:2507.18251v2 (which leaves EFX + PO open in Section 5) and is not implied by cut-and-choose (EFX without PO) or Plaut and Roughgarden's leximin++ (identical valuations only).</p>
+</section>
+<section class="section-card"><h2>What Lean checks</h2>
+<p>The Lean 4 module <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/JinTaoIdent.lean">JinTaoIdent.lean</a> compiles with exit code 0 via wave216-open-problem/lean_slot.sh, has zero forbidden keywords (no sorry, admit, native_decide, axiom, unsafe, implemented_by, extern, or partial), and depends strictly on the three standard axioms [propext, Classical.choice, Quot.sound] (see <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/axioms.txt">axioms.txt</a>). Only minor linter warnings appear (deprecated push_neg, unused simp arguments, unused variable names, and a haveI style hint). Lean verifies all nine theorems unconditionally:</p>
+<ul>
+<li>Universal PO cap sufficiency (all n, real ratios): noR1Cap_implies_PO.</li>
+<li>Constructive n = 2 EFX + PO existence (all real ratios r_1 &ge; r_2 &gt; 1): exists_efx_po_ident_n2.</li>
+<li>Universal terminal-state lemma (all n, integer ratios): lemma_A.</li>
+<li>Pointwise normalized-utility inequalities (all n, integer ratios): lemma_B1_R1, lemma_B2_R2, lemma_B3_R3.</li>
+<li>Universal structure of R3(r_i &lt; r_j) without R1: lemma_C.</li>
+<li>Strict-priority termination for n = 2: prioStep2_terminates.</li>
+<li>Explicit witness (n = 2, r = (5, 2), n_L = 1, n_S = 6, x = (1, 0), y = (2, 4)): exampleAlloc_isEFX_isPO.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Proof summary</h2>
+<p>A self-contained summary is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/PROOF.md">PROOF.md</a>. For n = 2, existence splits into three exhaustive cases on n_S relative to d r_1 + 1 and (d - 1) r_2 as d = x_1 - x_2 ranges over values of the same parity as n_L. In Case 3b, Lean uses the direct bound y_1 &lt; (r_2 + 1) / 2 &lt; r_2 to establish PO. For integer-ratio termination with n = 2, the only higher-priority rule that an isolated R3(1,0) move can enable is R2(1,0), and the compound macro-step R3(1,0) + R2(1,0) strictly increases leximin(v).</p>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>The full open problem remains open for identical goods with n &ge; 3 agents (both existence and termination of R1 &gt; R2 &gt; R3, where R3(r_i &lt; r_j) can trigger a third-agent drop in leximin(v)) and for non-identical personalized bi-valued goods for all n &ge; 2. Note on literature: on p. 2 of arXiv:2507.18251v2, Jin and Tao cite Plaut and Roughgarden (2020) for EFX existence for two and three agents, not EFX + PO. The formalization and independent gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
+</section>
+<nav class="turn" aria-label="Problem navigation">
+<a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
+<a href="thirumulanathan-three-item-reduction.html"><span>Previous</span>Problem 259</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.192, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

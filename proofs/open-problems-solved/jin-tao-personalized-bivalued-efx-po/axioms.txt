@@ -1,0 +1,14 @@
+# Axiom audit for JinTaoIdent.lean (sha256: 4d73631116f5a008b910ee6ce4b8723cd0b0b0eb84ad66ccdc15ca4aa62363d6)
+# Command: sh wave216-open-problem/lean_slot.sh swarm6/gate/jin-tao-efx/lean/JinTaoIdent.lean (exit 0)
+# Keyword scan (sorry, admit, native_decide, axiom, unsafe, implemented_by, extern, partial): 0 forbidden tokens
+# Linter warnings: deprecated push_neg, unused simp arguments, unused variable names (hr, hnoR2, hnoR3_ge), and haveI style hint.
+
+JinTaoIdent.noR1Cap_implies_PO: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.exists_efx_po_ident_n2: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.lemma_A: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.lemma_B1_R1: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.lemma_B2_R2: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.lemma_B3_R3: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.lemma_C: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.prioStep2_terminates: [propext, Classical.choice, Quot.sound]
+JinTaoIdent.exampleAlloc_isEFX_isPO: [propext, Classical.choice, Quot.sound]

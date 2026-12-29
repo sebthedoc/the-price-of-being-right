@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->245<!--/n--> published open problems in this field (<!--n:solved_full-->189<!--/n--> in full and <!--n:solved_part-->56<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->246<!--/n--> published open problems in this field (<!--n:solved_full-->189<!--/n--> in full and <!--n:solved_part-->57<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -7803,3 +7803,17 @@ Source: Thirumulanathan D, "On Deterministic Optimal Mechanisms in a Two-Item Se
 *Scope limits and what remains open.* The proof assumes a finite optimal 2D menu (|M*_12| < infinity) and that R_0 does not intersect the upper boundary faces {z_1 = c_1 + b_1} or {z_2 = c_2 + b_2}. The Case 2b constant is not sharp (1973.18 vs sharp 3 on Unif[0,1]^2). Arbitrary infinite-menu 2D optima are not covered.
 
 *Verification.* This is an analytic/paper proof verified independently and numerically (no Lean 4 formalization yet). The full derivation is in [PROOF.md](proofs/open-problems-solved/thirumulanathan-three-item-reduction/PROOF.md) and summary in [README.md](proofs/open-problems-solved/thirumulanathan-three-item-reduction/README.md). A prior-work search (August-December 2026) found no overlapping proof or counterexample. No human expert has reviewed this result.
+
+## Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?
+
+Status: Part-solved. Edition v53.192.
+
+Source: Yaonan Jin and Biaoshuai Tao, "On EFX Allocations with Personalized Bi-Valued Valuations", arXiv:2507.18251v2 (October 2025), Section 5.
+
+*The question.* Under personalized bi-valued additive valuations (where each agent i values every item at either r_i > 1 or 1, with agent-specific ratio r_i), does an allocation that is both envy-free up to any item (EFX) and Pareto optimal (PO) always exist?
+
+*The answer (in part).* Yes in the identical-goods subclass (two item types: n_L large items valued at r_i and n_S small items valued at 1) for n = 2 agents and all real ratios r_1 >= r_2 > 1, unconditionally: there always exists a monotone (x_1 >= x_2, y_1 <= y_2) allocation that is both EFX and PO. For all n we also prove a universal PO cap sufficiency condition (real ratios) and universal Lemmas A, B (pointwise normalized-utility inequalities), and C (integer ratios r_i >= 2) for a three-rule local-repair procedure (R1, R2, R3). For n = 2 and integer ratios, strict priority R1 > R2 > R3(0,1) > R3(1,0) always terminates in finitely many steps at an EFX + PO allocation.
+
+*What it does not say.* This is a narrow subclass of Jin and Tao's open problem. General n >= 3 (even for identical goods, including termination of R1 > R2 > R3) and non-identical personalized bi-valued goods remain open. On p. 2 of arXiv:2507.18251v2, Jin and Tao cite Plaut and Roughgarden (2020) for EFX existence for two and three agents, not EFX + PO.
+
+*Lean.* [JinTaoIdent.lean](proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/JinTaoIdent.lean) compiles via `wave216-open-problem/lean_slot.sh` with exit code 0, zero forbidden tokens, and strictly [propext, Classical.choice, Quot.sound]. Only minor linter warnings appear (deprecated push_neg, unused simp arguments, unused variable names, and a haveI style hint). Lean verifies noR1Cap_implies_PO, exists_efx_po_ident_n2, lemma_A, lemma_B1_R1, lemma_B2_R2, lemma_B3_R3, lemma_C, prioStep2_terminates, and exampleAlloc_isEFX_isPO unconditionally. Proofs are summarized in [PROOF.md](proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/PROOF.md). The work and gate check were performed by AI agents and a proof assistant. No human expert has reviewed this result.
