@@ -24,3 +24,14 @@
 'RandGD.gsw_lt_beta5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandGD.beta3_lt_beta5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandGD.schedLen_eq' depends on axioms: [propext, Quot.sound]
+
+# Lean 4 Axiom Audit: RandGD1290.lean (Problem 261)
+# Source: swarm6/gate/randomized-gd-1290/lean/RandGD1290.lean
+# SHA-256: 463e22ef14a1f72c509225c037633de97dff4c50f3944913b9415571337f40f6
+# Compiled via wave216-open-problem/lean_slot.sh: exit 0 in 1m50s (no sorry, admit, axiom, native_decide, unsafe, implemented_by, or extern in executable code; line 9 is inside the module docstring).
+
+'RandGD1290.base_K1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD1290.base_K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD1290.checkValidQ_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD1290.certificate_1290_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandGD1290.certificate_1290_all' depends on axioms: [propext, Classical.choice, Quot.sound]

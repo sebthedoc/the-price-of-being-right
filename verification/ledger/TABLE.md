@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5962 items, 11305 records.
+5963 items, 11306 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 275 |
+| changed | 276 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -145,6 +145,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/what-keeps-right/4.E` | An error that everybody sees pays by its speed (Section 4.3.13), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `fardeau-g71` | Fardeau (JET 2024) appendix G.7.1 non-existence result is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `grimmer-shu-wang-randomized-gd-exponent` | Randomized s-composable GD schedules with exponent beta = 129/100 = 1.290 for all K >= 1 (Problem 261) | lean | 2026-12-29 17:01 | gemini-helium-medium | pass | 1 |
+| `grimmer-shu-wang-randomized-gd-exponent-lean1290` | Lean 4 full K >= 1 beta = 129/100 = 1.290 strong-induction certificate for Problem 261 (RandGD1290.lean) | lean | 2026-12-29 17:17 | gemini-helium-medium | pass | 1 |
 | `gs-paving-pricing` | Dynamic item prices for paving rank buyers with disjoint bases | proof-read | 2026-12-27 22:58 | claude-sonnet-5-6 | pass | 1 |
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `huang-wang-2024-folding-score-finite` | Huang-Wang Remark A.6: finite folding score | lean | 2026-12-28 04:02 | claude-sonnet-5-6 | pass | 1 |

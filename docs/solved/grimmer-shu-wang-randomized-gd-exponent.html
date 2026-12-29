@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Standalone solved-problem subpage for Edition v53.193. -->
+<!-- Standalone solved-problem subpage for Edition v53.195. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Problem 261: Can randomized gradient descent schedules beat the exponent log_3(118/29)?</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 261: Can randomized gradient descent schedules beat the exponent log_3(118/29)?">
-  <meta property="og:description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, exact Python Fraction interval arithmetic certifies beta = 129/100 = 1.290 for all K >= 1, beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. RandGD.lean formalizes the algebraic identities and W_2, W_3, W_5 certificates in Lean 4. The optimal exponent remains open.">
+  <meta property="og:description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 in Lean 4 + Mathlib (certificate_1290_all), beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. Probability/GD semantics remain analytic and the optimal exponent remains open.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/grimmer-shu-wang-randomized-gd-exponent.html">
-  <meta name="description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, exact Python Fraction interval arithmetic certifies beta = 129/100 = 1.290 for all K >= 1, beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. RandGD.lean formalizes the algebraic identities and W_2, W_3, W_5 certificates in Lean 4. The optimal exponent remains open.">
+  <meta name="description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 in Lean 4 + Mathlib (certificate_1290_all), beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. Probability/GD semantics remain analytic and the optimal exponent remains open.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -100,7 +100,7 @@
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 261</p>
 <h1>261. Can randomized gradient descent schedules beat the exponent log_3(118/29)?</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.193 &nbsp; &middot; &nbsp; Grimmer, Shu, and Wang, arXiv:2612.42935v1 (26 December 2026) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD.lean">RandGD.lean</a></p>
+<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.195 &nbsp; &middot; &nbsp; Grimmer, Shu, and Wang, arXiv:2612.42935v1 (26 December 2026) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD1290.lean">RandGD1290.lean</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD.lean">RandGD.lean</a></p>
 <section class="section-card"><h2>The question</h2>
 <p>In randomized s-composable stepsize schedules for gradient descent on L-smooth convex functions, Grimmer, Shu, and Wang (arXiv:2612.42935v1, Theorem 1.2) obtain the convergence exponent beta = log_3(118/29) &asymp; 1.277420, improving on the silver rate (1.271553). Can randomized schedules achieve a strictly larger exponent, and what is the optimal exponent?</p>
 </section>
@@ -116,13 +116,14 @@
 <li>Exact rational certificates for W_2 = 408/169 (silver_condition), W_3 = 50883/12500 (P3_valid, P3_W_eq, P3_p_identity), and W_5 = 6659/845 (P5_valid, P5_W_eq, P5_p_identity, P5_a2_eq, P5_q_eq).</li>
 <li>Exponent comparisons gsw_lt_beta5, beta3_lt_beta5, and beta5_gt_1_282 (showing log_5(6659/845) &asymp; 1.282676 beats log_3(118/29) &asymp; 1.277420) and schedule-length recursion schedLen_eq.</li>
 </ul>
-<p>The script <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/verify_1290.py">verify_1290.py</a> certifies with exact Python fractions.Fraction interval arithmetic (zero rounding error) the full strong induction beta = 129/100 = 1.290 for all K &ge; 1 (K = 1, K = 2, 15 explicit cases 3 &le; K &le; 17, 982 transition cases 18 &le; K &le; 999 with a mod-9 split targeting (4/9, 1/9, 4/9) and fixed a_1 = 43/1000, p = 6/25, and 352 exact boxes covering all K &ge; 1000).</p>
+<p>The Lean 4 module <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD1290.lean">RandGD1290.lean</a> (added in Edition v53.195) formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for every integer K &ge; 1 directly in Lean 4 + Mathlib (certificate_1290_all). It compiles with exit code 0 in 1m50s via wave216-open-problem/lean_slot.sh, with zero forbidden keywords in executable code, and all 5 #print axioms checks (base_K1, base_K2, checkValidQ_sound, certificate_1290_step, certificate_1290_all) depend strictly on [propext, Classical.choice, Quot.sound] (see <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/axioms.txt">axioms.txt</a>).</p>
+<p>The companion script <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/verify_1290.py">verify_1290.py</a> independently certifies the same full strong induction with exact Python fractions.Fraction interval arithmetic (zero rounding error): K = 1, K = 2, 15 explicit cases 3 &le; K &le; 17, 982 transition cases 18 &le; K &le; 999 with a mod-9 split targeting (4/9, 1/9, 4/9) and fixed a_1 = 43/1000, p = 6/25, and 352 exact boxes covering all K &ge; 1000.</p>
 </section>
 <section class="section-card"><h2>Proof summary</h2>
 <p>A self-contained summary is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/PROOF.md">PROOF.md</a>. The proof of Lemmas 3.4, 3.5, and 3.1 in arXiv:2612.42935v1 carries no hidden equal-weight assumption. Setting u = w_2/w_1, v = w_3/w_1, and w = w_23/w_1 and choosing h^(1) large and h^(2) small shrinks u and increases the inner-composition curvature constant C (from 3.15 at K = 3 to 15.14 at K = 5), opening room for a strictly higher exponent.</p>
 </section>
 <section class="section-card"><h2>What remains open</h2>
-<p>The K &ge; 1 strong-induction certificate for beta = 1.290 is verified by exact Python Fraction arithmetic in verify_1290.py and is not yet formalized in Lean 4. Full probability-space and gradient-descent semantics (including Theorem 3.1 of arXiv:2612.42935v1) are also not yet in Lean 4. Most importantly, the optimal convergence exponent itself remains open (this problem is marked part). Literature searches on 29 December 2026 found only Maxim Divilkovskiy, "Adaptive Gradient Descent Breaks the Silver Rate" (arXiv:2612.38130), which achieves exponent 51/40 = 1.275. The proof, Lean formalization, and independent gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
+<p>The full K &ge; 1 strong-induction certificate for beta = 129/100 = 1.290 is now formally verified in Lean 4 + Mathlib in RandGD1290.lean (certificate_1290_all) and independently checked by exact Python Fraction arithmetic in verify_1290.py. Full probability-space and gradient-descent semantics (including Theorem 3.1 of arXiv:2612.42935v1) remain analytic and are not yet formalized in Lean 4. Most importantly, the optimal convergence exponent itself remains open (this problem is marked part). Literature searches on 29 December 2026 found only Maxim Divilkovskiy, "Adaptive Gradient Descent Breaks the Silver Rate" (arXiv:2612.38130), which achieves exponent 51/40 = 1.275. The proof, Lean formalizations, and independent gate checks were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
 </section>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
@@ -132,7 +133,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.193, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.195, 29 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

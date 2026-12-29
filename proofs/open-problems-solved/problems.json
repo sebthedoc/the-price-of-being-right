@@ -4449,8 +4449,13 @@
     "question": "In randomized s-composable stepsize schedules for gradient descent on L-smooth convex functions, Grimmer, Shu, and Wang (arXiv:2612.42935v1, Theorem 1.2) obtain exponent beta = log_3(118/29) ≈ 1.277420. Can randomized schedules achieve a strictly larger exponent, and what is the optimal exponent?",
     "source": "Grimmer, Shu, and Wang",
     "place": "arXiv:2612.42935v1 (26 December 2026), Theorem 1.2",
-    "answer": "In part: yes, strictly larger. Using a generalized unequal-block 2-outcome composition lemma, exact Python fractions.Fraction interval arithmetic (verify_1290.py, zero rounding error) certifies beta = 129/100 = 1.290 for all K >= 1 (N = K - 1 >= 0, c = 97/100), beating log_3(118/29) ≈ 1.277420 by +0.012580. RandGD.lean formalizes the generalized algebraic identities over any real inner product space E, exact certificates W_2 = 408/169, W_3 = 50883/12500, and W_5 = 6659/845, gsw_lt_beta5, beta3_lt_beta5, and beta5_gt_1_282 (log_5(6659/845) ≈ 1.282676), and schedLen_eq in Lean 4 with strictly standard axioms. The K >= 1 beta = 1.290 induction and probability/GD semantics are not yet in Lean 4; the optimal exponent remains open.",
+    "answer": "In part: yes, strictly larger. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 (N = K - 1 >= 0, c = 97/100) directly in Lean 4 + Mathlib (certificate_1290_all), beating log_3(118/29) ≈ 1.277420 by +0.012580. RandGD.lean formalizes the generalized algebraic identities over any real inner product space E, exact certificates W_2 = 408/169, W_3 = 50883/12500, and W_5 = 6659/845, gsw_lt_beta5, beta3_lt_beta5, beta5_gt_1_282, and schedLen_eq, and verify_1290.py independently certifies the same induction in exact Python fractions.Fraction arithmetic. Probability/GD semantics remain analytic and the optimal exponent remains open.",
     "theorems": [
+      "RandGD1290.base_K1",
+      "RandGD1290.base_K2",
+      "RandGD1290.checkValidQ_sound",
+      "RandGD1290.certificate_1290_step",
+      "RandGD1290.certificate_1290_all",
       "RandGD.silver_condition",
       "RandGD.P3_valid",
       "RandGD.P3_W_eq",
@@ -4468,8 +4473,8 @@
       "RandGD.beta3_lt_beta5",
       "RandGD.schedLen_eq"
     ],
-    "edition": "v53.193",
-    "main": "RandGD.lean",
+    "edition": "v53.195",
+    "main": "RandGD1290.lean",
     "part": true
   },
   {
