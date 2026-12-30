@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.246, 30 December 2026, 17:02 UTC
+
+Edition v53.246: Problems 203 and 214, which are the project monograph's own questions, are no longer counted as solved open problems; they stay listed as further results. The work totals under How the work is done are recounted to 30 December 2026.
+
 ## v53.245, 30 December 2026, 16:13 UTC
 
 Edition v53.245: New problem 302 (math.PR, Sig 3/5, novelty 3/5): Conjecture 5.1 of Su, Guan, Zou and Hu on the separation of weak n-convex orders (arXiv:2610.37025v2) is false for every n of at least 4, and Conjecture 5.2 fails with it at m = n-2. Lean in part: n = 4 is checked in Lean; general n is a written proof.

@@ -377,3 +377,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 - [RELEASE_NOTES_v53.243.md](RELEASE_NOTES_v53.243.md) (30 December 2026): Lean in part for Problem 276; Problem 268 answered earlier.
 - [RELEASE_NOTES_v53.244.md](RELEASE_NOTES_v53.244.md) (30 December 2026): priority corrections for Problems 255, 277, 280, 285 and 286.
 - [RELEASE_NOTES_v53.245.md](RELEASE_NOTES_v53.245.md) (30 December 2026): problem 302, weak n-convex order separation disproved (Lean in part).
+- [RELEASE_NOTES_v53.246.md](RELEASE_NOTES_v53.246.md) (30 December 2026): problems 203 and 214 no longer counted as solved; work totals recounted.

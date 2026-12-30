@@ -144,10 +144,10 @@ def evidence():
 def counts():
     """Entries of the solved list by kind and the disagreement cases, counted from the rows of the two pages."""
     kinds = re.findall(r'<tr data-kind="([a-z]+)"', (ROOT / 'docs/solved-problems.html').read_text(encoding='utf-8'))
-    c = {k: kinds.count(k) for k in ('whole', 'part', 'earlier', 'withdrawn')}
+    c = {k: kinds.count(k) for k in ('whole', 'part', 'earlier', 'withdrawn', 'own')}
     cases = len(re.findall(r'<tr id="disagreement-\d+"', (ROOT / 'docs/disagreements.html').read_text(encoding='utf-8')))
     listed = json.loads((ROOT / 'proofs/open-problems-solved/problems.json').read_text(encoding='utf-8'))
-    c['written'] = sum(check_open_problems.written(x) and not (x.get('earlier') or x.get('withdrawn')) for x in listed)
+    c['written'] = sum(check_open_problems.written(x) and not (x.get('earlier') or x.get('withdrawn') or x.get('own')) for x in listed)
     for p in sorted((ROOT / 'docs').glob('*.html')):
         for x in re.findall(r'\b(\d+) of them have a written proof only', ' '.join(re.findall(r'content="[^"]*"', p.read_text(encoding='utf-8')))):
             if int(x) != c['written']:
@@ -157,7 +157,7 @@ def counts():
                 if int(x) != c['whole'] + c['part']:
                     sys.exit('%s: a description says %s solved, the list has %d' % (p.name, x, c['whole'] + c['part']))
     return {'solved': c['whole'] + c['part'], 'solved_full': c['whole'], 'solved_part': c['part'], 'solved_written': c['written'], 'earlier': c['earlier'],
-            'withdrawn': c['withdrawn'], 'entries': len(kinds), 'cases': cases}
+            'withdrawn': c['withdrawn'], 'own': c['own'], 'entries': len(kinds), 'cases': cases}
 
 
 def figures():

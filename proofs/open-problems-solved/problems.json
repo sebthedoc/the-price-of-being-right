@@ -3281,6 +3281,7 @@
   },
   {
     "name": "op26-law2g-asymp",
+    "own": true,
     "title": "Continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system (Monograph OP-2.6, Law 2g) (Part)",
     "question": "Does the Law 2g sensitivity ratio Q(omega) = N(omega^2)/(p_0 D(omega^2)) stay strictly positive uniformly for all continuous epsilon in (0, 10^(-30)) and across the 119 gaps between the 120 certified grid points in [10^(-30), 0.5]?",
     "source": "Monograph OP-2.6 (Law 2g)",
@@ -3618,6 +3619,7 @@
   },
   {
     "name": "op25-p6-copositivity",
+    "own": true,
     "title": "Monograph OP-2.5 (P6, M = 3): strict positivity in the full case",
     "question": "Monograph OP-2.5 (P6, M = 3): is Pi_P(a, Lambda) > 0 for all positive semidefinite a with a12 a13 a23 != 0 and 0 < l3 < l2 < l1 < 1/2?",
     "source": "Monograph OP-2.5",

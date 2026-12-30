@@ -1,8 +1,8 @@
-# Problem 203 (Part): Monograph OP-2.6 (Law 2g): Rescaled Hurwitz and Continuous Positivity
+# Problem 203 (further result, not counted): Monograph OP-2.6 (Law 2g): Rescaled Hurwitz and Continuous Positivity
 
 **Source:** Monograph open problem OP-2.6 (Law 2g): continuous positivity of the 7-variable Lyapunov/Riccati Hurwitz system `Q(ω) = N(ω^2) / (p_0 D(ω^2)) > 0` for all `ε ∈ (0, 0.5]`, using the singular-perturbation rescaling `δ = ε^(1/4)`.
 
-**Status:** Part only (partial Lean formalization over `ℝ` and `ℚ` plus outward-rounded interval certificates on all `5/5` critical continuous boxes (`68/68` sub-boxes, including `boundary_1e-30` unsplit `1/1`); continuous `N_k > 0` across all 119 gaps and continuous `|ρ_k| ≤ δ` on `(0, 10^(-30)]` remain open).
+**Status:** A further result on the project monograph's own question, not counted as a solved open problem (since v53.246). Part only (partial Lean formalization over `ℝ` and `ℚ` plus outward-rounded interval certificates on all `5/5` critical continuous boxes (`68/68` sub-boxes, including `boundary_1e-30` unsplit `1/1`); continuous `N_k > 0` across all 119 gaps and continuous `|ρ_k| ≤ δ` on `(0, 10^(-30)]` remain open).
 
 ## What Lean checks (`Main.lean`, upgraded in v53.73)
 

@@ -2,7 +2,7 @@
 
 **Source:** the monograph's own open problem OP-2.5 (`P6`, `M = 3`).
 
-**Status:** Whole for the `P6` statement. Edition v53.82.
+**Status:** A further result on the project monograph's own question, not counted as a solved open problem (since v53.246). It proves the `P6` statement in full. Edition v53.82.
 
 ## Answer
 

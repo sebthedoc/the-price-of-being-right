@@ -223,12 +223,12 @@ He does not hand out the tasks, approve the steps or release the editions. The a
 
 ## What it has taken
 
-| | Up to `v40.1` | In all, up to <!--n:count_time-->26 December 2026 at 09:17:16 UTC<!--/n--> |
+| | Up to `v40.1` | In all, up to <!--n:count_time-->30 December 2026 at 17:02:31 UTC<!--/n--> |
 |---|---:|---:|
-| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_all-->32.8 billion<!--/n--> |
-| Hours of agent time | <!--n:hours_before-->35,800<!--/n--> | <!--n:count_hours-->44,177<!--/n--> |
+| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_all-->35.2 billion<!--/n--> |
+| Hours of agent time | <!--n:hours_before-->35,800<!--/n--> | <!--n:count_hours-->44,470<!--/n--> |
 
-A token is a piece of text, often a part of a word. What came after `v40.1` is counted by program, the tokens from the logs of one computer, so they are a lower bound. Of the tokens counted there <!--n:tokens_again-->96 per cent<!--/n--> are text that a model had already read and read again: at each step a model takes in its whole conversation anew. Newly written were about <!--n:tokens_written-->118 million<!--/n-->.
+A token is a piece of text, often a part of a word. What came after `v40.1` is counted by program, the tokens from the logs of one computer, so they are a lower bound. Of the tokens counted there <!--n:tokens_again-->96 per cent<!--/n--> are text that a model had already read and read again: at each step a model takes in its whole conversation anew. Newly written were about <!--n:tokens_written-->137 million<!--/n-->.
 
 The hours need care. They add up how long the turns were open, waiting included, and nearly all of them come from the first three swarms, whose turns could stay open for many hours. The logs that are still there on three computers show less. If gaps of less than ten minutes count as work, the Claude sessions in the folders of this project were active for 749 hours in December, up to the afternoon of 25 December, with at most 70 of them in the same five minutes. Other models and lost logs are not in this number. So the hours in the table say how long turns were open, and not how long agents worked. That up to 300 agents have worked at once, as the front page says, is what the author has observed; the logs that are left neither confirm nor refute it.
 
