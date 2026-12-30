@@ -17,7 +17,7 @@ Status check (29 December 2026): Web searches covering 2024-2026 literature and 
 ## 2. Main Results
 
 We obtain three elementary, completely self-contained analytic results at n = 3:
-1. A new three-parameter universal dual witness function Phi_{a,b,L} yielding a sharp, scale-free necessary condition for 3-CM of any distribution with finite mean, strictly stronger than both the mean inequality and the elementary interval-duality bound P(A) - P(B) <= 1/3.
+1. A new three-parameter universal dual witness function Phi_{a,b,L} yielding a sharp, scale-free necessary condition for 3-CM of any distribution with finite mean, strictly stronger than the mean inequality.
 2. Exact rational analytic proofs certifying non-3-CM for explicit bounded step unimodal densities and a strictly positive continuous piecewise-linear unimodal density on [0, 1] satisfying the mean condition 1/3 <= mu <= 2/3.
 3. An exact necessary and sufficient characterization of 3-CM for the mixed uniform-plus-atom unimodal family F_{p,m} = (1 - p) U([0, 1]) + p delta_m, where Phi_{a,a,0^+} is tight, together with a constructive sufficient condition for the bounded-density family (1 - p) U([0, 1]) + p U([s, t]).
 
