@@ -25,3 +25,5 @@ In the paper, $N$ models the arrival times of trades in a single security and $X
 *The proof.* Written out in [PROOF.md](PROOF.md). Statement and Lean chain verified by independent sessions; no human referee has examined it.
 
 The page [Open problems solved](../../../OPEN_PROBLEMS_SOLVED.md) holds this and the other problems. `make verify-open-problems`, in the main folder, runs Lean on all of them. If you know an earlier solution or find an error, please [tell us](https://github.com/sebthedoc/the-price-of-being-right/issues).
+
+Earlier work (added 30 December 2026): Mucciante and Sancetta (arXiv:2307.09077, Theorem 1; first version July 2023) had already proved stationarity and ergodicity for a multiplicative Hawkes model with a weakly exogenous covariate factor that is uniformly bounded, when the supremum of the factor times the mass of the Hawkes kernel is below 1. For the kernel here this asks sup exp(g_0) < a_0, which is stronger than the conjectured mean condition a_0 > E[exp(g_0)], so it does not answer the conjecture; it covers part of the bounded case earlier.

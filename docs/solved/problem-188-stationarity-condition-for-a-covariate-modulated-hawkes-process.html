@@ -353,7 +353,8 @@ lemma psi_surjOn {c : ℝ} (hc : 0 &lt; c) : SurjOn (psi c) (Ioi 0) univ := by
 /-- Order-preserving bijection `(0, ∞) ≃o ℝ` given by `x ↦ x + c * log x`. -/
 -- ... (3692 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
-<p>Sancetta (2018) proved stationarity for a truncated version (Corollary 5) using Bremaud and Massoulie (1996) and Bremaud, Nappo and Torrisi (2002), leaving the unbounded multiplicative form (18) open.</p></section>
+<p>Sancetta (2018) proved stationarity for a truncated version (Corollary 5) using Bremaud and Massoulie (1996) and Bremaud, Nappo and Torrisi (2002), leaving the unbounded multiplicative form (18) open.</p>
+<p>Mucciante and Sancetta (<a href="https://arxiv.org/abs/2307.09077">arXiv:2307.09077</a>, Theorem 1; first version July 2023) had already proved stationarity and ergodicity for a multiplicative Hawkes model with a weakly exogenous covariate factor that is uniformly bounded, when the supremum of the factor times the mass of the Hawkes kernel is below 1. For the kernel here this asks sup exp(g_0) &lt; a_0, which is stronger than the conjectured mean condition a_0 &gt; E[exp(g_0)], so it does not answer the conjecture; it covers part of the bounded case earlier.</p></section>
 <section class="section-card"><h2>How we searched</h2>
 <p>On 26 December 2026 we checked arXiv, DataCite (including <code>client_id:</code> queries), Zenodo, and an 18-file frequent-depositor scan (2,946 records). Two critical-Hawkes deposits by Zhiyuan Liu were inspected and found unrelated (critical Hawkes without immigration and branching forests). Sancetta (2025, SSRN 5170318), the paywalled Econometric Theory 34(3) PDF, and the full texts of Bremaud and Massoulie (1996) and Bremaud, Nappo and Torrisi (2002) could not be opened.</p></section>
 <section class="section-card"><h2>The proof</h2>
