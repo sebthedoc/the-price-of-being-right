@@ -5170,5 +5170,23 @@
     ],
     "edition": "v53.237",
     "main": "PROOF.md"
+  },
+  {
+    "name": "su-guan-zou-hu-weak-n-convex-separation",
+    "title": "Su, Guan, Zou and Hu, Conjecture 5.1: the separation of weak n-convex orders fails for every n >= 4",
+    "question": "Conjecture 5.1 of Su, Guan, Zou and Hu: for n >= 4 and X, Y in L^(n-1) with min{ess-inf X, ess-inf Y} = -infinity, is X ≤_(n-wcx) Y equivalent to the existence of Z in L^(n-1) with X ≤_((n-1)-cx) Z ≤_(n-cx) Y?",
+    "source": "Yuting Su, Meng Guan, Zhenfeng Zou and Taizhong Hu (2026)",
+    "place": "arXiv:2610.37025v2 (10 December 2026), Section 5, Conjecture 5.1",
+    "answer": "No. Conjecture 5.1 of Su, Guan, Zou and Hu (arXiv:2610.37025v2) is false for every n ≥ 4: there are X, Y ∈ L^(n−1), with Y unbounded below and X ≤_(n-wcx) Y, for which no Z ∈ L^(n−1) satisfies X ≤_((n−1)-cx) Z ≤_(n-cx) Y. Conjecture 5.2 fails with it at m = n−2. The case n = 4 is checked in Lean; general n is a written proof.",
+    "theorems": [
+      "SepOrder.X_le_Y",
+      "SepOrder.no_Z",
+      "SepOrder.X'_le_Y'",
+      "SepOrder.Y'_unbounded",
+      "SepOrder.no_Z'",
+      "paper-only: every n >= 5 (PROOF.md), and Conjecture 5.2 at m = n-2"
+    ],
+    "edition": "v53.245",
+    "main": "SepOrder.lean"
   }
 ]

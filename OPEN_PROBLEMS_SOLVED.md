@@ -52,7 +52,7 @@ Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 
-We have solved <!--n:solved-->273<!--/n--> published open problems in this field (<!--n:solved_full-->190<!--/n--> in full and <!--n:solved_part-->83<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->23<!--/n--> of them have a written proof only; each entry says which. Sixteen additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->274<!--/n--> published open problems in this field (<!--n:solved_full-->191<!--/n--> in full and <!--n:solved_part-->83<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->23<!--/n--> of them have a written proof only; each entry says which. Sixteen additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8409,4 +8409,16 @@ Files: [`BConj.lean`](proofs/open-problems-solved/b-conjecture-hereditary-convex
 *Scope.* The statement concerns the error right at the boundary (within O(h) of x = 0) and the constant is very small. Nothing is claimed about payoffs, the weak error, the complexity bound, the error away from the boundary or the true order of the scheme. Significance 3 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.
 
 *Files.* [`PROOF.md`](proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/PROOF.md), [`check.py`](proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/check.py), [`README.md`](proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/README.md).
+
+## 302. Su, Guan, Zou and Hu, Conjecture 5.1: the separation of weak n-convex orders fails for every n >= 4 (conjecture disproved, Lean in part)
+
+*Who asked.* C. Su, Y. Guan, Z. Zou and T. Hu, "Explicit Separation Theorems for Weak 3-Convex and Increasing Convex Orders", arXiv:2610.37025v2 (10 December 2026), Section 5, Conjectures 5.1 and 5.2.
+
+*Answer.* No. Conjecture 5.1 of Su, Guan, Zou and Hu (arXiv:2610.37025v2) is false for every n ≥ 4: there are X, Y ∈ L^(n−1), with Y unbounded below and X ≤_(n-wcx) Y, for which no Z ∈ L^(n−1) satisfies X ≤_((n−1)-cx) Z ≤_(n-cx) Y. Conjecture 5.2 fails with it at m = n−2. The case n = 4 is checked in Lean; general n is a written proof.
+
+*How.* The pair X, Y has one contact point of the order at 0, which forces any intermediate Z to agree with X on the positive half line; the matched moments of the negative part then contradict each other (Cauchy-Schwarz for even n, a two-point support argument for odd n).
+
+*What is checked.* Lean in part: SepOrder.lean checks n = 4. Every n ≥ 5 is a written proof. The work and the checks were done by AI; no human referee has examined them.
+
+*Files.* [`PROOF.md`](proofs/open-problems-solved/su-guan-zou-hu-weak-n-convex-separation/PROOF.md), [`SepOrder.lean`](proofs/open-problems-solved/su-guan-zou-hu-weak-n-convex-separation/SepOrder.lean), [`README.md`](proofs/open-problems-solved/su-guan-zou-hu-weak-n-convex-separation/README.md).
 

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6014 items, 11378 records.
+6015 items, 11381 records.
 
 | State | Items |
 |---|---:|
@@ -14,7 +14,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 293 |
-| repair | 33 |
+| repair | 34 |
 | failed | 15 |
 | open | 34 |
 
@@ -3065,6 +3065,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `r2-uniqueness-common-filter` | Result 2: equal capacities and free entry force one common filter; with R2 Theorem 2, unique passive free-entry equilibrium for two independent parts | proof-read | 2026-12-30 12:14 | claude-sonnet | pass-with-changes | 1 |
 | `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |
 | `source:degrauwegrimaldi2004` | De Grauwe and Grimaldi (2004), Riksbank WP 164: what it shows on whether correctors leave, and the sentences of chapters 5, 6, 8, 14 and B1-B5 that rest on it | source-check | 2026-12-25 18:29 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `su-guan-zou-hu-weak-n-convex-separation` | Disproof of Conjecture 5.1 of arXiv:2610.37025 for every n >= 4: proof | proof-read | 2026-12-30 18:10 | claude-sonnet-5-6 | pass-with-changes | 3 |
 | `total-coloring-conjecture` | Priority check of the Problem 294 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `vt:st:14` | vt:st:14 | proof-read | 2026-12-25 20:56 | claude-opus-5-6 | pass-with-changes | 2 |
 | `wang-uniform-convex-body-complete-mixability` | Priority check of the Problem 290 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
