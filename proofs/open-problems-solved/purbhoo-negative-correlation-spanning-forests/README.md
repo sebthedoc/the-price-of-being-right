@@ -2,7 +2,7 @@
 
 Source: Kevin Purbhoo, "Negative correlation for spanning forests", `arXiv:2612.21051v1` (`math.PR`, `math.CO`, 13 Dec 2026), Conjecture 1.1, p. 1.
 
-Status: solved in part (`math.PR`, `math.CO`, Sig 5/5, Edition `v53.219`). Independently audited in `swarm6/gate/purbhoo-forests/GATE.md` (verdict `PASS`, 29 December 2026) and recorded in `verification/ledger/` as `V-11330`. No Lean 4 formalisation yet.
+Status: solved in part (`math.PR`, `math.CO`, Sig 5/5, Edition `v53.219`). Independently audited in `swarm6/gate/purbhoo-forests/GATE.md` (verdict `PASS`, 29 December 2026) and recorded in `verification/ledger/` as `V-11330`. The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs).
 
 Summary:
 - Proves `(4/3) * partial_{y_e} F_0(G; y) * partial_{y_f} F_0(G; y) >= F_0(G; y) * partial_{y_e} partial_{y_f} F_0(G; y)` for every finite graph `G` (loops and parallel edges allowed), any pair of distinct edges `e, f`, and all `y >= 0`.

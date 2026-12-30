@@ -3,7 +3,7 @@
 - Status: solved in part (`part`, `q-fin`/`math.PR`, Sig 5/5)
 - Source: Giovanni Puccetti and Ruodu Wang, "Extremal Dependence Concepts", Statistical Science 30(4), 2015, pp. 485-517, `arXiv:1512.03232`, Section 5, Open Question (i) (PDF p. 32)
 - Edition: `v53.227`
-- Verification: independently audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, 29 December 2026; ledger `V-11338`). No Lean 4 formalisation yet.
+- Verification: independently audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, 29 December 2026; ledger `V-11338`). The companion repository has a partial Lean formalisation (Lemma 1 and the counterexample values, not the main statement).
 
 ## Files
 

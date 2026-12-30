@@ -1,4 +1,4 @@
-14a3588373fcecbfa61ffa343d905043902ef7bf22e1c3ced46558e2e61fe396  HOW_IT_IS_CHECKED.md
+71fcc3c51409d2815cf2bb86efe6aa1cd343fc683e5d6fd12eee5baabc138cf0  HOW_IT_IS_CHECKED.md
 9ec7e0d40e347ed1c3780f29787d13e8a3e409acdbadd28d8b314e0214f55998  HOW_THE_SWARM_WORKS.md
 5ca88f4dfc336f1c4b490104eeaf94731f766f66fd076f9c853ef112841f07c1  RESULTS.md
 0c54b6442987aaa755faf6fe167092cc2565e3a9033017ed0fe0b4a937a75857  docs/correction-note-sdid-jackknife.html
@@ -27,8 +27,8 @@ af52b3bfa10fd63c753b1a175333ac2e82bd5b67a2f834ae9a71fa4b58f29e70  docs/disagreem
 a816c51e607411fb7d8c550a0c5518542d59633fd86a51370f58e0689039b34e  docs/solved/brandl-huang-jain-2026-planner-thin-tails.html
 13c5c419baa526a3137d5d0e3fe50227f9b7591904592a0b0f6624e77ebb97f1  docs/solved/brooks-du-allocation-every-n.html
 5c88fe59df5a083bc543beddb3868b39538e1a0e5c17e3be69bf667ffffe7920  docs/solved/brooks-du-monotonicity-conjecture.html
-2b9b229735a74ce08a4bfc6a430d1a1577fea72c8b9427b233ff1304238abcb0  docs/solved/cardaliaguet-delarue-2022-selection.html
-f79002d3595ee3a073bfcbe20caf9782c42a720bbc14f6b18d0bddbfd4945cff  docs/solved/cecchin-dianetti-2026-closed-loop-selection.html
+c1dd02753e6013f23954161df7a3129aecca34a46d0907cf196aafe3e61437ee  docs/solved/cardaliaguet-delarue-2022-selection.html
+16dd55948622cfd7970db5142c8cc663c28d58bbe415ce5391331899a40e4695  docs/solved/cecchin-dianetti-2026-closed-loop-selection.html
 c854e3ecd2f218c79b846cb7ec6d745dfd6db13aac9cef02d74c03a2fe9343a2  docs/solved/cetin-waelbroeck-competing-insiders.html
 247c0d2b7cbc8e4a5c211dff27e4d602627a766f2599cfedcdfb80dfc82dfe82  docs/solved/chen-liu-liu-wang-quantile-mixture.html
 4c02e50be612b65627882f74614ac2f0bc86730e706c7f09e1e7e3e858c8b9ec  docs/solved/choe-ramdas-comparing-forecasters-lagged-weak-null.html
@@ -1817,8 +1817,8 @@ f2c0f0e2e3f9f7c319977fda4d2db6f6e2fca7ae16eba851af3b2d7469d5ecb1  proofs/open-pr
 5aedf6ffbface3dccd790b1ccfbce2c7682242906cb5b5d0552cd287fd8bc750  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/OPENMAIN.lean
 56effd71f0c0eef99f11ff2bc6566216346fb96b6dc4082778adef911082381e  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/OPENP.lean
 b1c8284522f4b3f232d55d120619e0f63814d6280a6f2f4fc7cc308206f80555  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/OPENT.lean
-07bd47d4874ab2538ba722359b2039aa504f3a278602199add91a49e47f8c6db  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/PROOF.md
-34a814b8620fa3cb48b009325c92ee888271f9fe1ca64769e11a0aacf9c5cd4a  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/README.md
+d488ef29c27ab0543f9586d94b4a73d6745f2703a6520a8c802960c1d46bb460  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/PROOF.md
+aca24938d5a7502266d67f7a1fb2f44d527139db00f562422b1ced0fa1cf44f2  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/README.md
 4c57be579e1ac4efe77dceea16c513175fc3dabc48f406b0ca05ed2b755c8014  proofs/open-problems-solved/cardaliaguet-delarue-2022-open-set/axioms.txt
 4212ae2b3b47b1079ac9e655c3f86916e98b8e37a6356c66cff97630a207a883  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/BARRIER.lean
 430cf8931084ea0940c89f64e3024227c716e20972418ad4bca54b1e82de723f  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/COUNT.lean
@@ -1834,7 +1834,7 @@ e91507251b571ffa7f26bedac1ddb3671af8780a0c0bfdeb583b5bd49487305b  proofs/open-pr
 5e63f6e17ae06d953faca90863492a0dbe725a0c78c1b982ef0ec4441cff9a37  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/MZPLAN.lean
 4cad4bb68a6feb6860b16a555b8f04e7a2272709ec345d6527591f805b2ddf05  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/PATH.lean
 6375d14a2a37c022c61a74d0171838c3bbc5ac286b49c891ccb28eaaa92d66a0  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/PROOF.md
-f98d0dc71364017893a341796adf55f3fd1f68eb1cdb3bb03394b221d47c1a26  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/README.md
+e62dff496a9b0136b8edf05777b074ffd0758dbc960f156da7f7fd571031166e  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/README.md
 8f83ad330c64df97191f12019c2271e428cef4f2cdf122dc649225d622363292  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/THMB.lean
 207fd91256659db0d8deaf9494b88d82d27426ba2e3fc04362e5a344bfb2f9b7  proofs/open-problems-solved/cardaliaguet-delarue-2022-selection/axioms.txt
 48dbff8aa062683cdcc2b8630ae0726a3df703d4f53005ad2ee6b8672f6db0a8  proofs/open-problems-solved/cardaliaguet-rainer-2009-optimal-martingale/Main.lean
@@ -1854,7 +1854,7 @@ a70df0bf2f936e2ce23464739e55eb6ea42c2ae704662c8026b07c41732c6487  proofs/open-pr
 15d77061c45d8141009bf2acdac9ae76f8dfa20a6037ac1c07637f08cc7ee005  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/PROOF-FURTHER-GAME.md
 f0da9798d2ca5113075fd4c79c4f65c9ce4a212e31e91c0dbf0bc37955998c60  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/PROOF-LINEAR-REWARD.md
 c7ac880dd4d88dd248baceb9fdf5850c8755592cdcfde940751f36748d3c954b  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/PROOF.md
-c0f1e3c727793505e458899e0465dfa7f48c3d834e9a1ee6f1a62639498a4576  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/README.md
+affcd5bd44879b85284d7e885add97867edfd26c9b66f22b319e63df94dd0d67  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/README.md
 fde1c899d6812cabdfc551428f0758f36ebc0ff0931f82cb4667cf793dc3646b  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/TILT.lean
 2f31da73b10eed38c310e878b7ac6c062a7b855b39e875a8a3a3cf2f6211f5f7  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/axioms-further-game.txt
 3f093ff827f67da7aec93e75afb854dc13933c2c659baf83436246d1d95cea1a  proofs/open-problems-solved/cecchin-dianetti-2026-closed-loop-selection/axioms-linear-reward.txt
@@ -2275,7 +2275,7 @@ b585ccd4ca0601b938920a4aae1c7baa120452fb43119fc034b92c90faef5c56  proofs/open-pr
 faee4c0fc6a403af794d7921db8c3d0096d4c225d4892b895b793385346be4b8  proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean
 9467a377fd66327d6792a0e175082c98941929a041066fccb1822ac9deffab08  proofs/open-problems-solved/polarization-odd/Main.lean
 b4276fc4b5a76e5c40f9cc12cd644f082d3328e6b3a19fb7fdca4fc6670eff98  proofs/open-problems-solved/polarization-odd/PROOF.md
-1c1e896a8b7ce7aca809fe99b15e6b108e30e51b8edcff7684d2541025bba218  proofs/open-problems-solved/problems.json
+3c9652a333234e647ff88e5d912ef3c547f487bc91a67f33d64efa33c329035a  proofs/open-problems-solved/problems.json
 7fc68ea652030ad8bdcd4401fbd78b97ce8b8b501f47729ef25a73c10bdd1f40  proofs/open-problems-solved/rahi-zigrand-parameter-existence/Main.lean
 88f1001d0a210ef4d9f7f39eb7805e31f52c43efa2304de7a70c43e113f32aaa  proofs/open-problems-solved/rahi-zigrand-parameter-existence/PROOF.md
 d6ed8d3fc7a7e319c994c725614ed2ea8574569bdb306a65c3bb10b0dc4f6dfa  proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean

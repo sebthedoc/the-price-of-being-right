@@ -2,12 +2,12 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6005 items, 11348 records.
+6006 items, 11349 records.
 
 | State | Items |
 |---|---:|
 | verified | 2810 |
-| passed, not tied to the public text | 1817 |
+| passed, not tied to the public text | 1818 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 132 |
@@ -2109,6 +2109,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `jf:thm:limit` | Jump floor: repair read | proof-read | 2026-12-24 20:41 | claude-opus-5-6 | pass | 2 |
 | `jf:thm:rare` | Jump floor: repair read | proof-read | 2026-12-24 20:41 | claude-opus-5-6 | pass | 2 |
 | `jmc:cor:cs` | jmc:cor:cs | proof-read | 2026-12-24 00:45 | not recorded | pass | 1 |
+| `karatzas-ruf-remark-7.2-counterexample` | Karatzas-Ruf Remark 7.2: the hypotheses of Theorem 3.7 and existence of the covariations do not imply the covariation formula for Gamma^G | proof-read | 2026-12-30 14:48 | claude-sonnet-5-6 | pass | 1 |
 | `kh:cor:burst` | Burst corollary | proof-read | 2026-12-24 14:22 | not recorded | pass | 2 |
 | `lb:cor:batch` | Batch corollary | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
 | `lb:cor:excess` | Excess corollary | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |

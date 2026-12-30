@@ -4267,14 +4267,16 @@
     "question": "Do the solutions selected by the large-N finite game minimise the control problem when there are three or more states?",
     "source": "P. Cardaliaguet and F. Delarue",
     "place": "Proceedings of the ICM 2022, section 4.3, page 3691",
-    "answer": "No, not in general, on our reading of the finite game: for every number of states from two upwards there are potential games in which many players do not reach the outcome with the best group-wide score. The two natural versions of the cost are treated with two different costs.",
+    "answer": "No, not in general, on our reading of the finite game: for every number of states from two upwards there are potential games in which many players do not reach the outcome with the best group-wide score. The two natural versions of the cost are treated with two different costs. Ji Ho Bae showed this before us for three states, on 10 October 2026.",
     "theorems": [
       "MZ.main",
       "COUNT.theoremB",
       "COUNT.planner_value_deriv"
     ],
     "edition": "v53.183",
-    "main": "MZFINAL.lean"
+    "main": "MZFINAL.lean",
+    "part": false,
+    "earlier": "Ji Ho Bae, 10 October 2026, https://github.com/jbaelaw/finite-state-mfg-nonminimizing-selection"
   },
   {
     "name": "cardaliaguet-delarue-2022-open-set",

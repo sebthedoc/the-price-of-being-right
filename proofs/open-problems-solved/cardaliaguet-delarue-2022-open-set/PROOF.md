@@ -23,7 +23,7 @@ Markov closed-loop controls in which each player's cost is evaluated at the empi
 take the finite state analogue. This is our reading of the finite game.
 
 A companion article, "Finite games need not select the minimiser in potential mean field games with d states" (below:
-the first article), gives first examples with d states. With the derivative whose mean over the states is zero, the
+the first article), gives examples with d states. With the derivative whose mean over the states is zero, the
 answer is no for some analytic potential costs, for every d >= 2. With the derivative that vanishes in all states but
 one, it is also no, for a moderate cost which is the same for every d. Its main statements are proved in Lean 4.
 
@@ -458,6 +458,8 @@ Differences in hypotheses:
   shocks numerically.
 
 To our knowledge (literature search of 29 December 2026), no earlier work proves, for any number of states, that
-closed-loop finite games stay away from the planner's minimiser for every potential in an open set. "Not found" is not
+closed-loop finite games stay away from the planner's minimiser for every potential in an open set. For a single three-state potential,
+Ji Ho Bae, manuscript of 10 October 2026, https://github.com/jbaelaw/finite-state-mfg-nonminimizing-selection , had already shown that the finite games need not
+reach the minimiser; it states no result for an open set of potentials. "Not found" is not
 proof of absence. The search was made for the claims of earlier drafts and was not aimed at open sets as such; its
 citation lists were incomplete, and a 2018 thesis of M. Livesay on two-state games could not be read.

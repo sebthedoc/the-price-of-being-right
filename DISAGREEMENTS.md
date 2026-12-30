@@ -378,7 +378,7 @@ If our reading of the article is wrong, or a correction of it exists, please tel
 - Cardaliaguet and Delarue, "Selected topics in mean field games", Proceedings of the ICM 2022, volume 5, page 3691, on whether the large-N limit of the finite two-state game selects minimisers of the control problem: "The answer is yes."
 
 ### (b) Our result
-Two closed-loop games of the form set out there, with the same control problem, have different limits, and one of them is not a minimiser. The works cited there treat particular costs and are not affected. See [problem 248](OPEN_PROBLEMS_SOLVED.md#problem-248-do-games-with-many-players-pick-the-outcome-the-potential-picks).
+Two closed-loop games of the form set out there, with the same control problem, have different limits, and one of them is not a minimiser. The works cited there treat particular costs and are not affected. Before us, Ji Ho Bae (manuscript of 10 October 2026, [github.com/jbaelaw/finite-state-mfg-nonminimizing-selection](https://github.com/jbaelaw/finite-state-mfg-nonminimizing-selection)) gave a three-state potential game with the same failure; merging two of its states gives a two-state one (our observation, not stated there). See [problem 248](OPEN_PROBLEMS_SOLVED.md#problem-248-do-games-with-many-players-pick-the-outcome-the-potential-picks).
 
 No theorem is contradicted. The one defence is that the authors meant the examples studied ("the results mentioned above"); the question and answer themselves carry no such restriction.
 

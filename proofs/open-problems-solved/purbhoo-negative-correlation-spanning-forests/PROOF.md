@@ -4,7 +4,7 @@ Problem 283 (`part`, `math.PR` / `math.CO`, Sig 5/5).
 
 Source: Kevin Purbhoo, "Negative correlation for spanning forests", `arXiv:2612.21051v1` (`math.PR`, `math.CO`, submitted 13 December 2026), Conjecture 1.1, p. 1.
 
-Status: solved in part. Proves an unconditional `Theta = 4/3` correlation bound for all finite graphs (loops and parallel edges allowed), every pair of distinct edges, and all non-negative edge weights, improving on Branden and Huh (2020, `Theta = 2`) and Purbhoo's Example 8.1 (`Theta` approx `1.6952`). Conjecture 1.1 itself (`Theta = 1` for all non-adjacent edge pairs) remains open. No Lean 4 formalisation yet.
+Status: solved in part. Proves an unconditional `Theta = 4/3` correlation bound for all finite graphs (loops and parallel edges allowed), every pair of distinct edges, and all non-negative edge weights, improving on Branden and Huh (2020, `Theta = 2`) and Purbhoo's Example 8.1 (`Theta` approx `1.6952`). Conjecture 1.1 itself (`Theta = 1` for all non-adjacent edge pairs) remains open. The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs).
 
 ## 1. Original conjecture
 
@@ -117,4 +117,4 @@ Conjecture 1.1 (`Theta = 1` negative correlation for all non-adjacent edge pairs
   - Verbatim audit of `ForestStable.tex` (Theorem 4.2, Form 5.1, Lemma 5.1, Proposition 5.2, Corollary 5.3, Lemma 6.1, Theorem 1.2, Lemma 8.1, Example 8.1).
   - Independent exact matrix-determinant `Phi_{Hbar}` cross-check of Theorem 4.2 on `C_4`, extreme-weighted `C_4`, `K_4`, weighted `K_4` with parallel edges and loops, bridge/parallel copy graph, `P_4`, heavy 2-edge cut, `K_{2,4}`, `K_{3,3}`, and `K_5`.
   - Independent brute-force spanning forest enumeration on all 10 named graphs and 500 random weighted graphs (4 to 6 vertices, loops and parallel edges allowed, weights spanning 6 orders of magnitude).
-- No Lean 4 formalisation yet. Certificate 1 is directly suited for Lean 4 formalisation once Theorem 4.2 and Lemma 5.1 are formalized.
+- The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs). Certificate 1 is directly suited for Lean 4 formalisation once Theorem 4.2 and Lemma 5.1 are formalized.

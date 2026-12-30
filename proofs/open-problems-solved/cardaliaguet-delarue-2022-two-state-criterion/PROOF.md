@@ -116,10 +116,17 @@ We do not claim that any statement about diffusions or open-loop games is dispro
 Novelty. To our knowledge (literature search of 29 December 2026), the earlier proofs that finite Markov-feedback games
 select the planner's minimiser in two-state models treat linear, symmetric costs, where the only discontinuity is a
 standing one. We are not aware of an earlier criterion for this selection in terms of the continuity of the planner's
-derivative, of a potential finite-state game with any number of states in which selection fails for closed-loop
-equilibria, or of a proof that after an interior shock has formed the finite game's limit differs, on time windows, from
+derivative, or of a proof that after an interior shock has formed the finite game's limit differs, on time windows, from
 the planner's solution. The search was limited; in particular M. Livesay's thesis (University of
 Illinois, 2018), which may hold further numerics, was not read.
+
+That the finite games can fail to select the planner's minimiser was shown before this article. Ji Ho Bae,
+"C73-27: exact finite-player selection of a nonminimizing potential equilibrium", manuscript dated 10 October 2026,
+https://github.com/jbaelaw/finite-state-mfg-nonminimizing-selection ,
+gives a three-state potential game with smooth nonnegative costs in which exact Markov-perfect equilibria converge to a
+mean field equilibrium that does not minimise the planner's cost. Merging its two states with equal costs gives a
+two-state example (our observation, not stated there). Its costs are not positive and nonincreasing in the sense used
+here, and it gives no criterion and treats no split with mean zero. Problem 252 of this collection came later.
 
 ## 2. Setting
 

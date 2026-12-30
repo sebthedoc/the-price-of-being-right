@@ -1,6 +1,6 @@
 # Liu, Wei, and Xu (2026): Mixed Lorentzianity for Witten r-spin numbers (Problem 276)
 
-Status: solved in full (`whole`, disproof), independently audited in `swarm6/gate/liu-wei-xu/GATE.md` (verdict `PASS`, 29 December 2026; ledger `V-11323`). No Lean 4 formalisation yet.
+Status: solved in full (`whole`, disproof), independently audited in `swarm6/gate/liu-wei-xu/GATE.md` (verdict `PASS`, 29 December 2026; ledger `V-11323`). The companion repository has a partial Lean formalisation (the arithmetic of the two counterexamples, not the full argument).
 
 Source: Kefeng Liu, Kaige Wei, and Hao Xu, "Two conjectures on Lorentzian polynomial and balancing inequality for Witten r-spin numbers", `arXiv:2612.38730v1` (`math.AG`, cross-listed `math.CO`, submitted 23 Dec 2026, 46 pp.), Conjecture 1.1, p. 3.
 
