@@ -15,7 +15,10 @@ part would have to be compiled.
 
 problems.json names the folders and, for each, the theorems that answer the question. Lean is asked for the axioms of just these
 theorems at the end of a copy of the file, so the answer does not rest on what the file prints. Allowed are propext,
-Classical.choice and Quot.sound. Whether the formal statement says what the authors asked is not checked here: a reader has to
+Classical.choice and Quot.sound. An answer with a written proof only has its text as "main" and no Lean file: Lean is not run for it, and the run says so.
+Entries of "theorems" that start with "paper-only:" are remarks on what Lean did not check.
+
+Whether the formal statement says what the authors asked is not checked here: a reader has to
 compare the two, and the page of each problem sets them side by side.
 
 Most answers are one file, Main.lean. A longer one is a project of several files: problems.json then names the file with the answer in "main", such as
@@ -77,6 +80,13 @@ def quick(p):
             bad.append('%s: %s is missing' % (p['name'], f))
     if bad:
         return bad
+    if written(p):
+        if list(d.rglob('*.lean')):   # a Lean file must never be passed over as a written proof
+            bad.append('%s: "main" is not a Lean file, but the folder has Lean files' % p['name'])
+    else:
+        for x in asked_of_lean(p['theorems']):
+            if not re.fullmatch(r"[\w'.]+", x):
+                bad.append('%s: not the name of a theorem (start a remark with "paper-only:"): %s' % (p['name'], x[:80]))
     if not p['theorems']:
         bad.append('%s: no theorem is named' % p['name'])
     for f in sorted(d.rglob('*.lean')):
@@ -85,6 +95,16 @@ def quick(p):
             if FORBIDDEN.search(line):
                 bad.append('%s/%s:%d: %s' % (p['name'], f.relative_to(d), n, line.strip()))
     return bad
+
+
+def written(p):
+    """A written proof with no Lean file: "main" then names that text, and there is nothing for Lean to compile."""
+    return 'lean_in' not in p and not p.get('main', 'Main.lean').endswith('.lean')
+
+
+def asked_of_lean(theorems):
+    """The entries of "theorems" that are Lean names; those that start with "paper-only:" describe what Lean did not check."""
+    return [x for x in theorems if not x.startswith('paper-only:')]
 
 
 def imports(d, f):
@@ -294,8 +314,12 @@ def main():
             if 'lean_in' in p:
                 print('  %s: its theorems are asked with the files of %s' % (p['name'], p['lean_in']))
                 continue
+            if written(p):
+                print('  %s: written proof only, NOT checked by Lean' % p['name'])
+                continue
             guests = [x for q in problems if q.get('lean_in') == p['name'] for x in q['theorems'] if x not in p['theorems']]
-            todo.append(dict(p, theorems=p['theorems'] + list(dict.fromkeys(guests))))
+            todo.append(dict(p, theorems=asked_of_lean(p['theorems'] + list(dict.fromkeys(guests)))))
+        print('Written proofs only, not checked by Lean: %d' % sum(written(p) for p in problems))
         bad += run(todo, project)
         print('Lean: %s' % ('faults found' if bad else 'all right'))
     for b in bad:

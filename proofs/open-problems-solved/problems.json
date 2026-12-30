@@ -977,8 +977,8 @@
     "place": "arXiv 2106.13882, version 2, page 8, Conjecture 3.3; also IJCAI 2022",
     "answer": "Yes: if both buyers reveal in the same way in which interval their value lies, no way of doing so is better for them than revealing nothing.",
     "theorems": [
-      "IntervalPartition.welfare_le_one_sixth",
-      "IntervalPartition.isGreatest_welfare"
+      "DisclosureSymmetricNothingFull.IntervalPartition.welfare_le_one_sixth",
+      "DisclosureSymmetricNothingFull.IntervalPartition.isGreatest_welfare"
     ],
     "edition": "v53.26",
     "part": false,
@@ -4876,7 +4876,7 @@
     "place": "arXiv:2611.31067v1 [math.CO] (23 November 2026), Conjecture 10, p. 13",
     "answer": "In part (independently audited in swarm6/gate/kotsireas-tlp/GATE.md, verdict PASS, 29 December 2026; ledger V-11333; Lean 4 kernel-verified Tlp38.lean). Constructs and verifies an explicit length-38 ternary Legendre pair (found in 164.29 s on one M4 core by mitm_u19_v2.c, seed 777), with exact compositions (12, 13, 13), sums -1, exact difference counts (N_0(s), N_1(s), N_2(s)) = (24, 26, 26), and PAF(A, s) + PAF(B, s) = -2 in Z[xi_3] for all s = 1..37, together with the explicit Butson-Hadamard matrix BH(6, 78) satisfying H H* = 78 I_78 across all 6,084 entries in Z[xi_6] (Theorem 5 Part I and Corollary 6). Pure Lean 4 proof Tlp38.lean (sha256 e90d0407a87a8fecc3922395cdf93f401ab49377a85df5a4a67ea1148f2c921d) compiles cleanly with zero sorry, zero native_decide, and zero extra axioms. Credits Zenodo 24526883 for lengths 35, 41, and 44. General Conjecture 10 for all l = -1 (mod 3) remains open, starting with l = 47 and l = 50.",
     "theorems": [
-      "Tlp38.lean: Tlp38.tlp38_verified (lengths 38, entries < 3, compositions (12, 13, 13), difference counts (24, 26, 26), and pafSum s = (-2, 0) for all s = 1..37)",
+      "Tlp38.tlp38_verified",
       "paper-only: Explicit BH(6, 78) matrix via Theorem 5 Part I and Corollary 6 verified exactly across all 6,084 entries of H H* = 78 I_78 in Z[xi_6] by gate_verify_tlp38.py"
     ],
     "edition": "v53.222",
