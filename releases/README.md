@@ -367,3 +367,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 - [RELEASE_NOTES_v53.233.md](RELEASE_NOTES_v53.233.md) (29 December 2026): Problem 297 (`anshelevich-shapley-pos`, `part`, `cs.GT / econ.TH`, Sig 5/5, ledger `V-11344`).
 - [RELEASE_NOTES_v53.234.md](RELEASE_NOTES_v53.234.md) (30 December 2026): Problem 298 (`b-conjecture-hereditary-convexity`, `part`, `math.PR / math.MG`, Sig 5/5, ledger `V-11345`).
 - [RELEASE_NOTES_v53.235.md](RELEASE_NOTES_v53.235.md) (30 December 2026): Problem 299 (`list-edge-coloring-conjecture`, `part`, `math.CO`, Sig 5/5, ledger `V-11346`).
+- [RELEASE_NOTES_v53.236.md](RELEASE_NOTES_v53.236.md) (30 December 2026): Problem 300 (`wrobel-bounded-mackey-topology`, `part`, `math.FA / econ.TH`, Sig 2/5).

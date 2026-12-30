@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.236. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 300: Wrobel's conjecture on the bounded Mackey topology</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 300: Wrobel's conjecture on the bounded Mackey topology">
+  <meta property="og:description" content="A small conjecture answered: for L1[0,1] the bounded Mackey topology is not a vector topology; for l1 it equals the Mackey topology.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/wrobel-bounded-mackey-topology.html">
+  <meta name="description" content="A small conjecture answered: for L1[0,1] the bounded Mackey topology is not a vector topology; for l1 it equals the Mackey topology.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 300</nav>
+<h1>Problem 300: a small conjecture on the bounded Mackey topology answered</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; math.FA / econ.TH &middot; Sig 2/5, novelty 2/5 &middot; Edition v53.236 (30 December 2026) &middot; Lean 4</p>
+<section class="section-card"><h2>The question and the answer</h2>
+<p>Conjecture 2.3 of A. J. Wrobel (arXiv:2005.05202v4; Conjecture 1 in Extracta Math. 35(2)) asks whether the bounded Mackey topology bm(P*,P) is strictly finer than the Mackey topology m(P*,P), equivalently not a vector topology, for P = L1[0,1] and possibly for every nonreflexive Banach space P. For P = L1[0,1] the answer is yes: addition is not bm-continuous. For every nonreflexive P the answer is no: for P = l1 one has bm = m. The second fact follows quickly from Schur's theorem and classical results on bounded topologies (Banach and Dieudonné; see Cooper, Saks Spaces, I.4), and we do not regard it as new technique. Both statements are checked in Lean 4 with Mathlib, with m taken as uniform convergence on all weakly compact sets, which equals the Mackey topology by Krein's theorem (not formalised). We found no earlier statement of either answer, but the search was not exhaustive.</p>
+</section>
+<section class="section-card"><h2>Prior work</h2>
+<p>The l1 half is an observation from known theorems. By Schur's theorem and Cooper, Saks Spaces and Applications to Functional Analysis, section I.4, Proposition 4.1: if the unit ball of P* is m-compact, as it is when P has the Schur property, then bm = m at once. Wrobel's review itself cites this proposition.</p>
+<p>Analogous dichotomies are known for related topologies (as reported in section 4 of Wrobel's review): the compact weak topology is linear exactly when the space is reflexive or Schur (González and Gutiérrez, Proc. Roy. Soc. Edinburgh 120A, 1992), and the bounded weak topology is locally convex exactly when the space is reflexive (Gómez Gil, Pacific J. Math. 110, 1984).</p>
+</section>
+<section class="section-card"><h2>What is checked, and what is not</h2>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/wrobel-bounded-mackey-topology/Main.lean">Main.lean</a> proves <code>L1_not_continuousAdd</code>, <code>L1_bm_lt_m</code>, <code>ell1_bm_eq_m</code> and <code>ell1_not_reflexive</code> with the axioms propext, Classical.choice and Quot.sound only. Krein's theorem is cited, not formalised.</p>
+<p>On paper only (not machine checked): for a strongly weakly compactly generated Banach space P, bm(P*,P) is linear exactly when P is reflexive or has the Schur property.</p>
+<p>Which nonreflexive Banach spaces give a linear bm is not classified here. Significance 2 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.</p>
+<p>The <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/wrobel-bounded-mackey-topology/README.md">README</a> gives the sources and the list of theorems.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="list-edge-coloring-conjecture.html"><span>Previous</span>&larr; 299. List Edge-Coloring Conjecture</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.235, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

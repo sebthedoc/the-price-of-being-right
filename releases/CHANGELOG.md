@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.236, 30 December 2026, 10:47 UTC
+
+Edition v53.236: New problem 300 (solved in part; math.FA / econ.TH, Sig 2/5), a small conjecture answered: A. J. Wrobel's Conjecture 2.3 (arXiv:2005.05202v4) on the bounded Mackey topology. For L1[0,1] it is strictly finer than the Mackey topology; for every nonreflexive space the answer is no, because the two agree for l1, which follows quickly from Schur's theorem and Cooper, Saks Spaces, I.4. Checked in Lean; Krein's theorem is cited, not formalised.
+
 ## v53.235, 30 December 2026, 00:27 UTC
 
 Edition v53.235: New problem 299 (solved in part; math.CO, Sig 5/5): unconditional new infinite family for the List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin 1995, JCTB 63(1), 153-158): for every odd prime p, G_p = (C_p disjoint union C_p) union (K_{p,p} - M_0) is Class 1 and satisfies AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1. Proves S(G_p) = T(G_p) = -2 * Omega_p (mod p) via weighted Burnside, W(1, b) = 0 over Z (2 <= b <= p - 2), W(1, p - 1) = W(1, 1) = Omega_p, and Omega_p = (p - 1)/2 (mod p) via Jacobi complementary minors, Galois invariance, and Wilson's theorem. Strictly outside prior families for all p >= 5 (G_3 = K_{2,2,2}); general List Edge-Coloring Conjecture remains open (including K_{50}). Audited in GATE.md (verdict PASS, ledger V-11346; exact Z[omega_p] and full G_5 enumeration verified; no Lean 4 yet); counts: 285 solved (194 in full, 91 in part; 288 entries, 28 disagreements unchanged). [Release notes](RELEASE_NOTES_v53.235.md)

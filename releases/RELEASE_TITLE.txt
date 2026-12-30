@@ -1,1 +1,1 @@
-Edition v53.43: Ten more open problems solved and one in part, checked by Lean, plus per-problem subpages and the neutral Disagreements page
+Edition v53.236: a small conjecture on the bounded Mackey topology answered (problem 300, in part), checked in Lean

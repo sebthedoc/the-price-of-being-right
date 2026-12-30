@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6003 items, 11346 records.
+6005 items, 11348 records.
 
 | State | Items |
 |---|---:|
@@ -10,11 +10,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | passed, not tied to the public text | 1817 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
-| repaired, wording only | 131 |
+| repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 309 |
-| repair | 20 |
+| repair | 21 |
 | failed | 3 |
 | open | 34 |
 
@@ -3055,6 +3055,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `program:s57-powers/powers.py` | Powers of the error against the cost of correcting: tick pilot, decimals, Korean sales tax | source-check | 2026-12-25 18:46 | claude-opus-5-6 | pass-with-changes | 1 |
+| `r2-uniqueness-common-filter` | Result 2: equal capacities and free entry force one common filter; with R2 Theorem 2, unique passive free-entry equilibrium for two independent parts | proof-read | 2026-12-30 12:14 | claude-sonnet | pass-with-changes | 1 |
 | `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |
 | `source:degrauwegrimaldi2004` | De Grauwe and Grimaldi (2004), Riksbank WP 164: what it shows on whether correctors leave, and the sentences of chapters 5, 6, 8, 14 and B1-B5 that rest on it | source-check | 2026-12-25 18:29 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `vt:st:14` | vt:st:14 | proof-read | 2026-12-25 20:56 | claude-opus-5-6 | pass-with-changes | 2 |
@@ -3225,6 +3226,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w5/letters` | Letters, marks and numbers of work 5 | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
 | `wn:ex:doubt_binary` | The example with two values of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `working:s51-breakdown#one-large-corrector` | Whether one large corrector can wake a dead market | own-derivation | 2026-12-24 23:37 | not recorded | pass-with-changes | 1 |
+| `wrobel-bounded-mackey-topology` | Wrobel, arXiv:2005.05202v4, Conjecture 2.3 (bounded Mackey topology): bm strictly finer than m for L1[0,1]; bm = m for l1 | lean | 2026-12-30 12:45 | claude-sonnet | pass-with-changes | 1 |
 | `xt:eq:general` | General equation and route-two text | own-derivation | 2026-12-24 14:18 | not recorded | pass-with-changes | 1 |
 | `y:thm:noeager` | The theorem that eagerness beyond one adds nothing of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass-with-changes | 1 |
 
