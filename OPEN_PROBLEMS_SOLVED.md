@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and five further flagship results. Of these six, 3 answer their question in full and 3 in part. One is checked in Lean in part, and four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other one is a written proof (Liu, Wei and Xu): Lean checks only finite computations for it, not the main statement. The checks were made by AI; no human referee has examined these results.
+One main result and five further flagship results. Of these six, 3 answer their question in full and 3 in part. One is checked in Lean in part, four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs, and the last (Liu, Wei and Xu) is checked in Lean in part, with three facts from the literature assumed. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -32,7 +32,7 @@ Answered in part. Lean proof of the family result. Question: Vizing, 1976; Bollo
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
-Answered in full. Written proof; Lean checks only finite computations, not the main statement. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6. In the companion repository, Lean checks the arithmetic of the two counterexamples, not the full argument.
+Answered in full. Lean proof in part: assuming three facts from the literature about the correlators, Lean checks that both counterexamples are not Lorentzian; the geometry is not formalised. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6.
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 
@@ -52,7 +52,7 @@ Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 
-We have solved <!--n:solved-->278<!--/n--> published open problems in this field (<!--n:solved_full-->191<!--/n--> in full and <!--n:solved_part-->87<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->27<!--/n--> of them have a written proof only; each entry says which. Eleven additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->277<!--/n--> published open problems in this field (<!--n:solved_full-->191<!--/n--> in full and <!--n:solved_part-->86<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->25<!--/n--> of them have a written proof only; each entry says which. Twelve additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -7973,15 +7973,17 @@ Source: Oliver Biggar, Christos Papadimitriou, and Georgios Piliouras, "On the C
 
 *Verification.* Independently audited line by line in `swarm6/gate/bpp-nash/GATE.md` (verdict PASS, 29 December 2026; ledger V-11313). No Lean 4 formalisation exists yet. Full report and proofs are in [PROOF.md](proofs/open-problems-solved/biggar-papadimitriou-piliouras-nash-dynamics/PROOF.md). Web searches covering April to December 2026 across arXiv, Zenodo, Palomar Registry, and GitHub found no proof, counterexample, v3 revision, or Lean formalization of Conjecture 5.1 or Conjecture 6.1. The report and independent gate check were performed by AI agents; no human expert has reviewed this result.
 
-## Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design
+## Problem 268: A polynomial algorithm for the two-outcome case (question answered earlier by others)
 
 Source: Vincent Conitzer, "Open problem: Computing the optimal deterministic budget-balanced mechanism", arXiv:2610.08795v1 [cs.GT] (submitted 1 June 2026; originally prepared for the Fall 2015 Simons Institute program), Section 1, p. 1.
 
-*Earlier work.* The general question is not open. Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP. What is kept here is only the polynomial algorithm for two agents and two outcomes; we found no earlier statement of it, and the hardness proofs use many outcomes.
+*Answered earlier.* The question listed here (a polynomial algorithm for a constant number of agents) was answered earlier by others: Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP.
+
+*Further result.* Further result kept here: a polynomial algorithm for two agents and two outcomes, O((m+n)mn) (paper proof; no Lean). We found no earlier statement of it; the hardness proofs use many outcomes.
 
 *The question.* "Can an optimal (in terms of maximizing expected social welfare) deterministic ex-post individually rational, dominant-strategy incentive compatible (i.e., strategy-proof), strongly budget balanced mechanism be found in polynomial time?"
 
-*The answer (in part).* The full open problem remains open for general k >= 2, |O| >= 3. What is proved here is a complete structural characterization and an exact O((m + n) m n) polynomial-time algorithm for the two-agent binary-outcome case (k = 2, |O| = 2) with arbitrary rational utilities and arbitrary nonnegative joint priors, together with a sharp counterexample showing that the unique-price-per-outcome property fails already at |O| = 3 even with a zero outside option.
+*What is here.* 
 
 *What is proved.* Lemma 1 proves that for any k = 2 deterministic ex-post IR, DSIC, SBB mechanism (f, p), the payment p(i, j) is constant on every row-and-column connected component of f^{-1}(o). Theorem 1 proves unique price per outcome for k = 2, |O| = 2 with arbitrary rational utilities. A 2x2 counterexample with uniform prior (u_1 = [[0, 1, 5], [0, -1, -4]], u_2 = [[0, 0, -4], [0, 3, 4]]) proves uniqueness fails strictly already at |O| = 3 even with a zero outside option: general mechanism f = [[1, 2], [0, 1]], p = [[0, 1], [0, 1]] achieves total welfare 12 (expected 3), while the unique best single-price-per-outcome mechanism over all 81 allocations achieves total welfare 11 (expected 11/4), gap 1/4. Corollary 1 gives the discrete Hagerty-Rogerson single posted-price algorithm for k = 2, |O| = 2 with a zero outside option in O((m + n) m n) time. Theorem 2 proves exact 6-pattern pointwise dominance (including all tie-breaking cases) in welfare and IR slack for k = 2, |O| = 2 with arbitrary rational utilities and arbitrary nonnegative joint priors, yielding an exact O((m + n) m n) algorithm verified with exact fractions.Fraction arithmetic against exhaustive brute force over all 512 allocations (360 trials, 0 mismatches).
 
@@ -8079,11 +8081,13 @@ Source: Kefeng Liu, Kaige Wei, and Hao Xu, "Two conjectures on Lorentzian polyno
 
 *Answer.* No (solved in full, disproof). Conjecture 1.1 fails for every integer s >= 595 in Counterexample 1 and every integer s >= 714 in Counterexample 2.
 
+*Lean (in part).* Assuming three facts from the literature about the genus-0 6-spin correlators (they vanish outside the allowed labels and dimension; the Pandharipande–Pixton–Zvonkine formula for primaries; the genus-0 topological recursion relation), Lean 4 with Mathlib checks that the polynomial F of eq. (1.1) of Liu–Wei–Xu (arXiv:2612.38730v1), with its κ-classes written through correlators by the pushforward formulas, is nonzero and not Lorentzian for a = (2,2,2,2,2,2,4) and every s ≥ 595, and for a = (1,3,3,3,3,3,3,3) and every s ≥ 714, so Conjecture 1.1 is false; the moduli spaces, Witten's class and the κ relations are not formalised. Assumed, not proved in Lean: (1) vanishing, the primary formula and genus-0 topological recursion, the last only at 37 listed instances (weaker than the full relation); (2) built into the definition of F: κ_k = π_*ψ^(k+1) with π*W = W, π_*(ψ^(k+1)ψ^(l+1)) = κ_kκ_l + κ_(k+l), and κ_0 = n − 2; (3) invariants under sl₂ over the rationals have the same dimension as invariants under SL₂(C); (4) the Hessian criterion of Brändén and Huh (Theorem 2.25) is taken as the definition of Lorentzian. The checks were made by AI; no person has checked them.
+
 *What is proved.* Counterexample 1 sets r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), c = 2, d = 2, l = 0, kappa_0 = 5. Evaluating the scaled Hessian on the nonnegative specialization x_1 = ... = x_6 = u/5, x_7 = v/5, y_1 = ... = y_s = w/s yields a 3 x 3 reduced Gram matrix with exact determinant det(G_s) = 25(594 - s)/(1296 s), giving det(G_594) = 0 and det(G_595) = -5/154224 < 0. Since G_s[0][0] = 27 > 0 and the leading 2 x 2 minor is -15/4 < 0, G_s has signature (2, 1) for every s >= 595; by Cauchy interlacing the full (7 + s) x (7 + s) Hessian has at least two positive eigenvalues. At s = 595, e_0 = (1,0,0) and w = (13487/21417, 1, -10710/7139) form an explicit orthogonal positive pair with q(e_0,e_0) = 27 and q(w,w) = 5/257004. Counterexample 2 sets r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), c = 3, d = 2, l = 0, kappa_0 = 6, with s_crit = 102009/143, det(G_713) = 30625/449087328 > 0, det(G_714) = -5425/42830208 < 0, and minor(0,1) = -1190105/46656 < 0. Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted across the tested range (1,585 lists, 1,874 Hessians, 0 counterexamples).
 
 *Verification.* Independently audited in `swarm6/gate/liu-wei-xu/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11323`. Exact Python verifier in `proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py`; the companion repository has a partial Lean formalisation (the arithmetic of the two counterexamples, not the full argument).
 
-*Files.* [PROOF.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/PROOF.md), [verify_counterexample.py](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py), [README.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/README.md).
+*Files.* [PROOF.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/PROOF.md), [verify_counterexample.py](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/verify_counterexample.py), [LiuWeiXuFull.lean](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/LiuWeiXuFull.lean), [STATEMENT.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/STATEMENT.md), [README.md](proofs/open-problems-solved/liu-wei-xu-witten-mixed-lorentzianity/README.md).
 
 ### 277. Does the averaged matching polynomial A_bar(G; x, -1) have only real roots? (part)
 

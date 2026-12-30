@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and five further flagship results. Of these six, 3 answer their question in full and 3 in part. One is checked in Lean in part, and four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other one is a written proof (Liu, Wei and Xu): Lean checks only finite computations for it, not the main statement. The checks were made by AI; no human referee has examined these results.
+One main result and five further flagship results. Of these six, 3 answer their question in full and 3 in part. One is checked in Lean in part, four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs, and the last (Liu, Wei and Xu) is checked in Lean in part, with three facts from the literature assumed. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -32,7 +32,7 @@ Answered in part. Lean proof of the family result. Question: Vizing, 1976; Bollo
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
-Answered in full. Written proof; Lean checks only finite computations, not the main statement. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6. In the companion repository, Lean checks the arithmetic of the two counterexamples, not the full argument.
+Answered in full. Lean proof in part: assuming three facts from the literature about the correlators, Lean checks that both counterexamples are not Lorentzian; the geometry is not formalised. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6.
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 

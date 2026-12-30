@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6012 items, 11371 records.
+6013 items, 11373 records.
 
 | State | Items |
 |---|---:|
@@ -15,7 +15,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | partial | 111 |
 | changed | 296 |
 | repair | 33 |
-| failed | 10 |
+| failed | 11 |
 | open | 34 |
 
 ## changed
@@ -323,6 +323,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `conitzer-optimal-deterministic-sbb` | Problem 268 counted as answered earlier | source-check | 2026-12-30 16:21 | claude-sonnet-5-6 | fail | 3 |
 | `grimmer-shu-wang-randomized-gd-exponent` | Priority check of the Problem 261 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `hashemi-finite-free-stam-spectrum` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
 | `jin-tao-personalized-bivalued-efx-po` | Priority check of the Problem 260 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
@@ -3044,7 +3045,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `b-conjecture-hereditary-convexity` | Prior work and published wording: disproof of hereditary convexity (Question 15 of arXiv:2506.16941v1) | source-check | 2026-12-30 15:30 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `b-conjecture-hereditary-convexity-lean` | Lean 4 formalisation of the Ball-body obstruction to hereditary convexity and of a disproof of Question 15 of arXiv:2506.16941v1 (BConj.theorem1, corollary2, question15_false) | lean | 2026-12-30 15:30 | claude-sonnet-5-6 | pass-with-changes | 1 |
-| `conitzer-optimal-deterministic-sbb` | Priority check of the Problem 268 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `gordeev-bollobas-meir-3d-tsp` | Theorem 1 upper bound S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 for Gordeev 3D Bollobas-Meir TSP (arXiv:2611.03403, Problem 270) | proof-read | 2026-12-29 18:16 | gemini-helium-medium | partial | 1 |
 | `han-stern-shifted-hankel-nonvanishing` | Han (2026) Conjectures 5.1 and 5.2 (arXiv:2612.26228v3, Sec. 5.1): sufficiency proof of Conjecture 5.2 for all a >= 0 and computational checks (Problem 278) | proof-read | 2026-12-29 18:47 | gemini-helium-medium | partial | 1 |
 | `hoang-raschel-cone-vanishing-drift` | Vanishing-drift cone survival conjecture (arXiv:2612.30979v1): Theorem A (product orthants) and Theorem B (Weyl chambers A_{n-1}, B_n, D_n) (Problem 272) | proof-read | 2026-12-29 18:25 | gemini-helium-medium | partial | 1 |
@@ -3052,6 +3052,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `kunisky-volumetric-zone-gaussian-minima` | Priority check of the Problem 266 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `list-edge-coloring-conjecture` | List Edge-Coloring Conjecture, family G_p: prior work and public wording | source-check | 2026-12-30 15:46 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `list-edge-coloring-gp-lean` | Lean 4 formalisation of Theorem 1 and Corollary 2 for G_p (ListEdge.theorem1, ListEdge.corollary2) | lean | 2026-12-30 15:46 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `liu-wei-xu-witten-mixed-lorentzianity-lean` | Lean 4 formalisation (in part) of the Liu-Wei-Xu counterexamples to Conjecture 1.1 (Problem 276) | lean | 2026-12-30 16:11 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `mira-albanes-tanh-matching-real-rooted` | Real-rootedness of the averaged matching polynomial A_bar(G; x, -1) (arXiv:2612.29742v1, Conjecture 6.6): three infinite families and C_4 Branden SOS identities (Problem 277) | proof-read | 2026-12-29 18:42 | gemini-helium-medium | partial | 1 |
 | `monograph/chapter-4/as-an-introduction` | Chapter 4, What keeps prices right, read cold as an introduction to its subject | proof-read | 2026-12-25 16:51 | claude-opus-5-6 | pass-with-changes | 1 |
 | `package-23-two-state-criterion` | When do finite two-state potential games follow the planner? (criterion, Theorem 4, Propositions P, R, S, Lean files) | proof-read | 2026-12-30 14:58 | claude-sonnet-5-6 | pass-with-changes | 1 |

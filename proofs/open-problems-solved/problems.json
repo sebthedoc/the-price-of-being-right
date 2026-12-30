@@ -4608,7 +4608,7 @@
     "question": "In arXiv:2610.08795v1 [cs.GT] (1 June 2026; originally Fall 2015 Simons Institute program), Vincent Conitzer asks (Section 1, p. 1) whether an optimal (expected-welfare-maximizing) deterministic ex-post individually rational, dominant-strategy incentive compatible, strongly budget-balanced mechanism can be found in polynomial time for a constant number of agents and explicitly enumerated types and outcomes.",
     "source": "Vincent Conitzer",
     "place": "arXiv:2610.08795v1 [cs.GT] (1 June 2026), Section 1, p. 1",
-    "answer": "Earlier work: the general question is not open. Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP. What is kept here is only the polynomial algorithm for two agents and two outcomes; we found no earlier statement of it, and the hardness proofs use many outcomes. For two agents and two outcomes, Theorem 2 gives an O((m+n)mn) algorithm for arbitrary rational utilities and nonnegative priors (paper proof; no Lean).",
+    "answer": "The question listed here (a polynomial algorithm for a constant number of agents) was answered earlier by others: Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP. Further result kept here: a polynomial algorithm for two agents and two outcomes, O((m+n)mn) (paper proof; no Lean). We found no earlier statement of it; the hardness proofs use many outcomes. Proofs: PROOF.md.",
     "theorems": [
       "paper-only: Lemma 1 (component-level payment constancy for k=2 deterministic ex-post IR, DSIC, SBB mechanisms)",
       "paper-only: Theorem 1 (unique price per outcome for k=2, |O|=2, arbitrary rational utilities)",
@@ -4618,7 +4618,8 @@
     ],
     "edition": "v53.203",
     "main": "PROOF.md",
-    "part": true
+    "part": false,
+    "earlier": "Conitzer, 13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf"
   },
   {
     "name": "alon-specht-comparison-two-thirds",
@@ -4732,13 +4733,16 @@
     "question": "In arXiv:2612.38730v1 [math.AG] (cross-listed math.CO, 23 Dec 2026), Conjecture 1.1, p. 3, Liu, Wei, and Xu conjecture that the generating polynomial F_{g,a;s,l}^{(r)}(x_1, ..., x_n, y_1, ..., y_s, z_1, ..., z_l) of mixed intersection numbers of Witten's r-spin class with psi-, kappa-, and Hodge classes is Lorentzian for all s, l >= 0.",
     "source": "Kefeng Liu, Kaige Wei, and Hao Xu",
     "place": "arXiv:2612.38730v1 [math.AG] (23 Dec 2026), Conjecture 1.1, p. 3",
-    "answer": "No (full disproof, independently audited in swarm6/gate/liu-wei-xu/GATE.md, verdict PASS, 29 December 2026; ledger V-11323; no Lean 4 formalisation yet). Counterexample 1: r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), c = 2, d = 2, l = 0, kappa_0 = 5 breaks Lorentzianity for every integer s >= 595, with exact reduced Gram determinant det(G_s) = 25(594 - s)/(1296 s) < 0 (det(G_594) = 0, det(G_595) = -5/154224) and explicit orthogonal positive pair e_0 = (1,0,0), w = (13487/21417, 1, -10710/7139) giving q(e_0,e_0) = 27 and q(w,w) = 5/257004 at s = 595. Counterexample 2: r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), c = 3, d = 2, l = 0, kappa_0 = 6 breaks for every s >= 714 (s_crit = 102009/143, det(G_713) = 30625/449087328 > 0, det(G_714) = -5425/42830208 < 0, minor(0,1) = -1190105/46656 < 0). Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted in the tested range (1,585 lists, 1,874 Hessians, 0 counterexamples).",
+    "answer": "No (full disproof, independently audited in swarm6/gate/liu-wei-xu/GATE.md, verdict PASS, 29 December 2026; ledger V-11323). Counterexample 1: r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), c = 2, d = 2, l = 0, kappa_0 = 5 breaks Lorentzianity for every integer s >= 595, with exact reduced Gram determinant det(G_s) = 25(594 - s)/(1296 s) < 0 (det(G_594) = 0, det(G_595) = -5/154224) and explicit orthogonal positive pair e_0 = (1,0,0), w = (13487/21417, 1, -10710/7139) giving q(e_0,e_0) = 27 and q(w,w) = 5/257004 at s = 595. Counterexample 2: r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), c = 3, d = 2, l = 0, kappa_0 = 6 breaks for every s >= 714 (s_crit = 102009/143, det(G_713) = 30625/449087328 > 0, det(G_714) = -5425/42830208 < 0, minor(0,1) = -1190105/46656 < 0). Pure genus-0 descendant polynomials (s = l = 0) remained unrefuted in the tested range (1,585 lists, 1,874 Hessians, 0 counterexamples). Lean in part: Assuming three facts from the literature about the genus-0 6-spin correlators (they vanish outside the allowed labels and dimension; the Pandharipande–Pixton–Zvonkine formula for primaries; the genus-0 topological recursion relation), Lean 4 with Mathlib checks that the polynomial F of eq. (1.1) of Liu–Wei–Xu (arXiv:2612.38730v1), with its κ-classes written through correlators by the pushforward formulas, is nonzero and not Lorentzian for a = (2,2,2,2,2,2,4) and every s ≥ 595, and for a = (1,3,3,3,3,3,3,3) and every s ≥ 714, so Conjecture 1.1 is false; the moduli spaces, Witten's class and the κ relations are not formalised. Assumed, not proved in Lean: (1) vanishing, the primary formula and genus-0 topological recursion, the last only at 37 listed instances (weaker than the full relation); (2) built into the definition of F: κ_k = π_*ψ^(k+1) with π*W = W, π_*(ψ^(k+1)ψ^(l+1)) = κ_kκ_l + κ_(k+l), and κ_0 = n − 2; (3) invariants under sl₂ over the rationals have the same dimension as invariants under SL₂(C); (4) the Hessian criterion of Brändén and Huh (Theorem 2.25) is taken as the definition of Lorentzian. The checks were made by AI; no person has checked them.",
     "theorems": [
-      "paper-only: Counterexample 1 (r = 6, g = 0, n = 7, a = (2,2,2,2,2,2,4), l = 0, kappa_0 = 5): det(G_s) = 25(594 - s)/(1296 s) < 0 for all s >= 595; explicit orthogonal positive pair at s = 595",
-      "paper-only: Counterexample 2 (r = 6, g = 0, n = 8, a = (1,3,3,3,3,3,3,3), l = 0, kappa_0 = 6): s_crit = 102009/143; fails for all s >= 714"
+      "LiuWeiXuFull.counterexample₁",
+      "LiuWeiXuFull.counterexample₂",
+      "LiuWeiXuFull.conjecture_false₁",
+      "LiuWeiXuFull.conjecture_false₂",
+      "paper-only: the geometry (moduli spaces, Witten class, kappa relations) and the three facts about the correlators are assumed, not proved in Lean"
     ],
     "edition": "v53.212",
-    "main": "PROOF.md"
+    "main": "LiuWeiXuFull.lean"
   },
   {
     "name": "mira-albanes-tanh-matching-real-rooted",

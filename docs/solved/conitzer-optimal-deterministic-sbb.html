@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design</title>
+  <title>Problem 268: A polynomial algorithm for the two-outcome case (question answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design">
-  <meta property="og:description" content="A polynomial algorithm for two agents and two outcomes; the general question is NP-hard (Conitzer, June 2026).">
+  <meta property="og:title" content="Problem 268: A polynomial algorithm for the two-outcome case (question answered earlier by others)">
+  <meta property="og:description" content="The question was answered earlier by others (NP-hard, Conitzer, June 2026); kept here: an algorithm for two agents and two outcomes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/conitzer-optimal-deterministic-sbb.html">
-  <meta name="description" content="A polynomial algorithm for two agents and two outcomes; the general question is NP-hard (Conitzer, June 2026).">
+  <meta name="description" content="The question was answered earlier by others (NP-hard, Conitzer, June 2026); kept here: an algorithm for two agents and two outcomes.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,15 +99,16 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 268</nav>
-<h1>Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.203 &nbsp; &middot; &nbsp; Vincent Conitzer, 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/README.md">README.md</a></p>
-<section class="section-card"><h2>Earlier work</h2>
-<p>The general question is not open. Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP. What is kept here is only the polynomial algorithm for two agents and two outcomes; we found no earlier statement of it, and the hardness proofs use many outcomes.</p>
+<h1>Problem 268: A polynomial algorithm for the two-outcome case (question answered earlier by others)</h1>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &nbsp; Edition v53.203 &nbsp; &middot; &nbsp; Vincent Conitzer, 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/README.md">README.md</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>The question listed here (a polynomial algorithm for a constant number of agents) was answered earlier by others: Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP.</p>
+<p>Further result kept here: a polynomial algorithm for two agents and two outcomes, O((m+n)mn) (paper proof; no Lean). We found no earlier statement of it; the hardness proofs use many outcomes.</p>
 </section>
 <section class="section-card"><h2>The question</h2>
 <p>In &ldquo;Open problem: Computing the optimal deterministic budget-balanced mechanism&rdquo; (arXiv:2610.08795v1 [cs.GT], submitted 1 June 2026; originally prepared for the Fall 2015 Simons Institute program), Vincent Conitzer asks (Section 1, p. 1): given a constant-size set of agents {1, &hellip;, k}, finite explicitly enumerated type sets &Theta;<sub>i</sub> with a joint prior P, a finite set of outcomes O, and rational utilities u<sub>i</sub> : &Theta;<sub>i</sub> &times; O &rarr; Q, &ldquo;Can an optimal (in terms of maximizing expected social welfare) deterministic ex-post individually rational, dominant-strategy incentive compatible (i.e., strategy-proof), strongly budget balanced mechanism be found in polynomial time?&rdquo;</p>
 </section>
-<section class="section-card"><h2>The answer (in part)</h2>
+<section class="section-card"><h2>Further result kept here</h2>
 <p>The full open problem remains open for general k &ge; 2, |O| &ge; 3. What is proved here is a complete structural characterization and an exact O((m + n) m n) polynomial-time algorithm for the two-agent binary-outcome case (k = 2, |O| = 2) with arbitrary rational utilities and arbitrary nonnegative joint priors, together with a sharp counterexample showing that the unique-price-per-outcome property fails already at |O| = 3 even with a zero outside option.</p>
 </section>
 <section class="section-card"><h2>What is proved</h2>
