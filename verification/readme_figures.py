@@ -21,7 +21,7 @@ import datetime, hashlib, html, importlib.util, json, pathlib, re, subprocess, s
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import site_pages
+import check_open_problems, site_pages
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -146,12 +146,17 @@ def counts():
     kinds = re.findall(r'<tr data-kind="([a-z]+)"', (ROOT / 'docs/solved-problems.html').read_text(encoding='utf-8'))
     c = {k: kinds.count(k) for k in ('whole', 'part', 'earlier', 'withdrawn')}
     cases = len(re.findall(r'<tr id="disagreement-\d+"', (ROOT / 'docs/disagreements.html').read_text(encoding='utf-8')))
+    listed = json.loads((ROOT / 'proofs/open-problems-solved/problems.json').read_text(encoding='utf-8'))
+    c['written'] = sum(check_open_problems.written(x) and not (x.get('earlier') or x.get('withdrawn')) for x in listed)
     for p in sorted((ROOT / 'docs').glob('*.html')):
+        for x in re.findall(r'\b(\d+) of them have a written proof only', ' '.join(re.findall(r'content="[^"]*"', p.read_text(encoding='utf-8')))):
+            if int(x) != c['written']:
+                sys.exit('%s: a description says %s have a written proof only, problems.json has %d' % (p.name, x, c['written']))
         for m in re.finditer(r'content="[^"]*"', p.read_text(encoding='utf-8')):
             for x in re.findall(r'\b(\d+) (?:solved open problems|Lean-checked open-problem results)', m.group()):
                 if int(x) != c['whole'] + c['part']:
                     sys.exit('%s: a description says %s solved, the list has %d' % (p.name, x, c['whole'] + c['part']))
-    return {'solved': c['whole'] + c['part'], 'solved_full': c['whole'], 'solved_part': c['part'], 'earlier': c['earlier'],
+    return {'solved': c['whole'] + c['part'], 'solved_full': c['whole'], 'solved_part': c['part'], 'solved_written': c['written'], 'earlier': c['earlier'],
             'withdrawn': c['withdrawn'], 'entries': len(kinds), 'cases': cases}
 
 
@@ -221,7 +226,7 @@ def main(a):
         count_pages()
     f, out, seen = figures(), [], 0
     own = [x for x in site_pages.OWN if (ROOT / x).exists()]   # they carry the marks, and site_pages.py makes their pages
-    for page in [x for x in PAGES if x[5:] not in [site_pages.OWN[y][0] for y in own]] + own:
+    for page in [x for x in PAGES if x[5:] not in [site_pages.OWN[y][0] for y in own if site_pages.OWN[y][0] not in site_pages.HAND]] + own:
         s = (ROOT / page).read_text(encoding='utf-8')
         if s.count('<!--n:') != len(MARK.findall(s)) or s.count('<!--/n-->') != len(MARK.findall(s)):
             sys.exit(page + ': a mark is not closed')
