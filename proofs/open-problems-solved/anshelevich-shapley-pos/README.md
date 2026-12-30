@@ -32,3 +32,5 @@ The general `O(1)` upper bound conjecture for undirected Shapley network design 
 
 - `PROOF.md`: full report (public copy sanitized of local home-directory paths, `SHA-256 121927cfd45c55c34f821d0454e82661a4b0753a7da8ee4ffa2f4b3923d6e252`; audited source `SHA-256 1bba7e0b5e9392c5bce6c57fba2659553d1685685d8a53931c9d38e73014e97b`).
 - `certify_34543.py`: exact zero-float Python `fractions.Fraction` certificate script (public copy sanitized of local `sys.path` home directory, `SHA-256 47b011af3a17b55e295ca4c926221f3a44a7429ff002d36c422ce77a24f843c3`; audited source `SHA-256 34706b314625f58c86a4051ee472830060804d0c477fb9fedac61687becb340a`).
+
+Companion package: [github.com/sebthedoc/anshelevich-shapley-pos](https://github.com/sebthedoc/anshelevich-shapley-pos) (Zenodo DOI [10.5281/zenodo.25773153](https://doi.org/10.5281/zenodo.25773153)).

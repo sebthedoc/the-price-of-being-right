@@ -21,3 +21,5 @@ Files:
 - `PROOF.md`: complete analytic disproof for all `p` in `(1, inf) \ {2}` and numerical summary.
 - `verify_chares.py`: interval-arithmetic (`mpmath.iv`) certification script (certifies `p = 3/2`; `p = 3, 4` return `INCONCLUSIVE` at `n_left = 2400`).
 - `verify_independent.py`: independent 50-digit `mpmath` check comparing 4th-order central finite differences against analytic moments.
+
+Companion package: [github.com/sebthedoc/pirau-chares-disproof](https://github.com/sebthedoc/pirau-chares-disproof) (Zenodo DOI [10.5281/zenodo.25768751](https://doi.org/10.5281/zenodo.25768751)).

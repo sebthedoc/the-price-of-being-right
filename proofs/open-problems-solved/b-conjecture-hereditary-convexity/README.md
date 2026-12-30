@@ -30,3 +30,5 @@ Disproof of hereditary convexity for even C^2 log-concave measures (Question 15,
 ## Files
 
 - `PROOF.md`: public copy of the audited report (sanitized of temporary workspace path and annotated with the gate's citation-numbering and September 2026 literature context notes; audited source `.rct-incoming/hunter-m5-b-conjecture-2004/REPORT.md`, SHA-256 `9fdc3bf3a46819905019ba631476e0311e3c497ec70448b78c77b5b02e918b87`).
+
+Companion package: [github.com/sebthedoc/b-conjecture-hereditary-convexity](https://github.com/sebthedoc/b-conjecture-hereditary-convexity) (Zenodo DOI [10.5281/zenodo.25773304](https://doi.org/10.5281/zenodo.25773304)).

@@ -21,3 +21,5 @@ At `n = 3`, we establish three self-contained analytic results:
 - Theorem 2 and Proposition 3: the mixed uniform-plus-atom unimodal law `F_{p,m} = (1 - p) U([0, 1]) + p delta_m` is 3-CM if and only if `m = 1/2`, `p <= 1/3`, or `p = 1`. For `(1 - p) U([0, 1]) + p U([s, t])` with `p in (0, 1/3)`, `3 mu - t > 0`, and `3 mu - s <= 1`, the condition `2p ln((3 mu - s)/(3 mu - t)) <= (1 - p)(t - s)` is sufficient for 3-CM.
 
 Full necessary and sufficient conditions for general bounded unimodal distributions remain open.
+
+Companion package: [github.com/sebthedoc/puccetti-wang-cm](https://github.com/sebthedoc/puccetti-wang-cm) (Zenodo DOI [10.5281/zenodo.25771014](https://doi.org/10.5281/zenodo.25771014)).

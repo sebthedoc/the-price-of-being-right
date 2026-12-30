@@ -22,3 +22,5 @@ python3 verify_counterexample.py
 ```
 
 Uses Python 3 standard library only and runs in under 1 second with exact `fractions.Fraction` arithmetic. See [`PROOF.md`](PROOF.md) for the full writeup.
+
+Companion package: [github.com/sebthedoc/liu-wei-xu-disproof](https://github.com/sebthedoc/liu-wei-xu-disproof) (Zenodo DOI [10.5281/zenodo.25767781](https://doi.org/10.5281/zenodo.25767781)).
