@@ -1205,3 +1205,35 @@ details.chapter > summary h2 {
   font-size: 1.2rem;
   margin-top: 2rem;
 }
+
+/* flagship results, at the top of the Results and Open problems solved pages */
+.flagship { margin: 1.2rem 0 2.2rem; }
+.flagship h2 { margin-top: 0; }
+.flag-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; list-style: none; padding: 0; margin: 0 0 0.8rem; }
+.flag-counts li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.6rem; text-align: center; font-size: 0.88rem; line-height: 1.3; color: var(--muted); }
+.flag-counts b { display: block; font-size: 2.2rem; line-height: 1.15; font-weight: 700; color: var(--accent); }
+.flag-counts li:first-child { border: 2px solid var(--accent); background: var(--accent-soft); }
+.flag-sum { font-size: 0.92rem; color: var(--muted); }
+.flag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.flag-card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.flag-card p { margin: 0 0 0.55rem; }
+.flag-main { border: 2px solid var(--accent); border-left-width: 8px; padding: 1.2rem 1.3rem; margin: 0 0 0.9rem; }
+.flag-label { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+.flag-statement { font-size: 1.04rem; line-height: 1.4; }
+.flag-main .flag-statement { font-size: 1.45rem; line-height: 1.35; }
+.flag-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.flag-tag { font-size: 0.76rem; padding: 0.1rem 0.55rem; border: 1px solid var(--border); border-radius: 999px; }
+.flag-whole { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+.flag-part { background: var(--warn-bg); border-color: var(--warn-border); }
+.flag-source, .flag-note { font-size: 0.88rem; line-height: 1.45; }
+.flag-source { color: var(--muted); }
+.flag-card .flag-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: auto 0 0; padding-top: 0.2rem; }
+.flag-links a { font-size: 0.86rem; padding: 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; }
+@media (max-width: 680px) {
+  .flag-grid { grid-template-columns: minmax(0, 1fr); }
+  .flag-counts { gap: 0.45rem; }
+  .flag-counts li { font-size: 0.78rem; padding: 0.55rem 0.3rem; }
+  .flag-counts b { font-size: 1.7rem; }
+  .flag-main { padding: 0.9rem 0.9rem; }
+  .flag-main .flag-statement { font-size: 1.2rem; }
+}

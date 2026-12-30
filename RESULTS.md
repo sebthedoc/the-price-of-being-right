@@ -1,5 +1,81 @@
 # Results
 
+## Flagship results
+
+One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part and 8 are written proofs without Lean. The checks were made by AI; no human referee has examined these results.
+
+### Main result
+
+The Nash risk-sharing equilibrium is unique with three agents, but with four or more agents and at least three states it need not be.
+
+Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and Stochastics*, 2017. The article left uniqueness for three or more agents open. Lean checks the three-agent uniqueness and a four-agent example with three equilibria; that the equations describe equilibrium is a theorem of the article, cited and not formalised. Some cases with equal risk tolerances are still open.
+
+[Page](docs/solved/ak-4agent-disproof.html), [GitHub](https://github.com/sebthedoc/risk-sharing-nonuniqueness), [Zenodo](https://doi.org/10.5281/zenodo.25693270)
+
+### Flagship 1 of 8
+
+In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
+
+Answered in part. Written proof, no Lean. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound (2.245 in the peer-reviewed literature, 2.334 in a December 2026 Lean formalisation by others). The exact worst case remains open.
+
+[Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
+
+### Flagship 2 of 8
+
+In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.
+
+Answered in part. Written proof, no Lean. Question: K. Purbhoo, 2026. The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695.
+
+[Page](docs/solved/purbhoo-negative-correlation-spanning-forests.html), [GitHub](https://github.com/sebthedoc/purbhoo-four-thirds), [Zenodo](https://doi.org/10.5281/zenodo.25767707)
+
+### Flagship 3 of 8
+
+The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.
+
+Answered in part. Written proof, no Lean. Question: Vizing, 1976; Bollobás and Harris, 1985. The general conjecture remains open.
+
+[Page](docs/solved/list-edge-coloring-conjecture.html), [GitHub](https://github.com/sebthedoc/list-edge-coloring-gp), [Zenodo](https://doi.org/10.5281/zenodo.25774111)
+
+### Flagship 4 of 8
+
+An even log-concave measure with a smooth density need not be hereditarily convex, not even after a linear change of variables.
+
+Answered in part. Written proof, no Lean. Question: Cordero-Erausquin and Eskenazis, 2025. This answers the question on hereditary convexity. It does not refute the (B)-conjecture.
+
+[Page](docs/solved/b-conjecture-hereditary-convexity.html), [GitHub](https://github.com/sebthedoc/b-conjecture-hereditary-convexity), [Zenodo](https://doi.org/10.5281/zenodo.25773304)
+
+### Flagship 5 of 8
+
+The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2^(-k/2), in every degree.
+
+Answered in full. Written proof, no Lean. Question: B. Hashemi, 2026. Proves both the conjecture and the accompanying symmetry remark.
+
+[Page](docs/solved/hashemi-finite-free-stam-spectrum.html), [GitHub](https://github.com/sebthedoc/hashemi-stam-spectrum), [Zenodo](https://doi.org/10.5281/zenodo.25767738)
+
+### Flagship 6 of 8
+
+The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
+
+Answered in full. Written proof, no Lean. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6.
+
+[Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
+
+### Flagship 7 of 8
+
+The scaled universal barrier of the three-dimensional *p*-norm cone is not self-concordant for any finite *p* > 1 other than 2, so Chares’s conjecture is false.
+
+Answered in full. Written proof, no Lean. Question: Chares’s conjecture, as stated by Pirau and Hildebrand, 2026. Whether another barrier attains the same parameter remains open.
+
+[Page](docs/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html), [GitHub](https://github.com/sebthedoc/pirau-chares-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25768751)
+
+### Flagship 8 of 8
+
+For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.
+
+Answered in part. Written proof, no Lean. Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open.
+
+[Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
+
 ## What we have found about prices
 
 A price that is kept right by people who are paid for it cannot be exactly right, and in a precise model we can say how wrong it must stay: the mean square of its error is twice what the means to correct it cost. A price can be so hard to beat that each trader, knowing one part of the value, is typically ahead of it by only one per cent, and still be wrong by seven. Better means of correction can end in the worst price. Adding investors does not remove a mistake that they share. A gap can stay open in full view because it closes too slowly to pay anybody for waiting. And no test on the returns of one thing alone can certify that its price is right.
