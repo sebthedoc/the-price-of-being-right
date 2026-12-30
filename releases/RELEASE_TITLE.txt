@@ -1,1 +1,1 @@
-Edition v53.238: Problem 254 revised: the criterion for two-state potential games is now checked in Lean
+Edition v53.239: correction on Question 15 (answered earlier by Zhen Wang); Lean files for two results

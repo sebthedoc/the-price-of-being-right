@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part, and two (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone) have a Lean proof. The other six are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and three have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and three (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed) have Lean proofs. The other four are written proofs: for two of them Lean checks only finite computations, not the main statement, and two have no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -12,7 +12,7 @@ Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and
 
 [Page](docs/solved/ak-4agent-disproof.html), [GitHub](https://github.com/sebthedoc/risk-sharing-nonuniqueness), [Zenodo](https://doi.org/10.5281/zenodo.25693270)
 
-### Flagship 1 of 8
+### Flagship 1 of 7
 
 In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
 
@@ -20,7 +20,7 @@ Answered in part. Written proof, no Lean. Question: Anshelevich and coauthors, 2
 
 [Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
 
-### Flagship 2 of 8
+### Flagship 2 of 7
 
 In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.
 
@@ -28,7 +28,7 @@ Answered in part. Written proof; Lean checks only finite computations, not the m
 
 [Page](docs/solved/purbhoo-negative-correlation-spanning-forests.html), [GitHub](https://github.com/sebthedoc/purbhoo-four-thirds), [Zenodo](https://doi.org/10.5281/zenodo.25767707)
 
-### Flagship 3 of 8
+### Flagship 3 of 7
 
 The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.
 
@@ -36,15 +36,7 @@ Answered in part. Written proof, no Lean. Question: Vizing, 1976; Bollobás and 
 
 [Page](docs/solved/list-edge-coloring-conjecture.html), [GitHub](https://github.com/sebthedoc/list-edge-coloring-gp), [Zenodo](https://doi.org/10.5281/zenodo.25774111)
 
-### Flagship 4 of 8
-
-An even log-concave measure with a smooth density need not be hereditarily convex, not even after a linear change of variables.
-
-Answered in part. Written proof, no Lean. Question: Cordero-Erausquin and Eskenazis, 2025. This answers the question on hereditary convexity. It does not refute the (B)-conjecture.
-
-[Page](docs/solved/b-conjecture-hereditary-convexity.html), [GitHub](https://github.com/sebthedoc/b-conjecture-hereditary-convexity), [Zenodo](https://doi.org/10.5281/zenodo.25773304)
-
-### Flagship 5 of 8
+### Flagship 4 of 7
 
 The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2^(-k/2), in every degree.
 
@@ -52,7 +44,7 @@ Answered in full. Lean proof of the conjecture. Question: B. Hashemi, 2026. Conj
 
 [Page](docs/solved/hashemi-finite-free-stam-spectrum.html), [GitHub](https://github.com/sebthedoc/hashemi-stam-spectrum), [Zenodo](https://doi.org/10.5281/zenodo.25767738)
 
-### Flagship 6 of 8
+### Flagship 5 of 7
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
@@ -60,7 +52,7 @@ Answered in full. Written proof; Lean checks only finite computations, not the m
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 
-### Flagship 7 of 8
+### Flagship 6 of 7
 
 The scaled universal barrier of the three-dimensional *p*-norm cone is not self-concordant for any finite *p* > 1 other than 2, so Chares’s conjecture is false.
 
@@ -68,11 +60,11 @@ Answered in full. Lean proof of the disproof. Question: Chares’s conjecture, a
 
 [Page](docs/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html), [GitHub](https://github.com/sebthedoc/pirau-chares-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25768751)
 
-### Flagship 8 of 8
+### Flagship 7 of 7
 
 For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.
 
-Answered in part. Written proof; Lean checks a lemma and computations, not the main statement. Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. In the companion repository, Lean checks Lemma 1 and the counterexample values, not the main statement.
+Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 

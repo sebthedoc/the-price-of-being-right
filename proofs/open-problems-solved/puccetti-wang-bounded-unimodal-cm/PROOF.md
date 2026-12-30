@@ -57,7 +57,7 @@ Origin of Phi_{a,b,L}: The piecewise-linear profile was read directly from the L
 
 For comparison, the elementary step-function dual witness for disjoint intervals A = [s, t] and B = [3 mu - 2t, 3 mu - 2s] gives
   1_A(x_1) + 1_A(x_2) + 1_A(x_3) - 1_B(x_1) - 1_B(x_2) - 1_B(x_3) <= 1
-on {x_1 + x_2 + x_3 = 3 mu}, yielding the necessary condition P(A) - P(B) <= 1/3. For F = (1 - p) U([0, 1]) + p U([s, t]) with w = t - s and B subset [0, 1] disjoint from A, this reads p <= (1/3 + w)/(1 + w). Corollary 1 is strictly stronger (see Section 5).
+on {x_1 + x_2 + x_3 = 3 mu}, yielding the necessary condition P(A) - P(B) <= 1/3. For F = (1 - p) U([0, 1]) + p U([s, t]) with w = t - s and B subset [0, 1] disjoint from A, this reads p <= (1/3 + w)/(1 + w). On the cases tabulated in Section 5 where A and B are disjoint, the optimised Phi bound is smaller than this step bound.
 
 ## 4. Exact Analytic Certificates for Non-3-CM Bounded Unimodal Densities
 
@@ -85,7 +85,7 @@ All integrals below are evaluated in exact rational arithmetic via `swarm6/pucce
    - On [1/10, 2/10]: setting u = v - 1/10, Phi = 10u - 1, tri = 10 - 100u, integral = -1/3.
    - Thus E_{tri}[Phi(X - 3/5)] = -2/3.
    - Total: E[Phi(X - 3/5)] = (1/2)(7/20) + (1/2)(-2/3) = -19/120 (approx -0.158333) < 0.
-   Hence F_3 is not 3-CM. (Moreover, since Phi_{a,b,L} is bounded and continuous, any C^infty unimodal smoothing of F_3 sufficiently close in weak topology is also not 3-CM.)
+   Hence F_3 is not 3-CM. (Moreover, the set of 3-CM laws is weakly closed, so any C^infty unimodal smoothing of F_3 sufficiently close in weak topology is also not 3-CM. Paper argument, not formalised: if 3-CM laws tend weakly to F_3, their couplings are tight, so the centres are bounded, and a subsequential limit is a 3-CM coupling of F_3, a contradiction. In Lean this is proved only for supports in a fixed compact interval.)
 
 ## 5. Exact Comparison on (1 - p) U([0, 1]) + p U([m - w/2, m + w/2])
 
@@ -99,7 +99,7 @@ In `swarm6/puccetti-wang-cm/opt_phi_compare.py` we compare the mean bound p_mean
 | 0.10 | 0.60 | 1.0000 | 0.3939 | 0.3748 | 0.3796 | (0.018, 0.021, 0.49) |
 | 0.10 | 0.70 | 0.8333 | 0.3939 | 0.3705 | 0.3837 | (0.108, 0.109, 0.36) |
 | 0.10 | 0.80 | 0.5556 | 0.3939 | 0.3711 | 0.3855 | (0.198, 0.198, 0.21) |
-| 0.15 | 0.60 | 1.0000 | 0.4203 | 0.4492 | 0.5120 | (0.030, 0.030, 0.48) |
+| 0.15 | 0.60 | 1.0000 | (overlaps) | 0.4492 | 0.5120 | (0.030, 0.030, 0.48) |
 | 0.15 | 0.70 | 0.8333 | 0.4203 | 0.3923 | 0.4047 | (0.084, 0.085, 0.41) |
 | 0.15 | 0.80 | 0.5556 | 0.4203 | 0.3924 | 0.4026 | (0.194, 0.195, 0.23) |
 | 0.20 | 0.60 | 1.0000 | (overlaps) | 0.5740 | 0.6223 | (0.077, 0.077, 0.40) |
@@ -111,7 +111,7 @@ In `swarm6/puccetti-wang-cm/opt_phi_compare.py` we compare the mean bound p_mean
 
 Two structural observations stand out:
 - At the boundary, the optimal dual witness collapses to the two-parameter family a = b with 2a + L = mu (so the left ramp runs from x = 0 to x = mu - 2a).
-- Even when A and B overlap (e.g. w = 0.20, m = 0.60 or w = 0.30, m = 0.70), where the naive step-function witness does not apply, Phi_{a,b,L} remains tighter than the M = 80 outer LP relaxation (whose bin-width slack allows a mean shift of about 1/M). For example, at w = 0.15, m = 0.60, p = 0.48, mu = 0.5480, Corollary 1 certifies non-3-CM with E[Phi_{0.0321, 0.0455, 0.4540}] = -0.023508 (Monte Carlo cross-check -0.023597).
+- Even when A and B overlap (e.g. w = 0.15, m = 0.60, w = 0.20, m = 0.60 or w = 0.30, m = 0.70), where the naive step-function witness does not apply, Phi_{a,b,L} remains tighter than the M = 80 outer LP relaxation (whose bin-width slack allows a mean shift of about 1/M). For example, at w = 0.15, m = 0.60, p = 0.48, mu = 0.5480, Corollary 1 certifies non-3-CM with E[Phi_{0.0321, 0.0455, 0.4540}] = -0.023508 (Monte Carlo cross-check -0.023597).
 
 ## 6. Exact IFF Theorem (Uniform + Atom) and Constructive Sufficient Condition
 

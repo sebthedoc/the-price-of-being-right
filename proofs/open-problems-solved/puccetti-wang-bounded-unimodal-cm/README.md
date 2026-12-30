@@ -3,7 +3,7 @@
 - Status: solved in part (`part`, `q-fin`/`math.PR`, Sig 5/5)
 - Source: Giovanni Puccetti and Ruodu Wang, "Extremal Dependence Concepts", Statistical Science 30(4), 2015, pp. 485-517, `arXiv:1512.03232`, Section 5, Open Question (i) (PDF p. 32)
 - Edition: `v53.227`
-- Verification: independently audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, 29 December 2026; ledger `V-11338`). The companion repository has a partial Lean formalisation (Lemma 1 and the counterexample values, not the main statement).
+- Verification: independently audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, 29 December 2026; ledger `V-11338`). `PuccettiWang.lean` (statements in `STATEMENT.md`): Lean 4 with Mathlib (v4.36.0; only propext, Classical.choice, Quot.sound) checks, for n = 3: the inequality for Phi_{a,b,L} and the resulting necessary condition for 3-complete mixability of laws with finite mean, which is strictly stronger than the mean condition; that the three bounded unimodal densities F_1, F_2, f_3 satisfy the mean condition and are not 3-completely mixable; that (1-p)U([0,1]) + p delta_m with p > 1/3, p < 1 and m != 1/2 is not 3-completely mixable; and, assuming the published Wang-Wang theorem on monotone densities (a hypothesis, not proved in Lean), the full 'if and only if' of Theorem 2 and the sufficient condition of Proposition 3. It does not solve the open problem of Puccetti and Wang. Not formalised: the Wang-Wang theorem, the shifted norm inequalities for L-infinity and general law-determined norms, the weak-topology remark without compact support, the Section 5 table except one example, the unimodality of F_{p,m}, and novelty.
 
 ## Files
 

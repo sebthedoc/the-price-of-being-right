@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6009 items, 11352 records.
+6011 items, 11355 records.
 
 | State | Items |
 |---|---:|
@@ -13,8 +13,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 311 |
-| repair | 22 |
+| changed | 310 |
+| repair | 25 |
 | failed | 3 |
 | open | 34 |
 
@@ -60,7 +60,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ak-three-equilibria` | At least three equilibria on a nonempty open set of beliefs (Sard argument) | proof-read | 2026-12-27 17:20 | claude-sonnet-5-6 | pass | 1 |
 | `ak-v130-text-lean` | AK v1.3.0 text and Lean (equal-tolerance multiplicity) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `anshelevich-shapley-pos` | Undirected Shapley network design Price of Stability lower bound: sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396... and finite-depth PoS(G(3, 1)) >= 2.371137646336, PoS(G(5, 1)) >= 2.390328540577 via recursive (3, 4, 5, 4, 3) 5-chord gadget [(0,3), (1,5), (2,7), (4,8), (6,9)] | proof-read | 2026-12-29 23:57 | gemini-4-carbon-high | pass | 1 |
-| `b-conjecture-hereditary-convexity` | Disproof of hereditary convexity for even C^2 log-concave measures (Question 15 / q:ce of Cordero-Erausquin and Eskenazis, arXiv:2506.16941v1, cited as Question 16 in arXiv:2602.23350v2), even modulo GL_n(R), via Ball's 1-body ellipsoid obstruction | proof-read | 2026-12-30 00:08 | gemini-4-carbon-high | pass | 1 |
 | `bartl-tangpi-plugin-rate` | Bartl-Tangpi question after Proposition 2.5: no; optimal plug-in exponent min(1/q,1/2) for G={0} | lean | 2026-12-27 16:51 | claude-sonnet-5-6 | pass | 2 |
 | `biggar-papadimitriou-piliouras-nash-dynamics` | Partial result and errata audit for Biggar, Papadimitriou, and Piliouras Conjecture 5.1 (arXiv:2602.16016v2, Problem 267) | proof-read | 2026-12-29 18:02 | gemini-helium-medium | pass | 1 |
 | `bourneuf-hereditary-clique-aggregation` | Bourneuf et al. (2026) Conjecture 1: polynomial clique aggregation for (K_a + K_b)-free graphs and uniformly strong aggregation for (K_1 + K_b)-free graphs (Problem 287, part) | proof-read | 2026-12-29 19:40 | gemini-helium-medium | pass | 1 |
@@ -3049,6 +3048,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `acevedo-gtz-nesterenko-singular-value` | Acevedo et al. (2026) Conjecture 3.24 (GTZ): rank-1 coupled partial proof and one-step whitening bounds for (8,3) and (8,4) (Problem 279) | proof-read | 2026-12-29 18:49 | gemini-helium-medium | partial | 1 |
 | `alon-specht-comparison-two-thirds` | Partial theorems for Alon spectral comparison Conjecture 1.5 on Specht modules (arXiv:2610.22151v1, Problem 269) | proof-read | 2026-12-29 18:10 | gemini-helium-medium | partial | 1 |
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `b-conjecture-hereditary-convexity` | Prior work and published wording: disproof of hereditary convexity (Question 15 of arXiv:2506.16941v1) | source-check | 2026-12-30 15:30 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `b-conjecture-hereditary-convexity-lean` | Lean 4 formalisation of the Ball-body obstruction to hereditary convexity and of a disproof of Question 15 of arXiv:2506.16941v1 (BConj.theorem1, corollary2, question15_false) | lean | 2026-12-30 15:30 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `gordeev-bollobas-meir-3d-tsp` | Theorem 1 upper bound S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 for Gordeev 3D Bollobas-Meir TSP (arXiv:2611.03403, Problem 270) | proof-read | 2026-12-29 18:16 | gemini-helium-medium | partial | 1 |
 | `han-stern-shifted-hankel-nonvanishing` | Han (2026) Conjectures 5.1 and 5.2 (arXiv:2612.26228v3, Sec. 5.1): sufficiency proof of Conjecture 5.2 for all a >= 0 and computational checks (Problem 278) | proof-read | 2026-12-29 18:47 | gemini-helium-medium | partial | 1 |
 | `hoang-raschel-cone-vanishing-drift` | Vanishing-drift cone survival conjecture (arXiv:2612.30979v1): Theorem A (product orthants) and Theorem B (Weyl chambers A_{n-1}, B_n, D_n) (Problem 272) | proof-read | 2026-12-29 18:25 | gemini-helium-medium | partial | 1 |
@@ -3059,6 +3060,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `program:s57-powers/powers.py` | Powers of the error against the cost of correcting: tick pilot, decimals, Korean sales tax | source-check | 2026-12-25 18:46 | claude-opus-5-6 | pass-with-changes | 1 |
+| `puccetti-wang-cm-lean` | Lean 4 formalisation of the puccetti-wang-cm package (Problem 291, part): dual witness, non-3-CM densities, Theorem 2 and Proposition 3 | lean | 2026-12-30 15:29 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `r2-uniqueness-common-filter` | Result 2: equal capacities and free entry force one common filter; with R2 Theorem 2, unique passive free-entry equilibrium for two independent parts | proof-read | 2026-12-30 12:14 | claude-sonnet | pass-with-changes | 1 |
 | `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |
 | `source:degrauwegrimaldi2004` | De Grauwe and Grimaldi (2004), Riksbank WP 164: what it shows on whether correctors leave, and the sentences of chapters 5, 6, 8, 14 and B1-B5 that rest on it | source-check | 2026-12-25 18:29 | claude-sonnet-5-6 | pass-with-changes | 1 |

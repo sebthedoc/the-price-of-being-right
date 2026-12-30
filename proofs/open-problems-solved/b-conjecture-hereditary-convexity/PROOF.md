@@ -1,5 +1,7 @@
 # Investigation of the (B)-Conjecture and Hereditary Convexity
 
+> Correction, 30 December 2026. Question 15 was answered earlier by others: Zhen Wang, "A smooth counterexample to hereditary convexity of even log-concave measures", Zenodo, doi:10.5281/zenodo.25739671, 29 December 2026, posted about 19 hours before our release. Further results here, for which the gate found no earlier source: the necessary condition through Ball's 1-body, the failure for every linear image, and the violation by conditioned measures on convex sets. That search (arXiv, Zenodo, DataCite, GitHub, web) did not cover MathSciNet, zbMATH, journal sites or citation databases.
+
 Date: 30 Dec 2026
 
 > Publication hygiene note (30 December 2026, from independent gate audit `swarm6/gate/b-conjecture-2004/GATE.md`):
@@ -13,11 +15,11 @@ This investigation examined the (B)-conjecture and its primary recent proof prog
 
 Summary of outcomes:
 
-1. Main proven result (new, complete, self-contained): We prove a necessary condition for hereditary convexity of an even log-concave probability measure mu on R^n (n >= 2) with C^2 density f(x) = exp(-W(x)). Namely, if mu is hereditarily convex in the sense of Definition 3.1 of Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1) and equation (4) of Armeniakos and Ulivelli (arXiv:2602.23350v2), then Ball's 1-body
+1. Main proven result (complete, self-contained): We prove a necessary condition for hereditary convexity of an even log-concave probability measure mu on R^n (n >= 2) with C^2 density f(x) = exp(-W(x)). Namely, if mu is hereditarily convex in the sense of Definition 8 of Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1) and equation (4) of Armeniakos and Ulivelli (arXiv:2602.23350v2), then Ball's 1-body
    K_1(f) = {x in R^n : int_0^inf exp(-W(t x)) dt >= 1}
    must be a Euclidean ball centered at the origin. Consequently, there exists an invertible linear map S in GL_n(R) such that the pushforward S_# mu is hereditarily convex only if K_1(f) is an ellipsoid.
 
-2. Explicit disproof of Question 16 (q:ce) of Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1), cited as Question 16 in arXiv:2602.23350v2: For every even integer p >= 4 and every eps >= 0, the D_4-symmetric even C^inf strictly log-concave probability measure on R^2 with potential W(x, y) = (eps/2)(x^2 + y^2) + x^p + y^p fails hereditary convexity for every S in GL_2(R). In particular, hereditary convexity (even modulo GL_n(R)) is strictly stronger than both the (B)-conjecture and the dimensional Brunn-Minkowski conjecture, since both hold for all even log-concave measures in R^2 (Saroglou 2014/2016).
+2. Explicit disproof of Question 15 (q:ce) of Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1), cited as Question 16 in arXiv:2602.23350v2: For every even integer p >= 4 and every eps >= 0, the D_4-symmetric even C^inf strictly log-concave probability measure on R^2 with potential W(x, y) = (eps/2)(x^2 + y^2) + x^p + y^p fails hereditary convexity for every S in GL_2(R). In particular, in R^2, hereditary convexity (even modulo GL_n(R)) is strictly stronger than both the (B)-conjecture and the dimensional Brunn-Minkowski conjecture, since both hold for all even log-concave measures in R^2 (Saroglou 2014/2016).
 
 3. Explicit high-precision verification: For W(x, y) = (1/200)(x^2 + y^2) + x^6 + y^6 (strictly positive definite Hessian Hess W >= (1/100) I_2 everywhere on R^2), the smooth full-support strictly log-concave even tilt d nu(x, y) proportional to exp(-5000 (y - x/2)^2 - (1/200)(x^2 + y^2)) d mu(x, y), and the even quadratic polynomial psi(x, y) = 2 y^2 - x y, high-precision mpmath quadrature (dps = 30) gives LHS = 19.53448039240312 and RHS = 19.79244098949548, so RHS - LHS = +0.25796059709236 > 0, violating the hereditary convexity inequality. In the exact degenerate limit (eps = 0, beta = 0, alpha -> inf), exact rational arithmetic gives LHS = 254/13, RHS = 3364/169, and RHS - LHS = 62/169 > 0.
 
@@ -32,8 +34,8 @@ Relevant literature reviewed directly from arXiv LaTeX sources:
 - arXiv:1409.4346v2 (Saroglou, Mathematika 62, 2016, pp. 818-841): Proves the log-Brunn-Minkowski inequality and hence the (B)-conjecture for all even log-concave measures in dimension n = 2. Also shows log-BM for Lebesgue measure in dimension n implies the (B)-conjecture for all even log-concave measures in dimension n.
 - arXiv:1411.2538v1 (Marsiglietti, Pacific J. Math. 277, 2015, pp. 187-200): Proves that the (B)-conjecture for all uniform measures on origin-symmetric convex bodies is equivalent to the (B)-conjecture for all even log-concave measures. Also proves the unconditional case.
 - arXiv:2111.05110v3 (Cordero-Erausquin and Rotem, 2021): Proves the (B)-conjecture and Gardner-Zvavitch conjecture for all rotationally invariant even log-concave measures (and certain non-log-concave radial measures such as Cauchy measures).
-- arXiv:2506.16941v1 (Cordero-Erausquin and Eskenazis, June 2025): Introduces hereditary convexity (Definition 3.1, eq. (x2)). Proves that hereditarily convex even measures satisfy both the dimensional Brunn-Minkowski inequality and the (B)-conjecture, and that rotationally invariant log-concave measures are hereditarily convex. Asks Question 16 (label q:ce): "Let mu be an even log-concave measure supported on R^n with C^2 smooth density. Is mu hereditarily convex?"
-- arXiv:2602.23350v2 (Armeniakos and Ulivelli, March 2026): Introduces the strong dimensional Brunn-Minkowski condition mu(K) / int_{partial K} h_K(nu_K) d mu <= p(mu, K). Proves Theorem 1.1 (strong dim-BM implies (B)-conjecture) and Theorem 1.2 (hereditary convexity implies strong dim-BM). Notes that hereditary convexity is only needed with respect to uniform measures on compact convex sets, and cites Question 16 of arXiv:2506.16941 as a major open question.
+- arXiv:2506.16941v1 (Cordero-Erausquin and Eskenazis, June 2025): Introduces hereditary convexity (Definition 8, eq. (x2)). Proves that hereditarily convex even measures satisfy both the dimensional Brunn-Minkowski inequality and the (B)-conjecture, and that rotationally invariant log-concave measures are hereditarily convex. Asks Question 15 (label q:ce): "Let mu be an even log-concave measure supported on R^n with C^2 smooth density. Is mu hereditarily convex?"
+- arXiv:2602.23350v2 (Armeniakos and Ulivelli, March 2026): Introduces the strong dimensional Brunn-Minkowski condition mu(K) / int_{partial K} h_K(nu_K) d mu <= p(mu, K). Proves Theorem 1.1 (strong dim-BM implies (B)-conjecture) and Theorem 1.2 (hereditary convexity implies strong dim-BM). Notes that hereditary convexity is only needed with respect to uniform measures on compact convex sets, and cites (as Question 16) Question 15 of arXiv:2506.16941 as a major open question.
 - arXiv:2608.08472v1 (August 2026): Proves dimension-free sharp stability for the Gaussian (B)-theorem.
 - arXiv:2611.08283v1 (Armeniakos, Kolesnikov, and Ulivelli, November 2026): Develops a weighted centroaffine perspective and expresses the (B)-inequality and weighted L_p Brunn-Minkowski inequalities via a weighted Hilbert-Brunn-Minkowski operator. Proves an anisotropic odd Poincare inequality for densities exp(-V(x) - w(||x||_K)) and improved even Brascamp-Lieb / dimensional concavity estimates under gauge-Hessian pinching.
 
@@ -45,12 +47,12 @@ Notes on external endpoints:
 
 ## 3. Exact Statement and Proof of the Main Theorem
 
-Recall Definition 3.1 (eq. (x2)) of Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1) and eq. (4) of Armeniakos and Ulivelli (arXiv:2602.23350v2). An even probability measure mu on R^n with density proportional to exp(-W(x)), where W in C^2(R^n) is even and convex, is hereditarily convex if for every even probability measure nu that is log-concave with respect to mu and every even smooth function psi with L_mu psi in L_2(nu),
+Recall Definition 8 (eq. (x2)) of Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1) and eq. (4) of Armeniakos and Ulivelli (arXiv:2602.23350v2). An even probability measure mu on R^n with density proportional to exp(-W(x)), where W in C^2(R^n) is even and convex, is hereditarily convex if for every even probability measure nu that is log-concave with respect to mu and every even smooth function psi with L_mu psi in L_2(nu),
 
   int_{R^n} (||Hess psi||_{HS}^2 + <Hess W grad psi, grad psi>) d nu
     >= (int_{R^n} L_mu psi d nu)^2 / (int_{R^n} L_mu(|x|^2 / 2) d nu),
 
-where L_mu psi = Delta psi - <grad W, grad psi>. (When the denominator vanishes, the right-hand side is interpreted as 0; in our proof the denominator is always equal to 1 in the line limit and strictly positive for finite alpha.)
+where L_mu psi = Delta psi - <grad W, grad psi>. (When the denominator vanishes, the right-hand side is interpreted as 0; in our proof the denominator is always equal to n - 1 in the line limit and strictly positive for finite alpha.)
 
 For a finite even log-concave density f(x) = exp(-W(x)) on R^n, define for each u in R^n \ {0}
 
@@ -155,9 +157,9 @@ Finally, if S_# mu is hereditarily convex for some S in GL_n(R), then the densit
 
 ### Remark (Strict Smoothness and Full Support)
 
-Whenever <g(u), q> != 0, we have Phi(eps_0) > 0 for some small eps_0 != 0. Since E_{nu_alpha}[F(x)] -> E_{nu_u}[F(t u)] as alpha -> inf for all terms in Phi(eps_0), there exists a finite alpha_0 > 0 such that the strict violation holds for the smooth, full-support, strictly log-concave even probability measure nu_{alpha_0} on all of R^n and the single even quadratic polynomial psi = psi_{A_0 + eps_0 B}.
+Whenever <g(u), q> != 0, we have Phi(eps_0) > 0 for some small eps_0 != 0. Since E_{nu_alpha}[F(x)] -> E_{nu_u}[F(t u)] as alpha -> inf for all terms in Phi(eps_0), there exists a finite alpha_0 > 0 such that the strict violation holds for the smooth, full-support, log-concave (strictly so when W is strictly convex) even probability measure nu_{alpha_0} on all of R^n and the single even quadratic polynomial psi = psi_{A_0 + eps_0 B}.
 
-### Corollary 2 (Negative Answer to Question 16 of arXiv:2506.16941v1, Even Modulo GL_2(R))
+### Corollary 2 (Negative Answer to Question 15 of arXiv:2506.16941v1, Even Modulo GL_2(R))
 
 Let n = 2, let p >= 4 be an even integer, and let eps >= 0. Consider the even C^inf strictly convex potential
 
@@ -264,8 +266,8 @@ All 3,150 exact 3D polytope tests and 24 optimization restarts are consistent wi
 ## 6. Honest Assessment of Novelty and Open Questions
 
 1. What is genuinely new here:
-   - Theorem 1 (that hereditary convexity of mu = exp(-W) dx implies Ball's 1-body K_1(f) is a Euclidean ball, and modulo GL_n(R) implies K_1(f) is an ellipsoid) and Corollary 2 (negative answer to Question 16 of Cordero-Erausquin and Eskenazis, arXiv:2506.16941v1, cited in arXiv:2602.23350v2, even modulo GL_2(R)) are not in arXiv:2506.16941v1, arXiv:2602.23350v2, arXiv:2608.08472v1, or arXiv:2611.08283v1.
-   - To be careful about scope: in arXiv:2602.23350v2, Theorem 1.2 states that hereditary convexity with respect to uniform measures on compact convex sets suffices for the strong dim-BM condition. Our Theorem 1 uses the full class of log-concave tilts nu_alpha (smooth Gaussians) allowed by Definition 3.1 of arXiv:2506.16941v1 and eq. (4) of arXiv:2602.23350v2. A natural follow-up check is whether replacing the Gaussian tilt exp(-(alpha/2)<q, x>^2) with the indicator of a thin symmetric slab {|q . x| <= delta} (uniform measure on a bounded symmetric convex body K = {|q . x| <= delta, |u . x| <= R} as delta -> 0, R -> inf) yields the exact same limit nu_u and therefore refutes even the restricted version in arXiv:2602.23350v2. By the same dominated convergence argument, it does: restricting to a thin slab {|q . x| <= delta, |u . x| <= R} preserves evenness, convexity, and compactness while converging to the exact same 1D measure nu_u as delta -> 0 and R -> inf.
+   - Theorem 1 (that hereditary convexity of mu = exp(-W) dx implies Ball's 1-body K_1(f) is a Euclidean ball, and modulo GL_n(R) implies K_1(f) is an ellipsoid) and Corollary 2 (negative answer to Question 15 of Cordero-Erausquin and Eskenazis, arXiv:2506.16941v1, cited in arXiv:2602.23350v2, even modulo GL_2(R)) are not in arXiv:2506.16941v1, arXiv:2602.23350v2, arXiv:2608.08472v1, or arXiv:2611.08283v1.
+   - To be careful about scope: in arXiv:2602.23350v2, Theorem 1.2 states that hereditary convexity with respect to uniform measures on compact convex sets suffices for the strong dim-BM condition. Our Theorem 1 uses the full class of log-concave tilts nu_alpha (smooth Gaussians) allowed by Definition 8 of arXiv:2506.16941v1 and eq. (4) of arXiv:2602.23350v2. A natural follow-up check is whether replacing the Gaussian tilt exp(-(alpha/2)<q, x>^2) with the indicator of a thin symmetric slab {|q . x| <= delta} (uniform measure on a bounded symmetric convex body K = {|q . x| <= delta, |u . x| <= R} as delta -> 0, R -> inf) yields the exact same limit nu_u and therefore refutes even the restricted version in arXiv:2602.23350v2. By the same dominated convergence argument, it does: restricting to a thin slab {|q . x| <= delta, |u . x| <= R} preserves evenness, convexity, and compactness while converging to the exact same 1D measure nu_u as delta -> 0 and R -> inf.
 
 2. What remains open:
    - The (B)-conjecture itself remains open in all dimensions n >= 3.

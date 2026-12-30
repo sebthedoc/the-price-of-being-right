@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part, and two (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone) have a Lean proof. The other six are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and three have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and three (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed) have Lean proofs. The other four are written proofs: for two of them Lean checks only finite computations, not the main statement, and two have no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -12,7 +12,7 @@ Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and
 
 [Page](docs/solved/ak-4agent-disproof.html), [GitHub](https://github.com/sebthedoc/risk-sharing-nonuniqueness), [Zenodo](https://doi.org/10.5281/zenodo.25693270)
 
-### Flagship 1 of 8
+### Flagship 1 of 7
 
 In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
 
@@ -20,7 +20,7 @@ Answered in part. Written proof, no Lean. Question: Anshelevich and coauthors, 2
 
 [Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
 
-### Flagship 2 of 8
+### Flagship 2 of 7
 
 In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.
 
@@ -28,7 +28,7 @@ Answered in part. Written proof; Lean checks only finite computations, not the m
 
 [Page](docs/solved/purbhoo-negative-correlation-spanning-forests.html), [GitHub](https://github.com/sebthedoc/purbhoo-four-thirds), [Zenodo](https://doi.org/10.5281/zenodo.25767707)
 
-### Flagship 3 of 8
+### Flagship 3 of 7
 
 The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.
 
@@ -36,15 +36,7 @@ Answered in part. Written proof, no Lean. Question: Vizing, 1976; Bollobás and 
 
 [Page](docs/solved/list-edge-coloring-conjecture.html), [GitHub](https://github.com/sebthedoc/list-edge-coloring-gp), [Zenodo](https://doi.org/10.5281/zenodo.25774111)
 
-### Flagship 4 of 8
-
-An even log-concave measure with a smooth density need not be hereditarily convex, not even after a linear change of variables.
-
-Answered in part. Written proof, no Lean. Question: Cordero-Erausquin and Eskenazis, 2025. This answers the question on hereditary convexity. It does not refute the (B)-conjecture.
-
-[Page](docs/solved/b-conjecture-hereditary-convexity.html), [GitHub](https://github.com/sebthedoc/b-conjecture-hereditary-convexity), [Zenodo](https://doi.org/10.5281/zenodo.25773304)
-
-### Flagship 5 of 8
+### Flagship 4 of 7
 
 The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2^(-k/2), in every degree.
 
@@ -52,7 +44,7 @@ Answered in full. Written proof, no Lean. Question: B. Hashemi, 2026. Proves bot
 
 [Page](docs/solved/hashemi-finite-free-stam-spectrum.html), [GitHub](https://github.com/sebthedoc/hashemi-stam-spectrum), [Zenodo](https://doi.org/10.5281/zenodo.25767738)
 
-### Flagship 6 of 8
+### Flagship 5 of 7
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
@@ -60,7 +52,7 @@ Answered in full. Written proof; Lean checks only finite computations, not the m
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 
-### Flagship 7 of 8
+### Flagship 6 of 7
 
 The scaled universal barrier of the three-dimensional *p*-norm cone is not self-concordant for any finite *p* > 1 other than 2, so Chares’s conjecture is false.
 
@@ -68,15 +60,15 @@ Answered in full. Lean proof of the disproof. Question: Chares’s conjecture, a
 
 [Page](docs/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html), [GitHub](https://github.com/sebthedoc/pirau-chares-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25768751)
 
-### Flagship 8 of 8
+### Flagship 7 of 7
 
 For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.
 
-Answered in part. Written proof; Lean checks a lemma and computations, not the main statement. Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. In the companion repository, Lean checks Lemma 1 and the counterexample values, not the main statement.
+Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 
-We have solved <!--n:solved-->286<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->92<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->35<!--/n--> of them have a written proof only; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->285<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->91<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->33<!--/n--> of them have a written proof only; each entry says which. Four additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8256,7 +8248,7 @@ Files: [`proofs/open-problems-solved/wang-uniform-convex-body-complete-mixabilit
 
 <a id="problem-291-complete-mixability-of-bounded-unimodal-distributions-n--3-part"></a>
 
-*Status.* Part (`part`, `q-fin`/`math.PR`, Sig 5/5). Edition `v53.227`, 29 December 2026. Audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, ledger `V-11338`). The companion repository has a partial Lean formalisation (Lemma 1 and the counterexample values, not the main statement).
+*Status.* Part (`part`, `q-fin`/`math.PR`, Sig 5/5). Edition `v53.227`, 29 December 2026. Audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, ledger `V-11338`). [PuccettiWang.lean](proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/PuccettiWang.lean) ([STATEMENT.md](proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/STATEMENT.md)): Lean 4 with Mathlib (v4.36.0; only propext, Classical.choice, Quot.sound) checks, for n = 3: the inequality for Phi_{a,b,L} and the resulting necessary condition for 3-complete mixability of laws with finite mean, which is strictly stronger than the mean condition; that the three bounded unimodal densities F_1, F_2, f_3 satisfy the mean condition and are not 3-completely mixable; that (1-p)U([0,1]) + p delta_m with p > 1/3, p < 1 and m != 1/2 is not 3-completely mixable; and, assuming the published Wang-Wang theorem on monotone densities (a hypothesis, not proved in Lean), the full 'if and only if' of Theorem 2 and the sufficient condition of Proposition 3. It does not solve the open problem of Puccetti and Wang. Not formalised: the Wang-Wang theorem, the shifted norm inequalities for L-infinity and general law-determined norms, the weak-topology remark without compact support, the Section 5 table except one example, the unimodality of F_{p,m}, and novelty.
 
 *Who asked.* Giovanni Puccetti and Ruodu Wang, "Extremal Dependence Concepts", Statistical Science 30(4), 2015, pp. 485-517, `arXiv:1512.03232`, Section 5, Open Question (i) (PDF p. 32).
 
@@ -8338,15 +8330,21 @@ Files: [`proofs/open-problems-solved/wang-uniform-convex-body-complete-mixabilit
 
 ---
 
-### 298. Disproof of hereditary convexity for even C^2 log-concave measures (Question 15 / q:ce)
+### 298. Hereditary convexity of even log-concave measures (Question 15 / q:ce)
 
 **Source.** D. Cordero-Erausquin and A. Eskenazis, arXiv:2506.16941v1 (June 2025), Section 4.1, Definition 8, eq. (59) (p. 15) and Section 7.1, Question 15, label `q:ce` (p. 24); cited as Question 16 in S. Armeniakos and J. Ulivelli, arXiv:2602.23350v2 (March 2026), eq. (4) and p. 3.
 
 **The question.** Let `mu` be an even log-concave measure supported on `R^n` with `C^2` smooth density. Is `mu` hereditarily convex?
 
-**The answer.** No (status: part; independently audited in `swarm6/gate/b-conjecture-2004/GATE.md`, verdict `PASS`, 30 December 2026; ledger `V-11345`; analytic proof, exact rational arithmetic, and 60-digit `mpmath` quadrature verified; no Lean 4 formalization yet). Theorem 1 proves that for `n >= 2`, if an even log-concave probability measure `mu` on `R^n` with `C^2` density `f(x) = exp(-W(x))` is hereditarily convex, then Ball's 1-body `K_1(f) = {u in R^n : int_0^inf exp(-W(t u)) dt >= 1}` must be a Euclidean ball centered at the origin, so `S_# mu` is hereditarily convex for some `S in GL_n(R)` only if `K_1(f)` is an origin-centered ellipsoid. Corollary 2 disproves hereditary convexity even modulo `GL_2(R)` for `W(x, y) = (eps/2)(x^2 + y^2) + x^p + y^p` (every even `p >= 4`, `eps >= 0`), including the restricted conditioned-measure version `d eta = mu(K)^(-1) 1_K d mu` on compact origin-symmetric `C^inf_+` convex bodies `K`. Exact rational line-limit gaps: `62/169 > 0` (`p = 6`) and `20502/66049 > 0` (`p = 8`) at `m = 1/2`, `psi(x, y) = 2 y^2 - x y`. Smooth full-support strictly log-concave witness `W(x, y) = (1/200)(x^2 + y^2) + x^6 + y^6`, `Psi(x, y) = 5000(y - x/2)^2 + (1/200)(x^2 + y^2)`, `psi(x, y) = 2 y^2 - x y` gives `LHS = 19.53448039240312`, `RHS = 19.79244098949548`, `RHS - LHS = +0.25796059709236 > 0` (converged 60-dps gap `+0.2579605970924689958... > 0`); compact `C^inf_+` ellipse witness `{(x/50)^2 + ((y - x/2)/0.005)^2 <= 1}` gives `RHS - LHS = +0.261158786514765 > 0`. This disproves hereditary convexity and does not disprove the original `(B)`-conjecture itself (listed as open in dimensions `n >= 3` in the report; the gate audit notes OpenAI's 23 September 2026 preprint and Lean 4 formalization Family 091, `github.com/openai/math`, deriving the scalar-dilation `(B)`-conjecture via Saroglou's transfer theorem without touching hereditary convexity).
+*Answered earlier.* Question 15 was answered earlier by others: Zhen Wang, "A smooth counterexample to hereditary convexity of even log-concave measures", Zenodo, doi:10.5281/zenodo.25739671, 29 December 2026, posted about 19 hours before our release.
 
-Files: [`proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md`](proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md), [`README.md`](proofs/open-problems-solved/b-conjecture-hereditary-convexity/README.md).
+**What is added here.** Lean 4 with Mathlib v4.36.0 checks the following. Let n >= 2 and let W be an even convex C^2 potential on R^n with exp(-W) integrable and first and second derivatives polynomially bounded. If the probability measure proportional to exp(-W) is hereditarily convex in the sense of Definition 8 of arXiv:2506.16941v1 (it is enough to test smooth positive densities, or only the measure conditioned on origin-centred ellipsoids), then Ball's 1-body of exp(-W) is a Euclidean ball. Consequently, for every even p >= 4, eps >= 0, n >= 2 and S in GL_n(R), the image under S of the measure proportional to exp(-eps|x|^2/2 - sum x_i^p) is not hereditarily convex. This gives a further negative answer to Question 15 of that paper; the first we know of is Zhen Wang's preprint of 29 December 2026 (doi:10.5281/zenodo.25739671).
+
+Further results here, for which the gate found no earlier source: the necessary condition through Ball's 1-body, the failure for every linear image, and the violation by conditioned measures on convex sets. That search (arXiv, Zenodo, DataCite, GitHub, web) did not cover MathSciNet, zbMATH, journal sites or citation databases.
+
+Not formalised: the slab version of the conditioned-measure argument, that the ellipsoids are smooth convex bodies, all numerical and rational witnesses, that any measure is hereditarily convex, and the comparison with the (B)-conjecture and dimensional Brunn-Minkowski. Nothing is said about the (B)-conjecture. Written proof: [PROOF.md](proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md).
+
+Files: [`BConj.lean`](proofs/open-problems-solved/b-conjecture-hereditary-convexity/BConj.lean), [`STATEMENT.md`](proofs/open-problems-solved/b-conjecture-hereditary-convexity/STATEMENT.md), [`PROOF.md`](proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md), [`README.md`](proofs/open-problems-solved/b-conjecture-hereditary-convexity/README.md).
 
 ## 299. List Edge-Coloring Conjecture: unconditional infinite family G_p for odd primes p (solved in part)
 

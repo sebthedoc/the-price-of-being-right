@@ -23,3 +23,5 @@ Edition v53.234 adds Problem 298 (`b-conjecture-hereditary-convexity`, status `p
 - [Problem 298 page](https://sebthedoc.github.io/the-price-of-being-right/solved/b-conjecture-hereditary-convexity.html)
 - [PROOF.md](../proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md)
 - [README.md](../proofs/open-problems-solved/b-conjecture-hereditary-convexity/README.md)
+
+Correction (30 December 2026): Question 15 was answered earlier by Zhen Wang (doi:10.5281/zenodo.25739671).
