@@ -1,5 +1,7 @@
 # Release notes: v53.201
 
+> Priority note added in v53.242 (Problem 266). Earlier work: A. Holm, https://zenodo.org/records/25369114 (18 December 2026), proves Conjecture 4.1 and the revised Gaussian minima conjecture for n <= 3 zones in every dimension, so the n = 2 statements here are not first. For coplanar configurations with any n we found no earlier answer.
+
 Date: 29 December 2026
 
 New open problem 266 (solved in part): Dmitriy Kunisky (2026), arXiv:2605.02023 [math.PR], Conjecture 3.1 (`conj:main`) and Conjecture 4.1 (`conj:volumetric-zone`).

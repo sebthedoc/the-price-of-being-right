@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Earlier work: https://github.com/zxc676767/specht-interchange-comparison (commit of 29 December 2026, under two hours before ours) proves the conjecture for all weighted graphs on n = 4, as in Theorem A here, and for unweighted stars for all shapes. For weighted stars (Theorem B) we found no earlier answer.
+
 # Target Report: alon-specht-comparison-two-thirds (arXiv:2610.22151)
 
 Date: 2026-12-29
@@ -34,7 +36,7 @@ Status check (2026-12-29):
 
 ## 2. New partial theorems proved
 
-Conjecture 1.5 remains open in general. We found no counterexample, and we prove two new exact, self-contained partial theorems not covered by Alon's paper.
+Conjecture 1.5 remains open in general. We found no counterexample, and we prove two exact, self-contained partial theorems not covered by Alon's paper.
 
 Common preliminary identity: for any weighted graph G on [n] with total edge weight W(G) = sum_{i<j} w_{ij}, since [2, 1^{n-2}] is conjugate to [n-1, 1], we have rho_{[2, 1^{n-2}]} = sgn tensor rho_{[n-1, 1]}. Every transposition satisfies sgn((ij)) = -1, so I - rho_{[2, 1^{n-2}]}((ij)) = 2I - (I - rho_{[n-1, 1]}((ij))). Hence
 

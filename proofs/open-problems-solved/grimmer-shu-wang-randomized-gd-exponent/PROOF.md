@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: the source itself, Grimmer, Shu and Wang, arXiv:2612.42935v1 (26 December 2026), p. 4, states without proof that they found an exponent of at least 1.32, which is larger than the 1.29 proved here. Our result is dated 29 December 2026. The Lean file proves the weaker bound 1.29.
+
 # Proof Summary: Randomized Gradient Descent Exponent beta = 129/100 = 1.290 (Problem 261)
 
 Source problem: Benjamin Grimmer, Kevin Shu, and Alex L. Wang, "Randomized Stepsizes Accelerate Gradient Descent Beyond the Silver Rate", arXiv:2612.42935v1 (26 December 2026), which establishes randomized s-composable gradient descent schedules with convergence exponent beta = log_3(118/29) ≈ 1.277420 (Theorem 1.2).

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Earlier work: A. Holm, https://zenodo.org/records/25369114 (18 December 2026), proves Conjecture 4.1 and the revised Gaussian minima conjecture for n <= 3 zones in every dimension, so the n = 2 statements here are not first. For coplanar configurations with any n we found no earlier answer.
+
 # Proof: Partial Results on Kunisky's Volumetric Zone and Gaussian Minima Conjectures (arXiv:2605.02023)
 
 Source problem: Dmitriy Kunisky, "A revision of Litvak's conjecture on Gaussian minima and a volumetric zone conjecture", arXiv:2605.02023 (3 May 2026), primary subject `math.PR`, Conjecture 3.1 (`conj:main`) and Conjecture 4.1 (`conj:volumetric-zone`).

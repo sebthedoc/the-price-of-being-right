@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 268: Can an optimal deterministic strongly budget-balanced mechanism be found in polynomial time?</title>
+  <title>Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 268: Can an optimal deterministic strongly budget-balanced mechanism be found in polynomial time?">
-  <meta property="og:description" content="Solved in part (independently audited, no Lean 4 formalisation yet): proves component-level payment constancy (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), exact sharpness counterexample at |O|=3 even with a zero outside option (welfare 12 vs 11, gap 1/4), discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance with an O((m+n)mn) algorithm (Theorem 2). General k >= 2, |O| >= 3 remains open.">
+  <meta property="og:title" content="Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design">
+  <meta property="og:description" content="A polynomial algorithm for two agents and two outcomes; the general question is NP-hard (Conitzer, June 2026).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/conitzer-optimal-deterministic-sbb.html">
-  <meta name="description" content="Solved in part (independently audited, no Lean 4 formalisation yet): proves component-level payment constancy (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), exact sharpness counterexample at |O|=3 even with a zero outside option (welfare 12 vs 11, gap 1/4), discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance with an O((m+n)mn) algorithm (Theorem 2). General k >= 2, |O| >= 3 remains open.">
+  <meta name="description" content="A polynomial algorithm for two agents and two outcomes; the general question is NP-hard (Conitzer, June 2026).">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,8 +99,11 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 268</nav>
-<h1>Problem 268: Can an optimal deterministic strongly budget-balanced mechanism be found in polynomial time?</h1>
+<h1>Problem 268: A polynomial algorithm for the two-outcome case of optimal budget-balanced mechanism design</h1>
 <p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.203 &nbsp; &middot; &nbsp; Vincent Conitzer, 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/README.md">README.md</a></p>
+<section class="section-card"><h2>Earlier work</h2>
+<p>The general question is not open. Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP. What is kept here is only the polynomial algorithm for two agents and two outcomes; we found no earlier statement of it, and the hardness proofs use many outcomes.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>In &ldquo;Open problem: Computing the optimal deterministic budget-balanced mechanism&rdquo; (arXiv:2610.08795v1 [cs.GT], submitted 1 June 2026; originally prepared for the Fall 2015 Simons Institute program), Vincent Conitzer asks (Section 1, p. 1): given a constant-size set of agents {1, &hellip;, k}, finite explicitly enumerated type sets &Theta;<sub>i</sub> with a joint prior P, a finite set of outcomes O, and rational utilities u<sub>i</sub> : &Theta;<sub>i</sub> &times; O &rarr; Q, &ldquo;Can an optimal (in terms of maximizing expected social welfare) deterministic ex-post individually rational, dominant-strategy incentive compatible (i.e., strategy-proof), strongly budget balanced mechanism be found in polynomial time?&rdquo;</p>
 </section>
@@ -115,13 +118,6 @@
 <li>Sharpness counterexample (k = 2, |O| = 3, zero outside option, 2&times;2 uniform prior): Unique price per outcome fails strictly already at |O| = 3 even when outcome 0 is a zero outside option. For u<sub>1</sub> = [[0, 1, 5], [0, &minus;1, &minus;4]] and u<sub>2</sub> = [[0, 0, &minus;4], [0, 3, 4]], the general mechanism f = [[1, 2], [0, 1]], p = [[0, 1], [0, 1]] achieves total welfare 12 (expected welfare 3), whereas the unique best single-price-per-outcome mechanism over all 3<sup>4</sup> = 81 allocations achieves total welfare 11 (expected welfare 11/4), an exact strict expected welfare gap of 1/4.</li>
 <li>Corollary 1 (Discrete Hagerty-Rogerson theorem): For k = 2, |O| = 2 with a zero outside option, an optimal deterministic ex-post IR, DSIC, SBB mechanism is either trivial (f = 0, p = 0) or a single fixed posted price, computable in O((m + n) m n) time.</li>
 <li>Theorem 2 (Exact 6-pattern dominance and algorithm): For k = 2, |O| = 2 with arbitrary rational utilities and arbitrary nonnegative joint priors, six canonical monotone patterns pointwise dominate every DSIC allocation (including all tie-breaking cases) in welfare and IR slack. Evaluating those six patterns across the O(m + n) critical values and open intervals of &delta; = p<sub>1</sub> &minus; p<sub>0</sub> with exact interval-intersection IR checks computes the global optimum in O((m + n) m n) time, verified with exact <code>fractions.Fraction</code> arithmetic against exhaustive brute force over all 2<sup>9</sup> = 512 allocations (360 trials, 0 mismatches).</li>
-</ul>
-</section>
-<section class="section-card"><h2>What remains open</h2>
-<ul>
-<li>The general problem for k &ge; 2 and |O| &ge; 3 (where payment variables cannot be collapsed to a single price per outcome even with a zero outside option).</li>
-<li>Whether an NP-hardness reduction exists inside the buyer-seller subclass (u<sub>1</sub> &ge; 0, u<sub>2</sub> &le; 0, u<sub>1</sub>(&middot;, 0) = u<sub>2</sub>(&middot;, 0) = 0), which avoids the constant-payment dictator bypass found in our MIS gadget experiments.</li>
-<li>Lean 4 formalisation of Lemma 1, Theorem 1, Corollary 1, and Theorem 2.</li>
 </ul>
 </section>
 <section class="section-card"><h2>Verification status and scope notes</h2>

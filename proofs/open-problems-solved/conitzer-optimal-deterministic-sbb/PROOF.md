@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Earlier work: the general question is not open. Conitzer (13 June 2026, https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf) proves that finding the optimal mechanism is NP-hard already with two agents, and a second note posted beside it (https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_ryan_plus_chatgpt.pdf) does too, so there is no polynomial algorithm unless P = NP. What is kept here is only the polynomial algorithm for two agents and two outcomes; we found no earlier statement of it, and the hardness proofs use many outcomes.
+
 # Target 3: Conitzer (arXiv:2610.08795v1), Optimal Deterministic Strongly Budget-Balanced Mechanisms
 
 Date: 2026-12-29

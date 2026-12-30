@@ -1,5 +1,7 @@
 # Release notes: v53.200
 
+> Priority note added in v53.242 (Problem 265). Answered earlier by others: the-omega-institute/trureturing, https://github.com/the-omega-institute/trureturing/issues/11592 and pull request 11779 (merged 1 October 2026, with Lean), prove both inequalities (ln det and trace) for every positive even order on (0, 1) and real positive semidefinite matrices. The entry here also states the Loewner matrix form; their preregistration says their route gives it, while their stated claim is the two scalar inequalities. Our result is dated 29 December 2026.
+
 Date: 29 December 2026
 
 New open problem 265 (solved in full): Hao Li (2026), arXiv:2606.27260v1 [math.OC], Section 2.2, Eqs. (7a) and (7b).

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). No claim of novelty is made for this bound: discharging results for sparse graphs are old and the journal literature has not been searched.
+
 # Problem 294: Total Coloring Conjecture (discharging bound for 7 <= Delta <= 12)
 
 - Status: solved in part (`part`, `math.CO`, Sig 5/5)

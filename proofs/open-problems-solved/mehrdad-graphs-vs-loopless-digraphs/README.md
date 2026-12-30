@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: Runheng Li, "Graphs and loopless digraphs with prescribed degrees: A proof of Mehrdad's conjecture", https://zenodo.org/records/24337545 (18 November 2026), states a proof of the full conjecture for every graphical degree sequence, with constant 1 (we read the record, not the proof). Our result (29 December 2026) covers only a dense regime with n >= 50,318,499.
+
 # Problem 289: Graphs versus loopless digraphs (intermediate regime)
 
 - Status: solved in part (`part`, `math.CO`/`math.PR`, Sig 5/5)

@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 261: Can randomized gradient descent schedules beat the exponent log_3(118/29)?</title>
+  <title>Problem 261: Randomized gradient descent exponents beyond log_3(118/29) (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 261: Can randomized gradient descent schedules beat the exponent log_3(118/29)?">
-  <meta property="og:description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 in Lean 4 + Mathlib (certificate_1290_all), beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. Probability/GD semantics remain analytic and the optimal exponent remains open.">
+  <meta property="og:title" content="Problem 261: Randomized gradient descent exponents beyond log_3(118/29) (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/grimmer-shu-wang-randomized-gd-exponent.html">
-  <meta name="description" content="In part: yes, strictly. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 in Lean 4 + Mathlib (certificate_1290_all), beating Grimmer, Shu, and Wang (arXiv:2612.42935v1) log_3(118/29) = 1.277420 by +0.012580. Probability/GD semantics remain analytic and the optimal exponent remains open.">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -100,11 +100,14 @@
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 261</p>
 <h1>261. Can randomized gradient descent schedules beat the exponent log_3(118/29)?</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.195 &nbsp; &middot; &nbsp; Grimmer, Shu, and Wang, arXiv:2612.42935v1 (26 December 2026) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD1290.lean">RandGD1290.lean</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD.lean">RandGD.lean</a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &nbsp; Edition v53.195 &nbsp; &middot; &nbsp; Grimmer, Shu, and Wang, arXiv:2612.42935v1 (26 December 2026) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD1290.lean">RandGD1290.lean</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/grimmer-shu-wang-randomized-gd-exponent/RandGD.lean">RandGD.lean</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>The source itself, Grimmer, Shu and Wang, arXiv:2612.42935v1 (26 December 2026), p. 4, states without proof that they found an exponent of at least 1.32, which is larger than the 1.29 proved here. Our result is dated 29 December 2026. The Lean file proves the weaker bound 1.29.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>In randomized s-composable stepsize schedules for gradient descent on L-smooth convex functions, Grimmer, Shu, and Wang (arXiv:2612.42935v1, Theorem 1.2) obtain the convergence exponent beta = log_3(118/29) &asymp; 1.277420, improving on the silver rate (1.271553). Can randomized schedules achieve a strictly larger exponent, and what is the optimal exponent?</p>
 </section>
-<section class="section-card"><h2>The answer (in part)</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>Yes, strictly larger. By generalizing the equal-weight 2-outcome composition lemma of arXiv:2612.42935v1 to unequal block weights (w_1, w_2, w_3, w_23) and placing the larger block first, we prove that beta = 129/100 = 1.290 holds for every integer K &ge; 1 (iteration count N = K &minus; 1 &ge; 0).</p>
 <p>More precisely, there exist randomized s-composable schedules r_K of length N = K &minus; 1 with exact deterministic weight W_1 = 1 and W_K = (97/100) K^(129/100) for all K &ge; 2. By Theorem 3.1 of arXiv:2612.42935v1, for every L-smooth convex function f with minimizer x_star and every N &ge; 0, gradient descent with stepsizes sampled from r_(N+1) satisfies E[f(x_N) &minus; f(x_star)] / ((L/2) ||x_0 &minus; x_star||&sup2;) &le; (100/97) (N + 1)^(&minus;1.290) and E[(1/(2L)) ||&nabla;f(x_N)||&sup2;] / (f(x_0) &minus; f(x_star)) &le; (100/97) (N + 1)^(&minus;1.290).</p>
 <p>This improves on Grimmer, Shu, and Wang's log_3(118/29) &asymp; 1.277420 by +0.012580. The optimal exponent itself remains open.</p>

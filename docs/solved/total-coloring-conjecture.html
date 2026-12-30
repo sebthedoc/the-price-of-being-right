@@ -7,10 +7,10 @@
   <title>Problem 294: Total Coloring Conjecture (discharging bound for 7 &le; &Delta; &le; 12)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 294: Total Coloring Conjecture (discharging bound for 7 <= Delta <= 12)">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11341, no Lean 4 formalisation yet): for integer 7 <= D <= 12, Delta(G) <= D and mad(G) < min(5, (6D - 6)/(D + 1)) imply chi''(G) <= D + 2 (D = 7 gives mad(G) < 9/2 vs sqrt(14) = 3.7417; superseded for D >= 13 by Borodin-Kostochka-Woodall 1997, Woodall 2010, and Isobe-Zhou-Nishizeki 2007).">
+  <meta property="og:description" content="Discharging bound for total colouring at maximum degree 7 to 12; no claim of novelty.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/total-coloring-conjecture.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11341, no Lean 4 formalisation yet): for integer 7 <= D <= 12, Delta(G) <= D and mad(G) < min(5, (6D - 6)/(D + 1)) imply chi''(G) <= D + 2 (D = 7 gives mad(G) < 9/2 vs sqrt(14) = 3.7417; superseded for D >= 13 by Borodin-Kostochka-Woodall 1997, Woodall 2010, and Isobe-Zhou-Nishizeki 2007).">
+  <meta name="description" content="Discharging bound for total colouring at maximum degree 7 to 12; no claim of novelty.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -101,6 +101,9 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 294</nav>
 <h1>Problem 294: Total Coloring Conjecture (discharging bound for 7 &le; &Delta; &le; 12)</h1>
 <p class="problem-meta"><span class="badge badge-part">part</span> &middot; math.CO &middot; Sig 5/5 &middot; Edition v53.230 (29 December 2026) &middot; Audited, verdict PASS, ledger V-11341 &middot; No Lean 4 formalisation yet</p>
+<section class="section-card"><h2>Novelty</h2>
+<p>No claim of novelty is made for this bound: discharging results for sparse graphs are old and the journal literature has not been searched.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>Behzad (Ph.D. thesis, Michigan State University, 1965) and Vizing (Russian Math. Surveys 23 (1968), no. 6, 125-141) conjectured that every finite simple graph G satisfies &chi;&Prime;(G) &le; &Delta;(G) + 2, where &chi;&Prime;(G) is the total chromatic number and &Delta;(G) is the maximum degree. As of 29 December 2026, the conjecture is settled for &Delta; &le; 6 (Wu and Peng, Hexagon 2612.00547v2; Zhu, Su, and Liu, arXiv:2612.22113v2, 28 Dec 2026), for sufficiently large &Delta; &ge; &Delta;<sub>0</sub> (Chen, Folz, and Shan, arXiv:2612.22204v2, 18 Dec 2026), and for all planar graphs. The general case at &Delta; = 7 and bounded intermediate degrees 7 &le; &Delta; &lt; &Delta;<sub>0</sub> remains open.</p>
 </section>

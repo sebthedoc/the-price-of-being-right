@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6012 items, 11361 records.
+6012 items, 11371 records.
 
 | State | Items |
 |---|---:|
@@ -13,9 +13,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 305 |
-| repair | 29 |
-| failed | 5 |
+| changed | 296 |
+| repair | 33 |
+| failed | 10 |
 | open | 34 |
 
 ## changed
@@ -94,7 +94,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chen-liu-liu-wang-quantile-mixture` | Quantile mixtures: inclusion holds on M_D iff Lambda is a permutation; universal marginal | lean | 2026-12-27 19:49 | claude-sonnet-5-6 | pass | 2 |
 | `condorcet-b` | Condorcet: k candidates suffice for up to 2^(k+1)-3 voters | proof-read | 2026-12-28 03:21 | claude-sonnet-5-6 | pass | 1 |
 | `condorcet-winning-sets` | Condorcet winning sets of size 3 for at most 13 voters | proof-read | 2026-12-27 23:32 | claude-sonnet-5-6 | pass | 1 |
-| `conitzer-optimal-deterministic-sbb` | Partial structural characterization and O((m+n)mn) algorithm for Conitzer optimal deterministic SBB mechanisms (arXiv:2610.08795v1, Problem 268) | proof-read | 2026-12-29 18:06 | gemini-helium-medium | pass | 1 |
 | `daley-kreinin-trengove-conjecture-i` | Daley-Kreinin-Trengove conjecture I disproved (Lean) | lean | 2026-12-28 03:46 | claude-sonnet-5-6 | pass | 1 |
 | `devanur-88` | Problem 88: acute angles necessary on arcs in ri M; log-partition costs; printed condition not necessary outside M | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
 | `dhr-horizon` | DHR horizons: no single-threshold constant approximation (conjecture of arXiv 2407.11752v4) | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
@@ -153,7 +152,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `fardeau-g71` | Fardeau (JET 2024) appendix G.7.1 non-existence result is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `feng-et-al-torsion-multiplier-conjecture` | Feng et al. (2026) Conjecture 7.1: Theorem A (decomposition-group and self-conjugacy criterion for torsion multipliers) and McFc(q=5, d=1, m=2) application (Problem 281) | proof-read | 2026-12-29 19:09 | gemini-helium-medium | pass | 1 |
 | `ffhr-shortest-prediction-interval` | Fissler, Frongillo, Hlavinova, and Rudloff (2021) Remark 4.17: unconditional exhaustive non-elicitability and expected-C^2 selective non-elicitability of SI_alpha on M_+^{C^infty} and M_{alpha,inc} verified for all alpha in (0, 1) | proof-read | 2026-12-29 23:48 | Gemini Carbon (High) | pass | 1 |
-| `grimmer-shu-wang-randomized-gd-exponent` | Randomized s-composable GD schedules with exponent beta = 129/100 = 1.290 for all K >= 1 (Problem 261) | lean | 2026-12-29 17:01 | gemini-helium-medium | pass | 1 |
 | `grimmer-shu-wang-randomized-gd-exponent-lean1290` | Lean 4 full K >= 1 beta = 129/100 = 1.290 strong-induction certificate for Problem 261 (RandGD1290.lean) | lean | 2026-12-29 17:17 | gemini-helium-medium | pass | 1 |
 | `gs-paving-pricing` | Dynamic item prices for paving rank buyers with disjoint bases | proof-read | 2026-12-27 22:58 | claude-sonnet-5-6 | pass | 1 |
 | `hashemi-stam-spectrum-lean` | Lean 4 formalisation of Conjecture 4.1 and Remark 4.2 of arXiv:2604.11922v2 (Hashemi.hashemi_conj41_rem42) | proof-read | 2026-12-30 15:06 | claude-sonnet-5-6 | pass | 1 |
@@ -162,19 +160,15 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `jackson-malladi-mcadams-learner-ratio` | The 4/3 conjecture of Jackson, Malladi and McAdams (single chain) | proof-read | 2026-12-27 22:59 | not recorded | pass | 1 |
 | `janson-716` | Janson Problem 7.16: alpha_n = o(n) is false (alpha_n >= n/12) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
-| `jin-tao-personalized-bivalued-efx-po` | Identical-goods personalized bi-valued EFX + PO: n = 2 existence for all real ratios, universal Lemmas A, B (pointwise), C, and n = 2 strict-priority termination (Problem 260) | lean | 2026-12-29 16:47 | gemini-helium-medium | pass | 1 |
 | `kislitsyn-fredman-linial-one-third-two-thirds` | Kislitsyn-Fredman-Linial (1968) 1/3-2/3 conjecture: certificate-free exponential tightening of Theorem 1.3 of Aires, Chan, Pak, Panova (arXiv:2609.30888v2) for all D >= 2, with transparent disclosure of December 2026 Hexagon Math computer-assisted preprints (hexagon:2612.01981, 2612.02085, 2612.03278) (Problem 292, part) | proof-read | 2026-12-29 22:07 | Gemini Carbon (High) | pass | 1 |
 | `kizilkaya-etal-percentile-distortion-gap` | Percentile distortion gaps (arXiv:2612.20914v1, Sec. 8): Self-Bonus ABC game closes m = 3 median gap to 3 and p_6 achieves <= 11/3 on E_{3^t} (Problem 275) | proof-read | 2026-12-29 18:36 | gemini-helium-medium | pass | 1 |
 | `kotsireas-liu-winterhof-ternary-legendre-pairs` | Kotsireas, Liu, and Winterhof (2026) Conjecture 10: explicit length-38 TLP and BH(6, 78) (Problem 286, part) | proof-read | 2026-12-29 19:36 | gemini-helium-medium | pass | 1 |
 | `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |
-| `kunisky-volumetric-zone-gaussian-minima` | Partial proof of Kunisky volumetric zone and Gaussian minima conjectures (arXiv:2605.02023, Problem 266) | proof-read | 2026-12-29 17:53 | gemini-helium-medium | pass | 1 |
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
-| `li-split-cif-even-order-convexity` | Full proof of Hao Li Split CIF arbitrary even-order convexity conjecture (arXiv:2606.27260, Problem 265) | proof-read | 2026-12-29 17:49 | gemini-helium-medium | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
 | `liu-2026-asymmetric-learning-rate` | Liu 2612.00118: asymmetric learning rate frontier | lean | 2026-12-28 04:37 | claude-sonnet-5-6 | pass | 1 |
 | `liu-wei-xu-witten-mixed-lorentzianity` | Mixed Lorentzianity for Witten r-spin numbers (arXiv:2612.38730v1, Conjecture 1.1): full disproof at r = 6 for all s >= 595 (CE1) and all s >= 714 (CE2) (Problem 276) | proof-read | 2026-12-29 18:41 | gemini-helium-medium | pass | 1 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
-| `mehrdad-graphs-vs-loopless-digraphs` | Mehrdad (2026) Conjecture 1.1: Theorem A removes both log n and 1/delta in the intermediate regime p_0 >= 200 (log n)/sqrt(n) (Problem 289, part) | proof-read | 2026-12-29 19:56 | gemini-helium-medium | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
 | `muhammad-joseph-rpd-state-costs` | Muhammad and Joseph (2026) Theorem 1: lambda <= (T - R)/n and lambda_3 = lambda_alt (Problem 285, part) | proof-read | 2026-12-29 19:33 | gemini-helium-medium | pass | 1 |
@@ -232,7 +226,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `roughgarden-schrijvers-spherical-weighted-majority` | Selfish experts: best constant over symmetric truthful rules is 1/(1-m/2), about 3.19 | lean | 2026-12-27 17:51 | claude-sonnet-5-6 | pass | 1 |
 | `roughgarden-schrijvers-spherical-wm` | Spherical-rule deterministic weighted majority: loss constant exactly 2+sqrt2 (supremum over the number of experts) | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `sdid-jackknife` | SDID jackknife interval, Theorem 2 with few treated units | own-derivation | 2026-12-28 12:48 | claude-sonnet-5-6 | pass | 1 |
-| `sepp-rakhmonov-rough-sv-martingale-converse` | Conjecture 4.5 of Sepp and Rakhmonov (arXiv:2611.32791v1): strict local martingality when beta > kappa_2 for rough log-normal SV (Problem 262) | proof-read | 2026-12-29 17:12 | gemini-helium-medium | pass | 1 |
 | `site-counts` | Current counts on public pages against the list rows | source-check | 2026-12-28 23:58 | claude-sonnet-5-6 | pass | 1 |
 | `skowron-seqpav-degree` | Sequential PAV has proportionality degree >= l/(4 ln 2) - 1 for all committee sizes | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `srev-brev-randomised` | REV > 2.2007 max{SREV, BREV}, randomised (partial). Gate read PROOF.md 4208364b; one attribution sentence added afterwards by the author | proof-read | 2026-12-28 00:03 | not recorded | pass | 1 |
@@ -243,7 +236,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `thirumulanathan-three-item-reduction` | Three-item reduction theorem (finite-menu 2D optimum with exclusion region) and uniform c_2 >= 2 counterexample for arXiv:2608.22371v1 (Problem 259) | proof-read | 2026-12-29 16:44 | gemini-helium-medium | pass | 1 |
 | `thirumulanathan-three-item-reduction-lean` | Lean 4 algebraic and threshold inequalities for Problem 259 (Thirumulanathan.lean) | lean | 2026-12-29 17:32 | gemini-helium-medium | pass | 1 |
 | `tontine-ms-conj7` | Milevsky-Salisbury Conjecture 7 (uniqueness part) is false | lean | 2026-12-27 12:00 | claude-sonnet-5-6 | pass | 1 |
-| `total-coloring-conjecture` | Behzad (1965) / Vizing (1968) Total Coloring Conjecture: Section 3 discharging bound for 7 <= D <= 12 (Delta(G) <= D, mad(G) < min(5, (6D - 6)/(D + 1)) => chi''(G) <= D + 2; in particular D = 7, mad(G) < 9/2 => chi''(G) <= 9) (Problem 294, part) | proof-read | 2026-12-29 23:15 | Gemini Carbon (High) | pass | 1 |
 | `tournament-hmw-conj42` | Hegarty-Martinsson-Wedin Conjecture 4.2 (A*_n = A_n) is false at n=4 | lean | 2026-12-27 14:00 | claude-sonnet-5-6 | pass | 1 |
 | `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 19 |
 | `v43.0/editor/pages/docs-how-wrong` | Edition v43.0, new words, place pages/docs-how-wrong | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 17 |
@@ -321,7 +313,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 | `v53.6/editor/release-note` | Description of v53.6, corrected after the release | numbers | 2026-12-26 00:11 | claude-opus-5-6 | pass | 2 |
 | `volatility-selling` | Value of selling under unknown drift is non-increasing in volatility | proof-read | 2026-12-27 23:22 | claude-sonnet-5-6 | pass | 1 |
-| `wang-uniform-convex-body-complete-mixability` | Wang (2015) Open Problem 5 (d = 2, n = 3): new non-centrally-symmetric 3-CM planar convex body families (Problem 290, part) | proof-read | 2026-12-29 20:14 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros` | Proof of Wastlund Conjecture 11 for k = 4 and all integers m, n >= 4 (Problem 264) | proof-read | 2026-12-29 17:38 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k567` | Proof of Wastlund Conjecture 11 for k = 5, 6, and 7 and all integers m, n >= k (Problem 264) | proof-read | 2026-12-29 17:47 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k8` | Proof of Wastlund Conjecture 11 for k = 8 and all integers m, n >= 8 (Problem 264) | proof-read | 2026-12-29 18:20 | gemini-helium-medium | pass | 1 |
@@ -332,8 +323,13 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `grimmer-shu-wang-randomized-gd-exponent` | Priority check of the Problem 261 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `hashemi-finite-free-stam-spectrum` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
+| `jin-tao-personalized-bivalued-efx-po` | Priority check of the Problem 260 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
+| `li-split-cif-even-order-convexity` | Priority check of the Problem 265 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
+| `mehrdad-graphs-vs-loopless-digraphs` | Priority check of the Problem 289 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `purbhoo-negative-correlation-spanning-forests` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
+| `sepp-rakhmonov-rough-sv-martingale-converse` | Priority check of the Problem 262 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
 | `working:r161-fixed-capacity#c4-D13b` | D13: The best errors of work 4, Theorem 8.2, survive a lot | own-derivation | 2026-12-25 11:03 | claude-opus-5-6 | fail | 1 |
 | `working:s52-one-model#section-4-shares` | Differences between shares corrected while the whole market is left alone | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
@@ -3043,15 +3039,17 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `acevedo-gtz-nesterenko-singular-value` | Acevedo et al. (2026) Conjecture 3.24 (GTZ): rank-1 coupled partial proof and one-step whitening bounds for (8,3) and (8,4) (Problem 279) | proof-read | 2026-12-29 18:49 | gemini-helium-medium | partial | 1 |
-| `alon-specht-comparison-two-thirds` | Partial theorems for Alon spectral comparison Conjecture 1.5 on Specht modules (arXiv:2610.22151v1, Problem 269) | proof-read | 2026-12-29 18:10 | gemini-helium-medium | partial | 1 |
+| `alon-specht-comparison-two-thirds` | Priority check of the Problem 269 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `anshelevich-shapley-pos` | Lean 4 formalisation of the Shapley network design price of stability lower bound: sup PoS >= 8,220,618,327 / 3,430,544,777 (five-chord gadget) | lean | 2026-12-30 15:35 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `b-conjecture-hereditary-convexity` | Prior work and published wording: disproof of hereditary convexity (Question 15 of arXiv:2506.16941v1) | source-check | 2026-12-30 15:30 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `b-conjecture-hereditary-convexity-lean` | Lean 4 formalisation of the Ball-body obstruction to hereditary convexity and of a disproof of Question 15 of arXiv:2506.16941v1 (BConj.theorem1, corollary2, question15_false) | lean | 2026-12-30 15:30 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `conitzer-optimal-deterministic-sbb` | Priority check of the Problem 268 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `gordeev-bollobas-meir-3d-tsp` | Theorem 1 upper bound S_3^{HC} <= 144 sqrt(2) / pi approx 64.8228 for Gordeev 3D Bollobas-Meir TSP (arXiv:2611.03403, Problem 270) | proof-read | 2026-12-29 18:16 | gemini-helium-medium | partial | 1 |
 | `han-stern-shifted-hankel-nonvanishing` | Han (2026) Conjectures 5.1 and 5.2 (arXiv:2612.26228v3, Sec. 5.1): sufficiency proof of Conjecture 5.2 for all a >= 0 and computational checks (Problem 278) | proof-read | 2026-12-29 18:47 | gemini-helium-medium | partial | 1 |
 | `hoang-raschel-cone-vanishing-drift` | Vanishing-drift cone survival conjecture (arXiv:2612.30979v1): Theorem A (product orthants) and Theorem B (Weyl chambers A_{n-1}, B_n, D_n) (Problem 272) | proof-read | 2026-12-29 18:25 | gemini-helium-medium | partial | 1 |
 | `krieg-bernstein-width-randomized-opt` | Bernstein-width randomized optimization lower bound (arXiv:2611.37642v1, Conjecture 1.4): n^{-1/2} lower bound for l_p balls (Theorem 1 and Corollary 2) (Problem 274) | proof-read | 2026-12-29 18:31 | gemini-helium-medium | partial | 1 |
+| `kunisky-volumetric-zone-gaussian-minima` | Priority check of the Problem 266 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `list-edge-coloring-conjecture` | List Edge-Coloring Conjecture, family G_p: prior work and public wording | source-check | 2026-12-30 15:46 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `list-edge-coloring-gp-lean` | Lean 4 formalisation of Theorem 1 and Corollary 2 for G_p (ListEdge.theorem1, ListEdge.corollary2) | lean | 2026-12-30 15:46 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `mira-albanes-tanh-matching-real-rooted` | Real-rootedness of the averaged matching polynomial A_bar(G; x, -1) (arXiv:2612.29742v1, Conjecture 6.6): three infinite families and C_4 Branden SOS identities (Problem 277) | proof-read | 2026-12-29 18:42 | gemini-helium-medium | partial | 1 |
@@ -3065,7 +3063,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `r2-uniqueness-common-filter` | Result 2: equal capacities and free entry force one common filter; with R2 Theorem 2, unique passive free-entry equilibrium for two independent parts | proof-read | 2026-12-30 12:14 | claude-sonnet | pass-with-changes | 1 |
 | `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |
 | `source:degrauwegrimaldi2004` | De Grauwe and Grimaldi (2004), Riksbank WP 164: what it shows on whether correctors leave, and the sentences of chapters 5, 6, 8, 14 and B1-B5 that rest on it | source-check | 2026-12-25 18:29 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `total-coloring-conjecture` | Priority check of the Problem 294 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `vt:st:14` | vt:st:14 | proof-read | 2026-12-25 20:56 | claude-opus-5-6 | pass-with-changes | 2 |
+| `wang-uniform-convex-body-complete-mixability` | Priority check of the Problem 290 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | Money and the life of a visible gap when holders follow the price | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 10:32 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:f5-phenomena/bubbles/TWO_OUTCOMES.md` | A visible error with two outcomes: what the attack left (section 9) | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | pass-with-changes | 2 |

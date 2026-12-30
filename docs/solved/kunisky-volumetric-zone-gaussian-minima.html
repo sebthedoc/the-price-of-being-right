@@ -7,10 +7,10 @@
   <title>Problem 266: Does the equally spaced coplanar configuration maximize the union measure of n spherical zones?</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 266: Does the equally spaced coplanar configuration maximize the union measure of n spherical zones?">
-  <meta property="og:description" content="Solved in part (analytic proof independently audited, no Lean 4 formalisation yet): Theorem A proves Kunisky's Conjecture 4.1 (arXiv:2605.02023) for all coplanar configurations (settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices) and Theorem B proves pointwise small-alpha second-order optimality for all d &ge; 3, n &ge; 2. General Conjectures 3.1 and 4.1 remain open.">
+  <meta property="og:description" content="Coplanar configurations for every n; the cases n <= 3 were proved earlier by Holm.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/kunisky-volumetric-zone-gaussian-minima.html">
-  <meta name="description" content="Solved in part (analytic proof independently audited, no Lean 4 formalisation yet): Theorem A proves Kunisky's Conjecture 4.1 (arXiv:2605.02023) for all coplanar configurations (settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices) and Theorem B proves pointwise small-alpha second-order optimality for all d &ge; 3, n &ge; 2. General Conjectures 3.1 and 4.1 remain open.">
+  <meta name="description" content="Coplanar configurations for every n; the cases n <= 3 were proved earlier by Holm.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -101,6 +101,9 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 266</nav>
 <h1>Problem 266: Does the equally spaced coplanar configuration maximize the union measure of n spherical zones?</h1>
 <p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.201 &nbsp; &middot; &nbsp; Dmitriy Kunisky, 2026, arXiv:2605.02023, Conjectures 3.1 and 4.1 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kunisky-volumetric-zone-gaussian-minima/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kunisky-volumetric-zone-gaussian-minima/README.md">README.md</a></p>
+<section class="section-card"><h2>Earlier work</h2>
+<p>A. Holm, https://zenodo.org/records/25369114 (18 December 2026), proves Conjecture 4.1 and the revised Gaussian minima conjecture for n &lt;= 3 zones in every dimension, so the n = 2 statements here are not first. For coplanar configurations with any n we found no earlier answer.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>In &ldquo;A revision of Litvak&rsquo;s conjecture on Gaussian minima and a volumetric zone conjecture&rdquo; (arXiv:2605.02023 [math.PR], 3 May 2026), Dmitriy Kunisky asks two related questions. Conjecture 4.1 (the volumetric zone conjecture) asks whether, for every d &ge; 2, n &ge; 1, &alpha; &isin; [0, &pi;/2], and unit vectors u<sub>1</sub>, &hellip;, u<sub>n</sub> &isin; S<sup>d&minus;1</sup>, the normalized surface measure of the union of spherical zones Z(u<sub>j</sub>, &alpha;) = {v &isin; S<sup>d&minus;1</sup> : |&langle;v, u<sub>j</sub>&rangle;| &le; sin(&alpha;)} is maximized by the equally spaced coplanar configuration v<sub>j</sub> = (cos((j &minus; 1)&pi;/n), sin((j &minus; 1)&pi;/n), 0, &hellip;, 0). Conjecture 3.1 asks whether P[M(&Sigma;<sup>cos</sup>) &ge; t] &le; P[M(&Sigma;) &ge; t] for every n &times; n correlation matrix &Sigma; and every t &ge; 0, where M(&Sigma;) = min<sub>i</sub> |g<sub>i</sub>| for g ~ N(0, &Sigma;) and &Sigma;<sup>cos</sup><sub>ij</sub> = cos(&pi;(i &minus; j)/n). Theorem 4.2 shows that Conjecture 4.1 implies Conjecture 3.1.</p>
 </section>

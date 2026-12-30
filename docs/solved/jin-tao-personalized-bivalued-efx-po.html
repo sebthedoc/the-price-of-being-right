@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?</title>
+  <title>Problem 260: EFX and PO under personalized bi-valued valuations (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?">
-  <meta property="og:description" content="In part: in the identical-goods subclass, EFX + PO holds unconditionally for n = 2 and all real ratios r_1 >= r_2 > 1, together with universal Lemmas A, B (pointwise), C and n = 2 strict-priority termination in Lean 4. General n >= 3 and non-identical goods remain open.">
+  <meta property="og:title" content="Problem 260: EFX and PO under personalized bi-valued valuations (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/jin-tao-personalized-bivalued-efx-po.html">
-  <meta name="description" content="In part: in the identical-goods subclass, EFX + PO holds unconditionally for n = 2 and all real ratios r_1 >= r_2 > 1, together with universal Lemmas A, B (pointwise), C and n = 2 strict-priority termination in Lean 4. General n >= 3 and non-identical goods remain open.">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -100,11 +100,14 @@
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 260</p>
 <h1>260. Does an EFX and PO allocation always exist under personalized bi-valued valuations?</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &nbsp; Edition v53.192 &nbsp; &middot; &nbsp; Jin and Tao, arXiv:2507.18251v2 (October 2025), Section 5 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/JinTaoIdent.lean">JinTaoIdent.lean</a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &nbsp; Edition v53.192 &nbsp; &middot; &nbsp; Jin and Tao, arXiv:2507.18251v2 (October 2025), Section 5 &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/JinTaoIdent.lean">JinTaoIdent.lean</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>Davidiuk, arXiv:2601.03438 (6 January 2026), proves that allocations that are EFX and Pareto optimal exist for two types of goods with positive values and any number of agents, which contains the case proved here. Davidiuk and Ignatiev, https://github.com/VladimirDav/efx-po-personalized (29 December 2026, hours before our result), also claim the whole question, with Lean. The Lean file here is a formalisation of a special case.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>Under personalized bi-valued additive valuations (where each agent i values every item at either r_i &gt; 1 or 1, with agent-specific ratio r_i), does an allocation that is both envy-free up to any item (EFX) and Pareto optimal (PO) always exist?</p>
 </section>
-<section class="section-card"><h2>The answer (in part)</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>Yes in the identical-goods subclass (two item types: n_L large items valued at r_i and n_S small items valued at 1) for n = 2 agents and all real ratios r_1 &ge; r_2 &gt; 1, unconditionally: there always exists a monotone (x_1 &ge; x_2, y_1 &le; y_2) allocation that is both EFX and PO.</p>
 <p>For general n, we also prove a sufficient condition for PO (real ratios) and three universal lemmas (A, B pointwise, and C, for integer ratios r_i &ge; 2) governing a three-rule local-repair procedure (R1, R2, R3). For n = 2 and integer ratios, strict priority R1 &gt; R2 &gt; R3(0,1) &gt; R3(1,0) always terminates in finitely many steps at an EFX + PO allocation.</p>
 <p>This settles a narrow subclass of Jin and Tao's problem. It is not proved in arXiv:2507.18251v2 (which leaves EFX + PO open in Section 5) and is not implied by cut-and-choose (EFX without PO) or Plaut and Roughgarden's leximin++ (identical valuations only).</p>
@@ -123,9 +126,6 @@
 </section>
 <section class="section-card"><h2>Proof summary</h2>
 <p>A self-contained summary is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jin-tao-personalized-bivalued-efx-po/PROOF.md">PROOF.md</a>. For n = 2, existence splits into three exhaustive cases on n_S relative to d r_1 + 1 and (d - 1) r_2 as d = x_1 - x_2 ranges over values of the same parity as n_L. In Case 3b, Lean uses the direct bound y_1 &lt; (r_2 + 1) / 2 &lt; r_2 to establish PO. For integer-ratio termination with n = 2, the only higher-priority rule that an isolated R3(1,0) move can enable is R2(1,0), and the compound macro-step R3(1,0) + R2(1,0) strictly increases leximin(v).</p>
-</section>
-<section class="section-card"><h2>What remains open</h2>
-<p>The full open problem remains open for identical goods with n &ge; 3 agents (both existence and termination of R1 &gt; R2 &gt; R3, where R3(r_i &lt; r_j) can trigger a third-agent drop in leximin(v)) and for non-identical personalized bi-valued goods for all n &ge; 2. Note on literature: on p. 2 of arXiv:2507.18251v2, Jin and Tao cite Plaut and Roughgarden (2020) for EFX existence for two and three agents, not EFX + PO. The formalization and independent gate check were performed by AI agents and a proof assistant; no human expert has reviewed this result.</p>
 </section>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>

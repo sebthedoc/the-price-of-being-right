@@ -7,10 +7,10 @@
   <title>Problem 290: Complete mixability of uniform distributions on planar convex bodies (d = 2, n = 3)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 290: Complete mixability of uniform distributions on planar convex bodies (d = 2, n = 3)">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11337, no Lean 4 formalisation yet): new non-centrally-symmetric 3-CM planar convex body families for Wang's 2015 Open Problem 5.">
+  <meta property="og:description" content="New planar families are 3-completely mixable; quadrilaterals, including trapezoids, were answered earlier by Grunspan.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/wang-uniform-convex-body-complete-mixability.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11337, no Lean 4 formalisation yet): new non-centrally-symmetric 3-CM planar convex body families for Wang's 2015 Open Problem 5.">
+  <meta name="description" content="New planar families are 3-completely mixable; quadrilaterals, including trapezoids, were answered earlier by Grunspan.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -101,6 +101,9 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 290</nav>
 <h1>Problem 290: Complete mixability of uniform distributions on planar convex bodies (d = 2, n = 3) <span class="badge badge-part">part</span></h1>
 <p class="problem-meta">Ruodu Wang, &ldquo;Current Open Questions in Complete Mixability&rdquo;, Probability Surveys 12:13&ndash;32, 2015, arXiv:1411.6190 (q-fin / math.PR), Section 2.5, Open Problem 5 (p. 16) &middot; Edition v53.226 &middot; Significance 5/5</p>
+<section class="section-card"><h2>Earlier work</h2>
+<p>C. Grunspan, https://zenodo.org/records/24974129 (8 December 2026) and https://zenodo.org/records/25563853 (23 December 2026), proves the conjecture for all convex quadrilaterals and every n >= 3, which covers all the trapezoids here. For the pentagons, hexagons and curved families we found no earlier answer.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>Open Problem 5 asks whether a uniform distribution on a convex set C &sub; R<sup>d</sup> is necessarily n-completely mixable (n-CM) for all n &ge; d + 1 (equivalently, (d + 1)-CM). Recent preprints by Boulden (December 2026) cover centrally symmetric planar bodies and small neighborhoods of triangles and parallelograms, and Shmalo (December 2026) proves a linear bound n &ge; C d. Non-symmetric planar convex bodies (d = 2, n = 3) far from triangles and centrally symmetric sets remain the smallest open frontier.</p>
 </section>
@@ -114,7 +117,7 @@
 </ul>
 </section>
 <section class="section-card"><h2>What remains open</h2>
-<p>General non-symmetric planar convex bodies not covered by Corollaries 1 and 2 (such as the regular pentagon, half-disk, and arbitrary convex polygons) remain open for n = 3. The 1D slice-coupling method fails for non-monotone profiles such as the diamond (tent) and is borderline for the half-disk. Higher dimensions (d &ge; 3, truncated simplices) also remain open. No Lean 4 formalisation exists yet.</p>
+<p>General non-symmetric planar convex bodies other than quadrilaterals and not covered by Corollaries 1 and 2 (such as the regular pentagon, half-disk, and arbitrary convex polygons) remain open for n = 3. The 1D slice-coupling method fails for non-monotone profiles such as the diamond (tent) and is borderline for the half-disk. Higher dimensions (d &ge; 3, truncated simplices) also remain open. No Lean 4 formalisation exists yet.</p>
 </section>
 <section class="section-card"><h2>Verification</h2>
 <p>Independently audited in <code>swarm6/gate/wang-cm/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11337</code>. Source statements from arXiv:1411.6190 were verified verbatim. The Slice-Coupling Theorem (marginal concave density, conditional uniform 3-JM, Kuratowski&ndash;Ryll-Nardzewski measurable selection, marginal verification, and affine invariance), Corollary 1 (exact rational verification over 110 grid points and 500 &times; 501 floating-point grid, geometric bullets including parallel-midline hypotheses), and Corollary 2 were all audited line-by-line. Both wording defects from the earlier review were resolved before publication.</p>

@@ -46,15 +46,15 @@
     <p class="lead">A plain-English research changelog of what changed scientifically in each edition: machine-checked proofs, disagreements with published papers, open problems solved, and empirical tests.</p>
 
     <section class="changelog-summary" aria-label="Current project status">
-      <p class="changelog-summary-title">Where the project stands (Edition <!--n:edition-->v53.241<!--/n-->)</p>
+      <p class="changelog-summary-title">Where the project stands (Edition <!--n:edition-->v53.242<!--/n-->)</p>
       <div class="stat-row">
         <div class="stat">
           <div class="stat-value">23</div>
           <div class="stat-label">Main results. One result is checked in Lean in full (Result 4). For the other 22, selected core steps are checked; continuous-time arguments are proved on paper only. One prediction (Result 8) was refuted on data.</div>
         </div>
         <div class="stat">
-          <div class="stat-value"><!--n:solved-->283<!--/n--> + <!--n:earlier-->6<!--/n--></div>
-          <div class="stat-label">Published open problems solved (<!--n:solved_full-->193<!--/n--> full, <!--n:solved_part-->90<!--/n--> partial; <!--n:earlier-->6<!--/n--> answered earlier by others)</div>
+          <div class="stat-value"><!--n:solved-->278<!--/n--> + <!--n:earlier-->11<!--/n--></div>
+          <div class="stat-label">Published open problems solved (<!--n:solved_full-->191<!--/n--> full, <!--n:solved_part-->87<!--/n--> partial; <!--n:earlier-->11<!--/n--> answered earlier by others)</div>
         </div>
         <div class="stat">
           <div class="stat-value"><!--n:cases-->28<!--/n--></div>
@@ -68,6 +68,17 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+        <article class="release-card" id="v53-242">
+      <div class="release-head">
+        <div>
+          <h2>v53.242</h2>
+          <p class="release-time">30 December 2026, 14:20 UTC</p>
+        </div>
+        <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
+      </div>
+      <p class="release-body">Priority correction after a sweep of the higher-rated later entries: Problems 289, 265, 262, 261 and 260 were answered earlier by others and are no longer counted (for 261 the source paper states the stronger bound without proof). The wording of Problems 268, 290, 269 and 266 is narrowed and the earlier work named; the general question of Problem 268 is not open. No claim of novelty is made for Problem 294. The Lean files stay as formalisations.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.242.md">Release notes</a></p>
+    </article>
         <article class="release-card" id="v53-241">
       <div class="release-head">
         <div>
@@ -197,7 +208,7 @@
         </div>
         <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
       </div>
-      <p class="release-body">New problem 294 (solved in part; math.CO, Sig 5/5; Behzad 1965, Vizing 1968; recent reference analyzed: Zhu, Su, and Liu 2026, arXiv:2612.22113v2): proves an elementary discharging bound scoped to 7 &le; D &le; 12 showing that &Delta;(G) &le; D and mad(G) &lt; min(5, (6D &minus; 6)/(D + 1)) imply &chi;&Prime;(G) &le; D + 2, in particular D = 7 and mad(G) &lt; 9/2 = 4.5 imply &chi;&Prime;(G) &le; 9 (versus the classical threshold &radic;14 = 3.7417). Transparently cites Borodin, Kostochka, and Woodall (1997), Woodall (2010), and Isobe, Zhou, and Nishizeki (2007) for supersession at D &ge; 13, and notes that {G : &Delta;(G) &le; 7, mad(G) &lt; 9/2} is incomparable with 3-degenerate graphs with &Delta;(G) &le; 7. Audited in GATE.md (verdict PASS, ledger V-11341; no Lean 4 yet); counts: 280 solved (194 in full, 86 in part; 283 entries, 28 disagreements unchanged).</p>
+      <p class="release-body">New problem 294 (solved in part; math.CO, Sig 5/5; Behzad 1965, Vizing 1968; recent reference analyzed: Zhu, Su, and Liu 2026, arXiv:2612.22113v2): proves an elementary discharging bound scoped to 7 &le; D &le; 12 showing that &Delta;(G) &le; D and mad(G) &lt; min(5, (6D &minus; 6)/(D + 1)) imply &chi;&Prime;(G) &le; D + 2, in particular D = 7 and mad(G) &lt; 9/2 = 4.5 imply &chi;&Prime;(G) &le; 9 (versus the classical threshold &radic;14 = 3.7417). Transparently cites Borodin, Kostochka, and Woodall (1997), Woodall (2010), and Isobe, Zhou, and Nishizeki (2007) for supersession at D &ge; 13, and notes that {G : &Delta;(G) &le; 7, mad(G) &lt; 9/2} is incomparable with 3-degenerate graphs with &Delta;(G) &le; 7. Audited in GATE.md (verdict PASS, ledger V-11341; no Lean 4 yet); counts: 280 solved (194 in full, 86 in part; 283 entries, 28 disagreements unchanged). Priority note (v53.242), Problem 294: wording narrowed; see the problem page.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.230.md">Release notes</a><span>&middot;</span><a href="solved/total-coloring-conjecture.html">Problem 294</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/total-coloring-conjecture/PROOF.md">PROOF.md</a></p>
     </article>
         <article class="release-card" id="v53-229">
@@ -494,7 +505,7 @@
         </div>
         <div class="release-tags"><span class="cat-pill cat-open">Open problems</span></div>
       </div>
-      <p class="release-body">New problem 269 (solved in part; math.PR, Sig 5/5; Gil Alon 2026, arXiv:2610.22151v1 [math.PR], Conjecture 1.5, p. 2): proves the common identity &lambda;<sub>min</sub>(G, [2, 1<sup>n&minus;2</sup>]) = 2W(G) &minus; &lambda;<sub>max</sub>(G), Theorem A (Conjecture 1.5 for all weighted graphs on n = 4 with exact equality for ([2,1,1], [2,2]) iff G is a positive scalar multiple of unweighted S<sub>4</sub>), and Theorem B (all arbitrarily weighted stars S(w) with &tau; = [2, 1<sup>n&minus;2</sup>] and every [n] &ne; &sigma; &ge;<sub>dom</sub> [2, 1<sup>n&minus;2</sup>] for all n &ge; 4 via S<sub>n&minus;2</sub> density-matrix averaging), plus empirical verification across n = 4..8. Full Conjecture 1.5 (which implies Oliveira&rsquo;s conjecture on mixing time) remains open for general weighted graphs on n &ge; 5. Independently audited in GATE.md (verdict PARTIAL, ledger V-11315); no Lean 4 formalisation yet.</p>
+      <p class="release-body">New problem 269 (solved in part; math.PR, Sig 5/5; Gil Alon 2026, arXiv:2610.22151v1 [math.PR], Conjecture 1.5, p. 2): proves the common identity &lambda;<sub>min</sub>(G, [2, 1<sup>n&minus;2</sup>]) = 2W(G) &minus; &lambda;<sub>max</sub>(G), Theorem A (Conjecture 1.5 for all weighted graphs on n = 4 with exact equality for ([2,1,1], [2,2]) iff G is a positive scalar multiple of unweighted S<sub>4</sub>), and Theorem B (all arbitrarily weighted stars S(w) with &tau; = [2, 1<sup>n&minus;2</sup>] and every [n] &ne; &sigma; &ge;<sub>dom</sub> [2, 1<sup>n&minus;2</sup>] for all n &ge; 4 via S<sub>n&minus;2</sub> density-matrix averaging), plus empirical verification across n = 4..8. Full Conjecture 1.5 (which implies Oliveira&rsquo;s conjecture on mixing time) remains open for general weighted graphs on n &ge; 5. Independently audited in GATE.md (verdict PARTIAL, ledger V-11315); no Lean 4 formalisation yet. Priority note (v53.242), Problem 269: wording narrowed; see the problem page.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.204.md">Release notes</a><span>&middot;</span><a href="solved/alon-specht-comparison-two-thirds.html">Problem 269</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/alon-specht-comparison-two-thirds/PROOF.md">PROOF.md</a></p>
     </article>
     <article class="release-entry" id="v53-203">
@@ -505,7 +516,7 @@
         </div>
         <div class="release-tags"><span class="cat-pill cat-open">Open problems</span></div>
       </div>
-      <p class="release-body">New problem 268 (solved in part; Vincent Conitzer 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1): proves component-level payment constancy for k=2 (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), an exact 2x2 sharpness counterexample at |O|=3 with a zero outside option (welfare 12 vs 11 over all 81 allocations, expected gap 1/4), a discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance yielding an O((m+n)mn) algorithm for k=2, |O|=2 with arbitrary rational utilities and nonnegative priors (Theorem 2). The draft Theorem 1(b) and 4-value binary CSP reduction were caught and retracted by Gate review before publication; general k &ge; 2, |O| &ge; 3 remains open. Independently audited in GATE.md (verdict PASS, ledger V-11314); no Lean 4 formalisation yet.</p>
+      <p class="release-body">New problem 268 (solved in part; Vincent Conitzer 2026, arXiv:2610.08795v1 [cs.GT], Section 1, p. 1): proves component-level payment constancy for k=2 (Lemma 1), unique price per outcome for k=2, |O|=2 (Theorem 1), an exact 2x2 sharpness counterexample at |O|=3 with a zero outside option (welfare 12 vs 11 over all 81 allocations, expected gap 1/4), a discrete Hagerty-Rogerson corollary (Corollary 1), and exact 6-pattern dominance yielding an O((m+n)mn) algorithm for k=2, |O|=2 with arbitrary rational utilities and nonnegative priors (Theorem 2). The draft Theorem 1(b) and 4-value binary CSP reduction were caught and retracted by Gate review before publication; general k &ge; 2, |O| &ge; 3 remains open. Independently audited in GATE.md (verdict PASS, ledger V-11314); no Lean 4 formalisation yet. Priority note (v53.242), Problem 268: wording narrowed; see the problem page.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.203.md">Release notes</a><span>&middot;</span><a href="solved/conitzer-optimal-deterministic-sbb.html">Problem 268</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/conitzer-optimal-deterministic-sbb/PROOF.md">PROOF.md</a></p>
     </article>
     <article class="release-entry" id="v53-202">
@@ -531,7 +542,7 @@
           <span class="rtag rtag-open">Open problems</span>
         </div>
       </div>
-      <p class="release-body">New problem 266 (solved in part; Dmitriy Kunisky 2026, arXiv:2605.02023, Conjectures 3.1 and 4.1): proves Theorem A (coplanar optimality for Conjecture 4.1 for all d &ge; 2, n &ge; 1, &alpha; &isin; [0, &pi;/2], settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices, with exact n = 2 equality cases) and Theorem B (pointwise small-&alpha; second-order optimality for all d &ge; 3, n &ge; 2, with the analogous Gaussian small-t expansion for Conjecture 3.1). Analytic proofs independently audited line by line in GATE.md (verdict PASS, ledger V-11312); no Lean 4 formalisation yet, and general Conjectures 3.1 and 4.1 remain open. Counts: 252 solved, 191 in full and 61 in part.</p>
+      <p class="release-body">New problem 266 (solved in part; Dmitriy Kunisky 2026, arXiv:2605.02023, Conjectures 3.1 and 4.1): proves Theorem A (coplanar optimality for Conjecture 4.1 for all d &ge; 2, n &ge; 1, &alpha; &isin; [0, &pi;/2], settling Conjecture 3.1 for n = 2 and all rank-at-most-2 correlation matrices, with exact n = 2 equality cases) and Theorem B (pointwise small-&alpha; second-order optimality for all d &ge; 3, n &ge; 2, with the analogous Gaussian small-t expansion for Conjecture 3.1). Analytic proofs independently audited line by line in GATE.md (verdict PASS, ledger V-11312); no Lean 4 formalisation yet, and general Conjectures 3.1 and 4.1 remain open. Counts: 252 solved, 191 in full and 61 in part. Priority note (v53.242), Problem 266: wording narrowed; see the problem page.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.201.md">Release notes</a><span>&middot;</span><a href="solved/kunisky-volumetric-zone-gaussian-minima.html">Problem 266</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
     </article>
     <article class="release-entry" id="v53-200">
@@ -544,7 +555,7 @@
           <span class="rtag rtag-open">Open problems</span>
         </div>
       </div>
-      <p class="release-body">New problem 265 (solved in full; Hao Li 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b)): proved that the w-optimization of the Split CIF has arbitrary even-order convexity for every integer k &ge; 1 and all positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, establishing both Eqs. (7a) and (7b) plus the stronger Loewner matrix convexity d<sup>2k</sup>/dw<sup>2k</sup> P(w) &ge; 0 (strict for positive definite matrices). Analytic and matrix-theory proof independently audited line by line and verified to 60-70 digit mpmath precision; no Lean 4 formalisation yet. Counts: 251 solved, 191 in full and 60 in part.</p>
+      <p class="release-body">New problem 265 (solved in full; Hao Li 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b)): proved that the w-optimization of the Split CIF has arbitrary even-order convexity for every integer k &ge; 1 and all positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, establishing both Eqs. (7a) and (7b) plus the stronger Loewner matrix convexity d<sup>2k</sup>/dw<sup>2k</sup> P(w) &ge; 0 (strict for positive definite matrices). Analytic and matrix-theory proof independently audited line by line and verified to 60-70 digit mpmath precision; no Lean 4 formalisation yet. Counts: 251 solved, 191 in full and 60 in part. Priority note (v53.242), Problem 265: answered earlier by others.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.200.md">Release notes</a><span>&middot;</span><a href="solved/li-split-cif-even-order-convexity.html">Problem 265</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
     </article>
     <article class="release-entry" id="v53-199">
@@ -612,7 +623,7 @@
           <span class="rtag rtag-lean">Lean proofs</span>
         </div>
       </div>
-      <p class="release-body">Problem 261 Lean 4 upgrade (part-solved; Grimmer, Shu, and Wang 2026, arXiv:2612.42935v1, Theorem 1.2): added RandGD1290.lean, formally verifying the full beta = 129/100 = 1.290 strong-induction certificate for all K &ge; 1 directly in Lean 4 + Mathlib (certificate_1290_all) with strictly standard axioms. Existing RandGD.lean and verify_1290.py remain unchanged; probability and gradient-descent semantics remain analytic and the optimal exponent remains open; counts: 248 solved, 190 in full and 58 in part.</p>
+      <p class="release-body">Problem 261 Lean 4 upgrade (part-solved; Grimmer, Shu, and Wang 2026, arXiv:2612.42935v1, Theorem 1.2): added RandGD1290.lean, formally verifying the full beta = 129/100 = 1.290 strong-induction certificate for all K &ge; 1 directly in Lean 4 + Mathlib (certificate_1290_all) with strictly standard axioms. Existing RandGD.lean and verify_1290.py remain unchanged; probability and gradient-descent semantics remain analytic and the optimal exponent remains open; counts: 248 solved, 190 in full and 58 in part. Priority note (v53.242), Problem 261: answered earlier by others.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.195.md">Release notes</a><span>&middot;</span><a href="solved/grimmer-shu-wang-randomized-gd-exponent.html">Problem 261</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
     </article>
     <article class="release-entry" id="v53-194">
@@ -625,7 +636,7 @@
           <span class="rtag rtag-open">Open problems</span>
         </div>
       </div>
-      <p class="release-body">New problem 262 (solved in full; Sepp and Rakhmonov 2026, arXiv:2611.32791v1, Section 4.2, Conjecture 4.5): in the rough log-normal stochastic volatility model with quadratic drift and fractional kernel for 0 &lt; H &lt; 1/2, if beta &gt; kappa_2 then E^Q[S_T] &lt; S_0 for every T &gt; 0. Together with Theorem 4.3, this gives the exact necessary and sufficient condition kappa_2 &ge; beta for true Q-martingality. This is an analytic stochastic-analysis proof independently verified line by line in the gate review (no Lean 4 formalization yet); counts: 248 solved, 190 in full and 58 in part.</p>
+      <p class="release-body">New problem 262 (solved in full; Sepp and Rakhmonov 2026, arXiv:2611.32791v1, Section 4.2, Conjecture 4.5): in the rough log-normal stochastic volatility model with quadratic drift and fractional kernel for 0 &lt; H &lt; 1/2, if beta &gt; kappa_2 then E^Q[S_T] &lt; S_0 for every T &gt; 0. Together with Theorem 4.3, this gives the exact necessary and sufficient condition kappa_2 &ge; beta for true Q-martingality. This is an analytic stochastic-analysis proof independently verified line by line in the gate review (no Lean 4 formalization yet); counts: 248 solved, 190 in full and 58 in part. Priority note (v53.242), Problem 262: answered earlier by others.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.194.md">Release notes</a><span>&middot;</span><a href="solved/sepp-rakhmonov-rough-sv-martingale-converse.html">Problem 262</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
     </article>
     <article class="release-entry" id="v53-193">
@@ -653,7 +664,7 @@
           <span class="rtag rtag-lean">Lean proofs</span>
         </div>
       </div>
-      <p class="release-body">New problem 260 (part-solved; Jin and Tao 2025, arXiv:2507.18251v2, Section 5): in the identical-goods subclass of personalized bi-valued valuations, JinTaoIdent.lean unconditionally proves monotone EFX + PO existence for n = 2 and all real ratios r_1 &ge; r_2 &gt; 1, universal Lemmas A, B (pointwise), and C, and n = 2 strict-priority local-repair termination with strictly standard axioms. General n &ge; 3 and non-identical goods remain open; counts: 246 solved, 189 in full and 57 in part.</p>
+      <p class="release-body">New problem 260 (part-solved; Jin and Tao 2025, arXiv:2507.18251v2, Section 5): in the identical-goods subclass of personalized bi-valued valuations, JinTaoIdent.lean unconditionally proves monotone EFX + PO existence for n = 2 and all real ratios r_1 &ge; r_2 &gt; 1, universal Lemmas A, B (pointwise), and C, and n = 2 strict-priority local-repair termination with strictly standard axioms. General n &ge; 3 and non-identical goods remain open; counts: 246 solved, 189 in full and 57 in part. Priority note (v53.242), Problem 260: answered earlier by others.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.192.md">Release notes</a><span>&middot;</span><a href="solved/jin-tao-personalized-bivalued-efx-po.html">Problem 260</a><span>&middot;</span><a href="solved-problems.html">Open problems solved</a></p>
     </article>
     <article class="release-entry" id="v53-191">
@@ -4060,7 +4071,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.241, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.242, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

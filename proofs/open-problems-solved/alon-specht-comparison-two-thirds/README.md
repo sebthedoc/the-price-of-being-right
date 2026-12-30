@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Earlier work: https://github.com/zxc676767/specht-interchange-comparison (commit of 29 December 2026, under two hours before ours) proves the conjecture for all weighted graphs on n = 4, as in Theorem A here, and for unweighted stars for all shapes. For weighted stars (Theorem B) we found no earlier answer.
+
 # Alon: Spectral Comparison Constant Two-Thirds on Specht Modules (Partial Result)
 
 Problem 269 in *The Price of Being Right* (Edition v53.204, status: `part`, `math.PR`, Sig 5/5).
@@ -6,7 +8,7 @@ Source: Gil Alon, "Spectral comparison on Specht modules and mixing of the inter
 
 ## Summary
 
-Conjecture 1.5 asks whether for all partitions `tau, sigma` of `n` with `[n] != sigma >=_dom tau`, the spectral comparison constant satisfies `C(tau, sigma) >= 2/3`. We prove two new exact, self-contained partial theorems not covered by arXiv:2610.22151v1, while full Conjecture 1.5 for general weighted graphs on `n >= 5` remains open:
+Conjecture 1.5 asks whether for all partitions `tau, sigma` of `n` with `[n] != sigma >=_dom tau`, the spectral comparison constant satisfies `C(tau, sigma) >= 2/3`. We prove two exact, self-contained partial theorems not covered by arXiv:2610.22151v1, while full Conjecture 1.5 for general weighted graphs on `n >= 5` remains open:
 
 - Common preliminary identity: For any weighted graph `G` on `[n]` with total edge weight `W(G) = sum_{i<j} w_{ij}`, `lambda_min(G, [2, 1^{n-2}]) = 2 W(G) - lambda_max(G)`, where `lambda_max(G)` is the largest eigenvalue of the ordinary weighted graph Laplacian `L(G)`.
 - Theorem A (all weighted graphs on `n = 4`): Conjecture 1.5 holds for every weighted graph `G` on `n = 4` vertices with nonnegative edge weights and all `[4] != sigma >=_dom tau`. Moreover, for the unique pair `([2, 1, 1], [2, 2])` not covered by Caputo-Liggett-Richthammer or the sign representation, exact equality `lambda_min(G, [2, 1, 1]) = (2/3) lambda_min(G, [2, 2]) > 0` holds if and only if `G` is a positive scalar multiple of the unweighted star `S_4`.

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: Huayang Wu and Wei Wang, https://github.com/HYwooo/rough-logsv-conjecture45 (commits from 27 November 2026), prove the same conjecture for H in (0, 1/2], with a Lean formalisation. Our result is dated 29 December 2026.
+
 # Proof of Conjecture 4.5 of Sepp and Rakhmonov (arXiv:2611.32791v1)
 
 Status: Resolved (proved in full). Conjecture 4.5 holds for every H in (0, 1/2), every T > 0, and every admissible parameter vector of model (1) with beta > kappa_2. This is an analytic stochastic-analysis proof independently verified in `GATE.md` (no Lean 4 formalization yet).

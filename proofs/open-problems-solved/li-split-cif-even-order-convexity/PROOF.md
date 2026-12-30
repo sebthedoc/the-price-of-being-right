@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: the-omega-institute/trureturing, https://github.com/the-omega-institute/trureturing/issues/11592 and pull request 11779 (merged 1 October 2026, with Lean), prove both inequalities (ln det and trace) for every positive even order on (0, 1) and real positive semidefinite matrices. The entry here also states the Loewner matrix form; their preregistration says their route gives it, while their stated claim is the two scalar inequalities. Our result is dated 29 December 2026.
+
 # Proof of Hao Li's Split CIF arbitrary even-order convexity conjecture (arXiv:2606.27260)
 
 Status: Proved in full (Problem 265, Edition v53.200). Both Eqs. (7a) and (7b) hold for every integer k >= 1 and all real symmetric positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i > 0 and P2d + P2i > 0, along with the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) >= 0.

@@ -1,5 +1,7 @@
 # Release notes: v53.226
 
+> Priority note added in v53.242 (Problem 290). Earlier work: C. Grunspan, https://zenodo.org/records/24974129 (8 December 2026) and https://zenodo.org/records/25563853 (23 December 2026), proves the conjecture for all convex quadrilaterals and every n >= 3, which covers all the trapezoids here. For the pentagons, hexagons and curved families we found no earlier answer.
+
 Date: 29 December 2026, 20:14 UTC
 
 Problem 290 (`part`, `q-fin`/`math.PR`, Sig 5/5): `wang-uniform-convex-body-complete-mixability`.

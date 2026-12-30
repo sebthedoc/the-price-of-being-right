@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: Davidiuk, arXiv:2601.03438 (6 January 2026), proves that allocations that are EFX and Pareto optimal exist for two types of goods with positive values and any number of agents, which contains the case proved here. Davidiuk and Ignatiev, https://github.com/VladimirDav/efx-po-personalized (29 December 2026, hours before our result), also claim the whole question, with Lean. The Lean file here is a formalisation of a special case.
+
 # Problem 260: Does an EFX and PO allocation always exist under personalized bi-valued valuations?
 
 Status: Part-solved. Edition v53.192.

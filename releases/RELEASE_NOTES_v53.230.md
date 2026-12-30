@@ -1,5 +1,7 @@
 # Release notes: v53.230
 
+> Priority note added in v53.242 (Problem 294). No claim of novelty is made for this bound: discharging results for sparse graphs are old and the journal literature has not been searched.
+
 Date: 29 December 2026, 23:15 UTC
 
 Problem 294 (`part`, `math.CO`, Sig 5/5): `total-coloring-conjecture`.

@@ -1,5 +1,7 @@
 # Edition v53.194
 
+> Priority note added in v53.242 (Problem 262). Answered earlier by others: Huayang Wu and Wei Wang, https://github.com/HYwooo/rough-logsv-conjecture45 (commits from 27 November 2026), prove the same conjecture for H in (0, 1/2], with a Lean formalisation. Our result is dated 29 December 2026.
+
 Date: 29 December 2026, 17:12 UTC.
 
 ## Summary

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: Huayang Wu and Wei Wang, https://github.com/HYwooo/rough-logsv-conjecture45 (commits from 27 November 2026), prove the same conjecture for H in (0, 1/2], with a Lean formalisation. Our result is dated 29 December 2026.
+
 # Strict local martingality in rough log-normal stochastic volatility with quadratic drift
 
 Source: Artur Sepp and Parviz Rakhmonov, "Rough log-normal stochastic volatility with quadratic drift: second-moment stability and the martingale property under positive correlation", arXiv:2611.32791v1 [q-fin.MF] (24 November 2026), Section 4.2, Conjecture 4.5 (p. 12).

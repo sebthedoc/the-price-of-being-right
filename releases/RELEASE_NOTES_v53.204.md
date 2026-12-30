@@ -1,5 +1,7 @@
 # Release notes: v53.204
 
+> Priority note added in v53.242 (Problem 269). Earlier work: https://github.com/zxc676767/specht-interchange-comparison (commit of 29 December 2026, under two hours before ours) proves the conjecture for all weighted graphs on n = 4, as in Theorem A here, and for unweighted stars for all shapes. For weighted stars (Theorem B) we found no earlier answer.
+
 Date: 29 December 2026
 
 New open problem 269 (solved in part; `math.PR`, Sig 5/5): Gil Alon (2026), arXiv:2610.22151v1 [math.PR], Conjecture 1.5, p. 2 (implies Oliveira's conjecture on mixing time of the interchange process).

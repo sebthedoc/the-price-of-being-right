@@ -1,5 +1,7 @@
 # Edition v53.195
 
+> Priority note added in v53.242 (Problem 261). Answered earlier by others: the source itself, Grimmer, Shu and Wang, arXiv:2612.42935v1 (26 December 2026), p. 4, states without proof that they found an exponent of at least 1.32, which is larger than the 1.29 proved here. Our result is dated 29 December 2026. The Lean file proves the weaker bound 1.29.
+
 Date: 29 December 2026, 17:17 UTC.
 
 ## Summary

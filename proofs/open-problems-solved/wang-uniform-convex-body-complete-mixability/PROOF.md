@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Earlier work: C. Grunspan, https://zenodo.org/records/24974129 (8 December 2026) and https://zenodo.org/records/25563853 (23 December 2026), proves the conjecture for all convex quadrilaterals and every n >= 3, which covers all the trapezoids here. For the pentagons, hexagons and curved families we found no earlier answer.
+
 # Attack Report: Wang Open Problem 5 (d = 2, n = 3)
 
 Target: wang-uniform-convex-body-complete-mixability (Ruodu Wang, "Current Open Questions in Complete Mixability", Probability Surveys 12:13-32, 2015, arXiv:1411.6190, Section 2.5, Open Problem 5, PDF p. 16).
@@ -129,9 +131,9 @@ We tested whether the weaker condition "there exists some 3-CM coupling `(Y_1, Y
 ## 5. Summary and Next Steps
 
 1. No counterexample was found for `d = 2, n = 3` across 230+ extreme and random asymmetric planar convex bodies.
-2. We proved an elementary, self-contained partial theorem establishing 3-CM for all affine images of axis-symmetric planar convex bodies with concave non-increasing width profiles satisfying the triangle-inequality condition (T). This yields two concrete new non-symmetric families far from triangles and centrally symmetric bodies:
+2. We proved an elementary, self-contained partial theorem establishing 3-CM for all affine images of axis-symmetric planar convex bodies with concave non-increasing width profiles satisfying the triangle-inequality condition (T). This yields two concrete non-symmetric families far from triangles and centrally symmetric bodies:
    - Corollary 1: all trapezoids in `R^2`, all parallelogram-plus-triangle convex pentagons with the triangle's apex on the parallelogram's parallel midline, and all parallelogram-plus-trapezoid convex hexagons with parallel midlines (exact identity `d - s(3 mu - 2c) = (s(1-d) + d(1-s)(2-s-sd))/(2-sd) >= 0`).
    - Corollary 2: all affine images of flat-base axis-symmetric planar convex bodies with arbitrary concave curved sides and parallel opposite edge ratio `r >= 1/3` (more sharply, `r >= 1 - 1/(3 mu)`).
 3. Two clear follow-up directions:
    - Extend Corollary 1 to `(d+1)`-CM of truncated simplices (frustums) in `R^d` (`d >= 3`) by checking the corresponding slice-scale inequality `max_i w_i <= (1/d) sum_{j=1}^{d+1} w_j`.
-   - For general planar convex bodies not covered by Corollaries 1 and 2 (such as the regular pentagon, half-disk, and arbitrary convex polygons), develop an explicit 2D coupling (generalizing Boulden's boundary-pair construction beyond central symmetry) or formalize Corollary 1 in Lean 4 once the 1D concave-density and 3-uniform JM lemmas are available.
+   - For general planar convex bodies other than quadrilaterals and not covered by Corollaries 1 and 2 (such as the regular pentagon, half-disk, and arbitrary convex polygons), develop an explicit 2D coupling (generalizing Boulden's boundary-pair construction beyond central symmetry) or formalize Corollary 1 in Lean 4 once the 1D concave-density and 3-uniform JM lemmas are available.

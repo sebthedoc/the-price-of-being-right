@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 265: Does the w-optimization of the Split CIF have arbitrary even-order convexity?</title>
+  <title>Problem 265: Even-order convexity of the split covariance intersection (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 265: Does the w-optimization of the Split CIF have arbitrary even-order convexity?">
-  <meta property="og:description" content="Solved in full (analytic and matrix-theory proof, no Lean 4 formalisation yet): both Eqs. (7a) and (7b) of Hao Li (arXiv:2606.27260) hold for every integer k &ge; 1 and all PSD matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, plus the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) &ge; 0.">
+  <meta property="og:title" content="Problem 265: Even-order convexity of the split covariance intersection (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/li-split-cif-even-order-convexity.html">
-  <meta name="description" content="Solved in full (analytic and matrix-theory proof, no Lean 4 formalisation yet): both Eqs. (7a) and (7b) of Hao Li (arXiv:2606.27260) hold for every integer k &ge; 1 and all PSD matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, plus the stronger Loewner matrix convexity d^{2k}/dw^{2k} P(w) &ge; 0.">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,12 +99,15 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 265</nav>
-<h1>Problem 265: Does the w-optimization of the Split CIF have arbitrary even-order convexity?</h1>
-<p class="problem-meta"><span class="badge badge-whole">whole</span> &nbsp; Edition v53.200 &nbsp; &middot; &nbsp; Hao Li, 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/README.md">README.md</a></p>
+<h1>Problem 265: Even-order convexity of the split covariance intersection (answered earlier by others)</h1>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &nbsp; Edition v53.200 &nbsp; &middot; &nbsp; Hao Li, 2026, arXiv:2606.27260v1, Section 2.2, Eqs. (7a) and (7b) &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/PROOF.md">PROOF.md</a> &nbsp; &middot; &nbsp; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/li-split-cif-even-order-convexity/README.md">README.md</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>the-omega-institute/trureturing, https://github.com/the-omega-institute/trureturing/issues/11592 and pull request 11779 (merged 1 October 2026, with Lean), prove both inequalities (ln det and trace) for every positive even order on (0, 1) and real positive semidefinite matrices. The entry here also states the Loewner matrix form; their preregistration says their route gives it, while their stated claim is the two scalar inequalities. Our result is dated 29 December 2026.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>In &ldquo;Conjecture About Arbitrary Even-Order Convexity of w-Optimization of the Split CIF&rdquo; (arXiv:2606.27260v1 [math.OC], 25 June 2026), Hao Li considers real symmetric n &times; n positive semidefinite matrices P1d, P1i, P2d, P2i with P1d + P1i &gt; 0 and P2d + P2i &gt; 0, and defines P1(w) = P1d/w + P1i, P2(w) = P2d/(1 &minus; w) + P2i, and P(w) = (P1(w)<sup>&minus;1</sup> + P2(w)<sup>&minus;1</sup>)<sup>&minus;1</sup> for w &isin; [0, 1] (with one-sided limits at 0 and 1). Section 2.2 conjectures that for every integer k &ge; 1, d<sup>2k</sup>/dw<sup>2k</sup> ln det(P(w)) &ge; 0 (Eq. (7a)) and d<sup>2k</sup>/dw<sup>2k</sup> tr{P(w)} &ge; 0 (Eq. (7b)). The paper proves these only in the Kalman filter case (P1d = P2d = 0) and standard covariance intersection (P1i = P2i = 0).</p>
 </section>
-<section class="section-card"><h2>The answer (in full)</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>Yes, both Eqs. (7a) and (7b) hold in full for every integer k &ge; 1, every w &isin; (0, 1) (and by continuity for one-sided derivatives at 0 and 1), and all real symmetric positive semidefinite matrices P1d, P1i, P2d, P2i satisfying P1d + P1i &gt; 0 and P2d + P2i &gt; 0. In fact, the stronger Loewner matrix convexity d<sup>2k</sup>/dw<sup>2k</sup> P(w) &ge; 0 holds for every k &ge; 1 (so d<sup>2k</sup>/dw<sup>2k</sup> tr{W P(w)} &ge; 0 for every W &ge; 0). When all four matrices are strictly positive definite, all three inequalities are strict.</p>
 </section>
 <section class="section-card"><h2>Proof summary</h2>

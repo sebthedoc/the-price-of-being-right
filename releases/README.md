@@ -373,3 +373,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 - [RELEASE_NOTES_v53.239.md](RELEASE_NOTES_v53.239.md) (30 December 2026): correction on Question 15 (Problem 298, answered earlier); Lean files for Problems 298, 291 and 297.
 - [RELEASE_NOTES_v53.240.md](RELEASE_NOTES_v53.240.md) (30 December 2026): Lean file for Problem 299; prior work on p = 3 and 5 stated.
 - [RELEASE_NOTES_v53.241.md](RELEASE_NOTES_v53.241.md) (30 December 2026): priority correction for Problems 283 and 284; narrower headline for Problem 291.
+- [RELEASE_NOTES_v53.242.md](RELEASE_NOTES_v53.242.md) (30 December 2026): priority corrections for Problems 260 to 262, 265, 266, 268, 269, 289, 290 and 294.

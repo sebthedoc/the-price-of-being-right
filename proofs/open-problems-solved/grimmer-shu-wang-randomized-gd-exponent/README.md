@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: the source itself, Grimmer, Shu and Wang, arXiv:2612.42935v1 (26 December 2026), p. 4, states without proof that they found an exponent of at least 1.32, which is larger than the 1.29 proved here. Our result is dated 29 December 2026. The Lean file proves the weaker bound 1.29.
+
 # Problem 261: Randomized Gradient Descent Exponent Beyond log_3(118/29)
 
 Status: part-solved (`part`). Edition v53.195 (originally added in v53.193; Lean 4 strong-induction certificate `RandGD1290.lean` added in v53.195).

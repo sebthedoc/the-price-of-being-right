@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 289: Graphs versus loopless digraphs (intermediate regime)</title>
+  <title>Problem 289: Graphs versus loopless digraphs (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 289: Graphs versus loopless digraphs (intermediate regime)">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11336, no Lean 4 formalisation yet): Theorem A proves Mehrdad's Conjecture 1.1 with absolute constants C = 8 in n log n and C = 16 in n log(2 + M/n) for p_0 >= 200 (log n) / sqrt(n).">
+  <meta property="og:title" content="Problem 289: Graphs versus loopless digraphs (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/mehrdad-graphs-vs-loopless-digraphs.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11336, no Lean 4 formalisation yet): Theorem A proves Mehrdad's Conjecture 1.1 with absolute constants C = 8 in n log n and C = 16 in n log(2 + M/n) for p_0 >= 200 (log n) / sqrt(n).">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,12 +99,15 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 289</nav>
-<h1>Problem 289: Graphs versus loopless digraphs (intermediate regime) <span class="badge badge-part">part</span></h1>
+<h1>Problem 289: Graphs versus loopless digraphs (answered earlier by others) <span class="badge badge-earlier">answered earlier by others</span></h1>
 <p class="problem-meta">Behzad Mehrdad, &ldquo;Graphs versus loopless digraphs with a given degree sequence, and convergence of uniformly random graphs at every density&rdquo;, arXiv:2611.02191v1 (math.CO / math.PR, 1 November 2026), Conjecture 1.1 (p. 2) &middot; Edition v53.225 &middot; Significance 5/5</p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>Runheng Li, &quot;Graphs and loopless digraphs with prescribed degrees: A proof of Mehrdad's conjecture&quot;, https://zenodo.org/records/24337545 (18 November 2026), states a proof of the full conjecture for every graphical degree sequence, with constant 1 (we read the record, not the proof). Our result (29 December 2026) covers only a dense regime with n >= 50,318,499.</p>
+</section>
 <section class="section-card"><h2>The question</h2>
 <p>Conjecture 1.1 asks whether there is an absolute constant C such that for every graphical degree sequence d = (d<sub>1</sub>, &hellip;, d<sub>n</sub>) with all d<sub>i</sub> &ge; 1, the number G(d) of simple graphs with degree sequence d and the number D(d) of loopless digraphs with in-degree and out-degree d satisfy G(d) &ge; &radic;D(d) exp(&minus;C n log(2 + M/n)), where M = (1/2) &sum; d<sub>i</sub>.</p>
 </section>
-<section class="section-card"><h2>What is proved</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>The complete proof and numerical probes are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/mehrdad-graphs-vs-loopless-digraphs/PROOF.md">PROOF.md</a>.</p>
 <ul>
 <li>Theorem A: There is an absolute threshold n<sub>0</sub> = 50,318,499 such that for every graphical degree sequence d on n &ge; n<sub>0</sub> vertices whose maximum-entropy beta-model edge probabilities w* satisfy p<sub>0</sub> := min<sub>i &ne; j</sub> 2 w<sub>ij</sub>*(1 &minus; w<sub>ij</sub>*) &ge; 200 (log n) / &radic;n, we have G(d) &ge; &radic;D(d) exp(&minus;8 n log n) &ge; &radic;D(d) exp(&minus;16 n log(2 + M/n)).</li>
@@ -112,9 +115,6 @@
 <li>Proof modifications: replacing the diameter-3 check (B1) with a 2-neighborhood expansion check (B1&prime;) of sizes s = &lceil;p<sub>0</sub> n / 4&rceil; and t = &lceil;n / 4&rceil; yields K = 4 in Lemma 9.6, and tightening the low-degree bound (B2&prime;) to k = &lceil;100 p<sub>0</sub><sup>&minus;1</sup> log n&rceil; keeps (2&ell; + 5)k &le; 0.8125 n &le; n.</li>
 <li>Minor remark from the audit: in the original internal report (<code>REPORT.md</code>), a parenthetical remark from PDF extraction wrote &prod;<sub>v</sub> (1 + d<sub>v</sub>) in the numerator for Theorem 9.7, whereas the LaTeX source (<code>degree_sequence_conjecture.tex</code>, line 552) puts it in the denominator. Theorem A itself correctly uses (&prod;<sub>v</sub> (1 + d<sub>v</sub>))<sup>&minus;1</sup> in the denominator, and <code>PROOF.md</code> reflects this.</li>
 </ul>
-</section>
-<section class="section-card"><h2>What remains open</h2>
-<p>Conjecture 1.1 remains open when p<sub>0</sub> &lt; 200 (log n) / &radic;n and outside McKay&rsquo;s sparse range d<sub>max</sub> = o(M<sup>1/4</sup>). No Lean 4 formalisation exists yet.</p>
 </section>
 <section class="section-card"><h2>Verification</h2>
 <p>Independently audited in <code>swarm6/gate/mehrdad-digraphs/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11336</code>. Quoted statements were checked verbatim against the LaTeX source of arXiv:2611.02191v1 (<code>degree_sequence_conjecture.tex</code>, 674 lines). All proof steps and elementary inequalities were audited line-by-line and checked numerically at n = 50,318,499, 10<sup>8</sup>, 10<sup>9</sup>, 10<sup>10</sup>, 10<sup>11</sup>, and 10<sup>12</sup>. Section 2&rsquo;s numerical beta-model probe table was not re-run in the gate.</p>
