@@ -1,4 +1,4 @@
-/- MZPLAN.lean: the control problem for the mean-zero cost (PROOF.md section 4), on top of GENG. -/
+/- MZPLAN.lean: the control problem for the mean-zero cost (MAIN.md section 4), on top of GENG. -/
 import GENG
 import MZ
 

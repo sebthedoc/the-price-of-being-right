@@ -4297,24 +4297,25 @@
   {
     "name": "cardaliaguet-delarue-2022-two-state-criterion",
     "title": "When do finite two-state potential games follow the planner?",
-    "question": "For two-state potential games with a positive, nonincreasing C^1 cost difference g and a split beta >= 0 of the cost between the two states, when do the finite games value differences p_N converge in L^1((0,T) x (0,1)) to the planner value derivative z?",
+    "question": "Let the two states have final costs (1-beta) g(mu) and -beta g(mu), where mu is the share of the other players in the first state and g is positive, nonincreasing and C^1, and let switching cost half the squared rate. Do the value differences of the finite games converge, in L^1 of time and share, to the planner's value derivative, and when?",
     "source": "P. Cardaliaguet and F. Delarue",
     "place": "Proceedings of the ICM 2022, section 4.3, page 3691",
-    "answer": "Under the hypotheses of Theorem 1, p_N converges to z in L^1((0,T) x (0,1)) if and only if z has no jump there (for beta = 0 or beta >= 1/2 with C^1 g; for 0 < beta < 1/2 with C^3 g and beta outside an explicit set E_g). Sixteen core Lean 4 modules verify the failure chain for beta = 0 or beta > 1/2 and the g(y) = exp(-4y) counterexample end-to-end; remaining claims are paper-only.",
+    "answer": "For final costs (1-beta)g and -beta g in two states, g positive, nonincreasing and C^1, the finite games' value differences converge in L^1 to the planner's value derivative if and only if it has no jump (beta = 0 or beta >= 1/2; 0 < beta < 1/2 with C^3 g and beta outside an explicit set), checked in Lean. The selection of paths which do not minimise is proved on paper only. That the survey's 'yes' fails was shown before (Bae, October 2026); new is the criterion.",
     "theorems": [
+      "FINAL23.theorem1a_game",
+      "FINAL23.theorem1_iff",
+      "FINAL23.theorem1_iff_C1",
+      "FINAL23.no_final",
+      "FINAL23.no_final_C1",
+      "SHARP4.ge_theorem1b",
+      "PLAN.test_if",
+      "PLAN.test_only_if",
       "JOIN.no_convergence",
-      "JOIN.no_convergence_game",
-      "EX.two_minimisers",
-      "EX.no_convergence_0T",
-      "EX.ge_data",
-      "EX.ge_two_minimisers",
       "EX.ge_no_convergence",
-      "SHARP.lemma13",
-      "SHARP.no_convergence",
-      "PLAN.value_formula"
+      "paper-only: Theorem 4 and Proposition P (selection of equilibrium paths), Theorem 2, Proposition S, numerics"
     ],
-    "edition": "v53.185",
-    "main": "JOIN23.lean"
+    "edition": "v53.238",
+    "main": "FINAL23.lean"
   },
   {
     "name": "jourdain-pages-2024-gaussian-mixture-example",

@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6006 items, 11349 records.
+6007 items, 11350 records.
 
 | State | Items |
 |---|---:|
@@ -14,7 +14,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, not read again | 23 |
 | partial | 111 |
 | changed | 309 |
-| repair | 21 |
+| repair | 22 |
 | failed | 3 |
 | open | 34 |
 
@@ -3053,6 +3053,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `krieg-bernstein-width-randomized-opt` | Bernstein-width randomized optimization lower bound (arXiv:2611.37642v1, Conjecture 1.4): n^{-1/2} lower bound for l_p balls (Theorem 1 and Corollary 2) (Problem 274) | proof-read | 2026-12-29 18:31 | gemini-helium-medium | partial | 1 |
 | `mira-albanes-tanh-matching-real-rooted` | Real-rootedness of the averaged matching polynomial A_bar(G; x, -1) (arXiv:2612.29742v1, Conjecture 6.6): three infinite families and C_4 Branden SOS identities (Problem 277) | proof-read | 2026-12-29 18:42 | gemini-helium-medium | partial | 1 |
 | `monograph/chapter-4/as-an-introduction` | Chapter 4, What keeps prices right, read cold as an introduction to its subject | proof-read | 2026-12-25 16:51 | claude-opus-5-6 | pass-with-changes | 1 |
+| `package-23-two-state-criterion` | When do finite two-state potential games follow the planner? (criterion, Theorem 4, Propositions P, R, S, Lean files) | proof-read | 2026-12-30 14:58 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `program:s57-powers/powers.py` | Powers of the error against the cost of correcting: tick pilot, decimals, Korean sales tax | source-check | 2026-12-25 18:46 | claude-opus-5-6 | pass-with-changes | 1 |

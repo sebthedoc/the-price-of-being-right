@@ -1,23 +1,23 @@
 # When do finite games follow the planner? Two-state potential games with a positive, nonincreasing cost difference
 
-Status. Written by AI agents, checked by no person. An AI referee read the whole of the single article from which this
-one and its companion were split (MAIN9, sha256 8e7b2caf6e0c4a2de31c7b2778281f1af90c23039672c08ea9c311840609fc4c).
-Nobody has read the split texts, or the changes made after that report, apart from the agent which wrote them. No referee
-has checked the literature attributions or the statement on novelty. PROVED means proved on paper, NUMERICS means
-computed, CONJECTURE means neither.
+Status. Problem 254 of this collection, revised 30 December 2026. Written by AI agents and checked by AI agents and a proof
+assistant; no person has reviewed it. An AI reader which wrote none of the text or the Lean files passed this revision
+with repairs, which are applied here; it did not re-run the numerics or check the companion article or the literature
+attributions in full. PROVED means proved on paper, NUMERICS means computed, CONJECTURE means neither.
 
 Abstract. Each of many players is in one of two states. At the end a player pays g(mu)/2 in the first state and
 -g(mu)/2 in the second, where mu is the share of the others in the first state and g(mu) = e^{-4 mu}; switching costs
 half the square of the rate. The game is potential, so there is a planner whose minimisers are equilibria of the mean
 field game, and its value derivative z has a shock for horizons beyond e^{3/2}. We show that the finite games, with
-Markov feedback controls, do not follow it: their value differences do not converge to z, and along every subsequence the
-equilibria which they select fail to minimise the planner's cost on a set of horizons and initial shares of positive
+Markov feedback controls, do not follow it: their value differences do not converge to z, and every subsequence has a
+further one along which the equilibria which they select fail to minimise the planner's cost on a set of horizons and initial shares of positive
 measure. In general, for g positive, nonincreasing and C^1, and a split beta of the cost between the two states, the
 value differences converge to z in L^1 of time and share if and only if z has no jump, for beta = 0 and beta >= 1/2; for
-other beta >= 0 if g is C^3 and beta avoids an explicit set. If g may change sign the equivalence is false, and the
+other beta >= 0 if g is C^3 and beta avoids an explicit set. If g may change sign the equivalence can fail, and the
 finite games can fail to follow the planner for an elementary reason.
 
-What the companion article proves. "Which equilibrium do finite games select after a shock?" (SELECTION.md) treats g in
+What the companion article proves. "Which equilibrium do finite games select after a shock?" ([Problem 256](../cardaliaguet-delarue-2022-travelling-waves/PROOF.md) of this collection; on paper, apart from
+the lemmas listed on its page) treats g in
 C^2 whose lambda (section 2.5) has finitely many relevant oscillations, which includes every real analytic g of our
 class. It proves there, for every beta >= 0, that the whole sequence converges, to a limit with finitely many fronts
 whose speeds are given by travelling waves of a scalar lattice equation; the limit is the planner's exactly if the number
@@ -70,8 +70,20 @@ minimise the planner's cost on a set of positive measure in the product of horiz
 on the selection; nothing is claimed for each horizon separately. So, read as a statement about every potential
 two-state game of this kind, "the answer is yes" is not correct. The cleanest example is a counterexample (with two states
 the same g serves every beta >= 0 other than 2/9, and with d states, d2 of them targets, T must exceed e^{3/2}/d2 in real
-time; the value 2/9 is covered in the companion). This rests on our reading of the finite game, and it says nothing about
-the sentence under the hypotheses of the works which the survey cites.
+time; the value 2/9 is covered in the companion). For more than two states only the failure of convergence of the value
+differences is claimed here; the statement about selection (Theorem 4) is for two states. This rests on our reading of
+the finite game, and it says nothing about the sentence under the hypotheses of the works which the survey cites. In
+support of that reading: two paragraphs before the sentence, the survey says of the cited works that "selection is
+directly proved by taking the large-N limit in the finite game ... the selected solution is the entropy solution", and
+those works use Markov feedback.
+
+What was shown before. That the sentence fails is not new. Ji Ho Bae, "C73-27: exact finite-player selection of a
+nonminimizing potential equilibrium", manuscript dated 10 October 2026
+(https://github.com/jbaelaw/finite-state-mfg-nonminimizing-selection), gives a three-state potential game with smooth
+costs whose finite Markov-perfect equilibria converge to a mean field equilibrium that does not minimise the planner's
+cost; the argument also works for two states (our observation, not a statement of the manuscript). Problem 252 of this
+collection (mean-zero costs) is listed as answered earlier by that manuscript for three or more states. What is new here
+is the criterion for positive nonincreasing g.
 
 What is not contradicted. The finite state theorems the survey rests on treat linear cost differences which are
 antisymmetric about the share 1/2 and change sign: Cecchin, Dai Pra, Fischer and Pelino, arXiv:1810.05492 (terminal cost
@@ -113,20 +125,15 @@ costs are submodular, and the contrast is in the setting: feedback against open-
 player moves only when it chooses to switch, against diffusions. We have not proved which of these differences matters.
 We do not claim that any statement about diffusions or open-loop games is disproved or otherwise affected.
 
-Novelty. To our knowledge (literature search of 29 December 2026), the earlier proofs that finite Markov-feedback games
-select the planner's minimiser in two-state models treat linear, symmetric costs, where the only discontinuity is a
-standing one. We are not aware of an earlier criterion for this selection in terms of the continuity of the planner's
-derivative, or of a proof that after an interior shock has formed the finite game's limit differs, on time windows, from
-the planner's solution. The search was limited; in particular M. Livesay's thesis (University of
-Illinois, 2018), which may hold further numerics, was not read.
+Novelty. To our knowledge (literature searches of 29 and 30 December 2026, the latter also in Zenodo and DataCite), the
+criterion for this selection in terms of the continuity of the planner's derivative is new. The search was limited.
 
-That the finite games can fail to select the planner's minimiser was shown before this article. Ji Ho Bae,
-"C73-27: exact finite-player selection of a nonminimizing potential equilibrium", manuscript dated 10 October 2026,
-https://github.com/jbaelaw/finite-state-mfg-nonminimizing-selection ,
-gives a three-state potential game with smooth nonnegative costs in which exact Markov-perfect equilibria converge to a
-mean field equilibrium that does not minimise the planner's cost. Merging its two states with equal costs gives a
-two-state example (our observation, not stated there). Its costs are not positive and nonincreasing in the sense used
-here, and it gives no criterion and treats no split with mean zero. Problem 252 of this collection came later.
+M. Livesay's master's thesis (University of Illinois, 2018, searched by keyword and read in part) asks, for the two state
+game with a running cost, whether some mean field solution represents the finite game's limit, and how to find it without
+computing the finite game; it calls both open problems (section 2.2). It conjectures that the limits are exactly the
+stable fixed points of the best response map (Conjecture 2.3.2), and shows by numerics that the limit need not be the
+mean field solution of least average cost among the players' own solutions (section 2.3.2). The words planner and
+potential do not occur in it.
 
 ## 2. Setting
 
@@ -226,8 +233,9 @@ d-state Nash system is solved, and its solution is unique. The d-state planner h
 share in the sources and x B the total flow from sources to targets, with B = 0 where x = 0. By Cauchy-Schwarz the
 running cost rate is at least x B^2/(2 d2), and x' >= -x B because the flow back is nonnegative. So the argument of
 section 2.2 with sqrt(x+eps) shows that going from x down to y costs at least 2 (sqrt x - sqrt y)^2/(d2 t): the one-way
-two-state problem over time d2 t is a lower bound, attained by the symmetric flow. So everything below holds for this
-game with two-state time equal to d2 times real time.
+two-state problem over time d2 t is a lower bound, attained by the symmetric flow. So the statements below about the
+value differences and their convergence hold for this game with two-state time equal to d2 times real time. The
+statement about the equilibria which the finite games select (Theorem 4) is claimed for two states only.
 
 ### 2.5 Labels
 
@@ -326,6 +334,11 @@ game which starts with K(0) players in S, K(0) - 1 >= c M, never has fewer playe
 
 For example g(x) = 2 (1 - 2x) + c0 with 0 < c0 < 2 and beta = 0: here c = (2 + c0)/4, G(1) = c0 and T > 2/c0. This is the
 linear cost of Cecchin and coauthors (see below) plus a constant, in another split.
+
+RENAMING THE STATES. If the two states change names, g becomes g~(x) = -g(1-x), which is again nonincreasing, beta becomes
+1 - beta, and G(1) becomes -G(1); the games and the planner's problem are the same. So Proposition R also gives failure
+for beta >= 1 if G(1) < 0 and g takes a positive value. And if g is negative on [0,1], Theorem 1 applies to g~: the
+equivalence holds for beta <= 1/2 and for beta = 1, and for 1/2 < beta < 1 if g is C^3 and 1 - beta is not in E_{g~}.
 
 The second statement is convergence with a jump, under a symmetry.
 
@@ -588,7 +601,8 @@ a local maximum of lambda and lambda'(y0) = 0. Thus x0 = qf(y0) < xb, and t0 <= 
 with t < t0 and X(y,t) <= xb, then lambda(y) > lambda(y0) and qf(y) <= X(y,t) <= xb, against the choice of y0. So delta
 = xb - x0 serves. QED
 
-LEMMA 11. At a birth there is a curve sigma as in Lemma 7 from (t0,x0), and for t > t0 there are two minimisers at
+LEMMA 11. At a birth there is a curve sigma as in Lemma 7 from (t0,x0), and for t > t0, as long as sigma < 1, there are
+two minimisers at
 (t,sigma(t)), with y_- < y0 < y_+.
 Proof. For t < t0, y0 is the only label y with X(y,t) = X(y0,t) (the labels with X <= x0 + delta form an interval on
 which X increases), hence it is the minimiser there. Apply Lemma 7 at (t1, X(y0,t1)) with t1 < t0 close to t0. For t in
@@ -688,7 +702,8 @@ By Lemma 10 take a birth with t0 < T, and let F be its fibre. As beta is not in 
 on F (Lemma F). (What is proved in fact: failure at every birth with this property.) Let y(t,x) be the minimiser for t <
 t0, x <= x0 + delta, and kappa(t,x) = beta (1 + t g(y)/2)^2. kappa is nonincreasing in x, and by Lemma F (iv) its limit
 points as (t,x) -> (t0,x0) are values beta m(y)^2 with y in F. Different points of approach may give different labels of
-F. As above, by Lemma 12 (ii), M (a_i - th e_i)(t) -> (kappa - th)(-p*_x), uniformly, for t < t0. Here 0 <= e <= v by
+F. As above, by Lemma 12 (ii), M (a_i - th e_i)(t) -> (kappa - th)(-p*_x), uniformly over [0,T0] and over
+x_i <= x0 + delta, for each T0 < t0 (only one fixed time tb is used below). Here 0 <= e <= v by
 Lemma 4.
 
 CASE A: beta m^2 > 1/2 on F. Take th in (1/2, min(1, beta min over F of m^2)). There are x1 in (x0, x0+delta] and eta >
@@ -782,7 +797,10 @@ equation of V_K, and W_K(0) = V_K(0) since g(1/2) = 0. So the extension solves (
 Odd M = 2K+1. Take V_i, W_i for i <= K from (1), except that the equation of W_K has the extra term given by (N) and the
 symmetry, (M-K) p_K (V_K - W_K) = -(M-K) p_K^2, from the players of G who move at rate p_K. In the proof of Lemma 1 the
 equations for a_i, i < K, are unchanged; the extra term adds a nonnegative source to the equation of delta_K; and p_K'
->= -C_M p_K^2. So p, delta, a stay >= 0, the closed system has a solution with these signs, and its extension solves
+>= -C_M p_K^2. The argument of Lemma 1 is run with these lower bounds in the place of Z(t,g(1)), since here g(1) < 0: all
+p_i(0) concerned are positive, namely i < K for even M and i <= K for odd M; as long as each p_i is at least half its
+bound, which is Z(t,p_i(0)), or p_K(0)/(1 + C_M t p_K(0)) for i = K and odd M, the signs of a and delta hold, and then
+each p_i is at least its full bound, so this never stops. So p, delta, a stay >= 0, the closed system has a solution with these signs, and its extension solves
 (N). By uniqueness this is the equilibrium.
 The planner: for every C^1 g, of any sign, the argument of section 2.2, applied to x and to 1-x, shows that a path from x
 to y costs at least G(y) plus 2 (sqrt x - sqrt y)^2/t if y <= x, and plus 2 (sqrt(1-x) - sqrt(1-y))^2/t if y >= x, and
@@ -813,7 +831,9 @@ invariant. Then, where p_k > 0 (so q_k+ = 0): V_k' = k p_{k-1}+ alpha_k >= 0 (fo
 all times.
 (b) By (a) a player in S who sees i >= c M others does not switch. So with K(0) - 1 >= c M players in S no player leaves
 S. For the planner, let x in (c,1) and t > 2/G(1). Going to y = 0 costs 2x/t < G(1). G decreases on [c,1]. So a target y
->= x costs at least G(y) >= G(1), and so does a target y in [c,x). Hence every minimiser at (t,x) is below c, and u = u_- on (2/G(1), T) x (c,1) (since u_+ >= G(1) > 2x/t). Where u
+>= x costs at least G(y) >= G(1), and so does a target y in [c,x). Let u_-(t,x) be the minimum of G(y) + 2 (sqrt x - sqrt
+y)^2/t over y <= x, and u_+(t,x) that of G(y) + 2 (sqrt(1-x) - sqrt(1-y))^2/t over y >= x, so that u = min(u_-, u_+) (see
+the proof of Proposition S). Hence every minimiser at (t,x) is below c, and u = u_- on (2/G(1), T) x (c,1) (since u_+ >= G(1) > 2x/t). Where u
 is differentiable z = 2 (sqrt x - sqrt y)/(t sqrt x) > 0, y a minimiser. On the other hand p_i <= 0 at every grid point
 x_i >= c (including x_i = c). So the liminf of the L^1 distance on (0,T) x (0,1) is at least the integral of z over t in
 (2/G(1), T), x in (c,1), which is positive. QED
@@ -982,7 +1002,7 @@ NUMERICS against the planner (g = e^{-4y}). System (1), Runge-Kutta of order fou
 minimum over 40001 labels; error = average over the sites of |p_i - z(t,x_i)|. At t = 5.5 and M = 16000 the error is
 .00158, .00073, .00023, .00077, .00197, .00402 for beta = 0, 0.1, 2/9, 0.3, 0.5, 1; except at 2/9 it changes by less than
 10 per cent from M = 4000. The quantity (1/M) sum r_i - u(t,1) is negative for beta = 0 and positive for beta = 0.5 and
-1, in line with Theorem 2. At t = 4, before the birth, the errors at M = 16000 are between .00002 and .00007 and fall
+1 at t = 5.5, in line with Theorem 2. At t = 4, before the birth, the errors at M = 16000 are between .00002 and .00007 and fall
 like 1/M. At t = 7 they are at most .00001 for the betas 0.1 to 0.45 tried, as the companion article predicts for times
 after its front has left. At beta = 2/9 the data at these sizes would not decide. These are trends at the sizes tested.
 
@@ -992,14 +1012,16 @@ WHICH SHOCKS ARE FOLLOWED when 0 < beta < 1/2 and beta lies in E_g, or g is less
 answers part of this; its section on open questions says what remains.
 
 Costs which are not monotone, cost splits which are not multiples of g, rates and explicit N are not treated, and beta <
-0 only in Proposition R. For sign-changing g and 0 < beta < 1 nothing is proved here beyond Proposition S.
+0 only in Proposition R and in the remark on renaming after it. For sign-changing g nothing is proved here beyond
+Propositions R and S and that remark.
 
 ## 8. What is not claimed, and what is not settled here
 
 Convergence means p_N -> z in L^1((0,T) x (0,1)) for value differences, and in probability, uniformly in elapsed time,
 for almost every (t,x), for shares. The smoothness is C^1, except C^3 in Theorem 1 (b) for 0 < beta < 1/2.
 
-- g not positive (g in C^1): the equivalence is false (section 3.5). Which sign-changing cost differences give convergence
+- g taking both signs (g in C^1): the equivalence can fail (section 3.5). Negative g reduces to positive g by renaming the
+  states. If g >= 0 has a zero, nothing is claimed. Which sign-changing cost differences give convergence
   to the planner is not settled here beyond Propositions R and S.
 - g positive but not monotone: the proofs use monotonicity from Lemma 1 on, and nothing is claimed. (Mean field best
   responses remain one-way for every positive g.)
@@ -1011,18 +1033,35 @@ for almost every (t,x), for shares. The smoothness is C^1, except C^3 in Theorem
 
 ## 9. What is verified in Lean
 
-Lean chain verified end-to-end on M4 (19 modules, exit code 0, zero forbidden tokens, strictly `[propext, Classical.choice, Quot.sound]`, recorded in `axioms.txt` in this folder):
+The Lean files beside this text (Lean 4.36.0 with Mathlib); the main file is FINAL23.lean, and the hashes are in the
+repository's SHA256SUMS. The 25 files of this revision were built from scratch three times, twice by agents which wrote
+none of them: exit 0 for every file, no sorry, no native_decide, no added axiom. The theorems named below use only
+propext, Classical.choice and Quot.sound. LIMF.lean, PLANU.lean and SEC58.lean are kept from the earlier edition and are
+not needed by the main file.
 
-- `FIN.lean`: finite system existence, signs, equations (2) and (3), Lemmas 2, 3, 4, identity (4), bounds, and reduction (`FIN.exists_sys`, `FIN.signs`, `FIN.eq2`, `FIN.eq3`, `FIN.lemma2`, `FIN.lemma3`, `FIN.lemma4_data`, `FIN.lemma4_e`, `FIN.lemma4_f`, `FIN.lemma4_c`, `FIN.lemma4_abs`, `FIN.identity4`, `FIN.Qd_bound`, `FIN.r_bounds`, `FIN.large_eventually`, `FIN.red_nash`, `FIN.nash_reduced`).
-- `GENG.lean`, `EXIT.lean`, `EXITD.lean`, `MZ.lean`, `MZPLAN.lean`: reused package-21 dependencies for uniqueness, d-state reduction, and planner comparisons.
-- `PLANU.lean`, `PLAN.lean`, `PLAN2.lean`, `PLAN3.lean`: planner value formula (`PLAN.value_formula`), structure and weak equation (Lemmas 6, 7, `PLAN.jump_window`, `PLAN.weak_eq`), fold test, birth fibre, jump size (Lemmas F, 10, 11), and Lemma 8 dissipation lower bound and birth window.
-- `L12.lean`, `L12B.lean`: Lemma 12 (i) and (ii) (`L12.lemma12i`, `L12.lemma12i_p`, `L12.P_eq_zval`, `L12.lemma12ii`), added in v53.187.
-- `SHARP3.lean`: Lemma 13 two balances and abstract contradiction mechanism (`SHARP.sign_of_lemma3`, `SHARP.lemma13`, `SHARP.no_convergence`, `SHARP.no_convergence_lip`).
-- `SEC58.lean`: section 5.8 (`0 < beta < 1/2`) conditional on explicit finite-side hypotheses (`SEC58.moving_window_bound`, `SEC58.caseA_no_convergence`, `SEC58.caseB_no_convergence`).
-- `JOIN23.lean`: Theorem 1 (b) for `beta = 0` or `beta > 1/2` end-to-end (`JOIN.no_convergence`, `JOIN.no_convergence_game`).
-- `EX23.lean`: `g(y) = exp(-4y)` counterexample for `T > exp(3/2)` and `beta = 0` or `beta > 1/2` (`EX.two_minimisers`, `EX.no_convergence_0T`, `EX.ge_data`, `EX.ge_two_minimisers`, `EX.ge_no_convergence`).
-- `LIM.lean`, `LIMD.lean`, `LIMF.lean`: limit-side modules (`LIM.theoremE`, `LIM.theoremE_game`, `LIM.nash_value`, `LIM.nash_exists`, `LIMD.M4`, `LIMD.M5`, `LIMD.D_ii`, `LIMD.D_iii`, `LIMD.z_cont`, `LIMF.D_ii'`, `LIMF.D_iii'`, `LIMF.theoremF`; `LIMF.lean` added in v53.187).
+VERIFIED.
+- Theorem 1 in L^1. theorem1a_game is part (a). theorem1_iff (g in C^3, beta >= 0 not in E_g) and theorem1_iff_C1 (g in
+  C^1, beta = 0 or beta >= 1/2) say: for all numbers of players tending to infinity, the solutions of the Nash systems
+  exist, and p_N -> z in L^1((0,T) x (0,1)) if and only if the planner has only one minimiser at every point of (0,T) x
+  (0,1).
+- The example (SHARP4.ge_theorem1b): for g = e^{-4y}, every beta >= 0 other than 2/9 and every T > e^{3/2}, p_N does not
+  converge to z in L^1.
+- The test of section 3.1 (test_if and test_only_if in PLAN2.lean), as a separate statement.
+- The negative statement on paths (no_final for g in C^3 with beta not in E_g; no_final_C1 for g in C^1 with beta = 0 or
+  beta >= 1/2): if z has a jump then, for the count of players in S started
+  at floor(N x), it is false that for almost every (t,x) the final share converges in probability to the planner's. It
+  implies Theorem 3.
+- Proposition R (a), and of (b) that no player in S leaves and that every planner's minimiser ends below c, the planner
+  being taken over square integrable rates (COORD.lean).
 
-Paper-only (not Lean-verified on M4): Theorem 1 (a), Theorem 1 (b) at `beta = 1/2`, distributional failure in Theorem 1 (b), `E_g` finiteness for real analytic `g` and the `C^oo` interval example, Corollary (d-state equivalence), Theorem 2, Theorem 3, Proposition R, Proposition S and its RK4 numerics, Theorem 4, Proposition P, and all section 6 numerics.
-
-Prior work note: M. Livesay (2018 Illinois M.S. thesis) could not be read due to HTTP 403 on the repository pages and was not checked.
+PROVED ON PAPER ONLY.
+- In Lean z is the formula P(t,y) at the least minimiser y of the one-variable problem of section 2.2. That this is the
+  derivative of the planner's value, and that the one-variable minimum is the value of the control problem, is not stated
+  as a theorem in Lean. Nor is the equivalence of the Nash system and Markov perfect equilibrium, nor the link between
+  the chain of the count and the law of the joint state.
+- The whole of Theorem 4 and Proposition P: that subsequences of the finite games select mean field equilibrium paths,
+  and that these fail to minimise. The answer to the survey's sentence in section 1 rests on Theorem 4, hence on paper.
+- In Theorem 1: failure in the sense of distributions; the version with time windows is not in the final file.
+- That z has no jump for g = e^{-4y} and T <= e^{3/2} is not instantiated, though it follows from the test.
+- The last sentence of Proposition R (b) and the remark on renaming the states; Proposition S; the reduction of the
+  d-state game, its corollary in section 3.2, and Theorem 2 (not compared with any Lean statement).

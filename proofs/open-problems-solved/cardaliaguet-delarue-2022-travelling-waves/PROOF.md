@@ -5,7 +5,7 @@ one and its companion were split (MAIN9, sha256 8e7b2caf6e0c4a2de31c7b2778281f1a
 Nobody has read the split texts, or the changes made after that report (among them the local argument in Theorem 5 and
 the restatement of the facts of section 2), apart from the agent which wrote them. No referee has checked the literature
 attributions or the statement on novelty. PROVED means proved on paper, NUMERICS means computed, CONJECTURE neither.
-The companion article is "When do finite games follow the planner?" (CRITERION.md).
+The companion article is "When do finite games follow the planner?" (the text PROOF.md of Problem 254).
 
 Abstract. Each of many players is in one of two states, pays at the end a cost whose difference between the states is
 g(mu), positive and nonincreasing in the share mu of the others in the first state, and pays half the square of the rate

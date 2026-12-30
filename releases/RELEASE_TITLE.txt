@@ -1,1 +1,1 @@
-Edition v53.237: Giles and Reisinger, Conjecture 2.1, disproved (problem 301), written proof
+Edition v53.238: Problem 254 revised: the criterion for two-state potential games is now checked in Lean

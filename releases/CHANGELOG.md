@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.238, 30 December 2026, 13:01 UTC
+
+Edition v53.238: Problem 254 revised (two-state potential games, Sig 3/5, novelty 3/5): the finite games follow the planner, in the L^1 sense, if and only if the planner's value derivative has no jump, now checked in Lean in both directions for the stated cost splits (25 new or kept files). The selection of paths which do not minimise is proved on paper only. That the survey's 'yes' fails was shown before (Ji Ho Bae, October 2026); what is new is the criterion. A novelty sentence about failure of selection is removed.
+
 ## v53.237, 30 December 2026, 12:18 UTC
 
 Edition v53.237: New problem 301 (math.NA / q-fin.CP, Sig 3/5, novelty 2/5): Conjecture 2.1 of Giles and Reisinger (SIAM J. Financial Mathematics, 2012) is false for every correlation 0 < rho < 1. The boundary exponent is already in Ledger (arXiv:1303.6894), by the same wedge method; the new step bounds from below the error of any method using only the noise increments on the time grid. It concerns the error right at the boundary; the constant is very small; nothing is claimed about payoffs, weak error or complexity. Written proof only, not checked in Lean.
