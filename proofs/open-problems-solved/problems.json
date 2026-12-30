@@ -5062,17 +5062,21 @@
     "name": "anshelevich-shapley-pos",
     "title": "Undirected Shapley network design Price of Stability lower bound (5-chord gadget p5_34543)",
     "question": "What is the worst-case Price of Stability (PoS) of general multi-source undirected Shapley network design games (Anshelevich et al. 2004/2008)?",
-    "source": "E. Anshelevich, A. Dasgupta, J. Kleinberg, E. Tardos, T. Wexler, and T. Roughgarden (2004/2008); prior lower bounds by Bilo, Caragiannis, Fanelli, and Monaco (2010/2013), Tanaka (hexagon:2612.03959v1), Mamageishvili (arXiv:2612.09624v1), and tomato414941/truth-mines",
-    "place": "SIAM J. Comput. 38(4), 1602-1623 (2008); Bilo-Caragiannis-Fanelli-Monaco (348/155 = 2.245161); Tanaka hexagon:2612.03959v1 and truth-mines commit 1ff5b838c9bf (39,745,444/17,025,863 = 2.334416); Mamageishvili arXiv:2612.09624v1",
-    "answer": "In part (independently audited in swarm6/gate/anshelevich-pos-v2/GATE.md, verdict PASS, 30 December 2026; ledger V-11344; zero-float Python script certify_34543.py included; no Lean 4 formalisation yet). Constructing the 10-vertex, 14-edge alternating-coverage 5-chord gadget p5_34543 (m = 9, p = 5, chords (0,3), (1,5), (2,7), (4,8), (6,9) of lengths (3, 4, 5, 4, 3), unconditional external load threshold H = 3, series parameter k = 6) establishes sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396235... (exact 14-multiplier rational Farkas dual LP optimality certificate over D_0 = 4,545,338,014), with strict interior rational witness 18,061 / 7,552 = 2.391551906780... (D_1 = 10,000) and explicit finite-depth instances at epsilon = 1: PoS(G(3, 1)) >= 9,262,256,431 / 3,906,250,000 = 2.371137646336 and PoS(G(5, 1)) >= 3,647,351,899,074,529 / 1,525,878,906,250,000 = 2.390328540577... Exceeds the peer-reviewed record 348/155 = 2.245161 (Bilo-Caragiannis-Fanelli-Monaco; re-confirmed in Mamageishvili arXiv:2612.09624v1), the Dec 2026 Lean 4 bound 39,745,444/17,025,863 = 2.334416 (Tanaka hexagon:2612.03959v1 and tomato414941/truth-mines), and the prior 4-chord gadget p4_3443 (9,005,268,423/3,817,609,580 = 2.358876). Audit note: for p = 5, k = 6, the exact chord_confined_step guard is y_r / (6 * alpha) < 5/30 = 1/6 (rather than the looser 5/24 printed in PROOF.md Section 4); both certified endpoints satisfy < 1/6 strictly (0.126311 and 0.126225). The general O(1) upper bound conjecture remains open.",
+    "source": "E. Anshelevich, A. Dasgupta, J. Kleinberg, E. Tardos, T. Wexler, and T. Roughgarden (2004/2008); prior lower bounds by Bilo, Caragiannis, Fanelli, and Monaco (348/155) and TruthMines by tomato414941 (39,745,444/17,025,863)",
+    "place": "SIAM J. Comput. 38(4), 1602-1623 (2008); github.com/tomato414941/truth-mines commit 1ff5b838c9bf",
+    "answer": "In part. Lean 4 with Mathlib (standard axioms only) checks that for every δ > 0 there is a finite undirected Shapley network design game (players with their own terminal pairs, equal cost sharing, positive edge costs) whose price of stability is at least 8,220,618,327/3,430,544,777 − δ; so the worst-case price of stability of these games is at least 2.396. The formalisation is adapted from TruthMines by tomato414941 (github.com/tomato414941/truth-mines, commit 1ff5b838c9bf, MIT licence), which proved 39,745,444/17,025,863 (about 2.334) by the same method; new here are the five-chord gadget, its finite certificate and the resulting bound. Checked by AI; no human referee. Previous lower bounds: 348/155 (about 2.245; Bilò, Caragiannis, Fanelli and Monaco, refereed) and 39,745,444/17,025,863 (about 2.334; TruthMines by tomato414941, unrefereed, the same method). We found no larger published bound (searched 30 December 2026). Not formalised: upper bounds or exact price of stability values, any game at the boundary point, optimality of the parameter vector, the exploratory sweep over other gadgets, and literature statements. The number of players grows along the family.",
     "theorems": [
-      "paper-only: exact LP-optimal boundary vector (x_0, alpha_0) over D_0 = 4,545,338,014 with 14-multiplier rational Farkas dual certificate proving sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396235...",
-      "paper-only: strict interior rational witness (x_1, alpha_1) over D_1 = 10,000 giving asymptotic ratio 18,061 / 7,552 = 2.391551906780... and finite-depth bounds PoS(G(3, 1)) >= 9,262,256,431 / 3,906,250,000 = 2.371137646336 and PoS(G(5, 1)) >= 3,647,351,899,074,529 / 1,525,878,906,250,000 = 2.390328540577...",
-      "paper-only: zero-float Python fractions.Fraction verification (certify_34543.py) across 391/391 proper profiles at h = 0, 786/786 pairs at each of h = 1, 2, 3, monotonicity for h >= 4, and k = 6 chord-confinement guard y_r / (6 * alpha) < 1/6",
-      "paper-only: structural transfer audit against all 8 Lean 4 modules of TruthMines/Results/ShapleyNetworkDesignPoS plus TruthMines/Core/GameTheory/ShapleyNetworkDesign.lean (commit 1ff5b838c9bf)"
+      "AnshelevichPoS.sup_priceOfStability_ge",
+      "AnshelevichPoS.le_of_forall_priceOfStability_le",
+      "AnshelevichPoS.interior_bound",
+      "AnshelevichPoS.priceOfStability_depth_three",
+      "AnshelevichPoS.priceOfStability_depth_five",
+      "AnshelevichPoS.posGame_nash_all_direct",
+      "AnshelevichPoS.nonvacuity",
+      "paper-only: exact Python check certify_34543.py; optimality of the parameter vector is not claimed"
     ],
     "edition": "v53.233",
-    "main": "PROOF.md",
+    "main": "Anshelevich.lean",
     "part": true
   },
   {

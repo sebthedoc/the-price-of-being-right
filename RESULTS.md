@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and three (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed) have Lean proofs. The other four are written proofs: for two of them Lean checks only finite computations, not the main statement, and two have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and four (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; and the Shapley network design lower bound) have Lean proofs. The other three are written proofs: for two of them Lean checks only finite computations, not the main statement, and one has no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -16,7 +16,7 @@ Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and
 
 In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
 
-Answered in part. Written proof, no Lean. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound (2.245 in the peer-reviewed literature, 2.334 in a December 2026 Lean formalisation by others). The exact worst case remains open.
+Answered in part. Lean proof of the lower bound. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound from 2.245 (peer reviewed) and 2.334 (TruthMines by tomato414941, unrefereed, Lean). The Lean file is adapted from TruthMines; new are the five-chord gadget, its certificate and the bound. The exact worst case remains open.
 
 [Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
 

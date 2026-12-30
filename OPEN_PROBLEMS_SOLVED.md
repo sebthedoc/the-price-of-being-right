@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and three (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed) have Lean proofs. The other four are written proofs: for two of them Lean checks only finite computations, not the main statement, and two have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and four (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; and the Shapley network design lower bound) have Lean proofs. The other three are written proofs: for two of them Lean checks only finite computations, not the main statement, and one has no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -16,7 +16,7 @@ Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and
 
 In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
 
-Answered in part. Written proof, no Lean. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound (2.245 in the peer-reviewed literature, 2.334 in a December 2026 Lean formalisation by others). The exact worst case remains open.
+Answered in part. Lean proof of the lower bound. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound from 2.245 (peer reviewed) and 2.334 (TruthMines by tomato414941, unrefereed, Lean). The Lean file is adapted from TruthMines; new are the five-chord gadget, its certificate and the bound. The exact worst case remains open.
 
 [Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
 
@@ -68,7 +68,7 @@ Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 
-We have solved <!--n:solved-->285<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->91<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->33<!--/n--> of them have a written proof only; each entry says which. Four additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->285<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->91<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->32<!--/n--> of them have a written proof only; each entry says which. Four additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8320,13 +8320,15 @@ Files: [`proofs/open-problems-solved/wang-uniform-convex-body-complete-mixabilit
 
 <a id="problem-297-anshelevich-shapley-pos-part"></a>
 
-*Status.* Part (`part`, `cs.GT / econ.TH`, Sig 5/5). Edition `v53.233`, 29 December 2026. Audited in `swarm6/gate/anshelevich-pos-v2/GATE.md` (verdict `PASS`, ledger `V-11344`). Zero-float Python script `certify_34543.py` included; no Lean 4 formalisation yet.
+*Status.* Part (`part`, `cs.GT / econ.TH`, Sig 5/5). Edition `v53.233`, 29 December 2026; Lean file and corrections in `v53.239`. Lower bound proved in Lean 4 (ledger records in `verification/ledger/`, first audit `swarm6/gate/anshelevich-pos-v2/GATE.md`).
 
-*Who asked.* E. Anshelevich, A. Dasgupta, J. Kleinberg, E. Tardos, T. Wexler, and T. Roughgarden (2004/2008). Prior lower bounds: Bilo, Caragiannis, Fanelli, and Monaco (2010/2013, peer-reviewed record `348/155 = 2.245161290323...`; re-confirmed in Mamageishvili, `arXiv:2612.09624v1`, 6 Dec 2026), Tanaka (`hexagon:2612.03959v1`, Dec 2026) and `tomato414941/truth-mines` (`TruthMines/Results/ShapleyNetworkDesignPoS`, commit `1ff5b838c9bf`, Lean 4 bound `39,745,444/17,025,863 = 2.334415823738...`), and our prior 4-chord gadget `p4_3443` (`9,005,268,423/3,817,609,580 = 2.358876211485...`).
+*Who asked.* E. Anshelevich, A. Dasgupta, J. Kleinberg, E. Tardos, T. Wexler, and T. Roughgarden (2004/2008). Previous lower bounds: 348/155 (about 2.245; Bilò, Caragiannis, Fanelli and Monaco, refereed) and 39,745,444/17,025,863 (about 2.334; TruthMines by tomato414941, unrefereed, the same method). We found no larger published bound (searched 30 December 2026).
 
-*The answer.* In part. On the 10-vertex, 14-edge alternating-coverage 5-chord gadget `p5_34543` (`m = 9`, `p = 5`, chords `(0,3), (1,5), (2,7), (4,8), (6,9)` of lengths `(3, 4, 5, 4, 3)`, unconditional external threshold `H = 3`, series parameter `k = 6`), the asymptotic supremum lower bound rises to `sup PoS >= 8,220,618,327 / 3,430,544,777 = 2.396301130396235...` (exact 14-multiplier rational Farkas dual LP optimality certificate over `D_0 = 4,545,338,014`). The strict interior rational witness over `D_1 = 10,000` achieves `18,061 / 7,552 = 2.391551906780...` asymptotically and finite-depth bounds `PoS(G(3, 1)) >= 9,262,256,431 / 3,906,250,000 = 2.371137646336` and `PoS(G(5, 1)) >= 3,647,351,899,074,529 / 1,525,878,906,250,000 = 2.390328540577...`. Audit note: for `p = 5, k = 6`, the exact `chord_confined_step` guard is `y_r / (6 * alpha) < 5/30 = 1/6` (sharper than the looser `5/24` printed in `PROOF.md` Section 4); both certified endpoints satisfy `< 1/6` strictly (`0.126311` and `0.126225`). The general `O(1)` upper bound conjecture remains open.
+*The answer.* In part. Lean 4 with Mathlib (standard axioms only) checks that for every δ > 0 there is a finite undirected Shapley network design game (players with their own terminal pairs, equal cost sharing, positive edge costs) whose price of stability is at least 8,220,618,327/3,430,544,777 − δ; so the worst-case price of stability of these games is at least 2.396. The formalisation is adapted from TruthMines by tomato414941 (github.com/tomato414941/truth-mines, commit 1ff5b838c9bf, MIT licence), which proved 39,745,444/17,025,863 (about 2.334) by the same method; new here are the five-chord gadget, its finite certificate and the resulting bound. Checked by AI; no human referee.
 
-*Proof.* [PROOF.md](proofs/open-problems-solved/anshelevich-shapley-pos/PROOF.md) and [certify_34543.py](proofs/open-problems-solved/anshelevich-shapley-pos/certify_34543.py).
+*Not proved.* Not formalised: upper bounds or exact price of stability values, any game at the boundary point, optimality of the parameter vector, the exploratory sweep over other gadgets, and literature statements. The number of players grows along the family. The general upper bound question remains open.
+
+*Proof.* [Anshelevich.lean](proofs/open-problems-solved/anshelevich-shapley-pos/Anshelevich.lean), [STATEMENT.md](proofs/open-problems-solved/anshelevich-shapley-pos/STATEMENT.md), [LICENSE-truth-mines](proofs/open-problems-solved/anshelevich-shapley-pos/LICENSE-truth-mines), [PROOF.md](proofs/open-problems-solved/anshelevich-shapley-pos/PROOF.md) and [certify_34543.py](proofs/open-problems-solved/anshelevich-shapley-pos/certify_34543.py).
 
 ---
 
