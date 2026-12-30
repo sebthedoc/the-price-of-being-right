@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and five (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other two are written proofs: Lean checks only finite computations for them, not the main statement. The checks were made by AI; no human referee has examined these results.
+One main result and five further flagship results. Of these six, 3 answer their question in full and 3 in part. One is checked in Lean in part, and four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other one is a written proof (Liu, Wei and Xu): Lean checks only finite computations for it, not the main statement. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -12,7 +12,7 @@ Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and
 
 [Page](docs/solved/ak-4agent-disproof.html), [GitHub](https://github.com/sebthedoc/risk-sharing-nonuniqueness), [Zenodo](https://doi.org/10.5281/zenodo.25693270)
 
-### Flagship 1 of 7
+### Flagship 1 of 5
 
 In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
 
@@ -20,15 +20,7 @@ Answered in part. Lean proof of the lower bound. Question: Anshelevich and coaut
 
 [Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
 
-### Flagship 2 of 7
-
-In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.
-
-Answered in part. Written proof; Lean checks only finite computations, not the main statement. Question: K. Purbhoo, 2026. The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695. In the companion repository, Lean checks the finite certificates and the last inequality step, not the theorem for graphs.
-
-[Page](docs/solved/purbhoo-negative-correlation-spanning-forests.html), [GitHub](https://github.com/sebthedoc/purbhoo-four-thirds), [Zenodo](https://doi.org/10.5281/zenodo.25767707)
-
-### Flagship 3 of 7
+### Flagship 2 of 5
 
 The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.
 
@@ -36,15 +28,7 @@ Answered in part. Lean proof of the family result. Question: Vizing, 1976; Bollo
 
 [Page](docs/solved/list-edge-coloring-conjecture.html), [GitHub](https://github.com/sebthedoc/list-edge-coloring-gp), [Zenodo](https://doi.org/10.5281/zenodo.25774111)
 
-### Flagship 4 of 7
-
-The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2^(-k/2), in every degree.
-
-Answered in full. Written proof, no Lean. Question: B. Hashemi, 2026. Proves both the conjecture and the accompanying symmetry remark.
-
-[Page](docs/solved/hashemi-finite-free-stam-spectrum.html), [GitHub](https://github.com/sebthedoc/hashemi-stam-spectrum), [Zenodo](https://doi.org/10.5281/zenodo.25767738)
-
-### Flagship 5 of 7
+### Flagship 3 of 5
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
@@ -52,7 +36,7 @@ Answered in full. Written proof; Lean checks only finite computations, not the m
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 
-### Flagship 6 of 7
+### Flagship 4 of 5
 
 The scaled universal barrier of the three-dimensional *p*-norm cone is not self-concordant for any finite *p* > 1 other than 2, so Chares’s conjecture is false.
 
@@ -60,15 +44,15 @@ Answered in full. Lean proof of the disproof. Question: Chares’s conjecture, a
 
 [Page](docs/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html), [GitHub](https://github.com/sebthedoc/pirau-chares-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25768751)
 
-### Flagship 7 of 7
+### Flagship 5 of 5
 
-For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.
+For three variables, complete mixability is characterised exactly for one family of bounded unimodal distributions, a uniform law mixed with a point mass.
 
-Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
+Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. The authors of the question had already observed from numerical checks that the known conditions are not sufficient. Added here are the exact characterisation of this family, exact certificates for three densities and Lean checks. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 
-We have solved <!--n:solved-->285<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->91<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->31<!--/n--> of them have a written proof only; each entry says which. Four additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->283<!--/n--> published open problems in this field (<!--n:solved_full-->193<!--/n--> in full and <!--n:solved_part-->90<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->30<!--/n--> of them have a written proof only; each entry says which. Six additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8167,25 +8151,29 @@ Source: Xingzhi Zhan, "Intersection of a longest path and a longest cycle in a k
 
 *Files.* [PROOF.md](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/PROOF.md), [README.md](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/README.md), [verify_t7_all39.py](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/verify_t7_all39.py), [t7_certs.py](proofs/open-problems-solved/zhan-longest-path-cycle-intersection/t7_certs.py).
 
-### 283. How small can the edge correlation constant Theta be for uniform random spanning forests? (in part)
+### 283. Edge correlation constant for uniform random spanning forests (answered earlier by others)
 
 Source: Kevin Purbhoo, "Negative correlation for spanning forests", arXiv:2612.21051v1 (13 December 2026), Conjecture 1.1, p. 1.
 
+*Answered earlier.* Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
+
 *Question.* Let e, f in E(G) be distinct edges of a finite graph G (loops and parallel edges allowed), and consider Delta_{ef} F_0(G; y) := partial_{y_e} F_0(G; y) * partial_{y_f} F_0(G; y) - F_0(G; y) * partial_{y_e} partial_{y_f} F_0(G; y). Conjecture 1.1 asserts that Delta_{ef} F_0(G; y) >= 0 for all y >= 0.
 
-*Answer (in part).* Proves the unconditional bound (4/3) * partial_{y_e} F_0(G; y) * partial_{y_f} F_0(G; y) >= F_0(G; y) * partial_{y_e} partial_{y_f} F_0(G; y) for every finite graph G (loops and parallel edges allowed), every pair of distinct edges e, f, and all y >= 0. In particular, P[e in K and f in K] <= (4/3) * P[e in K] * P[f in K] for a uniform random spanning forest K of G, improving on Branden and Huh (2020, Theta = 2) and Purbhoo's Example 8.1 (Theta approx 1.6952). Gives two exact rational certificates verified on all 15 set partitions of {1, 2, 3, 4}: Certificate 1 with zero auxiliary variables (m = 0, Psi = id, b_e = b_f = 1/2, theta = (3/4, 1, 1, 1)) and Certificate 2 with two auxiliary variables (theta = (1, 1, 1, 3/4), verified for t = 0 and t = 1/2). Explains why Purbhoo missed 4/3: Example 8.1 fixed b_e = b_f = 1 with m = 2 auxiliary vectors rather than testing m = 0, b_e = b_f = 1/2. Conjecture 1.1 itself (Theta = 1 for all non-adjacent edge pairs) remains open.
+*What is here.* A further certificate for the bound (4/3) * partial_{y_e} F_0(G; y) * partial_{y_f} F_0(G; y) >= F_0(G; y) * partial_{y_e} partial_{y_f} F_0(G; y) for every finite graph G (loops and parallel edges allowed), every pair of distinct edges e, f, and all y >= 0. In particular, P[e in K and f in K] <= (4/3) * P[e in K] * P[f in K] for a uniform random spanning forest K of G. Gives two exact rational certificates verified on all 15 set partitions of {1, 2, 3, 4}: Certificate 1 with zero auxiliary variables (m = 0, Psi = id, b_e = b_f = 1/2, theta = (3/4, 1, 1, 1)) and Certificate 2 with two auxiliary variables (theta = (1, 1, 1, 3/4), verified for t = 0 and t = 1/2). Conjecture 1.1 itself (Theta = 1 for all non-adjacent edge pairs) remains open.
 
 *Verification.* Independently audited in `swarm6/gate/purbhoo-forests/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11330`. Standalone exact rational verifier `verify_four_thirds.py` exits 0; independent exact matrix-determinant Phi_{Hbar} cross-check and brute-force forest enumeration passed on 10 named graphs and 500 random weighted graphs. The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs).
 
 *Files.* [PROOF.md](proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/PROOF.md), [README.md](proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/README.md), [verify_four_thirds.py](proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/verify_four_thirds.py).
 
-### 284. Is the Jacobian E_n of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2^{-k/2}? (in full)
+### 284. Spectrum of the finite free convolution Jacobian at Hermite roots (answered earlier by others)
 
 Source: Baran Hashemi, "Spectral Structure in Finite Free Information Inequalities and p-Stam Phase Transitions", arXiv:2604.11922v2 (15 May 2026), Conjecture 4.1 and Remark 4.2, p. 8.
 
+*Answered earlier.* Answered earlier by others: B. Hashemi and Hyun, "When Finite Free Curves Split", arXiv:2609.10367v1 (9 September 2026), Theorem A.1, prove the conjecture and the remark on paper, in a more general form (unequal Hermite scales). Our result (29 December 2026) came later; the Lean file here is a formalisation of this known result. It is not counted as solved here.
+
 *Question.* Let E_n := (partial Omega_{boxplus_n}(., h) / partial alpha)|_{alpha = h} in R^{n x n}, where Omega_{boxplus_n} maps sorted root vectors under finite free additive convolution and h = h^{(n)} is the sorted root vector of the degree-n probabilists' Hermite polynomial He_n normalized to mean 0 and variance 1. Conjecture 4.1 states that for n >= 3, the singular values of E_n on W = 1^perp are {2^{-k/2} : k = 1, ..., n-1}, independent of n, with singular value 1 on Span(1). Remark 4.2 conjectures that E_n is symmetric, so its eigenvalues coincide with its singular values.
 
-*Answer.* Yes, in full for all integers n >= 2 (hence all n >= 3). By scale invariance to monic probabilists' Hermite polynomials He_n(x), (f boxplus_n He_n)(x) = exp(-D^2/2) f(x), and exp(-D^2/2) He_m(x) = 2^{m/2} He_m(x/sqrt(2)), implicit differentiation with Lagrange interpolation and exact n-point Gauss-Hermite quadrature produce an orthonormal eigenbasis (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) (m = n - 1 - k, e_0 = (1/sqrt(n)) 1) with eigenvalues 2^{-k/2} for k = 0, 1, ..., n-1. Thus E_n is symmetric positive definite and E_n|_W has both eigenvalues and singular values exactly {2^{-k/2} : k = 1, ..., n-1}, independent of n. Corollaries 4.4, 4.5, and 4.8 follow unconditionally. The subcritical p-Stam conjectures for p in (1, 2) (Conjectures 5.1, 5.2, and 6.2) are separate open problems.
+*What is here.* A formalisation and a second written proof for all integers n >= 2 (hence all n >= 3). By scale invariance to monic probabilists' Hermite polynomials He_n(x), (f boxplus_n He_n)(x) = exp(-D^2/2) f(x), and exp(-D^2/2) He_m(x) = 2^{m/2} He_m(x/sqrt(2)), implicit differentiation with Lagrange interpolation and exact n-point Gauss-Hermite quadrature produce an orthonormal eigenbasis (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) (m = n - 1 - k, e_0 = (1/sqrt(n)) 1) with eigenvalues 2^{-k/2} for k = 0, 1, ..., n-1. Thus E_n is symmetric positive definite and E_n|_W has both eigenvalues and singular values exactly {2^{-k/2} : k = 1, ..., n-1}, independent of n. Corollaries 4.4, 4.5, and 4.8 then follow. The subcritical p-Stam conjectures for p in (1, 2) (Conjectures 5.1, 5.2, and 6.2) are separate open problems.
 
 *Verification.* Lean 4 formalisation (gate verdict PASS with wording repairs to `STATEMENT.md` only, 30 December 2026; `Hashemi.lean` accepted unchanged): Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by the coefficient formula (4) and E_n by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument. Paper audit earlier in `swarm6/gate/hashemi-stam/GATE.md` (verdict PASS, 29 December 2026; ledger `V-11331`), with independent exact `fractions.Fraction` and 130-digit `mpmath` checks for n = 2..10 to `10^{-130}`.
 
@@ -8251,6 +8239,8 @@ Files: [`proofs/open-problems-solved/wang-uniform-convex-body-complete-mixabilit
 *Status.* Part (`part`, `q-fin`/`math.PR`, Sig 5/5). Edition `v53.227`, 29 December 2026. Audited in `swarm6/gate/puccetti-wang-cm/GATE.md` (verdict `PASS`, ledger `V-11338`). [PuccettiWang.lean](proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/PuccettiWang.lean) ([STATEMENT.md](proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/STATEMENT.md)): Lean 4 with Mathlib (v4.36.0; only propext, Classical.choice, Quot.sound) checks, for n = 3: the inequality for Phi_{a,b,L} and the resulting necessary condition for 3-complete mixability of laws with finite mean, which is strictly stronger than the mean condition; that the three bounded unimodal densities F_1, F_2, f_3 satisfy the mean condition and are not 3-completely mixable; that (1-p)U([0,1]) + p delta_m with p > 1/3, p < 1 and m != 1/2 is not 3-completely mixable; and, assuming the published Wang-Wang theorem on monotone densities (a hypothesis, not proved in Lean), the full 'if and only if' of Theorem 2 and the sufficient condition of Proposition 3. It does not solve the open problem of Puccetti and Wang. Not formalised: the Wang-Wang theorem, the shifted norm inequalities for L-infinity and general law-determined norms, the weak-topology remark without compact support, the Section 5 table except one example, the unimodality of F_{p,m}, and novelty.
 
 *Who asked.* Giovanni Puccetti and Ruodu Wang, "Extremal Dependence Concepts", Statistical Science 30(4), 2015, pp. 485-517, `arXiv:1512.03232`, Section 5, Open Question (i) (PDF p. 32).
+
+*Prior work.* Prior work: the authors of the question had already observed, from numerical checks, that the known conditions are not sufficient (arXiv:1512.03232v3, Section 5, Open Question (i)). What is added here is the exact characterisation of the uniform-plus-atom family, exact certificates for three densities and Lean checks (the Wang-Wang theorem assumed).
 
 *The answer.* In part. At `n = 3`, we prove three self-contained analytic results: (1) Lemma 1 and Corollary 1 establish a universal three-parameter continuous piecewise-linear dual witness `Phi_{a,b,L} : R -> [-1, 2]` satisfying `Phi_{a,b,L}(v_1) + Phi_{a,b,L}(v_2) + Phi_{a,b,L}(v_3) >= 0` whenever `v_1 + v_2 + v_3 = 0` for all `0 < a <= b` and `L > 0`, giving `E[Phi_{a,b,L}(X - mu)] >= 0` and `E[Phi_{a,b,L}(mu - X)] >= 0` for any 3-CM random variable `X` with finite mean `mu`. (2) Three explicit interior-mean counterexamples on `[0, 1]` are certified non-3-CM in exact rational arithmetic: `F_1 = (1/2) U([0, 1]) + (1/2) U([13/20, 3/4])` (`mu = 3/5`, witnesses `-6467/28000` and `-33/160`), `F_2 = (3/5) U([0, 1]) + (2/5) U([13/20, 3/4])` (`mu = 29/50`, witness `-451/9000`), and the strictly positive continuous piecewise-linear unimodal density `f_3(x) = 1/2 + (1/2) tri(x; 7/10, 1/10)` (`mu = 3/5`, witness `-19/120`); all three satisfy Wang (2015) shifted norm inequalities `N_3` (verified for `F_3` via 24 strictly positive degree-3 Bernstein coefficients `>= 1/200`), answering negatively at `n = 3` Open Question (1) of Shmalo (Zenodo 24237598). (3) Theorem 2 proves that `F_{p,m} = (1 - p) U([0, 1]) + p delta_m` is 3-CM if and only if `m = 1/2`, `p <= 1/3`, or `p = 1` (with Corollary 1 tight at `p = 1/3`), and Proposition 3 proves a constructive sufficient condition `2p ln((3 mu - s)/(3 mu - t)) <= (1 - p)(t - s)` for 3-CM of `(1 - p) U([0, 1]) + p U([s, t])` when `p in (0, 1/3)`, `3 mu - t > 0`, and `3 mu - s <= 1`. Full necessary and sufficient conditions for general bounded unimodal distributions remain open.
 

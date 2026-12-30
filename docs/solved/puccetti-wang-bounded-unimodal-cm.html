@@ -7,10 +7,10 @@
   <title>Problem 291: Complete mixability of bounded unimodal distributions (n = 3)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 291: Complete mixability of bounded unimodal distributions (n = 3)">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11338, checked in part in Lean 4; see the page for what is assumed): universal 3-variable dual witness, interior-mean non-3-CM unimodal densities, and exact 3-CM iff for (1-p)U([0,1])+p delta_m.">
+  <meta property="og:description" content="Solved in part: exact characterisation of 3-complete mixability for a uniform law mixed with a point mass, with exact certificates; checked in part in Lean 4. Insufficiency of the known conditions had been observed numerically by the authors of the question.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/puccetti-wang-bounded-unimodal-cm.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11338, checked in part in Lean 4; see the page for what is assumed): universal 3-variable dual witness, interior-mean non-3-CM unimodal densities, and exact 3-CM iff for (1-p)U([0,1])+p delta_m.">
+  <meta name="description" content="Solved in part: exact characterisation of 3-complete mixability for a uniform law mixed with a point mass, with exact certificates; checked in part in Lean 4. Insufficiency of the known conditions had been observed numerically by the authors of the question.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -103,6 +103,9 @@
 <p class="problem-meta">Giovanni Puccetti and Ruodu Wang, &ldquo;Extremal Dependence Concepts&rdquo;, Statistical Science 30(4):485&ndash;517, 2015, arXiv:1512.03232 (q-fin / math.PR), Section 5, Open Question (i) (PDF p. 32) &middot; Edition v53.228 &middot; Significance 5/5</p>
 <section class="section-card"><h2>The question</h2>
 <p>Section 5(i) states that even in the homogeneous case, necessary and sufficient conditions for complete mixability of bounded unimodal distributions remain a long-standing open problem. On [0, 1], Proposition 3.4 gives only the mean condition 1/n &le; &mu; &le; 1 &minus; 1/n (the norm inequality in Proposition 3.4(b) is trivial for identical marginals when n &ge; 2).</p>
+</section>
+<section class="section-card"><h2>Prior work</h2>
+<p>Prior work: the authors of the question had already observed, from numerical checks, that the known conditions are not sufficient (arXiv:1512.03232v3, Section 5, Open Question (i)). What is added here is the exact characterisation of the uniform-plus-atom family, exact certificates for three densities and Lean checks (the Wang-Wang theorem assumed).</p>
 </section>
 <section class="section-card"><h2>What is proved</h2>
 <p>The complete proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/PROOF.md">PROOF.md</a>, with the exact rational verification script in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/puccetti-wang-bounded-unimodal-cm/verify_exact.py">verify_exact.py</a>.</p>

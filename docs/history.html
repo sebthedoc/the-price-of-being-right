@@ -46,15 +46,15 @@
     <p class="lead">A plain-English research changelog of what changed scientifically in each edition: machine-checked proofs, disagreements with published papers, open problems solved, and empirical tests.</p>
 
     <section class="changelog-summary" aria-label="Current project status">
-      <p class="changelog-summary-title">Where the project stands (Edition <!--n:edition-->v53.240<!--/n-->)</p>
+      <p class="changelog-summary-title">Where the project stands (Edition <!--n:edition-->v53.241<!--/n-->)</p>
       <div class="stat-row">
         <div class="stat">
           <div class="stat-value">23</div>
           <div class="stat-label">Main results. One result is checked in Lean in full (Result 4). For the other 22, selected core steps are checked; continuous-time arguments are proved on paper only. One prediction (Result 8) was refuted on data.</div>
         </div>
         <div class="stat">
-          <div class="stat-value"><!--n:solved-->285<!--/n--> + <!--n:earlier-->4<!--/n--></div>
-          <div class="stat-label">Published open problems solved (<!--n:solved_full-->194<!--/n--> full, <!--n:solved_part-->91<!--/n--> partial; <!--n:earlier-->4<!--/n--> answered earlier by others)</div>
+          <div class="stat-value"><!--n:solved-->283<!--/n--> + <!--n:earlier-->6<!--/n--></div>
+          <div class="stat-label">Published open problems solved (<!--n:solved_full-->193<!--/n--> full, <!--n:solved_part-->90<!--/n--> partial; <!--n:earlier-->6<!--/n--> answered earlier by others)</div>
         </div>
         <div class="stat">
           <div class="stat-value"><!--n:cases-->28<!--/n--></div>
@@ -68,6 +68,17 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+        <article class="release-card" id="v53-241">
+      <div class="release-head">
+        <div>
+          <h2>v53.241</h2>
+          <p class="release-time">30 December 2026, 14:05 UTC</p>
+        </div>
+        <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
+      </div>
+      <p class="release-body">Priority correction: the 4/3 spanning forest bound (Problem 283) and the finite free Jacobian spectrum (Problem 284) were answered earlier by others (Leake and Li; Bolívar Centeno; Hashemi and Hyun). Both move to &quot;answered earlier by others&quot;, leave the flagship list and are no longer counted; the Lean files stay as formalisations of known results. For Puccetti and Wang (Problem 291) the headline is narrowed: the authors of the question had already observed numerically that the known conditions are not sufficient.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.241.md">Release notes</a><span>&middot;</span><a href="solved/purbhoo-negative-correlation-spanning-forests.html">Problem 283</a><span>&middot;</span><a href="solved/hashemi-finite-free-stam-spectrum.html">Problem 284</a></p>
+    </article>
         <article class="release-card" id="v53-240">
       <div class="release-head">
         <div>
@@ -314,7 +325,7 @@
         </div>
         <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
       </div>
-      <p class="release-body">New problem 283 (solved in part; math.PR / math.CO, Sig 5/5; Kevin Purbhoo 2026, arXiv:2612.21051v1, Conjecture 1.1, p. 1): proves the unconditional bound (4/3) &part;<sub>y<sub>e</sub></sub> F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) &ge; F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>e</sub></sub> &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) for all finite graphs (loops and parallel edges allowed) and all y &ge; 0, hence P[e, f &isin; K] &le; (4/3) P[e &isin; K] P[f &isin; K] for uniform random spanning forests. This improves on Branden and Huh (2020, 2) and Purbhoo&rsquo;s Example 8.1 (1.6952) via two exact rational certificates checked on all 15 set partitions: Certificate 1 (m = 0, &Psi; = id, b<sub>e</sub> = b<sub>f</sub> = 1/2, &theta; = (3/4, 1, 1, 1)) and Certificate 2 (&theta; = (1, 1, 1, 3/4)). Conjecture 1.1 itself (&Theta; = 1) remains open; independently audited in GATE.md (verdict PASS, ledger V-11330); no Lean 4 formalisation yet.</p>
+      <p class="release-body">New problem 283 (solved in part; math.PR / math.CO, Sig 5/5; Kevin Purbhoo 2026, arXiv:2612.21051v1, Conjecture 1.1, p. 1): proves the unconditional bound (4/3) &part;<sub>y<sub>e</sub></sub> F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) &ge; F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>e</sub></sub> &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) for all finite graphs (loops and parallel edges allowed) and all y &ge; 0, hence P[e, f &isin; K] &le; (4/3) P[e &isin; K] P[f &isin; K] for uniform random spanning forests. (Answered earlier by others, see v53.241.) It uses two exact rational certificates checked on all 15 set partitions: Certificate 1 (m = 0, &Psi; = id, b<sub>e</sub> = b<sub>f</sub> = 1/2, &theta; = (3/4, 1, 1, 1)) and Certificate 2 (&theta; = (1, 1, 1, 3/4)). Conjecture 1.1 itself (&Theta; = 1) remains open; independently audited in GATE.md (verdict PASS, ledger V-11330); no Lean 4 formalisation yet.</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.219.md">Release notes</a><span>&middot;</span><a href="solved/purbhoo-negative-correlation-spanning-forests.html">Problem 283</a><span>&middot;</span><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/PROOF.md">PROOF.md</a></p>
     </article>
 
@@ -4049,7 +4060,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.240, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.241, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

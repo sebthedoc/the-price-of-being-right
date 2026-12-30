@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and five (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other two are written proofs: Lean checks only finite computations for them, not the main statement. The checks were made by AI; no human referee has examined these results.
+One main result and five further flagship results. Of these six, 3 answer their question in full and 3 in part. One is checked in Lean in part, and four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other one is a written proof (Liu, Wei and Xu): Lean checks only finite computations for it, not the main statement. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -12,7 +12,7 @@ Answered in full. Lean in part. Question: Anthropelos and Kardaras, *Finance and
 
 [Page](docs/solved/ak-4agent-disproof.html), [GitHub](https://github.com/sebthedoc/risk-sharing-nonuniqueness), [Zenodo](https://doi.org/10.5281/zenodo.25693270)
 
-### Flagship 1 of 7
+### Flagship 1 of 5
 
 In undirected Shapley network design games, the worst-case price of stability is at least 2.396.
 
@@ -20,15 +20,7 @@ Answered in part. Lean proof of the lower bound. Question: Anshelevich and coaut
 
 [Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
 
-### Flagship 2 of 7
-
-In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.
-
-Answered in part. Written proof; Lean checks only finite computations, not the main statement. Question: K. Purbhoo, 2026. The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695. In the companion repository, Lean checks the finite certificates and the last inequality step, not the theorem for graphs.
-
-[Page](docs/solved/purbhoo-negative-correlation-spanning-forests.html), [GitHub](https://github.com/sebthedoc/purbhoo-four-thirds), [Zenodo](https://doi.org/10.5281/zenodo.25767707)
-
-### Flagship 3 of 7
+### Flagship 2 of 5
 
 The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.
 
@@ -36,15 +28,7 @@ Answered in part. Lean proof of the family result. Question: Vizing, 1976; Bollo
 
 [Page](docs/solved/list-edge-coloring-conjecture.html), [GitHub](https://github.com/sebthedoc/list-edge-coloring-gp), [Zenodo](https://doi.org/10.5281/zenodo.25774111)
 
-### Flagship 4 of 7
-
-The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2^(-k/2), in every degree.
-
-Answered in full. Lean proof of the conjecture. Question: B. Hashemi, 2026. Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by the coefficient formula (4) and E_n by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument.
-
-[Page](docs/solved/hashemi-finite-free-stam-spectrum.html), [GitHub](https://github.com/sebthedoc/hashemi-stam-spectrum), [Zenodo](https://doi.org/10.5281/zenodo.25767738)
-
-### Flagship 5 of 7
+### Flagship 3 of 5
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
@@ -52,7 +36,7 @@ Answered in full. Written proof; Lean checks only finite computations, not the m
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 
-### Flagship 6 of 7
+### Flagship 4 of 5
 
 The scaled universal barrier of the three-dimensional *p*-norm cone is not self-concordant for any finite *p* > 1 other than 2, so Chares’s conjecture is false.
 
@@ -60,11 +44,11 @@ Answered in full. Lean proof of the disproof. Question: Chares’s conjecture, a
 
 [Page](docs/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html), [GitHub](https://github.com/sebthedoc/pirau-chares-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25768751)
 
-### Flagship 7 of 7
+### Flagship 5 of 5
 
-For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.
+For three variables, complete mixability is characterised exactly for one family of bounded unimodal distributions, a uniform law mixed with a point mass.
 
-Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
+Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. The authors of the question had already observed from numerical checks that the known conditions are not sufficient. Added here are the exact characterisation of this family, exact certificates for three densities and Lean checks. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 

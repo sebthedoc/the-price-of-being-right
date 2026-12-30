@@ -1,1 +1,1 @@
-Edition v53.240: Lean file for the list edge-colouring family; prior work on small cases stated
+Edition v53.241: priority correction for two results (answered earlier by others); narrower headline for a third

@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 283: How small can the edge correlation constant Theta be for uniform random spanning forests?</title>
+  <title>Problem 283: Edge correlation constant for uniform random spanning forests (answered earlier)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 283: How small can the edge correlation constant Theta be for uniform random spanning forests?">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11330, the companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs)): proves Theta = 4/3 for all finite graphs (loops and parallel edges allowed) and all non-adjacent edges, beating Branden-Huh 2020 (2) and Purbhoo Dec 2026 (1.6952) via two exact rational certificates. Conjecture 1.1 (Theta = 1) remains open.">
+  <meta property="og:description" content="Answered earlier by others: Leake and Li (3 November 2026) prove 4/3 and Bolivar Centeno (17 December 2026) proves 76/75. A further certificate is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/purbhoo-negative-correlation-spanning-forests.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11330, the companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs)): proves Theta = 4/3 for all finite graphs (loops and parallel edges allowed) and all non-adjacent edges, beating Branden-Huh 2020 (2) and Purbhoo Dec 2026 (1.6952) via two exact rational certificates. Conjecture 1.1 (Theta = 1) remains open.">
+  <meta name="description" content="Answered earlier by others: Leake and Li (3 November 2026) prove 4/3 and Bolivar Centeno (17 December 2026) proves 76/75. A further certificate is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,21 +99,24 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 283</nav>
-<h1>Problem 283: How small can the edge correlation constant Theta be for uniform random spanning forests? <span class="badge badge-part">part</span></h1>
+<h1>Problem 283: How small can the edge correlation constant Theta be for uniform random spanning forests? <span class="badge badge-earlier">answered earlier by others</span></h1>
 <p class="problem-meta">Kevin Purbhoo (2026) &middot; <code>math.PR</code> / <code>math.CO</code> &middot; Sig 5/5 &middot; Edition v53.219 &middot; The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs) &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/README.md">README.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/verify_four_thirds.py">verify_four_thirds.py</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.</p>
+<p>Correction, 30 December 2026: an earlier version of this page presented the constant 4/3 as an improvement on the known bounds. It was not.</p>
+</section>
 <section class="section-card"><h2>Original question</h2>
 <p>In &ldquo;Negative correlation for spanning forests&rdquo; (<a href="https://arxiv.org/abs/2612.21051">arXiv:2612.21051v1</a>, 13 December 2026, Conjecture 1.1, p. 1), Kevin Purbhoo conjectures that for every finite graph G (loops and parallel edges allowed) and every pair of distinct edges e, f in E(G),</p>
 <p>&Delta;<sub>ef</sub> F<sub>0</sub>(G; y) := &part;<sub>y<sub>e</sub></sub> F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) &minus; F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>e</sub></sub> &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) &ge; 0 for all y &ge; 0,</p>
-<p>where F<sub>0</sub>(G; y) is the spanning forest generating polynomial. Previously known bounds were &Theta; = 2 (Branden and Huh 2020), exact &Theta; = 1 for adjacent edges (Purbhoo Theorem 1.2), and &Theta; &approx; 1.6952 for non-adjacent edges (Purbhoo Example 8.1).</p>
+<p>where F<sub>0</sub>(G; y) is the spanning forest generating polynomial. The source paper states the bounds &Theta; = 2 (Branden and Huh 2020), exact &Theta; = 1 for adjacent edges (Purbhoo Theorem 1.2), and &Theta; &approx; 1.6952 for non-adjacent edges (Purbhoo Example 8.1).</p>
 </section>
-<section class="section-card"><h2>What is proved</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>The full write-up is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/PROOF.md">PROOF.md</a>, with standalone exact rational verification in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/purbhoo-negative-correlation-spanning-forests/verify_four_thirds.py">verify_four_thirds.py</a>:</p>
 <ul>
-<li>Unconditional bound &Theta; = 4/3: for every finite graph G (loops and parallel edges allowed), every pair of distinct edges e, f in E(G), and all y &ge; 0, (4/3) &part;<sub>y<sub>e</sub></sub> F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) &ge; F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>e</sub></sub> &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y).</li>
-<li>In particular, for a uniform random spanning forest K of G, P[e &isin; K and f &isin; K] &le; (4/3) P[e &isin; K] P[f &isin; K], beating Branden and Huh (2020, 2) and Purbhoo&rsquo;s Example 8.1 (1.6952).</li>
+<li>A further certificate for &Theta; = 4/3: for every finite graph G (loops and parallel edges allowed), every pair of distinct edges e, f in E(G), and all y &ge; 0, (4/3) &part;<sub>y<sub>e</sub></sub> F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y) &ge; F<sub>0</sub>(G; y) &middot; &part;<sub>y<sub>e</sub></sub> &part;<sub>y<sub>f</sub></sub> F<sub>0</sub>(G; y).</li>
+<li>In particular, for a uniform random spanning forest K of G, P[e &isin; K and f &isin; K] &le; (4/3) P[e &isin; K] P[f &isin; K].</li>
 <li>Certificate 1 (zero auxiliary variables): m = 0, &Psi; = id, b<sub>e</sub> = b<sub>f</sub> = 1/2, and &theta; = (3/4, 1, 1, 1). Matches F<sub>0</sub>(H/&pi;; y) identically on 11 of 15 set partitions and gives 1 + y<sub>e</sub> + y<sub>f</sub> + (3/4) y<sub>e</sub> y<sub>f</sub> on the 4 single-shared-block partitions ({1,23,4}, {1,24,3}, {13,2,4}, {14,2,3}).</li>
 <li>Certificate 2 (two auxiliary variables): &theta; = (1, 1, 1, 3/4) with &Psi;(P) = (1/4) (&part;<sub>z<sub>1</sub></sub> P)|<sub>z<sub>e</sub>=y<sub>e</sub>, z<sub>f</sub>=y<sub>f</sub>, z<sub>2</sub>=1, z<sub>3</sub>=1</sub>, checked exactly for t = 0 and t = 1/2 (and t = 1 by e &harr; f symmetry).</li>
-<li>Why Purbhoo missed 4/3: Example 8.1 fixed b<sub>e</sub> = b<sub>f</sub> = 1 with m = 2 auxiliary unit vectors and optimized a degree-4 Lorentzian symbol, without testing the degenerate zero-auxiliary-variable case m = 0, b<sub>e</sub> = b<sub>f</sub> = 1/2.</li>
 </ul>
 </section>
 <section class="section-card"><h2>What remains open</h2>

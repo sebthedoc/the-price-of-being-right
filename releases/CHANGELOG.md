@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.241, 30 December 2026, 14:05 UTC
+
+Edition v53.241: Priority correction: the 4/3 spanning forest bound (Problem 283) and the finite free Jacobian spectrum (Problem 284) were answered earlier by others (Leake and Li; Bolívar Centeno; Hashemi and Hyun). Both move to "answered earlier by others", leave the flagship list and are no longer counted; the Lean files stay as formalisations of known results. For Puccetti and Wang (Problem 291) the headline is narrowed: the authors of the question had already observed numerically that the known conditions are not sufficient. [Release notes](RELEASE_NOTES_v53.241.md)
+
 ## v53.240, 30 December 2026, 13:50 UTC
 
 Edition v53.240: Problem 299 (list edge-colouring, the family G_p): now checked in Lean 4, except the Pfaffian-sign step of the written reduction. Correction: p = 3 and p = 5 were already covered by Schauz's computation (arXiv:1705.00484), so the earlier statement that G_p is outside all previously known families for p >= 5 was too strong; the first case not covered by it is p = 7. An earlier draft of the written reduction is replaced by the correct version. [Release notes](RELEASE_NOTES_v53.240.md)
@@ -84,7 +88,7 @@ Edition v53.220: New problem 284 (solved in full; math.PR, Sig 5/5; Baran Hashem
 
 ## v53.219, 29 December 2026, 19:26 UTC
 
-Edition v53.219: New problem 283 (solved in part; math.PR / math.CO, Sig 5/5; Kevin Purbhoo 2026, arXiv:2612.21051v1, Conjecture 1.1, p. 1): proves (4/3) partial_{y_e} F_0(G; y) partial_{y_f} F_0(G; y) >= F_0(G; y) partial_{y_e} partial_{y_f} F_0(G; y) for all finite graphs (loops and parallel edges allowed) and all y >= 0, hence P[e, f in K] <= (4/3) P[e in K] P[f in K] for uniform random spanning forests, beating Branden and Huh (2020, 2) and Purbhoo's Example 8.1 (1.6952). Gives two exact rational certificates checked on all 15 set partitions: Certificate 1 (m = 0, Psi = id, b_e = b_f = 1/2, theta = (3/4, 1, 1, 1)) and Certificate 2 (theta = (1, 1, 1, 3/4)). Explains why Purbhoo missed 4/3 (fixed b_e = b_f = 1 in Example 8.1). Conjecture 1.1 (Theta = 1) remains open. Independently audited in GATE.md (verdict PASS, ledger V-11330); no Lean 4 formalisation yet; counts: 269 solved, 192 in full and 77 in part.
+Edition v53.219: New problem 283 (solved in part; math.PR / math.CO, Sig 5/5; Kevin Purbhoo 2026, arXiv:2612.21051v1, Conjecture 1.1, p. 1): proves (4/3) partial_{y_e} F_0(G; y) partial_{y_f} F_0(G; y) >= F_0(G; y) partial_{y_e} partial_{y_f} F_0(G; y) for all finite graphs (loops and parallel edges allowed) and all y >= 0, hence P[e, f in K] <= (4/3) P[e in K] P[f in K] for uniform random spanning forests (answered earlier by others, see v53.241). Gives two exact rational certificates checked on all 15 set partitions: Certificate 1 (m = 0, Psi = id, b_e = b_f = 1/2, theta = (3/4, 1, 1, 1)) and Certificate 2 (theta = (1, 1, 1, 3/4)). Conjecture 1.1 (Theta = 1) remains open. Independently audited in GATE.md (verdict PASS, ledger V-11330); no Lean 4 formalisation yet; counts: 269 solved, 192 in full and 77 in part.
 
 ## v53.218, 29 December 2026, 19:14 UTC
 

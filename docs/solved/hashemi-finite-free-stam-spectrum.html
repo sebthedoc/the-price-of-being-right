@@ -7,10 +7,10 @@
   <title>Problem 284: Is the Jacobian E_n of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2^{-k/2}?</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 284: Is the Jacobian E_n of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2^{-k/2}?">
-  <meta property="og:description" content="Solved in full: Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by (4) and E_n by (15); standard three axioms only. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument.">
+  <meta property="og:description" content="Answered earlier by Hashemi and Hyun (arXiv:2609.10367, 9 September 2026). A Lean 4 formalisation of the known result is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/hashemi-finite-free-stam-spectrum.html">
-  <meta name="description" content="Solved in full: Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by (4) and E_n by (15); standard three axioms only. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument.">
+  <meta name="description" content="Answered earlier by Hashemi and Hyun (arXiv:2609.10367, 9 September 2026). A Lean 4 formalisation of the known result is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,13 +99,16 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 284</nav>
-<h1>Problem 284: Is the Jacobian E<sub>n</sub> of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2<sup>&minus;k/2</sup>? <span class="badge badge-whole">whole</span></h1>
+<h1>Problem 284: Is the Jacobian E<sub>n</sub> of finite free additive convolution at Hermite roots symmetric with exact geometric spectrum 2<sup>&minus;k/2</sup>? <span class="badge badge-earlier">answered earlier by others</span></h1>
 <p class="problem-meta">Baran Hashemi (2026) &middot; <code>math.PR</code> &middot; Sig 5/5 &middot; Edition v53.220 &middot; Lean 4: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/Hashemi.lean"><code>Hashemi.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/STATEMENT.md">STATEMENT.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/README.md">README.md</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>Answered earlier by others: B. Hashemi and Hyun, &quot;When Finite Free Curves Split&quot;, arXiv:2609.10367v1 (9 September 2026), Theorem A.1, prove the conjecture and the remark on paper, in a more general form (unequal Hermite scales). Our result (29 December 2026) came later; the Lean file here is a formalisation of this known result. It is not counted as solved here.</p>
+</section>
 <section class="section-card"><h2>Original question</h2>
 <p>In &ldquo;Spectral Structure in Finite Free Information Inequalities and p-Stam Phase Transitions&rdquo; (<a href="https://arxiv.org/abs/2604.11922">arXiv:2604.11922v2</a>, 15 May 2026, Section 4.1, p. 8), Baran Hashemi defines E<sub>n</sub> := (&part; &Omega;<sub>&boxplus;<sub>n</sub></sub>(&middot;, h) / &part; &alpha;)|<sub>&alpha; = h</sub> &isin; R<sup>n&times;n</sup>, where &Omega;<sub>&boxplus;<sub>n</sub></sub> maps sorted root vectors under finite free additive convolution and h = h<sup>(n)</sup> is the sorted root vector of the degree-n probabilists&rsquo; Hermite polynomial He<sub>n</sub> normalized to mean 0 and variance 1.</p>
 <p>Conjecture 4.1 states that for n &ge; 3, the singular values of E<sub>n</sub> on W = 1<sup>&perp;</sup> are {2<sup>&minus;k/2</sup> : k = 1, &hellip;, n&minus;1}, independent of n, with singular value 1 on Span(1). Remark 4.2 separately conjectures that E<sub>n</sub> is symmetric, so its eigenvalues coincide with its singular values. Previously, Section 4.1 and Appendix A.1 gave only numerical evidence for n &isin; {10, 20, &hellip;, 90}.</p>
 </section>
-<section class="section-card"><h2>What is proved</h2>
+<section class="section-card"><h2>What is here: a formalisation of the known result</h2>
 <p>The full elementary proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/PROOF.md">PROOF.md</a>. It proves both Conjecture 4.1 and Remark 4.2 for every integer n &ge; 2:</p>
 <ul>
 <li>Scale invariance: since &Omega;<sub>&boxplus;<sub>n</sub></sub>(c&alpha;, c&beta;) = c &Omega;<sub>&boxplus;<sub>n</sub></sub>(&alpha;, &beta;) for c &gt; 0 and He<sub>n</sub> has mean 0 for n &ge; 2, E<sub>n</sub> is unchanged when h = (h<sub>1</sub>, &hellip;, h<sub>n</sub>) are taken to be the simple real roots of the standard monic probabilists&rsquo; Hermite polynomial He<sub>n</sub>(x).</li>

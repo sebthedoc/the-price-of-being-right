@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: B. Hashemi and Hyun, "When Finite Free Curves Split", arXiv:2609.10367v1 (9 September 2026), Theorem A.1, prove the conjecture and the remark on paper, in a more general form (unequal Hermite scales). Our result (29 December 2026) came later; the Lean file here is a formalisation of this known result. It is not counted as solved here.
+
 # hashemi-finite-free-stam-spectrum (Problem 284, whole)
 
 Source: Baran Hashemi, "Spectral Structure in Finite Free Information Inequalities and p-Stam Phase Transitions", `arXiv:2604.11922v2` (`math.PR`, 15 May 2026), Conjecture 4.1 and Remark 4.2, p. 8.

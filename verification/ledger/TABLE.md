@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6012 items, 11358 records.
+6012 items, 11361 records.
 
 | State | Items |
 |---|---:|
@@ -13,9 +13,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 308 |
-| repair | 28 |
-| failed | 3 |
+| changed | 305 |
+| repair | 29 |
+| failed | 5 |
 | open | 34 |
 
 ## changed
@@ -156,7 +156,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `grimmer-shu-wang-randomized-gd-exponent` | Randomized s-composable GD schedules with exponent beta = 129/100 = 1.290 for all K >= 1 (Problem 261) | lean | 2026-12-29 17:01 | gemini-helium-medium | pass | 1 |
 | `grimmer-shu-wang-randomized-gd-exponent-lean1290` | Lean 4 full K >= 1 beta = 129/100 = 1.290 strong-induction certificate for Problem 261 (RandGD1290.lean) | lean | 2026-12-29 17:17 | gemini-helium-medium | pass | 1 |
 | `gs-paving-pricing` | Dynamic item prices for paving rank buyers with disjoint bases | proof-read | 2026-12-27 22:58 | claude-sonnet-5-6 | pass | 1 |
-| `hashemi-finite-free-stam-spectrum` | Hashemi (2026) Conjecture 4.1 and Remark 4.2: exact geometric spectrum and symmetry of E_n (Problem 284) | proof-read | 2026-12-29 19:28 | gemini-helium-medium | pass | 1 |
 | `hashemi-stam-spectrum-lean` | Lean 4 formalisation of Conjecture 4.1 and Remark 4.2 of arXiv:2604.11922v2 (Hashemi.hashemi_conj41_rem42) | proof-read | 2026-12-30 15:06 | claude-sonnet-5-6 | pass | 1 |
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `huang-wang-2024-folding-score-finite` | Huang-Wang Remark A.6: finite folding score | lean | 2026-12-28 04:02 | claude-sonnet-5-6 | pass | 1 |
@@ -224,8 +223,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `predictions-page/files-28-to-41` | The page of predictions: the words on the twenty-eighth to the forty-first file | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-42-to-45-and-house` | The page of predictions: the forty-second to the forty-fifth file, and a count of our own on British trusts | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `predictions-page/files-46-and-47-and-outcomes` | The page of predictions: the last two files, and what became of twenty-two forecasts | source-check | 2026-12-25 23:02 | claude-opus-5-6 | pass | 2 |
-| `puccetti-wang-bounded-unimodal-cm` | Puccetti and Wang (2015) Sec. 5(i): 3-variable dual witness Phi_{a,b,L}, non-3-CM bounded unimodal densities, and exact 3-CM iff for (1-p)U([0,1])+p delta_m (Problem 291, part) | proof-read | 2026-12-29 21:23 | Gemini Carbon (High) | pass | 1 |
-| `purbhoo-negative-correlation-spanning-forests` | Purbhoo (2026) Conjecture 1.1: unconditional Theta = 4/3 bound for uniform random spanning forests (Problem 283) | proof-read | 2026-12-29 19:26 | gemini-helium-medium | pass | 1 |
 | `questions-list` | Ranked list of significant questions (public page) | proof-read | 2026-12-28 14:36 | claude-sonnet-5-6 | pass | 1 |
 | `radner-two-equilibria` | Two Radner equilibria: diff check of the publishable proof | proof-read | 2026-12-27 23:37 | claude-sonnet-5-6 | pass | 1 |
 | `ring-multicast-conj43` | Ring multicast games have POPoA arbitrarily close to 2 | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
@@ -335,6 +332,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `hashemi-finite-free-stam-spectrum` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
+| `purbhoo-negative-correlation-spanning-forests` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
 | `working:r161-fixed-capacity#c4-D13b` | D13: The best errors of work 4, Theorem 8.2, survive a lot | own-derivation | 2026-12-25 11:03 | claude-opus-5-6 | fail | 1 |
 | `working:s52-one-model#section-4-shares` | Differences between shares corrected while the whole market is left alone | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
@@ -3061,6 +3060,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `program:s57-powers/powers.py` | Powers of the error against the cost of correcting: tick pilot, decimals, Korean sales tax | source-check | 2026-12-25 18:46 | claude-opus-5-6 | pass-with-changes | 1 |
+| `puccetti-wang-bounded-unimodal-cm` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `puccetti-wang-cm-lean` | Lean 4 formalisation of the puccetti-wang-cm package (Problem 291, part): dual witness, non-3-CM densities, Theorem 2 and Proposition 3 | lean | 2026-12-30 15:29 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `r2-uniqueness-common-filter` | Result 2: equal capacities and free entry force one common filter; with R2 Theorem 2, unique passive free-entry equilibrium for two independent parts | proof-read | 2026-12-30 12:14 | claude-sonnet | pass-with-changes | 1 |
 | `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |

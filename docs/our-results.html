@@ -49,9 +49,9 @@
 <ul class="flag-counts">
 <li><b>1</b> main result</li>
 <li><b>7</b> further flagship results</li>
-<li><b><!--n:solved-->285<!--/n--></b> open questions answered in the whole archive</li>
+<li><b><!--n:solved-->283<!--/n--></b> open questions answered in the whole archive</li>
 </ul>
-<p class="flag-sum">Of the eight flagship results, 4 answer their question in full and 4 in part. One is checked in Lean in part, and five (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other two are written proofs: Lean checks only finite computations for them, not the main statement. The checks were made by AI; no human referee has examined these results. In the whole archive, <!--n:solved_full-->194<!--/n--> questions are answered in full and <!--n:solved_part-->91<!--/n--> in part.</p>
+<p class="flag-sum">Of the six flagship results, 3 answer their question in full and 3 in part. One is checked in Lean in part, and four of the other five (Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other one is a written proof (Liu, Wei and Xu): Lean checks only finite computations for it, not the main statement. The checks were made by AI; no human referee has examined these results. In the whole archive, <!--n:solved_full-->193<!--/n--> questions are answered in full and <!--n:solved_part-->90<!--/n--> in part.</p>
 <article class="flag-card flag-main">
 <p class="flag-label">Main result</p>
 <p class="flag-statement">The Nash risk-sharing equilibrium is unique with three agents, but with four or more agents and at least three states it need not be.</p>
@@ -62,7 +62,7 @@
 </article>
 <div class="flag-grid">
 <article class="flag-card">
-<p class="flag-label">Flagship 1 of 7</p>
+<p class="flag-label">Flagship 1 of 5</p>
 <p class="flag-statement">In undirected Shapley network design games, the worst-case price of stability is at least 2.396.</p>
 <p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Lean proof of the lower bound</span></p>
 <p class="flag-source">Question: Anshelevich and coauthors, 2004 and 2008</p>
@@ -70,15 +70,7 @@
 <p class="flag-links"><a href="solved/anshelevich-shapley-pos.html">Page</a> <a href="https://github.com/sebthedoc/anshelevich-shapley-pos">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25773153">Zenodo</a></p>
 </article>
 <article class="flag-card">
-<p class="flag-label">Flagship 2 of 7</p>
-<p class="flag-statement">In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.</p>
-<p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Written proof; Lean checks only finite computations, not the main statement</span></p>
-<p class="flag-source">Question: K. Purbhoo, 2026</p>
-<p class="flag-note">The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695. In the companion repository, Lean checks the finite certificates and the last inequality step, not the theorem for graphs.</p>
-<p class="flag-links"><a href="solved/purbhoo-negative-correlation-spanning-forests.html">Page</a> <a href="https://github.com/sebthedoc/purbhoo-four-thirds">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25767707">Zenodo</a></p>
-</article>
-<article class="flag-card">
-<p class="flag-label">Flagship 3 of 7</p>
+<p class="flag-label">Flagship 2 of 5</p>
 <p class="flag-statement">The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.</p>
 <p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Lean proof of the family result</span></p>
 <p class="flag-source">Question: Vizing, 1976; Bollobás and Harris, 1985</p>
@@ -86,15 +78,7 @@
 <p class="flag-links"><a href="solved/list-edge-coloring-conjecture.html">Page</a> <a href="https://github.com/sebthedoc/list-edge-coloring-gp">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25774111">Zenodo</a></p>
 </article>
 <article class="flag-card">
-<p class="flag-label">Flagship 4 of 7</p>
-<p class="flag-statement">The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2<sup>&minus;k/2</sup>, in every degree.</p>
-<p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Lean proof of the conjecture</span></p>
-<p class="flag-source">Question: B. Hashemi, 2026</p>
-<p class="flag-note">Conjecture 4.1 and Remark 4.2 (symmetry of E<sub>n</sub>) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n &ge; 2, with the convolution defined by the coefficient formula (4) and E<sub>n</sub> by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument.</p>
-<p class="flag-links"><a href="solved/hashemi-finite-free-stam-spectrum.html">Page</a> <a href="https://github.com/sebthedoc/hashemi-stam-spectrum">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25767738">Zenodo</a></p>
-</article>
-<article class="flag-card">
-<p class="flag-label">Flagship 5 of 7</p>
+<p class="flag-label">Flagship 3 of 5</p>
 <p class="flag-statement">The mixed generating polynomial of Witten <em>r</em>-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.</p>
 <p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Written proof; Lean checks only finite computations, not the main statement</span></p>
 <p class="flag-source">Question: Liu, Wei and Xu, 2026</p>
@@ -102,7 +86,7 @@
 <p class="flag-links"><a href="solved/liu-wei-xu-witten-mixed-lorentzianity.html">Page</a> <a href="https://github.com/sebthedoc/liu-wei-xu-disproof">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25767781">Zenodo</a></p>
 </article>
 <article class="flag-card">
-<p class="flag-label">Flagship 6 of 7</p>
+<p class="flag-label">Flagship 4 of 5</p>
 <p class="flag-statement">The scaled universal barrier of the three-dimensional <em>p</em>-norm cone is not self-concordant for any finite <em>p</em> &gt; 1 other than 2, so Chares&rsquo;s conjecture is false.</p>
 <p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Lean proof of the disproof</span></p>
 <p class="flag-source">Question: Chares&rsquo;s conjecture, as stated by Pirau and Hildebrand, 2026</p>
@@ -110,11 +94,11 @@
 <p class="flag-links"><a href="solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html">Page</a> <a href="https://github.com/sebthedoc/pirau-chares-disproof">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25768751">Zenodo</a></p>
 </article>
 <article class="flag-card">
-<p class="flag-label">Flagship 7 of 7</p>
-<p class="flag-statement">For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.</p>
+<p class="flag-label">Flagship 5 of 5</p>
+<p class="flag-statement">For three variables, complete mixability is characterised exactly for one family of bounded unimodal distributions, a uniform law mixed with a point mass.</p>
 <p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Lean proof in part; Wang-Wang assumed</span></p>
 <p class="flag-source">Question: Puccetti and Wang, <em>Statistical Science</em>, 2015</p>
-<p class="flag-note">Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.</p>
+<p class="flag-note">The authors of the question had already observed from numerical checks that the known conditions are not sufficient. Added here are the exact characterisation of this family, exact certificates for three densities and Lean checks. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.</p>
 <p class="flag-links"><a href="solved/puccetti-wang-bounded-unimodal-cm.html">Page</a> <a href="https://github.com/sebthedoc/puccetti-wang-cm">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25771014">Zenodo</a></p>
 </article>
 </div>
@@ -639,14 +623,14 @@
 
     <section class="results-links">
       <h2>Open problems solved</h2>
-      <p>We report answers to <!--n:solved-->285<!--/n--> open questions from economics, finance and neighbouring fields (<!--n:solved_full-->194<!--/n--> in full, <!--n:solved_part-->91<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->31<!--/n--> of them have a written proof only; each entry says which. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. <a href="solved-problems.html">Browse the full list, including the original statements, theorems, and Lean files.</a></p>
+      <p>We report answers to <!--n:solved-->283<!--/n--> open questions from economics, finance and neighbouring fields (<!--n:solved_full-->193<!--/n--> in full, <!--n:solved_part-->90<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->30<!--/n--> of them have a written proof only; each entry says which. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. <a href="solved-problems.html">Browse the full list, including the original statements, theorems, and Lean files.</a></p>
       <p>See also <a href="disagreements.html">Disagreements with published statements</a> for cases where a result here contradicts a published theorem or stated claim.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v53.240, 30 December 2026. Text CC BY 4.0; code Apache 2.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v53.241, 30 December 2026. Text CC BY 4.0; code Apache 2.0.</span>
       <span> No independent human referee has examined the results.</span>
     </div>
   </footer>
