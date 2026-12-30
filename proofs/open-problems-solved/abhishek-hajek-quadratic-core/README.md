@@ -14,7 +14,7 @@ The three theorems in `Main.lean`, with the standard axioms only. `Second.lean` 
 
 ## Limits
 
-Not refuted: the minimum-revenue core variant, the paper's theorem for star networks and its lower bound. The instance is constructed, not an auction seen in practice. The 2012 conference version and a 2015 thesis of Yu Su were not read, so novelty is not certain.
+Not refuted: the minimum-revenue core variant, the paper's theorem for star networks and its lower bound. The instance is constructed, not an auction seen in practice. A 2015 senior thesis of Yu Su (University of Illinois, [record](https://www.ideals.illinois.edu/items/80096)) conjectures the opposite, that a winner's payment increases no faster than the bidding price, and gives no counterexample. The 2012 conference version was not read.
 
 
 ## Files

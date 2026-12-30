@@ -1,4 +1,4 @@
-> Priority note (30 December 2026). No claim of novelty is made for this bound: discharging results for sparse graphs are old and the journal literature has not been searched.
+> Priority note (30 December 2026). No claim of novelty is made for this bound: discharging results for sparse graphs are old and the journal literature has not been searched. The nearest earlier result we found is one degree lower: according to its abstract, Chang, Jing, Wang and Wu (Acta Math. Appl. Sin. Engl. Ser. 37 (2021), 738-746, [doi 10.1007/s10255-021-1039-3](https://doi.org/10.1007/s10255-021-1039-3); article not opened) prove that every graph G with maximum degree 6 and mad(G) < 23/5 admits an 8-total-colouring.
 
 # Total Coloring Conjecture: Status at Degree 7 and a Discharging Bound
 
