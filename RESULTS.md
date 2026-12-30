@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part and 8 are written proofs without Lean. The checks were made by AI; no human referee has examined these results.
+One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part. The other eight are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and five have no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -24,7 +24,7 @@ Answered in part. Written proof, no Lean. Question: Anshelevich and coauthors, 2
 
 In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.
 
-Answered in part. Written proof, no Lean. Question: K. Purbhoo, 2026. The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695.
+Answered in part. Written proof; Lean checks only finite computations, not the main statement. Question: K. Purbhoo, 2026. The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695. In the companion repository, Lean checks the finite certificates and the last inequality step, not the theorem for graphs.
 
 [Page](docs/solved/purbhoo-negative-correlation-spanning-forests.html), [GitHub](https://github.com/sebthedoc/purbhoo-four-thirds), [Zenodo](https://doi.org/10.5281/zenodo.25767707)
 
@@ -56,7 +56,7 @@ Answered in full. Written proof, no Lean. Question: B. Hashemi, 2026. Proves bot
 
 The mixed generating polynomial of Witten *r*-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.
 
-Answered in full. Written proof, no Lean. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6.
+Answered in full. Written proof; Lean checks only finite computations, not the main statement. Question: Liu, Wei and Xu, 2026. The counterexamples are at *r* = 6. In the companion repository, Lean checks the arithmetic of the two counterexamples, not the full argument.
 
 [Page](docs/solved/liu-wei-xu-witten-mixed-lorentzianity.html), [GitHub](https://github.com/sebthedoc/liu-wei-xu-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25767781)
 
@@ -72,7 +72,7 @@ Answered in full. Written proof, no Lean. Question: Chares’s conjecture, as st
 
 For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.
 
-Answered in part. Written proof, no Lean. Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open.
+Answered in part. Written proof; Lean checks a lemma and computations, not the main statement. Question: Puccetti and Wang, *Statistical Science*, 2015. Necessary and sufficient conditions for all bounded unimodal distributions remain open. In the companion repository, Lean checks Lemma 1 and the counterexample values, not the main statement.
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 

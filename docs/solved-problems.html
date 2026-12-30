@@ -259,7 +259,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <li><b>8</b> further flagship results</li>
 <li><b><!--n:solved-->287<!--/n--></b> open questions answered in the whole archive</li>
 </ul>
-<p class="flag-sum">Of the nine flagship results, 4 answer their question in full and 5 in part. One is checked in Lean in part and 8 are written proofs without Lean. The checks were made by AI; no human referee has examined these results. In the whole archive, <!--n:solved_full-->195<!--/n--> questions are answered in full and <!--n:solved_part-->92<!--/n--> in part.</p>
+<p class="flag-sum">Of the nine flagship results, 4 answer their question in full and 5 in part. One is checked in Lean in part. The other eight are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and five have no Lean. The checks were made by AI; no human referee has examined these results. In the whole archive, <!--n:solved_full-->195<!--/n--> questions are answered in full and <!--n:solved_part-->92<!--/n--> in part.</p>
 <article class="flag-card flag-main">
 <p class="flag-label">Main result</p>
 <p class="flag-statement">The Nash risk-sharing equilibrium is unique with three agents, but with four or more agents and at least three states it need not be.</p>
@@ -280,9 +280,9 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <article class="flag-card">
 <p class="flag-label">Flagship 2 of 8</p>
 <p class="flag-statement">In a uniform random spanning forest of any finite graph, two distinct edges both appear with probability at most 4/3 times the product of their separate probabilities.</p>
-<p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Written proof, no Lean</span></p>
+<p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Written proof; Lean checks only finite computations, not the main statement</span></p>
 <p class="flag-source">Question: K. Purbhoo, 2026</p>
-<p class="flag-note">The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695.</p>
+<p class="flag-note">The conjecture with factor 1 remains open. The factor 4/3 improves on 2 and on about 1.695. In the companion repository, Lean checks the finite certificates and the last inequality step, not the theorem for graphs.</p>
 <p class="flag-links"><a href="solved/purbhoo-negative-correlation-spanning-forests.html">Page</a> <a href="https://github.com/sebthedoc/purbhoo-four-thirds">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25767707">Zenodo</a></p>
 </article>
 <article class="flag-card">
@@ -312,9 +312,9 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <article class="flag-card">
 <p class="flag-label">Flagship 6 of 8</p>
 <p class="flag-statement">The mixed generating polynomial of Witten <em>r</em>-spin intersection numbers is not always Lorentzian, so the conjecture that it is, is false.</p>
-<p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Written proof, no Lean</span></p>
+<p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Written proof; Lean checks only finite computations, not the main statement</span></p>
 <p class="flag-source">Question: Liu, Wei and Xu, 2026</p>
-<p class="flag-note">The counterexamples are at <em>r</em> = 6.</p>
+<p class="flag-note">The counterexamples are at <em>r</em> = 6. In the companion repository, Lean checks the arithmetic of the two counterexamples, not the full argument.</p>
 <p class="flag-links"><a href="solved/liu-wei-xu-witten-mixed-lorentzianity.html">Page</a> <a href="https://github.com/sebthedoc/liu-wei-xu-disproof">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25767781">Zenodo</a></p>
 </article>
 <article class="flag-card">
@@ -328,9 +328,9 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <article class="flag-card">
 <p class="flag-label">Flagship 8 of 8</p>
 <p class="flag-statement">For three variables, the mean condition is not sufficient for complete mixability of bounded unimodal distributions, and one family of them is characterised exactly.</p>
-<p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Written proof, no Lean</span></p>
+<p class="flag-tags"><span class="flag-tag flag-part">Answered in part</span> <span class="flag-tag">Written proof; Lean checks a lemma and computations, not the main statement</span></p>
 <p class="flag-source">Question: Puccetti and Wang, <em>Statistical Science</em>, 2015</p>
-<p class="flag-note">Necessary and sufficient conditions for all bounded unimodal distributions remain open.</p>
+<p class="flag-note">Necessary and sufficient conditions for all bounded unimodal distributions remain open. In the companion repository, Lean checks Lemma 1 and the counterexample values, not the main statement.</p>
 <p class="flag-links"><a href="solved/puccetti-wang-bounded-unimodal-cm.html">Page</a> <a href="https://github.com/sebthedoc/puccetti-wang-cm">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25771014">Zenodo</a></p>
 </article>
 </div>
