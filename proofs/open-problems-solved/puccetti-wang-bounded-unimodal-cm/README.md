@@ -24,4 +24,4 @@ At `n = 3`, we establish three self-contained analytic results:
 
 Full necessary and sufficient conditions for general bounded unimodal distributions remain open.
 
-Companion package: [github.com/sebthedoc/puccetti-wang-cm](https://github.com/sebthedoc/puccetti-wang-cm) (Zenodo DOI [10.5281/zenodo.25771014](https://doi.org/10.5281/zenodo.25771014)).
+Companion package: [github.com/sebthedoc/puccetti-wang-cm](https://github.com/sebthedoc/puccetti-wang-cm) (Zenodo DOI [10.5281/zenodo.25800884](https://doi.org/10.5281/zenodo.25800884)).

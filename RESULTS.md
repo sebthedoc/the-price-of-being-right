@@ -18,7 +18,7 @@ In undirected Shapley network design games, the worst-case price of stability is
 
 Answered in part. Lean proof of the lower bound. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound from 2.245 (peer reviewed) and 2.334 (TruthMines by tomato414941, unrefereed, Lean). The Lean file is adapted from TruthMines; new are the five-chord gadget, its certificate and the bound. The exact worst case remains open.
 
-[Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
+[Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25800885)
 
 ### Flagship 2 of 5
 
@@ -50,7 +50,7 @@ For three variables, complete mixability is characterised exactly for one family
 
 Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. The authors of the question had already observed from numerical checks that the known conditions are not sufficient. Added here are the exact characterisation of this family, exact certificates for three densities and Lean checks. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
 
-[Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
+[Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25800884)
 
 ## What we have found about prices
 

@@ -18,7 +18,7 @@ In undirected Shapley network design games, the worst-case price of stability is
 
 Answered in part. Lean proof of the lower bound. Question: Anshelevich and coauthors, 2004 and 2008. Raises the known lower bound from 2.245 (peer reviewed) and 2.334 (TruthMines by tomato414941, unrefereed, Lean). The Lean file is adapted from TruthMines; new are the five-chord gadget, its certificate and the bound. The exact worst case remains open.
 
-[Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25773153)
+[Page](docs/solved/anshelevich-shapley-pos.html), [GitHub](https://github.com/sebthedoc/anshelevich-shapley-pos), [Zenodo](https://doi.org/10.5281/zenodo.25800885)
 
 ### Flagship 2 of 5
 
@@ -50,7 +50,7 @@ For three variables, complete mixability is characterised exactly for one family
 
 Answered in part. Lean proof in part (Wang-Wang assumed). Question: Puccetti and Wang, *Statistical Science*, 2015. The authors of the question had already observed from numerical checks that the known conditions are not sufficient. Added here are the exact characterisation of this family, exact certificates for three densities and Lean checks. Necessary and sufficient conditions for all bounded unimodal distributions remain open. Lean 4 checks the necessary condition and the three counterexample densities, and Theorem 2 and Proposition 3 assuming the published Wang-Wang theorem on monotone densities.
 
-[Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
+[Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25800884)
 
 We have solved <!--n:solved-->272<!--/n--> published open problems in this field (<!--n:solved_full-->190<!--/n--> in full and <!--n:solved_part-->82<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->23<!--/n--> of them have a written proof only; each entry says which. Sixteen additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. Two further entries, Problems 203 and 214, are results on the project monograph's own questions; they are kept here and not counted. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
@@ -8177,7 +8177,7 @@ Source: Xingzhi Zhan, "Intersection of a longest path and a longest cycle in a k
 
 Source: Kevin Purbhoo, "Negative correlation for spanning forests", arXiv:2612.21051v1 (13 December 2026), Conjecture 1.1, p. 1.
 
-*Answered earlier.* Answered earlier by others: J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for random forests of any finite graph with any positive edge weights, which covers our bound, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
+*Answered earlier.* Answered earlier by others: J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 27, prove the constant 4/3 for random forests of any finite graph with any positive edge weights (Theorem 7 is the uniform case), which covers our bound, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
 
 *Question.* Let e, f in E(G) be distinct edges of a finite graph G (loops and parallel edges allowed), and consider Delta_{ef} F_0(G; y) := partial_{y_e} F_0(G; y) * partial_{y_f} F_0(G; y) - F_0(G; y) * partial_{y_e} partial_{y_f} F_0(G; y). Conjecture 1.1 asserts that Delta_{ef} F_0(G; y) >= 0 for all y >= 0.
 

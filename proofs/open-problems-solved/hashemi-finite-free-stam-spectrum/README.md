@@ -20,4 +20,4 @@ Files:
 - `STATEMENT.md`: verbatim Lean definitions, headline theorem, mapping to the paper, and what is not formalised (with the two gate wording repairs applied).
 - `PROOF.md`: complete elementary proof of Conjecture 4.1 and Remark 4.2 and audit against `arXiv:2604.11922v2`.
 
-Companion package: [github.com/sebthedoc/hashemi-stam-spectrum](https://github.com/sebthedoc/hashemi-stam-spectrum) (Zenodo DOI [10.5281/zenodo.25767738](https://doi.org/10.5281/zenodo.25767738)).
+Companion package: [github.com/sebthedoc/hashemi-stam-spectrum](https://github.com/sebthedoc/hashemi-stam-spectrum) (Zenodo DOI [10.5281/zenodo.25800869](https://doi.org/10.5281/zenodo.25800869)).
