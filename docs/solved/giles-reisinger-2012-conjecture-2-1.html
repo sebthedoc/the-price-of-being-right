@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.237. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 301: Giles and Reisinger, Conjecture 2.1, disproved</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 301: Giles and Reisinger, Conjecture 2.1, disproved">
+  <meta property="og:description" content="For 0 < rho < 1 the second-order strong error estimate fails at the absorbing boundary. Written proof, not checked in Lean.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/giles-reisinger-2012-conjecture-2-1.html">
+  <meta name="description" content="For 0 < rho < 1 the second-order strong error estimate fails at the absorbing boundary. Written proof, not checked in Lean.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 301</nav>
+<h1>Problem 301: Giles and Reisinger, Conjecture 2.1: the second-order strong error fails at the absorbing boundary</h1>
+<p class="problem-meta"><span class="badge badge-whole">disproved</span> &middot; math.NA / q-fin.CP &middot; Sig 3/5, novelty 2/5 &middot; Edition v53.237 (30 December 2026) &middot; Written proof, not checked in Lean</p>
+<section class="section-card"><h2>The question and the answer</h2>
+<p>For the stochastic PDE dv = -mu v_x dt + (1/2) v_xx dt - sqrt(rho) v_x dM on x &gt; 0 with v(t,0) = 0, is the strong L2 error of the finite difference scheme with timestep proportional to h^2 of order h^2? (Giles and Reisinger 2012, Conjecture 2.1.)</p>
+<p>No, for every correlation 0 &lt; &rho; &lt; 1. For 0 &lt; rho &lt; 1 the strong error estimate O(h^2) of Conjecture 2.1 is false. With g = pi/(2 arccos(-rho)) in (1/2, 1), every square-integrable approximation built from the increments of M on the time grid has root mean square error at least c h^(g+1/2), both in the grid norm and in L2(0, infinity).</p>
+</section>
+<section class="section-card"><h2>Prior work</h2>
+<p>The boundary exponent used here is not new: S. Ledger (arXiv:1303.6894) has it, proved sharp, through the same two-particle wedge argument. The new step is that it bounds from below the error of any method that uses only the increments of the market noise on the time grid.</p>
+</section>
+<section class="section-card"><h2>What is checked, and what is not</h2>
+<p>Written proof only, not checked in Lean. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/PROOF.md">PROOF.md</a> has the proof; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/check.py">check.py</a> tests the exponent numerically, which is not a proof.</p>
+<p>The statement concerns the error right at the boundary (within O(h) of x = 0) and the constant is very small. Nothing is claimed about payoffs, the weak error, the complexity bound, the error away from the boundary or the true order of the scheme.</p>
+<p>Significance 3 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="wrobel-bounded-mackey-topology.html"><span>Previous</span>&larr; 300. Bounded Mackey topology</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.235, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

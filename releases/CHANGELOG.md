@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.237, 30 December 2026, 12:18 UTC
+
+Edition v53.237: New problem 301 (math.NA / q-fin.CP, Sig 3/5, novelty 2/5): Conjecture 2.1 of Giles and Reisinger (SIAM J. Financial Mathematics, 2012) is false for every correlation 0 < rho < 1. The boundary exponent is already in Ledger (arXiv:1303.6894), by the same wedge method; the new step bounds from below the error of any method using only the noise increments on the time grid. It concerns the error right at the boundary; the constant is very small; nothing is claimed about payoffs, weak error or complexity. Written proof only, not checked in Lean.
+
 ## v53.236, 30 December 2026, 10:47 UTC
 
 Edition v53.236: New problem 300 (solved in part; math.FA / econ.TH, Sig 2/5), a small conjecture answered: A. J. Wrobel's Conjecture 2.3 (arXiv:2005.05202v4) on the bounded Mackey topology. For L1[0,1] it is strictly finer than the Mackey topology; for every nonreflexive space the answer is no, because the two agree for l1, which follows quickly from Schur's theorem and Cooper, Saks Spaces, I.4. Checked in Lean; Krein's theorem is cited, not formalised.

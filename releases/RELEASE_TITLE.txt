@@ -1,1 +1,1 @@
-Edition v53.236: a small conjecture on the bounded Mackey topology answered (problem 300, in part), checked in Lean
+Edition v53.237: Giles and Reisinger, Conjecture 2.1, disproved (problem 301), written proof

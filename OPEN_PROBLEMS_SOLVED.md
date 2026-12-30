@@ -1,6 +1,6 @@
 # Open problems solved
 
-We have solved <!--n:solved-->286<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->92<!--/n--> in part), with proofs checked in Lean in whole or in part; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->287<!--/n--> published open problems in this field (<!--n:solved_full-->195<!--/n--> in full and <!--n:solved_part-->92<!--/n--> in part), most with proofs checked in Lean in whole or in part and some with written proofs only; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8294,3 +8294,18 @@ Files: [`proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md`
 *Scope.* Which nonreflexive Banach spaces give a linear bm is not classified here. Significance 2 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.
 
 *Files.* [`Main.lean`](proofs/open-problems-solved/wrobel-bounded-mackey-topology/Main.lean), [`README.md`](proofs/open-problems-solved/wrobel-bounded-mackey-topology/README.md).
+
+## 301. Giles and Reisinger, Conjecture 2.1: the second-order strong error fails at the absorbing boundary (conjecture disproved)
+
+*Who asked.* M. B. Giles and C. Reisinger, SIAM Journal on Financial Mathematics 3 (2012), 572-592 (arXiv:1204.1442), Conjecture 2.1.
+
+*Answer.* No, for every correlation 0 < rho < 1. For 0 < rho < 1 the strong error estimate O(h^2) of Conjecture 2.1 is false. With g = pi/(2 arccos(-rho)) in (1/2, 1), every square-integrable approximation built from the increments of M on the time grid has root mean square error at least c h^(g+1/2), both in the grid norm and in L2(0, infinity).
+
+*Prior work.* The boundary exponent used here is not new: S. Ledger (arXiv:1303.6894) has it, proved sharp, through the same two-particle wedge argument. The new step is that it bounds from below the error of any method that uses only the increments of the market noise on the time grid.
+
+*Not machine checked.* Written proof only, not checked in Lean.
+
+*Scope.* The statement concerns the error right at the boundary (within O(h) of x = 0) and the constant is very small. Nothing is claimed about payoffs, the weak error, the complexity bound, the error away from the boundary or the true order of the scheme. Significance 3 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.
+
+*Files.* [`PROOF.md`](proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/PROOF.md), [`check.py`](proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/check.py), [`README.md`](proofs/open-problems-solved/giles-reisinger-2012-conjecture-2-1/README.md).
+
