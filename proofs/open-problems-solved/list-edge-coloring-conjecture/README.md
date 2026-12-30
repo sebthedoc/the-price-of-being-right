@@ -42,3 +42,5 @@ The proof combines two self-contained parts:
 
 - `PROOF_REDUCTION.md`: public copy of `.rct-incoming/hunter-m5-list-edge-coloring/REPORT.md` (SHA-256 `ab4cd09bc15333815dab6cedca25adb1b12e97cda276431e719fbb0190be1e7e`), annotated with the two non-blocking audit notes from `GATE.md`.
 - `PROOF_OMEGA.md`: public copy of `.rct-incoming/hunter-m5-list-edge-omega-p/REPORT.md` (SHA-256 `e722fab0fd024c880ba5464d1dc77846cb182f381d944c51f7a9bc11c2086f9c`), annotated with the `p = 3` scope note from `GATE.md`.
+
+Companion package: [github.com/sebthedoc/list-edge-coloring-gp](https://github.com/sebthedoc/list-edge-coloring-gp) (Zenodo DOI [10.5281/zenodo.25774111](https://doi.org/10.5281/zenodo.25774111)).
