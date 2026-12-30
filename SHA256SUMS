@@ -41,7 +41,7 @@ ec5d1c10004bd9b022fadad0b1bb8a087f82edfe8aa90a8d8116bd948e58c6b4  docs/solved/ek
 c9d760d32f7b77738bfb09efa033a871c8f5a3ac92ab3eee867888760811e0a9  docs/solved/graewe-horst-2017-liquidation-round-trips.html
 5c841448da5665384c8ec533742c62845c726a9c7eff073e885fe6c7b9932b83  docs/solved/guo-wang-xia-yang-risk-consistency-pooling.html
 4b68e091604081db20ee9f782a73efff0b51984118cf6d4289e6d2e61b5c20a7  docs/solved/hann-caruthers-martynov-tamuz-gaussian-mistake.html
-c33ded7780a4864068b5c4aff08bbdcf7ee7cdddb1971114ec6d0caedebb9b87  docs/solved/hmw-tournament-conjecture-4-2.html
+cd36113e828a4ba06caeef86a476fd3d100d669147d83049ad200f71bb17819b  docs/solved/hmw-tournament-conjecture-4-2.html
 355b77cf890b5409dea295a584dda234426debcfa296593b4b7f26955139c25c  docs/solved/huang-wang-2024-folding-score-finite.html
 15362eaba020bd69cc45b98bdeefd3a6e825a62d0d0e5ad172d31fae5033beff  docs/solved/jackson-malladi-mcadams-learner-ratio.html
 0a49d23f7472fdd71f6eaf4e9b3ddcdc313b1dbd26bc20528ede8517919c1ec1  docs/solved/janson-conjecture-7-19.html
@@ -2201,7 +2201,7 @@ ebc73450617f4357e3a12c684ae7919087cd132f85ea579e922f19d525b561ec  proofs/open-pr
 f4e64855c909de8a607c67af03d003be26171802cf7df200bfa2f33347e9ea49  proofs/open-problems-solved/malamud-petrov-substitutes/PROOF.md
 4ec948c0552779e950d0998963a136d80e0256912d2195a6694dc0a813e366a5  proofs/open-problems-solved/malamud-rostek-2017-uniqueness/Main.lean
 45e23903ae6ea556053aa033ceb89b45b3ac8fbc03004d161a78af3e7fb446f1  proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF-COMPLETE.md
-4b9cbd6dbe6b2ac78ccd83372f24faa726e7669ca611ce17cf74fcffcd841d5b  proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF.md
+4b2c4f66cdb1d61c3ae8935806140880575edf2e70c9b0924c3501b56d1ff0b3  proofs/open-problems-solved/malamud-rostek-2017-uniqueness/PROOF.md
 42fd0c6610d4cecd48755e69e89e604872ff34104e21db4ca9d78331b30b5c43  proofs/open-problems-solved/malik-mishra-robust-dichotomous-n23/PROOF.md
 9efd0b235787ef4fc87666605aaa43a4b419166c847030f379c9730a67fee49c  proofs/open-problems-solved/malik-mishra-robust-dichotomous-n23/TwoAgents.lean
 edb0287fb17e571cf720ab2741ccac6c36dfc1853a8cce22add23f1e277d6349  proofs/open-problems-solved/market-maker/Main.lean
@@ -2275,7 +2275,7 @@ b585ccd4ca0601b938920a4aae1c7baa120452fb43119fc034b92c90faef5c56  proofs/open-pr
 faee4c0fc6a403af794d7921db8c3d0096d4c225d4892b895b793385346be4b8  proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean
 9467a377fd66327d6792a0e175082c98941929a041066fccb1822ac9deffab08  proofs/open-problems-solved/polarization-odd/Main.lean
 355ba442e7d97fd91ae73afe2b1e79a876d9d6f5699893bde6dea1ecde179a11  proofs/open-problems-solved/polarization-odd/PROOF.md
-f55a69e0b87958b503c2fee9bc78a156f60b8dbafa6e1c42602e7b28e285dc97  proofs/open-problems-solved/problems.json
+bf0d56b160053453d5b84a2318335c43980d9c64f4bd2b644e8caecc2b5bc3bf  proofs/open-problems-solved/problems.json
 7fc68ea652030ad8bdcd4401fbd78b97ce8b8b501f47729ef25a73c10bdd1f40  proofs/open-problems-solved/rahi-zigrand-parameter-existence/Main.lean
 88f1001d0a210ef4d9f7f39eb7805e31f52c43efa2304de7a70c43e113f32aaa  proofs/open-problems-solved/rahi-zigrand-parameter-existence/PROOF.md
 d6ed8d3fc7a7e319c994c725614ed2ea8574569bdb306a65c3bb10b0dc4f6dfa  proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean

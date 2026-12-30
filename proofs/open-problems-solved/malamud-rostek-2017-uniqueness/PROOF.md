@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). The positive definite case was proved before by Anthropelos and Kardaras, arXiv:1802.09954 (Journal of Economic Theory 215, 2024), Theorem 1.5. We do not claim it.
+
 # Many connected exchanges: at most one set of positive definite price impacts
 
 The question comes from Semyon Malamud and Marzena Rostek, Decentralized Exchange, American Economic Review 107(11), 2017, footnote 18 on page 3335. The file `Main.lean` proves both theorems below. For the first it takes a slightly different way, which is described at the end.
