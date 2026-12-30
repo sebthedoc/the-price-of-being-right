@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part. The other eight are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and five have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part, and one (Hashemi, Conjecture 4.1 and Remark 4.2) has a Lean proof of the conjecture and the symmetry remark. The other seven are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and four have no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -48,7 +48,7 @@ Answered in part. Written proof, no Lean. Question: Cordero-Erausquin and Eskena
 
 The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2^(-k/2), in every degree.
 
-Answered in full. Written proof, no Lean. Question: B. Hashemi, 2026. Proves both the conjecture and the accompanying symmetry remark.
+Answered in full. Lean proof of the conjecture. Question: B. Hashemi, 2026. Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by the coefficient formula (4) and E_n by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument.
 
 [Page](docs/solved/hashemi-finite-free-stam-spectrum.html), [GitHub](https://github.com/sebthedoc/hashemi-stam-spectrum), [Zenodo](https://doi.org/10.5281/zenodo.25767738)
 

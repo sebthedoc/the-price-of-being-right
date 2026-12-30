@@ -143,7 +143,7 @@
     "name": "cascade-errors",
     "title": "The smallest number of errors in a crowd that follows itself",
     "question": "How many people must be wrong when everybody follows the others?",
-    "source": "Peres, R\u00e1cz, Sly and Stuhl",
+    "source": "Peres, Rácz, Sly and Stuhl",
     "place": "Annals of Applied Probability 30(6), 2020, page 2811; arXiv 1711.04024, version 2, page 16",
     "answer": "The conjecture is right, and the constant is found: with the best plan, the number of errors grows like the logarithm of the size of the crowd.",
     "theorems": [
@@ -550,7 +550,7 @@
     "name": "lmsr-ssd-rate",
     "title": "A market that moves its price a lot needs many trades to settle",
     "question": "Does a prediction market get slower in step with its liquidity number when traders buy one security at a time?",
-    "source": "Dud\u00edk, Lahaie, Rogers and Wortman Vaughan",
+    "source": "Dudík, Lahaie, Rogers and Wortman Vaughan",
     "place": "arXiv 1702.07810, version 2, 2018, Appendix D.7, page 37",
     "answer": "Yes, if no security has a sure payoff: then the number of trades needed grows at least like one over the liquidity number b. With two sure securities it can fail.",
     "theorems": [
@@ -812,7 +812,7 @@
     "name": "gerhold-guluem-weak-arbitrage",
     "title": "When option quotes fail only the last condition",
     "question": "How bad is it when option quotes fail only the last condition?",
-    "source": "Gerhold and G\u00fcl\u00fcm",
+    "source": "Gerhold and Gülüm",
     "place": "Mathematical Finance 30(2), 2020; arXiv 1608.05585, version 2, page 19, Conjecture 5.4, second sentence",
     "answer": "No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. Zhiyuan Liu showed this before us, on 21 December 2026.",
     "theorems": [
@@ -841,7 +841,7 @@
     "name": "cetin-waelbroeck",
     "title": "Fat tails with a single informed trader",
     "question": "Does a market with fat tails need several competing insiders?",
-    "source": "\u00c7etin and Waelbroeck",
+    "source": "Çetin and Waelbroeck",
     "place": "Frontiers of Mathematical Finance 2(1), 2023, Section 7.2, condition (7.33); arXiv 2003.04425, Section 5.2, condition (5.31)",
     "answer": "Not in general: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For which fat-tailed values it exists is still open.",
     "theorems": [
@@ -905,7 +905,7 @@
     "name": "cvitanic-prelec-radas-sikic-end-characterization",
     "title": "Paying for information, whatever people believe",
     "question": "Can people be paid by the information their answers carry, whatever they believe?",
-    "source": "Cvitani\u0107, Prelec, Radas, and \u0160iki\u0107",
+    "source": "Cvitanić, Prelec, Radas, and Šikić",
     "place": "arXiv 2611.38434, version 1, 2026, page 19, Section 7, and page 18, Remark 6.2",
     "answer": "No, for the second of two questions: payments by information gain cannot be implemented for all beliefs. The first question stays open.",
     "theorems": [
@@ -1171,7 +1171,7 @@
     "name": "devanur-dudik-huang-pennock-acute-angles-necessary",
     "title": "When the budgets of like-minded traders add up",
     "question": "When do two like-minded traders move a price as far as one trader with both budgets?",
-    "source": "Devanur, Dud\u00edk, Huang and Pennock",
+    "source": "Devanur, Dudík, Huang and Pennock",
     "place": "arXiv 1510.02045, version 1, 2015, Section 5, page 8 of the file",
     "answer": "Yes for the quadratic market maker and, along price paths as in the authors' definition, for log-partition cost functions, with any finite set of outcomes. For other market makers it is shown along price paths that stay strictly inside the set of average payoffs and, if the conjugate cost is differentiable, along paths that reach its edge when the payoffs span at most a plane; the rest stays open.",
     "theorems": [
@@ -1489,7 +1489,7 @@
     "name": "loven-tarkoma-2026-scored-reporting-qsat",
     "title": "Refusing at random until no bad project applies is never the best rule",
     "question": "When the wish to be approved outweighs the cost of exaggerating, is it best to refuse at random until no bad project applies?",
-    "source": "Lov\u00e9n and Tarkoma",
+    "source": "Lovén and Tarkoma",
     "place": "arXiv 2605.07671, version 4, 2026, page 23, Section 6.5",
     "answer": "No, never: in every case of this kind some rule that lets a few bad projects pass gives more than the rule of the paper.",
     "theorems": [
@@ -1504,7 +1504,7 @@
     "name": "cetin-lin-exponent-uniqueness",
     "title": "The exponent of price impact is unique",
     "question": "When nobody knows how many informed traders there are, do the equations for the price effect of very large orders have only one solution?",
-    "source": "\u00c7etin and Lin",
+    "source": "Çetin and Lin",
     "place": "arXiv 2607.04221, version 1, 2026, page 20",
     "answer": "Yes: the equations never have more than one solution, and they have exactly one whenever two or more informed traders are possible.",
     "theorems": [
@@ -1893,7 +1893,7 @@
     "name": "two-experts-undominated",
     "title": "A finite test for the best patterns of disagreement between two experts",
     "question": "Which ways of disagreeing make two experts as informative as they can be?",
-    "source": "Cheng and B\u00f6rgers",
+    "source": "Cheng and Börgers",
     "place": "arXiv 2612.06946, version 1, 2026, Section 7, page 25",
     "answer": "There is an exact finite test for all accuracies. A joint distribution of the two signals is undominated exactly if it lies on the edge of the possible range and neither of two corners beats it, and each comparison takes a few inequalities. This is the first of the open questions in the paper.",
     "theorems": [
@@ -2200,7 +2200,7 @@
     "name": "pagano-roell-1996-batch-auction",
     "title": "Hiding the single orders can make every trade size cheaper",
     "question": "Can an auction that hides the single orders be cheaper for uninformed traders at every trade size?",
-    "source": "Pagano and R\u00f6ell",
+    "source": "Pagano and Röell",
     "place": "Journal of Finance 51(2), 1996, page 586, Section II.B",
     "answer": "No, the conjecture is false. The auction in which only the sum of the orders is seen can be cheaper for uninformed traders at every trade size. Lean checks an example with one and an example with two uninformed traders. For every number of them the proof is on paper.",
     "theorems": [
@@ -2214,7 +2214,7 @@
     "name": "foucault-hombert-rosu-2016-one-step-uniqueness",
     "title": "Trading on fast news: each step back has only one solution",
     "question": "Does each step of trading on fast news have only one solution?",
-    "source": "Foucault, Hombert and Ro\u015fu",
+    "source": "Foucault, Hombert and Roşu",
     "place": "Internet Appendix of Journal of Finance 71, 2016, page 9 (version of 25 March 2015)",
     "answer": "Yes, for all parameter values, when the variance of what the dealers do not yet know is nonnegative, as the model requires. So each value of this variance after the last round leads back along at most one path.",
     "theorems": [
@@ -2283,7 +2283,7 @@
     "name": "celen-kariv-2004-welfare-monotonicity",
     "title": "Seeing all earlier decisions helps the third in line, however long the line",
     "question": "Do people decide better when they see all earlier decisions and not only the last?",
-    "source": "\u00c7elen and Kariv",
+    "source": "Çelen and Kariv",
     "place": "Games and Economic Behavior 47, 2004 (page 12 of the authors' version of 2003)",
     "answer": "A part: yes for the third person. In every line of three or more people the third one is right more often when all earlier decisions can be seen than when only the last one can. On paper we also have both claims for up to four people, and with full view later people are right more often than earlier ones. The rest stays open.",
     "theorems": [
@@ -2309,7 +2309,7 @@
     "name": "glft-avellaneda-stoikov-admissibility",
     "title": "A market maker without inventory limits: the quotes have no lower bound",
     "question": "Are the prices of the well-known market maker model allowed when the inventory has no limit?",
-    "source": "Gu\u00e9ant, Lehalle and Fernandez-Tapia",
+    "source": "Guéant, Lehalle and Fernandez-Tapia",
     "place": "arXiv 1105.3115v5, pages 3 and 23; the article is in Mathematics and Financial Economics 7, 2013",
     "answer": "No, not in the class of the paper. Without a limit on the inventory the exact quotes are not bounded from below, and this class asks for quotes that are bounded from below.",
     "theorems": [
@@ -2327,7 +2327,7 @@
     "name": "peski-stewart-value-only-payment",
     "title": "A payment that sees only what was asked can fail with three states",
     "question": "When you ask people for a belief without disturbing their choice, may the payment look only at what was asked?",
-    "source": "P\u0119ski and Stewart",
+    "source": "Pęski and Stewart",
     "place": "arXiv:2506.12167v2, 2026, footnote 19, page 31",
     "answer": "Yes, it can. There is a decision problem with three states and four actions, and a question about beliefs, that can be asked with honest incentives if the payment may depend on the state, and cannot if the payment sees only the value of what was asked.",
     "theorems": [
@@ -2407,7 +2407,7 @@
     "name": "rosu-2009-price-overshooting",
     "title": "After a market order the price need not overshoot",
     "question": "Does the price always jump too far after a large market order and then come back?",
-    "source": "Ro\u015fu",
+    "source": "Roşu",
     "place": "Review of Financial Studies 22, 2009, footnote 34, page 4621",
     "answer": "No, not without restrictions. If orders for one unit and for two units arrive equally often, there is an exact example in which the price rises a little at once and much more afterwards. If the arrival rates of all order sizes are equal, no order size overshoots.",
     "theorems": [
@@ -2492,7 +2492,7 @@
     "name": "pagano-roell-1996-endogenous-average-cost",
     "title": "Transparency does not make trading dearer when the insider chooses how to trade",
     "question": "Does transparency still make trading cheaper when the insider can choose how to trade?",
-    "source": "Pagano and R\u00f6ell",
+    "source": "Pagano and Röell",
     "place": "Journal of Finance 51, 1996, page 597",
     "answer": "Yes. In every pair of symmetric equilibria the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market. Lean has checked this for all symmetric laws with finite means and any number of noise traders.",
     "theorems": [
@@ -2807,7 +2807,7 @@
     "name": "certik-2026-held-degree-2-exact-solvency",
     "title": "Clearing two default swaps per bank with the error one ninth",
     "question": "How precisely can one compute who can pay when each bank holds at most two default swaps?",
-    "source": "\u010cert\u00edk",
+    "source": "Čertík",
     "place": "arXiv:2611.00855v1, 2026, Section 13, item 5, pages 47 and 48",
     "answer": "Only the lower end of the open range is settled. At the error 1/9 no fast method is to be expected: the task is PPAD-complete. For errors between 1/9 and 1/5 the question stays open. Lean checks the central step. The rest is cited or on paper.",
     "theorems": [
@@ -2970,7 +2970,7 @@
     "name": "challe-chretien-2018-kyle-global-game-uniqueness",
     "title": "Imperfect competition in trading widens the uniqueness region in a global game",
     "question": "Does imperfect competition in a financial market widen the uniqueness region in a global game with price learning?",
-    "source": "Challe and Chr\u00e9tien",
+    "source": "Challe and Chrétien",
     "place": "European Economic Review 102, 2018, Section 5, page 91 (read in hal-03440891v1)",
     "answer": "Yes. For both market orders and demand schedules, every N >= 2 strategic traders, and every finite private signal precision, a symmetric linear equilibrium exists, and wherever perfect competition gives a unique equilibrium in the coordination stage, so does the imperfectly competitive market.",
     "theorems": [
@@ -3051,7 +3051,7 @@
     "name": "virag-2010-competing-auctions-asymmetric-reserves",
     "title": "Competing auctions can have an asymmetric pure-strategy equilibrium in reserve prices",
     "question": "Does a competing-auctions market never have an asymmetric pure-strategy equilibrium in reserve prices?",
-    "source": "Vir\u00e1g",
+    "source": "Virág",
     "place": "Theoretical Economics 5(2), 2010, Section 3, page 253, footnote 11",
     "answer": "No. With two sellers, two buyers, zero seller cost and a continuous strictly positive density on [0, 1], there exists an asymmetric pure-strategy Nash equilibrium in reserve prices with 0 < r_1 < r_2 < 1.",
     "theorems": [
@@ -3762,7 +3762,7 @@
     "question": "Do the two proportionality thresholds of sequential proportional approval voting for justified representation and for identical ballots both equal l/(l + alpha(S+1-l))?",
     "source": "Janson",
     "place": "arXiv:1810.06377v1, pages 38 to 39, Conjecture 7.19 and Problem 7.20",
-    "answer": "Yes, for all l and S with 1 \u2264 l \u2264 S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered.",
+    "answer": "Yes, for all l and S with 1 ≤ l ≤ S. The numbers alpha(n) have no closed formula. EJR and the party and tactical scenarios are not covered.",
     "theorems": [
       "Janson719.conjecture_7_19",
       "Janson719.conjecture_7_19_real",
@@ -3792,7 +3792,7 @@
     "name": "ring-multicast-popoa-two",
     "title": "Network design on a ring: the potential-optimal price of anarchy comes arbitrarily close to 2",
     "question": "Are there multicast games on a ring whose potential-optimal price of anarchy is arbitrarily close to 2?",
-    "source": "Mamageishvili and Mihal\u00e1k; Mamageishvili, Mihal\u00e1k and Montemezzani",
+    "source": "Mamageishvili and Mihalák; Mamageishvili, Mihalák and Montemezzani",
     "place": "arXiv:1507.04222, Conjecture 4.3; International Journal of Game Theory 47 (2018), Conjecture 5.3",
     "answer": "Yes. This is a small result: it proves a statement that the authors had supported numerically.",
     "theorems": [
@@ -3808,7 +3808,7 @@
     "question": "Can the proportionality degree of sequential proportional approval voting be bounded accurately for all committee sizes k?",
     "source": "Skowron",
     "place": "arXiv:1810.08799v2, page 14",
-    "answer": "In part: answered up to a constant factor. For all 1 \u2264 l \u2264 k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l \u2264 2.",
+    "answer": "In part: answered up to a constant factor. For all 1 ≤ l ≤ k the degree is at least l/(4 ln 2) - 1, so it has exact order l. The accurate constant stays open: numerical work suggests about 0.69, and 0.36 is proved. The bound says nothing for l ≤ 2.",
     "theorems": [
       "SkowronSeqPAV.guarantee",
       "SkowronSeqPAV.degree_ge",
@@ -3840,7 +3840,7 @@
     "name": "spos-two-machines-conjecture-3",
     "title": "Sequential machine scheduling: Conjecture 3 of the arXiv version of Chen and others, on two machines, is false",
     "question": "For two unrelated machines, is the sequential price of stability equal to 1, that is, is there always a fixed order of the jobs that leads to an optimal schedule?",
-    "source": "Chen, Giessler, Mamageishvili, Mihal\u00e1k and Penna",
+    "source": "Chen, Giessler, Mamageishvili, Mihalák and Penna",
     "place": "arXiv:1611.04159v4, Section 5, Conjecture 3",
     "answer": "No, for the conjecture as printed in arXiv version 4: there are six jobs on two unrelated machines for which every order gives a makespan of at least 187 while the optimum is 180, so the sequential price of stability is at least 187/180. The 2024 journal version of the article was not read and may differ.",
     "theorems": [
@@ -3868,11 +3868,11 @@
   },
   {
     "name": "roughgarden-schrijvers-spherical-weighted-majority",
-    "title": "Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + \u221a2",
-    "question": "What is the best constant of deterministic weighted majority when experts report truthfully under the spherical rule? The paper proves at most 2 + \u221a2 and at least 2 + 1/5, and leaves the gap open in Section 7.",
+    "title": "Selfish experts: under the spherical scoring rule the constant of deterministic weighted majority is 2 + √2",
+    "question": "What is the best constant of deterministic weighted majority when experts report truthfully under the spherical rule? The paper proves at most 2 + √2 and at least 2 + 1/5, and leaves the gap open in Section 7.",
     "source": "Roughgarden and Schrijvers",
     "place": "arXiv:1702.03615, Theorem 12, Lemma 20 and Section 7",
-    "answer": "It is exactly 2 + \u221a2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. A further result answers part of the question of the paper about truthful rules: among symmetric proper rules with a fixed learning rate the best constant of deterministic weighted majority is 1/(1 - m/2), about 3.19, approached as the learning rate tends to zero and with many experts. Asymmetric rules, learning rates that change over time and randomised algorithms remain open.",
+    "answer": "It is exactly 2 + √2: a different family of instances shows that the upper bound of Theorem 12 cannot be improved. The bound is tight only as the number of experts grows, with a learning rate that stays fixed over the horizon. A further result answers part of the question of the paper about truthful rules: among symmetric proper rules with a fixed learning rate the best constant of deterministic weighted majority is 1/(1 - m/2), about 3.19, approached as the learning rate tends to zero and with many experts. Asymmetric rules, learning rates that change over time and randomised algorithms remain open.",
     "theorems": [
       "SelfishExperts.spherical_lower",
       "SelfishExperts.spherical_upper",
@@ -3932,7 +3932,7 @@
     "question": "A seller and a buyer have values for one good that are drawn from a joint distribution. The authors show that some mechanism that is Bayesian incentive compatible and individually rational always gets at least a fraction 1-1/e of the best expected welfare, and that on some distributions no deterministic one does better than a ratio approaching 1+ln2/2. They leave open how to close the gap between these two bounds.",
     "source": "Dobzinski and Shaulker",
     "place": "arXiv:2308.09964v2, Theorem 5.13 and the introduction",
-    "answer": "Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every \u03b5>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-\u03b5. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed.",
+    "answer": "Part: the limit is raised from 1+ln2/2 (about 1.347) to 1+1/e (about 1.368). For every ε>0 there is a finite joint distribution of seller and buyer values on which no deterministic, Bayesian incentive-compatible, ex-post individually rational mechanism with the buyer's payment going to the seller has an approximation ratio to the optimal welfare better than 1+1/e-ε. The same holds for lotteries over such mechanisms. The gap is not closed: the upper bound is still e/(e-1) (about 1.582). No priority is claimed.",
     "theorems": [
       "BicGap.main",
       "BicShared.shared_min_upper",
@@ -3994,7 +3994,7 @@
     "name": "ekstrom-vaicenavicius-volatility-selling",
     "title": "More volatility never raises the value of selling when the drift is unknown",
     "question": "Is the value of selling a stock with unknown drift decreasing in the volatility, for every prior?",
-    "source": "Ekstr\u00f6m and Vaicenavicius",
+    "source": "Ekström and Vaicenavicius",
     "place": "arXiv:1509.00686v1, Section 5.1",
     "answer": "Yes, for every prior. A price follows dS = X S dt + sigma S dW, where the drift X is unknown, independent of W, with any distribution, and the price is all that the seller sees. The best expected price that can be got by selling before a time T never rises when sigma rises. The proof writes the noisier price as the calmer one times an independent martingale and shows that, after a change of measure, the extra noise is only a random draw by the seller, which cannot help. Theorem: for every law of the drift, every starting price s0 > 0, horizon T > 0 and 0 < sigma < sigma', the value at sigma' is at most the value at sigma (values in [0, infinity]).",
     "theorems": [
@@ -4009,8 +4009,8 @@
     "name": "cetin-waelbroeck-competing-insiders",
     "title": "Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?",
     "question": "Does a limit order book with fat-tailed values need enough competing insiders to have an equilibrium?",
-    "source": "\u00c7etin and Waelbroeck",
-    "place": "U. \u00c7etin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).",
+    "source": "Çetin and Waelbroeck",
+    "place": "U. Çetin and H. Waelbroeck, Frontiers of Mathematical Finance 2(1), 2023, eq. (7.33); arXiv:2003.04425v1, eq. (5.31).",
     "answer": "No. A single insider can have an equilibrium where the conjecture says none exists. The authors reach their condition by a formal calculation that assumes the marginal cost function F to be regularly varying. The conjecture as they state it does not assume this, and we have not determined whether F in our equilibrium is regularly varying. So the stated conjecture is disproved; their calculation for regularly varying F is not examined. Lean encodes an equilibrium as symmetric, with a measurable order rule and finite expected cost of every order.",
     "theorems": [
       "OrderBook.conjecture_false",
@@ -4117,7 +4117,7 @@
     "question": "How fast does the chance of a wrong choice fall when people learn from each other with Gaussian signals?",
     "source": "Hann-Caruthers, Martynov and Tamuz",
     "place": "arXiv 1707.02689, version 3, Sections 3.4 and 4",
-    "answer": "The exact order of p_t is exp(-(2\u221a2/\u03c3) \u221a(log t)), for Gaussian signals. The authors' lower bound is true but far from the truth, and no upper bound of any negative power of t exists.",
+    "answer": "The exact order of p_t is exp(-(2√2/σ) √(log t)), for Gaussian signals. The authors' lower bound is true but far from the truth, and no upper bound of any negative power of t exists.",
     "theorems": [
       "SocialLearning.mistake_order",
       "SocialLearning.no_polynomial_bound",
@@ -4129,11 +4129,11 @@
   },
   {
     "name": "lehmann-2020-local-optima-bound",
-    "title": "The bound 1 + a\u00b2 for local optima with limited complementarity is best possible",
-    "question": "Can the 1 + a\u00b2-approximation for any local optimum be improved?",
+    "title": "The bound 1 + a² for local optima with limited complementarity is best possible",
+    "question": "Can the 1 + a²-approximation for any local optimum be improved?",
     "source": "D. Lehmann",
     "place": "arXiv 1807.00304, version 4, Section 14",
-    "answer": "No. 1 + a\u00b2 is best possible, but for a > 1 no finite economy attains it.",
+    "answer": "No. 1 + a² is best possible, but for a > 1 no finite economy attains it.",
     "theorems": [
       "LehmannSharp.sharp",
       "LehmannSharp.never_attained",
@@ -4456,10 +4456,10 @@
   {
     "name": "grimmer-shu-wang-randomized-gd-exponent",
     "title": "Can randomized gradient descent schedules beat the exponent log_3(118/29)?",
-    "question": "In randomized s-composable stepsize schedules for gradient descent on L-smooth convex functions, Grimmer, Shu, and Wang (arXiv:2612.42935v1, Theorem 1.2) obtain exponent beta = log_3(118/29) \u2248 1.277420. Can randomized schedules achieve a strictly larger exponent, and what is the optimal exponent?",
+    "question": "In randomized s-composable stepsize schedules for gradient descent on L-smooth convex functions, Grimmer, Shu, and Wang (arXiv:2612.42935v1, Theorem 1.2) obtain exponent beta = log_3(118/29) ≈ 1.277420. Can randomized schedules achieve a strictly larger exponent, and what is the optimal exponent?",
     "source": "Grimmer, Shu, and Wang",
     "place": "arXiv:2612.42935v1 (26 December 2026), Theorem 1.2",
-    "answer": "In part: yes, strictly larger. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 (N = K - 1 >= 0, c = 97/100) directly in Lean 4 + Mathlib (certificate_1290_all), beating log_3(118/29) \u2248 1.277420 by +0.012580. RandGD.lean formalizes the generalized algebraic identities over any real inner product space E, exact certificates W_2 = 408/169, W_3 = 50883/12500, and W_5 = 6659/845, gsw_lt_beta5, beta3_lt_beta5, beta5_gt_1_282, and schedLen_eq, and verify_1290.py independently certifies the same induction in exact Python fractions.Fraction arithmetic. Probability/GD semantics remain analytic and the optimal exponent remains open.",
+    "answer": "In part: yes, strictly larger. Using a generalized unequal-block 2-outcome composition lemma, RandGD1290.lean formally verifies the full beta = 129/100 = 1.290 strong-induction certificate for all K >= 1 (N = K - 1 >= 0, c = 97/100) directly in Lean 4 + Mathlib (certificate_1290_all), beating log_3(118/29) ≈ 1.277420 by +0.012580. RandGD.lean formalizes the generalized algebraic identities over any real inner product space E, exact certificates W_2 = 408/169, W_3 = 50883/12500, and W_5 = 6659/845, gsw_lt_beta5, beta3_lt_beta5, beta5_gt_1_282, and schedLen_eq, and verify_1290.py independently certifies the same induction in exact Python fractions.Fraction arithmetic. Probability/GD semantics remain analytic and the optimal exponent remains open.",
     "theorems": [
       "RandGD1290.base_K1",
       "RandGD1290.base_K2",
@@ -4531,9 +4531,9 @@
     "name": "wastlund-bipartite-matching-mgf-zeros",
     "title": "Does the bipartite matching moment generating function F_{k,m,n}(t) have no complex zeros in the open disk |t| < mn/k?",
     "question": "Let F_{k,m,n}(t) be the moment generating function of the minimum-weight k-matching in a complete bipartite graph K_{m,n} with i.i.d. Exp(1) edge weights. Conjecture 11 asks whether F_{k,m,n}(t) has no complex zeros in the open disk |t| < mn/k for all integers 1 <= k <= m, n.",
-    "source": "Johan W\u00e4stlund",
+    "source": "Johan Wästlund",
     "place": "arXiv:2602.07563 [math.PR, cs.DM] (7 February 2026), Section 4.2, Conjecture 11 (C:zeroFree)",
-    "answer": "In part: proved completely for k = 4, 5, 6, 7, and 8 and all integers m, n >= k, in fact on the closed disk |t| <= mn/k (strictly stronger than the open disk |t| < mn/k). For k = 4, the proof computes D_4(t) in Z[m, n, t], establishes exact rational Rouche bounds on 10 tail regions, and certifies 256/256 remaining integer pairs by exact integer Schur-Cohn reduction (GATE.md, PASS). For k = 5, 6, 7, and 8, the proof computes exact symbolic D_k(t) in Z[m, n, t], certifies exact integer Chebyshev-Sturm ratio bounds on leading monomials, establishes monotone exact Fraction rectangular/diagonal and fixed-m Rouche tail bounds, and certifies every remaining integer pair by exact integer Schur-Cohn reduction: k = 5 (M_0 = 20, 996/996 pairs), k = 6 (M_0 = 38, 4,827/4,827 pairs), k = 7 (M_0 = 50, 5,857/5,857 pairs; GATE-k567.md, PASS), and k = 8 (M_0 = 73, ratio 0.955227, 10,499/10,499 pairs = 293,972/293,972 strict inequalities; GATE-k8.md, PASS, 29 December 2026). W\u00e4stlund proves Conjecture 11 only for k <= 3; cases k >= 9 remain open, and there is no Lean 4 formalisation yet.",
+    "answer": "In part: proved completely for k = 4, 5, 6, 7, and 8 and all integers m, n >= k, in fact on the closed disk |t| <= mn/k (strictly stronger than the open disk |t| < mn/k). For k = 4, the proof computes D_4(t) in Z[m, n, t], establishes exact rational Rouche bounds on 10 tail regions, and certifies 256/256 remaining integer pairs by exact integer Schur-Cohn reduction (GATE.md, PASS). For k = 5, 6, 7, and 8, the proof computes exact symbolic D_k(t) in Z[m, n, t], certifies exact integer Chebyshev-Sturm ratio bounds on leading monomials, establishes monotone exact Fraction rectangular/diagonal and fixed-m Rouche tail bounds, and certifies every remaining integer pair by exact integer Schur-Cohn reduction: k = 5 (M_0 = 20, 996/996 pairs), k = 6 (M_0 = 38, 4,827/4,827 pairs), k = 7 (M_0 = 50, 5,857/5,857 pairs; GATE-k567.md, PASS), and k = 8 (M_0 = 73, ratio 0.955227, 10,499/10,499 pairs = 293,972/293,972 strict inequalities; GATE-k8.md, PASS, 29 December 2026). Wästlund proves Conjecture 11 only for k <= 3; cases k >= 9 remain open, and there is no Lean 4 formalisation yet.",
     "theorems": [
       "k = 4: exact symbolic D_4(t) in Z[m, n, t], 10 exact rational Rouche tail regions, and 256/256 exact integer Schur-Cohn checks in |s| <= 1",
       "k = 5: exact symbolic D_5(t) (163 terms), 4 exact Chebyshev-Sturm bounds (d_lead = 4), M_0 = 20, and 996/996 exact integer Schur-Cohn checks",
@@ -4848,13 +4848,13 @@
     "question": "In arXiv:2604.11922v2 [math.PR] (15 May 2026), Section 4.1, p. 8, Baran Hashemi conjectures (Conjecture 4.1) that for n >= 3 the Jacobian E_n := (partial Omega_{boxplus_n}(., h) / partial alpha)|_{alpha = h} at the normalized sorted roots h of the degree-n probabilists' Hermite polynomial He_n has singular values {2^{-k/2} : k = 1, ..., n-1} on W = 1^perp, independent of n, with singular value 1 on Span(1), and separately conjectures (Remark 4.2) that E_n is symmetric.",
     "source": "Baran Hashemi",
     "place": "arXiv:2604.11922v2 [math.PR] (15 May 2026), Conjecture 4.1 and Remark 4.2, p. 8",
-    "answer": "Yes, in full (independently audited in swarm6/gate/hashemi-stam/GATE.md, verdict PASS, 29 December 2026; ledger V-11331; no Lean 4 formalisation yet). Proves both Conjecture 4.1 and Remark 4.2 for all integers n >= 2 (hence all n >= 3): by scale invariance to monic probabilists' Hermite polynomials He_n(x), the differential operator identity (f boxplus_n He_n)(x) = exp(-D^2/2) f(x), the generating-function action exp(-D^2/2) He_m(x) = 2^{m/2} He_m(x/sqrt(2)), implicit differentiation with Lagrange interpolation, and exact n-point Gauss-Hermite quadrature, the vectors (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) (m = n - 1 - k, e_0 = (1/sqrt(n)) 1) form an orthonormal eigenbasis of E_n with eigenvalues 2^{-k/2} for k = 0, ..., n-1. Thus E_n is symmetric positive definite and E_n|_W has both eigenvalues and singular values exactly {2^{-k/2} : k = 1, ..., n-1}, independent of n. Corollaries 4.4, 4.5, and 4.8 hold unconditionally; verified to 10^{-130} in 130-digit mpmath (plus exact Fraction identities) for n = 2..10. The subcritical p-Stam conjectures for p in (1, 2) (Conjectures 5.1, 5.2, and 6.2) are separate open problems.",
+    "answer": "Yes, in full: Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by the coefficient formula (4) and E_n by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Gate verdict: PASS with wording repairs to STATEMENT.md only (30 December 2026); Hashemi.lean accepted unchanged. Not formalised in Lean: definition (3) and its equivalence with (4), nonnegativity of the entries of E_n, the trace limit sqrt(2) + 1 after Remark 4.2, Remarks 4.3, 4.6, 4.9, equation (16), Corollaries 4.4, 4.5, and 4.8 (these rest on the paper argument), and anything in Sections 5 and 6. Earlier paper audit: swarm6/gate/hashemi-stam/GATE.md (verdict PASS, 29 December 2026; ledger V-11331).",
     "theorems": [
-      "paper-only: Theorem (orthonormal eigenbasis (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) of E_n with e_0 = (1/sqrt(n)) 1 and eigenvalues 2^{-k/2}, k = 0..n-1, for all n >= 2)",
-      "paper-only: Conjecture 4.1 and Remark 4.2 (E_n is symmetric positive definite; eigenvalues and singular values of E_n|_W are both {2^{-k/2} : k = 1..n-1}, independent of n; Corollaries 4.4, 4.5, and 4.8 unconditional)"
+      "Hashemi.hashemi_conj41_rem42",
+      "paper-only: definition (3) permutation average and equivalence with (4); nonnegativity of entries of E_n; trace limit sqrt(2)+1 after Remark 4.2; equation (16); Corollaries 4.4, 4.5, and 4.8 (rest on the paper argument); Sections 5 and 6"
     ],
     "edition": "v53.220",
-    "main": "PROOF.md"
+    "main": "Hashemi.lean"
   },
   {
     "name": "muhammad-joseph-rpd-state-costs",
@@ -5105,7 +5105,7 @@
     "question": "Is the bounded Mackey topology bm(P*,P) strictly stronger than the Mackey topology m(P*,P), equivalently not linear, for P = L1[0,1] and possibly for every nonreflexive Banach space P? (A. J. Wrobel, arXiv:2005.05202v4, Conjecture 2.3.)",
     "source": "A. J. Wrobel (2020)",
     "place": "arXiv:2005.05202v4, Conjecture 2.3, p. 5; Extracta Math. 35(2) (2020), 185-195, Conjecture 1",
-    "answer": "Conjecture 2.3 of A. J. Wrobel (arXiv:2005.05202v4; Conjecture 1 in Extracta Math. 35(2)) asks whether the bounded Mackey topology bm(P*,P) is strictly finer than the Mackey topology m(P*,P), equivalently not a vector topology, for P = L1[0,1] and possibly for every nonreflexive Banach space P. For P = L1[0,1] the answer is yes: addition is not bm-continuous. For every nonreflexive P the answer is no: for P = l1 one has bm = m. The second fact follows quickly from Schur's theorem and classical results on bounded topologies (Banach and Dieudonn\u00e9; see Cooper, Saks Spaces, I.4), and we do not regard it as new technique. Both statements are checked in Lean 4 with Mathlib, with m taken as uniform convergence on all weakly compact sets, which equals the Mackey topology by Krein's theorem (not formalised). We found no earlier statement of either answer, but the search was not exhaustive. The l1 half is an observation from known theorems. By Schur's theorem and Cooper, Saks Spaces and Applications to Functional Analysis, section I.4, Proposition 4.1: if the unit ball of P* is m-compact, as it is when P has the Schur property, then bm = m at once. Wrobel's review itself cites this proposition. Which nonreflexive Banach spaces give a linear bm is not classified here. Significance 2 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.",
+    "answer": "Conjecture 2.3 of A. J. Wrobel (arXiv:2005.05202v4; Conjecture 1 in Extracta Math. 35(2)) asks whether the bounded Mackey topology bm(P*,P) is strictly finer than the Mackey topology m(P*,P), equivalently not a vector topology, for P = L1[0,1] and possibly for every nonreflexive Banach space P. For P = L1[0,1] the answer is yes: addition is not bm-continuous. For every nonreflexive P the answer is no: for P = l1 one has bm = m. The second fact follows quickly from Schur's theorem and classical results on bounded topologies (Banach and Dieudonné; see Cooper, Saks Spaces, I.4), and we do not regard it as new technique. Both statements are checked in Lean 4 with Mathlib, with m taken as uniform convergence on all weakly compact sets, which equals the Mackey topology by Krein's theorem (not formalised). We found no earlier statement of either answer, but the search was not exhaustive. The l1 half is an observation from known theorems. By Schur's theorem and Cooper, Saks Spaces and Applications to Functional Analysis, section I.4, Proposition 4.1: if the unit ball of P* is m-compact, as it is when P has the Schur property, then bm = m at once. Wrobel's review itself cites this proposition. Which nonreflexive Banach spaces give a linear bm is not classified here. Significance 2 of 5 and novelty 2 of 5 by the judgement of an independent AI reading; no human referee.",
     "theorems": [
       "BoundedMackey.L1_not_continuousAdd",
       "BoundedMackey.L1_bm_lt_m",

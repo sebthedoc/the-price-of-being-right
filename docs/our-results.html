@@ -51,7 +51,7 @@
 <li><b>8</b> further flagship results</li>
 <li><b><!--n:solved-->286<!--/n--></b> open questions answered in the whole archive</li>
 </ul>
-<p class="flag-sum">Of the nine flagship results, 4 answer their question in full and 5 in part. One is checked in Lean in part. The other eight are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and five have no Lean. The checks were made by AI; no human referee has examined these results. In the whole archive, <!--n:solved_full-->194<!--/n--> questions are answered in full and <!--n:solved_part-->92<!--/n--> in part.</p>
+<p class="flag-sum">Of the nine flagship results, 4 answer their question in full and 5 in part. One is checked in Lean in part, and one (Hashemi, Conjecture 4.1 and Remark 4.2) has a Lean proof of the conjecture and the symmetry remark. The other seven are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and four have no Lean. The checks were made by AI; no human referee has examined these results. In the whole archive, <!--n:solved_full-->194<!--/n--> questions are answered in full and <!--n:solved_part-->92<!--/n--> in part.</p>
 <article class="flag-card flag-main">
 <p class="flag-label">Main result</p>
 <p class="flag-statement">The Nash risk-sharing equilibrium is unique with three agents, but with four or more agents and at least three states it need not be.</p>
@@ -96,9 +96,9 @@
 <article class="flag-card">
 <p class="flag-label">Flagship 5 of 8</p>
 <p class="flag-statement">The Jacobian of finite free additive convolution at Hermite roots is symmetric, with exactly the conjectured spectrum, the powers 2<sup>&minus;k/2</sup>, in every degree.</p>
-<p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Written proof, no Lean</span></p>
+<p class="flag-tags"><span class="flag-tag flag-whole">Answered in full</span> <span class="flag-tag">Lean proof of the conjecture</span></p>
 <p class="flag-source">Question: B. Hashemi, 2026</p>
-<p class="flag-note">Proves both the conjecture and the accompanying symmetry remark.</p>
+<p class="flag-note">Conjecture 4.1 and Remark 4.2 (symmetry of E<sub>n</sub>) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n &ge; 2, with the convolution defined by the coefficient formula (4) and E<sub>n</sub> by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument.</p>
 <p class="flag-links"><a href="solved/hashemi-finite-free-stam-spectrum.html">Page</a> <a href="https://github.com/sebthedoc/hashemi-stam-spectrum">GitHub</a> <a href="https://doi.org/10.5281/zenodo.25767738">Zenodo</a></p>
 </article>
 <article class="flag-card">
@@ -647,7 +647,7 @@
 
     <section class="results-links">
       <h2>Open problems solved</h2>
-      <p>We report answers to <!--n:solved-->286<!--/n--> open questions from economics, finance and neighbouring fields (<!--n:solved_full-->194<!--/n--> in full, <!--n:solved_part-->92<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->37<!--/n--> of them have a written proof only; each entry says which. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. <a href="solved-problems.html">Browse the full list, including the original statements, theorems, and Lean files.</a></p>
+      <p>We report answers to <!--n:solved-->286<!--/n--> open questions from economics, finance and neighbouring fields (<!--n:solved_full-->194<!--/n--> in full, <!--n:solved_part-->92<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->36<!--/n--> of them have a written proof only; each entry says which. A few are the project's own earlier problems. The checks of statement and novelty were made by AI. <a href="solved-problems.html">Browse the full list, including the original statements, theorems, and Lean files.</a></p>
       <p>See also <a href="disagreements.html">Disagreements with published statements</a> for cases where a result here contradicts a published theorem or stated claim.</p>
     </section>
   </main>

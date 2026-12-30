@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part. The other eight are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and five have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part, and one (Hashemi, Conjecture 4.1 and Remark 4.2) has a Lean proof of the conjecture and the symmetry remark. The other seven are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and four have no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -76,7 +76,7 @@ Answered in part. Written proof; Lean checks a lemma and computations, not the m
 
 [Page](docs/solved/puccetti-wang-bounded-unimodal-cm.html), [GitHub](https://github.com/sebthedoc/puccetti-wang-cm), [Zenodo](https://doi.org/10.5281/zenodo.25771014)
 
-We have solved <!--n:solved-->286<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->92<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->37<!--/n--> of them have a written proof only; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+We have solved <!--n:solved-->286<!--/n--> published open problems in this field (<!--n:solved_full-->194<!--/n--> in full and <!--n:solved_part-->92<!--/n--> in part), most with proofs checked in Lean in whole or in part; <!--n:solved_written-->36<!--/n--> of them have a written proof only; each entry says which. Two additional problems were later found to have earlier answers and are excluded from the count. We say so there and do not count them. One further entry, Problem 209, was withdrawn on 28 December 2026: its proofs concern a different model and do not answer the authors' question. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -8195,9 +8195,9 @@ Source: Baran Hashemi, "Spectral Structure in Finite Free Information Inequaliti
 
 *Answer.* Yes, in full for all integers n >= 2 (hence all n >= 3). By scale invariance to monic probabilists' Hermite polynomials He_n(x), (f boxplus_n He_n)(x) = exp(-D^2/2) f(x), and exp(-D^2/2) He_m(x) = 2^{m/2} He_m(x/sqrt(2)), implicit differentiation with Lagrange interpolation and exact n-point Gauss-Hermite quadrature produce an orthonormal eigenbasis (e_k)_i = sqrt(n!/m!) He_m(h_i) / He_n'(h_i) (m = n - 1 - k, e_0 = (1/sqrt(n)) 1) with eigenvalues 2^{-k/2} for k = 0, 1, ..., n-1. Thus E_n is symmetric positive definite and E_n|_W has both eigenvalues and singular values exactly {2^{-k/2} : k = 1, ..., n-1}, independent of n. Corollaries 4.4, 4.5, and 4.8 follow unconditionally. The subcritical p-Stam conjectures for p in (1, 2) (Conjectures 5.1, 5.2, and 6.2) are separate open problems.
 
-*Verification.* Independently audited in `swarm6/gate/hashemi-stam/GATE.md` (verdict PASS, 29 December 2026) and recorded in `verification/ledger/` as `V-11331`. An independent Python script verified the exact `fractions.Fraction` polynomial identities and checked the matrix identities in 130-digit `mpmath` for n = 2..10 to `10^{-130}` (max|Q^T Q - I| = 2.93e-130, max|E_n - E_n^T| = 1.92e-130, max|Q^T E_n Q - diag(2^{-k/2})| = 2.70e-130, max|e_0 - (1/sqrt(n)) 1| = 1.01e-130). No Lean 4 formalisation yet.
+*Verification.* Lean 4 formalisation (gate verdict PASS with wording repairs to `STATEMENT.md` only, 30 December 2026; `Hashemi.lean` accepted unchanged): Conjecture 4.1 and Remark 4.2 (symmetry of E_n) of arXiv:2604.11922v2 are formally proved in Lean 4 / Mathlib v4.36.0 for every n >= 2, with the convolution defined by the coefficient formula (4) and E_n by equation (15); the proof uses only the axioms propext, Classical.choice and Quot.sound. Corollaries 4.4, 4.5, and 4.8 rest on the paper argument. Paper audit earlier in `swarm6/gate/hashemi-stam/GATE.md` (verdict PASS, 29 December 2026; ledger `V-11331`), with independent exact `fractions.Fraction` and 130-digit `mpmath` checks for n = 2..10 to `10^{-130}`.
 
-*Files.* [PROOF.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/PROOF.md), [README.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/README.md).
+*Files.* [Hashemi.lean](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/Hashemi.lean), [STATEMENT.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/STATEMENT.md), [PROOF.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/PROOF.md), [README.md](proofs/open-problems-solved/hashemi-finite-free-stam-spectrum/README.md).
 
 
 ### 285. Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner's Dilemma with state costs? (in part)

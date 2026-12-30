@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6007 items, 11350 records.
+6008 items, 11351 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 309 |
+| changed | 310 |
 | repair | 22 |
 | failed | 3 |
 | open | 34 |
@@ -159,6 +159,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `grimmer-shu-wang-randomized-gd-exponent-lean1290` | Lean 4 full K >= 1 beta = 129/100 = 1.290 strong-induction certificate for Problem 261 (RandGD1290.lean) | lean | 2026-12-29 17:17 | gemini-helium-medium | pass | 1 |
 | `gs-paving-pricing` | Dynamic item prices for paving rank buyers with disjoint bases | proof-read | 2026-12-27 22:58 | claude-sonnet-5-6 | pass | 1 |
 | `hashemi-finite-free-stam-spectrum` | Hashemi (2026) Conjecture 4.1 and Remark 4.2: exact geometric spectrum and symmetry of E_n (Problem 284) | proof-read | 2026-12-29 19:28 | gemini-helium-medium | pass | 1 |
+| `hashemi-stam-spectrum-lean` | Lean 4 formalisation of Conjecture 4.1 and Remark 4.2 of arXiv:2604.11922v2 (Hashemi.hashemi_conj41_rem42) | proof-read | 2026-12-30 15:06 | claude-sonnet-5-6 | pass | 1 |
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `huang-wang-2024-folding-score-finite` | Huang-Wang Remark A.6: finite folding score | lean | 2026-12-28 04:02 | claude-sonnet-5-6 | pass | 1 |
 | `jackson-malladi-mcadams-learner-ratio` | The 4/3 conjecture of Jackson, Malladi and McAdams (single chain) | proof-read | 2026-12-27 22:59 | not recorded | pass | 1 |
