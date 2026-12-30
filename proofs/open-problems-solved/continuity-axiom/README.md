@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. FrontierEcon (Synth Laboratories), [FE232](https://github.com/synth-laboratories/econ/tree/main/solutions/FE232/v1/), an AI-generated solution dated 21 December 2026 and labelled by them 'Lean checked, human review pending'; we have not checked their Lean file, proves the same theorem according to their write-up. [FE1](https://github.com/synth-laboratories/econ/tree/main/solutions/FE1/v1/), committed shortly before it, had it under the added assumption that telling more never costs less. Our answer came later, on 26 December 2026, and our search had missed both. Not counted as solved here.
+
 # Three rules are enough to fix the price of information
 
 Must one assume that nearly equal studies cost nearly the same?

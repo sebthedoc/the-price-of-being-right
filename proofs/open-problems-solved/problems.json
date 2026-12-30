@@ -17,12 +17,14 @@
     "question": "When an adviser's interest is known to all, can every pair of payoffs that they and the listener can have be had with plain recommendations of one action each?",
     "source": "E. Lipnowski and D. Ravid, Cheap Talk With Transparent Motives, Econometrica 88(4) (2020)",
     "place": "Online Supplement, C.2.3, p. 6",
-    "answer": "No, by an example with six states and five actions",
+    "answer": "No, by an example with six states and five actions FrontierEcon showed this before us, on 21 December 2026.",
     "theorems": [
       "PureRec.answer_any",
       "PureRec.answer"
     ],
-    "edition": "v53.14"
+    "edition": "v53.14",
+    "part": false,
+    "earlier": "FrontierEcon (Synth Laboratories), FE270, 21 December 2026, https://github.com/synth-laboratories/econ/tree/main/solutions/FE270/v1/"
   },
   {
     "name": "fire-sale",
@@ -373,7 +375,7 @@
     "question": "Is there a second measure of the cost of learning that meets two natural demands?",
     "source": "Bloedel and Zhong",
     "place": "arXiv 2511.05466, version 1, 2025, pages 36 and 37, Section 5.3",
-    "answer": "No, there is no other: two natural demands on what it costs to learn leave only one measure of cost, up to its unit.",
+    "answer": "No for the costs with rich domain: the two demands leave only one measure of cost, up to its unit. If every test has a finite cost and there are at least three states, there are others.",
     "theorems": [
       "MLRUnique.MLR_SLP",
       "MLRUnique.MLR_priorInvariant",
@@ -511,13 +513,14 @@
     "question": "How far can what people know drive their opinions apart, if their number is odd?",
     "source": "Arieli and Babichenko",
     "place": "arXiv 2202.01846, version 1, 2022, page 14, Section 4",
-    "answer": "Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open.",
+    "answer": "Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. FrontierEcon showed this, and the remaining cases, before us, on 21 December 2026.",
     "theorems": [
       "Polar.odd_agents",
       "Polar.three_agents"
     ],
     "edition": "v53.21",
-    "part": true
+    "part": false,
+    "earlier": "FrontierEcon (Synth Laboratories), FE226, 21 December 2026, https://github.com/synth-laboratories/econ/tree/main/solutions/FE226/v1/"
   },
   {
     "name": "luo-schied-cara-uniqueness",
@@ -744,14 +747,15 @@
     "question": "Must one assume that nearly equal studies cost nearly the same?",
     "source": "Pomatto, Strack and Tamuz",
     "place": "American Economic Review 113(5), 2023, online appendix, Section A",
-    "answer": "No, it is not needed: three plain rules about the price of information already fix its form.",
+    "answer": "No, it is not needed: three plain rules about the price of information already fix its form. FrontierEcon showed this before us, on 21 December 2026.",
     "theorems": [
       "PST.llr_cost_of_laws",
       "PST.continuity_axiom_redundant"
     ],
     "edition": "v53.24",
     "part": false,
-    "main": "lean/PstContinuityAxiom.lean"
+    "main": "lean/PstContinuityAxiom.lean",
+    "earlier": "FrontierEcon (Synth Laboratories), FE232, 21 December 2026, https://github.com/synth-laboratories/econ/tree/main/solutions/FE232/v1/"
   },
   {
     "name": "bichuch-feinstein-repo-distinction",
@@ -1107,7 +1111,7 @@
     "question": "Can everybody learn faster if people watch different others?",
     "source": "Dasaratha and He",
     "place": "arXiv 1911.10116, version 11, 2026, Section 4.1, page 14; accepted at the Journal of Political Economy",
-    "answer": "No: in the long run somebody always gains at most 2 - 1/K signals per generation, where K is the size of a generation.",
+    "answer": "No, if each position watches the same positions in every generation: somebody then gains at most 2 - 1/K signals per generation in the long run. FrontierEcon showed this before us, on 21 December 2026.",
     "theorems": [
       "TwoSignals.exists_process",
       "TwoSignals.slowest_position",
@@ -1116,7 +1120,8 @@
       "TwoSignals.complete_network_attains"
     ],
     "edition": "v53.27",
-    "part": false
+    "part": false,
+    "earlier": "FrontierEcon (Synth Laboratories), FE152, 21 December 2026, https://github.com/synth-laboratories/econ/tree/main/solutions/FE152/v1/"
   },
   {
     "name": "test-martingale-span-converse",

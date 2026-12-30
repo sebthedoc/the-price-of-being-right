@@ -10,7 +10,7 @@
   <meta property="og:description" content="No: some results of honest talk with an adviser cannot be had if the adviser only names one action to take.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-2-an-adviser-who-only-says-what-to-do-can-leave-something-out.html">
-  <meta name="description" content="No: some results of honest talk with an adviser cannot be had if the adviser only names one action to take.">
+  <meta name="description" content="Answered earlier by FrontierEcon, 21 December 2026. No: some results of honest talk with an adviser cannot be had if the adviser only names one action to take.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -253,13 +253,15 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 2</p>
 <h1>Problem 2: An adviser who only says what to do can leave something out</h1>
-<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Lipnowski and Ravid, 2020</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lipnowski-ravid/Main.lean">Main.lean</a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by FrontierEcon</span> &middot; <strong>Lipnowski and Ravid, 2020</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lipnowski-ravid/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> Is it enough that an adviser with a known interest names one action?</div>
 <div class="chapter-box"><strong>Related to <a href="../chapters/what-helps.html">Chapter 12: Remedies</a>.</strong> Shows that plain action recommendations cannot achieve every payoff pair in transparent-motive cheap talk, constraining what advisory rules can deliver.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Elliot Lipnowski and Doron Ravid, Cheap Talk With Transparent Motives, <em>Econometrica</em> 88(4), 2020. The question is in the Online Supplement, Appendix C.2.3, page 6. We read the published version with its supplement:</p>
 <blockquote class="exact-quote"><p>"Second, any S equilibrium payoff is attainable in an equilibrium in which S recommends pure actions that are followed with positive probability. Whether this result holds in general for payoff pairs is an open question."</p></blockquote>
 <p>(S is the adviser. A payoff pair is what the adviser gets and what the client gets.)</p></section>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>FrontierEcon (Synth Laboratories), <a href="https://github.com/synth-laboratories/econ/tree/main/solutions/FE270/v1/">FE270</a>, an AI-generated solution dated 21 December 2026 and labelled by them &#39;Lean checked, human review pending&#39;; we have not checked their Lean file, answers the question, according to their write-up, with a game of six states and five actions. Our answer came later, on 26 December 2026, and our search had missed it. What this page adds is a proof that we checked in Lean, and the remark on paper that five actions are the fewest, which we did not find in their write-up.</p></section>
 <section class="section-card"><h2>The answer</h2>
 <p>No: there is a case with six states and five actions in which a payoff pair of an equilibrium is lost as soon as the adviser may only name actions.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
@@ -357,9 +359,9 @@ lemma uR_le_one (b : A) (θ : Θ) : uR b θ ≤ 1 := by
 <section class="section-card"><h2>A remark outside the checked theorem</h2>
 <p>Five actions are the fewest for such a case: with at most four actions, or at most four states, every payoff pair can be had by naming actions. This is ours, it is proved on paper only, and it is not in the Lean file. Whether five states are enough for a case like this one we do not know.</p></section>
 <section class="section-card"><h2>What was known before</h2>
-<p>The model, the result for what the adviser alone gets (Proposition 2 of the supplement) and the question are the work of the authors. They also prove that every payoff pair can be had with messages that each name a mix of at most two actions in equal parts (Proposition 3 there). Our equilibrium is of that kind. Habu, Lipnowski and Ravid (<em>Journal of Economic Theory</em>, 2024) show for another model, repeated games in which one side knows more, that a result for the informed player need not carry over to the other one.</p></section>
+<p>The model, the result for what the adviser alone gets (Proposition 2 of the supplement) and the question are the work of the authors. They also prove that every payoff pair can be had with messages that each name a mix of at most two actions in equal parts (Proposition 3 there). Our equilibrium is of that kind. Habu, Lipnowski and Ravid (<em>Journal of Economic Theory</em>, 2024) show for another model, repeated games in which one side knows more, that a result for the informed player need not carry over to the other one. The answer itself is in FE270 named above.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the pages, later papers and slides of both authors, at the sentences in which 134 works cite the paper (Semantic Scholar), and at Crossref, Zenodo and the web by title, authors and topic, also for corrections, lecture notes and theses. We found no earlier solution. Not everything was open to us: Google Scholar was not used, OpenAlex and the search of arXiv gave no answers on that day, and most of the citing works were seen only by their title and the sentences that cite the paper.</p></section>
+<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the pages, later papers and slides of both authors, at the sentences in which 134 works cite the paper (Semantic Scholar), and at Crossref, Zenodo and the web by title, authors and topic, also for corrections, lecture notes and theses. We found no earlier solution. Not everything was open to us: Google Scholar was not used, OpenAlex and the search of arXiv gave no answers on that day, and most of the citing works were seen only by their title and the sentences that cite the paper. These searches did not find the repository of FrontierEcon; we found it on 30 December 2026.</p></section>
 <section class="section-card"><h2>The proof</h2>
 <p>The paragraph 'Why' above is the whole argument. Two AI sessions that had no part in it held the formal statement against the printed words and followed the proof. No human referee has examined it. The proof also stands as <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lipnowski-ravid/lipnowski-ravid.pdf">a short text in PDF</a>.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>

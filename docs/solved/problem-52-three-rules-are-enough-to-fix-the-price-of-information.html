@@ -10,7 +10,7 @@
   <meta property="og:description" content="No, it is not needed: three plain rules about the price of information already fix its form.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-52-three-rules-are-enough-to-fix-the-price-of-information.html">
-  <meta name="description" content="No, it is not needed: three plain rules about the price of information already fix its form.">
+  <meta name="description" content="Answered earlier by FrontierEcon, 21 December 2026. No, it is not needed: three plain rules about the price of information already fix its form.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -253,13 +253,15 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 52</p>
 <h1>Problem 52: Three rules are enough to fix the price of information</h1>
-<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Pomatto, Strack and Tamuz, 2023</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/continuity-axiom/lean/PstContinuityAxiom.lean">lean/PstContinuityAxiom.lean</a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by FrontierEcon</span> &middot; <strong>Pomatto, Strack and Tamuz, 2023</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/continuity-axiom/lean/PstContinuityAxiom.lean">lean/PstContinuityAxiom.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> Must one assume that nearly equal studies cost nearly the same?</div>
 <div class="chapter-box"><strong>Related to <a href="../chapters/seeing-wrong.html">Chapter 3: Seeing a wrong price</a>.</strong> Proves that three elementary axioms already fix the functional form of information cost without requiring continuity.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Luciano Pomatto, Philipp Strack and Omer Tamuz, The Cost of Information: The Case of Constant Marginal Costs, <em>American Economic Review</em> 113(5), 2023, online appendix, Section A (also in <a href="https://arxiv.org/abs/1812.04211">arXiv 1812.04211</a>), on the continuity axiom:</p>
 <blockquote class="exact-quote"><p>"As we show in Theorem 5 it is not required when there are only two states, and we conjecture that it is not required in general."</p></blockquote>
 <p>Section H, which is about bounded experiments and costs that never fall when an experiment tells more, says: "Nevertheless, we conjecture that the continuity axiom is generally redundant."</p></section>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>FrontierEcon (Synth Laboratories), <a href="https://github.com/synth-laboratories/econ/tree/main/solutions/FE232/v1/">FE232</a>, an AI-generated solution dated 21 December 2026 and labelled by them &#39;Lean checked, human review pending&#39;; we have not checked their Lean file, proves the same theorem according to their write-up. <a href="https://github.com/synth-laboratories/econ/tree/main/solutions/FE1/v1/">FE1</a>, committed shortly before it, had it under the added assumption that telling more never costs less. Our answer came later, on 26 December 2026, and our search had missed both.</p></section>
 <section class="section-card"><h2>The answer</h2>
 <p>The conjecture of Section A is right: the axiom can be left out for all experiments of the paper's main theorem, for any finite number of states. It is enough that equally informative experiments cost the same. The conjecture of Section H was settled earlier by Bordoli and Iijima (<a href="https://arxiv.org/abs/2509.00229">arXiv 2509.00229</a>, Appendix B.3.3), and we do not claim it.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
@@ -362,9 +364,9 @@ omit [IsCancelAdd A] in
 lemma IsCost.odds (hC : IsCost χ C) (x : ℝ≥0) {m : A} (hm : IsExp χ m) :
 -- ... (2139 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
-<p>The rules, the formula and the theorem with continuity are the work of the authors, who also need no continuity for two states and bounded experiments. The case of bounded experiments with any finite number of states is due to Bordoli and Iijima.</p></section>
+<p>The rules, the formula and the theorem with continuity are the work of the authors, who also need no continuity for two states and bounded experiments. The case of bounded experiments with any finite number of states is due to Bordoli and Iijima. For all experiments of the main theorem the answer is in FE232 named above.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at all versions on arXiv, at the paper of Bordoli and Iijima, at the works of 2025 and 2026 that are listed as citing the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution for the experiments of the main theorem. Not opened: Torgersen's book of 1991 and a book of Ruzsa and Székely of 1988, which treat related questions. About 50 works that cite the article were seen by title only. OpenAlex, Semantic Scholar and Google Scholar were not used.</p></section>
+<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at all versions on arXiv, at the paper of Bordoli and Iijima, at the works of 2025 and 2026 that are listed as citing the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution for the experiments of the main theorem. Not opened: Torgersen's book of 1991 and a book of Ruzsa and Székely of 1988, which treat related questions. About 50 works that cite the article were seen by title only. OpenAlex, Semantic Scholar and Google Scholar were not used. These searches did not find the repository of FrontierEcon; we found it on 30 December 2026.</p></section>
 <section class="section-card"><h2>The proof</h2>
 <p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/continuity-axiom/PROOF.md">PROOF.md</a>. An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>

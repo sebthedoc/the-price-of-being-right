@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. FrontierEcon (Synth Laboratories), [FE270](https://github.com/synth-laboratories/econ/tree/main/solutions/FE270/v1/), an AI-generated solution dated 21 December 2026 and labelled by them 'Lean checked, human review pending'; we have not checked their Lean file, answers the question, according to their write-up, with a game of six states and five actions. Our answer came later, on 26 December 2026, and our search had missed it. What this page adds is a proof that we checked in Lean, and the remark on paper that five actions are the fewest, which we did not find in their write-up. Not counted as solved here.
+
 # An adviser's plain recommendations do not reach every pair of payoffs
 
 An answer to a question that Elliot Lipnowski and Doron Ravid called open. The proof in words is in [the PDF](lipnowski-ravid.pdf) (source: [`main.tex`](main.tex)); [`Main.lean`](Main.lean) checks the whole statement.

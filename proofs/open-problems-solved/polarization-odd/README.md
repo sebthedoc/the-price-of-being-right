@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. FrontierEcon (Synth Laboratories), [FE226](https://github.com/synth-laboratories/econ/tree/main/solutions/FE226/v1/), an AI-generated solution dated 21 December 2026 and labelled by them 'Lean checked, human review pending'; we have not checked their Lean file, gives, according to their write-up, the greatest polarization for every odd number of at least three and every prior. This includes all that is proved here and the cases that we had left open. Our answer came later, on 26 December 2026, and our search had missed it. Not counted as solved here.
+
 # How far apart opinions can be among an odd number of people
 
 How far can what people know drive their opinions apart, if their number is odd?
@@ -6,7 +8,7 @@ How far can what people know drive their opinions apart, if their number is odd?
 
 "For an odd number of agents, Proposition 2 provides asymptotically tight bounds when $n \to \infty$. It remains an open problem to provide the precise characterization of polarization for an odd number of agents."
 
-*The answer.* For three people the greatest polarization is determined whatever they believed before. For any larger odd number $n$ it is $\mu(1-\mu)/4$, as for even numbers, if the common belief $\mu$ beforehand lies between $1/n$ and $1-1/n$. For $\mu$ nearer to $0$ or $1$ it stays open.
+*The answer.* For three people the greatest polarization is determined whatever they believed before. For any larger odd number $n$ it is $\mu(1-\mu)/4$, as for even numbers, if the common belief $\mu$ beforehand lies between $1/n$ and $1-1/n$. For $\mu$ nearer to $0$ or $1$ we have no answer; FE226 gives one.
 
 *What it means for prices and markets.* People who start from the same belief, and who all draw the right conclusion from what they learn, can still end up far apart, because each learns something else. How far is a question about how much trade, or how much quarrel, information alone can cause. If people are split into two equal halves, one half can be told everything and the other nothing. With an odd number there are no equal halves, and it was not known whether this costs something. The theorem says that it mostly does not. Only if one answer is very likely beforehand can an odd number matter, and with three people it then does.
 

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. FrontierEcon (Synth Laboratories), [FE152](https://github.com/synth-laboratories/econ/tree/main/solutions/FE152/v1/), an AI-generated solution dated 21 December 2026 and labelled by them 'Lean checked, human review pending'; we have not checked their Lean file, proves the same bound according to their write-up. They also give a pattern with 298 positions that changes between generations, under which every position has gathered more than two signals per generation after the first. Our answer came later, on 26 December 2026, and our search had missed it. Not counted as solved here.
+
 # Two signals per generation: the answer is no, and the exact bound is 2 - 1/K
 
 Question (Dasaratha and He, arXiv 1911.10116v11, p. 15): "An unresolved question is whether asymmetric observation sets could let all agents aggregate more than two signals per generation."

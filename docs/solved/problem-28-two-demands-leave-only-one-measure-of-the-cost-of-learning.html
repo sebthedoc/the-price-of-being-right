@@ -10,7 +10,7 @@
   <meta property="og:description" content="No, there is no other: two natural demands on what it costs to learn leave only one measure of cost, up to its unit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-28-two-demands-leave-only-one-measure-of-the-cost-of-learning.html">
-  <meta name="description" content="No, there is no other: two natural demands on what it costs to learn leave only one measure of cost, up to its unit.">
+  <meta name="description" content="No for the costs with rich domain: the two demands leave only one measure of cost, up to its unit. If every test has a finite cost and there are at least three states, there are others.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -261,7 +261,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <blockquote class="exact-quote"><p>"While we conjecture that the MLR cost does not uniquely characterize the intersection of SLP and Prior Invariance: (a) it is currently the only known example in this class, and (b) its key properties are common to other cost functions that might exist in this class."</p></blockquote>
 <p>SLP, sequential learning-proofness, says that nobody can learn the same for less by going in steps. Prior invariance says that the cost of a test depends on the test alone and not on what one believed before, as long as the same states were held possible. MLR stands for minimal likelihood ratio.</p></section>
 <section class="section-card"><h2>The answer</h2>
-<p>The conjecture is false for the costs that the authors treat in their Theorem 5, those with rich domain. Such a cost is finite for every test that never rules out a state for certain, or comes near to it without limit, and for no other test except learning nothing. Among them the MLR cost is the only one with both properties, up to a positive factor.</p></section>
+<p>The conjecture is false for the costs that the authors treat in their Theorem 5, those with rich domain. Such a cost is finite for every test that never rules out a state for certain, or comes near to it without limit, and for no other test except learning nothing. Among them the MLR cost is the only one with both properties, up to a positive factor. If every test has a finite cost and there are at least three states, the authors&#39; conjecture that there are other such costs is right.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
 <p>How much investors find out depends on what it costs them, and models of this need a measure of that cost. One can write down many. Two demands seem natural. If a cheaper way in steps existed, one would take it, so the stated cost should already be the lowest. And a test, like a credit check, costs the same whoever orders it, whatever they believe. The theorem says that whoever accepts both has no choice left but the unit. The measure that remains is plain: the part of a test in which all states give the same answers equally often costs nothing, and the rest is paid for by its size.</p></section>
 <section class="section-card"><h2>An example with invented figures</h2>
@@ -358,7 +358,7 @@ lemma wt_mk (v : Θ → ℝ≥0∞) (h : ∑ θ, v θ = 1) (θ : Θ) : wt (mk v 
 def mean (π : Measure (Belief Θ)) [IsProbabilityMeasure π] : Belief Θ :=
 -- ... (1384 more lines on GitHub)</code></pre></details></section>
 <section class="section-card"><h2>What was known before</h2>
-<p>The framework, the MLR cost and the proof that it has both properties are the work of the authors. So is a step that we use, that the cost of a test that is run only with some probability is proportional to that probability. Their Corollary 6 already has one case: all tests that show for certain in which group of states the truth lies cost the same.</p></section>
+<p>The framework, the MLR cost and the proof that it has both properties are the work of the authors. So is a step that we use, that the cost of a test that is run only with some probability is proportional to that probability. Their Corollary 6 already has one case: all tests that show for certain in which group of states the truth lies cost the same. For costs that are finite for every test, FrontierEcon (Synth Laboratories), <a href="https://github.com/synth-laboratories/econ/tree/main/solutions/FE279/v1/">FE279</a>, dated 24 December 2026 and labelled by them &#39;Lean checked, human review pending&#39;; we have not checked their Lean file, had given such a cost before us, for three states or more: the MLR cost with another factor inside than on the faces. Our theorem for rich domain is not in it.</p></section>
 <section class="section-card"><h2>How we searched</h2>
 <p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the later work of both authors, at the 25 works that Semantic Scholar lists as citing it (by title, and ten papers in full text), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the copy of the paper on SSRN and the page of one author, which asks for a sign-in. OpenAlex and Google Scholar were not used.</p></section>
 <section class="section-card"><h2>The proof</h2>

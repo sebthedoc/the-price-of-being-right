@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.247, 30 December 2026, 18:26 UTC
+
+Edition v53.247: Problems 2, 36, 52 and 74 move to answered earlier by others: FrontierEcon (Synth Laboratories) posted answers on 21 December 2026, found by us on 30 December (their claims; their Lean files are not checked by us). Problem 155 stays solved and names their example; problem 28 stays solved with a narrower short answer.
+
 ## v53.246, 30 December 2026, 17:02 UTC
 
 Edition v53.246: Problems 203 and 214, which are the project monograph's own questions, are no longer counted as solved open problems; they stay listed as further results. The work totals under How the work is done are recounted to 30 December 2026.
