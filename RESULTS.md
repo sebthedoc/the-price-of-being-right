@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part, and one (Hashemi, Conjecture 4.1 and Remark 4.2) has a Lean proof of the conjecture and the symmetry remark. The other seven are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and four have no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and eight further flagship results. Of these nine, 4 answer their question in full and 5 in part. One is checked in Lean in part, and two (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone) have a Lean proof. The other six are written proofs: for three of them Lean checks only finite computations or a lemma, not the main statement, and three have no Lean. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -64,7 +64,7 @@ Answered in full. Written proof; Lean checks only finite computations, not the m
 
 The scaled universal barrier of the three-dimensional *p*-norm cone is not self-concordant for any finite *p* > 1 other than 2, so Chares’s conjecture is false.
 
-Answered in full. Written proof, no Lean. Question: Chares’s conjecture, as stated by Pirau and Hildebrand, 2026. Whether another barrier attains the same parameter remains open.
+Answered in full. Lean proof of the disproof. Question: Chares’s conjecture, as stated by Pirau and Hildebrand, 2026. Lean 4 checks the disproof for every real p > 1 other than 2, with the barrier taken as the log volume of the dual slice; that this differs from the characteristic-function barrier by the constant log 6 is checked on paper only. Lean does not cover p = 1 or p = infinity, gives no explicit counterexample point, and does not check the paper’s lower bound. Whether another barrier attains the same parameter remains open.
 
 [Page](docs/solved/pirau-hildebrand-chares-3d-p-norm-cone-barrier.html), [GitHub](https://github.com/sebthedoc/pirau-chares-disproof), [Zenodo](https://doi.org/10.5281/zenodo.25768751)
 

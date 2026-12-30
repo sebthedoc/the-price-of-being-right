@@ -4908,13 +4908,18 @@
     "question": "In arXiv:2612.13010v1 [math.OC] (8 Dec 2026), Theorem 2 (eq. (12), p. 12) and Section 4.1 (p. 14), Vitali Pirau and Roland Hildebrand state Chares's conjecture: letting U_p be the unscaled universal barrier of the 3-dimensional p-norm cone P_{p,2} = {(t, x_1, x_2) in R x R^2 : t >= ||(x_1, x_2)||_p} with U_p(lambda t, lambda x) = U_p(t, x) - 3 log lambda, is the scaled function kappa(p) U_p (where kappa(p) = p/(2p - 1) for 1 < p <= 2 and kappa(p) = p/(p + 1) for 2 <= p < inf, giving degree 3 kappa(p) = b_p) a self-concordant barrier on P_{p,2}?",
     "source": "Vitali Pirau and Roland Hildebrand",
     "place": "arXiv:2612.13010v1 [math.OC] (8 December 2026), Theorem 2 (eq. (12), p. 12) and Section 4.1 (p. 14)",
-    "answer": "No, false for every p in (1, inf) \\ {2} (full disproof, independently audited in swarm6/gate/pirau-chares/GATE.md, verdict PASS, 29 December 2026; ledger V-11335; no Lean 4 formalisation yet). The analytic proof reduces U_p on the slice x_2 = 0 to a 1D integral G_p(s) in null coordinates, decomposes G_p(s) = A_p s^{-a} + H_p(s) using the exact two-order comparison kernel g_q(w) = (2q)^alpha w^alpha (1 - w)^{1 - alpha} (alpha = 1/q = 1 - 1/p, a = 1 + 1/p), proves the strict sign of Delta_q = f_q - g_q on (0, 1) (positive for 1 < p < 2, negative for 2 < p < inf), justifies lim_{s -> 0^+} s^k H_p^{(k)}(s) = 0 for all k >= 1 by dominated convergence, and derives the leading asymptotic expansion of R_p^+ showing R_p^+ > kappa(p) strictly in the interior of P_{p,2} in both regimes (s -> 0^+ for 2 < p < inf and S -> +inf for 1 < p < 2). In addition, verify_chares.py interval-certifies (mpmath.iv, 50 digits) the rational counterexample at p = 3/2 (q = 3), kappa(3/2) = 3/4, w = (5, 4, 0), h = (1, 1, 0): R_{3/2}(w, h) in [0.75146793514537, 0.75534508824955], R_{3/2} - 3/4 >= +0.001467935145 > 0. At p = 3 and p = 4 with n_left = 2400, verify_chares.py returns INCONCLUSIVE (intervals straddle kappa). Note that a separate prior disproof in the literature was for the 3-dimensional power cone, a different cone from P_{p,2}. Whether some other barrier (or a larger multiple of U_p) achieves the Theorem 2 lower bound b_p = 3 kappa(p) remains open.",
+    "answer": "No, false for every p in (1, inf) \\ {2}. Lean 4 with Mathlib checks that for every real p with 1 < p < infinity and p != 2, the function kappa(p) U_p on the cone {(t,x1,x2) : t >= (|x1|^p + |x2|^p)^(1/p)}, with U_p = log volume of {z in the dual cone : <z,w> <= 1} and kappa(p) = p/(2p-1) for p <= 2 and p/(p+1) for p > 2, violates the self-concordance inequality D^3F[h,h,h] <= 2 (D^2F[h,h])^(3/2) at an interior point; this refutes Chares's conjecture as stated in Pirau and Hildebrand, arXiv:2612.13010v1, Section 4.1, for all those p. Not formalised: that the log volume differs from the logarithm of the characteristic function (the barrier in Chares's thesis) by the constant log 6, which is checked on paper only and drops out of all derivatives; p = 1 (part of the thesis's range), p = 2 and p = infinity; the barrier property at the boundary; an explicit counterexample point; the interval certificate at p = 3/2; Theorem 2 of the paper (the lower bound); the closed form of A_p and the asymptotic expansions of PROOF.md. The comparison of the printed conjecture with the Lean statement is a reading, not a Lean fact. The result concerns this barrier, not whether some other barrier attains the same parameter. The written proof is in PROOF.md (independent AI audit, ledger V-11335); the Lean file passed a separate AI gate on 30 December 2026. No human referee has examined it.",
     "theorems": [
-      "paper-only: Theorem (exact disproof: for every p in (1, inf) \\ {2}, the scaled universal barrier kappa(p) U_p violates self-concordance strictly inside P_{p,2})",
-      "verify_chares.py: interval-certified counterexample at p = 3/2, w = (5, 4, 0), h = (1, 1, 0) with R_{3/2} in [0.75146793514537, 0.75534508824955] > 3/4 (p = 3 and p = 4 return INCONCLUSIVE at n_left = 2400)"
+      "Pirau.chares_conjecture_false",
+      "Pirau.chares_violation",
+      "Pirau.core",
+      "Pirau.dualCone_eq",
+      "Pirau.interior_cone",
+      "Pirau.volume_slice",
+      "paper-only: the difference log 6 between the log volume and the logarithm of the characteristic function; the interval certificate at p = 3/2"
     ],
     "edition": "v53.224",
-    "main": "PROOF.md"
+    "main": "Pirau.lean"
   },
   {
     "name": "mehrdad-graphs-vs-loopless-digraphs",
