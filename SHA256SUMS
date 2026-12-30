@@ -1969,7 +1969,7 @@ a4930d1c29ca01c1c84d5c43dbc3e4a97847ecf77e43940a11f53a3cbb8a51a8  proofs/open-pr
 2bd7afab065bf15ccee05e5097e00c18113df43934fd152443aeabc2f5c75535  proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/Main_allM.lean
 846c380dbfed29e9cdbb3adb24e8dc6aeffbc9d897214b72ce30f39de8a21f35  proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/PROOF.md
 c871f4bff9f2b1be8194c35a33e9412f24fc5bef8666ed8244b9149c8ab8b0d3  proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/MeasureCVaR.lean
-c2be2bf11882efd689683701666fe3226f4753afabe5fba6ca53eb3591519658  proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/PROOF.md
+af86999187777c1c75a801a31773895aeda87200c469daf126e278836b6ffe74  proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/PROOF.md
 1491f12055d69c2186b444809d0cd7d3a5964781cbde233a16d7f7ce8c8cb6cd  proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/WholeLineShape.lean
 e3ef00459a49907fe8872f3f7238af62a8db28c005fef6d527a8c75870c2bd16  proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/axioms.txt
 5e56c887c623f9b1922f71ad7f732fac0c0be71f3185d5e1d6b940bdf3221454  proofs/open-problems-solved/fire-sale/Main.lean
@@ -2275,7 +2275,7 @@ b585ccd4ca0601b938920a4aae1c7baa120452fb43119fc034b92c90faef5c56  proofs/open-pr
 faee4c0fc6a403af794d7921db8c3d0096d4c225d4892b895b793385346be4b8  proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean
 9467a377fd66327d6792a0e175082c98941929a041066fccb1822ac9deffab08  proofs/open-problems-solved/polarization-odd/Main.lean
 b4276fc4b5a76e5c40f9cc12cd644f082d3328e6b3a19fb7fdca4fc6670eff98  proofs/open-problems-solved/polarization-odd/PROOF.md
-d5997e8c0d3d5de53642a7453b92a06cb71063658399553ac12812ac0929268c  proofs/open-problems-solved/problems.json
+ad2069d6dab0f67e1fbb511b76366995c6d7f5ca4f2babf39bc2af5be432ce4e  proofs/open-problems-solved/problems.json
 7fc68ea652030ad8bdcd4401fbd78b97ce8b8b501f47729ef25a73c10bdd1f40  proofs/open-problems-solved/rahi-zigrand-parameter-existence/Main.lean
 88f1001d0a210ef4d9f7f39eb7805e31f52c43efa2304de7a70c43e113f32aaa  proofs/open-problems-solved/rahi-zigrand-parameter-existence/PROOF.md
 d6ed8d3fc7a7e319c994c725614ed2ea8574569bdb306a65c3bb10b0dc4f6dfa  proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean

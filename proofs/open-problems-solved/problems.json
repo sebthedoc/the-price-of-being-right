@@ -1708,7 +1708,7 @@
     "question": "Does a convex loss for conditional value at risk need a report of at least three numbers?",
     "source": "Finocchiaro, Frongillo and Waggoner",
     "place": "NeurIPS 2021, page 9; arXiv 2102.08218, version 1, 2021, Section 6, page 12",
-    "answer": "A part: two numbers are enough, for all distributions with a finite mean on a common interval that is bounded below. For distributions on the whole real line the conjecture remains undecided.",
+    "answer": "A part: two numbers are enough, for all distributions with a finite mean on a common interval that is bounded below. For distributions on the whole real line we claim nothing; Synth Laboratories claim that three numbers are needed there (their human review is pending; not checked by us).",
     "theorems": [
       "CVaRShape.not_elicits",
       "MeasureCVaR.all_laws_bounded_below",

@@ -1,6 +1,6 @@
 # A convex loss in two dimensions for conditional value at risk
 
-A conjecture of Finocchiaro, Frongillo and Waggoner, Unifying Lower Bounds on Prediction Dimension of Consistent Convex Surrogates, NeurIPS 2021, page 9, and arXiv 2102.08218, version 1, Section 6, page 12, says that at least three dimensions are needed. It is false for distributions on a common interval that is bounded below. For distributions on the whole real line it remains undecided. The file `MeasureCVaR.lean` proves the theorem.
+A conjecture of Finocchiaro, Frongillo and Waggoner, Unifying Lower Bounds on Prediction Dimension of Consistent Convex Surrogates, NeurIPS 2021, page 9, and arXiv 2102.08218, version 1, Section 6, page 12, says that at least three dimensions are needed. It is false for distributions on a common interval that is bounded below. For distributions on the whole real line we claim nothing. Synth Laboratories claim ([solutions/FE254](https://github.com/synth-laboratories/econ/tree/main/solutions/FE254)) that the minimum there is three, for distributions with a positive continuous density and a finite mean (commit of 21 December 2026, labelled by them 'Lean checked, human review pending'). We have not checked their claim. The file `MeasureCVaR.lean` proves the theorem.
 
 ## Setting
 Let $0\lt\alpha\lt1$. For a random payoff $Y$ with a finite mean put
