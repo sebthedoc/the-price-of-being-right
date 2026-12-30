@@ -25,7 +25,7 @@ import check_open_problems, site_pages
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-PAGES = ('README.md', 'OPEN_PROBLEMS_SOLVED.md', 'docs/our-results.html', 'docs/solved-problems.html', 'docs/disagreements.html', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html', 'docs/open-science.html')
+PAGES = ('README.md', 'OPEN_PROBLEMS_SOLVED.md', 'docs/our-results.html', 'docs/solved-problems.html', 'docs/disagreements.html', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html', 'docs/open-science.html', 'docs/history.html')
 MARK = re.compile(r'<!--n:([a-z0-9_]+)-->(.*?)<!--/n-->', re.S)
 WORDS = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
