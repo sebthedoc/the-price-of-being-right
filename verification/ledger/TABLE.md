@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6002 items, 11345 records.
+6003 items, 11346 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 308 |
+| changed | 309 |
 | repair | 20 |
 | failed | 3 |
 | open | 34 |
@@ -173,6 +173,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
 | `li-split-cif-even-order-convexity` | Full proof of Hao Li Split CIF arbitrary even-order convexity conjecture (arXiv:2606.27260, Problem 265) | proof-read | 2026-12-29 17:49 | gemini-helium-medium | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
+| `list-edge-coloring-conjecture` | List Edge-Coloring Conjecture (Vizing 1976; Bollobas-Harris 1985; Galvin 1995): unconditional infinite family AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1 for G_p = (C_p disjoint union C_p) union (K_{p,p} - M_0) at every odd prime p via S(G_p) = T(G_p) = -2 Omega_p (mod p), W(1, b) = 0 (2 <= b <= p - 2), W(1, p - 1) = W(1, 1) = Omega_p, and Omega_p = (p - 1)/2 (mod p) | proof-read | 2026-12-30 00:27 | gemini-4-carbon-high | pass | 1 |
 | `liu-2026-asymmetric-learning-rate` | Liu 2612.00118: asymmetric learning rate frontier | lean | 2026-12-28 04:37 | claude-sonnet-5-6 | pass | 1 |
 | `liu-wei-xu-witten-mixed-lorentzianity` | Mixed Lorentzianity for Witten r-spin numbers (arXiv:2612.38730v1, Conjecture 1.1): full disproof at r = 6 for all s >= 595 (CE1) and all s >= 714 (CE2) (Problem 276) | proof-read | 2026-12-29 18:41 | gemini-helium-medium | pass | 1 |
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |

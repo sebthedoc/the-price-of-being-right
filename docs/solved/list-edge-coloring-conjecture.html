@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.235. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 299: List Edge-Coloring Conjecture (unconditional infinite family G_p for odd primes p)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 299: List Edge-Coloring Conjecture (unconditional infinite family G_p for odd primes p)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11346, no Lean 4 formalisation yet): unconditional infinite family AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1 for every odd prime p via Jacobi complementary minors, Galois invariance, and Wilson's theorem.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/list-edge-coloring-conjecture.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11346, no Lean 4 formalisation yet): unconditional infinite family AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1 for every odd prime p via Jacobi complementary minors, Galois invariance, and Wilson's theorem.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 299</nav>
+<h1>Problem 299: List Edge-Coloring Conjecture (unconditional infinite family G<sub>p</sub> for odd primes p)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; math.CO &middot; Sig 5/5 &middot; Edition v53.235 (30 December 2026) &middot; Audited, verdict PASS, ledger V-11346 &middot; Exact integer, cyclotomic &amp; full G<sub>5</sub> enumeration verified; no Lean 4 formalisation yet</p>
+<section class="section-card"><h2>The question</h2>
+<p>The List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin, J. Combin. Theory Ser. B 63(1), 1995, 153-158) states that for every loopless multigraph G, the list chromatic index equals the chromatic index: &chi;&prime;<sub>l</sub>(G) = &chi;&prime;(G). The dynamic survey by Vasudevan, Somasundaram, et al. (arXiv:2606.31702v1, June 2026) confirms that the general conjecture remains open, and Jafari (arXiv:2608.22895v2, September 2026) recently proved the stronger edge-paintability version for complete graphs K<sub>p&minus;1</sub> and K<sub>2p</sub> and the two-layer clique graphs G<sub>D</sub> = (K<sub>p</sub> &sqcup; K<sub>p</sub>) &cup; &bigcup;<sub>d&isin;D</sub> M<sub>d</sub>.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The two-part proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/list-edge-coloring-conjecture/PROOF_REDUCTION.md">PROOF_REDUCTION.md</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/list-edge-coloring-conjecture/PROOF_OMEGA.md">PROOF_OMEGA.md</a>. For every odd prime p, define the simple (p + 1)-regular two-layer graph on 2p vertices:</p>
+<p><code>G_p = (C_p disjoint union C_p) union (K_{p,p} - M_0)</code>,</p>
+<p>where each C<sub>p</sub> is a cycle of step 1 on F<sub>p</sub> and M<sub>0</sub> = {{(x, 0), (x, 1)} : x &isin; F<sub>p</sub>}. Then G<sub>p</sub> is Class 1 and satisfies</p>
+<p><code>AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1</code>.</p>
+<ul>
+<li>Reduction (PROOF_REDUCTION.md): establishes Class 1 via an explicit one-factorization witness, applies the Alon-Tarsi (1992) and Schauz (2009/2010) line-graph Combinatorial Nullstellensatz framework to reduce AT(L(G<sub>p</sub>)) &le; p + 1 to nonvanishing of the signed one-factorization count S(G<sub>p</sub>), and proves by weighted Burnside under &tau;(x, i) = ((x + 1) mod p, i) that S(G<sub>p</sub>) = T(G<sub>p</sub>) = &minus;2 &Omega;<sub>p</sub> (mod p), where &Omega;<sub>p</sub> = W(1, 1) is the signed sum of partial orthomorphisms on F<sub>p</sub> \ {0, 1}. Also proves the elementary lemma &Phi;<sub>p</sub><sup>(0)</sup> = &minus;1 (mod p) and the codimension-2 circulant minor identity on the hyperplane &sum; x<sub>d</sub> = 0.</li>
+<li>Theorem 1 (PROOF_OMEGA.md): for every odd prime p, (1) W(1, b) = 0 over Z for every b &isin; {2, ..., p &minus; 2}; (2) W(1, p &minus; 1) = W(1, 1) = &Omega;<sub>p</sub>; (3) &Omega;<sub>p</sub> = (p &minus; 1)/2 (mod p), so S(G<sub>p</sub>) = &minus;2 &Omega;<sub>p</sub> = 1 (mod p). The six-step proof uses Leibniz squarefree extraction, unitary DFT diagonalization of the circulant C(x) with Jacobi complementary minors, cyclic-shift vanishing (A<sub>k,l</sub> = 0 for k + l &ne; 0 mod p), Gal(Q(&omega;)/Q) invariance (A<sub>k,p&minus;k</sub> = A &isin; Z), character sums yielding A = 2 p &Omega;<sub>p</sub>, and permanent expansion A = N(0) &minus; N(1) combined with a free additive F<sub>p</sub> action (p | N(0)) and Wilson&rsquo;s theorem.</li>
+<li>Corollary 2 (PROOF_OMEGA.md): because S(G<sub>p</sub>) = 1 (mod p) is nonzero over Z, AT(L(G<sub>p</sub>)) = &chi;&prime;<sub>P</sub>(G<sub>p</sub>) = &chi;&prime;<sub>l</sub>(G<sub>p</sub>) = &chi;&prime;(G<sub>p</sub>) = p + 1 for every odd prime p.</li>
+</ul>
+</section>
+<section class="section-card"><h2>Scope and separation from prior work</h2>
+<p>At the single base prime p = 3, C<sub>3</sub> = K<sub>3</sub>, so G<sub>3</sub> = G<sub>{1,2}</sub> coincides with the regular octahedron K<sub>2,2,2</sub> (covered by Ellingham-Goddyn 1996 and Jafari&rsquo;s G<sub>D</sub> family). For every odd prime p &ge; 5, G<sub>p</sub> has clique number &omega;(G<sub>p</sub>) = 4 &lt; p &le; &omega;(G<sub>D</sub>), contains K<sub>3,3</sub> and vertex-disjoint odd cycles, cannot be reduced by supergraph restriction (it is already (p + 1)-regular) or by sequential Galvin coloring in either order, and lies strictly outside Jafari&rsquo;s G<sub>D</sub> and H<sub>E</sub> families, Galvin (1995), Ellingham-Goddyn (1996), Plantholt (1999), and Peterson-Woodall (1999).</p>
+<p>The general List Edge-Coloring Conjecture remains open, including K<sub>50</sub> among even complete graphs (open even orders below 150: 50, 56, 64, 76, 92, 116, 120, 124, 144).</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/list-edge-coloring/GATE.md</code> (verdict PASS, 30 December 2026; ledger V-11346). Audit highlights: verbatim LaTeX source inspection of arXiv:2608.22895v2 and arXiv:2606.31702v1 plus live arXiv, Zenodo, Hexagon Math, and Palomar Registry sweeps through 30 December 2026; line-by-line proof verification of both parts (with non-blocking note that &tau; reverses 2 internal cycle edges per layer so &iota;<sub>G<sub>p</sub></sub>(&tau;) = 4, still even); exact G<sub>3</sub> verification (S(G<sub>3</sub>) = &minus;2, [x<sup>3</sup>] P<sub>L(G<sub>3</sub>)</sub> = &minus;48); full G<sub>5</sub> enumeration (144 perfect matchings, 3,856 unordered 1-factorizations, S(G<sub>5</sub>) = +416 = 1 mod 5, T(G<sub>5</sub>) = +6 = 1 mod 5, and Quantitative Combinatorial Nullstellensatz evaluation [x<sup>5</sup>] P<sub>L(G<sub>5</sub>)</sub> = +299,520 = 6! &middot; 416 &ne; 0 over all 2,776,320 proper 6-edge-colorings); exact W(1, b) and &Omega;<sub>p</sub> for p = 3, 5, 7, 11, 13, 17 (&Omega;<sub>17</sub> = &minus;335,997, |B(1, 1)| = 56,397,321, W(1, 2..8) = 0); exact S(F<sub>p</sub>) counts N(0), N(1) for p = 3, 5, 7, 11, 13; and exact Z[&omega;<sub>p</sub>][x<sub>0</sub>, ..., x<sub>p&minus;1</sub>] polynomial identities for p = 3, 5, 7. No Lean 4 formalization exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="b-conjecture-hereditary-convexity.html"><span>Previous</span>&larr; 298. Disproof of hereditary convexity for even C<sup>2</sup> log-concave measures (Question 15 / q:ce)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.235, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

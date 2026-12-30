@@ -366,3 +366,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 - [RELEASE_NOTES_v53.232.md](RELEASE_NOTES_v53.232.md) (29 December 2026): Problem 296 (`ffhr-shortest-prediction-interval`, `part`, `q-fin.RM / math.ST`, Sig 4/5, ledger `V-11343`).
 - [RELEASE_NOTES_v53.233.md](RELEASE_NOTES_v53.233.md) (29 December 2026): Problem 297 (`anshelevich-shapley-pos`, `part`, `cs.GT / econ.TH`, Sig 5/5, ledger `V-11344`).
 - [RELEASE_NOTES_v53.234.md](RELEASE_NOTES_v53.234.md) (30 December 2026): Problem 298 (`b-conjecture-hereditary-convexity`, `part`, `math.PR / math.MG`, Sig 5/5, ledger `V-11345`).
+- [RELEASE_NOTES_v53.235.md](RELEASE_NOTES_v53.235.md) (30 December 2026): Problem 299 (`list-edge-coloring-conjecture`, `part`, `math.CO`, Sig 5/5, ledger `V-11346`).
