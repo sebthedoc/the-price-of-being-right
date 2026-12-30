@@ -17,4 +17,4 @@ Files:
 - `PROOF.md`: complete proof write-up for both certificates and audit against `arXiv:2612.21051v1`.
 - `verify_four_thirds.py`: standalone exact rational verifier (`fractions.Fraction`, standard library only, exit 0).
 
-Companion package: [github.com/sebthedoc/purbhoo-four-thirds](https://github.com/sebthedoc/purbhoo-four-thirds) (Zenodo DOI [10.5281/zenodo.25767707](https://doi.org/10.5281/zenodo.25767707)).
+Companion package: [github.com/sebthedoc/purbhoo-four-thirds](https://github.com/sebthedoc/purbhoo-four-thirds) (Zenodo DOI [10.5281/zenodo.25801369](https://doi.org/10.5281/zenodo.25801369)).
