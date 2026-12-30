@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6013 items, 11373 records.
+6014 items, 11378 records.
 
 | State | Items |
 |---|---:|
@@ -13,9 +13,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 296 |
+| changed | 293 |
 | repair | 33 |
-| failed | 11 |
+| failed | 15 |
 | open | 34 |
 
 ## changed
@@ -51,7 +51,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `T2-67` | Uniqueness of Epstein-Zin utility on unbounded state spaces (research result) | lean | 2026-12-28 04:42 | claude-sonnet-5-6 | pass | 1 |
 | `T2-68` | First-price auction: F=x^a, unique no-regret play iff a<=1 (research result) | lean | 2026-12-28 05:04 | claude-sonnet-5-6 | pass | 2 |
 | `abhishek-hajek-quadratic` | Abhishek-Hajek conjecture on the quadratic core payment rule is false | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 2 |
-| `adnan-wang-bipartite-ore-strong-edge-coloring` | Adnan and Wang (2026) Conjecture 1.1: min(Delta_A, Delta_B) <= 3 for all Ore-degrees theta >= 9 (using Huang, Yu, Zhou 2017) (Problem 280) | proof-read | 2026-12-29 18:59 | gemini-helium-medium | pass | 1 |
 | `ak-4agent-disproof` | Companion v1.4.0 draft: equal tolerances for all n>=5 and at least three equilibria (degree theorem as hypothesis) (published copies are those of companion release v1.4.0) | lean | 2026-12-27 19:05 | claude-sonnet-5-6 | pass | 2 |
 | `ak-equal-delta-n4` | Anthropelos-Kardaras: four agents with equal risk tolerances, unique Nash equilibrium on any probability space | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `ak-equal-tolerance-multiplicity` | AK CARA game: equal tolerances do not force uniqueness for n=5..8; (4,3) multiplicity with max delta 0.5045688 | source-check | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
@@ -162,7 +161,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `janson-719` | Janson Conjecture 7.19 (exact PJR/same thresholds of sequential PAV) is true | lean | 2026-12-27 00:00 | claude-sonnet-5-6 | pass | 1 |
 | `kislitsyn-fredman-linial-one-third-two-thirds` | Kislitsyn-Fredman-Linial (1968) 1/3-2/3 conjecture: certificate-free exponential tightening of Theorem 1.3 of Aires, Chan, Pak, Panova (arXiv:2609.30888v2) for all D >= 2, with transparent disclosure of December 2026 Hexagon Math computer-assisted preprints (hexagon:2612.01981, 2612.02085, 2612.03278) (Problem 292, part) | proof-read | 2026-12-29 22:07 | Gemini Carbon (High) | pass | 1 |
 | `kizilkaya-etal-percentile-distortion-gap` | Percentile distortion gaps (arXiv:2612.20914v1, Sec. 8): Self-Bonus ABC game closes m = 3 median gap to 3 and p_6 achieves <= 11/3 on E_{3^t} (Problem 275) | proof-read | 2026-12-29 18:36 | gemini-helium-medium | pass | 1 |
-| `kotsireas-liu-winterhof-ternary-legendre-pairs` | Kotsireas, Liu, and Winterhof (2026) Conjecture 10: explicit length-38 TLP and BH(6, 78) (Problem 286, part) | proof-read | 2026-12-29 19:36 | gemini-helium-medium | pass | 1 |
 | `kow-crowded` | Continuous-time existence condition in Trading in Crowded Markets | proof-read | 2026-12-28 02:16 | claude-sonnet-5-6 | pass | 1 |
 | `lauzier-lin-wang-pareto-weighted-sum` | Pareto optimal allocations of distortion riskmetrics need not minimise a weighted sum | lean | 2026-12-28 00:37 | unrecorded | pass | 1 |
 | `liquidation` | CARA liquidation uniqueness: recheck of fixes and Lean parts (theorem not formalised) | proof-read | 2026-12-27 21:26 | claude-sonnet-5-6 | pass | 2 |
@@ -171,7 +169,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mccarthy-mikkola-thomas-mixture-preorder` | A closed mixture preorder is multi-representable | lean | 2026-12-27 23:37 | not recorded | pass | 1 |
 | `monograph-ch5-riskshare` | Monograph Section 5.8: risk sharing with a few large traders, one or several equilibria | source-check | 2026-12-27 14:46 | claude-sonnet-5-6 | pass | 1 |
 | `mst-142` | Problem 142: no limit indifference on strongly connected networks | lean | 2026-12-28 02:54 | claude-sonnet-5-6 | pass | 1 |
-| `muhammad-joseph-rpd-state-costs` | Muhammad and Joseph (2026) Theorem 1: lambda <= (T - R)/n and lambda_3 = lambda_alt (Problem 285, part) | proof-read | 2026-12-29 19:33 | gemini-helium-medium | pass | 1 |
 | `nutz-zhang-contest-cutoff` | Nutz-Zhang Remark 3.13(b): lower bound k<=j false at k=2, n>=4; true for k>=3 and (n,k)=(3,2) | lean | 2026-12-27 17:15 | claude-sonnet-5-6 | pass | 1 |
 | `order-book-equilibrium` | Disproof of the Çetin-Waelbroeck conjecture on fat-tailed limit order books | proof-read | 2026-12-28 00:16 | claude-sonnet-5-6 | pass | 1 |
 | `package-22` | Cardaliaguet and Delarue: open set of potentials where finite games avoid the minimiser (Theorem O) | lean | 2026-12-29 10:44 | Gemini Helium (Medium) | pass | 1 |
@@ -323,12 +320,16 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `adnan-wang-bipartite-ore-strong-edge-coloring` | Priority check of the Problem 280 claim, second sweep | source-check | 2026-12-30 16:30 | claude-sonnet-5-6 | fail | 2 |
 | `conitzer-optimal-deterministic-sbb` | Problem 268 counted as answered earlier | source-check | 2026-12-30 16:21 | claude-sonnet-5-6 | fail | 3 |
 | `grimmer-shu-wang-randomized-gd-exponent` | Priority check of the Problem 261 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `hashemi-finite-free-stam-spectrum` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
 | `jin-tao-personalized-bivalued-efx-po` | Priority check of the Problem 260 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
+| `jourdain-pages-2024-gaussian-mixture-example` | Priority check of the Problem 255 claim, second sweep | source-check | 2026-12-30 16:30 | claude-sonnet-5-6 | fail | 1 |
+| `kotsireas-liu-winterhof-ternary-legendre-pairs` | Priority check of the Problem 286 claim, second sweep | source-check | 2026-12-30 16:30 | claude-sonnet-5-6 | fail | 2 |
 | `li-split-cif-even-order-convexity` | Priority check of the Problem 265 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `mehrdad-graphs-vs-loopless-digraphs` | Priority check of the Problem 289 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
+| `mira-albanes-tanh-matching-real-rooted` | Priority check of the Problem 277 claim, second sweep | source-check | 2026-12-30 16:30 | claude-sonnet-5-6 | fail | 2 |
 | `purbhoo-negative-correlation-spanning-forests` | Priority check of flagship claim | source-check | 2026-12-30 16:00 | claude-sonnet-5-6 | fail | 2 |
 | `sepp-rakhmonov-rough-sv-martingale-converse` | Priority check of the Problem 262 claim | source-check | 2026-12-30 16:20 | claude-sonnet-5-6 | fail | 2 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
@@ -3053,8 +3054,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `list-edge-coloring-conjecture` | List Edge-Coloring Conjecture, family G_p: prior work and public wording | source-check | 2026-12-30 15:46 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `list-edge-coloring-gp-lean` | Lean 4 formalisation of Theorem 1 and Corollary 2 for G_p (ListEdge.theorem1, ListEdge.corollary2) | lean | 2026-12-30 15:46 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `liu-wei-xu-witten-mixed-lorentzianity-lean` | Lean 4 formalisation (in part) of the Liu-Wei-Xu counterexamples to Conjecture 1.1 (Problem 276) | lean | 2026-12-30 16:11 | claude-sonnet-5-6 | pass-with-changes | 1 |
-| `mira-albanes-tanh-matching-real-rooted` | Real-rootedness of the averaged matching polynomial A_bar(G; x, -1) (arXiv:2612.29742v1, Conjecture 6.6): three infinite families and C_4 Branden SOS identities (Problem 277) | proof-read | 2026-12-29 18:42 | gemini-helium-medium | partial | 1 |
 | `monograph/chapter-4/as-an-introduction` | Chapter 4, What keeps prices right, read cold as an introduction to its subject | proof-read | 2026-12-25 16:51 | claude-opus-5-6 | pass-with-changes | 1 |
+| `muhammad-joseph-rpd-state-costs` | Priority check of the Problem 285 claim, second sweep | source-check | 2026-12-30 16:30 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `package-23-two-state-criterion` | When do finite two-state potential games follow the planner? (criterion, Theorem 4, Propositions P, R, S, Lean files) | proof-read | 2026-12-30 14:58 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |

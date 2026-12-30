@@ -1,4 +1,4 @@
-> Priority note (30 December 2026). Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
+> Priority note (30 December 2026). Answered earlier by others: J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for random forests of any finite graph with any positive edge weights, which covers our bound, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
 
 # Negative correlation bound Theta = 4/3 for uniform random spanning forests
 
@@ -6,7 +6,7 @@ Problem 283 (`part`, `math.PR` / `math.CO`, Sig 5/5).
 
 Source: Kevin Purbhoo, "Negative correlation for spanning forests", `arXiv:2612.21051v1` (`math.PR`, `math.CO`, submitted 13 December 2026), Conjecture 1.1, p. 1.
 
-Status: solved in part. Proves an unconditional `Theta = 4/3` correlation bound for all finite graphs (loops and parallel edges allowed), every pair of distinct edges, and all non-negative edge weights. Conjecture 1.1 itself (`Theta = 1` for all non-adjacent edge pairs) remains open. The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs).
+Status: answered earlier by others, not counted as solved. Proves an unconditional `Theta = 4/3` correlation bound for all finite graphs (loops and parallel edges allowed), every pair of distinct edges, and all non-negative edge weights. Conjecture 1.1 itself (`Theta = 1` for all non-adjacent edge pairs) remains open. The companion repository has a partial Lean formalisation (the finite certificates and the last inequality step, not the theorem for graphs).
 
 ## 1. Original conjecture
 

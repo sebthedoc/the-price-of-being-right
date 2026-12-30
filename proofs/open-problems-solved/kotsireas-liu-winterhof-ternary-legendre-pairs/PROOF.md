@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: Michael Hamor, https://github.com/michaelhamor/ternary-legendre-pair-38 (27 November 2026; https://doi.org/10.5281/zenodo.24593589), gives a ternary Legendre pair of length 38 with independent verifications and a census of five inequivalent pairs. Our result (29 December 2026) came later. The Lean file here checks our pair. The conjecture for every admissible length is not settled by either.
+
 # Ternary Legendre pair of length 38 and BH(6, 78)
 
 Source: Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof, "k-ary Legendre pairs", `arXiv:2611.31067v1` (`math.CO`, 23 November 2026), Conjecture 10, p. 13.

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: The full Conjecture 6.6 has an earlier Lean proof in an unmerged pull request, https://github.com/the-omega-institute/trureturing/pull/46298 (opened 21 December 2026; still open on 30 December), and a public repository, https://github.com/mihai14feb/mira-albanes-remark-6-7, also states a Lean proof of it (added 24 December 2026). We compiled neither. Our partial families (29 December 2026) came later.
+
 # Investigation of Mira-Albanes Conjecture 6.6 (arXiv:2612.29742v1)
 
 Date: 29 December 2026
@@ -6,7 +8,7 @@ Source: Jhon Jader Mira-Albanes, "On matching polynomials and matching matrices 
 
 ## Outcome
 
-Conjecture 6.6 remains open in full generality, but this run found no counterexample across extensive exact and numerical testing (over 10,900 graphs on 4 to 12 vertices, plus weighted and multivariate real-stability tests) and produced:
+When this was written this run knew of no proof of the full Conjecture 6.6 (see the priority note above). It found no counterexample across extensive exact and numerical testing (over 10,900 graphs on 4 to 12 vertices, plus weighted and multivariate real-stability tests) and produced:
 1. Rigorous proofs of Conjecture 6.6 for three infinite families: all graphs in which every even cycle has a private edge lying in no other cycle (including all unicyclic graphs and all cacti), all complete graphs `K_n`, and all complete bipartite graphs `K_{a,b}`.
 2. A concrete answer to the multivariate version of Remark 6.7 on `C_4` (no real skew-symmetric matrix with uniform edge magnitudes reproduces the multivariate polynomial, while a unit-modulus Hermitian matrix does).
 3. Evidence for a stronger multivariate real-stability conjecture that implies Conjecture 6.6.

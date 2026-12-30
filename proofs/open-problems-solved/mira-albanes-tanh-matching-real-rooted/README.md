@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: The full Conjecture 6.6 has an earlier Lean proof in an unmerged pull request, https://github.com/the-omega-institute/trureturing/pull/46298 (opened 21 December 2026; still open on 30 December), and a public repository, https://github.com/mihai14feb/mira-albanes-remark-6-7, also states a Lean proof of it (added 24 December 2026). We compiled neither. Our partial families (29 December 2026) came later.
+
 # Mira-Albanes (2026): Real-rootedness of the tanh matching polynomial (Problem 277)
 
 Status: solved in part (`part`), independently audited in `swarm6/gate/mira-albanes/GATE.md` (verdict `PARTIAL`, 29 December 2026; ledger `V-11324`). No Lean 4 formalisation yet.
@@ -12,10 +14,6 @@ Source: Jhon Jader Mira-Albanes, "On matching polynomials and matching matrices 
 4. `C_4` Branden sum-of-squares identities for `Delta_{12} P` and `Delta_{13} P`, plus the `C_4` observation on the multivariate version of Remark 6.7 (no real skew-symmetric matrix with uniform edge magnitudes reproduces the multivariate vertex-weighted polynomial).
 
 Supporting computational evidence (not independently re-run in the gate audit): 0 counterexamples across 58 named graphs and 10,856 random connected graphs on 8 to 11 vertices (plus structured families and L-BFGS-B adversarial stability checks).
-
-## What remains open
-
-Conjecture 6.6 of `arXiv:2612.29742v1` remains open in full generality (graphs with arbitrarily intersecting even cycles).
 
 ## Note on gate audit
 

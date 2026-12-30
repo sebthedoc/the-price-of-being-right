@@ -1,6 +1,6 @@
 # Release notes: v53.219
 
-> Priority note added in v53.241. Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
+> Priority note added in v53.241. Answered earlier by others: J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for random forests of any finite graph with any positive edge weights, which covers our bound, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
 
 Date: 29 December 2026 (19:26 UTC)
 

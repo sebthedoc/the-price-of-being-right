@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 255: Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?</title>
+  <title>Problem 255: Gaussian mixtures and projected convex order (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 255: Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?">
-  <meta property="og:description" content="In dimension 2 with 3 equal-weight components, condition (1.7) holds for all epsilon >= 0, condition (1.5) holds iff epsilon >= 1/24, and condition (1.6) fails for 0 <= epsilon <= 1/3600. Formalized in MIXEX.lean; comparison against arXiv:2410.07958v1 only.">
+  <meta property="og:title" content="Problem 255: Gaussian mixtures and projected convex order (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/jourdain-pages-2024-gaussian-mixture-example.html">
-  <meta name="description" content="In dimension 2 with 3 equal-weight components, condition (1.7) holds for all epsilon >= 0, condition (1.5) holds iff epsilon >= 1/24, and condition (1.6) fails for 0 <= epsilon <= 1/3600. Formalized in MIXEX.lean; comparison against arXiv:2410.07958v1 only.">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,15 +99,18 @@
 
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 255</p>
-<h1>Problem 255: Does the necessary convex-order condition imply the Gaussian coupling or shifted convex order?</h1>
-<p class="problem-meta"><span class="badge badge-whole">solved</span> &middot; Jourdain and Pag&egrave;s, 2024 (arXiv:2410.07958v1) &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/MIXEX.lean"><code>MIXEX.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/README.md">Proofs and checks</a></p>
+<h1>Problem 255: Gaussian mixtures and projected convex order (answered earlier by others)</h1>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &middot; Jourdain and Pag&egrave;s, 2024 (arXiv:2410.07958v1) &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/MIXEX.lean"><code>MIXEX.lean</code></a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/jourdain-pages-2024-gaussian-mixture-example/README.md">Proofs and checks</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>An anonymous preprint, &quot;Projection tests fail for three centred Gaussian components&quot;, https://zenodo.org/records/23284191 (10 October 2026), gives a centred planar Gaussian and a mixture of three, also with positive definite covariances, that satisfy (1.7) but are not ordered in convex order, so (1.5) and (1.6) both fail (we read the paper and did not check it). Our result (29 December 2026) came later. The Lean file here formalises a different example.</p>
+</section>
 <section class="section-card"><h2>Source</h2>
 <p>Benjamin Jourdain and Gilles Pag&egrave;s, Convex comparison of Gaussian mixtures, arXiv:2410.07958v1, Theorem 1.1 (page 3) and remarks on pages 2 and 8. The comparison here is against arXiv:2410.07958v1; the published journal PDF, J. Multivariate Anal. 209 (2025) 105448, has not yet been read. On page 2 the authors write: "Even if we have not been able to exhibit an example where the necessary condition is satisfied but the sufficient condition is not, we believe that the latter is stronger than the former." On page 8 they write: "As a consequence, it is very likely that (1.5) is stronger than (1.7) when n &ge; 3, even if we have not been able to provide an example where (1.7) holds but (1.5) does not in reason of the great flexibility offered by the choice of &Gamma; in this condition".</p>
 </section>
 <section class="section-card"><h2>The question</h2>
 <p>For n &ge; 2, weights p_1, ..., p_n in (0, 1) summing to 1, and d &times; d covariance matrices &Sigma;, &Sigma;_1, ..., &Sigma;_n, Theorem 1.1 shows that the Gaussian coupling condition (1.5) implies the shifted convex order condition (1.6) (for all centred shifts x_i), which implies the directional square-root condition (1.7). Does (1.7) imply (1.5) or (1.6) when n &ge; 3?</p>
 </section>
-<section class="section-card"><h2>The answer</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>No: (1.7) implies neither (1.5) nor (1.6), even when all covariance matrices are strictly positive definite. Take d = 2, n = 3, p_i = 1/3, unit vectors u_1, u_2, u_3 at angles 0, 120, and 240 degrees, component covariances &Sigma;_i = u_i u_i* + &epsilon; I, and target &Sigma; = (1/3 + &epsilon;) I for &epsilon; &ge; 0. Then: (1) condition (1.7) holds for every &epsilon; &ge; 0; (2) condition (1.5) holds if and only if &epsilon; &ge; 1/24 (in particular it fails for 0 &le; &epsilon; &lt; 1/24); and (3) condition (1.6) fails for 0 &le; &epsilon; &le; 1/3600, witnessed by the triangle gauge f(z) = max_k u_k &middot; z and shifts x_i = &minus;u_i / 4. For 0 &lt; &epsilon; &le; 1/3600, all four matrices &Sigma;, &Sigma;_1, &Sigma;_2, &Sigma;_3 are positive definite.</p>
 </section>
 <section class="section-card"><h2>What it does not say</h2>

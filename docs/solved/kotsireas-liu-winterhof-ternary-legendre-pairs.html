@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 286: Does a ternary Legendre pair of length 38 exist, and does every admissible length l &equiv; &minus;1 (mod 3) admit one?</title>
+  <title>Problem 286: A ternary Legendre pair of length 38 (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 286: Does a ternary Legendre pair of length 38 exist, and does every admissible length l = -1 (mod 3) admit one?">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11333, Lean 4 kernel-verified Tlp38.lean): explicit length-38 ternary Legendre pair and BH(6, 78) matrix verified exactly in Z[xi_6]. General Conjecture 10 remains open starting at l = 47.">
+  <meta property="og:title" content="Problem 286: A ternary Legendre pair of length 38 (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/kotsireas-liu-winterhof-ternary-legendre-pairs.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11333, Lean 4 kernel-verified Tlp38.lean): explicit length-38 ternary Legendre pair and BH(6, 78) matrix verified exactly in Z[xi_6]. General Conjecture 10 remains open starting at l = 47.">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,13 +99,16 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 286</nav>
-<h1>Problem 286: Does a ternary Legendre pair of length 38 exist, and does every admissible length l &equiv; &minus;1 (mod 3) admit one? <span class="badge badge-part">part</span></h1>
+<h1>Problem 286: A ternary Legendre pair of length 38 (answered earlier by others) <span class="badge badge-earlier">answered earlier by others</span></h1>
 <p class="problem-meta">Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof (2026) &middot; <code>math.CO</code> &middot; Sig 4/5 &middot; Edition v53.222 &middot; Lean 4 verified (<code>Tlp38.lean</code>) &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/Tlp38.lean">Tlp38.lean</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/README.md">README.md</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>Michael Hamor, https://github.com/michaelhamor/ternary-legendre-pair-38 (27 November 2026; https://doi.org/10.5281/zenodo.24593589), gives a ternary Legendre pair of length 38 with independent verifications and a census of five inequivalent pairs. Our result (29 December 2026) came later. The Lean file here checks our pair. The conjecture for every admissible length is not settled by either.</p>
+</section>
 <section class="section-card"><h2>Original question</h2>
 <p>In &ldquo;k-ary Legendre pairs&rdquo; (<a href="https://arxiv.org/abs/2611.31067">arXiv:2611.31067v1</a>, 23 November 2026, Conjecture 10, p. 13), Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof conjecture that ternary Legendre pairs (pairs of length-l sequences over {1, &xi;<sub>3</sub>, &xi;<sub>3</sub><sup>2</sup>} with PAF(A, s) + PAF(B, s) = &minus;2 for all 1 &le; s &le; l &minus; 1) exist for every admissible length l &equiv; &minus;1 (mod 3).</p>
 <p>Their paper resolves all admissible lengths l &le; 32, leaving l = 35 and l = 38 as the smallest open cases. Prior to this work, Zenodo record 10.5281/zenodo.24526883 (E.-J. Moreno-Mejia and H. Jimenez-Hernandez, 25 November 2026) resolved lengths 35, 41, and 44, leaving length 38 open.</p>
 </section>
-<section class="section-card"><h2>What is proved</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>This entry constructs and verifies an explicit ternary Legendre pair of length 38, found in 164.29 s on one M4 core by a Galois-canonicalized 2-compression meet-in-the-middle solver (<code>mitm_u19_v2.c</code>, seed 777), together with the resulting Butson-Hadamard matrix BH(6, 78). Full details are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kotsireas-liu-winterhof-ternary-legendre-pairs/PROOF.md">PROOF.md</a>.</p>
 <pre><code>A = 11222112120002202101022110010212021001
 B = 11101120001201220202220201011021120221</code></pre>

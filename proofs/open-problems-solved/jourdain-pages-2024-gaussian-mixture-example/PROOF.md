@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: An anonymous preprint, "Projection tests fail for three centred Gaussian components", https://zenodo.org/records/23284191 (10 October 2026), gives a centred planar Gaussian and a mixture of three, also with positive definite covariances, that satisfy (1.7) but are not ordered in convex order, so (1.5) and (1.6) both fail (we read the paper and did not check it). Our result (29 December 2026) came later. The Lean file here formalises a different example.
+
 # A Gaussian mixture example for the convex order conditions of Jourdain and Pagès
 
 ## 1. The question

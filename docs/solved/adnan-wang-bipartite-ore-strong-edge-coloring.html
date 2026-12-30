@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Problem 280: Does every bipartite graph satisfy chi'_s(G) &lt;= floor(theta(G)^2 / 4)?</title>
+  <title>Problem 280: Strong edge colouring and the Ore-degree (answered earlier by others)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <meta property="og:title" content="Problem 280: Does every bipartite graph satisfy chi'_s(G) &lt;= floor(theta(G)^2 / 4)?">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11327, no Lean 4 formalisation yet): closes min(Delta_A, Delta_B) &lt;= 3 for all Ore-degrees theta &gt;= 9 via Huang, Yu, and Zhou (2017) Theorem 1.5, plus balanced C_8 blow-up extremizers attaining floor(theta^2 / 4) for all theta &gt;= 4. General conjecture remains open for min(Delta_A, Delta_B) &gt;= 4.">
+  <meta property="og:title" content="Problem 280: Strong edge colouring and the Ore-degree (answered earlier by others)">
+  <meta property="og:description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/adnan-wang-bipartite-ore-strong-edge-coloring.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11327, no Lean 4 formalisation yet): closes min(Delta_A, Delta_B) &lt;= 3 for all Ore-degrees theta &gt;= 9 via Huang, Yu, and Zhou (2017) Theorem 1.5, plus balanced C_8 blow-up extremizers attaining floor(theta^2 / 4) for all theta &gt;= 4. General conjecture remains open for min(Delta_A, Delta_B) &gt;= 4.">
+  <meta name="description" content="Answered earlier by others; the page says who and when, and what is recorded here.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -99,23 +99,23 @@
 
   <main id="content" class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 280</nav>
-<h1>Problem 280: Does every bipartite graph satisfy chi&prime;<sub>s</sub>(G) &le; &lfloor;&theta;(G)<sup>2</sup>/4&rfloor;? <span class="badge badge-part">part</span></h1>
+<h1>Problem 280: Strong edge colouring and the Ore-degree (answered earlier by others) <span class="badge badge-earlier">answered earlier by others</span></h1>
 <p class="problem-meta">Eshal Adnan and Runze Wang (2026) &middot; <code>math.CO</code> &middot; Sig 5/5 &middot; Edition v53.216 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/README.md">README.md</a></p>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>I-Wei Tseng, https://zenodo.org/records/25090395 (11 December 2026), proves Conjecture 1.1 when one side has maximum degree at most 2, and when it has maximum degree 3 and theta &gt;= 9, which is the range proved here (we read the paper and did not check it). Our result (29 December 2026) came later. The extremal family here, a blow-up of C_8, is not in that paper.</p>
+</section>
 <section class="section-card"><h2>Original question</h2>
 <p>In &ldquo;Strong edge coloring of bipartite graphs with restricted Ore-degree&rdquo; (<a href="https://arxiv.org/abs/2612.15484">arXiv:2612.15484v1</a>, 9 December 2026, Section 1, p. 2), Eshal Adnan and Runze Wang state Conjecture 1.1:</p>
 <p>Every bipartite graph G satisfies chi&prime;<sub>s</sub>(G) &le; &lfloor;&theta;(G)<sup>2</sup>/4&rfloor;, where &theta;(G) = max<sub>uv &isin; E(G)</sub> (d<sub>G</sub>(u) + d<sub>G</sub>(v)) is the Ore-degree (and 0 if G is edgeless).</p>
 <p>Known bounds recorded in the paper include &theta; &le; 4 (Lemma 3.1), &theta; = 5 (Wu and Lin 2008), &theta; = 6 (Nakprasit and Nakprasit 2015), fractional and asymptotic bounds (Theorem 1.2), and S<sub>1,1,3</sub>-free bipartite graphs (Theorem 1.3 and Lemma 3.2). In addition, Lucas Daniel Flowers&rsquo; Palomar entry <code>PALOMAR-2026-12-19-000048</code> formalizes in Lean 4 / Mathlib (without external graph-coloring assumptions) the cases min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 2 for all &theta; and the side-degree &le; 3 cases including &theta; &isin; {7, 8}.</p>
 </section>
-<section class="section-card"><h2>What is proved</h2>
+<section class="section-card"><h2>What is here</h2>
 <p>The full proof is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/adnan-wang-bipartite-ore-strong-edge-coloring/PROOF.md">PROOF.md</a>:</p>
 <ul>
 <li>Partial theorem (min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 3 for all &theta; &ge; 9): assuming WLOG &Delta;<sub>A</sub>(G) &le; 3 and removing isolated vertices, set k = &lfloor;&theta;<sup>2</sup>/4&rfloor;, t = &lfloor;k/3&rfloor;, B<sub>big</sub> = {v &isin; B : d<sub>G</sub>(v) &ge; t + 1}, and H = G &minus; B<sub>big</sub>. Because H is induced, strong-coloring conflicts among edges of H match those in G. By Theorem 1.5 of Huang, Yu, and Zhou (2017, <a href="https://arxiv.org/abs/1806.07017">arXiv:1806.07017</a>, <em>Discrete Math.</em> 340(5):1143&ndash;1149), &chi;&prime;<sub>s</sub>(H) &le; 3t &le; k. Any edge uv &isin; E(G) with d<sub>G</sub>(u) = a and d<sub>G</sub>(v) = b conflicts with at most c(a, b, &theta;) = (a &minus; 1)(&theta; &minus; a) + (b &minus; 1)(&theta; &minus; b) other edges in all of G. Greedy reinsertion of edges incident to B<sub>big</sub> succeeds for &theta; = 9 (max c = 19 &le; k &minus; 1 = 19) and &theta; = 10 (c = 8 &le; 24), while B<sub>big</sub> is empty for &theta; = 11 (t + 1 = 11) and all &theta; &ge; 12 (&theta;<sup>2</sup>/4 &ge; 3&theta; implies t &ge; &theta;). This closes &theta; &isin; {9, 10, 11} and all &theta; &ge; 12, completing min(&Delta;<sub>A</sub>, &Delta;<sub>B</sub>) &le; 3 for every &theta; &ge; 0 alongside prior work and Flowers&rsquo; <code>PALOMAR-2026-12-19-000048</code>.</li>
 <li>Balanced C<sub>8</sub> blow-up extremal family: for every &theta; &ge; 4, writing &theta; = 4q + r with r &isin; {0, 1, 2, 3}, explicit balanced and near-balanced blow-ups of C<sub>8</sub> attain &chi;&prime;<sub>s</sub>(G) = &chi;&prime;<sub>s,f</sub>(G) = &lfloor;&theta;<sup>2</sup>/4&rfloor; (paired opposite edge groups E<sub>i</sub> and E<sub>i+4</sub>). For &theta; &ge; 5 these graphs contain an induced S<sub>1,1,3</sub>, placing them outside Theorem 1.3. Verified in Python for &theta; &isin; {4, &hellip;, 49}.</li>
 <li>Computational search: over 130,000 bipartite graphs tested (56,789 mixed generator + exact DSATUR backtracking, 75,000 deep search in &Delta;<sub>A</sub>, &Delta;<sub>B</sub> &ge; 4 and &delta; &ge; 2, 215 2-switch hill-climbing restarts, and weighted blow-up LP/MILP tests) with 0 counterexamples found.</li>
 </ul>
-</section>
-<section class="section-card"><h2>What remains open</h2>
-<p>General Conjecture 1.1 remains open whenever min(&Delta;<sub>A</sub>(G), &Delta;<sub>B</sub>(G)) &ge; 4 (which forces &theta; &ge; 7; for &theta; = 7, any minimal counterexample also satisfies &delta;(G) &ge; 2 and contains an induced S<sub>1,1,3</sub>).</p>
 </section>
 <section class="section-card"><h2>Verification status</h2>
 <ul>

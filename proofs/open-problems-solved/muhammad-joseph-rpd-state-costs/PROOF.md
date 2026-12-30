@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Earlier work: I-Wei Tseng, https://zenodo.org/records/25175446 (14 December 2026), proves lambda_3 = (T - R)/2 when T + S - 2P <= 2(T - R) (we read the record). The second conjecture, on the Nash threshold, was proved in Lean on 4 December 2026, https://github.com/incrediblecrab/armchair-mathematics (results/prisoners-dilemma-state-cost-threshold), so it is not open. What remains ours: the bound lambda <= (T - R)/n for every non-defection semi-perfect equilibrium, and with it lambda_3 = (T - R)/2 in the rest of the regular regime, T + S - 2P > 2(T - R), for which we found no earlier proof.
+
 # Equilibrium Thresholds in the Repeated Prisoner's Dilemma with State Costs (arXiv:2611.36033v1)
 
 Target: `muhammad-joseph-rpd-state-costs` from `swarm6/scout-helium/TARGETS14.md`.
@@ -15,7 +17,7 @@ Consequently, in the regular regime 2P <= R + S (where T > R implies 2P <= R + S
 
 In fact, the upper bound lambda <= (T - R)/n holds without assuming 2P <= R + S; when 2P > R + S, it combines with Proposition 6 to give lambda <= min{(T - R)/n, (T + S)/2 - P} for every non-defection SPE of size n >= 2.
 
-The second conjecture, lambda_4 = max{lambda_2, lambda_alt} for Nash equilibrium (NE) in the regular regime 2P <= R + S, remains open analytically. Exhaustive computational checks over all 3-state Moore machines across 67 regular payoff matrices and targeted 4-state searches found zero counterexamples.
+The second conjecture, lambda_4 = max{lambda_2, lambda_alt} for Nash equilibrium (NE) in the regular regime 2P <= R + S, was proved in Lean by others (see the priority note above); it is not proved here. Exhaustive computational checks over all 3-state Moore machines across 67 regular payoff matrices and targeted 4-state searches found zero counterexamples.
 
 ## 2. Literature and Status Check (through 29 December 2026)
 

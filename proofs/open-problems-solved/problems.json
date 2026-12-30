@@ -4323,7 +4323,7 @@
     "question": "For n >= 2 Gaussian components with weights p_i in (0, 1) summing to 1 and target covariance Sigma in dimension d, does the necessary directional square-root condition (1.7) of Jourdain and Pages (arXiv:2410.07958v1, Theorem 1.1) imply the Gaussian coupling condition (1.5) or the shifted convex order condition (1.6) when n >= 3?",
     "source": "B. Jourdain and G. Pages",
     "place": "arXiv:2410.07958v1, Theorem 1.1, p. 3 and remarks on pp. 2 and 8 (JMVA 209 (2025) 105448 PDF not yet read)",
-    "answer": "No: in dimension 2 with three equal-weight components Sigma_i = u_i u_i* + epsilon I and target Sigma = (1/3 + epsilon) I, condition (1.7) holds for every epsilon >= 0, condition (1.5) holds iff epsilon >= 1/24, and condition (1.6) fails for 0 <= epsilon <= 1/3600 (all matrices strictly positive definite for 0 < epsilon <= 1/3600). All 11 theorems are Lean-verified in MIXEX.lean; Section 6 (the unshifted convex order) is paper-only.",
+    "answer": "Answered earlier by others: An anonymous preprint, \"Projection tests fail for three centred Gaussian components\", https://zenodo.org/records/23284191 (10 October 2026), gives a centred planar Gaussian and a mixture of three, also with positive definite covariances, that satisfy (1.7) but are not ordered in convex order, so (1.5) and (1.6) both fail (we read the paper and did not check it). Our result (29 December 2026) came later. The Lean file here formalises a different example.",
     "theorems": [
       "MIXEX.cond17",
       "MIXEX.cond17_zero",
@@ -4338,6 +4338,8 @@
       "MIXEX.nondegenerate"
     ],
     "edition": "v53.186",
+    "part": false,
+    "earlier": "Anonymous, 10 October 2026, https://zenodo.org/records/23284191",
     "main": "MIXEX.lean"
   },
   {
@@ -4750,7 +4752,7 @@
     "question": "In arXiv:2612.29742v1 [math.CO] (17 Dec 2026), Section 6, Conjecture 6.6, p. 24, Jhon Jader Mira-Albanes conjectures that for every graph G, the polynomial A_bar(G; x, -1) has only real roots.",
     "source": "Jhon Jader Mira-Albanes",
     "place": "arXiv:2612.29742v1 [math.CO] (17 Dec 2026), Section 6, Conjecture 6.6, p. 24",
-    "answer": "In part (independently audited in swarm6/gate/mira-albanes/GATE.md, verdict PARTIAL, 29 December 2026; ledger V-11324; no Lean 4 formalisation yet). Proved for three infinite families: (1) all graphs in which every even cycle has a private edge (including all unicyclic graphs and all cacti), via explicit unit-modulus Hermitian matrix H with det(x I_n - H) = A_bar(G; x, -1); (2) all complete graphs K_n, via EGF e^{xt} cos(t) giving A_bar(K_n; x, -1) = Re((x + i)^n) with distinct real roots cot((2j - 1) pi / (2n)), j = 1..n; (3) all complete bipartite graphs K_{a,b}, via bivariate EGF e^{x(u+v)} cos^2(sqrt(uv)) and the LP^+ multiplier sequence from cosh^2(sqrt(z)) applied to the reversed Laguerre polynomial. Also proves C_4 Branden SOS identities for Delta_12 P and Delta_13 P and shows no real skew-symmetric matrix reproduces the multivariate vertex-weighted polynomial of C_4 (Remark 6.7). Supporting search (not independently re-run in the gate audit) found 0 counterexamples across 58 named and 10,856 random graphs. General Conjecture 6.6 remains open.",
+    "answer": "Answered earlier by others: The full Conjecture 6.6 has an earlier Lean proof in an unmerged pull request, https://github.com/the-omega-institute/trureturing/pull/46298 (opened 21 December 2026; still open on 30 December), and a public repository, https://github.com/mihai14feb/mira-albanes-remark-6-7, also states a Lean proof of it (added 24 December 2026). We compiled neither. Our partial families (29 December 2026) came later.",
     "theorems": [
       "paper-only: Family 1 (graphs where every even cycle has a private edge, including unicyclic graphs and cacti): explicit unit-modulus Hermitian H with det(xI - H) = A_bar(G; x, -1)",
       "paper-only: Family 2 (all complete graphs K_n): A_bar(K_n; x, -1) = Re((x + i)^n) with roots cot((2j - 1) pi / (2n)), j = 1..n",
@@ -4759,7 +4761,8 @@
     ],
     "edition": "v53.213",
     "main": "PROOF.md",
-    "part": true
+    "part": false,
+    "earlier": "trureturing pull request 46298 (unmerged), 21 December 2026, https://github.com/the-omega-institute/trureturing/pull/46298"
   },
   {
     "name": "han-stern-shifted-hankel-nonvanishing",
@@ -4798,14 +4801,15 @@
     "question": "In arXiv:2612.15484v1 [math.CO] (9 Dec 2026), Section 1, Conjecture 1.1, p. 2, Eshal Adnan and Runze Wang conjecture that every finite simple bipartite graph G satisfies chi'_s(G) <= floor(theta(G)^2 / 4), where theta(G) = max_{uv in E(G)} (d_G(u) + d_G(v)) is the Ore-degree (0 if edgeless).",
     "source": "Eshal Adnan and Runze Wang",
     "place": "arXiv:2612.15484v1 [math.CO] (9 Dec 2026), Section 1, Conjecture 1.1, p. 2",
-    "answer": "In part (independently audited in swarm6/gate/adnan-wang/GATE.md, verdict PASS, 29 December 2026; ledger V-11327; no Lean 4 formalisation yet). Proves Conjecture 1.1 for all finite simple bipartite graphs with min(Delta_A, Delta_B) <= 3 and Ore-degree theta >= 9 by deleting B_big = {v in B : d_G(v) >= t + 1} with k = floor(theta^2 / 4) and t = floor(k / 3), applying Theorem 1.5 of Huang, Yu, and Zhou (2017, arXiv:1806.07017, Discrete Math. 340(5):1143-1149) to the induced subgraph H = G - B_big, and reinserting edges incident to B_big greedily using c(a, b, theta) = (a - 1)(theta - a) + (b - 1)(theta - b) (max 19 <= 19 at theta = 9, 8 <= 24 at theta = 10, and B_big empty for theta = 11 and all theta >= 12). Together with Lemma 3.1 (theta <= 4), Wu and Lin 2008 (theta = 5), Nakprasit and Nakprasit 2015 (theta = 6), and Lucas Daniel Flowers' self-contained Lean 4 / Mathlib formalization PALOMAR-2026-12-19-000048 (theta in {7, 8}), this completes min(Delta_A, Delta_B) <= 3 for all theta >= 0. Also exhibits a balanced C_8 blow-up extremal family attaining chi'_s = chi'_{s,f} = floor(theta^2 / 4) for all theta >= 4 (verified for theta = 4..49), and tests over 130,000 bipartite graphs with 0 counterexamples. General Conjecture 1.1 remains open for min(Delta_A, Delta_B) >= 4 (theta >= 7).",
+    "answer": "Answered earlier by others: I-Wei Tseng, https://zenodo.org/records/25090395 (11 December 2026), proves Conjecture 1.1 when one side has maximum degree at most 2, and when it has maximum degree 3 and theta >= 9, which is the range proved here (we read the paper and did not check it). Our result (29 December 2026) came later. The extremal family here, a blow-up of C_8, is not in that paper.",
     "theorems": [
       "paper-only: Partial theorem (min(Delta_A, Delta_B) <= 3, all theta >= 9): chi'_s(G) <= floor(theta^2 / 4) via induced deletion of B_big, Huang-Yu-Zhou (2017) Theorem 1.5, and greedy reinsertion (completing min(Delta_A, Delta_B) <= 3 for all theta >= 0 alongside prior work and PALOMAR-2026-12-19-000048)",
       "paper-only: Balanced C_8 blow-up extremal family attaining chi'_s = chi'_{s,f} = floor(theta^2 / 4) for all theta >= 4 (containing induced S_{1,1,3} for all theta >= 5)"
     ],
     "edition": "v53.216",
     "main": "PROOF.md",
-    "part": true
+    "part": false,
+    "earlier": "I-Wei Tseng, 11 December 2026, https://zenodo.org/records/25090395"
   },
   {
     "name": "feng-et-al-torsion-multiplier-conjecture",
@@ -4843,7 +4847,7 @@
     "question": "In arXiv:2612.21051v1 [math.PR / math.CO] (13 Dec 2026), Conjecture 1.1, p. 1, Kevin Purbhoo conjectures that for every finite graph G (loops and parallel edges allowed) and every pair of distinct edges e, f in E(G), Delta_{ef} F_0(G; y) := partial_{y_e} F_0(G; y) * partial_{y_f} F_0(G; y) - F_0(G; y) * partial_{y_e} partial_{y_f} F_0(G; y) >= 0 for all y >= 0, where F_0(G; y) is the spanning forest generating polynomial.",
     "source": "Kevin Purbhoo",
     "place": "arXiv:2612.21051v1 [math.PR / math.CO] (13 Dec 2026), Conjecture 1.1, p. 1",
-    "answer": "Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here. The files here give a further certificate for 4/3; the companion repository checks the finite certificates and the last inequality step in Lean. Conjecture 1.1 (constant 1) remains open.",
+    "answer": "Answered earlier by others: J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for random forests of any finite graph with any positive edge weights, which covers our bound, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here. The files here give a further certificate for 4/3; the companion repository checks the finite certificates and the last inequality step in Lean. Conjecture 1.1 (constant 1) remains open.",
     "theorems": [
       "paper-only: Theorem ((4/3) * partial_{y_e} F_0 * partial_{y_f} F_0 >= F_0 * partial_{y_e} partial_{y_f} F_0 for all finite graphs with loops/parallel edges and all y >= 0; P[e, f in K] <= (4/3) P[e in K] P[f in K])",
       "paper-only: Exact rational Certificate 1 (m = 0, Psi = id, b_e = b_f = 1/2, theta = (3/4, 1, 1, 1)) and Certificate 2 (theta = (1, 1, 1, 3/4)) on all 15 set partitions of {1, 2, 3, 4} (verify_four_thirds.py)"
@@ -4875,7 +4879,7 @@
     "question": "In arXiv:2611.36033v1 [cs.GT] (26 November 2026), Section 5, p. 7, Omar Muhammad and Amrit Mahendra Joseph conjecture for Prisoner's Dilemma payoffs T > R > P > S with 2R > T + S in the regular regime 2P <= R + S that lambda_3 = lambda_alt (for semi-perfect equilibrium, SPE) and lambda_4 = max{lambda_2, lambda_alt} (for Nash equilibrium, NE) for finite Moore machines of arbitrary size.",
     "source": "Omar Muhammad and Amrit Mahendra Joseph",
     "place": "arXiv:2611.36033v1 [cs.GT] (26 November 2026), Section 5, p. 7",
-    "answer": "In part (independently audited in swarm6/gate/muhammad-rpd/GATE.md, verdict PASS, 29 December 2026; ledger V-11332; no Lean 4 formalisation yet). Proves the first conjecture affirmatively and unconditionally: every non-defection SPE at state cost lambda > 0 with machine size n >= 2 satisfies the universal bound lambda <= (T - R)/n (without even requiring 2P <= R + S). In the regular regime 2P <= R + S (where T > R guarantees 2P <= R + S < T + S, so T + S <= 2P is vacuous), this yields lambda_3 = lambda_alt = (T - R)/2. The elementary proof reduces the eventual joint cycle to a single n-cycle on {(C, D), (D, C)} with 1 <= c <= d, introduces a cyclic potential Phi : Z/nZ -> R maximized at k^* = i^* + 1, rules out w[j^*] = C at j^* = off(i^*) via Lemma 2, and constructs an explicit (L - 1)-state state-merging Moore machine M' yielding s * lambda <= (T - R)/L and L * s >= n. Verified across 5,000 exact fractions.Fraction simulations (seed 20261229) with 0 failures. The second conjecture (lambda_4 = max{lambda_2, lambda_alt} for NE) remains open.",
+    "answer": "Earlier work: I-Wei Tseng, https://zenodo.org/records/25175446 (14 December 2026), proves lambda_3 = (T - R)/2 when T + S - 2P <= 2(T - R) (we read the record). The second conjecture, on the Nash threshold, was proved in Lean on 4 December 2026, https://github.com/incrediblecrab/armchair-mathematics (results/prisoners-dilemma-state-cost-threshold), so it is not open. What remains ours: the bound lambda <= (T - R)/n for every non-defection semi-perfect equilibrium, and with it lambda_3 = (T - R)/2 in the rest of the regular regime, T + S - 2P > 2(T - R), for which we found no earlier proof. Proof: PROOF.md (no Lean 4 formalisation).",
     "theorems": [
       "paper-only: Theorem 1 (universal bound lambda <= (T - R)/n for every non-defection SPE of size n >= 2 at lambda > 0, without assuming 2P <= R + S)",
       "paper-only: Corollary (lambda_3 = lambda_alt = (T - R)/2 in the regular regime 2P <= R + S; lambda_4 = max{lambda_2, lambda_alt} remains open)"
@@ -4890,14 +4894,15 @@
     "question": "In arXiv:2611.31067v1 [math.CO] (23 November 2026), Conjecture 10, p. 13, Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof conjecture that ternary Legendre pairs exist for every admissible length l = -1 (mod 3). The paper resolves all admissible lengths l <= 32, leaving l = 35 and l = 38 as the smallest open cases.",
     "source": "Ilias S. Kotsireas, Huaning Liu, and Arne Winterhof",
     "place": "arXiv:2611.31067v1 [math.CO] (23 November 2026), Conjecture 10, p. 13",
-    "answer": "In part (independently audited in swarm6/gate/kotsireas-tlp/GATE.md, verdict PASS, 29 December 2026; ledger V-11333; Lean 4 kernel-verified Tlp38.lean). Constructs and verifies an explicit length-38 ternary Legendre pair (found in 164.29 s on one M4 core by mitm_u19_v2.c, seed 777), with exact compositions (12, 13, 13), sums -1, exact difference counts (N_0(s), N_1(s), N_2(s)) = (24, 26, 26), and PAF(A, s) + PAF(B, s) = -2 in Z[xi_3] for all s = 1..37, together with the explicit Butson-Hadamard matrix BH(6, 78) satisfying H H* = 78 I_78 across all 6,084 entries in Z[xi_6] (Theorem 5 Part I and Corollary 6). Pure Lean 4 proof Tlp38.lean (sha256 e90d0407a87a8fecc3922395cdf93f401ab49377a85df5a4a67ea1148f2c921d) compiles cleanly with zero sorry, zero native_decide, and zero extra axioms. Credits Zenodo 24526883 for lengths 35, 41, and 44. General Conjecture 10 for all l = -1 (mod 3) remains open, starting with l = 47 and l = 50.",
+    "answer": "Answered earlier by others: Michael Hamor, https://github.com/michaelhamor/ternary-legendre-pair-38 (27 November 2026; https://doi.org/10.5281/zenodo.24593589), gives a ternary Legendre pair of length 38 with independent verifications and a census of five inequivalent pairs. Our result (29 December 2026) came later. The Lean file here checks our pair. The conjecture for every admissible length is not settled by either.",
     "theorems": [
       "Tlp38.tlp38_verified",
       "paper-only: Explicit BH(6, 78) matrix via Theorem 5 Part I and Corollary 6 verified exactly across all 6,084 entries of H H* = 78 I_78 in Z[xi_6] by gate_verify_tlp38.py"
     ],
     "edition": "v53.222",
     "main": "Tlp38.lean",
-    "part": true
+    "part": false,
+    "earlier": "Michael Hamor, 27 November 2026, https://github.com/michaelhamor/ternary-legendre-pair-38"
   },
   {
     "name": "bourneuf-hereditary-clique-aggregation",

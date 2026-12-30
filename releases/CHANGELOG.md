@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.244, 30 December 2026, 14:30 UTC
+
+Edition v53.244: Priority corrections from the second sweep: Problems 255, 277, 280 and 286 were answered earlier by others and are no longer counted (for 277 the earlier full proof is an unmerged Lean pull request and a separate public repository). Problem 285 is narrowed and cites the earlier work. The co-author in the Problem 283 notes is corrected to A. (Anqi) Li, whose paper with Leake covers that bound completely.
+
 ## v53.243, 30 December 2026, 14:21 UTC
 
 Edition v53.243: Lean formalisation in part of the flagship Liu, Wei and Xu disproof (Problem 276), with three facts from the literature about the correlators assumed. Problem 268 moves to "answered earlier by others" and out of the solved count; its two-outcome algorithm is kept as a further result.

@@ -7,10 +7,10 @@
   <title>Problem 285: Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner&rsquo;s Dilemma with state costs?</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Problem 285: Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner's Dilemma with state costs?">
-  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11332, no Lean 4 formalisation yet): proves lambda <= (T - R)/n for all non-defection SPE of size n >= 2 and lambda_3 = lambda_alt in the regular regime 2P <= R + S; lambda_4 remains open.">
+  <meta property="og:description" content="Semi-perfect equilibrium threshold with state costs: what remains ours after earlier work by others.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/muhammad-joseph-rpd-state-costs.html">
-  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11332, no Lean 4 formalisation yet): proves lambda <= (T - R)/n for all non-defection SPE of size n >= 2 and lambda_3 = lambda_alt in the regular regime 2P <= R + S; lambda_4 remains open.">
+  <meta name="description" content="Semi-perfect equilibrium threshold with state costs: what remains ours after earlier work by others.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -101,6 +101,9 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 285</nav>
 <h1>Problem 285: Does the semi-perfect equilibrium cost threshold equal the alternator threshold in the repeated Prisoner&rsquo;s Dilemma with state costs? <span class="badge badge-part">part</span></h1>
 <p class="problem-meta">Omar Muhammad and Amrit Mahendra Joseph (2026) &middot; <code>cs.GT</code> &middot; Sig 4/5 &middot; Edition v53.221 &middot; No Lean 4 formalisation yet &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/muhammad-joseph-rpd-state-costs/README.md">README.md</a></p>
+<section class="section-card"><h2>Earlier work</h2>
+<p>I-Wei Tseng, https://zenodo.org/records/25175446 (14 December 2026), proves lambda_3 = (T - R)/2 when T + S - 2P &lt;= 2(T - R) (we read the record). The second conjecture, on the Nash threshold, was proved in Lean on 4 December 2026, https://github.com/incrediblecrab/armchair-mathematics (results/prisoners-dilemma-state-cost-threshold), so it is not open. What remains ours: the bound lambda &lt;= (T - R)/n for every non-defection semi-perfect equilibrium, and with it lambda_3 = (T - R)/2 in the rest of the regular regime, T + S - 2P &gt; 2(T - R), for which we found no earlier proof.</p>
+</section>
 <section class="section-card"><h2>Original question</h2>
 <p>In &ldquo;Equilibrium Thresholds in the Repeated Prisoner&rsquo;s Dilemma with State Costs&rdquo; (<a href="https://arxiv.org/abs/2611.36033">arXiv:2611.36033v1</a>, 26 November 2026, Section 5, p. 7), Omar Muhammad and Amrit Mahendra Joseph study finite Moore machines playing the infinitely repeated Prisoner&rsquo;s Dilemma with payoffs T &gt; R &gt; P &gt; S and 2R &gt; T + S, where utility is long-run average payoff minus &lambda; |M<sub>i</sub>|.</p>
 <p>Defining &lambda;<sub>3</sub> = sup{&lambda; &ge; 0 : an SPE yields v &ne; (P, P)}, &lambda;<sub>4</sub> = sup{&lambda; &ge; 0 : an NE yields v &ne; (P, P)}, and &lambda;<sub>alt</sub> = min{(T &minus; R)/2, (T + S)/2 &minus; P}, they conjecture that in the regular regime 2P &le; R + S both &lambda;<sub>3</sub> = &lambda;<sub>alt</sub> and &lambda;<sub>4</sub> = max{&lambda;<sub>2</sub>, &lambda;<sub>alt</sub>} hold for machines of arbitrary finite size. Prior literature (Zenodo record 24980910, Henry Chan Jung, 9 December 2026) explicitly leaves both threshold equalities open.</p>
@@ -114,9 +117,6 @@
 <li>State-merging Moore machine M&prime;: merging the responses to i* and j* into a single state q* produces a valid Moore machine M&prime; of size L &minus; 1 = n &minus; s (where s = n + 1 &minus; L) following C<sub>short</sub> with zero transient and average payoff at least v<sub>2</sub> &minus; (T &minus; R)/L.</li>
 <li>Universal bound: applying Definition 2 at a continuation where M<sub>1</sub> is in state i* gives s &lambda; &le; (T &minus; R)/L. Because L s &minus; n = (L &minus; 1)(n &minus; L) &ge; 0, we obtain &lambda; &le; (T &minus; R)/(L s) &le; (T &minus; R)/n. Since n &ge; 2, this gives &lambda;<sub>3</sub> &le; (T &minus; R)/2 = &lambda;<sub>alt</sub> in the regular regime, matching Proposition 8.</li>
 </ul>
-</section>
-<section class="section-card"><h2>What remains open</h2>
-<p>The second conjecture, &lambda;<sub>4</sub> = max{&lambda;<sub>2</sub>, &lambda;<sub>alt</sub>} for Nash equilibrium (NE) in the regular regime 2P &le; R + S, remains open analytically. The main remaining case is equilibria with introductory states or non-{(C, D), (D, C)} cycles where the merger state i* is not forced to be visited on a continuation equilibrium. Computational searches reported in PROOF.md found zero counterexamples.</p>
 </section>
 <section class="section-card"><h2>Verification</h2>
 <p>Independently audited in <code>swarm6/gate/muhammad-rpd/GATE.md</code> (verdict <code>PASS</code>, 29 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11332</code>. An independent Python script using exact <code>fractions.Fraction</code> arithmetic tested 5,000 adversarial Moore-machine instances (seed 20261229, including n = 2, c = 1, L = 2, L = n, negative S, and 3,080 non-regular payoff matrices) and passed 5,000 / 5,000 with zero failures. No Lean 4 formalisation yet.</p>

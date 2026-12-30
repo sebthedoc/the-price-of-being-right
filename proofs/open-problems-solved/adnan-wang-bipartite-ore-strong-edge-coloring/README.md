@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: I-Wei Tseng, https://zenodo.org/records/25090395 (11 December 2026), proves Conjecture 1.1 when one side has maximum degree at most 2, and when it has maximum degree 3 and theta >= 9, which is the range proved here (we read the paper and did not check it). Our result (29 December 2026) came later. The extremal family here, a blow-up of C_8, is not in that paper.
+
 # adnan-wang-bipartite-ore-strong-edge-coloring (Problem 280, part)
 
 Source: Eshal Adnan and Runze Wang, "Strong edge coloring of bipartite graphs with restricted Ore-degree", `arXiv:2612.15484v1` (`math.CO`, 9 Dec 2026), Conjecture 1.1, p. 2.
