@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.248, 30 December 2026, 19:11 UTC
+
+Edition v53.248: Problems 4, 22, 34, 206 and 217 move to answered earlier by others: other public collections held answers from 25 to 28 November 2026, found by us on 30 December (their claims, not compiled or checked by us). Problems 70 and 75 stay solved, with a narrower claim to what is ours. Our proof files are kept.
+
 ## v53.247, 30 December 2026, 18:26 UTC
 
 Edition v53.247: Problems 2, 36, 52 and 74 move to answered earlier by others: FrontierEcon (Synth Laboratories) posted answers on 21 December 2026, found by us on 30 December (their claims; their Lean files are not checked by us). Problem 155 stays solved and names their example; problem 28 stays solved with a narrower short answer.

@@ -10,7 +10,7 @@
   <meta property="og:description" content="No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also an">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/hmw-tournament-conjecture-4-2.html">
-  <meta name="description" content="No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also an">
+  <meta name="description" content="Answered earlier by others (their claim). No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also an">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -152,9 +152,11 @@
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 217</p>
 <h1>Problem 217: Honest symmetric tournaments: Conjecture 4.2 of Hegarty, Martinsson and Wedin is false at four players</h1>
-<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>Hegarty, Martinsson and Wedin, 2018</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean"><code>Main.lean</code></a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &middot; <strong>Hegarty, Martinsson and Wedin, 2018</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/hmw-tournament-conjecture-4-2/Main.lean"><code>Main.lean</code></a></p>
 <section class="section-card"><h2>The question</h2>
 <p>Is the set of win probability vectors of symmetric, honest n-player tournaments given by the convex hull A*_n, for every n? (arXiv:1803.00823v1, Section 4, Conjecture 4.2.)</p></section>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>The open-math-agents registry (lefttosolve2) holds a disproof in Lean of the conjecture at four players, dated 27 November 2026 (<a href="https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-1803.00823.lean">proofs/arxiv-1803.00823.lean</a>); the statement file there credits tatashbar; we have not compiled it or checked it. Their matrix of winning chances has ties; our statement with strictly doubly monotonic chances is slightly more than theirs. Our answer came later, on 27 December 2026, and our search had missed it. Our own searches did not find this repository; we found it on 30 December 2026.</p></section>
 <section class="section-card"><h2>The answer</h2>
 <p>No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper&#x27;s question about the smallest winning probability of the best player.</p></section>
 <section class="section-card"><h2>What Lean checks</h2>

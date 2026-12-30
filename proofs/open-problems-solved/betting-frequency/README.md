@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. The open-math-agents registry (lefttosolve2), in a proof by an AI agent in Lean dated 28 November 2026 ([proofs/arxiv-1801.06737.lean](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-1801.06737.lean), credited there to ricnov), claims both conjectures of the paper; we have not compiled it or checked it. Our answer came later, on 26 December 2026, and our search had missed it. What this page adds is our own proof, checked in Lean, which does not need the two assumptions of the paper on gains, losses and the mean. Not counted as solved here.
+
 # Waiting longer before adjusting a bet never helps growth
 
 Does a bettor ever gain by adjusting the stake less often?

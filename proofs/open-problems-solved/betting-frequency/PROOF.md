@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. The open-math-agents registry (lefttosolve2), in a proof by an AI agent in Lean dated 28 November 2026 ([proofs/arxiv-1801.06737.lean](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-1801.06737.lean), credited there to ricnov), claims both conjectures of the paper; we have not compiled it or checked it. Our answer came later, on 26 December 2026, and our search had missed it. What this page adds is our own proof, checked in Lean, which does not need the two assumptions of the paper on gains, losses and the mean. Not counted as solved here.
+
 # Proof on paper
 
 **Theorem.** Let R(1), R(2), ... be i.i.d. vectors of gross returns of finitely many assets, 0 <= R_j <= M, one asset having R >= c > 0 (cash has R = 1). Let P_j be the product of n of them, W_w = sum w_j P_j the wealth after n periods of a holder who buys the weights w (w_j >= 0, sum 1) and does not trade, G_n = sup_w E log W_w. Then G_{n+1}/(n+1) <= G_n/n for n >= 1. Conjecture 1 is the case of cash and one bet, w = (1-K, K).

@@ -10,7 +10,7 @@
   <meta property="og:description" content="Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-34-learning-players-can-settle-where-changing-would-cost-nothing.html">
-  <meta name="description" content="Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open.">
+  <meta name="description" content="Answered earlier by others (their claim). Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -253,13 +253,15 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 34</p>
 <h1>Problem 34: Learning players can settle where changing would cost nothing</h1>
-<p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>D&#x27;Andrea, Gensbittel and Renault, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ew-nonstrict-limits/Main.lean">Main.lean</a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &middot; <strong>D&#x27;Andrea, Gensbittel and Renault, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ew-nonstrict-limits/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> Can players who learn from what paid settle where changing would cost them nothing?</div>
 <div class="chapter-box"><strong>Related to <a href="../chapters/learning.html">Chapter 11: Learning</a>.</strong> Shows that payoff-based exponential-weights learning can settle at non-strict profiles where deviating costs nothing.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Maurizio D'Andrea, Fabien Gensbittel and Jérôme Renault, Games played by Exponential Weights Algorithms, <a href="https://arxiv.org/abs/2407.06676">arXiv 2407.06676</a>, version 2 of 18 November 2026, page 23, Section 7, item 1 (the paper has appeared in <em>Mathematics of Operations Research</em>):</p>
 <blockquote class="exact-quote"><p>"1. What are the possible limits of the EW process? We have shown in Theorem 2 that any limit has to be a Nash Equilibrium with Equalizing Payoff. However, in all our examples all limits of EW processes are NEEP with maximal support. Does this property generalize to any game ? In particular, can a pure, but not strict, Nash equilibrium be a limit of a EW process ?"</p></blockquote>
 <p>A NEEP is an equilibrium in which each player earns the same with all actions they still use, whatever the others happen to play. It has maximal support if no other one uses all its actions and more.</p></section>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>A manuscript in the repository <a href="https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/cyclic-exponential-weights-moment-transition">EDGE-Public</a>, of 28 November 2026 (Theorem 3.2 and Proposition 3.3), claims that on every odd cycle of at least three players a pure equilibrium that is not strict, and whose support is smaller than that of another such equilibrium, is the limit with probability one. It is a written proof, without Lean, and we have not checked it. Our answer came later, on 26 December 2026, and our search had missed it.</p></section>
 <section class="section-card"><h2>The answer</h2>
 <p>The property does not hold in every game, and a pure equilibrium that is not strict can be a limit. In a game of four players with two actions each this happens with probability at least one half from a given start, although another equilibrium of the same kind uses more actions. Which limits are possible in all, the first question of the item, stays open.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
@@ -363,7 +365,7 @@ lemma mixed_nonneg (u : N → (∀ i, A i) → ℝ) (η : N → ℝ) (w0 : ∀ i
 <section class="section-card"><h2>What was known before</h2>
 <p>The model, the notion of a NEEP and the theorem that every limit is one are the work of the authors. In their Example 6, with two players, the limit always has maximal support. That play among three can circle ever closer to a corner is an old theme in the theory of evolution (rock, paper, scissors with losses larger than gains). Giannou, Vlatakis-Gkaragkounis and Mertikopoulos (<a href="https://arxiv.org/abs/2101.04667">arXiv 2101.04667</a>) show that such points are not stable when the rate of learning goes down over time; that does not rule out what we find at a fixed rate.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at the lists of papers of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal and the thesis of D'Andrea (2023). OpenAlex, Semantic Scholar and Google Scholar were not used.</p></section>
+<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at the lists of papers of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal and the thesis of D'Andrea (2023). OpenAlex, Semantic Scholar and Google Scholar were not used. These searches did not find this repository; we found it on 30 December 2026.</p></section>
 <section class="section-card"><h2>The proof</h2>
 <p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ew-nonstrict-limits/PROOF.md">PROOF.md</a>. An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>

@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. A manuscript in the repository [EDGE-Public](https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/second-statistic-auction-sharp-ratio) (in Chinese), of 25 November 2026, states the upper bound 1000000000000000/1646154911812389 (about 0.607476242), below ours (about 0.607476396), and a reduction from the mechanisms, which our entry leaves open. It is a written proof with exact rational certificates, without Lean, and we have not checked it. Our answer came later, on 26 December 2026, and our search had missed it. Not counted as solved here.
+
 # Problem 206 (Part): Tang and Wang (2026), Tightened Asymptotic Recurrence Certificate and Finite-`n` Certificates for SPA with Reserve
 
 **Paper:** Zhihao Gavin Tang and Shixin Wang, *Robust Mechanism Design with Anonymous Information*, `arXiv:2602.20429v3` (submitted 24 Feb 2026, updated 5 Nov 2026), Section 6.

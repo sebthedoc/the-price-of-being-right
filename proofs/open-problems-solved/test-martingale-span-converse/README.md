@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). That the conjecture fails without a condition, and holds when the null is convex, also for bettors who see less, was shown before us according to the Lean library [LMLExplore](https://github.com/LeanMachineLearning/LMLExplore/blob/main/LMLExplore/EValues/PowerOne/TestMartingale.lean) (15 November 2026; we have not compiled it). What we add is the case where every null law gives a positive probability to all that is possible under the alternatives, and the failure of the converse with the convex hull.
+
 # A fair bet against a mixture of models
 
 When can a fair bet expose a wrong family of models?
@@ -27,7 +29,7 @@ A test martingale for $\mathcal{P}$ is a bet that starts at $1$, never falls bel
 
 *Lean.* The file is [Main.lean](Main.lean), and the theorems to read are `conjecture_fails`, `converse_of_convex_any_filtration`, `converse_of_dominated` and `converse_with_hull_fails`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/test-martingale-span-converse/Main.lean`. Lean sets the logarithm of $0$ to $0$. This does no harm, since it also proves that the mean of the bet is $1$.
 
-*Known before.* The notions, the corollary and the conjecture are the work of the authors. The convex case follows in substance from the first half of their Remark 7.2. The examples, the case of absolute continuity, the written proof and the step to bettors who see less are ours.
+*Known before.* The notions, the corollary and the conjecture are the work of the authors. The convex case follows in substance from the first half of their Remark 7.2.
 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the twelve works that Semantic Scholar lists as citing it (by title, seven searched in the text), at later papers on such bets, at Crossref, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the article as printed. OpenAlex and Google Scholar were not used.
 

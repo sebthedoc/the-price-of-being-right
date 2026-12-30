@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). For independent and identically distributed observations without atoms, admissibility was proved before us, according to the Lean library [LMLExplore](https://github.com/LeanMachineLearning/LMLExplore/blob/main/LMLExplore/EValues/SubGaussian/AdmissibleEProcess.lean) (15 November 2026; we have not compiled it). Our statement is for the conditional reading. We have not checked whether either result implies the other.
+
 # The standard bet against small errors cannot be improved
 
 Can the standard bet against a claim of small errors be improved?

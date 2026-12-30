@@ -10,7 +10,7 @@
   <meta property="og:description" content="Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/problem-22-how-long-it-takes-until-players-agree-for-good.html">
-  <meta name="description" content="Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start.">
+  <meta name="description" content="Answered earlier by others (their claim). Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start.">
   <link rel="stylesheet" href="../style.css">
   <style>
 .badge {
@@ -253,13 +253,15 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
   <main>
 <p class="breadcrumb"><a href="../solved-problems.html">Open problems solved</a> / Problem 22</p>
 <h1>Problem 22: How long it takes until players agree for good</h1>
-<p class="problem-meta"><span class="badge badge-whole">whole</span> &middot; <strong>D&#x27;Andrea, Gensbittel and Renault, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ew-coordination-time/Main.lean">Main.lean</a></p>
+<p class="problem-meta"><span class="badge badge-earlier">answered earlier by others</span> &middot; <strong>D&#x27;Andrea, Gensbittel and Renault, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ew-coordination-time/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> How long until players who learn from each other agree for good?</div>
 <div class="chapter-box"><strong>Related to <a href="../chapters/not-corrected.html">Chapter 6: Why correction fails</a>.</strong> Proves finite expected time for exponential-weights learners to reach a strict equilibrium, measuring how long coordination failure persists.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Maurizio D'Andrea, Fabien Gensbittel and Jérôme Renault, Games played by Exponential Weights Algorithms, <a href="https://arxiv.org/abs/2407.06676">arXiv 2407.06676</a>, version 2 of 18 November 2026, page 23, Section 7, item 3 (the paper has appeared in <em>Mathematics of Operations Research</em>):</p>
 <blockquote class="exact-quote"><p>"More generally, in the class of strict coordination games, our results imply that there exists a random time <span class="math-inline">$T$</span> such that the players always play one of the strict Nash equilibria after stage <span class="math-inline">$T$</span>. Is it possible to have any quantitative estimate to bound <span class="math-inline">$T$</span> ? Is it true that <span class="math-inline">$T$</span> is integrable?"</p></blockquote>
 <p>We read "strict coordination games" as the strong coordination games of their Definition 4: every player gains if all do the same, and nobody gains anything otherwise.</p></section>
+<section class="section-card"><h2>Answered earlier</h2>
+<p>A manuscript in the repository <a href="https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/cyclic-exponential-weights-moment-transition">EDGE-Public</a>, of 28 November 2026, claims that the time has finite moments of every order in these games. It is a written proof, without Lean, and we have not checked it. Their bound has another form than ours: it grows more slowly when the starting chance of agreement is small, while ours tends to zero when that chance tends to one. Our answer came later, on 26 December 2026, and our search had missed it.</p></section>
 <section class="section-card"><h2>The answer</h2>
 <p>Both are true in these games: <span class="math-inline">$T$</span> has a finite average, and the average is at most a constant times <span class="math-inline">$1/q_0-1$</span>. Here <span class="math-inline">$q_0$</span> is the chance that in the first round all play the action on which they are most likely to agree.</p></section>
 <section class="section-card"><h2>What it means for prices and markets</h2>
@@ -359,7 +361,7 @@ lemma step_ineq (t : ℕ) (χ : (Fin t → A) → ℝ) (hχ : ∀ h, 0 ≤ χ h)
 <section class="section-card"><h2>What was known before</h2>
 <p>The model is the work of the authors, and so is the theorem that the players settle with probability one (their Theorem 3). Our proof starts from a step of theirs: in their Lemma 7 they follow the value <span class="math-inline">$1/\max_k\prod_i p_i(k)$</span> from stage to stage and show that it falls on average when it is large. Related work: Hirota (<a href="https://arxiv.org/abs/2611.20407">arXiv:2611.20407</a>, Remark A.2) bounds the chance that a learning rule with noise fails to settle on a given equilibrium of a game with two players, for small steps.</p></section>
 <section class="section-card"><h2>How we searched</h2>
-<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at the lists of citing works of Crossref, OpenCitations and Semantic Scholar, which are empty, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal. One work that a web search counts as citing the paper could not be identified. OpenAlex and Google Scholar gave no answers.</p></section>
+<p>Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at the lists of citing works of Crossref, OpenCitations and Semantic Scholar, which are empty, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal. One work that a web search counts as citing the paper could not be identified. OpenAlex and Google Scholar gave no answers. These searches did not find this repository; we found it on 30 December 2026.</p></section>
 <section class="section-card"><h2>The proof</h2>
 <p>It is written out for people in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/ew-coordination-time/PROOF.md">PROOF.md</a>. An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.</p></section>
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>

@@ -45,14 +45,15 @@
     "question": "Does a bettor ever gain by adjusting the stake less often?",
     "source": "Hsieh, Barmish and Gubner",
     "place": "American Control Conference, 2018, Conjecture 1",
-    "answer": "The conjecture is right: the longer a bettor must wait before adjusting the stake, the slower the best possible growth, or at most as fast.",
+    "answer": "The conjecture is right: the longer a bettor must wait before adjusting the stake, the slower the best possible growth, or at most as fast. Shown before us in the open-math-agents registry, on 28 November 2026 (their claim).",
     "theorems": [
       "BetFreq.conjecture_one",
       "BetFreq.conjecture_one_attained",
       "BetFreq.conjecture_four_one"
     ],
     "edition": "v53.15",
-    "part": false
+    "part": false,
+    "earlier": "open-math-agents (lefttosolve2), 28 November 2026, https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-1801.06737.lean"
   },
   {
     "name": "market-maker",
@@ -317,13 +318,14 @@
     "question": "How long until players who learn from each other agree for good?",
     "source": "D'Andrea, Gensbittel and Renault",
     "place": "arXiv 2407.06676, version 2, 2026, page 23, Section 7, item 3",
-    "answer": "Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start.",
+    "answer": "Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start. Shown before us in a manuscript of 28 November 2026 (their claim).",
     "theorems": [
       "exists_EWProcess",
       "lockTime_integrable"
     ],
     "edition": "v53.19",
-    "part": false
+    "part": false,
+    "earlier": "EDGE-Public manuscript, 28 November 2026, https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/cyclic-exponential-weights-moment-transition"
   },
   {
     "name": "gafni-yaish-pabga",
@@ -484,12 +486,13 @@
     "question": "Can players who learn from what paid settle where changing would cost them nothing?",
     "source": "D'Andrea, Gensbittel and Renault",
     "place": "arXiv 2407.06676, version 2, 2026, page 23, Section 7, item 1",
-    "answer": "Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open.",
+    "answer": "Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. A manuscript claimed this before us, on 28 November 2026.",
     "theorems": [
       "EWLimits.nonstrict_limit"
     ],
     "edition": "v53.21",
-    "part": true
+    "part": false,
+    "earlier": "EDGE-Public manuscript, 28 November 2026, https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/cyclic-exponential-weights-moment-transition"
   },
   {
     "name": "persuasion-by-parts-constant",
@@ -1043,7 +1046,7 @@
     "question": "Can the standard bet against a claim of small errors be improved?",
     "source": "Ramdas, Ruf, Larsson and Koolen",
     "place": "arXiv 2009.03167, version 3, 2022, end of Section 9, page 30",
-    "answer": "Yes, when each new observation, given those before it, takes no single value with positive probability: no other fair bet does at least as well always and better sometimes.",
+    "answer": "Yes, when each new observation, given those before it, takes no single value with positive probability: no other fair bet does at least as well always and better sometimes. For independent observations of one law this was claimed before us (LMLExplore, 15 November 2026).",
     "theorems": [
       "SubgaussianNonatomic.subgaussian_eprocess_admissible_one_step",
       "SubgaussianNonatomic.subgaussian_eprocess_admissible_one_step_randomized",
@@ -1129,7 +1132,7 @@
     "question": "When can a fair bet expose a wrong family of models?",
     "source": "Zhang, Ramdas and Wang",
     "place": "Annals of Statistics 52(5), 2024; arXiv 2305.16539, version 4, Section 7, page 28",
-    "answer": "Not as it stands: a bet can grow without limit against a mixture of the models it is fair for. If the family of models contains all its mixtures, the conjecture is right.",
+    "answer": "Not as it stands: a bet can grow without limit against a mixture of the models it is fair for. If the family of models contains all its mixtures, the conjecture is right. The first two statements were shown before us (LMLExplore, 15 November 2026).",
     "theorems": [
       "TestMartingale.converse_of_convex",
       "TestMartingale.converse_of_convex_any_filtration",
@@ -3386,7 +3389,7 @@
     "question": "In robust single-item mechanism design with a known second-highest order statistic (Tang and Wang 2026, Section 6), can the worst-case competitive-ratio upper bound rho* <= 1/1.646 (prior Lean certificate 10000/16461) be tightened toward the exact asymptotic optimum?",
     "source": "Tang and Wang",
     "place": "arXiv:2602.20429v3 (submitted 24 Feb 2026, updated 5 Nov 2026), Section 6",
-    "answer": "Part only (Lean-verified exact asymptotic and finite-n 2-level recurrence certificates yielding conditional/candidate upper bounds; the analytic global adversary reduction from general n to the 2-level adversary family is not yet proved on paper or formalized in Lean). Main.lean (Draft.lean, commit 43c50dff9, 242 lines, 11,145 bytes, Lean 4.36 + Mathlib, 9/9 theorems strictly standard axioms) proves that the explicit rational sequence sWeight (head m = 2..11, tail s_m = 1292309/2000000 + 8077/(12500 m) for m >= 12) lies in [0, 1] and satisfies the 2-level recurrence >= 3292309/2000000 (vCert = 1.6461545) for all integers m >= 2 and real t >= 0, with 2000000/3292309 < 10000/16461 < 1000/1646 (~0.607476394), closing 99.25% of the gap to v_2* ~ 1.646154911812. Companion LowerTW.lean (added in v53.77, commit cb43f6f2d, 540 lines, 25,949 bytes, STATEMENT_CHECK = PARTIAL | part, SECOND_SEARCH = YES, 20/20 theorems strictly standard axioms) adds phiN_ge_of_quad, exact n = 2 (v = 3/2, rhoLow 2 = 2/3) and exact n = 3 closed form (v_3* = 1 + 2/sqrt(13), reciprocal (13 - 2 sqrt(13))/9), rational certificates for n = 3 (15547/10000), n = 4 (1579419/1000000), n = 5 (796791/500000), and n = 10 (810307/500000), strict monotonicity and universal dominance of rhoLow n = sqrt(2n)/(sqrt(2n)+sqrt(n-1)) > 2 - sqrt(2), and the Poisson inequality sqrt(1 - exp(-lambda) - lambda exp(-lambda)) <= 1 - exp(-lambda). Mechanism-to-recurrence definitions, randomized-reserve minimax collapse, 2-point lower-bound construction, rhoLow_4_gt (verified numerically), explicit sCert_n in [0, 1] lemmas, and general-n global adversary minimization remain open.",
+    "answer": "Part only (Lean-verified exact asymptotic and finite-n 2-level recurrence certificates yielding conditional/candidate upper bounds; the analytic global adversary reduction from general n to the 2-level adversary family is not yet proved on paper or formalized in Lean). Main.lean (Draft.lean, commit 43c50dff9, 242 lines, 11,145 bytes, Lean 4.36 + Mathlib, 9/9 theorems strictly standard axioms) proves that the explicit rational sequence sWeight (head m = 2..11, tail s_m = 1292309/2000000 + 8077/(12500 m) for m >= 12) lies in [0, 1] and satisfies the 2-level recurrence >= 3292309/2000000 (vCert = 1.6461545) for all integers m >= 2 and real t >= 0, with 2000000/3292309 < 10000/16461 < 1000/1646 (~0.607476394), closing 99.25% of the gap to v_2* ~ 1.646154911812. Companion LowerTW.lean (added in v53.77, commit cb43f6f2d, 540 lines, 25,949 bytes, STATEMENT_CHECK = PARTIAL | part, SECOND_SEARCH = YES, 20/20 theorems strictly standard axioms) adds phiN_ge_of_quad, exact n = 2 (v = 3/2, rhoLow 2 = 2/3) and exact n = 3 closed form (v_3* = 1 + 2/sqrt(13), reciprocal (13 - 2 sqrt(13))/9), rational certificates for n = 3 (15547/10000), n = 4 (1579419/1000000), n = 5 (796791/500000), and n = 10 (810307/500000), strict monotonicity and universal dominance of rhoLow n = sqrt(2n)/(sqrt(2n)+sqrt(n-1)) > 2 - sqrt(2), and the Poisson inequality sqrt(1 - exp(-lambda) - lambda exp(-lambda)) <= 1 - exp(-lambda). Mechanism-to-recurrence definitions, randomized-reserve minimax collapse, 2-point lower-bound construction, rhoLow_4_gt (verified numerically), explicit sCert_n in [0, 1] lemmas, and general-n global adversary minimization remain open. A manuscript of 25 November 2026 states a smaller bound (their claim).",
     "theorems": [
       "TangWang2026.ratio_lt_prev",
       "TangWang2026.ratio_lt_tw",
@@ -3399,8 +3402,9 @@
       "TangWang2026.main_recurrence_bound"
     ],
     "edition": "v53.77",
-    "part": true,
-    "main": "Main.lean"
+    "part": false,
+    "main": "Main.lean",
+    "earlier": "EDGE-Public manuscript, 25 November 2026, https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/second-statistic-auction-sharp-ratio"
   },
   {
     "name": "sasaki-2026-self-confirming-similarity-collusion",
@@ -3682,14 +3686,15 @@
     "question": "Is the set of win probability vectors of symmetric, honest n-player tournaments given by the convex hull A*_n, for every n?",
     "source": "Hegarty, Martinsson and Wedin",
     "place": "arXiv:1803.00823v1, Section 4, Conjecture 4.2",
-    "answer": "No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player.",
+    "answer": "No. At n = 4 there is a symmetric, honest tournament with strictly doubly monotonic win probabilities in which the best player wins with probability below 1/4, so Conjecture 4.2 is false. This also answers, at n = 4, the paper's question about the smallest winning probability of the best player. Shown before us in the open-math-agents registry, on 27 November 2026 (their claim).",
     "theorems": [
       "HonestTournament.conjecture_4_2_false",
       "HonestTournament.best_player_below_quarter"
     ],
     "edition": "v53.83",
     "part": false,
-    "main": "Main.lean"
+    "main": "Main.lean",
+    "earlier": "open-math-agents (lefttosolve2), 27 November 2026, https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-1803.00823.lean"
   },
   {
     "name": "milevsky-salisbury-tontine-uniqueness",

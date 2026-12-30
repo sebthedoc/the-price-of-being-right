@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. A manuscript in the repository [EDGE-Public](https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/cyclic-exponential-weights-moment-transition), of 28 November 2026, claims that the time has finite moments of every order in these games. It is a written proof, without Lean, and we have not checked it. Their bound has another form than ours: it grows more slowly when the starting chance of agreement is small, while ours tends to zero when that chance tends to one. Our answer came later, on 26 December 2026, and our search had missed it. Not counted as solved here.
+
 # The lock-in time of exponential weights in strong coordination games is integrable
 
 Question: D'Andrea, Gensbittel, Renault, *Games played by Exponential Weights Algorithms*, arXiv 2407.06676v2, Section 7, item 3: "Is it possible to have any quantitative estimate to bound T? Is it true that T is integrable?" They write "strict coordination games"; read here as the strong coordination games of their Definition 4 and Theorem 3.

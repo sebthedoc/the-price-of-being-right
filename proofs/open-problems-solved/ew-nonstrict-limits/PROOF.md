@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others. A manuscript in the repository [EDGE-Public](https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/cyclic-exponential-weights-moment-transition), of 28 November 2026 (Theorem 3.2 and Proposition 3.3), claims that on every odd cycle of at least three players a pure equilibrium that is not strict, and whose support is smaller than that of another such equilibrium, is the limit with probability one. It is a written proof, without Lean, and we have not checked it. Our answer came later, on 26 December 2026, and our search had missed it. Not counted as solved here.
+
 # Proof: play by exponential weights can come to rest at a pure equilibrium that is not strict
 
 Written by an AI, 26 December 2026. The same proof is checked in `Main.lean`.

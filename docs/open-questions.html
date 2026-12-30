@@ -879,7 +879,7 @@
   </div>
   <h3>Tang and Wang (2026): tight ratio of SPA with reserve (known 2nd order statistic)</h3>
   <p class="oq-src"><strong>Source:</strong> Z. G. Tang and S. Wang, Robust Mechanism Design with Anonymous Information, arXiv:2602.20429v3, Sec. 6 (2026).</p>
-  <p><strong>Already done:</strong> Universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3). <strong>Part solved in v53.74 and upgraded in v53.77 as <a href="solved/tang-wang-tight.html">Problem 206 (Part)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, 9/9 std axioms) certifies <code>vCert = 3292309/2000000</code> for all <code>m &gt;= 2, t &gt;= 0</code>, yielding conditional bound <code>rho* &lt;= 2000000/3292309 &lt; 10000/16461</code>; companion <code>LowerTW.lean</code> (20/20 std axioms) adds exact <code>n = 2, 3</code> closed forms and rational certificates for <code>n = 4, 5, 10</code> (analytic global adversary reduction remains open).</p>
+  <p><strong>Already done:</strong> Universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3). <strong>Part solved in v53.74 and upgraded in v53.77 as <a href="solved/tang-wang-tight.html">Problem 206 (answered earlier)</a>:</strong> Lean 4.36 + Mathlib (<code>Main.lean</code>, 9/9 std axioms) certifies <code>vCert = 3292309/2000000</code> for all <code>m &gt;= 2, t &gt;= 0</code>, yielding conditional bound <code>rho* &lt;= 2000000/3292309 &lt; 10000/16461</code>; companion <code>LowerTW.lean</code> (20/20 std axioms) adds exact <code>n = 2, 3</code> closed forms and rational certificates for <code>n = 4, 5, 10</code> (analytic global adversary reduction remains open). A manuscript of 25 November 2026 in <a href="https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/second-statistic-auction-sharp-ratio">EDGE-Public</a> states a smaller bound and the reduction from the mechanisms (their claim, not checked by us; found on 30 December 2026). Problem 206 is not counted as solved.</p>
   <p><strong>Still open:</strong> Determine the exact tight worst-case ratio rho* and formalize in Lean 4.</p>
 </article>
 <article class="oq-card" data-tier="2" data-search="t2-50 zachariadis and yang (2026): bundle-recombining double auction ex-ante rate ch. 12 partial k. e. zachariadis and y. yang, the value of recombining bundles in double auctions, arxiv:2608.06134v4, oa.5.4, p. 65 (2026). positive-part reading refuted; one-good net reading proved on paper (lean checks helper steps only). net reading across the entire bounded reporting box for multi-good rules.">
@@ -1550,7 +1550,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.247, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.248, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 
