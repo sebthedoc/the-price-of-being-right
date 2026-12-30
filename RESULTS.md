@@ -2,7 +2,7 @@
 
 ## Flagship results
 
-One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and four (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; and the Shapley network design lower bound) have Lean proofs. The other three are written proofs: for two of them Lean checks only finite computations, not the main statement, and one has no Lean. The checks were made by AI; no human referee has examined these results.
+One main result and seven further flagship results. Of these eight, 4 answer their question in full and 4 in part. One is checked in Lean in part, and five (Hashemi, Conjecture 4.1 and Remark 4.2; Chares’s conjecture on the p-norm cone; Puccetti and Wang, where the Wang-Wang theorem is assumed; the Shapley network design lower bound; and the list edge-colouring family) have Lean proofs. The other two are written proofs: Lean checks only finite computations for them, not the main statement. The checks were made by AI; no human referee has examined these results.
 
 ### Main result
 
@@ -32,7 +32,7 @@ Answered in part. Written proof; Lean checks only finite computations, not the m
 
 The List Edge-Coloring Conjecture holds for an infinite family of regular graphs, one for every odd prime.
 
-Answered in part. Written proof, no Lean. Question: Vizing, 1976; Bollobás and Harris, 1985. The general conjecture remains open.
+Answered in part. Lean proof of the family result. Question: Vizing, 1976; Bollobás and Harris, 1985. The cases p = 3 and p = 5 were already covered by Schauz's computation (2017). The general conjecture remains open.
 
 [Page](docs/solved/list-edge-coloring-conjecture.html), [GitHub](https://github.com/sebthedoc/list-edge-coloring-gp), [Zenodo](https://doi.org/10.5281/zenodo.25774111)
 

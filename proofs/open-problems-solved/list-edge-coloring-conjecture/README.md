@@ -3,9 +3,9 @@
 Unconditional new infinite family for the List Edge-Coloring Conjecture (Vizing 1976; Bollobas-Harris 1985; Galvin 1995, JCTB 63(1), 153-158) and its stronger online edge-paintability and Alon-Tarsi line-graph forms.
 
 - Problem number: 299 (`part`, `math.CO`, Sig 5/5)
-- Edition: `v53.235` (30 December 2026, 00:27 UTC)
+- Edition: `v53.235` (30 December 2026); Lean file and corrections in `v53.240`
 - Audit: `swarm6/gate/list-edge-coloring/GATE.md` (verdict `PASS`, ledger `V-11346`)
-- Formalization status: analytic proofs audited line by line, exact integer and exact cyclotomic-polynomial `Z[omega_p][x_0, ..., x_{p-1}]` verification (zero floating point), and full `G_3` / `G_5` one-factorization and Quantitative Combinatorial Nullstellensatz enumeration; no Lean 4 formalization in this folder yet.
+- Formalization status: proved in Lean 4 (`ListEdge.lean`, see `STATEMENT.md`); the Pfaffian-sign identity of the written report is not checked in Lean.
 
 ## Result
 
@@ -28,7 +28,8 @@ The proof combines two self-contained parts:
 
 ## Scope and Verification Highlights
 
-- At the single base prime `p = 3`, `C_3 = K_3`, so `G_3 = G_{{1, 2}}` is isomorphic to the regular octahedron `K_{2,2,2}` (covered by Ellingham-Goddyn 1996 and Jafari's `G_D` family, arXiv:2608.22895v2). For every odd prime `p >= 5`, `G_p` has clique number `omega(G_p) = 4 < p <= omega(G_D)`, contains `K_{3,3}` and vertex-disjoint odd cycles, and lies strictly outside Jafari's `G_D` and `H_E` families, Galvin (1995), Ellingham-Goddyn (1996), Plantholt (1999), and Peterson-Woodall (1999).
+- Lean 4 with Mathlib v4.36.0 checks that for every odd prime p the graph G_p = (C_p ⊔ C_p) ∪ (K_{p,p} − M_0) is (p+1)-regular on 2p vertices and satisfies AT(L(G_p)) = χ'_P(G_p) = χ'_l(G_p) = χ'(G_p) = p+1, and that W(1,b) = 0 for 2 ≤ b ≤ p−2, W(1,p−1) = W(1,1) = Ω_p and Ω_p ≡ (p−1)/2 (mod p); the proof uses only the axioms propext, Classical.choice and Quot.sound. For the colouring result Lean uses its own vertex-sign argument and does not check the paper's Pfaffian-sign identity S(G_p) ≡ −2Ω_p (mod p). The cases p = 3 and p = 5 were already covered by Schauz's computation on graphs with at most 10 vertices; the general List Edge-Coloring Conjecture is not settled.
+- Prior work: U. Schauz, arXiv:1705.00484 (2017), ran the sign-sum test on all regular graphs with at most 10 vertices, so G_3 (6 vertices) and G_5 (10 vertices) were already covered by that computation (our gate's reading of the paper and its own sum; the program was not rerun). The first case not covered by it is p = 7. What is new here is the uniform statement for every odd prime; we found no earlier proof of it (arXiv, Zenodo, DataCite, GitHub and web searches, 30 December 2026; not exhaustive).
 - Independent verification in `GATE.md` confirmed `G_3` (`S(G_3) = -2`, `[prod x_e^3] P_{L(G_3)} = -48 = 4! * (-2)`), full enumeration of `G_5` (144 perfect matchings, 3,856 unordered 1-factorizations, `S(G_5) = +416 = 1 mod 5`, `T(G_5) = +6 = 1 mod 5`, and `[prod x_e^5] P_{L(G_5)} = +299,520 = 6! * 416 != 0` over all 2,776,320 proper 6-edge-colorings), exact `W(1, b)` and `Omega_p` for `p = 3, 5, 7, 11, 13, 17` (`Omega_{17} = -335,997`, `|B(1, 1)| = 56,397,321`, `W(1, 2..8) = 0`), exact `S(F_p)` counts `N(0), N(1)` for `p = 3, 5, 7, 11, 13`, and exact symbolic multivariate polynomial identities over `Z[omega_p][x_0, ..., x_{p-1}]` for `p = 3, 5, 7`.
 - The general List Edge-Coloring Conjecture remains open (including `K_{50}` among even complete graphs).
 
@@ -36,11 +37,11 @@ The proof combines two self-contained parts:
 
 - The general List Edge-Coloring Conjecture `chi'_l(G) = chi'(G)` for all loopless multigraphs `G`.
 - Even complete graphs starting at `K_{50}` (open even orders below 150: 50, 56, 64, 76, 92, 116, 120, 124, 144).
-- A Lean 4 formalization of Theorem 1 and Corollary 2.
 
 ## Files
 
-- `PROOF_REDUCTION.md`: public copy of `.rct-incoming/hunter-m5-list-edge-coloring/REPORT.md` (SHA-256 `ab4cd09bc15333815dab6cedca25adb1b12e97cda276431e719fbb0190be1e7e`), annotated with the two non-blocking audit notes from `GATE.md`.
-- `PROOF_OMEGA.md`: public copy of `.rct-incoming/hunter-m5-list-edge-omega-p/REPORT.md` (SHA-256 `e722fab0fd024c880ba5464d1dc77846cb182f381d944c51f7a9bc11c2086f9c`), annotated with the `p = 3` scope note from `GATE.md`.
+- `ListEdge.lean` (imports Mathlib only) and `STATEMENT.md`.
+- `PROOF_REDUCTION.md`: the written reduction, as in the companion package, with a prior-work note.
+- `PROOF_OMEGA.md`: written proof of Theorem 1 and Corollary 2.
 
 Companion package: [github.com/sebthedoc/list-edge-coloring-gp](https://github.com/sebthedoc/list-edge-coloring-gp) (Zenodo DOI [10.5281/zenodo.25774111](https://doi.org/10.5281/zenodo.25774111)).

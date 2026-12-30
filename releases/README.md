@@ -371,3 +371,4 @@ Edition `v49.0` took the version numbers out of the names of the PDFs, because t
 - [RELEASE_NOTES_v53.237.md](RELEASE_NOTES_v53.237.md) (30 December 2026): Problem 301 (`giles-reisinger-2012-conjecture-2-1`, `whole`, written proof only, not checked in Lean, Sig 3/5).
 - [RELEASE_NOTES_v53.238.md](RELEASE_NOTES_v53.238.md) (30 December 2026): Problem 254 (`cardaliaguet-delarue-2022-two-state-criterion`) revised, Lean files added, earlier work by Bae stated.
 - [RELEASE_NOTES_v53.239.md](RELEASE_NOTES_v53.239.md) (30 December 2026): correction on Question 15 (Problem 298, answered earlier); Lean files for Problems 298, 291 and 297.
+- [RELEASE_NOTES_v53.240.md](RELEASE_NOTES_v53.240.md) (30 December 2026): Lean file for Problem 299; prior work on p = 3 and 5 stated.

@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.240, 30 December 2026, 13:55 UTC
+
+Edition v53.240: Problem 299 (list edge-colouring, the family G_p): now checked in Lean 4, except the Pfaffian-sign step of the written reduction. Correction: p = 3 and p = 5 were already covered by Schauz's computation (arXiv:1705.00484), so the earlier statement that G_p is outside all previously known families for p >= 5 was too strong; the first case not covered by it is p = 7. An earlier draft of the written reduction is replaced by the correct version. [Release notes](RELEASE_NOTES_v53.240.md)
+
 ## v53.239, 30 December 2026, 13:33 UTC
 
 Edition v53.239: Correction: Question 15 on hereditary convexity was answered earlier by Zhen Wang (Zenodo, 29 December 2026), about 19 hours before our release. Problem 298 moves to "answered earlier by others" and leaves the flagship list; our further results (Ball's 1-body condition, all linear images, ellipsoids) stay, now checked in Lean. Puccetti-Wang (Problem 291): Lean checks part of the result, assuming the Wang-Wang theorem, and does not solve the open problem; an unproved sentence, a wrong table entry and an incomplete reason are corrected. Problem 297 (Shapley network design): the lower bound on the price of stability, about 2.396, is now proved in Lean 4, adapted from TruthMines by tomato414941; an unsupported earlier bound and an unpublished optimality certificate are removed.
@@ -20,7 +24,7 @@ Edition v53.236: New problem 300 (solved in part; math.FA / econ.TH, Sig 2/5), a
 
 ## v53.235, 30 December 2026, 00:27 UTC
 
-Edition v53.235: New problem 299 (solved in part; math.CO, Sig 5/5): unconditional new infinite family for the List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin 1995, JCTB 63(1), 153-158): for every odd prime p, G_p = (C_p disjoint union C_p) union (K_{p,p} - M_0) is Class 1 and satisfies AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1. Proves S(G_p) = T(G_p) = -2 * Omega_p (mod p) via weighted Burnside, W(1, b) = 0 over Z (2 <= b <= p - 2), W(1, p - 1) = W(1, 1) = Omega_p, and Omega_p = (p - 1)/2 (mod p) via Jacobi complementary minors, Galois invariance, and Wilson's theorem. Strictly outside prior families for all p >= 5 (G_3 = K_{2,2,2}); general List Edge-Coloring Conjecture remains open (including K_{50}). Audited in GATE.md (verdict PASS, ledger V-11346; exact Z[omega_p] and full G_5 enumeration verified; no Lean 4 yet); counts: 285 solved (194 in full, 91 in part; 288 entries, 28 disagreements unchanged). [Release notes](RELEASE_NOTES_v53.235.md)
+Edition v53.235: New problem 299 (solved in part; math.CO, Sig 5/5): unconditional new infinite family for the List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin 1995, JCTB 63(1), 153-158): for every odd prime p, G_p = (C_p disjoint union C_p) union (K_{p,p} - M_0) is Class 1 and satisfies AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1. Proves S(G_p) = T(G_p) = -2 * Omega_p (mod p) via weighted Burnside, W(1, b) = 0 over Z (2 <= b <= p - 2), W(1, p - 1) = W(1, 1) = Omega_p, and Omega_p = (p - 1)/2 (mod p) via Jacobi complementary minors, Galois invariance, and Wilson's theorem. p = 3 and 5 were already covered by Schauz's computation (arXiv:1705.00484; corrected in v53.240); general List Edge-Coloring Conjecture remains open (including K_{50}). Audited in GATE.md (verdict PASS, ledger V-11346; exact Z[omega_p] and full G_5 enumeration verified; no Lean 4 yet); counts: 285 solved (194 in full, 91 in part; 288 entries, 28 disagreements unchanged). [Release notes](RELEASE_NOTES_v53.235.md)
 
 ## v53.234, 30 December 2026, 00:08 UTC
 

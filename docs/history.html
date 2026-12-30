@@ -68,6 +68,17 @@
       <!-- Release publishers: write 1-3 plain-English sentences explaining what changed scientifically and why it matters.
            Keep raw file counts, line counts, and SHA-256 digests out of this page; link to releases/RELEASE_NOTES_vX.Y.md on GitHub.
            Use subtle .rtag category pills (Lean proofs, Disagreement found, Empirical test, Open problems, Site & docs) and exact UTC timestamps. -->
+        <article class="release-card" id="v53-240">
+      <div class="release-head">
+        <div>
+          <h2>v53.240</h2>
+          <p class="release-time">30 December 2026, 13:55 UTC</p>
+        </div>
+        <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
+      </div>
+      <p class="release-body">Problem 299 (list edge-colouring, the family G_p): now checked in Lean 4, except the Pfaffian-sign step of the written reduction. Correction: p = 3 and p = 5 were already covered by Schauz's computation (arXiv:1705.00484), so the earlier statement that G_p is outside all previously known families for p >= 5 was too strong; the first case not covered by it is p = 7. An earlier draft of the written reduction is replaced by the correct version.</p>
+      <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.240.md">Release notes</a><span>&middot;</span><a href="solved/list-edge-coloring-conjecture.html">Problem 299</a></p>
+    </article>
         <article class="release-card" id="v53-239">
       <div class="release-head">
         <div>
@@ -120,7 +131,7 @@
         </div>
         <div class="release-pills"><span class="pill pill-open">Open problems</span></div>
       </div>
-      <p class="release-body">New problem 299 (solved in part; math.CO, Sig 5/5): unconditional new infinite family for the List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin 1995): for every odd prime p, the simple (p + 1)-regular two-layer graph G<sub>p</sub> = (C<sub>p</sub> &sqcup; C<sub>p</sub>) &cup; (K<sub>p,p</sub> &minus; M<sub>0</sub>) on 2p vertices is Class 1 and satisfies AT(L(G<sub>p</sub>)) = &chi;&prime;<sub>P</sub>(G<sub>p</sub>) = &chi;&prime;<sub>l</sub>(G<sub>p</sub>) = &chi;&prime;(G<sub>p</sub>) = p + 1. The two-part proof establishes S(G<sub>p</sub>) = T(G<sub>p</sub>) = &minus;2 &Omega;<sub>p</sub> (mod p) via weighted Burnside, and proves W(1, b) = 0 over Z (2 &le; b &le; p &minus; 2), W(1, p &minus; 1) = W(1, 1) = &Omega;<sub>p</sub>, and &Omega;<sub>p</sub> = (p &minus; 1)/2 (mod p) via Jacobi complementary minors, Galois invariance, and Wilson&rsquo;s theorem. Strictly outside prior families for all odd primes p &ge; 5 (at p = 3, G<sub>3</sub> coincides with the octahedron K<sub>2,2,2</sub>); the general List Edge-Coloring Conjecture remains open (including K<sub>50</sub>). Audited in GATE.md (verdict PASS, ledger V-11346; exact Z[&omega;<sub>p</sub>] and full G<sub>5</sub> enumeration verified; no Lean 4 yet); counts: 285 solved (194 in full, 91 in part; 288 entries, 28 disagreements unchanged).</p>
+      <p class="release-body">New problem 299 (solved in part; math.CO, Sig 5/5): unconditional new infinite family for the List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin 1995): for every odd prime p, the simple (p + 1)-regular two-layer graph G<sub>p</sub> = (C<sub>p</sub> &sqcup; C<sub>p</sub>) &cup; (K<sub>p,p</sub> &minus; M<sub>0</sub>) on 2p vertices is Class 1 and satisfies AT(L(G<sub>p</sub>)) = &chi;&prime;<sub>P</sub>(G<sub>p</sub>) = &chi;&prime;<sub>l</sub>(G<sub>p</sub>) = &chi;&prime;(G<sub>p</sub>) = p + 1. The two-part proof establishes S(G<sub>p</sub>) = T(G<sub>p</sub>) = &minus;2 &Omega;<sub>p</sub> (mod p) via weighted Burnside, and proves W(1, b) = 0 over Z (2 &le; b &le; p &minus; 2), W(1, p &minus; 1) = W(1, 1) = &Omega;<sub>p</sub>, and &Omega;<sub>p</sub> = (p &minus; 1)/2 (mod p) via Jacobi complementary minors, Galois invariance, and Wilson&rsquo;s theorem. p = 3 and 5 were already covered by Schauz&rsquo;s computation (arXiv:1705.00484; corrected in v53.240); the general List Edge-Coloring Conjecture remains open (including K<sub>50</sub>). Audited in GATE.md (verdict PASS, ledger V-11346; exact Z[&omega;<sub>p</sub>] and full G<sub>5</sub> enumeration verified; no Lean 4 yet); counts: 285 solved (194 in full, 91 in part; 288 entries, 28 disagreements unchanged).</p>
       <p class="release-links"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/RELEASE_NOTES_v53.235.md">Release notes</a><span>&middot;</span><a href="solved/list-edge-coloring-conjecture.html">Problem 299</a></p>
     </article>
         <article class="release-card" id="v53-234">
