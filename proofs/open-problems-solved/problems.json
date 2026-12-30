@@ -2895,10 +2895,12 @@
     "question": "Can an auction of several objects be efficient and honest when what a bidder would pay depends on the money left?",
     "source": "Malik and Mishra",
     "place": "Journal of Economic Theory 191 (2021), 105128, Remark 1 on page 26 of arXiv:2009.12114v1",
-    "answer": "For two bidders the authors' conjecture is right: the impossibility does not hold. For any number of objects from two up we give one preference and an auction with all four properties. Three bidders with more than two objects stay open.",
+    "answer": "For two bidders the authors' conjecture is right: the impossibility does not hold. For any number of objects from two up we give one preference and an auction with all four properties. For three bidders with more than two objects only some cases are settled.",
     "theorems": [
       "MalikMishraTwo.exists_desirable_two_agents",
-      "MalikMishraTwo.impossibility_fails_two_agents"
+      "MalikMishraTwo.impossibility_fails_two_agents",
+      "ThreeBidders.no_desirable_wp",
+      "ThreeBidders.necessary_balance"
     ],
     "edition": "v53.41",
     "part": true,
