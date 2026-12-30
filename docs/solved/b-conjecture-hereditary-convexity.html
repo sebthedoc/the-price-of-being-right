@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.234. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 298: Disproof of hereditary convexity for even C2 log-concave measures (Question 15 / q:ce)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 298: Disproof of hereditary convexity for even C2 log-concave measures (Question 15 / q:ce)">
+  <meta property="og:description" content="Solved in part (independently audited, verdict PASS, ledger V-11345, no Lean 4 formalisation yet): disproves hereditary convexity (Question 15 / q:ce of Cordero-Erausquin and Eskenazis arXiv:2506.16941v1, cited as Question 16 in arXiv:2602.23350v2), even modulo GL_n(R), via Ball's 1-body ellipsoid obstruction.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/b-conjecture-hereditary-convexity.html">
+  <meta name="description" content="Solved in part (independently audited, verdict PASS, ledger V-11345, no Lean 4 formalisation yet): disproves hereditary convexity (Question 15 / q:ce of Cordero-Erausquin and Eskenazis arXiv:2506.16941v1, cited as Question 16 in arXiv:2602.23350v2), even modulo GL_n(R), via Ball's 1-body ellipsoid obstruction.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 298</nav>
+<h1>Problem 298: Disproof of hereditary convexity for even C<sup>2</sup> log-concave measures (Question 15 / q:ce)</h1>
+<p class="problem-meta"><span class="badge badge-part">part</span> &middot; math.PR / math.MG &middot; Sig 5/5 &middot; Edition v53.234 (30 December 2026) &middot; Audited, verdict PASS, ledger V-11345 &middot; Exact rational &amp; 60-digit mpmath verified; no Lean 4 formalisation yet</p>
+<section class="section-card"><h2>The question</h2>
+<p>In Cordero-Erausquin and Eskenazis (arXiv:2506.16941v1, June 2025, Section 4.1, Definition 8, eq. (59)), an even log-concave measure &mu; on R<sup>n</sup> with C<sup>2</sup> density exp(&minus;W) is called hereditarily convex if an improved Brascamp-Lieb inequality holds for every even probability measure &nu; that is log-concave with respect to &mu; and every even smooth function u with L<sub>&mu;</sub> u in L<sub>2</sub>(&nu;). Question 15 (label <code>q:ce</code>, p. 24 of arXiv:2506.16941v1; cited as Question 16 in Armeniakos and Ulivelli, arXiv:2602.23350v2, p. 3) asks whether every even log-concave measure supported on R<sup>n</sup> with C<sup>2</sup> smooth density is hereditarily convex. This was studied as a sufficient route toward the strong dimensional Brunn-Minkowski condition and the (B)-conjecture.</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>The complete report is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/b-conjecture-hereditary-convexity/PROOF.md">PROOF.md</a>. The answer to Question 15 (<code>q:ce</code>) is no, in full generality and even modulo invertible linear transformations S &isin; GL<sub>n</sub>(R):</p>
+<ul>
+<li>Theorem 1 (Ball's 1-body obstruction): For n &ge; 2, if an even log-concave probability measure &mu; on R<sup>n</sup> with C<sup>2</sup> density f(x) = exp(&minus;W(x)) is hereditarily convex, then Ball's 1-body K<sub>1</sub>(f) = {u &isin; R<sup>n</sup> : &int;<sub>0</sub><sup>&infin;</sup> exp(&minus;W(t u)) dt &ge; 1} must be a Euclidean ball centered at the origin. Consequently, S<sub>#</sub>&mu; is hereditarily convex for some S &isin; GL<sub>n</sub>(R) only if K<sub>1</sub>(f) is an origin-centered ellipsoid.</li>
+<li>Corollary 2 (explicit disproof even modulo GL<sub>2</sub>(R)): For every even integer p &ge; 4 and every &epsilon; &ge; 0, the D<sub>4</sub>-symmetric even C<sup>&infin;</sup> strictly log-concave potential W(x, y) = (&epsilon;/2)(x<sup>2</sup> + y<sup>2</sup>) + x<sup>p</sup> + y<sup>p</sup> fails hereditary convexity for every S &isin; GL<sub>2</sub>(R). The same one-dimensional limit also refutes the restricted conditioned-measure version d&eta; = &mu;(K)<sup>&minus;1</sup> 1<sub>K</sub> d&mu; on compact origin-symmetric C<sup>&infin;</sup><sub>+</sub> convex bodies K noted in arXiv:2602.23350v2.</li>
+<li>Exact rational witnesses (degenerate line limit &epsilon; = 0, m = 1/2, &psi;(x, y) = 2 y<sup>2</sup> &minus; x y): for p = 6, LHS = 254/13, RHS = 3364/169, RHS &minus; LHS = 62/169 &gt; 0; for p = 8, LHS = 5102/257, RHS = 1331716/66049, RHS &minus; LHS = 20502/66049 &gt; 0.</li>
+<li>Smooth, full-support, strictly log-concave witness: for W(x, y) = (1/200)(x<sup>2</sup> + y<sup>2</sup>) + x<sup>6</sup> + y<sup>6</sup>, &Psi;(x, y) = 5000 (y &minus; x/2)<sup>2</sup> + (1/200)(x<sup>2</sup> + y<sup>2</sup>), and &psi;(x, y) = 2 y<sup>2</sup> &minus; x y, 60-digit mpmath quadrature gives LHS = 19.53448039240312, RHS = 19.79244098949548, and RHS &minus; LHS = +0.25796059709236 &gt; 0 on 64&times;48 [0, 3.0] &times; [&minus;11, 11] (converged 96&times;72 and 120&times;96 gap +0.2579605970924689958... &gt; 0).</li>
+<li>Compact C<sup>&infin;</sup><sub>+</sub> ellipse witness: d&eta; = &mu;(K)<sup>&minus;1</sup> 1<sub>K</sub> d&mu; on K = {(x/50)<sup>2</sup> + ((y &minus; x/2)/0.005)<sup>2</sup> &le; 1} gives RHS &minus; LHS = +0.261158786514765 &gt; 0.</li>
+</ul>
+</section>
+<section class="section-card"><h2>What remains open</h2>
+<p>This result disproves hereditary convexity (Question 15 / <code>q:ce</code>) and does not disprove the original (B)-conjecture itself. The original (B)-conjecture remains a separate problem (listed as open in dimensions n &ge; 3 in the report; the independent gate audit notes OpenAI's 23 September 2026 preprint and Lean 4 formalization "The logarithmic Brunn-Minkowski conjecture", <code>github.com/openai/math</code>, Family 091, <code>LogBrunnMinkowski.lean</code>, mentioned on p. 5 of arXiv:2611.08283v1 and extended in arXiv:2610.10152v2, which derives the scalar-dilation (B)-conjecture via Saroglou's transfer theorem without touching hereditary convexity). The strong dimensional Brunn-Minkowski condition (eq. (3) of arXiv:2602.23350v2), gauge-adapted weakenings of hereditary convexity, and a Lean 4 formalization of Theorem 1 and Corollary 2 remain open.</p>
+</section>
+<section class="section-card"><h2>Verification</h2>
+<p>Independently audited in <code>swarm6/gate/b-conjecture-2004/GATE.md</code> (verdict <code>PASS</code>, 30 December 2026) and recorded in <code>verification/ledger/</code> as <code>V-11345</code>. Direct LaTeX and compiled-PDF audits verified arXiv:2506.16941v1, arXiv:2602.23350v2, and arXiv:2611.08283v1, and live archive checks through 30 December 2026 across arXiv (including arXiv:2610.34289, arXiv:2610.21669v2, arXiv:2605.02747v2, arXiv:2608.08472v1, and arXiv:2610.10152v2), Hexagon Math, Zenodo API, <code>github.com/openai/math</code>, and Palomar Registry found no prior resolution of <code>q:ce</code>. Every proof step, exact rational identity, and 60-digit mpmath Gauss-Legendre witness was re-verified from scratch. No Lean 4 formalization exists yet.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="anshelevich-shapley-pos.html"><span>Previous</span>&larr; 297. Undirected Shapley network design Price of Stability lower bound (5-chord gadget p5_34543)</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.234, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
