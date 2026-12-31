@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.249. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 303: stable sets of constant-sum games, two partial results</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 303: stable sets of constant-sum games, two partial results">
+  <meta property="og:description" content="Two partial results on stable sets of constant-sum games, checked in Lean. The question whether every such game has one stays open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/vnm-stable-sets-two-partial-results.html">
+  <meta name="description" content="Two partial results on stable sets of constant-sum games, checked in Lean. The question whether every such game has one stays open.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 303</nav>
+<h1>Problem 303: Stable sets of constant-sum games: two partial results</h1>
+<p class="problem-meta"><span class="badge badge-part">part only</span> &middot; cooperative game theory &middot; Edition v53.249 (31 December 2026) &middot; Lean</p>
+<section class="section-card"><h2>The question</h2>
+<p>Does every superadditive constant-sum game have a von Neumann-Morgenstern stable set? It is open whether every superadditive constant-sum game has a stable set. F. Forgó (Acta Oeconomica 54(1), 2004, p. 84) writes: "No one could prove or disprove the original conjecture of von Neumann and Morgenstern that every constant-sum game has at least one stable set." Yuan and Sun (hexagonmath.org/2612.02430v1, December 2026, Section 8) write that their theorem "does not decide existence for arbitrary constant-sum games without a payment constraint."</p>
+</section>
+<section class="section-card"><h2>What is proved</h2>
+<p>Part only. The question remains open; two special cases are proved.</p>
+<p>1. Six players, nearly equal coalition values. Take a zero-normalised superadditive constant-sum game on six players with v(N) = 1. Suppose every two-player coalition is worth within ε of a, and every three-player coalition within ε of b or of 1−b, where 0 &lt; a ≤ 1/15, ε ≤ a/30 and b+ε ≤ 1/2. Then the game has a stable set.</p>
+<p>2. Five or more players, near a symmetric game. For every n ≥ 5 one explicit finite set of payoff vectors is stable for all zero-normalised constant-sum games with v(N) = 1 in which the value of each coalition S of 2 to n−2 players differs from |S|/n by less than 1/(n(n−1)²). The set consists of all permutations of (0, m, ..., m)/m² and of (m−2, m−1, ..., m−1, m, m)/m², where m = n−1. Superadditivity is not assumed here.</p>
+<p>For four players an explicit finite stable set on a region of games was already given by von Neumann and Morgenstern (Theory of Games and Economic Behavior, 3rd ed., pp. 321 to 329, as reported by Lucas and Michaelis, SIAM Journal on Algebraic and Discrete Methods 3(4), 1982, Section 4.4).</p>
+</section>
+<section class="section-card"><h2>What is checked, and what is not</h2>
+<p>Both statements are checked in Lean 4 with Mathlib (standard axioms only: propext, Classical.choice, Quot.sound). The proofs and the checks were produced by AI agents; no person has reviewed them. The Lean files are the only written proof published here. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/vnm-stable-sets-two-partial-results/Statement.lean">Statement.lean</a> restates both results with the definitions written out; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/vnm-stable-sets-two-partial-results/KAll.lean">KAll.lean</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/vnm-stable-sets-two-partial-results/AStarN.lean">AStarN.lean</a> hold the main theorems.</p>
+</section>
+<section class="section-card"><h2>Prior work</h2>
+<p>On 31 December 2026 we searched Google (English and Russian), zbMATH, the arXiv API, DataCite, Zenodo and public code collections on GitHub, and read parts of the older literature on finite and symmetric stable sets. We found no earlier statement of these two results and nothing stronger. Several older works could not be read in full: Sokolina 1985 and 1986 (summaries only; her sets are the closest to the constructions behind result 1), Lucas 1992 (Handbook of Game Theory, chapter 17; snippets only), Michaelis 1981 (thesis) and Lucas et al., Cornell TR 523. Symmetric games inside result 1 may have older solutions; this was not checked. We therefore make no claim of priority.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="su-guan-zou-hu-weak-n-convex-separation.html"><span>Previous</span>&larr; 302. Su, Guan, Zou and Hu</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.249, 31 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

@@ -539,13 +539,13 @@ Report:      ten lines: verdict, what is weak,
 <p>Every section that shipped in <code>v51.2</code> matched the handed-over files byte for byte, verifiable via <code>python3 verification/ledger/ledger.py show chapter:monograph/fast-moves</code> (record <code>V-09089</code>). Yet the same run exposes an honest tradeoff of moving from brief to publication in under two hours: sentences edited after the cold reader's final pass were not re-read by a third session. Rather than hiding that gap, the handover notes it explicitly and the ledger records the chapter as "repaired, not read again".</p>
 <p>Across the whole project, resource consumption has been substantial, though the accounting requires careful interpretation:</p>
 <div class="table-wrap"><table class="stack">
-<thead><tr><th></th><th>Up to <code>v40.1</code></th><th>In all, up to 30 December 2026 at 17:02:31 UTC</th></tr></thead>
+<thead><tr><th></th><th>Up to <code>v40.1</code></th><th>In all, up to 31 December 2026 at 09:43:38 UTC</th></tr></thead>
 <tbody>
-<tr><td>Tokens</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>about 15.3 billion</td><td><span class="phone-label">In all, up to 30 December 2026 at 17:02:31 UTC: </span>about 35.2 billion</td></tr>
-<tr><td>Hours of agent time</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>35,800</td><td><span class="phone-label">In all, up to 30 December 2026 at 17:02:31 UTC: </span>44,470</td></tr>
+<tr><td>Tokens</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>about 15.3 billion</td><td><span class="phone-label">In all, up to 31 December 2026 at 09:43:38 UTC: </span>about 35.8 billion</td></tr>
+<tr><td>Hours of agent time</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>35,800</td><td><span class="phone-label">In all, up to 31 December 2026 at 09:43:38 UTC: </span>44,578</td></tr>
 </tbody>
 </table></div>
-<p>Token counts after <code>v40.1</code> come from automated logs on one computer, making the total a lower bound. Of those counted tokens, 96 per cent represent already-seen conversation history re-ingested at each turn, while roughly 137 million tokens are newly generated output. Agent hours count open turn durations including waiting time, dominated by the first three swarms whose turns stayed open for many hours. By contrast, when surviving Claude logs across three computers are filtered to active stretches with gaps under ten minutes, they show 749 active hours in December up to the afternoon of 25 December, peaking at 70 concurrent sessions within the same five-minute window (excluding other model families and lost logs). The headline figure of up to 300 agents running at once reflects the author's live observation; surviving logs neither confirm nor refute it. We have no figure for total monetary cost or electricity consumed.</p>
+<p>Token counts after <code>v40.1</code> come from automated logs on one computer, making the total a lower bound. Of those counted tokens, 96 per cent represent already-seen conversation history re-ingested at each turn, while roughly 141 million tokens are newly generated output. Agent hours count open turn durations including waiting time, dominated by the first three swarms whose turns stayed open for many hours. By contrast, when surviving Claude logs across three computers are filtered to active stretches with gaps under ten minutes, they show 749 active hours in December up to the afternoon of 25 December, peaking at 70 concurrent sessions within the same five-minute window (excluding other model families and lost logs). The headline figure of up to 300 agents running at once reflects the author's live observation; surviving logs neither confirm nor refute it. We have no figure for total monetary cost or electricity consumed.</p>
 <p>Throughout these runs, the author, Sebastian Sonntag, does not assign individual tasks, approve intermediate steps, or press release buttons. The swarm operates under standing permission to execute anything within the project's stated goal. The author sets goals, provides editorial direction, questions results, and rejects weak arguments. When a decision genuinely requires human judgment, the swarm posts it to an asynchronous "For you" inbox alongside a concrete recommendation, and keeps executing other branches (or the recommended default, subject to reversal) rather than parking sessions idle. Conversations with the author occur in a dedicated session so dialogue never crowds the Top Lead's working context.</p>
 
 <h2 id="what-breaks">What breaks in practice (and honest limitations)</h2>
@@ -571,7 +571,7 @@ Report:      ten lines: verdict, what is weak,
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.248, 30 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.249, 31 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

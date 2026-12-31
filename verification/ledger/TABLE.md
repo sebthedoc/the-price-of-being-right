@@ -2,11 +2,11 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6015 items, 11381 records.
+6016 items, 11383 records.
 
 | State | Items |
 |---|---:|
-| verified | 2810 |
+| verified | 2811 |
 | passed, not tied to the public text | 1818 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
@@ -5774,6 +5774,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `vf:thm:main` | Main theorem for orders of finite variation | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 3 |
 | `vf:thm:sharp` | Sharp theorem | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 4 |
 | `vi:eq:halfupper` | Work 7, upper limit of the regression rate | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 1 |
+| `vnm-stable-sets-two-partial-results` | Two partial results on stable sets: Lean rebuild and statement check | lean | 2026-12-31 11:44 | not recorded | pass | 2 |
 | `vt:st:1` | vt:st:1 | own-derivation | 2026-12-25 20:09 | claude-opus-5-6 | pass | 2 |
 | `vt:st:10` | vt:st:10 | own-derivation | 2026-12-25 20:09 | claude-opus-5-6 | pass | 2 |
 | `vt:st:12` | vt:st:12 | own-derivation | 2026-12-25 20:09 | claude-opus-5-6 | pass | 2 |

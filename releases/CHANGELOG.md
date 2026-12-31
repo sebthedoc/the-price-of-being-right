@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.249, 31 December 2026, 09:43 UTC
+
+Edition v53.249: New entry 303: two partial results on von Neumann-Morgenstern stable sets of constant-sum games. A stable set exists for every superadditive six-player game with nearly equal coalition values, and for five or more players one explicit finite set is stable for all games near a symmetric one. Both are checked in Lean. The question whether every superadditive constant-sum game has a stable set stays open.
+
 ## v53.248, 30 December 2026, 19:11 UTC
 
 Edition v53.248: Problems 4, 22, 34, 206 and 217 move to answered earlier by others: other public collections held answers from 25 to 28 November 2026, found by us on 30 December (their claims, not compiled or checked by us). Problems 70 and 75 stay solved, with a narrower claim to what is ours. Our proof files are kept.
