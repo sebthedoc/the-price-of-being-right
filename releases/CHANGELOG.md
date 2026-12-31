@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.250, 31 December 2026, 10:58 UTC
+
+Edition v53.250: New result 24, a theorem about a model: if each new result uses k earlier ones, the number of sound results keeps pace with output when more than 1 - 1/k of the used results are checked, and sound results become a vanishing share when fewer are. Checked in Lean; earlier work is named and no claim of priority is made.
+
 ## v53.249, 31 December 2026, 09:43 UTC
 
 Edition v53.249: New entry 303: two partial results on von Neumann-Morgenstern stable sets of constant-sum games. A stable set exists for every superadditive six-player game with nearly equal coalition values, and for five or more players one explicit finite set is stable for all games near a symmetric one. Both are checked in Lean. The question whether every superadditive constant-sum game has a stable set stays open.

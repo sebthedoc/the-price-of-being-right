@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6016 items, 11383 records.
+6017 items, 11384 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 293 |
+| changed | 294 |
 | repair | 34 |
 | failed | 15 |
 | open | 34 |
@@ -90,6 +90,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/seeing-wrong` | Chapter 3 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
 | `chapter:monograph/what-helps` | Chapter 12, Remedies, in v52.0 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
+| `checking-threshold` | Own result: checking threshold for cumulative knowledge (d = 1 - 1/k) | lean | 2026-12-31 12:56 | claude-sonnet-5-6 | pass | 1 |
 | `chen-liu-liu-wang-quantile-mixture` | Quantile mixtures: inclusion holds on M_D iff Lambda is a permutation; universal marginal | lean | 2026-12-27 19:49 | claude-sonnet-5-6 | pass | 2 |
 | `condorcet-b` | Condorcet: k candidates suffice for up to 2^(k+1)-3 voters | proof-read | 2026-12-28 03:21 | claude-sonnet-5-6 | pass | 1 |
 | `condorcet-winning-sets` | Condorcet winning sets of size 3 for at most 13 voters | proof-read | 2026-12-27 23:32 | claude-sonnet-5-6 | pass | 1 |

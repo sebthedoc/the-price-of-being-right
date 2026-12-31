@@ -87,6 +87,7 @@ These are theorems. Each holds in a model, under conditions that stand beside it
 | [21. A smaller mistake can last longer](#21-a-smaller-mistake-can-last-longer-and-add-up-to-more) | [12](monograph/what-helps/README.md) | Proved, if the chance of an end rises fast enough with the size |
 | [22. No cheaper way to pay correctors](#22-no-way-to-pay-those-who-correct-a-price-is-cheaper-than-to-raise-every-gain-and-every-loss-of-theirs-by-the-same-share) | [12](monograph/what-helps/README.md) | Proved, for hidden errors and normal news |
 | [23. Orders move a price when nobody knows](#23-orders-move-a-price-also-when-nobody-knows-anything-and-prices-and-orders-need-not-show-it) | [9](monograph/fast-moves/README.md) | Proved; the first part is known in substance |
+| [24. Unchecked errors take over below a line](#24-knowledge-that-builds-on-itself-stays-sound-only-if-enough-of-what-is-used-gets-checked) | &ndash; | Proved; checked in Lean; a theorem about a model |
 
 ## Words and letters
 
@@ -659,6 +660,22 @@ $$
 *Measurements.* Forecasts were fixed before the studies were searched. None has found support, most could not be tested, and one study can be read as speaking against.
 
 *What it does not say.* That nobody knows in any given market. Whoever sees single orders or accounts sees more than this record. And errors for nothing can be large only if somebody does know in nearly all markets of the kind, or if people trust the price more than they should.
+
+### 24. Knowledge that builds on itself stays sound only if enough of what is used gets checked
+
+This is a theorem about a model. Everything starts from one result without error. Further results arrive one at a time. Each uses a fixed number of earlier results, picked at random with all of them equally likely. Each has some chance of containing an error. A result is sound if there is no error in it, or in anything it uses, directly or through a chain. Its author checks each result it uses with a given probability, decided by chance and not by choice, and a check removes an error in that result's own step for good. All the picks, checks and errors are independent.
+
+With two results used by each new one, the dividing line is a check on half of them. With five, it is four in five. Above the line the number of sound results grows in proportion to output. Below it, sound results become a vanishing share. The line does not depend on how often errors are made, as long as they are made at all.
+
+*Exactly.* Let each result use $k\ge 2$ earlier results, drawn independently and uniformly from all before it (the same one may be drawn twice). Let each drawn result be checked with probability $d$, independently, and let each new result be flawed with probability $\varepsilon$, where $0<\varepsilon<1$. Let $S_N$ be the number of sound results among the first $N$, together with the flawless starting result, after the $N$-th has arrived. If $d>1-1/k$, there is $c>0$, depending on $k$, $d$ and $\varepsilon$, with $E S_N\ge cN$ for all $N$. If $d<1-1/k$, then $E S_N/N\to 0$. The case $d=1-1/k$ is not settled here.
+
+*Why.* A flaw that is never checked stays. An old result goes on being used, so it gets many chances to be checked, but below the line a few old flaws survive in every large collection with high probability. Almost every later result then builds on one of them, directly or through a chain.
+
+*Known, and ours.* The question how much checking keeps errors from taking over a growing body of results was studied by Ben-Eliezer, Mikulincer, Mossel and Sudan ([arXiv 2211.12301](https://arxiv.org/abs/2211.12301)) and by Brandenberger, Marcussen, Mossel and Sudan ([arXiv 2309.05638](https://arxiv.org/abs/2309.05638)). Their checks search back through earlier results and remove what they find, and they give sufficient conditions for errors to die out. The random graph is the one in Janson's count of ancestors ([arXiv 2302.12467](https://arxiv.org/abs/2302.12467)), where the number $1-1/k$ also appears. Here a check repairs one step, and the question is how many results stay sound. In this form we found no earlier statement of the threshold. Our search was not exhaustive.
+
+*Proof.* [Checked in Lean](proofs/checking-threshold/CheckingThreshold.lean) (theorem `checking_threshold`; the file states the model, has no `sorry`, and uses the standard axioms only).
+
+*What it does not say.* It is not a measurement of any field. It assumes that old results stay in use as much as new ones. If only recent results are used, the conclusion can change: our simulations and an informal argument, not a proof, suggest that then only checking everything keeps sound results growing. It assumes one error rate, checks that never fail, and that one error anywhere below a result spoils it. Below the line the number of sound results may still grow; only their share goes to zero. It says nothing about whether authors who choose for themselves would check enough.
 
 ## What they say together
 

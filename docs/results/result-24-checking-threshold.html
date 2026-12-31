@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result 24: Unchecked errors take over below a line | The Price of Being Right</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Result 24: Unchecked errors take over below a line">
+  <meta property="og:description" content="In a model where each new result uses k earlier ones, sound results keep pace with output if more than 1 - 1/k of the used results are checked, and become a vanishing share if fewer are.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/results/result-24-checking-threshold.html">
+  <meta name="description" content="In a model where each new result uses k earlier ones, sound results keep pace with output if more than 1 - 1/k of the used results are checked, and become a vanishing share if fewer are.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a class="active" aria-current="page" href="../our-results.html">Results</a>
+          <a href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Overview</a> &rsaquo; <a href="../our-results.html">Results</a> &rsaquo; Result 24
+    </nav>
+
+    <h1>24. Knowledge that builds on itself stays sound only if enough of what is used gets checked</h1>
+    <div class="result-meta">
+      <span class="rbadge rbadge-lean">Lean checked</span>
+      <span class="rbadge rbadge-ledger">Ledger verified</span>
+      <span class="result-status-text">Proved; checked in Lean; a theorem about a model</span>
+    </div>
+
+    <article class="result-body">
+<p>This is a theorem about a model. Everything starts from one result without error. Further results arrive one at a time. Each uses a fixed number of earlier results, picked at random with all of them equally likely. Each has some chance of containing an error. A result is sound if there is no error in it, or in anything it uses, directly or through a chain. Its author checks each result it uses with a given probability, decided by chance and not by choice, and a check removes an error in that result's own step for good. All the picks, checks and errors are independent.</p>
+<p>With two results used by each new one, the dividing line is a check on half of them. With five, it is four in five. Above the line the number of sound results grows in proportion to output. Below it, sound results become a vanishing share. The line does not depend on how often errors are made, as long as they are made at all.</p>
+<p><em>Exactly.</em> Let each result use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge 2</annotation></semantics></math> earlier results, drawn independently and uniformly from all before it (the same one may be drawn twice). Let each drawn result be checked with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, independently, and let each new result be flawed with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>N</mi></msub><annotation encoding="application/x-tex">S_N</annotation></semantics></math> be the number of sound results among the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, together with the flawless starting result, after the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-th has arrived. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">d&gt;1-1/k</annotation></semantics></math>, there is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>, depending on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>S</mi><mi>N</mi></msub><mo>≥</mo><mi>c</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">E S_N\ge cN</annotation></semantics></math> for all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&lt;</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">d&lt;1-1/k</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>S</mi><mi>N</mi></msub><mi>/</mi><mi>N</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E S_N/N\to 0</annotation></semantics></math>. The case <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">d=1-1/k</annotation></semantics></math> is not settled here.</p>
+<p><em>Why.</em> A flaw that is never checked stays. An old result goes on being used, so it gets many chances to be checked, but below the line a few old flaws survive in every large collection with high probability. Almost every later result then builds on one of them, directly or through a chain.</p>
+<p><em>Known, and ours.</em> The question how much checking keeps errors from taking over a growing body of results was studied by Ben-Eliezer, Mikulincer, Mossel and Sudan (<a href="https://arxiv.org/abs/2211.12301">arXiv 2211.12301</a>) and by Brandenberger, Marcussen, Mossel and Sudan (<a href="https://arxiv.org/abs/2309.05638">arXiv 2309.05638</a>). Their checks search back through earlier results and remove what they find, and they give sufficient conditions for errors to die out. The random graph is the one in Janson's count of ancestors (<a href="https://arxiv.org/abs/2302.12467">arXiv 2302.12467</a>), where the number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1-1/k</annotation></semantics></math> also appears. Here a check repairs one step, and the question is how many results stay sound. In this form we found no earlier statement of the threshold. Our search was not exhaustive.</p>
+<p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/checking-threshold/CheckingThreshold.lean">Checked in Lean</a> (theorem <code>checking_threshold</code>; the file states the model, has no <code>sorry</code>, and uses the standard axioms only).</p>
+<p><em>What it does not say.</em> It is not a measurement of any field. It assumes that old results stay in use as much as new ones. If only recent results are used, the conclusion can change: our simulations and an informal argument, not a proof, suggest that then only checking everything keeps sound results growing. It assumes one error rate, checks that never fail, and that one error anywhere below a result spoils it. Below the line the number of sound results may still grow; only their share goes to zero. It says nothing about whether authors who choose for themselves would check enough.</p>
+    </article>
+
+    <nav class="turn" aria-label="Result navigation">
+      <a href="result-23-orders-move-price-nobody-knows.html"><span>Previous</span>Result 23: Orders move a price when nobody knows</a>
+      <a class="on" href="../our-results.html"><span>Index</span>Back to all 24 results</a>
+    </nav>
+    <p class="small-note" style="margin-top:0.85rem;"><a href="../our-results.html">&larr; Back to all 24 results</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.250, 31 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
