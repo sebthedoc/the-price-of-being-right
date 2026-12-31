@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6017 items, 11384 records.
+6019 items, 11386 records.
 
 | State | Items |
 |---|---:|
@@ -13,7 +13,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 294 |
+| changed | 296 |
 | repair | 34 |
 | failed | 15 |
 | open | 34 |
@@ -92,6 +92,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `checking-threshold` | Own result: checking threshold for cumulative knowledge (d = 1 - 1/k) | lean | 2026-12-31 12:56 | claude-sonnet-5-6 | pass | 1 |
 | `chen-liu-liu-wang-quantile-mixture` | Quantile mixtures: inclusion holds on M_D iff Lambda is a permutation; universal marginal | lean | 2026-12-27 19:49 | claude-sonnet-5-6 | pass | 2 |
+| `chiappori-ekeland` | Disagreements: Chiappori and Ekeland 1999, Econometrica Theorem 3.1 and JME Theorem 1 at T = L | lean | 2026-12-31 13:24 | not-recorded | pass | 1 |
 | `condorcet-b` | Condorcet: k candidates suffice for up to 2^(k+1)-3 voters | proof-read | 2026-12-28 03:21 | claude-sonnet-5-6 | pass | 1 |
 | `condorcet-winning-sets` | Condorcet winning sets of size 3 for at most 13 voters | proof-read | 2026-12-27 23:32 | claude-sonnet-5-6 | pass | 1 |
 | `daley-kreinin-trengove-conjecture-i` | Daley-Kreinin-Trengove conjecture I disproved (Lean) | lean | 2026-12-28 03:46 | claude-sonnet-5-6 | pass | 1 |
@@ -314,6 +315,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `wastlund-bipartite-matching-mgf-zeros` | Proof of Wastlund Conjecture 11 for k = 4 and all integers m, n >= 4 (Problem 264) | proof-read | 2026-12-29 17:38 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k567` | Proof of Wastlund Conjecture 11 for k = 5, 6, and 7 and all integers m, n >= k (Problem 264) | proof-read | 2026-12-29 17:47 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k8` | Proof of Wastlund Conjecture 11 for k = 8 and all integers m, n >= 8 (Problem 264) | proof-read | 2026-12-29 18:20 | gemini-helium-medium | pass | 1 |
+| `werner-thm3` | Disagreements: Werner (2014), Theorem 3, zero supply | lean | 2026-12-31 11:24 | claude-sonnet-5-6 | pass | 1 |
 | `zhan-longest-path-cycle-intersection` | Zhan (2026) Conjecture 1 for k = 8: /V(P) cap V(C)/ >= 8 for all k-connected graphs with k >= 8 (Problem 282) | proof-read | 2026-12-29 19:14 | gemini-helium-medium | pass | 1 |
 | `zou-omwu-optimal-dimension-exponent` | OMWU fixed-dimension polynomial rate (arXiv:2612.26146v2): sharpened exponent 3 * 57^{-k(m,n)} (Problem 273) | proof-read | 2026-12-29 18:28 | gemini-helium-medium | pass | 1 |
 

@@ -801,6 +801,85 @@ We found no published correction on 29 December 2026. The article was reprinted 
 
 ---
 
+## 29. Bubbles on assets in zero supply (`werner-2014-zero-supply`)
+
+### (a) Published statement
+- Jan Werner, "Rational asset pricing bubbles and debt constraints", *Journal of Mathematical Economics* 53 (2014), 145-152, [doi:10.1016/j.jmateco.2014.05.001](https://doi.org/10.1016/j.jmateco.2014.05.001), **Theorem 3**:
+  > "Suppose that all infinitely-lived assets are in zero supply. If $p$ and $\{c^i\}$ are an equilibrium under debt constraints, then $p+\epsilon$ and $\{c^i\}$ are an equilibrium, too, for every positive asset-span preserving discounted martingale $\epsilon$."
+- **Version status:** the published article was read. The supply of assets is defined there as the sum of the initial portfolios of all agents.
+
+### (b) Our result
+The statement needs one more hypothesis: that each agent starts with a zero portfolio, not only that the portfolios add up to zero. The proof uses this, in the step $p_0\alpha^i_0=(p_0+\epsilon_0)\alpha^i_0=0$.
+
+Example without it: no uncertainty, two households with endowment 1 and utility $\sum_t 2^{-t}\sqrt{c_t}$, one security that pays nothing, initial holdings $+1$ and $-1$, price $p_t=2^t$, debt bound 2. It is an equilibrium with consumption $3/2$ and $1/2$. Take $\epsilon_t=2^t$. At the price $p+\epsilon$ the first household starts with wealth 2 instead of 1 and can consume 2 in every period, so the old allocation is not an equilibrium.
+
+With the added hypothesis the printed proof goes through, and the article's point, that there are equilibria with bubbles on assets in zero supply, stands. This is a minor omission of a hypothesis, not a fault in that conclusion.
+
+### (c) What Lean checks vs. what stays on paper
+Lean checks the example: that both households' plans are optimal at $p$, that the markets clear, that $\epsilon$ is positive, is a discounted martingale and preserves the span, and that at $p+\epsilon$ the first household can afford consumption 2 for ever under any nonnegative debt bounds. That the utility meets the article's other assumptions (strictly increasing) is immediate and not in the theorem. Lean does not check the repaired theorem.
+
+### (d) Lean file & verification paths
+- [WernerTheorem3.lean](proofs/disagreements/werner-2014-zero-supply/WernerTheorem3.lean), theorem `werner_theorem3_counterexample`; no `sorry`, standard axioms only. The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+No author has been contacted. A search found no published correction; the papers that cite the article were not read. If there is a stated convention that zero supply means zero holdings for each agent, or a correction, please open an issue.
+
+---
+
+## 30. Splitting market demand: the individual bundles cannot be chosen freely (`chiappori-ekeland-1999-theorem-3-1`)
+
+### (a) Published statement
+- P.-A. Chiappori and I. Ekeland, "Aggregation and Market Demand: An Exterior Differential Calculus Viewpoint", Econometrica 67(6) (1999), 1435-1457, Theorem 3.1, pp. 1445-1446, and Theorem 4.1, p. 1448.
+- The theorem takes analytic aggregate demand X(p) of n goods with p·X(p) = n, any base price, any bundles x̄1, ..., x̄n that add up to X at that price, and any positive multipliers. It asserts that n strictly concave utility maximisers exist whose demands add up to X near the base price and pass through those bundles. The text after the theorem (p. 1446) says the individual demands "can be freely chosen" at that price.
+- The authors' 2009 survey ("The Economics and Mathematics of Aggregation", Foundations and Trends in Microeconomics 5(1-2), Theorem 5.4, p. 87, read in the publisher's preview) states it again without a condition on the bundles.
+
+### (b) Our result
+The statement does not hold for all bundles. For every n ≥ 2 there is an analytic X satisfying all the stated conditions such that, with every bundle equal to (1/n, ..., 1/n) at prices (1, ..., 1), no such consumers exist. With two goods: two consumers who each buy (1/2, 1/2) at prices (1, 1). The bundles are positive and on the budget line. The reason is the weak axiom of revealed preference, added over consumers who all buy bundles on the same budget line.
+
+Severity: low. What is missing is a condition on the bundles. The paper's proof chooses a matrix built from them to be invertible (p. 1444 and Appendix A, p. 1453), which amounts to linearly independent bundles; the condition does not appear in the statement. Theorem 4.1 contains Theorem 3.1 as the case of unit incomes (its "p·X(p) = 1" read as n), so it needs the same condition.
+
+The paper's main message, that such aggregate demand can be split locally into individual demands, is not affected, since independent bundles can be chosen. We do not claim that every dependent choice fails for every X, and we have not checked the whole proof under the added condition.
+
+### (c) What Lean checks vs. what stays on paper
+- Checked in Lean 4: the counterexample for every n ≥ 2 (`ChiapporiEkelandAggregation.theorem_3_1_false`), and an example in the same file showing that the asserted decomposition can hold (two Cobb-Douglas consumers with independent bundles). Standard axioms only.
+- The Lean conclusion asks less of the consumers than the theorem asserts (no analyticity, no multipliers), so its failure covers the printed one.
+- Stays on paper: that the Lean definitions say what the paper says; Theorem 4.1.
+
+### (d) Lean file & verification paths
+- `proofs/disagreements/chiappori-ekeland-1999-theorem-3-1/AggregationEcta.lean` (SHA-256: `6453bb31c1312f4c36eea2026a557a722cd4456f2e1fcaf0497107e489690ab4`). The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published correction or notice on 31 December 2026. The search was not exhaustive. If our reading of the theorem is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
+## 31. Excess demand in incomplete markets: the corrected theorem fails when T = L (`chiappori-ekeland-1999-incomplete-markets`)
+
+### (a) Published statement
+- P.-A. Chiappori and I. Ekeland, "Disaggregation of excess demand functions in incomplete markets", Journal of Mathematical Economics 31 (1999), 111-129, Theorem 1, p. 116, as amended by their Corrigendum, Journal of Mathematical Economics 33 (2000), 531-532, which credits V. Zakalioukin and adds the assumption T ≤ L (T parameters describing the space of admissible trades, L goods).
+- The theorem: given a non-degenerate analytic family Φ(θ) of K-dimensional trading spaces, an analytic excess demand Z(θ) in Φ(θ), and vectors z̄1, ..., z̄N of rank at least K in Φ at the base point adding up to Z, there are N concave analytic utilities whose demands on Φ(θ) pass through these vectors and add up to Z near the base point.
+- The authors' 2009 survey (Theorem 6.1, p. 96, read in the publisher's preview) states it with the same condition T ≤ L.
+
+### (b) Our result
+The amended statement does not hold at the boundary T = L. Take K = 2 trading dimensions, L = 4 goods, T = 4, and Φ(θ) = {(x, A(θ)x)} with A(θ) the 2×2 matrix of the four parameters. There is a polynomial X with Z(θ) = (X(θ), A(θ)X(θ)), with Z non-zero and its derivative injective at 0, and two linearly independent vectors z̄1, z̄2, such that no two consumers with concave analytic utilities and analytic demands decompose Z near 0.
+
+The reason: if z is a consumer's demand at θ, it stays the demand along a whole line of parameters through θ. So each demand is determined by functions of three variables, while aggregate demand is a function of four. The example is not explicit: a count of dimensions shows that suitable polynomials are dense.
+
+We make no claim about T ≤ L−1, about other values of K, L or N, or about the particular asset-market examples of the paper. Theorem 2 of the paper is already withdrawn by the corrigendum. The corrigendum mentions a corrected version available on request; we have not seen it.
+
+### (c) What Lean checks vs. what stays on paper
+- Checked in Lean 4: the counterexample (`ChiapporiEkelandIncomplete.theorem_1_false`) and an example at the same Φ showing that the asserted decomposition can hold. Standard axioms only.
+- Read as in the paper's introduction: each demand is the unique maximiser of the utility on Φ(θ), here within a neighbourhood of z̄n. Without uniqueness a constant utility would make the theorem empty.
+- Stays on paper: that the Lean definitions say what the paper says.
+
+### (d) Lean file & verification paths
+- `proofs/disagreements/chiappori-ekeland-1999-incomplete-markets/IncompleteMarkets.lean` (SHA-256: `fc486c842b8202d3f22fe5a731234019763125d83db4d783524c2e1c76ecca4f`). The checking was done by AI agents and a proof assistant. No human expert has reviewed it.
+
+### (e) Open invitation for correction
+We found no published notice on 31 December 2026. The search was not exhaustive, and some pages of the 2009 survey were not visible to us. Of Momi (Journal of Economic Theory, 2009), Anh, Duoc and Duy (2023) and Djitte (2023) we saw only abstracts or references, and we did not read the journal version of Hara (Journal of Mathematical Economics, 2011). If our reading of Theorem 1 is wrong, or a correction exists, please tell us with the exact reference.
+
+---
+
 ## Items intentionally not listed above
 
 - **Ioannidis, de Keijzer, and Ventre (`ioannidis-weakly-switched-cycles`):** Addresses a *conjecture* in `arXiv:2109.06608v2` (Section 7, p. 30) and ICALP 2022 (`LIPIcs` 229, 76), not a proved theorem; currently on **hold** pending access to S. D. Ioannidis's 2024 thesis and the July 2026 *ACM TALG* journal version.
