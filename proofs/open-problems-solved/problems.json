@@ -5204,20 +5204,29 @@
     "main": "SepOrder.lean"
   },
   {
-    "name": "vnm-stable-sets-two-partial-results",
-    "title": "Stable sets of constant-sum games: two partial results",
-    "question": "Does every superadditive constant-sum game have a von Neumann-Morgenstern stable set?",
-    "source": "Open question, as described by Forgó (2004) and by Yuan and Sun (2026)",
-    "place": "Forgó, Acta Oeconomica 54(1), 2004, p. 84; Yuan and Sun, hexagonmath.org/2612.02430v1, Section 8",
-    "answer": "Part only; the question stays open. Two special cases: (1) a zero-normalised superadditive constant-sum game on six players with v(N) = 1 has a stable set if every pair is worth within ε of a and every triple within ε of b or of 1−b, with 0 < a ≤ 1/15, ε ≤ a/30, b+ε ≤ 1/2; (2) for every n ≥ 5 one explicit finite set is stable for all zero-normalised constant-sum games with v(N) = 1 in which each coalition S of 2 to n−2 players is worth |S|/n up to less than 1/(n(n−1)²).",
-    "theorems": [
-      "VNMStable.near_equal",
-      "VNMStable.ex_stable",
-      "VNMStable.astar",
-      "VNMStable.astar_finite"
-    ],
-    "edition": "v53.249",
-    "part": true,
-    "main": "Statement.lean"
+   "name": "vnm-stable-sets-two-partial-results",
+   "title": "Stable sets of constant-sum games: partial results",
+   "question": "Does every superadditive constant-sum game have a von Neumann-Morgenstern stable set?",
+   "source": "Open question, as described by Forgó (2004) and by Yuan and Sun (2026)",
+   "place": "Forgó, Acta Oeconomica 54(1), 2004, p. 84; Yuan and Sun, hexagonmath.org/2612.02430v1, Section 8",
+   "answer": "Part only; the question stays open. Stable sets exist for some six-player games (nearly equal coalition values; small two-player coalitions, one pattern excepted; middle values under stated conditions), and one finite set is stable near a symmetric game for five or more players. Checked in Lean.",
+   "theorems": [
+    "VNMStable.near_equal",
+    "VNMStable.ex_stable",
+    "VNMStable.astar",
+    "VNMStable.astar_finite",
+    "VNM.SmallPairs.small_pairs",
+    "VNM.Arm.six_player_arm",
+    "VNM.Arm.stableArm",
+    "VNM.M5Q.stableM5'",
+    "VNMStable2.small_pairs",
+    "VNMStable2.six_middle",
+    "VNMStable2.ex_small",
+    "VNMStable2.ex_middle",
+    "VNMStable2.ex_five"
+   ],
+   "edition": "v53.252",
+   "part": true,
+   "main": "Statement.lean"
   }
 ]

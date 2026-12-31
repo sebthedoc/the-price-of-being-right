@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.252, 31 December 2026, 11:33 UTC
+
+Edition v53.252: Entry 303 (stable sets of constant-sum games) gets further partial results: for six players with small two-player coalitions (one pattern excepted) or middle coalition values, resting on a statement about five-player games. The main question stays open and no claim of priority is made. Checked in Lean by AI agents; no person has reviewed it. No change to the counts.
+
 ## v53.251, 31 December 2026, 11:26 UTC
 
 Edition v53.251: Three corrections of published statements on the Disagreements page (29 to 31): an omitted hypothesis in Werner (2014), Theorem 3; a missing condition on the bundles in Chiappori and Ekeland (Econometrica 1999), Theorem 3.1; and their theorem on incomplete markets (Journal of Mathematical Economics), which as amended still fails when T = L. In each case the entry says what survives. Counterexamples checked in Lean; no human expert has reviewed them.

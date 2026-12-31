@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-6019 items, 11386 records.
+6020 items, 11387 records.
 
 | State | Items |
 |---|---:|
-| verified | 2811 |
+| verified | 2810 |
 | passed, not tied to the public text | 1818 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 132 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 296 |
+| changed | 298 |
 | repair | 34 |
 | failed | 15 |
 | open | 34 |
@@ -311,6 +311,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: the new counts | numbers | 2026-12-25 23:57 | claude-opus-5-6 | pass | 2 |
 | `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 | `v53.6/editor/release-note` | Description of v53.6, corrected after the release | numbers | 2026-12-26 00:11 | claude-opus-5-6 | pass | 2 |
+| `vnm-stable-2` | Entry 303: further partial results on vNM stable sets | lean | 2026-12-31 13:27 | not-recorded | pass | 1 |
+| `vnm-stable-sets-two-partial-results` | Two partial results on stable sets: Lean rebuild and statement check | lean | 2026-12-31 11:44 | not recorded | pass | 2 |
 | `volatility-selling` | Value of selling under unknown drift is non-increasing in volatility | proof-read | 2026-12-27 23:22 | claude-sonnet-5-6 | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros` | Proof of Wastlund Conjecture 11 for k = 4 and all integers m, n >= 4 (Problem 264) | proof-read | 2026-12-29 17:38 | gemini-helium-medium | pass | 1 |
 | `wastlund-bipartite-matching-mgf-zeros-k567` | Proof of Wastlund Conjecture 11 for k = 5, 6, and 7 and all integers m, n >= k (Problem 264) | proof-read | 2026-12-29 17:47 | gemini-helium-medium | pass | 1 |
@@ -5777,7 +5779,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `vf:thm:main` | Main theorem for orders of finite variation | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 3 |
 | `vf:thm:sharp` | Sharp theorem | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 4 |
 | `vi:eq:halfupper` | Work 7, upper limit of the regression rate | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 1 |
-| `vnm-stable-sets-two-partial-results` | Two partial results on stable sets: Lean rebuild and statement check | lean | 2026-12-31 11:44 | not recorded | pass | 2 |
 | `vt:st:1` | vt:st:1 | own-derivation | 2026-12-25 20:09 | claude-opus-5-6 | pass | 2 |
 | `vt:st:10` | vt:st:10 | own-derivation | 2026-12-25 20:09 | claude-opus-5-6 | pass | 2 |
 | `vt:st:12` | vt:st:12 | own-derivation | 2026-12-25 20:09 | claude-opus-5-6 | pass | 2 |
