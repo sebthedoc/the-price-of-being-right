@@ -5228,5 +5228,19 @@
    "edition": "v53.253",
    "part": true,
    "main": "Statement.lean"
+  },
+  {
+   "name": "osborne-pitchik-1987-location-equilibrium",
+   "title": "Hotelling's location and price game has a subgame perfect equilibrium with each firm about 0.27 from its end of the market",
+   "question": "Is the location equilibrium of Hotelling's location and price game near 0.27 subgame perfect?",
+   "source": "M. J. Osborne and C. Pitchik",
+   "place": "Econometrica 55, 1987, p. 912",
+   "answer": "Answered in part. There is a subgame perfect equilibrium with both firms at about 0.27 from their ends; formally verified assuming the Dasgupta-Maskin existence theorem. Location and Nash equilibrium are due to Osborne and Pitchik (1987).",
+   "theorems": [
+    "Hotelling.exists_spe_of_certificate"
+   ],
+   "edition": "v53.254",
+   "part": true,
+   "main": "Main.lean"
   }
 ]

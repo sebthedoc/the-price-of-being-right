@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.254, 2 January 2027, 08:25 UTC
+
+Edition v53.254: New entry 304, answered in part: Hotelling's location and price game has a subgame perfect equilibrium with each firm about 0.27 from its end of the market, formally verified in Lean assuming the Dasgupta-Maskin existence theorem (a named hypothesis, not formalised). The location and the Nash equilibrium are due to Osborne and Pitchik (1987); subgame perfection is what they could not prove.
+
 ## v53.253, 2 January 2027, 08:14 UTC
 
 Edition v53.253: Entry 303 (stable sets of constant-sum games): the six-player result for middle values now needs one condition on each pair, which holds automatically when three-player values lie between 0.48 and 0.52, and a five-player statement behind it is added. The question stays open.

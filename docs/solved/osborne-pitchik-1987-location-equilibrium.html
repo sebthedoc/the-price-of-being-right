@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Standalone solved-problem subpage for Edition v53.249. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 304: Hotelling's location and price game has a subgame perfect equilibrium with each firm about 0.27 from its end of the market</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b365d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Problem 304: Hotelling&#x27;s location and price game has a subgame perfect equilibrium with each firm about 0.27 from its end of the market">
+  <meta property="og:description" content="Answered in part. There is a subgame perfect equilibrium with both firms at about 0.27 from their ends; formally verified assuming the Dasgupta-Maskin existence theorem. Location and Nash equilibrium are due to Osborne and Pitchik (1987).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebthedoc.github.io/the-price-of-being-right/solved/osborne-pitchik-1987-location-equilibrium.html">
+  <meta name="description" content="Answered in part. There is a subgame perfect equilibrium with both firms at about 0.27 from their ends; formally verified assuming the Dasgupta-Maskin existence theorem. Location and Nash equilibrium are due to Osborne and Pitchik (1987).">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.badge-whole { background: var(--ok-bg, #eff7f1); color: var(--ok-ink, #1e5f36); }
+.badge-part { background: var(--warn-bg, #fdf7ec); color: #8a5a00; }
+.badge-earlier { background: var(--accent-soft, #eef4fa); color: var(--muted, #526071); }
+.breadcrumb { font-size: 0.88rem; color: var(--muted, #526071); margin-bottom: 0.75rem; }
+.problem-meta { font-size: 0.94rem; color: var(--muted, #526071); margin: 0.4rem 0 1.5rem; }
+.section-card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 8px;
+}
+.section-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #dfe4ea);
+}
+.turn a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border, #dfe4ea);
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  max-width: 48%;
+  font-size: 0.9rem;
+}
+.turn a span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #526071);
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-row">
+          <a href="../index.html">Overview</a>
+          <a href="../our-results.html">Results</a>
+          <a class="active" aria-current="page" href="../solved-problems.html">Open problems solved</a>
+          <a href="../disagreements.html">Disagreements</a>
+          <a href="../chapters/index.html">The monograph</a>
+          <a href="../test-it.html">Empirical tests</a>
+          <a href="../open-questions.html">Open questions</a>
+          <a href="../questions.html">Significant questions</a>
+        </div>
+        <div class="nav-row nav-row-quiet">
+          <a href="../open-science.html">Open science</a>
+          <a href="../swarm.html">Swarm</a>
+          <a href="../checked.html">How it is checked</a>
+          <a href="../history.html">Releases</a>
+          <a href="../take-part.html">Take part</a>
+          <a href="../about.html">About</a>
+          <a href="../funding.html">Funding</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../solved-problems.html">Open problems solved</a> &rsaquo; Problem 304</nav>
+<h1>Problem 304: Hotelling's location and price game has a subgame perfect equilibrium with each firm about 0.27 from its end of the market</h1>
+<p class="problem-meta"><span class="badge badge-part">answered in part</span> &middot; game theory &middot; Edition v53.254 (2 January 2027) &middot; Lean</p>
+<section class="section-card"><h2>The question and what is proved</h2>
+<p>Answered in part. Formally verified in Lean 4 assuming the Dasgupta-Maskin existence theorem (every location pair has a mixed price equilibrium), which is a named hypothesis and is not formalised. Question: Osborne and Pitchik, <em>Econometrica</em>, 1987. The location (about 0.27), the form of the price strategies, their numerical computation and a Nash equilibrium of the whole game are due to Osborne and Pitchik. What they state they were unable to prove (p. 912) is that the equilibrium is subgame perfect. Proved here: there are a location x between 0.269460244208 and 0.269460246208 and price strategies for all location pairs that form a subgame perfect equilibrium with both firms at distance x from their ends. It is not shown that the strategies are those Osborne and Pitchik computed, and their further claim that this is the only perfect equilibrium with pure locations is not addressed. Computer assisted, not peer reviewed.</p>
+</section>
+<section class="section-card"><h2>What is checked, and what is assumed</h2>
+<p><strong>What is checked.</strong> Lean 4 proves the theorem <code>Run.spe</code>, assuming one named hypothesis <code>hDM</code>: every pair of locations has a mixed price equilibrium with prices in [0,3]. That is the Dasgupta-Maskin existence theorem applied to this game; that it applies was checked on paper, not in Lean. The 240 modules use only the standard axioms (propext, Classical.choice, Quot.sound). The checking was done by AI agents and a proof assistant; no person has reviewed it. The automatic check of this repository does not build these 240 modules: it builds only a copy of the file with the game and the reduction of the theorem to a certificate (<code>Hotelling.lean</code>). The clean rebuild of all 240 modules and <code>leanchecker</code> on the 58 modules other than the box modules <code>R_*</code> were run separately; the 182 box modules were checked by the Lean kernel in the build only.</p>
+</section>
+<section class="section-card"><h2>Files</h2>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/hotelling-spe/README.md">What is checked and how to build</a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/hotelling-spe/lean/Final.lean"><code>Final.lean</code></a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/hotelling-spe/lean/Hotelling.lean"><code>Hotelling.lean</code></a>, <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/hotelling-spe/RESULT.md">written proof</a>.</p>
+</section>
+<nav class="turn" aria-label="Adjacent problems">
+<a href="vnm-stable-sets-two-partial-results.html"><span>Previous</span>&larr; 303. Stable sets of constant-sum games</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v53.254, 2 January 2027. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
