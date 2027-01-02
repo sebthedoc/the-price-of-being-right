@@ -2,6 +2,10 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.253, 2 January 2027, 08:14 UTC
+
+Edition v53.253: Entry 303 (stable sets of constant-sum games): the six-player result for middle values now needs one condition on each pair, which holds automatically when three-player values lie between 0.48 and 0.52, and a five-player statement behind it is added. The question stays open.
+
 ## v53.252, 31 December 2026, 11:33 UTC
 
 Edition v53.252: Entry 303 (stable sets of constant-sum games) gets further partial results: for six players with small two-player coalitions (one pattern excepted) or middle coalition values, resting on a statement about five-player games. The main question stays open and no claim of priority is made. Checked in Lean by AI agents; no person has reviewed it. No change to the counts.

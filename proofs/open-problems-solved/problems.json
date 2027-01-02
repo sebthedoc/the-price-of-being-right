@@ -5209,7 +5209,7 @@
    "question": "Does every superadditive constant-sum game have a von Neumann-Morgenstern stable set?",
    "source": "Open question, as described by Forgó (2004) and by Yuan and Sun (2026)",
    "place": "Forgó, Acta Oeconomica 54(1), 2004, p. 84; Yuan and Sun, hexagonmath.org/2612.02430v1, Section 8",
-   "answer": "Part only; the question stays open. Stable sets exist for some six-player games (nearly equal coalition values; small two-player coalitions, one pattern excepted; middle values under stated conditions), and one finite set is stable near a symmetric game for five or more players. Checked in Lean.",
+   "answer": "Part only; the question stays open. Stable sets exist for some six-player games (nearly equal coalition values; small two-player coalitions, one pattern excepted; middle values under a condition on each pair, which is automatic when three-player values are near one half) and for five-player games in a range of values under the same condition, and one finite set is stable near a symmetric game for five or more players. Checked in Lean.",
    "theorems": [
     "VNMStable.near_equal",
     "VNMStable.ex_stable",
@@ -5225,7 +5225,7 @@
     "VNMStable2.ex_middle",
     "VNMStable2.ex_five"
    ],
-   "edition": "v53.252",
+   "edition": "v53.253",
    "part": true,
    "main": "Statement.lean"
   }
